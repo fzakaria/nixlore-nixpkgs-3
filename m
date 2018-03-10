@@ -1,31 +1,77 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python polib fixes
-Date: Sat, 10 Mar 2018 09:00:21 +0000
-Message-ID: <36737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polib: move to own file and fix homepage
+Date: Sat, 10 Mar 2018 09:00:22 +0000
+Message-ID: <36737.patch.cba82441a12e@nixpkgs.nixlore.dev>
+In-Reply-To: <36737@nixpkgs.nixlore.dev>
+References: <36737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36737/commits/cba82441a12e7002fcce7b5e8be9a25686750eef
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/polib/default.nix          | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +------------------
+ 2 files changed, 21 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/polib/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36737
-base-commit: 82f0b244bc8f2909a307ab8b0ad24335a6b66173
+diff --git a/pkgs/development/python-modules/polib/default.nix b/pkgs/development/python-modules/polib/default.nix
+new file mode 100644
+index 000000000000..3b2ee20c8251
+--- /dev/null
++++ b/pkgs/development/python-modules/polib/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "polib";
++  version = "1.0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "16klwlswfbgmkzrra80fgzhic9447pk3mnr75r2fkz72bkvpcclb";
++  };
++
++  # error: invalid command 'test'
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "A library to manipulate gettext files (po and mo files)";
++    homepage = https://bitbucket.org/izi/polib/;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa7417663159..9e2778a70115 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12556,25 +12556,7 @@ in {
+ 
+   plumbum = callPackage ../development/python-modules/plumbum { };
+ 
+-
+-  polib = buildPythonPackage rec {
+-    name = "polib-${version}";
+-    version = "1.0.4";
+-
+-    src = pkgs.fetchurl {
+-      url = "http://bitbucket.org/izi/polib/downloads/${name}.tar.gz";
+-      sha256 = "16klwlswfbgmkzrra80fgzhic9447pk3mnr75r2fkz72bkvpcclb";
+-    };
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    meta = {
+-      description = "A library to manipulate gettext files (po and mo files)";
+-      homepage = "http://bitbucket.org/izi/polib/";
+-      license = licenses.mit;
+-    };
+-  };
++  polib = callPackage ../development/python-modules/polib {};
+ 
+   posix_ipc = buildPythonPackage rec {
+     name = "posix_ipc-${version}";
