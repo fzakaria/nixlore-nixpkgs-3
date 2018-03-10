@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird memory leak.
-Date: Sat, 10 Mar 2018 14:21:57 +0000
-Message-ID: <35963.c372033562@nixpkgs.nixlore.dev>
-In-Reply-To: <35963@nixpkgs.nixlore.dev>
-References: <35963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: add output "unbundled" for individual certificates
+Date: Sat, 10 Mar 2018 23:34:51 +0000
+Message-ID: <35588.c372076062@nixpkgs.nixlore.dev>
+In-Reply-To: <35588@nixpkgs.nixlore.dev>
+References: <35588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35963#issuecomment-372033562
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35588#issuecomment-372076062
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on unstable, and currently whenever I log out the memory usage goes down when I log back in. (example: 12GiB RAM, 10GiB swap logout, still high, but around 6GiB RAM when log back in)
-
-So, it appears to be a userspace issue for the most part now.
+@GrahamcOfBorg build cacert
