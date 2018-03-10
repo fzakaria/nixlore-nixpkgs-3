@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xfe: 1.37 -> 1.42
-Date: Sat, 10 Mar 2018 03:21:49 +0000
-Message-ID: <36722.c371998707@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 03:22:22 +0000
+Message-ID: <36722.c371998743@nixpkgs.nixlore.dev>
 In-Reply-To: <36722@nixpkgs.nixlore.dev>
 References: <36722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36722#issuecomment-371998707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36722#issuecomment-371998743
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36722&attempt_id=4783a0d1-f699-44b0-9d19-7bfa9ab9b5dd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36722&attempt_id=663c95f3-5d58-4120-82f2-fd1b86164ab9)
 
 Partial log (click to expand)
 ```
-Package ‘xfe-1.42’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/xfe/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42
+shrinking /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/bin/xfe
+shrinking /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/bin/xfp
+shrinking /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/bin/xfw
+shrinking /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/bin/xfi
+gzipping man pages under /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42/bin
+patching script interpreter paths in /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42
+checking for references to /build in /nix/store/b2qafj27yc2v401kgykcwvqy0gg3jz82-xfe-1.42...
 ```
