@@ -1,15 +1,21 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix GCC 7 related build issues
-Date: Sat, 10 Mar 2018 16:16:42 +0000
-Message-ID: <36690.c372041825@nixpkgs.nixlore.dev>
-In-Reply-To: <36690@nixpkgs.nixlore.dev>
-References: <36690@nixpkgs.nixlore.dev>
+Subject: package request: flutter
+Date: Sat, 10 Mar 2018 16:16:55 +0000
+Message-ID: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36690#issuecomment-372041825
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas It seems only next release will be ready for GCC 7.3, but we are already there.
+## Issue description
+
+I am trying to package flutter but it's not a success, so can you please try to package it or help me to do it?
+
+Website: https://flutter.io
+Source: https://github.com/flutter/flutter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36759
