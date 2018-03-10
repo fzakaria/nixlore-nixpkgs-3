@@ -1,15 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] Merge pull request #36540 from ryantm/auto-update/git-review
-Date: Sat, 10 Mar 2018 14:53:20 +0000
-Message-ID: <36756.patch.af8556587335@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] dotnetPackages.Nuget: fix binary casing issue
+Date: Sat, 10 Mar 2018 14:53:21 +0000
+Message-ID: <36756.patch.8e0e8e57f8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/af8556587335586590daa907764aa875e05711bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/8e0e8e57f8d4cfac52593f048b52d84c635a663e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit af8556587335586590daa907764aa875e05711bb is a merge and has no patch of its own.]
+Didn't notice the first time around because macOS isn't case-sensitive
+by default, but on Linux the build failed to produce a wrapper script.
+---
+ pkgs/top-level/dotnet-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index ce3bbf32fdf2..ca4469e9e998 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -903,7 +903,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+ 
+     outputFiles = [ "*" ];
+     dllFiles = [ "NuGet*.dll" ];
+-    exeFiles = [ "NuGet.exe" ];
++    exeFiles = [ "nuget.exe" ];
+   };
+ 
+   Paket = buildDotnetPackage rec {
