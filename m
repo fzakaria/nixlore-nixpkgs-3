@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valum: 0.3.14 -> 0.3.15
-Date: Sat, 10 Mar 2018 00:01:03 +0000
-Message-ID: <36710.c371979750@nixpkgs.nixlore.dev>
-In-Reply-To: <36710@nixpkgs.nixlore.dev>
-References: <36710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Mono/fixes
+Date: Sat, 10 Mar 2018 00:12:21 +0000
+Message-ID: <36711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36710#issuecomment-371979750
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36711
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36710&attempt_id=75701f17-9016-48f6-bd35-3f514ab319a3)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib/vsgi-0.3/servers/libvsgi-fastcgi.so
-shrinking /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib/vsgi-0.3/servers/libvsgi-mock.so
-shrinking /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib/vsgi-0.3/servers/libvsgi-cgi.so
-shrinking /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib/libvsgi-0.3.so
-shrinking /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib/libvalum-0.3.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15/lib 
-patching script interpreter paths in /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15
-checking for references to /tmp/nix-build-valum-0.3.15.drv-0 in /nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15...
-/nix/store/7w47g1l0qg7bzc1rrmllxxinjyg7zg5c-valum-0.3.15
-```
+Upgrade mono 5.8.x -> 5.10.x.
+Fix mono+libgdiplus crashes on reading .gif files (https://github.com/MacTee/KSP-Mod-Admin-aOS segfaults both compiling from source (via resgen) or pre-compiled binaries
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36711
+base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
