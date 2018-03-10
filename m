@@ -1,46 +1,38 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] gtk-doc: 1.25 -> 1.27
-Date: Sat, 10 Mar 2018 14:53:47 +0000
-Message-ID: <36756.patch.eb0368554661@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] network_cmds: fix on darwin
+Date: Sat, 10 Mar 2018 14:53:48 +0000
+Message-ID: <36756.patch.c7abef4c5d72@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/eb0368554661385ae470e245e50bd0bc10693bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/c7abef4c5d724421e136b8d53e3fe18fc48451ed
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan -h` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --help` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --version` and found version 1.27
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --help` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --version` and found version 1.27
-- found 1.27 with grep in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
-- found 1.27 in filename of file in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/apple-source-releases/network_cmds/default.nix   | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index a176c5cb7645..6e7b45b97f6f 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+index 357a87689a03..dc7edface9a0 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+@@ -7,11 +7,13 @@ appleDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "gtk-doc-${version}";
--  version = "1.25";
-+  version = "1.27";
+   # "spray" requires some files that aren't compiling correctly in xcbuild.
+   # "rtadvd" seems to fail with some missing constants.
+-  # We disable spray and rtadvd here for now.
++  # "traceroute6" and "ping6" require ipsec which doesn't build correctly
+   patchPhase = ''
+     substituteInPlace network_cmds.xcodeproj/project.pbxproj \
+       --replace "7294F0EA0EE8BAC80052EC88 /* PBXTargetDependency */," "" \
+-      --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," ""
++      --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," "" \
++      --replace "72CD1D9C0EE8C47C005F825D /* PBXTargetDependency */," "" \
++      --replace "7216D2C20EE89ADF00AE70E4 /* PBXTargetDependency */," ""
+   '';
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk-doc/${version}/${name}.tar.xz";
--    sha256 = "0hpxcij9xx9ny3gs9p0iz4r8zslw8wqymbyababiyl7603a6x90y";
-+    sha256 = "0vwsdl61nvnmqswlz5j9m4hg7qirhazwcikcnqf9nx0c13vx6sz2";
-   };
- 
-   patches = [
+   # temporary install phase until xcodebuild has "install" support
