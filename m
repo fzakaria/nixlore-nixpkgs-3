@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winswitch: 0.12.16 -> 0.12.23
-Date: Sat, 10 Mar 2018 01:51:55 +0000
-Message-ID: <36719.c371992778@nixpkgs.nixlore.dev>
-In-Reply-To: <36719@nixpkgs.nixlore.dev>
-References: <36719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 7.1.1 -> 8.0.0
+Date: Sat, 10 Mar 2018 01:58:04 +0000
+Message-ID: <36678.merged.1520647084@nixpkgs.nixlore.dev>
+In-Reply-To: <36678@nixpkgs.nixlore.dev>
+References: <36678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36719#issuecomment-371992778
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36678
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36719&attempt_id=3c48be04-d60e-48cf-a66c-85919b1cd22c)
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_back'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_client'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_command_wrapper'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_open_remotely'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_server'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_ssh_Xnest'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_ssh_session'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_stdio_socket'...
-wrapping `/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23/bin/winswitch_stdio_tcp'...
-/nix/store/dmwpy4s2k37p4v8ydwzrj7qmihg96f6k-winswitch-0.12.23
-```
+Merged into master as 3a40b899cf5163fbe95f214a64f4a09cb27fe65f.
