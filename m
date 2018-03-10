@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfe: 1.37 -> 1.42
-Date: Sat, 10 Mar 2018 02:44:17 +0000
-Message-ID: <36722.c371996502@nixpkgs.nixlore.dev>
-In-Reply-To: <36722@nixpkgs.nixlore.dev>
-References: <36722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.dogecoin: use boost165
+Date: Sat, 10 Mar 2018 02:44:58 +0000
+Message-ID: <36718.c371996547@nixpkgs.nixlore.dev>
+In-Reply-To: <36718@nixpkgs.nixlore.dev>
+References: <36718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36722#issuecomment-371996502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36718#issuecomment-371996547
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36722&attempt_id=dc0946a3-52a9-4ffd-88fe-1963b4ba7d84)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36718&attempt_id=5fcd287f-be65-4a7d-a3f1-b942216ab547)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/bin/xfi
-shrinking /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/bin/xfw
-shrinking /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/bin/xfp
-shrinking /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/bin/xfe
-gzipping man pages under /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42/bin
-patching script interpreter paths in /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42
-checking for references to /build in /nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42...
-/nix/store/g0jiq8n5qj7pqhb9dn9rqklrn82r7x20-xfe-1.42
+     bool Erase(const K& key, bool fSync = false) throw(leveldb_error)
+                                                  ^~~~~
+./leveldbwrapper.h:152:63: warning: dynamic exception specifications are deprecated in C++11 [-Wdeprecated]
+     bool WriteBatch(CLevelDBBatch& batch, bool fSync = false) throw(leveldb_error);
+                                                               ^~~~~
+./leveldbwrapper.h:160:17: warning: dynamic exception specifications are deprecated in C++11 [-Wdeprecated]
+     bool Sync() throw(leveldb_error)
+                 ^~~~~
+building of '/nix/store/zbi6n6il06xd6s0b60lbnqswl9i2jrm0-dogecoin-1.10.0.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/zbi6n6il06xd6s0b60lbnqswl9i2jrm0-dogecoin-1.10.0.drv' failed
 ```
