@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Sat, 10 Mar 2018 17:27:58 +0000
-Message-ID: <36320.c372047101@nixpkgs.nixlore.dev>
-In-Reply-To: <36320@nixpkgs.nixlore.dev>
-References: <36320@nixpkgs.nixlore.dev>
+Subject: Re: xen 4.5 end-of-support, should be deprecated
+Date: Sat, 10 Mar 2018 17:41:24 +0000
+Message-ID: <36436.c372048366@nixpkgs.nixlore.dev>
+In-Reply-To: <36436@nixpkgs.nixlore.dev>
+References: <36436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-372047101
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36436#issuecomment-372048366
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this PR can already be merged.
+@oxij what's your opinion on this?
