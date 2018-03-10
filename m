@@ -1,44 +1,36 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] iosevka: 1.14.0 -> 1.14.1
-Date: Sat, 10 Mar 2018 14:53:56 +0000
-Message-ID: <36756.patch.0373079efc33@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_069/100]_phpPackages.php-cs-fixer:_2.10.3_=E2=86=92_2.10?= =?utf-8?q?.4?=
+Date: Sat, 10 Mar 2018 14:53:57 +0000
+Message-ID: <36756.patch.0dccb8545182@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/0373079efc339259e47d35d622abcfe78e37801c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/0dccb8545182eef23f71f4202d825f2e3034be09
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.14.1 with grep in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
-- found 1.14.1 in filename of file in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
 ---
- pkgs/data/fonts/iosevka/default.nix | 4 ++--
+ pkgs/top-level/php-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index 7c1676ed8b68..ad2485dc4b8c 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -26,13 +26,13 @@ in
- let pname = if set != null then "iosevka-${set}" else "iosevka"; in
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 0e00783c61a3..c36cf6f92158 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -383,11 +383,11 @@ let
  
- let
--  version = "1.14.0";
-+  version = "1.14.1";
-   name = "${pname}-${version}";
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo ="Iosevka";
-     rev = "v${version}";
--    sha256 = "0mmdlrd9a0rhmmdqwkk6v7cdvbi23djr5kkiyv38llk11j3w0clp";
-+    sha256 = "0m6kj1zfv9w6lyykhsfqdx2a951k8qa76licqikz5spm13n22z43";
-   };
- in
+   php-cs-fixer = pkgs.stdenv.mkDerivation rec {
+     name = "php-cs-fixer-${version}";
+-    version = "2.10.3";
++    version = "2.10.4";
  
+     src = pkgs.fetchurl {
+       url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
+-      sha256 = "0ir72sns8baz825dkvffr5rx1f261phhbc6d9v0ncc4xkhr5zjnh";
++      sha256 = "00i90cbd6lkq3wssp8z2b0l2q8ahajxlrzdrqcf2jnjdhv2xms4a";
+     };
+ 
+     phases = [ "installPhase" ];
