@@ -1,36 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kore: fix build with gcc7
-Date: Sat, 10 Mar 2018 17:05:31 +0000
-Message-ID: <36763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kore: fix build with gcc7
+Date: Sat, 10 Mar 2018 17:05:32 +0000
+Message-ID: <36763.patch.41cdea68dae9@nixpkgs.nixlore.dev>
+In-Reply-To: <36763@nixpkgs.nixlore.dev>
+References: <36763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36763/commits/41cdea68dae91aeba626a532a3ebd9d3ba91d861
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build because gcc7 is more picky with warnings.
-
-/cc ZHF #36453
-/cc maintainer @johnmh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/kore/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36763
-base-commit: 5f3f4b1b9e6cd216e5e3a97c285af4ad7c0d4998
+diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
+index eac2046a233d..9049376a1f65 100644
+--- a/pkgs/development/web/kore/default.nix
++++ b/pkgs/development/web/kore/default.nix
+@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
++  # added to fix build w/gcc7
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=pointer-compare" ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
