@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kore: fix build with gcc7
-Date: Sat, 10 Mar 2018 18:16:04 +0000
-Message-ID: <36763.c372051639@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 18:16:15 +0000
+Message-ID: <36763.c372051656@nixpkgs.nixlore.dev>
 In-Reply-To: <36763@nixpkgs.nixlore.dev>
 References: <36763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36763#issuecomment-372051639
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36763#issuecomment-372051656
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about that ^ ?
+great!
