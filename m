@@ -1,17 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Add Rtree library
-Date: Sat, 10 Mar 2018 21:35:02 +0000
-Message-ID: <36760.c372069005@nixpkgs.nixlore.dev>
-In-Reply-To: <36760@nixpkgs.nixlore.dev>
-References: <36760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenPackages: deprecate Xen 4.5, security support ended
+Date: Sat, 10 Mar 2018 21:41:58 +0000
+Message-ID: <36770.c372069432@nixpkgs.nixlore.dev>
+In-Reply-To: <36770@nixpkgs.nixlore.dev>
+References: <36770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36760#issuecomment-372069005
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36770#issuecomment-372069432
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I believe this should be ready for review.
+> Any reason it is not a version-less reference to `xenPackages.xen-vanilla`?
 
-Thanks @FRidh!
+Fixed.
