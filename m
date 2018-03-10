@@ -1,27 +1,17 @@
-From: "MtP76" <MtP76@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding photoflow
-Date: Sat, 10 Mar 2018 09:56:40 +0000
-Message-ID: <35545.rc173617666@nixpkgs.nixlore.dev>
-In-Reply-To: <35545.rc170458571@nixpkgs.nixlore.dev>
-References: <35545@nixpkgs.nixlore.dev> <35545.rc170458571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Sat, 10 Mar 2018 11:38:11 +0000
+Message-ID: <35334.c372023362@nixpkgs.nixlore.dev>
+In-Reply-To: <35334@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r173617666
-X-GitHub-Login: MtP76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372023362
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +stdenv.mkDerivation {
-> +  name = "photoflow-0.2.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "aferrero2707";
-> +    repo = "PhotoFlow";
-> +    rev = "914561fcb1ca97de4814c4024d9a76e4b435c2af";
+> cannot read ‘/nix/store/j9w77q7mb7dnx31h1rnwa4kvzcnwnfq3-source/package.json’, since path ‘/nix/store/knid138m3yqmnm6b8kvlpr94z18kf7pn-source.drv’ is not valid, at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ogden/lib/trivial.nix:122:24
 
-Should there be also year in "version number"? I set package name to photoflow-unstable-2018-03-06 and amended commit message according.
+This is the same error we were seeing in yarn2nix
