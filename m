@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Sat, 10 Mar 2018 09:59:20 +0000
-Message-ID: <36739.c372018137@nixpkgs.nixlore.dev>
-In-Reply-To: <36739@nixpkgs.nixlore.dev>
-References: <36739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.memorycoin: use boost165
+Date: Sat, 10 Mar 2018 10:06:04 +0000
+Message-ID: <36740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-372018137
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36740
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'll look into those failures. Didn't see those locally.
+https://github.com/NixOS/nixpkgs/issues/36453
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36740
+base-commit: 2bc4febf80022a3b3ac92a50062123d42e62ff32
