@@ -1,29 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.litecoin: 0.14.2 -> 0.15.1
-Date: Sat, 10 Mar 2018 09:48:41 +0000
-Message-ID: <36738.c372017574@nixpkgs.nixlore.dev>
-In-Reply-To: <36738@nixpkgs.nixlore.dev>
-References: <36738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Sat, 10 Mar 2018 09:54:10 +0000
+Message-ID: <36682.c372017842@nixpkgs.nixlore.dev>
+In-Reply-To: <36682@nixpkgs.nixlore.dev>
+References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36738#issuecomment-372017574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-372017842
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36738&attempt_id=72fd21ee-5f6f-4154-92dd-2a72f8632f4e)
+>is it described somewhere, how to do these updates?
 
-Partial log (click to expand)
-```
-Package ‘util-linux-2.31.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/util-linux/default.nix:71 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+My specific updater is described in 
+pkgs/build-support/upstream-updater/update-walker.txt
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+>there doesn't seem to be many packages with updateWalker=true.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+It works only for packages where homepage/downloadPage is set and always
+contains a direct link to the latest tarball, and the version in the 
+package is specified separately. `.upstream` files for the same tool are
+more flexible.
 
-```
+>Could it be used for more packages?
+
+I think in general `updateScript` attribute has the best chance to 
+become the dominating approach. I think this is invoked via
+maintainers/scripts/update.nix
+see also 
+pkgs/tools/package-management/nix-update-source/default.nix
+and
+pkgs/os-specific/linux/tp_smapi/defailt.nix
+pkgs/os-specific/linux/tp_smapi/update.nix
+for a usage example and
+pkgs/development/libraries/safefile/default.nix
+for a hybrid approach of using my update-walker as updateScript.
