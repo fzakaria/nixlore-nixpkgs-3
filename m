@@ -1,25 +1,17 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zsdcc: init at unstable-2018-02-24
-Date: Sat, 10 Mar 2018 14:37:08 +0000
-Message-ID: <35463.rc173624046@nixpkgs.nixlore.dev>
-In-Reply-To: <35463.rc171417464@nixpkgs.nixlore.dev>
-References: <35463@nixpkgs.nixlore.dev> <35463.rc171417464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Sat, 10 Mar 2018 18:44:32 +0000
+Message-ID: <35334.c372054290@nixpkgs.nixlore.dev>
+In-Reply-To: <35334@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35463#discussion_r173624046
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372054290
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sdcc/zsdcc.nix b/pkgs/development/compilers/sdcc/zsdcc.nix
-> @@ -0,0 +1,48 @@
-> +{ stdenv, sdcc, fetchFromGitHub, ... }:
-> +# https://www.z88dk.org/wiki/doku.php?id=temp:front#sdcc1
-> +# https://github.com/z88dk/z88dk/blob/master/src/zsdcc/readme.md
-> +
-> +sdcc.overrideAttrs (oldAttrs: rec {
-> +  version = "2018-02-24";
-> +  name = "zsdcc-unstable-${version}"; # ${oldAttrs.version}
+> ... That yarn.lock file is huge (4k+ lines). Can it be fetched instead or something (without causing IFD problems)?
 
-there is no release of zsdcc, and it's not target end users, but users of z88dk that wants to work with new clibs.
+Sounds like "without causing IFD problems" is indeed not possible, yes? Still 4K is heavy, not sure how important this is to everyone.  It certainly would be a problem if we had many such files...
