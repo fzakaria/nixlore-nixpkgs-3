@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: 2.6 -> 2.7
-Date: Sat, 10 Mar 2018 03:25:43 +0000
-Message-ID: <36721.c371998897@nixpkgs.nixlore.dev>
-In-Reply-To: <36721@nixpkgs.nixlore.dev>
-References: <36721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvkbd: 3.8 -> 3.9
+Date: Sat, 10 Mar 2018 03:26:32 +0000
+Message-ID: <36725.c371998944@nixpkgs.nixlore.dev>
+In-Reply-To: <36725@nixpkgs.nixlore.dev>
+References: <36725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36721#issuecomment-371998897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36725#issuecomment-371998944
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36721&attempt_id=b26df7fe-216d-49b7-8dd5-1a872e3a58f4)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36725&attempt_id=28b446cb-d7b2-4420-a3d2-b4e0d17e96b4)
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7/bin/x265
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7
-shrinking /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7/bin/x265
-shrinking /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7/lib/libx265.so.151
-strip is /nix/store/y2z2g4n8dsv0isjq36cjn9ldp8h9z3gs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7/lib  /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7/bin 
-patching script interpreter paths in /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7
-checking for references to /tmp/nix-build-x265-2.7.drv-0 in /nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7...
-/nix/store/9a79lv22la6mhsrk4q2f9c1mblf2dp5c-x265-2.7
+Package ‘xvkbd-3.9’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/X11/xvkbd/default.nix:19 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
