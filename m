@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.dogecoin: use boost165
-Date: Sat, 10 Mar 2018 02:04:55 +0000
-Message-ID: <36718.c371993817@nixpkgs.nixlore.dev>
-In-Reply-To: <36718@nixpkgs.nixlore.dev>
-References: <36718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxSVG: 1.5.11 -> 1.5.13
+Date: Sat, 10 Mar 2018 02:10:30 +0000
+Message-ID: <36720.c371994181@nixpkgs.nixlore.dev>
+In-Reply-To: <36720@nixpkgs.nixlore.dev>
+References: <36720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36718#issuecomment-371993817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36720#issuecomment-371994181
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36718&attempt_id=0c867f72-4774-4509-95fd-c5b68c4727ac)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36720&attempt_id=897a84ea-709e-449c-bab5-e1964cebc0d1)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/bin/dogecoin-cli
-shrinking /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/bin/test_dogecoin-qt
-shrinking /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/bin/dogecoin-tx
-shrinking /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/bin/dogecoin-qt
-shrinking /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/lib/libbitcoinconsensus.so.0.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/lib  /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0/bin 
-patching script interpreter paths in /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0
-checking for references to /tmp/nix-build-dogecoin-1.10.0.drv-0 in /nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0...
-/nix/store/cwad4wqzvyxc9fqsn2dynn3q9zxgdaka-dogecoin-1.10.0
+Package ‘wxSVG-1.5.13’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/wxSVG/default.nix:24 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
