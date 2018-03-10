@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcgiwrap: Fix build
-Date: Sat, 10 Mar 2018 17:57:04 +0000
-Message-ID: <36765.c372049845@nixpkgs.nixlore.dev>
-In-Reply-To: <36765@nixpkgs.nixlore.dev>
-References: <36765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded-7: init at 7-2017-q4
+Date: Sat, 10 Mar 2018 17:57:19 +0000
+Message-ID: <36767.c372049870@nixpkgs.nixlore.dev>
+In-Reply-To: <36767@nixpkgs.nixlore.dev>
+References: <36767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36765#issuecomment-372049845
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36767#issuecomment-372049870
+X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fcgiwrap
+Added for #36758
