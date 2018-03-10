@@ -1,33 +1,73 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pychart: move to own file
-Date: Sat, 10 Mar 2018 07:44:12 +0000
-Message-ID: <36732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pychart: move to own file
+Date: Sat, 10 Mar 2018 07:44:13 +0000
+Message-ID: <36732.patch.f1795e395757@nixpkgs.nixlore.dev>
+In-Reply-To: <36732@nixpkgs.nixlore.dev>
+References: <36732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36732/commits/f1795e39575752f36df2115f1cdfc4d0b1b0eb8a
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also update website and download of source.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pychart/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +---------------
+ 2 files changed, 20 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pychart/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36732
-base-commit: f8926fbcc9e67ac5abc2a404db4c70acc05bea72
+diff --git a/pkgs/development/python-modules/pychart/default.nix b/pkgs/development/python-modules/pychart/default.nix
+new file mode 100644
+index 000000000000..259c87347d72
+--- /dev/null
++++ b/pkgs/development/python-modules/pychart/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy27 }:
++
++buildPythonPackage rec {
++  pname = "pychart";
++  version = "1.39";
++
++  disabled = ! isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "882650928776a7ca72e67054a9e0ac98f78645f279c0cfb5910db28f03f07c2e";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Library for creating high quality encapsulated Postscript, PDF, PNG, or SVG charts";
++    homepage = https://pypi.python.org/pypi/PyChart;
++    license = licenses.gpl2;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa7417663159..987400807a5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19671,21 +19671,7 @@ EOF
+     };
+   };
+ 
+-  pychart = buildPythonPackage rec {
+-    name = "pychart-1.39";
+-    disabled = ! isPy27;
+-
+-    src = pkgs.fetchurl {
+-      url = "http://download.gna.org/pychart/PyChart-1.39.tar.gz";
+-      sha256 = "882650928776a7ca72e67054a9e0ac98f78645f279c0cfb5910db28f03f07c2e";
+-    };
+-
+-    meta = {
+-      description = "Library for creating high quality encapsulated Postscript, PDF, PNG, or SVG charts";
+-      homepage = http://home.gna.org/pychart/;
+-      license = licenses.gpl2;
+-    };
+-  };
++  pychart = callPackage ../development/python-modules/pychart {};
+ 
+   parsimonious = buildPythonPackage rec {
+     version = "0.7.0";
