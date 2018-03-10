@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Sat, 10 Mar 2018 10:38:09 +0000
-Message-ID: <36320.c372020201@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 10:38:55 +0000
+Message-ID: <36320.c372020241@nixpkgs.nixlore.dev>
 In-Reply-To: <36320@nixpkgs.nixlore.dev>
 References: <36320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-372020201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-372020241
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36320&attempt_id=ec5724f2-71d2-4e10-9629-1948d8edada7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36320&attempt_id=3f0f5631-9f75-41e1-b4ca-89625d615eeb)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824
-shrinking /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824/lib/libgsettings-qt.so.1.0.0
-shrinking /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824/lib/qt-5.10/qml/GSettings.1.0/libGSettingsQmlPlugin.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824/lib
-patching script interpreter paths in /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824
-checking for references to /build in /nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/55f3rmpg9anilbvmdsnq7k4x97xp67sc-gsettings-qt-0.1.20170824
+export LD_PRELOAD=../src/libgsettings-qt.1.dylib; qmlplugindump -notrelocatable GSettings 1.0 .. > //nix/store/5dqx2cd2j0in116bw74s2npc3r5z7f5j-gsettings-qt-0.1.20170824/lib/qt-5.10/qml/GSettings.1.0/plugins.qmltypes
+QQmlComponent: Component is not ready
+file:///private/tmp/nix-build-gsettings-qt-0.1.20170824.drv-0/bzr-export/typelist.qml:3:1: plugin cannot be loaded for module "GSettings": Cannot load library /private/tmp/nix-build-gsettings-qt-0.1.20170824.drv-0/bzr-export/GSettings/libGSettingsQmlPlugin.dylib: (dlopen(/private/tmp/nix-build-gsettings-qt-0.1.20170824.drv-0/bzr-export/GSettings/libGSettingsQmlPlugin.dylib, 133): Library not loaded: libgsettings-qt.1.dylib
+  Referenced from: /private/tmp/nix-build-gsettings-qt-0.1.20170824.drv-0/bzr-export/GSettings/libGSettingsQmlPlugin.dylib
+  Reason: image not found)
+make[1]: *** [Makefile.gsettings-qt:605: install_qmltypes] Error 3
+make[1]: Leaving directory '/private/tmp/nix-build-gsettings-qt-0.1.20170824.drv-0/bzr-export/GSettings'
+make: *** [Makefile:115: sub-GSettings-gsettings-qt-pro-install_subtargets-ordered] Error 2
+builder for '/nix/store/cfbzlwz3xfgprn3inrqplsn9x7qw79s3-gsettings-qt-0.1.20170824.drv' failed with exit code 2
+error: build of '/nix/store/cfbzlwz3xfgprn3inrqplsn9x7qw79s3-gsettings-qt-0.1.20170824.drv' failed
 ```
