@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfortran fails to build
-Date: Sat, 10 Mar 2018 17:55:05 +0000
-Message-ID: <36754.c372049653@nixpkgs.nixlore.dev>
-In-Reply-To: <36754@nixpkgs.nixlore.dev>
-References: <36754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Sat, 10 Mar 2018 17:55:44 +0000
+Message-ID: <36682.c372049714@nixpkgs.nixlore.dev>
+In-Reply-To: <36682@nixpkgs.nixlore.dev>
+References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36754#issuecomment-372049653
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-372049714
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Ah, I see, not yet)
+thanks for the informative reply
