@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] jshon: 20140712 -> 20160111.2
-Date: Sat, 10 Mar 2018 14:53:58 +0000
-Message-ID: <36756.patch.b402f4fc59ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] libinput-gestures: 2.32 -> 2.33
+Date: Sat, 10 Mar 2018 14:53:59 +0000
+Message-ID: <36756.patch.4b6498afc2b4@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/b402f4fc59baaab4c55de49ca5d9d2aea9b3a8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/4b6498afc2b47237eb7cff21a08688e6f1b47ad1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +15,31 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were done:
 
 - built on NixOS
-- ran `/nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2/bin/jshon help` got 0 exit code
-- found 20160111.2 in filename of file in /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 2.33 with grep in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
+- found 2.33 in filename of file in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
 ---
- pkgs/development/tools/parsing/jshon/default.nix | 4 ++--
+ pkgs/tools/inputmethods/libinput-gestures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/jshon/default.nix b/pkgs/development/tools/parsing/jshon/default.nix
-index 5406b4e9a0e5..359daad2d517 100644
---- a/pkgs/development/tools/parsing/jshon/default.nix
-+++ b/pkgs/development/tools/parsing/jshon/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, jansson }:
- 
+diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+index e58cabc6791a..31a7098e08d6 100644
+--- a/pkgs/tools/inputmethods/libinput-gestures/default.nix
++++ b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+@@ -5,14 +5,14 @@
+ }:
  stdenv.mkDerivation rec {
--  name = "jshon-20140712";
-+  name = "jshon-20160111.2";
- 
-   rev = "a61d7f2f85f4627bc3facdf951746f0fd62334b7";
--  sha256 = "b0365e58553b9613a5636545c5bfd4ad05ab5024f192e1cb1d1824bae4e1a380";
-+  sha256 = "1053w7jbl90q3p5y34pi4i8an1ddsjzwaib5cfji75ivamc5wdmh";
+   pname = "libinput-gestures";
+-  version = "2.32";
++  version = "2.33";
+   name = "${pname}-${version}";
  
    src = fetchFromGitHub {
-     inherit rev sha256;
+     owner = "bulletmark";
+     repo = "libinput-gestures";
+     rev = version;
+-    sha256 = "1by6sabx0s8sd9w5675gc26q7yccxnxxsjg4dqlb6nbs0vcg81s7";
++    sha256 = "0a4zq880da1rn0mxn1sq4cp6zkw4bfslr0vjczkbj4immjrj422j";
+   };
+   patches = [
+     ./0001-hardcode-name.patch
