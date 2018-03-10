@@ -1,27 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.regex: fix darwin build
-Date: Sat, 10 Mar 2018 10:54:33 +0000
-Message-ID: <36742.rc173619059@nixpkgs.nixlore.dev>
-In-Reply-To: <36742.patch.d289736defcd@nixpkgs.nixlore.dev>
-References: <36742@nixpkgs.nixlore.dev> <36742.patch.d289736defcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
+Date: Sat, 10 Mar 2018 10:55:43 +0000
+Message-ID: <36739.rc173619081@nixpkgs.nixlore.dev>
+In-Reply-To: <36739.patch.6a7ac9f0a418@nixpkgs.nixlore.dev>
+References: <36739@nixpkgs.nixlore.dev> <36739.patch.6a7ac9f0a418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36742#discussion_r173619059
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#discussion_r173619081
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-> @@ -13,11 +13,16 @@ buildPythonPackage rec {
-> [...]
-> +  '';
-> +
->    meta = {
->      description = "Alternative regular expression module, to replace re";
->      homepage = https://bitbucket.org/mrabarnett/mrab-regex;
->      license = lib.licenses.psfl;
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.unix;
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -292,7 +292,10 @@ in rec {
+>    tests.kernel-copperhead = callTest tests/kernel-copperhead.nix {};
+>    tests.kernel-latest = callTest tests/kernel-latest.nix {};
+>    tests.kernel-lts = callTest tests/kernel-lts.nix {};
+> -  tests.kubernetes = hydraJob (import tests/kubernetes/default.nix { system = "x86_64-linux"; });
+> +  tests.kubernetes.dns = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/dns.nix {};
+> +  ## kubernetes.e2e should eventually replace kubernetes.rbac when it works
+> +  #tests.kubernetes.e2e = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/e2e.nix {};
+> +  tests.kubernetes.rbac = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/rbac.nix {};
 
-this attribute can be dropped
+Let's remove some abstractions for our own sanity.
