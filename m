@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Sat, 10 Mar 2018 10:31:05 +0000
-Message-ID: <36739.c372019822@nixpkgs.nixlore.dev>
-In-Reply-To: <36739@nixpkgs.nixlore.dev>
-References: <36739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.regex: fix darwin build
+Date: Sat, 10 Mar 2018 10:41:06 +0000
+Message-ID: <36742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-372019822
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36742
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36739&attempt_id=a6f060be-bb8d-4c05-8831-4c545d2dbe62)
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
+The package works fine on darwin. We run some tests to prove this.
 
-Partial log (click to expand)
-```
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/i1lrdlbs1rxz0yj17mz89dk9p8g3xs1p-kubernetes-1.9.1-man
-checking for references to /tmp/nix-build-kubernetes-1.9.1.drv-0 in /nix/store/i1lrdlbs1rxz0yj17mz89dk9p8g3xs1p-kubernetes-1.9.1-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/15ppabqh38ans9q5m7w98h8ph4i02sjc-kubernetes-1.9.1-pause
-shrinking /nix/store/15ppabqh38ans9q5m7w98h8ph4i02sjc-kubernetes-1.9.1-pause/bin/pause
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/15ppabqh38ans9q5m7w98h8ph4i02sjc-kubernetes-1.9.1-pause/bin 
-patching script interpreter paths in /nix/store/15ppabqh38ans9q5m7w98h8ph4i02sjc-kubernetes-1.9.1-pause
-checking for references to /tmp/nix-build-kubernetes-1.9.1.drv-0 in /nix/store/15ppabqh38ans9q5m7w98h8ph4i02sjc-kubernetes-1.9.1-pause...
-/nix/store/sd8p0qzddcj199cb1nvqh6dsx7cjzysb-kubernetes-1.9.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36742
+base-commit: d44221d76819974c7518984b03379797cca5603d
