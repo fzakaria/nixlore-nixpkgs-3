@@ -1,34 +1,36 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resilio: Adjust option description to 3d17573
-Date: Sun, 11 Mar 2018 00:22:17 +0000
-Message-ID: <36783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resilio: Adjust option description to 3d17573
+Date: Sun, 11 Mar 2018 00:22:18 +0000
+Message-ID: <36783.patch.86ca61794812@nixpkgs.nixlore.dev>
+In-Reply-To: <36783@nixpkgs.nixlore.dev>
+References: <36783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36783/commits/86ca617948127236dfb38f6459a6e4926d11dee5
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adjusts resilio's enable option's description to reflect the change in https://github.com/NixOS/nixpkgs/commit/3d17573cd41587311d21d38b39d508b6234e39ef intruduced by @Mic92 here: https://github.com/NixOS/nixpkgs/pull/26303#issuecomment-305900094
-
-Found by `alex_` on IRC
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/resilio.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36783
-base-commit: 8332b7aef91fc390c2a82deacc857044f29a6935
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index d1c4101f80bd..2956a5ecbc04 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -50,12 +50,7 @@ in
+         description = ''
+           If enabled, start the Resilio Sync daemon. Once enabled, you can
+           interact with the service through the Web UI, or configure it in your
+-          NixOS configuration. Enabling the <literal>resilio</literal> service
+-          also installs a systemd user unit which can be used to start
+-          user-specific copies of the daemon. Once installed, you can use
+-          <literal>systemctl --user start resilio</literal> as your user to start
+-          the daemon using the configuration file located at
+-          <literal>$HOME/.config/resilio-sync/config.json</literal>.
++          NixOS configuration.
+         '';
+       };
+ 
