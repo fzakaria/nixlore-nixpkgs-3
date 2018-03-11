@@ -1,33 +1,35 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: init at 3.0.3
-Date: Sat, 10 Mar 2018 23:29:25 +0000
-Message-ID: <34361.rc173638292@nixpkgs.nixlore.dev>
-In-Reply-To: <34361.rc164323793@nixpkgs.nixlore.dev>
-References: <34361@nixpkgs.nixlore.dev> <34361.rc164323793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
+Date: Sun, 11 Mar 2018 13:48:51 +0000
+Message-ID: <34519.c372116976@nixpkgs.nixlore.dev>
+In-Reply-To: <34519@nixpkgs.nixlore.dev>
+References: <34519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34361#discussion_r173638292
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519#issuecomment-372116976
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/doitlive/default.nix b/pkgs/development/python-modules/doitlive/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "19i16ca835rb3gal1sxyvpyilj9a80n6nikf0smlzmxck38x86fj";
-> +  };
-> +
-> +  propagatedBuildInputs = [ click ];
-> +
-> +  checkInputs = [ ipython ];
+With the change suggested by @Mic92 this fails still:
 
-I tried, basically using
+
 ```
-checkInputs = with python3Packages; [ pkgs.git ipython pytest ];
-LC_ALL="en_US.UTF-8";
-checkPhase = "pytest";
+FAIL: subprojects/libnkutils/tests/gtk-settings
+===============================================
+
+/nkutils/gtk-settings/4.0/boolean: **
+ERROR:subprojects/libnkutils/tests/gtk-settings.c:100:_nk_gtk_settings_tests_func: 'ret' should be TRUE
+FAIL
+/nkutils/gtk-settings/4.0/uint64: **
+ERROR:subprojects/libnkutils/tests/gtk-settings.c:112:_nk_gtk_settings_tests_func: 'ret' should be TRUE
+**
+ERROR:subprojects/libnkutils/tests/gtk-settings.c:113:_nk_gtk_settings_tests_func: assertion failed (value == data->value.int64): (3530962845198832513 == 300)
+FAIL
+/nkutils/gtk-settings/4.0/string: **
+ERROR:subprojects/libnkutils/tests/gtk-settings.c:121:_nk_gtk_settings_tests_func: 'ret' should be TRUE
+FAIL subprojects/libnkutils/tests/gtk-settings.test (exit status: 139)
 ```
-Still something like 20 tests were failing due to issues with ipython. Unfortunately could not get it to work. How important is the check phase for python packages?
+
+Homepage updated, though.
