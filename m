@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush: fix build
-Date: Sun, 11 Mar 2018 19:07:51 +0000
-Message-ID: <36822.c372140328@nixpkgs.nixlore.dev>
-In-Reply-To: <36822@nixpkgs.nixlore.dev>
-References: <36822@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch fails with error: Nix daemon out of memory
+Date: Sun, 11 Mar 2018 19:19:10 +0000
+Message-ID: <36799.c372141223@nixpkgs.nixlore.dev>
+In-Reply-To: <36799@nixpkgs.nixlore.dev>
+References: <36799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36822#issuecomment-372140328
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36799#issuecomment-372141223
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36822&attempt_id=bc5ef5e0-c5b2-464f-8b9a-0bf483200ba9)
-
-Attempted: rush
-
-Partial log (click to expand)
-```
-shrinking /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/sbin/rush
-shrinking /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/bin/rushwho
-shrinking /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/bin/rushlast
-gzipping man pages under /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/bin  /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/sbin
-patching script interpreter paths in /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8
-checking for references to /build in /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8...
-moving /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/sbin/* to /nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8/bin
-/nix/store/4jlkh0dvcm4bbihkwz3sa4k2qr3bpbjn-rush-1.8
-```
+Adding swap helped. Created 4GiB file and used it as swap. What I saw is that nix-daemon usually want reasonable amount of ram, but I saw one spike that required 1.4GiB - with my free ram ~1.0GiB that probably caused the error.
+The thing is that previous year I had the same amount of RAM and I have never seen this out of memory error. Something has change in few last days?
+Feel free to close this issue...
