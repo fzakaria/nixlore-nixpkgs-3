@@ -1,19 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: fix darwin build
-Date: Sun, 11 Mar 2018 14:46:57 +0000
-Message-ID: <36699.c372120848@nixpkgs.nixlore.dev>
-In-Reply-To: <36699@nixpkgs.nixlore.dev>
-References: <36699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] ghc841: semi-automated updates
+Date: Sun, 11 Mar 2018 14:49:00 +0000
+Message-ID: <36781.r102884608@nixpkgs.nixlore.dev>
+In-Reply-To: <36781@nixpkgs.nixlore.dev>
+References: <36781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36699#issuecomment-372120848
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36781#pullrequestreview-102884608
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Daiderd Jordan <notifications@github.com> writes:
+Changes requested.
 
-> @grahamc The darwin evaluation should have succeeded.
-
-fixed, thanks
+There are merge conflicts with current master, I'm afraid.
