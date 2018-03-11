@@ -1,35 +1,32 @@
-From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] ghc841: github needs a jailbreak
-Date: Sat, 10 Mar 2018 23:58:13 +0000
-Message-ID: <36781.patch.86b554a589c6@nixpkgs.nixlore.dev>
-In-Reply-To: <36781@nixpkgs.nixlore.dev>
-References: <36781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: add 2.1.0
+Date: Sun, 11 Mar 2018 00:12:07 +0000
+Message-ID: <36782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36781/commits/86b554a589c6b3c8e25323cd143c0ca1a4314a81
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36782
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-ghc-8.4.x.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Make Prometheus 2 available as well.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index c5a1a71e45e3..db531f4795d1 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -648,6 +648,12 @@ self: super: {
-     ];
-   });
- 
-+  github = overrideCabal super.github (drv: {
-+    ## Setup: Encountered missing dependencies:
-+    ## base >=4.7 && <4.11
-+    jailbreak       = true;
-+  });
-+
-   haddock-library_1_5_0_1 = overrideCabal super.haddock-library_1_5_0_1 (drv: {
-     ## Setup: Encountered missing dependencies:
-     ## QuickCheck ==2.11.*
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36782
+base-commit: 8332b7aef91fc390c2a82deacc857044f29a6935
