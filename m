@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenPackages: deprecate Xen 4.5 on 18.03, security support ended
-Date: Sun, 11 Mar 2018 14:14:52 +0000
-Message-ID: <36794.merged.1520777692@nixpkgs.nixlore.dev>
-In-Reply-To: <36794@nixpkgs.nixlore.dev>
-References: <36794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notary: 0.5.1 -> 0.6.0
+Date: Sun, 11 Mar 2018 14:18:20 +0000
+Message-ID: <36804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36794
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36804
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as b6bd99869de3b0cf7a3109855295ea741c2ab897.
+###### Motivation for this change
+
+Update `notary` to latest release. It's also now completely migrated to `github.com/theupdateframework/notary`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36804
+base-commit: 4443c5f740a9f5eae9a85ab29f2f8fa08933ce3b
