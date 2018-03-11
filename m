@@ -1,31 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libtar, languagemachines: fix darwin build
-Date: Sun, 11 Mar 2018 13:48:59 +0000
-Message-ID: <36789.c372116995@nixpkgs.nixlore.dev>
+Date: Sun, 11 Mar 2018 13:49:06 +0000
+Message-ID: <36789.c372117003@nixpkgs.nixlore.dev>
 In-Reply-To: <36789@nixpkgs.nixlore.dev>
 References: <36789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36789#issuecomment-372116995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36789#issuecomment-372117003
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36789&attempt_id=fa10193b-caf4-4f2b-a83f-0d88ad79172f)
-
-Attempted: libtar, frog, languageMachines
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36789&attempt_id=e78dfd51-491d-4004-ade2-8ae2c1113d44)
 
 Partial log (click to expand)
 ```
-/nix/store/am4rn81i4ll3kpvi6xhxkcpzbv6zf3s5-frog
-/nix/store/kp5shbzynaxjqrdhyx06knv5lkhg592q-frogdata
-/nix/store/p3lxcq0jb25libm5lbixda79gplslj9x-libfolia
-/nix/store/0bhrlkyi9zpqi17288fzl2bmbnkq2wkl-mbt
-/nix/store/avrw5prazv11ismclxh3yky3986hnqld-frog-test
-/nix/store/sils16cmnlmal53fb9arryf7bp6s83wv-ticcutils
-/nix/store/4y58yg5l1z4amxw5w3j6fd49h06nrmak-timbl
-/nix/store/qs9l305z0f8knky87dnrbddqlbyb2gnv-timblserver
-/nix/store/j9a81nsi1ycl8m0skxc6rq67cvyx4018-ucto
-/nix/store/n431virlr4cpwdjznq04w33kfhnljvr0-uctodata
+/nix/store/jm6a6fwfixwlzv412jvv3pa2d1xfcwhc-frog
+/nix/store/ll5w2rc6jgm064xbm0brwi8hlxpcyq3z-frogdata
+/nix/store/rkzkgmxry1px1fnwixf4x9zgkr7292jb-libfolia
+/nix/store/mjgg9sylnyswxp2743svfv01rzcfs195-mbt
+/nix/store/nayghkyyibm45z085ifhf1vg97qg7kr5-frog-test
+/nix/store/fzly19l3mfn4xhna14hl3bfma96b0hwx-ticcutils
+/nix/store/pb5x8jy9xny70ckp8s1n90fas635mild-timbl
+/nix/store/2bm5gww0vv0bil6srlb8gnxx4pl2nxjm-timblserver
+/nix/store/00zliszc2wqv19bnjwqn6nq4xwv0qivj-ucto
+/nix/store/1yklmj7a3kzs0d7n0iwf1xl427gjk2my-uctodata
 ```
