@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: remove deprecated and broken asm symlink fixups
-Date: Sun, 11 Mar 2018 15:05:51 +0000
-Message-ID: <36366.merged.1520780751@nixpkgs.nixlore.dev>
-In-Reply-To: <36366@nixpkgs.nixlore.dev>
-References: <36366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add sundials
+Date: Sun, 11 Mar 2018 15:45:26 +0000
+Message-ID: <36526.rc173659205@nixpkgs.nixlore.dev>
+In-Reply-To: <36526.patch.46f9e1063618@nixpkgs.nixlore.dev>
+References: <36526@nixpkgs.nixlore.dev> <36526.patch.46f9e1063618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36366
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36526#discussion_r173659205
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0e0143058e8f8f276711f2a1ac215e8472b43777.
+> diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  buildInputs = [ cmake python ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Suite of nonlinear differential/algebraic equation solvers";
+> +    homepage    = https://computation.llnl.gov/casc/sundials/main.html;
+> +    platforms   = platforms.all;
+> +    maintainers = [ idontgetoutmuch ];
+> +    licencse    = { url = https://computation.llnl.gov/projects/sundials/license; };
+
+Typo here: `licencse` -> `license`. Also that looks like a three-clause BSD license and thus can be referenced by `licenses.bsd3`.
