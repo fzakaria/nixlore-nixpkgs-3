@@ -1,45 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssr: fix build
-Date: Sun, 11 Mar 2018 22:09:33 +0000
-Message-ID: <36830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssr: fix build
+Date: Sun, 11 Mar 2018 22:09:34 +0000
+Message-ID: <36830.patch.7ba5a94e359b@nixpkgs.nixlore.dev>
+In-Reply-To: <36830@nixpkgs.nixlore.dev>
+References: <36830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36830/commits/7ba5a94e359ba96f89eb5687d44ca208dbf0f0a8
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-ZHF https://github.com/NixOS/nixpkgs/issues/36453
-This fixes building ssr.
-ssr uses the deprecated `get_generic_category()` from boost_system in ./configure
+ssr uses the deprecated get_generic_category() in ./configure
 pass the flag enabling that to boost
-
-cc @FRidh, maintainer
-
-###### Things done
-
-I tried to run the main executable, but I get
-```
-Cannot connect to server socket err = No such file or directory
-Cannot connect to server request channel
-```
-I guess that it means that I don't use jack. I didn't try anything further.
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/soundscape-renderer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36830
-base-commit: 3cfbc9e61d243fbfb7e45ad485720fad8bbc6c62
+diff --git a/pkgs/applications/audio/soundscape-renderer/default.nix b/pkgs/applications/audio/soundscape-renderer/default.nix
+index 44c3bd70d3dc..b38c629fa824 100644
+--- a/pkgs/applications/audio/soundscape-renderer/default.nix
++++ b/pkgs/applications/audio/soundscape-renderer/default.nix
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+ 
+   # Without it doesn't find all of the boost libraries.
+   BOOST_LIB_DIR="${boost}/lib";
++  # uses the deprecated get_generic_category() in boost_system
++  NIX_CFLAGS_COMPILE="-DBOOST_SYSTEM_ENABLE_DEPRECATED=1";
+ 
+   LC_ALL = "en_US.UTF-8";
+ 
