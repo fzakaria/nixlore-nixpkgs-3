@@ -1,24 +1,15 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spacefm: repeat message "mime-type application/octet-stream has no description (comment)"
-Date: Sun, 11 Mar 2018 11:58:39 +0000
-Message-ID: <31797.c372109805@nixpkgs.nixlore.dev>
-In-Reply-To: <31797@nixpkgs.nixlore.dev>
-References: <31797@nixpkgs.nixlore.dev>
+Subject: Re: Rustc will not be able to discover gfortran libraries
+Date: Sun, 11 Mar 2018 20:56:08 +0000
+Message-ID: <31874.c372148373@nixpkgs.nixlore.dev>
+In-Reply-To: <31874@nixpkgs.nixlore.dev>
+References: <31874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31797#issuecomment-372109805
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31874#issuecomment-372148373
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the issue is that SpaceFM needs some entries in `XDG_DATA_DIRS` to be set.
-I'm using lightdm+i3, which both do not add many paths to `XDG_DATA_DIRS` by default (it looks like `/run/opengl-driver/share:/etc/per-user-pkgs/nion/share:/home/nion/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share`).
-When I switch to using gnome, there are a bunch of other directories exported and SpaceFM works fine.
-
-Also, when I open a nix-shell based on the SpaceFM default.nix, I have these additional directories exported:
-```
-/run/opengl-driver/share:/etc/per-user-pkgs/nion/share:/home/nion/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/nix/store/bqgnalx5dxq4flaiw8dxaj6xnzv269f0-gtk+3-3.22.21-dev/share:/nix/store/8kj9cjm133wvj6db1jhdbf1c3amgmw46-expat-2.2.4-dev/share:/nix/store/0h1myzfdpl0c4wk2ri02imr588bhl1x3-expat-2.2.4/share:/nix/store/00wprg4rdsay4a73snv4qkjnhx7ls48l-glib-2.52.3-dev/share:/nix/store/dl66jvc19im9lqslzqszsp2gif2y0y8i-zlib-1.2.11/share:/nix/store/vmyh7mpa2nw3d2fs1lmj523z897gcj6i-glib-2.52.3/share:/nix/store/z7vj2hha5ikgcmf36y0vp65vqw6j4j82-libXau-1.0.8/share:/nix/store/q8b9knps1yhrf990dfyidg8chr9d4rbb-freetype-2.7.1-dev/share:/nix/store/6gj02qh9vygs3z7inzyjbyi3jwx6ir4h-freetype-2.7.1/share:/nix/store/mjsavjsx0i9kyk7n7cz3zdjnq7r8ayw4-renderproto-0.11.1/share:/nix/store/1yd9g0wl9qgf2iysxizwxn7k936jv439-libX11-1.6.5/share:/nix/store/fji358vlpydqh4hff31675jy4nm2y2jv-damageproto-1.2.1/share:/nix/store/nvg8r74fy2smawhnxarmrkzlaqhk5zvb-fixesproto-5.0/share:/nix/store/vpfdh63rmra0b0s2k2wdyv7gcnj16a8n-libXfixes-5.0.2/share:/nix/store/cnkaxmilx6kyff99n6fpz8gdzd4i7s5w-libXxf86vm-1.1.4/share:/nix/store/7zgz3gw1f2r9kbhxfm25rklg52f17q1m-libdrm-2.4.83/share:/nix/store/3skqraa5milvbxq0k9l8njxy7nsg432c-pango-1.40.12-dev/share:/nix/store/miqp8x6p8j7jqj67yfhi8njn6lqjvjin-graphite2-1.3.6/share:/nix/store/1hbb2jncnazab64lffrz0w5jz85lz838-libXft-2.3.2/share:/nix/store/s10kaf8j5db7mg2nx53ykdzds7iddv76-pango-1.40.12-bin/share:/nix/store/bdx8vvrvyqyddd1hfq7rk45r2grq5rfm-gdk-pixbuf-2.36.7-dev/share:/nix/store/y4p3gg22jjr223r2r681nmfdfvj245lk-xz-5.2.3/share:/nix/store/gjh2sf2ad8hfnzmgclaw8aw4qnninqn7-jasper-2.0.13/share:/nix/store/1d4gpfxbi7hils2c0yl1jwm6b6d46q5g-gdk-pixbuf-2.36.7/share:/nix/store/harm05m7gj2l8din7nhz2ajx7x5zjm5r-atk-2.22.0-dev/share:/nix/store/fz36jy5zr643fdm1zpkd2cyzpwb92ggv-gobject-introspection-1.52.1-dev/share:/nix/store/fsnsk1lyih46n17jyn2pph9xdhblbn3w-gobject-introspection-1.52.1/share:/nix/store/bkyqswzqsmgzszsidj6srhm9yizdg0x1-atk-2.22.0/share:/nix/store/5x8lx5ky716gjyqfiv0kb2wmga4ivvcn-gsettings-desktop-schemas-3.24.0/share:/nix/store/siaaxfcr41zcdiyr085g3v6i8x509p8q-randrproto-1.5.0/share:/nix/store/pfilc1fhlvb16v1v4r1avg3jjb30b0hn-libXrandr-1.5.1/share:/nix/store/8lq76jai1kx83l7z86p3fqrjwlj3df53-compositeproto-0.4.2/share:/nix/store/77xbbhvl8wwx577qs57ylys92hv9bcrp-libXcomposite-0.4.4/share:/nix/store/2zwb9d4bsd2jb5ljdspmgxj8b77i89k5-libXcursor-1.1.15/share:/nix/store/j817m0wbgdimvzi8chkswzfa706y32sr-wayland-1.12.0/share:/nix/store/6qahk8j5l5y7xfjshghggl7zcsclz1pg-wayland-protocols-1.10/share:/nix/store/s95d6v1ibw592n95lgsw3fxm6fi29sy5-libXinerama-1.1.3/share:/nix/store/1rl7yxi1yw62dljvr6pbsh213wnq642d-cups-2.2.2-lib/share:/nix/store/jazmkcy3mg9c7w3iyyrka6lwwkg8lcq8-cups-2.2.2/share:/nix/store/n2y80ak7w37pc6fp32bxa38h7k1p23sh-gtk+3-3.22.21/share:/nix/store/76l0vlkr0m18680gcbhi5gmxy370wbp8-systemd-234-dev/share:/nix/store/ayhhalil9km4dsisfakybjqxdlnnbbi7-systemd-234-lib/share:/nix/store/4lczhf3yxjrgankyky6ydiq7wvwsaax6-systemd-234/share:/nix/store/qldxvbqr7qw1qv9fm7h70yabjq7b57g5-desktop-file-utils-0.22/share:/nix/store/8rzwdfcwvpxpkh16525zw4zi9q53hs6s-shared-mime-info-1.8/share:/nix/store/81lp9vwkyfpnfp74pm7mk52ib99gi2s8-intltool-0.51.0/share:/nix/store/l8r5pnsv5nxzi0x5qrsqvngr8kk36qpi-gettext-0.19.8/share:/nix/store/hqing82mi40rvfxp6c1q8ghc89z8630z-pkg-config-0.29.2/share:/nix/store/5hhv19dnzv425h75m2gzpk8ls0ajmjkj-librsvg-2.40.18/share:/nix/store/3n3ysb6ksg7sqql61mhj41576v4pgdin-ffmpegthumbnailer-2.2.0/share:/nix/store/9yzawyil1hnmxms60z84jmj35qw6c868-lsof-4.89/share:/nix/store/9p9vcwkf06fqcg5fkynrxf4cpzimdxp1-udisks-1.0.5/share:/nix/store/48rw1wqh28whw8xdnnfsk2153vspjgsf-patchelf-0.9/share:/nix/store/jh856w2kbmszb3vn0gq2clc2rs197fll-paxctl-0.9/share
-```
-When I simply export those in my default shell and then run SpaceFM, it does not crash anymore and does not print the endless warning messages.
-So it seems the fix would be to export some of those directories for the installed SpaceFM as well.
+Is this the reason because ``gfortran`` is wrapped? would ``gfortran.cc`` fixed this?
