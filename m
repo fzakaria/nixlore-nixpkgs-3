@@ -1,32 +1,43 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stupidterm: 2017-03-15 -> 2018-03-10
-Date: Sun, 11 Mar 2018 11:54:35 +0000
-Message-ID: <36796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stupidterm: 2017-03-15 -> 2018-03-10
+Date: Sun, 11 Mar 2018 11:54:36 +0000
+Message-ID: <36796.patch.cdca39253698@nixpkgs.nixlore.dev>
+In-Reply-To: <36796@nixpkgs.nixlore.dev>
+References: <36796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36796/commits/cdca39253698f61050041d14f0e781aad6facd89
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix transparency issues in GnomeShell/Mutter.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix transparency issues in GnomeShell/Mutter
 ---
+ pkgs/applications/misc/stupidterm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36796
-base-commit: 8f9e814132cd06a4b83535c40e6bec5d4098bc8d
+diff --git a/pkgs/applications/misc/stupidterm/default.nix b/pkgs/applications/misc/stupidterm/default.nix
+index 5701997fd299..f6286bfece3d 100644
+--- a/pkgs/applications/misc/stupidterm/default.nix
++++ b/pkgs/applications/misc/stupidterm/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, pkgconfig, vte, gtk }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "stupidterm-2017-03-15";
++  name = "stupidterm-2018-03-10";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "esmil";
+     repo = "stupidterm";
+-    rev = "752316a783f52317ffd9f05d32e208dbcafc5ba6";
+-    sha256 = "1d8fyhr9sgpxgkwzkyiws0kvhmqfwwyycvcr1qf2wjldiax222lv";
++    rev = "0463519a96c9e4f9ce9fdc99d8e776499346ccba";
++    sha256 = "1vbk53xyjn33myb3fix6y7sxb1x3rndrkk5l9qa60qaw2ivkr965";
+   };
+ 
+   makeFlags = "PKGCONFIG=${pkgconfig}/bin/pkg-config binary=stupidterm";
