@@ -1,29 +1,32 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fix newline
-Date: Sun, 11 Mar 2018 23:40:35 +0000
-Message-ID: <36832.patch.be75101fa4b9@nixpkgs.nixlore.dev>
-In-Reply-To: <36832@nixpkgs.nixlore.dev>
-References: <36832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] petsc: fix darwin build
+Date: Sun, 11 Mar 2018 23:41:06 +0000
+Message-ID: <36833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36832/commits/be75101fa4b99d79baae74adeb47707d79d7f541
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36833
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/wxhexeditor/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
 
-diff --git a/pkgs/applications/editors/wxhexeditor/default.nix b/pkgs/applications/editors/wxhexeditor/default.nix
-index 5ac264f8df8c..85d9b0546d62 100644
---- a/pkgs/applications/editors/wxhexeditor/default.nix
-+++ b/pkgs/applications/editors/wxhexeditor/default.nix
-@@ -1,5 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch,
--wxGTK, autoconf, automake, libtool, python, gettext, bash }:
-+{ stdenv, fetchFromGitHub, fetchpatch, wxGTK, autoconf, automake, libtool, python, gettext, bash }:
- 
- stdenv.mkDerivation rec {
-   name = "wxHexEditor-${version}";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36833
+base-commit: e31f49f6719b24e0e5000a36a5c958bc25bf066c
