@@ -1,47 +1,22 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.3.2 -> 1.3.3
-Date: Sun, 11 Mar 2018 16:13:29 +0000
-Message-ID: <36812.patch.fa9950c0ae51@nixpkgs.nixlore.dev>
-In-Reply-To: <36812@nixpkgs.nixlore.dev>
-References: <36812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: patch to fix building w/musl-based stdenv
+Date: Sun, 11 Mar 2018 16:13:57 +0000
+Message-ID: <36810.c372127147@nixpkgs.nixlore.dev>
+In-Reply-To: <36810@nixpkgs.nixlore.dev>
+References: <36810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36812/commits/fa9950c0ae51db39315e364b9e0edc99c0c8e935
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36810#issuecomment-372127147
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitea/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36810&attempt_id=64620076-2ce6-4f61-9a61-379c2f53c76e)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index f09d02ab022e..8fcc3e7e9270 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "11gzb6x8zixmkm57x8hdncmdbbvppzld3yf7p7m0abigg8zyybsj";
-+    sha256 = "0ikkpvarp6mzsqk56ihw72fbv7r98g5v5i83rxq8dk709fdqplm6";
-   };
- 
-   patches = [ ./static-root-path.patch ];
-@@ -43,7 +43,7 @@ buildGoPackage rec {
- 
-   meta = {
-     description = "Git with a cup of tea";
--    homepage = http://gitea.io;
-+    homepage = https://gitea.io;
-     license = licenses.mit;
-     maintainers = [ maintainers.disassembler ];
-   };
+Attempted: glibc
+
+Partial log (click to expand)
+```
+/nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131
+```
