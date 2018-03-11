@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] ghc841: semi-automated updates
-Date: Sun, 11 Mar 2018 20:28:31 +0000
-Message-ID: <36781.c372146419@nixpkgs.nixlore.dev>
-In-Reply-To: <36781@nixpkgs.nixlore.dev>
-References: <36781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneko: 1.2.5 -> 2.0b
+Date: Sun, 11 Mar 2018 20:43:41 +0000
+Message-ID: <36633.c372147503@nixpkgs.nixlore.dev>
+In-Reply-To: <36633@nixpkgs.nixlore.dev>
+References: <36633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36781#issuecomment-372146419
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36633#issuecomment-372147503
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deepfire, I've given you push access to https://github.com/peti/nixpkgs. The `haskell-updates` branch in that repository is updated automatically to have the latest packages from Stackage LTS 10.x and Hackage (for those packages not found in Stackage), and it's continuously built at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. If you'd like to, then you can push those kind of updates directly to that branch and have them test-built. Also, this approach avoids merge conflicts with changes I do in that branch in the mean time, like it has happened with this PR.
+Something is wrong there, I can't find a new version 2.0b at http://www.daidouji.com/oneko/distfiles/
