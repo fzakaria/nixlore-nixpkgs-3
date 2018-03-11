@@ -1,33 +1,40 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksdb: use split outputs
-Date: Sun, 11 Mar 2018 15:44:33 +0000
-Message-ID: <36809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksdb: use split outputs
+Date: Sun, 11 Mar 2018 15:44:34 +0000
+Message-ID: <36809.patch.859db89a8f56@nixpkgs.nixlore.dev>
+In-Reply-To: <36809@nixpkgs.nixlore.dev>
+References: <36809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36809/commits/859db89a8f56dff96db3b1060feb0b575c08b589
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-a 4.5mb static library was in `$out` along with 500kb of headers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/rocksdb/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36809
-base-commit: c9edda809d398244e070e0b2302e6d22abc456a8
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 562942f230fb..cd17bb8499d6 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   name = "rocksdb-${version}";
+   version = "5.10.3";
+ 
++  outputs = [ "dev" "out" "static" ];
++
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "rocksdb";
+@@ -65,6 +67,8 @@ stdenv.mkDerivation rec {
+     # Might eventually remove this when we are confident in the build process
+     echo "BUILD CONFIGURATION FOR SANITY CHECKING"
+     cat make_config.mk
++    mkdir -pv $static/lib/
++    mv -vi $out/lib/librocksdb.a $static/lib/
+   '';
+ 
+   enableParallelBuilding = true;
