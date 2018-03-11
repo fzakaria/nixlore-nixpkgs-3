@@ -1,31 +1,61 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ufraw: fix build
-Date: Sun, 11 Mar 2018 17:35:28 +0000
-Message-ID: <36814.c372133317@nixpkgs.nixlore.dev>
-In-Reply-To: <36814@nixpkgs.nixlore.dev>
-References: <36814@nixpkgs.nixlore.dev>
+Subject: kdenlive: Segmentation fault
+Date: Sun, 11 Mar 2018 17:38:18 +0000
+Message-ID: <36815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36814#issuecomment-372133317
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36815
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36814&attempt_id=93ba2293-0519-499d-b156-61637912c08e)
+## Issue description
 
-Attempted: ufraw
+```
+[davidak@dc7800:~]$ nix run -f ~/nixpkgs/ kdenlive -c kdenlive
+Icon theme "breeze" not found.
+Icon theme "breeze" not found.
+Error: standard icon theme "breeze" not found!
+Icon theme "breeze" not found.
+Icon theme "breeze" not found.
+Error: standard icon theme "breeze" not found!
+kf5.kio.core: Refilling KProtocolInfoFactory cache in the hope to find "file"
+kf5.kio.core: Refilling KProtocolInfoFactory cache in the hope to find "file"
+kf5.kio.core: "URL cannot be listed\nfile:///home/davidak/.local/share/kdenlive/library"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+++++++++
+Switching audio backend to:  "sdl_audio" 
+++++++++++
+qrc:/qml/kdenliveclipmonitor.qml:1:1: module "QtQuick.Controls" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:3:1: module "QtQuick" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:2:1: module "QtQuick.Controls.Styles" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:1:1: module "QtQuick.Controls" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:3:1: module "QtQuick" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:2:1: module "QtQuick.Controls.Styles" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:1:1: module "QtQuick.Controls" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:3:1: module "QtQuick" is not installed
+qrc:/qml/kdenliveclipmonitor.qml:2:1: module "QtQuick.Controls.Styles" is not installed
+Segmentation fault
+```
 
-Partial log (click to expand)
-```
-make[2]: *** [libs/lensfun/CMakeFiles/lensfun.dir/mod-color-sse2.cpp.o] Error 1
-make[2]: *** [libs/lensfun/CMakeFiles/lensfun.dir/mod-coord.cpp.o] Error 1
-make[2]: *** [libs/lensfun/CMakeFiles/lensfun.dir/mod-subpix.cpp.o] Error 1
-make[2]: *** [libs/lensfun/CMakeFiles/lensfun.dir/modifier.cpp.o] Error 1
-make[2]: *** [libs/lensfun/CMakeFiles/lensfun.dir/auxfun.cpp.o] Error 1
-make[1]: *** [libs/lensfun/CMakeFiles/lensfun.dir/all] Error 2
-make: *** [all] Error 2
-builder for '/nix/store/njn035gi1zq48z8690iifp1ljz1lcz8p-lensfun-0.3.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/x2zl21527cx16kjx21nrkcibz072sq2g-ufraw-0.22.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/x2zl21527cx16kjx21nrkcibz072sq2g-ufraw-0.22.drv' failed
-```
+also affects 18.03
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.24, NixOS, 18.03pre130932.cc4677c36ee (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+nixpkgs at commit 53ec101edd0dafd55a3d5dab4bd695ea39958a62 (latest master)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36815
