@@ -1,44 +1,37 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauge: 0.9.6 -> 0.9.7
-Date: Sun, 11 Mar 2018 14:23:17 +0000
-Message-ID: <36805.patch.35b7632bdb2f@nixpkgs.nixlore.dev>
-In-Reply-To: <36805@nixpkgs.nixlore.dev>
-References: <36805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conan: Fix build
+Date: Sun, 11 Mar 2018 14:25:11 +0000
+Message-ID: <36806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36805/commits/35b7632bdb2fb725dbf35957f91947c09289cbe5
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36806
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removes the unecessary binary from the package
+conan has very strict requirements on the versions of its dependencies.
+This patch adds downgraded versinos of node-semver and distro to
+statisfy these requirements.
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+###### Motivation for this change
+
+/cc ZHF #36453 (please backport)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/gauge/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gauge/default.nix b/pkgs/development/tools/gauge/default.nix
-index f1533f551b2e..58bc24e1ec64 100644
---- a/pkgs/development/tools/gauge/default.nix
-+++ b/pkgs/development/tools/gauge/default.nix
-@@ -2,15 +2,16 @@
- 
- buildGoPackage rec {
-   name = "gauge-${version}";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   goPackagePath = "github.com/getgauge/gauge";
-+  excludedPackages = ''\(build\|man\)'';
- 
-   src = fetchFromGitHub {
-     owner = "getgauge";
-     repo = "gauge";
-     rev = "v${version}";
--    sha256 = "0p2bnrzgx616jbyr9h4h9azaq7ry63z4qkwgy0ivwrpmhfqfqwmh";
-+    sha256 = "09afsi97yxlqwmrxvihravqvz17m7y402gbw4hvdk0iixa6jpq6a";
-   };
- 
-   meta = with stdenv.lib; {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36806
+base-commit: 7ec04712423d47148f98fe3c935c60d181af99c4
