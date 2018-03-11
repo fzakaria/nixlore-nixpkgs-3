@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcgiwrap: fix build with gcc7
-Date: Sun, 11 Mar 2018 15:27:21 +0000
-Message-ID: <36766.c372123727@nixpkgs.nixlore.dev>
-In-Reply-To: <36766@nixpkgs.nixlore.dev>
-References: <36766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: add `theme` option
+Date: Sun, 11 Mar 2018 15:29:14 +0000
+Message-ID: <36785.r102885811@nixpkgs.nixlore.dev>
+In-Reply-To: <36785@nixpkgs.nixlore.dev>
+References: <36785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36766#issuecomment-372123727
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36785#pullrequestreview-102885811
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36766&attempt_id=3cc44b0d-d59d-42f8-bd47-8f42e5a70811)
+Changes requested.
 
-Attempted: fcgiwrap
+If we stuck everything in main derivation then every change will require rofi to be recompiled. It would make more sense to split it. 
 
-Partial log (click to expand)
+in `pkgs/top-level/all-packages.nix` we need :
+```nix
+{
+  
+  wrapRofi = callPackage ./../applications/misc/rofi/wrapper.nix {};
+  rofi-unwrapped = callPackage ./../applications/misc/rofi {};
+  rofi = wrapRofi rofi-unwrapped {};
+  
+}
 ```
-moving /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/man to /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0
-shrinking /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/sbin/fcgiwrap
-gzipping man pages under /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/sbin
-patching script interpreter paths in /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0
-checking for references to /build in /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0...
-moving /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/sbin/* to /nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0/bin
-/nix/store/ijl9gjdbidjarp737z2f86xfxxrf0akn-fcgiwrap-1.1.0
-```
+
+I would look at neovim as an example how to write a wrapper derivation (`pkgs/applications/editors/neovim/wrapper.nix`)
