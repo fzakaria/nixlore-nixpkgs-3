@@ -1,15 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcgiwrap: fix build with gcc7
-Date: Sun, 11 Mar 2018 12:31:12 +0000
-Message-ID: <36766.c372111846@nixpkgs.nixlore.dev>
-In-Reply-To: <36766@nixpkgs.nixlore.dev>
-References: <36766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport] setup-hooks: Add autoPatchelfHook
+Date: Sun, 11 Mar 2018 12:32:07 +0000
+Message-ID: <36798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36766#issuecomment-372111846
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36798
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest I prefer your approach. Patching the one occurence of the error seems better than ignoring it alltogether. And when upstream decides to fix it on the next release, applying the patch will probably fail and the patch will be removed (whereas the `-Wno-error` will probably be kept indefinately because nobody has reason to remove it).
+###### Motivation for this change
+The autoPatchelfHook that @aszlig wrote is brilliant! I'd like to have it on NixOS 17.09 too. So here it is.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36798
+base-commit: ae0b65aacc6ae35c8920aac0bde8445a60f4e623
