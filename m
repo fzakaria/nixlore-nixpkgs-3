@@ -1,34 +1,36 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: 0.0.20180218 -> 0.0.20180304
-Date: Sun, 11 Mar 2018 17:53:34 +0000
-Message-ID: <36818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: 0.0.20180218 -> 0.0.20180304
+Date: Sun, 11 Mar 2018 17:53:35 +0000
+Message-ID: <36818.patch.a0cc592c3e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <36818@nixpkgs.nixlore.dev>
+References: <36818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36818/commits/a0cc592c3e7acc2b5a941c5c0f466a5af5b37416
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @ericsagnes @mic92 @zx2c4
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36818
-base-commit: 6c5aa934dda006825d467c4a5ac5c7e20e2a0030
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 0029353ba20c..0650bfd36f34 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
+ let
+   name = "wireguard-${version}";
+ 
+-  version = "0.0.20180218";
++  version = "0.0.20180304";
+ 
+   src = fetchurl {
+     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "4ac4c4e4ad4dc2cf9dcb831b0cf347567ccea675ca524528cf5a4d9dccb2fe52";
++    sha256 = "11vp6aiqxrnwqlaslxy13cpmw2l2pdm9nhs021rv4zx61lpnbcgg";
+   };
+ 
+   meta = with stdenv.lib; {
