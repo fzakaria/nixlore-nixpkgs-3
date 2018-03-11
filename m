@@ -1,17 +1,17 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Sun, 11 Mar 2018 15:07:40 +0000
-Message-ID: <36755.c372122302@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stupidterm: 2017-03-15 -> 2018-03-10
+Date: Sun, 11 Mar 2018 15:08:26 +0000
+Message-ID: <36796.c372122353@nixpkgs.nixlore.dev>
+In-Reply-To: <36796@nixpkgs.nixlore.dev>
+References: <36796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372122302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36796#issuecomment-372122353
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, however at the rate of 50 branches every 15 years maybe we've earned 1k branches by 2318 ;)
+@GrahamcOfBorg build stupidterm
 
-I agree with your point. We should definitely at least delete merged PR branches.
+transparency in a stupid term? sounds smart!
