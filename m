@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: clean up branches
-Date: Sun, 11 Mar 2018 12:41:55 +0000
-Message-ID: <36755.c372112540@nixpkgs.nixlore.dev>
+Date: Sun, 11 Mar 2018 12:42:29 +0000
+Message-ID: <36755.c372112577@nixpkgs.nixlore.dev>
 In-Reply-To: <36755@nixpkgs.nixlore.dev>
 References: <36755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372112540
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372112577
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What problem exactly are we trying to solve here? Branches are occasionally created for development, typically when multiple members need to be able to push. Isn't that what the repository is for? Nixpkgs development? I agree we shouldn't just arbitrarily create new branches, but that hardly ever happens.
-
-In any case, the majority of the listed branches can indeed be removed.
+@bjornfor But then we'd need some cleanup policy on that tree instead. I don't see a strong reason not to just use NixOS/nixpkgs as the home of non-permanent branches involving collaboration.
