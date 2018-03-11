@@ -1,33 +1,38 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mergerfs: 2.23.1 -> 2.24.0
-Date: Sun, 11 Mar 2018 16:53:55 +0000
-Message-ID: <36813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mergerfs: 2.23.1 -> 2.24.0
+Date: Sun, 11 Mar 2018 16:53:56 +0000
+Message-ID: <36813.patch.fa60f04a196d@nixpkgs.nixlore.dev>
+In-Reply-To: <36813@nixpkgs.nixlore.dev>
+References: <36813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36813/commits/fa60f04a196da7da917e4ada8b3da30474cef189
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 ---
-cc @makefu
+ pkgs/tools/filesystems/mergerfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36813
-base-commit: 53ec101edd0dafd55a3d5dab4bd695ea39958a62
+diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
+index a97f67b1b9e8..6f239bfa1279 100644
+--- a/pkgs/tools/filesystems/mergerfs/default.nix
++++ b/pkgs/tools/filesystems/mergerfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mergerfs-${version}";
+-  version = "2.23.1";
++  version = "2.24.0";
+ 
+   # not using fetchFromGitHub because of changelog being built with git log
+   src = fetchgit {
+     url = "https://github.com/trapexit/mergerfs";
+     rev = "refs/tags/${version}";
+-    sha256 = "0kbw64fkp3pjc7qm3y1q0ja20v3lhxi0nsq6gd19rq3m7ch9hcgl";
++    sha256 = "12ci1i5zkarl1rz0pq1ldw0fpp4yfj8vz36jij63am7w7gp7qly2";
+     deepClone = true;
+     leaveDotGit = true;
+   };
