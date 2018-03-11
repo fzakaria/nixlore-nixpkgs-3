@@ -1,17 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Patchwork
-Date: Sat, 10 Mar 2018 18:44:32 +0000
-Message-ID: <35334.c372054290@nixpkgs.nixlore.dev>
+Date: Sun, 11 Mar 2018 23:11:28 +0000
+Message-ID: <35334.c372158436@nixpkgs.nixlore.dev>
 In-Reply-To: <35334@nixpkgs.nixlore.dev>
 References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372054290
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372158436
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... That yarn.lock file is huge (4k+ lines). Can it be fetched instead or something (without causing IFD problems)?
+So I finally added the yarn.lock and generated yarn.nix to this PR.
+I doubt it'll be merged due to the size of over 11k lines, but it should provide some nice food for thought about how we can handle cases like this.
 
-Sounds like "without causing IFD problems" is indeed not possible, yes? Still 4K is heavy, not sure how important this is to everyone.  It certainly would be a problem if we had many such files...
+I think this is a really good example to show that for some derivations, import-from-derivation (IFD) can be very valuable. I'm not sure what needs to be done to make this an option though.
+
+If this is not merged you can still get it from my nixpkgs fork, I'll keep the branch around, but probably won't be using Patchwork much myself, so don't expect frequent updates.
