@@ -1,35 +1,32 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.humanize: platforms = linux and darwin
-Date: Sun, 11 Mar 2018 05:34:59 +0000
-Message-ID: <36787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.humanize: platforms = linux and darwin
+Date: Sun, 11 Mar 2018 05:35:00 +0000
+Message-ID: <36787.patch.95260be5bd96@nixpkgs.nixlore.dev>
+In-Reply-To: <36787@nixpkgs.nixlore.dev>
+References: <36787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36787/commits/95260be5bd96300109840e606214a47ced96aecf
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix hydra build for `pythonPackages.humanize` and `pgcli` packages on darwin.
-For #36454
-
-###### Things done
-Add `darwin` to `meta.platforms`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] Tested by running a downstream dependency: `pgcli`
-
+/cc ZHF #36454
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36787
-base-commit: fb8a85f6312392ab2fbc2b541ce1c439fdb8dc96
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f829f25ee0a6..d3bda249ef2a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4878,7 +4878,7 @@ in {
+       homepage = https://github.com/jmoiron/humanize;
+       license = licenses.mit;
+       maintainers = with maintainers; [ matthiasbeyer ];
+-      platforms = platforms.linux; # can only test on linux
++      platforms = with platforms; linux ++ darwin; # can only test on linux
+     };
+ 
+   };
