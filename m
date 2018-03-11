@@ -1,34 +1,31 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libtar, languagemachines: fix darwin build
-Date: Sun, 11 Mar 2018 06:56:04 +0000
-Message-ID: <36789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtar: add darwin to supported platforms
+Date: Sun, 11 Mar 2018 06:56:05 +0000
+Message-ID: <36789.patch.3117ae6c4fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <36789@nixpkgs.nixlore.dev>
+References: <36789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36789/commits/3117ae6c4fdd110c7699b07367c8e03a8bd6c45e
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-/cc ZHF #36454
-
-Fixing libtar propagated to languagemachines.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) (spot-checked a couple)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libtar/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36789
-base-commit: fb8a85f6312392ab2fbc2b541ce1c439fdb8dc96
+diff --git a/pkgs/development/libraries/libtar/default.nix b/pkgs/development/libraries/libtar/default.nix
+index 992bad020ea6..8123bf7ba84e 100644
+--- a/pkgs/development/libraries/libtar/default.nix
++++ b/pkgs/development/libraries/libtar/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     description = "C library for manipulating POSIX tar files";
+     homepage = http://www.feep.net/libtar/;
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+     maintainers = [ maintainers.bjornfor ];
+   };
+ }
