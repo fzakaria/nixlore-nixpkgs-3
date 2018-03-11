@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.htmltreediff: fix build
-Date: Sun, 11 Mar 2018 07:28:48 +0000
-Message-ID: <36778.c372095388@nixpkgs.nixlore.dev>
-In-Reply-To: <36778@nixpkgs.nixlore.dev>
-References: <36778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.humanize: platforms = linux and darwin
+Date: Sun, 11 Mar 2018 07:28:56 +0000
+Message-ID: <36787.rc173645663@nixpkgs.nixlore.dev>
+In-Reply-To: <36787.patch.95260be5bd96@nixpkgs.nixlore.dev>
+References: <36787@nixpkgs.nixlore.dev> <36787.patch.95260be5bd96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36778#issuecomment-372095388
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36787#discussion_r173645663
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36778&attempt_id=d0b22678-1d09-4a12-b94b-00264bd39e05)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4878,7 +4878,7 @@ in {
+>        homepage = https://github.com/jmoiron/humanize;
+>        license = licenses.mit;
+>        maintainers = with maintainers; [ matthiasbeyer ];
+> -      platforms = platforms.linux; # can only test on linux
+> +      platforms = with platforms; linux ++ darwin; # can only test on linux
 
-Partial log (click to expand)
-```
-reading manifest file 'html_tree_diff.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'html_tree_diff.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/x5xb3hbbc91mprqakcl98cg78h0pm9kw-python2.7-htmltreediff-v0.1.2
-```
+This line should be dropped entirely as it is the default value.
