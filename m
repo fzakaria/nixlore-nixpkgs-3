@@ -1,15 +1,32 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.2.9 -> 1.2.10
-Date: Sun, 11 Mar 2018 06:09:32 +0000
-Message-ID: <36610.c372092260@nixpkgs.nixlore.dev>
-In-Reply-To: <36610@nixpkgs.nixlore.dev>
-References: <36610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: restrict platform to linux
+Date: Sun, 11 Mar 2018 06:49:42 +0000
+Message-ID: <36788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36610#issuecomment-372092260
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36788
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems `librime` released version `1.3.0` yesterday, I will open a PR to update it after I make sure things don't get broken by updating `librime`.
+###### Motivation for this change
+/cc ZHF #36454
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36788
+base-commit: e31f49f6719b24e0e5000a36a5c958bc25bf066c
