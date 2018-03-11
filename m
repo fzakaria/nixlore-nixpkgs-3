@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.robotframework: fix darwin build
-Date: Sun, 11 Mar 2018 11:36:05 +0000
-Message-ID: <36779.closed.1520768165@nixpkgs.nixlore.dev>
-In-Reply-To: <36779@nixpkgs.nixlore.dev>
-References: <36779@nixpkgs.nixlore.dev>
+Subject: Re: Option to create shell.nix from nix-shell arguments
+Date: Sun, 11 Mar 2018 11:40:12 +0000
+Message-ID: <36634.c372108663@nixpkgs.nixlore.dev>
+In-Reply-To: <36634@nixpkgs.nixlore.dev>
+References: <36634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36779
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36634#issuecomment-372108663
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is a feature request for the Nix package manager and so an issue should be made there.
+
+(Would be nice if you could transfer issues with GitHub)
