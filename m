@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.gnome-color-manager: init at 3.26.0
-Date: Sun, 11 Mar 2018 23:53:19 +0000
-Message-ID: <36728.c372161085@nixpkgs.nixlore.dev>
-In-Reply-To: <36728@nixpkgs.nixlore.dev>
-References: <36728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
+Date: Sun, 11 Mar 2018 23:57:17 +0000
+Message-ID: <36834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36728#issuecomment-372161085
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36728&attempt_id=45e3eeb4-65cc-499a-97d0-35ff116c3bb4)
+The darwin build was failing for two reasons
+  1) cmake incorrectly detected the compiler
+  2) missing Frameworks
 
-Attempted: gnome3.gnome-control-center
+/cc ZHF #36454
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/libexec/gnome-control-center-search-provider
-shrinking RPATHs of ELF executables and libraries in /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2
-shrinking /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/libexec/.cc-remote-login-helper-wrapped
-shrinking /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/libexec/.gnome-control-center-search-provider-wrapped
-shrinking /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/bin/.gnome-control-center-wrapped
-gzipping man pages under /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/libexec  /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2/bin
-patching script interpreter paths in /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2
-checking for references to /build in /nix/store/bmwkzl52g8s5r21nqgfg2in8jkhnjjjj-gnome-control-center-3.26.2...
-```
+Also related to #35444
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` this passes on NixOS but there are (still) failures on Darwin
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36834
+base-commit: 38c4c3acd7d8a7eb31672e83cec04cc17afdbac5
