@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glibc: patch to fix building w/musl-based stdenv
-Date: Sun, 11 Mar 2018 16:04:55 +0000
-Message-ID: <36810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glibc: patch to fix building w/musl-based stdenv
+Date: Sun, 11 Mar 2018 16:04:56 +0000
+Message-ID: <36810.patch.82644c15e572@nixpkgs.nixlore.dev>
+In-Reply-To: <36810@nixpkgs.nixlore.dev>
+References: <36810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36810/commits/82644c15e572e3f2739c5f78d05bf2f69e992e58
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,19 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 See:
 https://sourceware.org/bugzilla/show_bug.cgi?id=21604
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glibc/common-2.27.nix | 10 ++++++++--
+ pkgs/development/libraries/glibc/common.nix      | 10 ++++++++--
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36810
-base-commit: c9edda809d398244e070e0b2302e6d22abc456a8
+diff --git a/pkgs/development/libraries/glibc/common-2.27.nix b/pkgs/development/libraries/glibc/common-2.27.nix
+index 6c443ebbb932..9748d8379384 100644
+--- a/pkgs/development/libraries/glibc/common-2.27.nix
++++ b/pkgs/development/libraries/glibc/common-2.27.nix
+@@ -4,7 +4,7 @@
+ { stdenv, lib
+ , buildPlatform, hostPlatform
+ , buildPackages
+-, fetchurl
++, fetchurl, fetchpatch
+ , linuxHeaders ? null
+ , gd ? null, libpng ? null
+ , bison
+@@ -78,7 +78,13 @@ stdenv.mkDerivation ({
+        */
+       ./allow-kernel-2.6.32.patch
+     ]
+-    ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch;
++    ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch
++    ++ lib.optional stdenv.hostPlatform.isMusl
++      (fetchpatch {
++        name = "fix-with-musl.patch";
++        url = "https://sourceware.org/bugzilla/attachment.cgi?id=10151&action=diff&collapsed=&headers=1&format=raw";
++        sha256 = "18kk534k6da5bkbsy1ivbi77iin76lsna168mfcbwv4ik5vpziq2";
++      });
+ 
+   postPatch =
+     ''
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index d40733adf874..90cea5b7396e 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -4,7 +4,7 @@
+ { stdenv, lib
+ , buildPlatform, hostPlatform
+ , buildPackages
+-, fetchurl
++, fetchurl, fetchpatch
+ , linuxHeaders ? null
+ , gd ? null, libpng ? null
+ }:
+@@ -88,7 +88,13 @@ stdenv.mkDerivation ({
+        */
+       ./allow-kernel-2.6.32.patch
+     ]
+-    ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch;
++    ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch
++    ++ lib.optional stdenv.hostPlatform.isMusl
++      (fetchpatch {
++        name = "fix-with-musl.patch";
++        url = "https://sourceware.org/bugzilla/attachment.cgi?id=10151&action=diff&collapsed=&headers=1&format=raw";
++        sha256 = "18kk534k6da5bkbsy1ivbi77iin76lsna168mfcbwv4ik5vpziq2";
++      });
+ 
+   postPatch =
+     # Needed for glibc to build with the gnumake 3.82
