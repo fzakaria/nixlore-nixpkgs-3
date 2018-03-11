@@ -1,28 +1,30 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim crashes with glibc relocation error
-Date: Sun, 11 Mar 2018 16:00:53 +0000
-Message-ID: <36791.c372126180@nixpkgs.nixlore.dev>
-In-Reply-To: <36791@nixpkgs.nixlore.dev>
-References: <36791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibc: patch to fix building w/musl-based stdenv
+Date: Sun, 11 Mar 2018 16:04:55 +0000
+Message-ID: <36810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36791#issuecomment-372126180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36810
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Surely unstable isn't still using glibc 2.25?? Try updating your channel?
+See:
+https://sourceware.org/bugzilla/show_bug.cgi?id=21604
 
-```console
-$ nix run -f channel:nixos-unstable vim -c sh -c 'command -v vim; ldd $(command -v vim)'
-/nix/store/m16yg0mdipp48mk0bia19xnk4wyqa9x7-vim-8.0.1451/bin/vim
-	linux-vdso.so.1 (0x00007ffdd5564000)
-	libm.so.6 => /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libm.so.6 (0x00007f4333685000)
-	libncursesw.so.6 => /nix/store/069g827lh3hrhp4vkcq3rsh5jh65pm3l-ncurses-6.0-20171125/lib/libncursesw.so.6 (0x00007f4333418000)
-	libdl.so.2 => /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libdl.so.2 (0x00007f4333214000)
-	libc.so.6 => /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libc.so.6 (0x00007f4332e62000)
-	/nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2 => /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib64/ld-linux-x86-64.so.2 (0x00007f43339d1000)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Any idea where 2.25 is coming from? Your LD_LIBRARY_PATH, maybe?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36810
+base-commit: c9edda809d398244e070e0b2302e6d22abc456a8
