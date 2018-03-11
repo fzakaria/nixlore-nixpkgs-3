@@ -1,16 +1,17 @@
-From: "tiramiseb" <tiramiseb@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnomeExtensions.system-monitor: fix this package and upgrade to v33
-Date: Sun, 11 Mar 2018 21:01:32 +0000
-Message-ID: <36410.c372148788@nixpkgs.nixlore.dev>
-In-Reply-To: <36410@nixpkgs.nixlore.dev>
-References: <36410@nixpkgs.nixlore.dev>
+Subject: Re: xen: dom0 boots with Linux 4.9 but not with 4.14
+Date: Sun, 11 Mar 2018 21:50:46 +0000
+Message-ID: <36398.c372152652@nixpkgs.nixlore.dev>
+In-Reply-To: <36398@nixpkgs.nixlore.dev>
+References: <36398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36410#issuecomment-372148788
-X-GitHub-Login: tiramiseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36398#issuecomment-372152652
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks @jtojnar !
-I have done it, and tested it. It works perfectly.
+Issue is no longer reproducible on current master or 18.03 (with Linux 4.14.26). 
+Looks fine with Xen 4.8 and 4.10.
+I suspect this was caused by an earlier version of Linux 4.14. Closing.
