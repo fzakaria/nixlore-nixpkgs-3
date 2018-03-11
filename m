@@ -1,32 +1,34 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] petsc: fix darwin build
-Date: Sun, 11 Mar 2018 23:41:06 +0000
-Message-ID: <36833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] petsc: fix darwin build
+Date: Sun, 11 Mar 2018 23:41:07 +0000
+Message-ID: <36833.patch.edef34445833@nixpkgs.nixlore.dev>
+In-Reply-To: <36833@nixpkgs.nixlore.dev>
+References: <36833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36833/commits/edef34445833e69ffcd0a9e1557bba3c61929b25
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/science/math/petsc/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36833
-base-commit: e31f49f6719b24e0e5000a36a5c958bc25bf066c
+diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+index efedbe725af1..e1ce4b497470 100644
+--- a/pkgs/development/libraries/science/math/petsc/default.nix
++++ b/pkgs/development/libraries/science/math/petsc/default.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ blas gfortran.cc.lib liblapack python ];
+ 
++  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace config/install.py \
++      --replace /usr/bin/install_name_tool install_name_tool
++  '';
++
+   preConfigure = ''
+     patchShebangs .
+     configureFlagsArray=(
