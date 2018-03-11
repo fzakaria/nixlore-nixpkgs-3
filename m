@@ -1,44 +1,31 @@
-From: "LightDiscord" <arnaud@lightdiscord.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.20.1 -> 1.21.0
-Date: Sun, 11 Mar 2018 13:50:30 +0000
-Message-ID: <36800.patch.6fb447761418@nixpkgs.nixlore.dev>
-In-Reply-To: <36800@nixpkgs.nixlore.dev>
-References: <36800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtar, languagemachines: fix darwin build
+Date: Sun, 11 Mar 2018 14:02:03 +0000
+Message-ID: <36789.c372117857@nixpkgs.nixlore.dev>
+In-Reply-To: <36789@nixpkgs.nixlore.dev>
+References: <36789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36800/commits/6fb44776141807fd173794f35a9bdf814e3d97fa
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36789#issuecomment-372117857
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36789&attempt_id=7c1ce5a8-5f07-4ec6-80a8-f2eb56f3d4c6)
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 4c825cc9891a..1757f1461b9f 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -2,7 +2,7 @@
-   makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
- 
- let
--  version = "1.20.1";
-+  version = "1.21.0";
-   channel = "stable";
- 
-   plat = {
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.system};
- 
-   sha256 = {
--    "i686-linux" = "0gycz857bl9ikfrylim970qgmyw7rcy3gbg2zsjddp9cgdk9basn";
--    "x86_64-linux" = "0rx0qyxv173s9wjw97f94h61f12lh42grnmabgsvwd87b8zx4qim";
--    "x86_64-darwin" = "0mqxmmkp3bsmy1g35prsgan61zzq5368gp720v37cwx1rskl0bfg";
-+    "i686-linux" = "0gib1ljf1zm432cgv9i59dq7n9fblcgy6diy2qy4g1ichi92s2i3";
-+    "x86_64-linux" = "08md8q325z8q3afzxbpzvjfwdjw7phqd7cpq2vadwnd2ixvga2nk";
-+    "x86_64-darwin" = "0jmlhza48k5amb4phwy8k6xyznvivzd7gjsmsn4lmnasrxj5lask";
-   }.${stdenv.system};
- 
-   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
+Attempted: libtar, frog, languageMachines
+
+Partial log (click to expand)
+```
+/nix/store/1w6q2nim6mrq1nwp4k6zff4si2q1gxls-frog
+/nix/store/7wsxm6dzwvmjw4ks71d8f7cdazgdla0v-frogdata
+/nix/store/yzvvrxkrby1j92b55x2cwi9l8y44lfim-libfolia
+/nix/store/qfj2xnnnqnbinyagxflp0a3bhyw0kby7-mbt
+/nix/store/gb09akbr18dqpim758i4np49cyn7k7ym-frog-test
+/nix/store/5sz2ifd2q8fyjf6fhcqn5c1gr606zppq-ticcutils
+/nix/store/akbwhygb4hiqml7b4yzinikix7pqpkg6-timbl
+/nix/store/pmyidgrbifnhi0cc3qb06ibyr87mr3nn-timblserver
+/nix/store/7s1kbv7b73six1f6b2gckckyw7ln8hm7-ucto
+/nix/store/dwcprpajbi7hwgzzyg6i4vagajvkif1l-uctodata
+```
