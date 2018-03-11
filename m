@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vxl: fix build by using gcc6
-Date: Sun, 11 Mar 2018 18:05:29 +0000
-Message-ID: <36817.c372135507@nixpkgs.nixlore.dev>
-In-Reply-To: <36817@nixpkgs.nixlore.dev>
-References: <36817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] f3: 6.0-2016.11.16-unstable -> 7.0
+Date: Sun, 11 Mar 2018 18:07:55 +0000
+Message-ID: <36821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36817#issuecomment-372135507
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36821
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36817&attempt_id=5f0432c9-7493-4c8f-9b1d-f2832be33a74)
+###### Motivation for this change
 
-Attempted: vxl
+Update
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1/share/vxl/cmake/VXLConfig.cmake
--- Installing: /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1/share/vxl/cmake/VXLStandardOptions.cmake
--- Installing: /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1/share/vxl/cmake/UseVXL.cmake
--- Installing: /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1/share/vxl/cmake/UseVGUI.cmake
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1/lib 
-patching script interpreter paths in /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1
-checking for references to /tmp/nix-build-vxl-1.17.0-nix1.drv-0 in /nix/store/rnfrydxl3488ac9n3ymi74lm8405jk1c-vxl-1.17.0-nix1...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @makefu @elitak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36821
+base-commit: ef90ff2d8ea13ebf222eb437fb6db8fcbbc1a554
