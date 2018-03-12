@@ -1,15 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Support fetching docker images from V2 registries
-Date: Sun, 04 Mar 2018 23:49:29 +0000
-Message-ID: <32248.c370275998@nixpkgs.nixlore.dev>
-In-Reply-To: <32248@nixpkgs.nixlore.dev>
-References: <32248@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container destroy terminates before container is destroyed
+Date: Mon, 12 Mar 2018 21:27:51 +0000
+Message-ID: <32545.closed.1520890071@nixpkgs.nixlore.dev>
+In-Reply-To: <32545@nixpkgs.nixlore.dev>
+References: <32545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32248#issuecomment-370275998
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32545
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I'm not sure, I will test it tomorrow morning using Nix 2 to be sure.
+Closed.
