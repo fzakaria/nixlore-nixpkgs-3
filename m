@@ -1,27 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asana: fix build
-Date: Mon, 12 Mar 2018 19:37:51 +0000
-Message-ID: <36773.rc173921982@nixpkgs.nixlore.dev>
-In-Reply-To: <36773.patch.17e1795db014@nixpkgs.nixlore.dev>
-References: <36773@nixpkgs.nixlore.dev> <36773.patch.17e1795db014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bip: Fix build
+Date: Mon, 12 Mar 2018 19:38:11 +0000
+Message-ID: <36764.merged.1520883491@nixpkgs.nixlore.dev>
+In-Reply-To: <36764@nixpkgs.nixlore.dev>
+References: <36764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36773#discussion_r173921982
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36764
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-> @@ -1,24 +1,20 @@
-> [...]
-> +{ lib, buildPythonPackage, pytest, requests, requests_oauthlib, six
-> +, fetchFromGitHub, responses, stdenv
->  }:
->  
->  buildPythonPackage rec {
->    pname = "asana";
-> -  version = "0.7.0";
-> +  version = "v0.7.0";
-
-In nixpkgs the version part of name should start with a digit.
+Merged into master as 95e88ad818c92a3d6a2e0ed2f0e69ebb8ad6c8d8.
