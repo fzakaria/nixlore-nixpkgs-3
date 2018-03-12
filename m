@@ -1,68 +1,53 @@
 From: "Adam Washington" <adam.washington@stfc.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.periodictable: init at 1.5.0
-Date: Mon, 12 Mar 2018 09:28:30 +0000
-Message-ID: <36852.patch.e1edb55792c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.unittest-xml-reporting: init at 2.1.1
+Date: Mon, 12 Mar 2018 09:28:31 +0000
+Message-ID: <36852.patch.db2e6b6e9a98@nixpkgs.nixlore.dev>
 In-Reply-To: <36852@nixpkgs.nixlore.dev>
 References: <36852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852/commits/e1edb55792c6c63836402249596becd4469190a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852/commits/db2e6b6e9a98b7432e29d57dbd3340124a0dc9bd
 X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is a required dependency of SasView, which will be added
-in a later commit.
+This package is used by Sasview, which will be added in a later commit.
 ---
- maintainers/maintainer-list.nix    |  5 +++++
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 134ec56788e8..de7b638fe24a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3015,6 +3015,11 @@
-     github = "rongcuid";
-     name = "Rongcui Dong";
-   };
-+  rprospero = {
-+    email = "rprospero+nix@gmail.com";
-+    github = "rprospero";
-+    name = "Adam Washington";
-+  };
-   rszibele = {
-     email = "richard@szibele.com";
-     github = "rszibele";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76fbeb202dc1..cc525cb1c9f8 100644
+index cc525cb1c9f8..298c8145b0ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12276,6 +12276,26 @@ in {
+@@ -17349,6 +17349,29 @@ in {
      };
    };
  
-+  periodictable = buildPythonPackage rec{
++  unittest-xml-reporting = buildPythonPackage rec {
 +    name = "${pname}-${version}";
-+    pname = "periodictable";
-+    version = "1.5.0";
++    pname = "unittest-xml-reporting";
++    version = "2.1.1";
 +
-+    propagatedBuildInputs = with self; [numpy pyparsing];
++    propagatedBuildInputs = with self; [six];
++
++    # The tarball from Pypi doesn't actually contain the unit tests
++    doCheck = false;
 +
 +    src = fetchPypi {
 +      inherit pname version;
-+      sha256 = "1cjk6aqcz41nxm4fpriz01vqdafd6g57cjk0wh1iklk5cx6c085h";
++      sha256 = "1jwkqx5gfphkymp3xwqvlb94ng22gpbqh36vbbnsrpk1a0mammm6";
 +    };
-+
-+    meta = {
-+      homepage = http://www.reflectometry.org/danse/software.html;
-+      description = "an extensible periodic table of the elements prepopulated with data important to neutron and x-ray scattering experiments";
-+      license = licenses.publicDomain;
++    meta = with stdenv.lib; {
++      homepage = https://github.com/xmlrunner/unittest-xml-reporting/tree/master/;
++      description = "A unittest runner that can save test results to XML files";
++      license = licenses.bsd2;
 +      maintainers = with maintainers; [ rprospero ];
 +    };
 +  };
 +
-   pg8000 = buildPythonPackage rec {
-     name = "pg8000-1.10.1";
- 
++
+   uritemplate_py = buildPythonPackage rec {
+     name = "uritemplate.py-${version}";
+     version = "0.3.0";
