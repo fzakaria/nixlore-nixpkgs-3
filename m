@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: add `theme` option
-Date: Mon, 12 Mar 2018 13:16:31 +0000
-Message-ID: <36785.c372305575@nixpkgs.nixlore.dev>
-In-Reply-To: <36785@nixpkgs.nixlore.dev>
-References: <36785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim plugins for 18.03
+Date: Mon, 12 Mar 2018 13:32:46 +0000
+Message-ID: <36860.merged.1520861566@nixpkgs.nixlore.dev>
+In-Reply-To: <36860@nixpkgs.nixlore.dev>
+References: <36860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36785#issuecomment-372305575
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36860
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas do you like the change now?  %)
+Merged into release-18.03 as d4fc1a0c0b0ad35baa6240610960bf60d6f647a0.
