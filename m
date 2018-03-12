@@ -1,31 +1,47 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "Lenz Weber" <lenz.weber@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: 3.3.4 -> 3.4.0
-Date: Mon, 12 Mar 2018 17:37:40 +0000
-Message-ID: <36872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: 3.3.4 -> 3.4.0
+Date: Mon, 12 Mar 2018 17:37:41 +0000
+Message-ID: <36872.patch.e11f0aee7c47@nixpkgs.nixlore.dev>
+In-Reply-To: <36872@nixpkgs.nixlore.dev>
+References: <36872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36872/commits/e11f0aee7c47f871b8ad632d9b2a1ae94d2ccb6e
 X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitkraken/default.nix             | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36872
-base-commit: fb5815badf98c280706cb721a4d77f8f00454443
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index ba525bacbc9b..1e29b458a314 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -7,18 +7,21 @@
+ 
+ with stdenv.lib;
+ 
++let
++  curlWithGnuTls = curl.override { gnutlsSupport = true; sslSupport = false; };
++in
+ stdenv.mkDerivation rec {
+   name = "gitkraken-${version}";
+-  version = "3.3.4";
++  version = "3.4.0";
+ 
+   src = fetchurl {
+     url = "https://release.gitkraken.com/linux/v${version}.deb";
+-    sha256 = "1djrbpm1f258cicf65ddvndpxi1izmnc12253k1zwl77z4jjbwls";
++    sha256 = "0jj3a02bz30xa7p4migyhvxd9s0cllymsp1rdh2pbh40p79g1fp1";
+   };
+ 
+   libPath = makeLibraryPath [
+     stdenv.cc.cc.lib
+-    curl
++    curlWithGnuTls
+     udev
+     libX11
+     libXext
