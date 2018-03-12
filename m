@@ -1,17 +1,37 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Mon, 12 Mar 2018 15:33:32 +0000
-Message-ID: <36755.c372352400@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos ddclient: support multiple domains and run via systemd timer
+Date: Mon, 12 Mar 2018 15:37:19 +0000
+Message-ID: <36864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372352400
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36864
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we start deleting branches, then our Git repo cannot be relied on anymore as a place where we can safely keep our sources. It means we should warn users that e.g. `fetchFromGitHub` might not work in the future because referenced revisions might disappear. Also, will there be a backup? What if we delete a branch and two years later realize it may have contained something useful? It all seems pretty risky just to make tab completion work better.
+###### Motivation for this change
 
-@shlevy Sure, force-pushes should be disabled but I don't think GitHub allows that for an entire repository. I also agree that creating new branches should be limited (e.g. only to collaborations between multiple people).
+Some providers can handle multiple domains so add support for that.
+
+Additionally, ddclient will by default run all the time and then do its thing at an interval. The interval is quite short by default (10 minutes) but if someone was increase that to half a day (as an example) it would be pointless to leave the ddclient running for the entire time. Instead we just let systemd handle the timing.
+
+Running with this set-up here - so far it looks good.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36864
+base-commit: 603a369b8944c2b2f15c67218f345211fafda6fa
