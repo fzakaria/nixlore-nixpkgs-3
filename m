@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx_rtd_theme: 0.1.9 -> 0.2.5b2
-Date: Mon, 12 Mar 2018 12:33:57 +0000
-Message-ID: <36857.merged.1520858037@nixpkgs.nixlore.dev>
-In-Reply-To: <36857@nixpkgs.nixlore.dev>
-References: <36857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update vim plugins for 18.03
+Date: Mon, 12 Mar 2018 12:35:27 +0000
+Message-ID: <36860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36857
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36860
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 669cbb63d089917c089b17a8bd39791375782e26.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36860
+base-commit: 6afcd42e3b36c0679db8ae7d64588ea6d3ba374e
