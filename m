@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: MinGW-W64 cross-compilation bug roundup
-Date: Mon, 12 Mar 2018 04:46:13 +0000
-Message-ID: <24984.c372192664@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 05:02:12 +0000
+Message-ID: <24984.c372194365@nixpkgs.nixlore.dev>
 In-Reply-To: <24984@nixpkgs.nixlore.dev>
 References: <24984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-372192664
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-372194365
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angerman any of this remains?
+@Ericson2314 bumping mingw certainly. There some other strange linking issues I’m currently following. Not sure if this is only related to the Haskell builder or a broader issue.
