@@ -1,24 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: Prepare for #34444
-Date: Mon, 12 Mar 2018 23:05:02 +0000
-Message-ID: <36885.c372491718@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 23:06:36 +0000
+Message-ID: <36885.merged.1520895996@nixpkgs.nixlore.dev>
 In-Reply-To: <36885@nixpkgs.nixlore.dev>
 References: <36885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36885#issuecomment-372491718
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36885
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36885&attempt_id=1a1c14c5-5822-4e96-b1a6-b9f6b5659bad)
-
-Attempted: nethack
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: ceph, dvdisaster, pharo, pond, robo3t
-
-Partial log (click to expand)
-```
-/nix/store/z1v51i8zviwij91nfgrn86103nbs8ik2-nethack-3.6.0
-```
+Merged into master as 62ca2316a4a20a99ff87650065f63697bb9af6f6.
