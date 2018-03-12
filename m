@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxhexeditor: 0.22 -> 0.24
-Date: Mon, 12 Mar 2018 07:52:37 +0000
-Message-ID: <36832.c372220220@nixpkgs.nixlore.dev>
-In-Reply-To: <36832@nixpkgs.nixlore.dev>
-References: <36832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nftables: 0.8.2 -> 0.8.3
+Date: Mon, 12 Mar 2018 08:06:57 +0000
+Message-ID: <36849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36832#issuecomment-372220220
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36849
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36832&attempt_id=7d164c79-2bc2-4547-b095-e403b4d6bfb0)
+###### Motivation for this change
 
-Attempted: wxhexeditor
+###### Things done
 
-Partial log (click to expand)
-```
-             ^~~~~~~~
-/nix/store/43rwn4kzfcg4i020cdmnijr7089dxk4x-wxwidgets-3.1.0/include/wx-3.1/wx/string.h:3267:13: note: candidate: wxString& wxString::operator+=(unsigned char)
-   wxString& operator+=(unsigned char ch) { return *this += wxUniChar(ch); }
-             ^~~~~~~~
-/nix/store/43rwn4kzfcg4i020cdmnijr7089dxk4x-wxwidgets-3.1.0/include/wx-3.1/wx/string.h:3268:13: note: candidate: wxString& wxString::operator+=(wchar_t)
-   wxString& operator+=(wchar_t ch) { return *this += wxUniChar(ch); }
-             ^~~~~~~~
-make: *** [Makefile:58: src/HexEditorCtrl/wxHexCtrl/wxHexCtrl.o] Error 1
-builder for '/nix/store/wgylyy8fv1l248y3dziia504b4nsshqk-wxHexEditor-v0.24.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/wgylyy8fv1l248y3dziia504b4nsshqk-wxHexEditor-v0.24.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36849
+base-commit: 86f96237eec19636c8b0d3f539f0fbd60cbdb0d3
