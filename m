@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.17.10 -> 3.17.11
-Date: Mon, 12 Mar 2018 20:00:53 +0000
-Message-ID: <36877.c372443564@nixpkgs.nixlore.dev>
-In-Reply-To: <36877@nixpkgs.nixlore.dev>
-References: <36877@nixpkgs.nixlore.dev>
+Subject: hostname disappears after starting DHCP
+Date: Mon, 12 Mar 2018 20:02:15 +0000
+Message-ID: <36878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36877#issuecomment-372443564
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36878
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36877&attempt_id=28aa09e6-cd98-4758-ba0b-25926a533827)
+## Issue description
+On xserver applications I was getting `unable to open display ":0.0"` after connecting to the internet. Seemingly after discussion on the #nixos irc, this is because `hostname` which I set to localhost in my config.nix ` networking.hostname="localhost"; ` returns `localhost` but after running `sudo dhclient wlp2s0`, and essentialy connect to the wifi, (useing wpa_supplicant and networkmanager), causes `hostname` to return nothing, and all xorg apps to complain about no display ":0.0"
 
-Attempted: hplip
 
-Partial log (click to expand)
+### Steps to reproduce
+sudo wpa_supplicant -B -i wlp2s0 -Dnl80211 -c /etc/wpa_supplicant.conf  
+sudo dhclient wlp2s0
+firefox
+=>  unable to open display ":0.0"`
+
+
+## Technical details
 ```
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/upgrade.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/devicesettings.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/diagnose_queues.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/makeuri.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/faxsetup.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/share/hplip/__init__.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/lib/cups/backend/hpfax: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11/lib/cups/filter/pstotiff: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-checking for references to /tmp/nix-build-hplip-3.17.11.drv-0 in /nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11...
-/nix/store/6im0n637qrvqbrq79359fa6z6wx8ii0n-hplip-3.17.11
+ ~ nix-shell -p nix-info --run "nix-info -m"                        ~
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3146.084445b8f38 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-unstable-18.03pre130932.cc4677c36ee, nixos-17.09.3146.084445b8f38"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+ps. a workaround is
+`sudo hostname localhost`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36878
