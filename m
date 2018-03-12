@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.FileFnMatch: init at 0.02
-Date: Mon, 12 Mar 2018 12:01:54 +0000
-Message-ID: <36858.c372286619@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 12:05:28 +0000
+Message-ID: <36858.merged.1520856328@nixpkgs.nixlore.dev>
 In-Reply-To: <36858@nixpkgs.nixlore.dev>
 References: <36858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36858#issuecomment-372286619
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36858
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36858&attempt_id=66d48b1a-cf7f-4d63-9beb-911a84989897)
-
-Attempted: perlPackages.FileFnMatch
-
-Partial log (click to expand)
-```
-post-installation fixup
-Moving /nix/store/95kp6vsif2hklb5z61pi2qwkjq5amdyl-perl-File-FnMatch-0.02/share/man/man3 to /nix/store/alhy58dd9v17g1izanlkj5g127gwlfwh-perl-File-FnMatch-0.02-devdoc/share/man/man3
-Removing empty /nix/store/95kp6vsif2hklb5z61pi2qwkjq5amdyl-perl-File-FnMatch-0.02/share/man/ and (possibly) its parents
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/95kp6vsif2hklb5z61pi2qwkjq5amdyl-perl-File-FnMatch-0.02/lib
-patching script interpreter paths in /nix/store/95kp6vsif2hklb5z61pi2qwkjq5amdyl-perl-File-FnMatch-0.02
-gzipping man pages under /nix/store/alhy58dd9v17g1izanlkj5g127gwlfwh-perl-File-FnMatch-0.02-devdoc/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/alhy58dd9v17g1izanlkj5g127gwlfwh-perl-File-FnMatch-0.02-devdoc
-/nix/store/95kp6vsif2hklb5z61pi2qwkjq5amdyl-perl-File-FnMatch-0.02
-```
+Merged into master as a6c5515c6744f3144dc20f50a015646106d2c31d.
