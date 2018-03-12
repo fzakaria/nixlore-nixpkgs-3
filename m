@@ -1,15 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a containerd module
-Date: Mon, 12 Mar 2018 11:01:46 +0000
-Message-ID: <34402.c372270622@nixpkgs.nixlore.dev>
-In-Reply-To: <34402@nixpkgs.nixlore.dev>
-References: <34402@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs master breaks nixops
+Date: Mon, 12 Mar 2018 20:24:47 +0000
+Message-ID: <34253.c372450327@nixpkgs.nixlore.dev>
+In-Reply-To: <34253@nixpkgs.nixlore.dev>
+References: <34253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34402#issuecomment-372270622
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34253#issuecomment-372450327
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 oh.. seems like I didn't correctly update that file frol my nixos configuration, sorry 🙇, I'll update 😇
+~~Deploying 18.03 over 17.09 fails for me: https://github.com/NixOS/nixops/issues/907~~
+
+This seems to have been a local weirdness of some kind. I closed the issue.
