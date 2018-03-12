@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clingo: fix URL
-Date: Mon, 12 Mar 2018 17:16:11 +0000
-Message-ID: <36871.c372390170@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 17:16:41 +0000
+Message-ID: <36871.c372390364@nixpkgs.nixlore.dev>
 In-Reply-To: <36871@nixpkgs.nixlore.dev>
 References: <36871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372390170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372390364
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36871&attempt_id=9b2b05e9-eddf-4164-894b-7f8cced76170)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36871&attempt_id=b0f9b509-954e-4f3e-988a-444a6cdd2668)
 
 Attempted: clingo
 
 Partial log (click to expand)
 ```
-/nix/store/7kxhd33j9z85a17j4f86wpn7b5kdpz44-clingo-5.2.2
+shrinking /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/bin/clasp
+shrinking /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/bin/reify
+shrinking /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/bin/gringo
+shrinking /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/bin/clingo
+shrinking /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/lib/libclingo.so.1.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/lib  /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2/bin
+patching script interpreter paths in /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2
+checking for references to /build in /nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2...
+/nix/store/gylvga31c3b31c0hyn6vaqlfxlyy627x-clingo-5.2.2
 ```
