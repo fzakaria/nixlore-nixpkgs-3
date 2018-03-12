@@ -1,76 +1,34 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcal: 1.7 -> 1.8
-Date: Mon, 12 Mar 2018 17:46:55 +0000
-Message-ID: <36873.patch.59cc47d802f4@nixpkgs.nixlore.dev>
-In-Reply-To: <36873@nixpkgs.nixlore.dev>
-References: <36873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sambaMaster: 4.8.0_2018-01-25 -> 2018-03-09
+Date: Mon, 12 Mar 2018 17:56:19 +0000
+Message-ID: <36874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36873/commits/59cc47d802f434627707a7dc94189ce3a90b5178
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36874
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests failed for a good reason on Darwin and should not have been
-disabled. The issue has been resolved upstream with version 1.8 which
-now also supports AArch64.
----
- pkgs/applications/science/math/bcal/default.nix | 9 ++++-----
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Bring sambaMaster up to 4.8-rc4 to enable testing for 4.8 stable release. Samba test ran by overriding samba with sambaMaster, which passed.
 
-diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
-index 9a0a084a1f02..8db4bd157df6 100644
---- a/pkgs/applications/science/math/bcal/default.nix
-+++ b/pkgs/applications/science/math/bcal/default.nix
-@@ -4,30 +4,29 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "bcal-${version}";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "bcal";
-     rev = "v${version}";
--    sha256 = "08cqp2jysvy743gmwpzkbqhybsb49n65r63z3if53m3y59qg4aw8";
-+    sha256 = "0jdn46wzwq7yn3x6p1xyqarp52pcr0ghnfhkm7nyxv734g1abw7r";
-   };
- 
-   nativeBuildInputs = [ python3Packages.pytest ];
- 
--  doCheck = !stdenv.isDarwin;
-+  doCheck = true;
-   checkPhase = ''
-     python3 -m pytest test.py
-   '';
- 
--  makeFlags = [ "CC=cc" ];
-   installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
- 
-   meta = {
-     description = "Storage conversion and expression calculator";
-     homepage = https://github.com/jarun/bcal;
-     license = licenses.gpl3;
--    platforms = [ "x86_64-darwin" "x86_64-linux" ];
-+    platforms = [ "aarch64-linux" "x86_64-darwin" "x86_64-linux" ];
-     maintainers = with maintainers; [ jfrankenau ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b3d29ce57ea..60c8421d8461 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19945,9 +19945,7 @@ with pkgs;
- 
-   pcalc = callPackage ../applications/science/math/pcalc { };
- 
--  bcal = callPackage ../applications/science/math/bcal {
--    stdenv = gccStdenv;
--  };
-+  bcal = callPackage ../applications/science/math/bcal { };
- 
-   pspp = callPackage ../applications/science/math/pspp {
-     inherit (gnome3) gtksourceview;
+Not sure if the <ver>_<date> is the preferred naming scheme for evergreen packages... Let me know if a different style is preferred.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36874
+base-commit: 28264de9fcbf24b9c5076199a4dc4d8375f7964b
