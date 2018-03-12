@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_udisks2:_2.1.6_=E2=86=92_2.7.6?=
-Date: Mon, 12 Mar 2018 19:36:11 +0000
-Message-ID: <35551.c372436658@nixpkgs.nixlore.dev>
-In-Reply-To: <35551@nixpkgs.nixlore.dev>
-References: <35551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imlib2: 1.4.10 -> 1.5.0
+Date: Mon, 12 Mar 2018 20:34:20 +0000
+Message-ID: <35460.c372453119@nixpkgs.nixlore.dev>
+In-Reply-To: <35460@nixpkgs.nixlore.dev>
+References: <35460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35551#issuecomment-372436658
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35460#issuecomment-372453119
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will not have time to finish this anytime soon. Anyone want to take this over?
+Closing in favour of #36598 (staging). Thanks!
