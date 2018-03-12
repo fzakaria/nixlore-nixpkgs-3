@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nftables: 0.8.2 -> 0.8.3
-Date: Mon, 12 Mar 2018 11:53:01 +0000
-Message-ID: <36849.c372284554@nixpkgs.nixlore.dev>
-In-Reply-To: <36849@nixpkgs.nixlore.dev>
-References: <36849@nixpkgs.nixlore.dev>
+Subject: Re: couchdb: build fails with erlang issue
+Date: Mon, 12 Mar 2018 11:58:19 +0000
+Message-ID: <36823.c372285780@nixpkgs.nixlore.dev>
+In-Reply-To: <36823@nixpkgs.nixlore.dev>
+References: <36823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36849#issuecomment-372284554
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36823#issuecomment-372285780
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also backported: ce68ae5d9a03398824d1646dc7a6c9daccba1730
+After reproducing this issue, I made a trivial change to `gtk-doc` (added `bash` to `nativeBuildInputs`, which doesn't really do anything relevant except change the derivation hash). That triggered a rebuild of `erlang` (among others), and now `couchdb` build succeeds. 
+
+So this issue seems unrelated to `gtk-doc` and the commits mentioned above. 
+It rather looks like some kind of non-determinism or hidden dependencies in `erlang` or further down its dependency chain.
+
+`erlang` is one of those non-deterministic packages: A sandboxed forced rebuild (`nix-build --check`) results in 
+```
+error: derivation '/nix/store/hv9b4igl5rfz6r503blvmzjhmkc2wsna-erlang-19.3.6.4.drv'
+may not be deterministic: output '/nix/store/3agdwfc2w9ch4mhria6l9f623yyj55hn-erlang-19.3.6.4' 
+differs
+```
