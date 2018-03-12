@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.FileFnMatch: init at 0.02
-Date: Mon, 12 Mar 2018 12:05:28 +0000
-Message-ID: <36858.merged.1520856328@nixpkgs.nixlore.dev>
-In-Reply-To: <36858@nixpkgs.nixlore.dev>
-References: <36858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini 16.0.671->16.5.405
+Date: Mon, 12 Mar 2018 12:06:05 +0000
+Message-ID: <36826.c372287611@nixpkgs.nixlore.dev>
+In-Reply-To: <36826@nixpkgs.nixlore.dev>
+References: <36826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36858
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36826#issuecomment-372287611
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c5515c6744f3144dc20f50a015646106d2c31d.
+No, that's fine. And yes, a manual step is required to build it, so the bot can't build it.
+Thanks.
