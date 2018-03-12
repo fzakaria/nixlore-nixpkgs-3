@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add NixOS option for /etc/fuse.conf entries
-Date: Sun, 11 Mar 2018 20:52:47 +0000
-Message-ID: <30923.c372148137@nixpkgs.nixlore.dev>
-In-Reply-To: <30923@nixpkgs.nixlore.dev>
-References: <30923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
+Date: Mon, 12 Mar 2018 18:52:26 +0000
+Message-ID: <30881.c372423342@nixpkgs.nixlore.dev>
+In-Reply-To: <30881@nixpkgs.nixlore.dev>
+References: <30881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30923#issuecomment-372148137
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-372423342
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was there any PR being open relating to this issue? Maybe rephrasing an issue to sound more like a feature request then a question, would be better. Also it wouldn't hurt bringing this up on the mailing list.
+Having a different bundler in ruby.devEnv and nixpkgs breaks applications that uses bundler such as `vagrant`. This is unacceptable and should be addressed.
