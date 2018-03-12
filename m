@@ -1,49 +1,129 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
-Date: Mon, 12 Mar 2018 02:06:06 +0000
-Message-ID: <36842@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixpkgs/tests: create nixos-independent PoC tests for libreoffice, maxima
+Date: Mon, 12 Mar 2018 02:06:07 +0000
+Message-ID: <36842.patch.49c18a375c24@nixpkgs.nixlore.dev>
+In-Reply-To: <36842@nixpkgs.nixlore.dev>
+References: <36842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842/commits/49c18a375c24d1743ec10a11c73afa52591acaae
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for `libreoffice`, `maxima`, `texlive`, `imagemagick`, `zathura`, `evince`, `youtube-dl`
-
-###### Motivation for this change
-
-Some things in Nixpkgs are testable via NixOS test, which is good.
-
-But NixOS tests are an integration test framework for an OS. So they need a system path with a lot of things, a long list of system services, require `/dev/kvm` access, boot a full NixOS instance which is not instant — especially in KVM, have significant overhead even afterwards and a lot of sources of non-determinism and hard-to-track state transitions.
-
-Also, they currently only support keyboard input.
-
-What I present is a sample of how simple minimally useful tests «nothing obvious is broken» can be.
-
-Highlights:
-- Cheap; if I need X I just run `xdummy`, if I don't — even better.
-- Self-contained: if you see something working in a sandbox test without VMs, you can always reproduce it inside a proper combination of namespace jails, and probably you can just run it in a `nix-shell`.
-- Mouse-compatible: the recently added `fmbt` has an acceptable interface for OCR-driven mouse-based GUI testing.
-- Transparent: I run few enough processes that I don't need to put random sleeps to let things settle. I know what I am waiting for and I can poll its state directly.
-- Can test application-level integration: see a test that checks that Zathura can open pdfLaTeX output.
-- Meta.
-- There are some brief comments about the intent and planned evolution of the code.
-
-Not done — more examples:
-- Any abstraction. Current version of abstraction is _still_ somewhat weird, should be replaced after we have more tests.
-- Any support for a test suite as a coherent whole. Well, you can build the entire `default.nix`.
-- Connecting packages (and especially libraries) and tests. Realistically, `maxima.nix` is not a test for Maxima — it is a test for SBCL. How this should be reflected? This is a large an complicated topic, and NixOS tests could be the first goal anyway.
-- Non-default pre-processing for OCR: right now I use a huge DPI or zoom on a small screen geometry precisely to make sure that a character is not just an edge, as edge detection mangles single-pixel-wide characters too much to recognise.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] almost NixOS
-- ~Tested via one or more NixOS test(s) if existing and applicable for the change~ Emphatically not applicable
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36842
-base-commit: 0077c7651c572b237f243abc898d1e0a84971d0b
+ tests/libreoffice.nix | 88 +++++++++++++++++++++++++++++++++++++++++++
+ tests/maxima.nix      |  8 ++++
+ 2 files changed, 96 insertions(+)
+ create mode 100644 tests/libreoffice.nix
+ create mode 100644 tests/maxima.nix
+
+diff --git a/tests/libreoffice.nix b/tests/libreoffice.nix
+new file mode 100644
+index 000000000000..bc6f6209746b
+--- /dev/null
++++ b/tests/libreoffice.nix
+@@ -0,0 +1,88 @@
++{ runCommand, lib
++, xdummy, xorg, ratpoison, fmbt
++, libreoffice
++, dbus, makeFontsConf, dejavu_fonts, carlito
++}:
++let
++  dbusScript = ''
++    mytmp="''${TMPDIR:-/tmp}/temporary-bus-$(id -u)/"
++    mkdir -p "$mytmp"
++    dbusdir="$(mktemp -d -p "$mytmp")"
++    echo "$dbusdir" >&2
++    cat "${dbus}/share/dbus-1/system.conf" | grep -v '[<]user[>]messagebus' > "$dbusdir/system.conf"
++    "${dbus}"/bin/dbus-daemon --nopidfile --nofork --config-file "${dbus}"/share/dbus-1/session.conf --address "unix:path=$dbusdir/session"  >&2 &
++    "${dbus}"/bin/dbus-daemon --nopidfile --nofork --config-file "$dbusdir/system.conf" --address "unix:path=$dbusdir/system" >&2 &
++    export DBUS_SESSION_BUS_ADDRESS="unix:path=$dbusdir/session"
++    export DBUS_SYSTEM_BUS_ADDRESS="unix:path=$dbusdir/system"
++  '';
++  xdummyScript = ''
++    export DISPLAY=":23"
++    xdummy "$DISPLAY" &
++    while ! xprop -root; do
++      sleep 1;
++    done
++
++    xrandr --output default --mode 800x600
++    xrandr --dpi 200
++    echo Xft.dpi:200 | xrdb -
++    xrdb -query
++
++    ratpoison &
++  '';
++  fontconfigScript = ''
++    export FONTCONFIG_FILE="${makeFontsConf {
++      fontDirectories = [ dejavu_fonts carlito ];
++    }}"
++  '';
++  fmbtHeader = ''
++    import os
++    import sys
++    import fmbtx11
++    import time
++
++    screen = fmbtx11.Screen()
++    screen.refreshScreenshot()
++
++  '';
++  fmbtScripts = {
++    startSpreadsheet = ''
++      if(not screen.verifyOcrText("File",match=1,area=[0.0, 0.0, 0.2, 0.2])):
++        exit(1)
++      screen.tapOcrText("File", area=[0.0, 0.0, 0.2, 0.2])
++      if(not screen.waitOcrText("New",area=[0.0, 0.0, 0.2, 0.2])):
++        exit(2)
++      screen.tapOcrText("New", area=[0.0, 0.0, 0.2, 0.2])
++      if(not screen.waitOcrText("Spreadsheet",area=[0.0, 0.0, 0.7, 0.2])):
++        exit(3)
++      screen.tapOcrText("Spreadsheet", area=[0.0, 0.0, 0.7, 0.2])
++      time.sleep(1)
++      screen.refreshScreenshot()
++    '';
++  };
++in
++runCommand "test-libreoffice" {
++  buildInputs = [
++    xorg.xprop xorg.xrandr xorg.xrdb xdummy ratpoison
++    libreoffice dbus
++    fmbt
++    ];
++  } ''
++  set -x
++  ${xdummyScript}
++  ${dbusScript}
++  ${fontconfigScript}
++
++  export HOME="$PWD"
++  soffice &
++
++  while ! ratpoison -c "windows %c" | grep -i libreoffice; do
++    sleep 1
++  done
++
++  fmbt-python -c '${fmbtHeader}${fmbtScripts.startSpreadsheet}'
++  ratpoison -c windows | grep "Calc"
++
++  mkdir -p "$out"/share/
++  cp -r screenshots "$out/share"
++  exit 0
++''
+diff --git a/tests/maxima.nix b/tests/maxima.nix
+new file mode 100644
+index 000000000000..3203a12f9ffd
+--- /dev/null
++++ b/tests/maxima.nix
+@@ -0,0 +1,8 @@
++{ runCommand, lib
++, maxima
++}:
++runCommand "test-maxima" { 
++  buildInputs = [maxima];
++} ''
++  echo 'string(diff(x^2,x));' | maxima --very-quiet | tee log | grep ' 2[*]x$' > $out
++''
