@@ -1,17 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clingo: fix URL
-Date: Mon, 12 Mar 2018 17:05:27 +0000
-Message-ID: <36871.c372386291@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 17:06:38 +0000
+Message-ID: <36871.c372386704@nixpkgs.nixlore.dev>
 In-Reply-To: <36871@nixpkgs.nixlore.dev>
 References: <36871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372386291
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372386704
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I guess I should just user `urls` to include both `/releases/` and `/archive/` as options. But first I will abuse your PR to check if Darwin builds work…
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36871&attempt_id=fc71b051-a7fe-462c-ba1e-68ec3ae7dd51)
 
-@GrahamcOfBorg build clingo
+Attempted: clingo
+
+Partial log (click to expand)
+```
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/clasp
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/reify
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/gringo
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/clingo
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/lib/libclingo.so.1.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/lib  /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin
+patching script interpreter paths in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2
+checking for references to /build in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2...
+/nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2
+```
