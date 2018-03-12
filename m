@@ -1,23 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "phryneas" <phryneas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak_client is broken in master
-Date: Mon, 12 Mar 2018 17:35:10 +0000
-Message-ID: <36793.c372396660@nixpkgs.nixlore.dev>
-In-Reply-To: <36793@nixpkgs.nixlore.dev>
-References: <36793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 3.3.4 -> 3.4.0
+Date: Mon, 12 Mar 2018 17:37:40 +0000
+Message-ID: <36872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-372396660
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36872
+X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a good answer, really, last time I had this problem I put together this kludge to show me what things I had installed using Qt :
+###### Motivation for this change
 
-```
-for x in ~/.nix-profile/bin/*; do refs=$(nix-store -qR $x); printf "%s",$refs|grep -q qt && (echo $x; printf "%s",$refs|grep qt|sed 's/^/  /'); done |& tee qt.refs.log
-```
+###### Things done
 
-You could try that or something similar and see if you have anything using qt 5.9 or something...  :/
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Hopefully one could do something magic with `nix why-depends` but I didn't think of a good way last time this happened to me :).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36872
+base-commit: fb5815badf98c280706cb721a4d77f8f00454443
