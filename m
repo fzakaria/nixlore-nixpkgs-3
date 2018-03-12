@@ -1,19 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "afldcr" <afldcr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini 16.0.671->16.5.405
-Date: Mon, 12 Mar 2018 07:48:06 +0000
-Message-ID: <36826.c372219337@nixpkgs.nixlore.dev>
-In-Reply-To: <36826@nixpkgs.nixlore.dev>
-References: <36826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.3.2 -> 1.3.3
+Date: Mon, 12 Mar 2018 07:48:43 +0000
+Message-ID: <36812.c372219454@nixpkgs.nixlore.dev>
+In-Reply-To: <36812@nixpkgs.nixlore.dev>
+References: <36812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36826#issuecomment-372219337
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36812#issuecomment-372219454
+X-GitHub-Login: afldcr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux
+Looks good to me, thanks for doing this! 
 
-The following builds were skipped because they don't evaluate on aarch64-linux: houdini
-
-No log is available.
+I cant tell what those build failures are though; those look like successful builds.
