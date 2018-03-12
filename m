@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Mon, 12 Mar 2018 13:15:04 +0000
-Message-ID: <36755.c372305197@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: add `theme` option
+Date: Mon, 12 Mar 2018 13:16:31 +0000
+Message-ID: <36785.c372305575@nixpkgs.nixlore.dev>
+In-Reply-To: <36785@nixpkgs.nixlore.dev>
+References: <36785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372305197
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36785#issuecomment-372305575
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, if we're actually going to take a hard line "history is history and can't ever be deleted" stance, then we should disable all force-pushes and probably have a stricter approval process for creating new branches.
+@garbas do you like the change now?  %)
