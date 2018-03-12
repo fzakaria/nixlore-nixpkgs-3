@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.3.2 -> 1.3.3
-Date: Mon, 12 Mar 2018 02:07:14 +0000
-Message-ID: <36812.c372174131@nixpkgs.nixlore.dev>
-In-Reply-To: <36812@nixpkgs.nixlore.dev>
-References: <36812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: 1.2.9 -> 1.2.10
+Date: Mon, 12 Mar 2018 02:07:59 +0000
+Message-ID: <36610.closed.1520820479@nixpkgs.nixlore.dev>
+In-Reply-To: <36610@nixpkgs.nixlore.dev>
+References: <36610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36812#issuecomment-372174131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36610
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitea
+Closed without merging.
