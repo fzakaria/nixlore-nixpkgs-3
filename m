@@ -1,53 +1,65 @@
 From: "Adam Washington" <adam.washington@stfc.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.unittest-xml-reporting: init at 2.1.1
-Date: Mon, 12 Mar 2018 09:28:31 +0000
-Message-ID: <36852.patch.db2e6b6e9a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackage.bumps: init at 0.7.6
+Date: Mon, 12 Mar 2018 09:28:32 +0000
+Message-ID: <36852.patch.242e37800b29@nixpkgs.nixlore.dev>
 In-Reply-To: <36852@nixpkgs.nixlore.dev>
 References: <36852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852/commits/db2e6b6e9a98b7432e29d57dbd3340124a0dc9bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852/commits/242e37800b2968380212211af62b1c18e2ad74c2
 X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is used by Sasview, which will be added in a later commit.
+This package is required by SasView, which will be added in a later commit.
 ---
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ .../python-modules/bumps/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bumps/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc525cb1c9f8..298c8145b0ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17349,6 +17349,29 @@ in {
-     };
-   };
- 
-+  unittest-xml-reporting = buildPythonPackage rec {
-+    name = "${pname}-${version}";
-+    pname = "unittest-xml-reporting";
-+    version = "2.1.1";
+diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
+new file mode 100644
+index 000000000000..f7ba5f3626c1
+--- /dev/null
++++ b/pkgs/development/python-modules/bumps/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchPypi, six}:
 +
-+    propagatedBuildInputs = with self; [six];
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "bumps";
++  version = "0.7.6";
 +
-+    # The tarball from Pypi doesn't actually contain the unit tests
-+    doCheck = false;
++  propagatedBuildInputs = [six];
 +
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "1jwkqx5gfphkymp3xwqvlb94ng22gpbqh36vbbnsrpk1a0mammm6";
-+    };
-+    meta = with stdenv.lib; {
-+      homepage = https://github.com/xmlrunner/unittest-xml-reporting/tree/master/;
-+      description = "A unittest runner that can save test results to XML files";
-+      license = licenses.bsd2;
-+      maintainers = with maintainers; [ rprospero ];
-+    };
++  # Bumps does not provide its own tests.py, so the test
++  # always fails
++  doCheck = false;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ahzw8ls9wsz2ks668s15zskyykib52fhi07mg50hp7lw9avqb5k";
 +  };
 +
++  meta = with stdenv.lib; {
++    homepage = http://www.reflectometry.org/danse/software.html;
++    description = "Data fitting with bayesian uncertainty analysis";
++    maintainers = with maintainers; [ rprospero ];
++    license = licenses.publicDomain;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 298c8145b0ee..8759680e5e7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1321,6 +1321,8 @@ in {
+     enablePython = true;
+   });
+ 
++  bumps = callPackage ../development/python-modules/bumps {};
 +
-   uritemplate_py = buildPythonPackage rec {
-     name = "uritemplate.py-${version}";
-     version = "0.3.0";
+   buttersink = buildPythonPackage rec {
+     name = "buttersink-0.6.8";
+ 
