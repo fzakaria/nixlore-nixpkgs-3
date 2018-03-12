@@ -1,15 +1,32 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.XMLParser fails to cross-compile
-Date: Mon, 12 Mar 2018 00:23:22 +0000
-Message-ID: <36675.c372163196@nixpkgs.nixlore.dev>
-In-Reply-To: <36675@nixpkgs.nixlore.dev>
-References: <36675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.shapely: fix darwin build
+Date: Mon, 12 Mar 2018 00:49:48 +0000
+Message-ID: <36837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36675#issuecomment-372163196
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36837
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit hesitant to revert an unambiguous if partial improvement for the pure true cross-country case, but I don't want to gratuitously break things, even inherently impure/unsupported things like binfmt for cross. Do you have any thoughts on how you can fit your needs without requiring us to solve all binfmt-capable cases at once?
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36837
+base-commit: e31f49f6719b24e0e5000a36a5c958bc25bf066c
