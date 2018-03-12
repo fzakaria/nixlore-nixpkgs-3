@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updates gist to 4.6.2
-Date: Mon, 12 Mar 2018 01:29:52 +0000
-Message-ID: <36839.c372169338@nixpkgs.nixlore.dev>
-In-Reply-To: <36839@nixpkgs.nixlore.dev>
-References: <36839@nixpkgs.nixlore.dev>
+Subject: Proposal: Allow NixOS to use alternate profile paths.
+Date: Mon, 12 Mar 2018 01:33:46 +0000
+Message-ID: <36840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36839#issuecomment-372169338
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36840
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36839&attempt_id=dc829a34-bd13-4cf1-a121-32f8a3aa3a4d)
+As it stands, `nix-env --switch profiles` can be used to make Nix use non-standard profile paths. This is useful when multiple nix installations are using the same database. However, NixOS always uses `/nix/var/nix/profiles/system` and can conflict with other NixOS installations using the same database. Another issue is that NixOS forces `/nix/var/nix/profiles/default` into each users path even if root has moved their default profile with `nix-env`.
 
-Attempted: gist
+For starters, I propose adding an option like `system.systemProfile` to the NixOS configuration. By default, it would be set to the current `/nix/var/nix/profiles/system`.
 
-Partial log (click to expand)
-```
-  Gem home: /nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2/lib/ruby/gems/2.4.0
-Successfully installed gist-4.6.2
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2
-patching script interpreter paths in /nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2
-/nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2/lib/ruby/gems/2.4.0/gems/gist-4.6.2/build/gist: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
-/nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2/lib/ruby/gems/2.4.0/gems/gist-4.6.2/bin/gist: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
-checking for references to /build in /nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2...
-/nix/store/kf1c2lll6vpswk510zvps7pzw3m6yd4n-gist-4.6.2
-```
+Additional possibilities include adding `/nix/var/nix/profiles/` implicitly and make the value simply `system`. The alternative would be to allow arbitrary profile locations and implicitly set the location as a GC root.
+
+Subsequent changes could pertain to the `default` profile which is used implicitly on NixOS and alternate Nix environments. While its issues could be avoided by switching root's profile, it can still get it the way of a shared database.
+
+Thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36840
