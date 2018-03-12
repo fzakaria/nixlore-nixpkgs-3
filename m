@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update vim plugins
-Date: Mon, 12 Mar 2018 12:30:59 +0000
-Message-ID: <36856.merged.1520857859@nixpkgs.nixlore.dev>
-In-Reply-To: <36856@nixpkgs.nixlore.dev>
-References: <36856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinx_rtd_theme: 0.1.9 -> 0.2.5b2
+Date: Mon, 12 Mar 2018 12:33:57 +0000
+Message-ID: <36857.merged.1520858037@nixpkgs.nixlore.dev>
+In-Reply-To: <36857@nixpkgs.nixlore.dev>
+References: <36857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36856
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36857
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf25a02027c5aae13b7e7944a32f28cefffc2b9e.
+Merged into master as 669cbb63d089917c089b17a8bd39791375782e26.
