@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pcstat: init at (shortRev 91a7346)
-Date: Mon, 12 Mar 2018 13:42:00 +0000
-Message-ID: <33643.c372313166@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 14:02:53 +0000
+Message-ID: <33643.c372319988@nixpkgs.nixlore.dev>
 In-Reply-To: <33643@nixpkgs.nixlore.dev>
 References: <33643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33643#issuecomment-372313166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33643#issuecomment-372319988
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33643&attempt_id=308d3100-d0f9-4c96-9dd0-cd59a9113ad4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33643&attempt_id=9cc65330-f37c-4afa-b425-ff6170eb553f)
 
 Attempted: pcstat
 
