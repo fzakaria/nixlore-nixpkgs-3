@@ -1,17 +1,15 @@
-From: "wereHamster" <wereHamster@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-env_-qas_fails_with_"error:_attribute_=E2=80=98glibc?= =?utf-8?q?=E2=80=99_missing"?=
-Date: Mon, 12 Mar 2018 18:26:32 +0000
-Message-ID: <36848.c372414872@nixpkgs.nixlore.dev>
-In-Reply-To: <36848@nixpkgs.nixlore.dev>
-References: <36848@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak_client is broken in master
+Date: Mon, 12 Mar 2018 18:29:55 +0000
+Message-ID: <36793.c372415993@nixpkgs.nixlore.dev>
+In-Reply-To: <36793@nixpkgs.nixlore.dev>
+References: <36793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36848#issuecomment-372414872
-X-GitHub-Login: wereHamster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-372415993
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are reliable, happen 100% of the time.
-
-It's strange that the two commands show a different error, even though the difference between the two commands is `--show-trace`.
+ `><` Weird thing is, this seems to happen with previous version of ts3client too. I wonder what changed… What I don't get is, even if I'm installing an older version, it breaks the same way. Is it a dynamic dep?
