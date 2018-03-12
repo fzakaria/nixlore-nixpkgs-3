@@ -1,19 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Mono/fixes
-Date: Mon, 12 Mar 2018 15:38:33 +0000
-Message-ID: <36711.c372354275@nixpkgs.nixlore.dev>
-In-Reply-To: <36711@nixpkgs.nixlore.dev>
-References: <36711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosquitto: 1.6.2 -> 1.6.3
+Date: Mon, 12 Mar 2018 15:41:00 +0000
+Message-ID: <36865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36711#issuecomment-372354275
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36865
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are all attributes that will be rebuild:
+###### Motivation for this change
 
-```
-openra keepass-keefox gdata-sharp dbus-sharp-glib-1_0 dotnetPackages.NUnitConsole dotnetPackages.NDeskOptions mono-zeroconf python27Packages.pythonnet dotnetPackages.SharpZipLib eventstore taglib-sharp mono dotnetPackages.MicrosoftDiaSymReader dotnetPackages.NUnit350 dotnetPackages.NUnit dotnetPackages.FSharpCompilerService hyena gnome-sharp dotnetPackages.SystemCollectionsImmutable131 fsharp convchain kodiPlugins.steam-launcher mono-addins libgdiplus gtk-sharp-2_0 keepass steam-run dotnetPackages.ExcelDna dotnetPackages.FsCheck262 mono40 dotnetPackages.NUnit3 gtk-sharp-3_0 steam gio-sharp mono50 dotnetPackages.Fake dotnetPackages.FsLexYacc704 dotnetPackages.FsCheck python36Packages.pythonnet dotnetPackages.FSharpFormatting dotnetPackages.OpenNAT supertux-editor dotnetPackages.Paket dbus-sharp-glib-2_0 dbus-sharp-1_0 tomboy dotnetPackages.ExtCore monodevelop linux-steam-integration dotnetPackages.RestSharp keepass-keeagent nant notify-sharp keepass-keepasshttp dotnetPackages.Projekt dotnetPackages.NewtonsoftJson sonarr pash dotnetPackages.Suave avrdudess dotnetPackages.FsUnit dotnetPackages.MonoNat dotnetPackages.MathNetNumerics dotnetPackages.FSharpDataSQLProvider mono46 steam-run-native dotnetPackages.MaxMindGeoIP2 dotnetbuildhelpers dotnetPackages.FSharpData225 pinta syntex dotnetPackages.NUnitRunners dotnetPackages.FsPickler dotnetPackages.FuzzyLogicLibrary dotnetPackages.SharpFont haxePackages.hxcs dotnetPackages.Nuget dotnetPackages.MicrosoftDiaSymReaderPortablePdb dotnetPackages.MonoAddins dafny dotnetPackages.UnionArgParser jackett unity3d dotnetPackages.FSharpCompilerCodeDom pdfmod dotnetPackages.Fantomas dotnetPackages.FsLexYacc boogie dotnetPackages.SystemCollectionsImmutable dotnetPackages.FSharpAutoComplete dotnetPackages.SystemValueTuple dbus-sharp-2_0 dotnetPackages.SystemReflectionMetadata wavefunctioncollapse dotnetPackages.FsCheckNunit dotnetPackages.ExcelDnaRegistration fsharp41 emby dotnetPackages.StyleCopMSBuild dotnetPackages.MaxMindDb dotnetPackages.SmartIrc4net dotnetPackages.FSharpData ckan dotnetPackages.FSharpCore dotnetPackages.Deedle dotnetPackages.FSharpCompilerTools mono5 dotnetPackages.StyleCopPlusMSBuild gtk-sharp-beans dotnetPackages.Autofac radarr dotnetPackages.GitVersionTree
-```
+mosquitto provides very helpful logging which was nowhere to be found when not run in the foreground so let's run it in the foreground.
+
+Also ~~~update it from 1.4.14 to 1.4.15 and~~~ build it with cmake on all platforms and quote the password so we can accept one with spaces.
+
+I really want to add some tests for this but I haven't done that yet.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36865
+base-commit: 1f46aaab1b679b4db0b78b3ee16c0978f0bf66aa
