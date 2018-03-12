@@ -1,32 +1,37 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] dvdisaster: Fix sse2 logic for cross and improved `meta.platforms`
-Date: Mon, 12 Mar 2018 22:57:41 +0000
-Message-ID: <36885.patch.59c656a42137@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nethack: Fix platform logic
+Date: Mon, 12 Mar 2018 22:57:42 +0000
+Message-ID: <36885.patch.94cbd141203c@nixpkgs.nixlore.dev>
 In-Reply-To: <36885@nixpkgs.nixlore.dev>
 References: <36885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36885/commits/59c656a42137e529cd77f7e42c559cef7c0e33f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36885/commits/94cbd141203ca5007bc56236e24eeceae42778aa
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/cd-dvd/dvdisaster/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/games/nethack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/cd-dvd/dvdisaster/default.nix b/pkgs/tools/cd-dvd/dvdisaster/default.nix
-index e70d259df683..590c32188141 100644
---- a/pkgs/tools/cd-dvd/dvdisaster/default.nix
-+++ b/pkgs/tools/cd-dvd/dvdisaster/default.nix
-@@ -33,8 +33,7 @@ stdenv.mkDerivation rec {
-     "--docdir=share/doc"
-     "--with-nls=yes"
-     "--with-embedded-src-path=no"
--  ] ++ stdenv.lib.optional (builtins.elem stdenv.system
--      stdenv.lib.platforms.x86_64) "--with-sse2=yes";
-+  ] ++ stdenv.lib.optional (stdenv.hostPlatform.isx86_64) "--with-sse2=yes";
+diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
+index d9ab3ee833b2..b67a79aa3fe7 100644
+--- a/pkgs/games/nethack/default.nix
++++ b/pkgs/games/nethack/default.nix
+@@ -2,11 +2,11 @@
  
-   # fatal error: inlined-icons.h: No such file or directory
-   enableParallelBuilding = false;
+ let
+   platform =
+-    if lib.elem stdenv.system lib.platforms.unix then "unix"
++    if stdenv.hostPlatform.isUnix then "unix"
+     else throw "Unknown platform for NetHack: ${stdenv.system}";
+   unixHint =
+-    if stdenv.isLinux then "linux"
+-    else if stdenv.isDarwin then "macosx10.10"
++    /**/ if stdenv.hostPlatform.isLinux  then "linux"
++    else if stdenv.hostPlatform.isDarwin then "macosx10.10"
+     # We probably want something different for Darwin
+     else "unix";
+   userDir = "~/.config/nethack";
