@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clingo: fix URL
-Date: Mon, 12 Mar 2018 17:12:34 +0000
-Message-ID: <36871.c372388880@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 17:13:35 +0000
+Message-ID: <36871.c372389238@nixpkgs.nixlore.dev>
 In-Reply-To: <36871@nixpkgs.nixlore.dev>
 References: <36871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372388880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871#issuecomment-372389238
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36871&attempt_id=5efead11-2250-4719-8463-acf5d2079802)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36871&attempt_id=8455d3d8-a74e-44d5-9f0e-6963a96dc5f5)
 
 Attempted: clingo
 
 Partial log (click to expand)
 ```
-/nix/store/c3y6fh3b7mz3d7w0l22fc0nc80v4vf9k-clingo-5.2.2
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/clingo
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/lpconvert
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/gringo
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin/reify
+shrinking /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/lib/libclingo.so.1.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/lib  /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2/bin 
+patching script interpreter paths in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2
+checking for references to /tmp/nix-build-clingo-5.2.2.drv-0 in /nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2...
+/nix/store/f571fr1kvxwvza9s6mp9mf3ik3qqrqvq-clingo-5.2.2
 ```
