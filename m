@@ -1,15 +1,19 @@
-From: "otwieracz" <otwieracz@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/znapzend: fix when no previous zetup
-Date: Mon, 12 Mar 2018 06:58:28 +0000
-Message-ID: <35073.c372210226@nixpkgs.nixlore.dev>
-In-Reply-To: <35073@nixpkgs.nixlore.dev>
-References: <35073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Mon, 12 Mar 2018 09:32:24 +0000
+Message-ID: <35334.c372245381@nixpkgs.nixlore.dev>
+In-Reply-To: <35334@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35073#issuecomment-372210226
-X-GitHub-Login: otwieracz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372245381
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I am no longer able to maintain here - at this moment I have no working NixOS/ZFS setup.
+Thanks for providing this patch!
+
+I want patchwork in nixpkgs, but I don't want this huge file in nixpkgs. This is definitively not the path to take for packages like this and we should look for a better solution how to package things like this (in the general case for nixpkgs, not only in this case).
+
+I would say **No!** don't merge this.
