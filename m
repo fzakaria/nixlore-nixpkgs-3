@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx_rtd_theme: 0.1.9 -> 0.2.5b2
-Date: Mon, 12 Mar 2018 12:17:27 +0000
-Message-ID: <36857.c372290331@nixpkgs.nixlore.dev>
-In-Reply-To: <36857@nixpkgs.nixlore.dev>
-References: <36857@nixpkgs.nixlore.dev>
+Subject: Re: clean up branches
+Date: Mon, 12 Mar 2018 12:23:07 +0000
+Message-ID: <36755.c372291713@nixpkgs.nixlore.dev>
+In-Reply-To: <36755@nixpkgs.nixlore.dev>
+References: <36755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36857#issuecomment-372290331
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372291713
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36857&attempt_id=bb33902e-85c2-46c6-ba56-1b949c5c5c9e)
+I disagree that we actually do lose history forever, as everyone who cloned before the deletion has it and can restore it at any point. What's the point of dvcs if not this? I also disagree that all history is worth keeping track of, *especially* on a shared mainline development tree. Would you propose we add branch protection to *all* branches so we can never force-push either?
 
-Attempted: python2Packages.sphinx_rtd_theme, python3Packages.sphinx_rtd_theme
-
-Partial log (click to expand)
-```
-reading manifest template 'MANIFEST.in'
-writing manifest file 'sphinx_rtd_theme.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/5am4i3n4vfh70mqb1rkmxfa0idcv4byk-python2.7-sphinx_rtd_theme-0.2.5b2
-/nix/store/mpbbp9g808ifx9qzb6nh6a1agv5247n0-python3.6-sphinx_rtd_theme-0.2.5b2
-```
+There is a meaningful distinction between "this is a permanent reference with reliable history" and "this is a shared community effort that may or may not go anywhere and may be changed at any time". Git branches on the mainline tree are a perfectly reasonable way to express both, provided we layer a policy on top (e.g. branch protection, a list of reliable branches, etc.).
