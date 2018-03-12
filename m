@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update vim plugins
-Date: Mon, 12 Mar 2018 11:45:42 +0000
-Message-ID: <36856.rc173769122@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 11:46:05 +0000
+Message-ID: <36856.rc173769223@nixpkgs.nixlore.dev>
 In-Reply-To: <36856.rc173761207@nixpkgs.nixlore.dev>
 References: <36856@nixpkgs.nixlore.dev> <36856.rc173761207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36856#discussion_r173769122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36856#discussion_r173769223
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --replace "let l:command = [s:root . '/bin/languageclient']" "let l:command = ['${LanguageClient-neovim-bin}/bin/languageclient']"
 > +    '';
 
-@garbas ok. let's keep it this way. vimPlugins should get a refactoring anyway. It is pretty hacky.
+Please also port it to `18.03`.
