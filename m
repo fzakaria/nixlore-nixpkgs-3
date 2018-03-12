@@ -1,31 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clingo: fix build on non-sandboxed darwin
-Date: Mon, 12 Mar 2018 17:00:40 +0000
-Message-ID: <36871.patch.903f4dd3d45a@nixpkgs.nixlore.dev>
-In-Reply-To: <36871@nixpkgs.nixlore.dev>
-References: <36871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nix-env_-qas_fails_with_"error:_attribute_=E2=80=98glibc?= =?utf-8?q?=E2=80=99_missing"?=
+Date: Mon, 12 Mar 2018 17:03:16 +0000
+Message-ID: <36848.c372385483@nixpkgs.nixlore.dev>
+In-Reply-To: <36848@nixpkgs.nixlore.dev>
+References: <36848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36871/commits/903f4dd3d45a519e41dac6f4f65b7de6005fdde5
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36848#issuecomment-372385483
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/potassco/clingo.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/science/logic/potassco/clingo.nix b/pkgs/applications/science/logic/potassco/clingo.nix
-index dda4963b26e9..6bf19a2a2f4d 100644
---- a/pkgs/applications/science/logic/potassco/clingo.nix
-+++ b/pkgs/applications/science/logic/potassco/clingo.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [];
-   nativeBuildInputs = [cmake];
- 
-+  cmakeFlags = [ "-DCLINGO_BUILD_WITH_PYTHON=OFF" ];
-+
-   meta = {
-     inherit version;
-     description = "ASP system to ground and solve logic programs";
+Second error is about "gcc" missing attribute, first is "glibc"! Do you reliably get one or the other (perhaps based on use of `--show-trace`, somehow?
