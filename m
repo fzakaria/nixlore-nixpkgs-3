@@ -1,17 +1,32 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Mon, 12 Mar 2018 12:23:07 +0000
-Message-ID: <36755.c372291713@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.PkgConfig: init at 0.19026
+Date: Mon, 12 Mar 2018 12:26:16 +0000
+Message-ID: <36859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372291713
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36859
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree that we actually do lose history forever, as everyone who cloned before the deletion has it and can restore it at any point. What's the point of dvcs if not this? I also disagree that all history is worth keeping track of, *especially* on a shared mainline development tree. Would you propose we add branch protection to *all* branches so we can never force-push either?
+###### Motivation for this change
+Add PkgConfig module from CPAN.
 
-There is a meaningful distinction between "this is a permanent reference with reliable history" and "this is a shared community effort that may or may not go anywhere and may be changed at any time". Git branches on the mainline tree are a perfectly reasonable way to express both, provided we layer a policy on top (e.g. branch protection, a list of reliable branches, etc.).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36859
+base-commit: d4c20ad1d90e78485ef8a1e4500397f83c032597
