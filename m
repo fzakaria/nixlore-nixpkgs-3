@@ -1,44 +1,35 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pond: Simplify platform logic
-Date: Mon, 12 Mar 2018 22:57:45 +0000
-Message-ID: <36885.patch.2d1d83d836e0@nixpkgs.nixlore.dev>
-In-Reply-To: <36885@nixpkgs.nixlore.dev>
-References: <36885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: mention symlinkJoin in multiple-outputs section
+Date: Mon, 12 Mar 2018 22:57:46 +0000
+Message-ID: <36886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36885/commits/2d1d83d836e09e50469302101955ea6c58dcd206
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36886
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/pond/default.nix           | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/pond/default.nix b/pkgs/applications/networking/instant-messengers/pond/default.nix
-index 002d0345a000..5d463648bd8b 100644
---- a/pkgs/applications/networking/instant-messengers/pond/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pond/default.nix
-@@ -2,7 +2,6 @@
-   fetchgit, fetchhg, fetchbzr, fetchsvn }:
- 
- let
--  isx86_64 = stdenv.lib.any (n: n == stdenv.system) stdenv.lib.platforms.x86_64;
-   gui = true; # Might be implemented with nixpkgs config.
- in
- buildGoPackage rec {
-@@ -22,11 +21,11 @@ buildGoPackage rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ trousers gtk3 gtkspell3 ]
--    ++ stdenv.lib.optional isx86_64 dclxvi
-+    ++ stdenv.lib.optional stdenv.hostPlatform.isx86_64 dclxvi
-     ++ stdenv.lib.optionals gui [ wrapGAppsHook ];
-   buildFlags = stdenv.lib.optionalString (!gui) "-tags nogui";
-   excludedPackages = "\\(appengine\\|bn256cgo\\)";
--  postPatch = stdenv.lib.optionalString isx86_64 ''
-+  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isx86_64 ''
-     grep -r 'bn256' | awk -F: '{print $1}' | xargs sed -i \
-       -e "s,golang.org/x/crypto/bn256,github.com/agl/pond/bn256cgo,g" \
-       -e "s,bn256\.,bn256cgo.,g"
+Provide an additional exposure for ```symlinkJoin``` function by mentioning it in the documentation.
+
+Fixes #36883
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36886
+base-commit: 7a8d8e9e7f883f3f640adac4d940558fb3d72316
