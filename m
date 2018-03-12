@@ -1,15 +1,15 @@
-From: "kmicklas" <kmicklas@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callCabal2nix: Use host platform rather than build platform for evaluation of Cabal files
-Date: Mon, 12 Mar 2018 01:56:50 +0000
-Message-ID: <36841.c372172855@nixpkgs.nixlore.dev>
-In-Reply-To: <36841@nixpkgs.nixlore.dev>
-References: <36841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: 0.9.6 -> 0.9.7
+Date: Mon, 12 Mar 2018 01:56:58 +0000
+Message-ID: <36805.merged.1520819818@nixpkgs.nixlore.dev>
+In-Reply-To: <36805@nixpkgs.nixlore.dev>
+References: <36805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36841#issuecomment-372172855
-X-GitHub-Login: kmicklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36805
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ericson2314
+Merged into master as 1bfe2511ca1667f5ca0cdacde7d6742b14587165.
