@@ -1,24 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LLVM-based cross compilation
-Date: Mon, 12 Mar 2018 16:00:12 +0000
-Message-ID: <36867@nixpkgs.nixlore.dev>
+Subject: Re: clean up branches
+Date: Mon, 12 Mar 2018 16:05:27 +0000
+Message-ID: <36755.c372364158@nixpkgs.nixlore.dev>
+In-Reply-To: <36755@nixpkgs.nixlore.dev>
+References: <36755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36867
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372364158
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM is a much nicer for cross compilation. It has been multi-target for the vast majority, and its associated runtime libraries (e.g. compiler-rt, libcxx) are readily built separately from the compiler itself.
+> If we start deleting branches, then our Git repo cannot be relied on anymore as a place where we can safely keep our sources. It means we should warn users that e.g. fetchFromGitHub might not work in the future because referenced revisions might disappear.
 
-Unfortunately, our current packaging doesn't take advantage of either of these. We build compiler-rt in the same derivation as LLVM, and we pull everything from the same boostrappping stage, precluding cross compilation infra from working its magic.
+I personally would never rely on any nixpkgs branch to contain stable history except for a few select branches: master, release-*. Anything happening on other branches is not part of nixpkgs history as far as I'm concerned. Things not reachable from current, active branches "didn't happen".
 
-I took a stab at this in https://github.com/obsidiansystems/nixpkgs/commit/acf2ed5bafc61345ddc1fa372225c8f479cb8cd8 (the top commit in https://github.com/obsidiansystems/nixpkgs/tree/split-compiler-rt). I should get around to at least rebasing that, but even in its current state that serves as a basic reference to what should be accomplished.
-
------
-
-CC @angerman @dtzWill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36867
+RE: branches referenced by papers. Those branches could be replaced by tags. But I guess in this case it only shifts the problem from branches to tags. But IMHO, it's still better. Branches are expected to move, tags not. Stale branches provide little value. Also, for reproducibility you want a fixed point in history (tag) not a floating one (branch).
