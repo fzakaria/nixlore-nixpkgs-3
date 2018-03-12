@@ -1,33 +1,68 @@
-From: "rprospero" <rprospero@users.noreply.github.com>
+From: "Adam Washington" <adam.washington@stfc.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] sasview: init at 4.1.2
-Date: Mon, 12 Mar 2018 09:28:29 +0000
-Message-ID: <36852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pythonPackages.periodictable: init at 1.5.0
+Date: Mon, 12 Mar 2018 09:28:30 +0000
+Message-ID: <36852.patch.e1edb55792c6@nixpkgs.nixlore.dev>
+In-Reply-To: <36852@nixpkgs.nixlore.dev>
+References: <36852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852/commits/e1edb55792c6c63836402249596becd4469190a0
 X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Sasview](http://www.sasview.org) is a data fitting and analysis package for small angle scattering data.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This package is a required dependency of SasView, which will be added
+in a later commit.
 ---
+ maintainers/maintainer-list.nix    |  5 +++++
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36852
-base-commit: a9e1ae3d2981514616596f52c510a3c9bc035cb3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 134ec56788e8..de7b638fe24a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3015,6 +3015,11 @@
+     github = "rongcuid";
+     name = "Rongcui Dong";
+   };
++  rprospero = {
++    email = "rprospero+nix@gmail.com";
++    github = "rprospero";
++    name = "Adam Washington";
++  };
+   rszibele = {
+     email = "richard@szibele.com";
+     github = "rszibele";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 76fbeb202dc1..cc525cb1c9f8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12276,6 +12276,26 @@ in {
+     };
+   };
+ 
++  periodictable = buildPythonPackage rec{
++    name = "${pname}-${version}";
++    pname = "periodictable";
++    version = "1.5.0";
++
++    propagatedBuildInputs = with self; [numpy pyparsing];
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "1cjk6aqcz41nxm4fpriz01vqdafd6g57cjk0wh1iklk5cx6c085h";
++    };
++
++    meta = {
++      homepage = http://www.reflectometry.org/danse/software.html;
++      description = "an extensible periodic table of the elements prepopulated with data important to neutron and x-ray scattering experiments";
++      license = licenses.publicDomain;
++      maintainers = with maintainers; [ rprospero ];
++    };
++  };
++
+   pg8000 = buildPythonPackage rec {
+     name = "pg8000-1.10.1";
+ 
