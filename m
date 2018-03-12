@@ -1,32 +1,43 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Virtualisation
-Date: Mon, 12 Mar 2018 08:59:53 +0000
-Message-ID: <36850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qemu-vm: removes warning when running build-vm
+Date: Mon, 12 Mar 2018 08:59:54 +0000
+Message-ID: <36850.patch.b7a2333ebe7a@nixpkgs.nixlore.dev>
+In-Reply-To: <36850@nixpkgs.nixlore.dev>
+References: <36850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36850/commits/b7a2333ebe7a0916c9791f3b7a839e8095c39f7f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-minor polish, removes qemu warnings and make double clicking output of nixos-rebuild build-vm easier for instance.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+get rid of deprecated qemu commands
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36850
-base-commit: a9e1ae3d2981514616596f52c510a3c9bc035cb3
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 13d0eb7de5c2..3270f1507f9a 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -319,8 +319,8 @@ in
+       networkingOptions =
+         mkOption {
+           default = [
+-            "-net nic,vlan=0,model=virtio"
+-            "-net user,vlan=0\${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}"
++            "-net nic,netdev=user.0,model=virtio"
++            "-netdev user,id=user.0,\${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}"
+           ];
+           type = types.listOf types.str;
+           description = ''
+@@ -436,7 +436,7 @@ in
+ 
+     # FIXME: Figure out how to make this work on non-x86
+     virtualisation.qemu.options =
+-      mkIf (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [ "-vga std" "-usbdevice tablet" ];
++      mkIf (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [ "-vga std" "-usb" "-device usb-tablet,bus=usb-bus.0" ];
+ 
+     # Mount the host filesystem via 9P, and bind-mount the Nix store
+     # of the host into our own filesystem.  We use mkVMOverride to
