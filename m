@@ -1,32 +1,43 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "Michael Brantley" <limeytexan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FileFnMatch: init at 0.02
-Date: Mon, 12 Mar 2018 12:00:11 +0000
-Message-ID: <36858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FileFnMatch: init at 0.02
+Date: Mon, 12 Mar 2018 12:00:12 +0000
+Message-ID: <36858.patch.1b01d49340b5@nixpkgs.nixlore.dev>
+In-Reply-To: <36858@nixpkgs.nixlore.dev>
+References: <36858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36858/commits/1b01d49340b54f3a56baed17d6a052028a2e8c21
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add File::FnMatch module from CPAN.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36858
-base-commit: 859fe16215f83a97e4fc164e5e67b75934909ca8
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2a194be8da49..5f3c6de15126 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5551,6 +5551,20 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  FileFnMatch = buildPerlPackage rec {
++    name = "File-FnMatch-0.02";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MJ/MJP/File-FnMatch-0.02.tar.gz";
++      sha256 = "05p9m7kpmjv8bmmbs5chb5fqyshcgmskbbzq5c9qpskbx2w5894n";
++    };
++    buildInputs = [ ];
++    meta = {
++      maintainers = [ maintainers.limeytexan ];
++      description = "simple filename and pathname matching";
++      license = stdenv.lib.licenses.free; # Same as Perl
++    };
++  };
++
+   FileHandleUnget = buildPerlPackage rec {
+     name = "FileHandle-Unget-0.1628";
+     src = fetchurl {
