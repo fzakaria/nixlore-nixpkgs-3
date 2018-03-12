@@ -1,16 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dd-agent: Excluding tracefs from disk checks
-Date: Mon, 12 Mar 2018 11:40:46 +0000
-Message-ID: <36335.c372281700@nixpkgs.nixlore.dev>
-In-Reply-To: <36335@nixpkgs.nixlore.dev>
-References: <36335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screen-message: clean up icon-theme.cache
+Date: Mon, 12 Mar 2018 15:16:56 +0000
+Message-ID: <36394.merged.1520867816@nixpkgs.nixlore.dev>
+In-Reply-To: <36394@nixpkgs.nixlore.dev>
+References: <36394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36335#issuecomment-372281700
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36394
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this could be done:
-cc @thoughtpolice @domenkozar
+Merged into master as bd23e4ead8d40ff96c342ba30266e5d87cdd5c1e.
