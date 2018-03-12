@@ -1,22 +1,17 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua 5.2 does not ship "loadstring" but on debian it does
-Date: Mon, 12 Mar 2018 08:07:11 +0000
-Message-ID: <36816.c372223311@nixpkgs.nixlore.dev>
-In-Reply-To: <36816@nixpkgs.nixlore.dev>
-References: <36816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updates youtube-dl
+Date: Mon, 12 Mar 2018 08:07:29 +0000
+Message-ID: <36843.c372223381@nixpkgs.nixlore.dev>
+In-Reply-To: <36843@nixpkgs.nixlore.dev>
+References: <36843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36816#issuecomment-372223311
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36843#issuecomment-372223381
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian builds lua5.2 with:
-CFLAGS= -Wall -Wextra -DLUA_COMPAT_ALL $(SYSCFLAGS) $(MYCFLAGS)
-CXXFLAGS= -Wall -Wextra -DLUA_COMPAT_ALL $(SYSCFLAGS) $(MYCXXFLAGS)
+In general please use the `package: versionX -> versionY` commit format, and rebase the commit on top of master as needed instead of merging master in the branch. I also don't understand where the empty line after the hash comes from in this merge, but this is probably related to some details of how git handled the merge.
 
-Nix:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/lua-5/5.2.nix#L1
-
-It is a option, so you should override lua package to enable compat just for this package, or use lua5.1/luajit.
+Applied to `master`, thanks.
