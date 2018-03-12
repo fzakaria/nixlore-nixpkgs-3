@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Mon, 12 Mar 2018 11:01:27 +0000
-Message-ID: <36739.c372270536@nixpkgs.nixlore.dev>
+Date: Mon, 12 Mar 2018 11:02:27 +0000
+Message-ID: <36739.c372270841@nixpkgs.nixlore.dev>
 In-Reply-To: <36739@nixpkgs.nixlore.dev>
 References: <36739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-372270536
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-372270841
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36739&attempt_id=b98617b1-b1dd-4015-add7-7ac75b2c83c6)
-
-Attempted: tests.kubernetes.dns, tests.kubernetes.rbac
-
-No log is available.
+Also without tests it should be fine. Please also backport it to 18.03.
