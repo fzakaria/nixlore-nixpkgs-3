@@ -1,46 +1,92 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] gnome3.libzapojit: build gir
-Date: Tue, 13 Mar 2018 02:33:28 +0000
-Message-ID: <36893.patch.53b2df9211c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] gnome3.nautilus: fix build
+Date: Tue, 13 Mar 2018 02:33:29 +0000
+Message-ID: <36893.patch.a67577f77614@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/53b2df9211c5dd79748159687eb9041282363e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/a67577f77614ec3bb947b6370c74f434f2ca3f9b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/libzapojit/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../gnome-3/core/nautilus/default.nix         | 38 ++++++++++---------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/libzapojit/default.nix b/pkgs/desktops/gnome-3/core/libzapojit/default.nix
-index 11761bd3412b..10c6185fa821 100644
---- a/pkgs/desktops/gnome-3/core/libzapojit/default.nix
-+++ b/pkgs/desktops/gnome-3/core/libzapojit/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, intltool, json-glib, rest, libsoup, gtk, gnome-online-accounts, gnome3 }:
-+{ stdenv, fetchurl, pkgconfig, glib, intltool, json-glib, rest, libsoup, gnome-online-accounts, gnome3, gobjectIntrospection }:
- let
-   pname = "libzapojit";
-   version = "0.0.3";
-@@ -6,13 +6,15 @@ in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+index e16da0551234..a52ec342675c 100644
+--- a/pkgs/desktops/gnome-3/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+@@ -1,31 +1,28 @@
+ { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, libxml2, desktop-file-utils, wrapGAppsHook
+ , gtk, gnome3, gnome-autoar, glib, dbus-glib, shared-mime-info, libnotify, libexif
+-, exempi, librsvg, tracker, tracker-miners, libselinux, gdk_pixbuf }:
++, exempi, librsvg, tracker, tracker-miners, gnome-desktop, gexiv2, libselinux, gdk_pixbuf }:
  
-+  outputs = [ "out" "dev" ];
-+
+-stdenv.mkDerivation rec {
+-  name = "nautilus-${version}";
++let
++  pname = "nautilus";
+   version = "3.28.0.1";
++in stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0zn3s7ryjc3k1abj4k55dr2na844l451nrg9s6cvnnhh569zj99x";
+-    url = "mirror://gnome/sources/nautilus/${gnome3.versionBranch version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+     sha256 = "1i3li3nd434vncd6j6has73xihbzjx1ab0xyw8wif11mym15ixrh";
    };
  
--  nativeBuildInputs = [ pkgconfig intltool ];
--  buildInputs = [ glib json-glib rest libsoup gtk gnome-online-accounts ];
-+  nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ];
-+  propagatedBuildInputs = [ glib json-glib rest libsoup gnome-online-accounts ]; # zapojit-0.0.pc
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "nautilus"; attrPath = "gnome3.nautilus"; };
+-  };
+-
+   nativeBuildInputs = [ meson ninja pkgconfig libxml2 gettext wrapGAppsHook desktop-file-utils ];
  
-   passthru = {
-     updateScript = gnome3.updateScript {
+-  buildInputs = [ dbus-glib shared-mime-info libexif gtk exempi libnotify libselinux
+-                  tracker tracker-miners gnome3.gnome-desktop gnome3.adwaita-icon-theme
+-                  gnome3.gsettings-desktop-schemas ];
++  buildInputs = [
++    dbus-glib shared-mime-info libexif gtk exempi libnotify libselinux
++    tracker tracker-miners gnome-desktop gexiv2
++    gnome3.adwaita-icon-theme gnome3.gsettings-desktop-schemas
++  ];
+ 
+   propagatedBuildInputs = [ gnome-autoar ];
+ 
+-  # fatal error: gio/gunixinputstream.h: No such file or directory
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+-
+   preFixup = ''
+     gappsWrapperArgs+=(
+       # Thumbnailers
+@@ -35,16 +32,23 @@ stdenv.mkDerivation rec {
+     )
+   '';
+ 
+-#  hardeningDisable = [ "format" ];
+-  enableParallelBuilding = true;
+-
+   postPatch = ''
+     patchShebangs build-aux/meson/postinstall.py
+   '';
+ 
+   patches = [ ./extension_dir.patch ];
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
++    };
++  };
++
+   meta = with stdenv.lib; {
++    description = "The file manager for GNOME";
++    homepage = https://wiki.gnome.org/Apps/Files;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = gnome3.maintainers;
+   };
