@@ -1,60 +1,82 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gnome3.gnome-weather: fix build
-Date: Tue, 13 Mar 2018 02:33:00 +0000
-Message-ID: <36893.patch.6c66e9dd3c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] gvfs: fix build
+Date: Tue, 13 Mar 2018 02:33:01 +0000
+Message-ID: <36893.patch.174a82141cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/6c66e9dd3c8517f168b51b6edda95debf9fb6221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/174a82141cdc9c41117e5f74c1783314326cc02f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/apps/gnome-weather/default.nix    | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gvfs/default.nix | 38 +++++++++++++++------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-index 9e43a3c52b45..ad759bf5506a 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gjs
--, libgweather, intltool, itstool, geoclue2 }:
-+{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gjs, gobjectIntrospection
-+, libgweather, intltool, itstool, geoclue2, gnome-desktop }:
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index e2e961cd1bc8..e6f1ba8df563 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -1,8 +1,10 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, libtool, gnome3
+-, glib, dbus, udev, libgudev, udisks2, libgcrypt, libcap, polkit
+-, libgphoto2, avahi, libarchive, fuse, libcdio, file, bzip2, lzma
++{ stdenv, meson, ninja, fetchurl, pkgconfig, gettext, gnome3
++, glib, libgudev, udisks2, libgcrypt, libcap, polkit
++, libgphoto2, avahi, libarchive, fuse, libcdio
+ , libxml2, libxslt, docbook_xsl, docbook_xml_dtd_42, samba, libmtp
+-, gnomeSupport ? false, gnome, makeWrapper }:
++, gnomeSupport ? false, gnome, makeWrapper
++, libimobiledevice, libbluray, libcdio-paranoia, libnfs, openssh
++}:
  
- stdenv.mkDerivation rec {
-   name = "gnome-weather-${version}";
-@@ -10,13 +10,9 @@ stdenv.mkDerivation rec {
-     sha256 = "965cc0d1b4d4e53c06d494db96f0b124d232af5c0e731ca900edd10f77a74c78";
+ let
+   pname = "gvfs";
+@@ -16,22 +18,38 @@ stdenv.mkDerivation rec {
+     sha256 = "1fsn6aa9a68cfbna9s00l1ry4ym1fr7ii2f45hzj2fipxfpqihwy";
    };
  
--  passthru = {
--    updateScript = gnome3.updateScript { packageName = "gnome-weather"; attrPath = "gnome3.gnome-weather"; };
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig intltool itstool wrapGAppsHook ];
-   buildInputs = [
--    gtk3 wrapGAppsHook gjs intltool itstool
-+    gtk3 gjs gobjectIntrospection gnome-desktop
-     libgweather gnome3.defaultIconTheme geoclue2 gnome3.gsettings-desktop-schemas
++  postPatch = ''
++    chmod +x meson_post_install.py # patchShebangs requires executable file
++    patchShebangs meson_post_install.py
++  '';
++
+   nativeBuildInputs = [
+-    pkgconfig intltool libtool file makeWrapper
++    meson ninja
++    pkgconfig gettext makeWrapper
+     libxml2 libxslt docbook_xsl docbook_xml_dtd_42
    ];
  
-@@ -30,6 +26,13 @@ stdenv.mkDerivation rec {
-                   "Exec=$out/bin/gnome-weather"
-   '';
+   buildInputs =
+-    [ glib dbus udev libgudev udisks2 libgcrypt
+-      libgphoto2 avahi libarchive fuse libcdio lzma bzip2
+-      samba libmtp libcap polkit
++    [ glib libgudev udisks2 libgcrypt
++      libgphoto2 avahi libarchive fuse libcdio
++      samba libmtp libcap polkit libimobiledevice libbluray
++      libcdio-paranoia libnfs openssh
+       # ToDo: a ligther version of libsoup to have FTP/HTTP support?
+     ] ++ stdenv.lib.optionals gnomeSupport (with gnome; [
+-      libsoup libgnome-keyring gconf gcr
++      libsoup gcr
++      gnome-online-accounts
+       # ToDo: not working and probably useless until gnome3 from x-updates
+     ]);
  
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = "gnome-weather";
-+      attrPath = "gnome3.gnome-weather";
-+    };
-+  };
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Weather;
-     description = "Access current weather conditions and forecasts";
+-  configureFlags = stdenv.lib.optional (!gnomeSupport) "--disable-gcr";
++  mesonFlags = [
++    "-Dgio_module_dir=${placeholder "out"}/lib/gio/modules"
++    "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
++    "-Ddbus_service_dir=${placeholder "out"}/share/dbus-1/services"
++    "-Dtmpfilesdir=no"
++  ] ++ stdenv.lib.optionals (!gnomeSupport) [
++    "-Dgcr=false" "-Dgoa=false" "-Dkeyring=false" "-Dhttp=false"
++    "-Dgoogle=false"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
