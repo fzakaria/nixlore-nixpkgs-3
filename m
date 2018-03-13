@@ -1,21 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Tue, 13 Mar 2018 18:39:27 +0000
-Message-ID: <35127.rc174242626@nixpkgs.nixlore.dev>
-In-Reply-To: <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev> <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
+Subject: Re: ACME v2 [support for wildcard certificates]
+Date: Tue, 13 Mar 2018 18:54:31 +0000
+Message-ID: <35168.c372779272@nixpkgs.nixlore.dev>
+In-Reply-To: <35168@nixpkgs.nixlore.dev>
+References: <35168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#discussion_r174242626
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35168#issuecomment-372779272
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -487,9 +513,8 @@ in
->  
->            interfaces = mkOption {
->              example = [ "eth0" "eth1" ];
-
-Are you sure the example still compatible with the new type?
+And it's live: https://community.letsencrypt.org/t/acme-v2-and-wildcard-certificate-support-is-live/55579
