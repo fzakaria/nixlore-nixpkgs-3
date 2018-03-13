@@ -1,32 +1,42 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "Michael Brantley" <limeytexan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FileTail: init at 1.3
-Date: Tue, 13 Mar 2018 16:33:28 +0000
-Message-ID: <36914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FileTail: init at 1.3
+Date: Tue, 13 Mar 2018 16:33:29 +0000
+Message-ID: <36914.patch.8d0571d0ae0d@nixpkgs.nixlore.dev>
+In-Reply-To: <36914@nixpkgs.nixlore.dev>
+References: <36914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36914/commits/8d0571d0ae0d3bceb59373d225776a86339d7dd7
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add File::Tail module from CPAN.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36914
-base-commit: 4f17851fb2e63b704627b7b22fa72c5fd8d3d95c
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 459b6c6a9503..ad2d03b10504 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5793,6 +5793,19 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  FileTail = buildPerlPackage rec {
++    name = "File-Tail-1.3";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MG/MGRABNAR/${name}.tar.gz";
++      sha256 = "1ixg6kn4h330xfw3xgvqcbzfc3v2wlzjim9803jflhvfhf0rzl16";
++    };
++    meta = {
++      description = "Perl extension for reading from continously updated files";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.limeytexan ];
++    };
++  };
++
+   FileTemp = null;
+ 
+   FileType = buildPerlPackage {
