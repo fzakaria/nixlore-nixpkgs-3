@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspino: fix build
-Date: Tue, 13 Mar 2018 21:12:26 +0000
-Message-ID: <36933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspino: fix build
+Date: Tue, 13 Mar 2018 21:12:27 +0000
+Message-ID: <36933.patch.29bc0a00a1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <36933@nixpkgs.nixlore.dev>
+References: <36933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36933/commits/29bc0a00a1e3548df1461f378acd367c3b247e22
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Aspino patched `libglucose` for their own uses, however they currently
 depend on glucose v4.0.
@@ -34,21 +34,65 @@ Furthermore some minor changes to the derivation were introduced:
 
 See https://hydra.nixos.org/build/70688471/log
 See ticket #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/logic/aspino/default.nix          | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36933
-base-commit: 236e52511af6666f01f803c3c4d222374137f382
+diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+index ee9e580a7b87..5e1a448a7cf9 100644
+--- a/pkgs/applications/science/logic/aspino/default.nix
++++ b/pkgs/applications/science/logic/aspino/default.nix
+@@ -1,34 +1,46 @@
+-{ stdenv, fetchFromGitHub, zlib, boost, glucose }:
++{ stdenv, fetchurl, fetchFromGitHub, zlib, boost, glucose }:
++
++let
++  glucose' = fetchurl {
++    url = "http://www.labri.fr/perso/lsimon/downloads/softwares/glucose-syrup.tgz";
++    sha256 = "0bq5l2jabhdfhng002qfk0mcj4pfi1v5853x3c7igwfrgx0jmfld";
++  };
++in
++
+ stdenv.mkDerivation rec {
+-  name = "aspino-2016-01-31";
++  name = "aspino-unstable-2017-03-09";
+ 
+   src = fetchFromGitHub {
+     owner = "alviano";
+     repo = "aspino";
+-    rev = "d28579b5967988b88bce6d9964a8f0a926286e9c";
+-    sha256 = "0r9dnkq3rldv5hhnmycmzqyg23hv5w3g3i5a00a8zalnzfiyirnq";
++    rev = "e31c3b4e5791a454e6602439cb26bd98d23c4e78";
++    sha256 = "0annsjs2prqmv1lbs0lxr7yclfzh47xg9zyiq6mdxcc02rxsi14f";
+   };
+ 
+   buildInputs = [ zlib boost ];
+ 
+-  patchPhase = ''
++  postPatch = ''
+     substituteInPlace Makefile \
+       --replace "GCC = g++" "GCC = c++"
++
++    patchShebangs .
+   '';
+ 
+   preBuild = ''
+-    cp ${glucose.src} patches/glucose-syrup.tgz
++    cp ${glucose'} patches/glucose-syrup.tgz
+     ./bootstrap.sh
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     install -m0755 build/release/{aspino,fairino-{bs,ls,ps},maxino-2015-{k16,kdyn}} $out/bin
++    runHook postInstall
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "SAT/PseudoBoolean/MaxSat/ASP solver using glucose";
+-    maintainers = with maintainers; [ gebner ];
++    maintainers = with maintainers; [ gebner ma27 ];
+     platforms = platforms.unix;
+     license = licenses.asl20;
+     homepage = http://alviano.net/software/maxino/;
