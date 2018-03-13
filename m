@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush: fix build
-Date: Tue, 13 Mar 2018 10:11:25 +0000
-Message-ID: <36822.c372613556@nixpkgs.nixlore.dev>
-In-Reply-To: <36822@nixpkgs.nixlore.dev>
-References: <36822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
+Date: Tue, 13 Mar 2018 10:13:57 +0000
+Message-ID: <36902.rc174075529@nixpkgs.nixlore.dev>
+In-Reply-To: <36902.rc174074204@nixpkgs.nixlore.dev>
+References: <36902@nixpkgs.nixlore.dev> <36902.rc174074204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36822#issuecomment-372613556
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r174075529
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I misread the Debian bug report. Actually, rush bundles some code from a newer version of gnulib, which caused the build error with gcc7. It does not use our old version of gnulib at all...
+> diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+> @@ -29,19 +37,41 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # installed frameworks
+> +  # QGIS_MACAPP_BUNDLE=0 stops the installer copying the Qt binaries into the
+> +  # installation which causes havoc
+> +  cmakeFlags = stdenv.lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}"
+> +               ++ stdenv.lib.optional stdenv.isDarwin
+> +                    (["-DCMAKE_FIND_FRAMEWORK=never"]
+> +                      ++ ["-DQGIS_MACAPP_BUNDLE=0"]);
+> +#                     ++ ["-DCMAKE_BUILD_TYPE=RelWithDebInfo"];
+
+The release type affects the terminal output? :man_facepalming: ah well, maybe add a comment clarifying how it's useful then
