@@ -1,57 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_009/100]_modemmanager:_1.6.8_=E2=86=92_1.7.990?=
-Date: Tue, 13 Mar 2018 02:32:23 +0000
-Message-ID: <36893.patch.04a7df366cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] libsoup: fix build & clean up
+Date: Tue, 13 Mar 2018 02:32:24 +0000
+Message-ID: <36893.patch.af766c764ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/04a7df366cd7b2fdaa9bda0f070bbd3ac643ca77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/af766c764ed598e1761008a1f075e2cb1b09f617
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/modemmanager/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../development/libraries/libsoup/default.nix | 34 +++++++------------
+ 1 file changed, 13 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-index f4631d39b010..064364e37ac3 100644
---- a/pkgs/tools/networking/modemmanager/default.nix
-+++ b/pkgs/tools/networking/modemmanager/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchurl, udev, libgudev, polkit, dbus-glib, ppp, intltool, pkgconfig
-+{ stdenv, fetchurl, udev, libgudev, polkit, dbus-glib, ppp, gettext, pkgconfig
- , libmbim, libqmi, systemd }:
- 
- stdenv.mkDerivation rec {
-   name = "ModemManager-${version}";
--  version = "1.6.8";
-+  version = "1.7.990";
- 
-   src = fetchurl {
-     url = "http://www.freedesktop.org/software/ModemManager/${name}.tar.xz";
--    sha256 = "0xj3ng7qcqxkib5qkprwghcivaz0mn449fw08l67h1zbpz23bh7z";
-+    sha256 = "1v4hixmghlrw7w4ajq2x4k62js0594h223d0yma365zwqr7hjrfl";
-   };
- 
--  nativeBuildInputs = [ intltool pkgconfig ];
-+  nativeBuildInputs = [ gettext pkgconfig ];
- 
-   buildInputs = [ udev libgudev polkit dbus-glib ppp libmbim libqmi systemd ];
- 
-@@ -44,9 +44,11 @@ stdenv.mkDerivation rec {
-       $out/etc/systemd/system/dbus-org.freedesktop.ModemManager1.service
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 853219ba5398..dad245d0791e 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchurl, fetchpatch, glib, libxml2, pkgconfig, gnome3
+-, gnomeSupport ? true, libgnome-keyring3, sqlite, glib-networking, gobjectIntrospection
+-, valaSupport ? true, vala_0_38
++{ stdenv, fetchurl, glib, libxml2, pkgconfig, gnome3
++, gnomeSupport ? true, sqlite, glib-networking, gobjectIntrospection
++, valaSupport ? true, vala_0_40
+ , libintlOrEmpty
+-, intltool, python }:
++, intltool, python3 }:
+ let
+   pname = "libsoup";
+   version = "2.62.0";
+@@ -22,27 +22,19 @@ stdenv.mkDerivation rec {
+      substituteInPlace libsoup/Makefile.in --replace "\$(DESTDIR)\$(vapidir)" "\$(DESTDIR)\$(girdir)/../vala/vapi"
    '';
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "WWAN modem manager, part of NetworkManager";
-+    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
-+    license = licenses.gpl2Plus;
-     maintainers = [ ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+-  patches = [
+-    # remove for >= 2.60.3
+-    (fetchpatch {
+-      name = "buffer-overflow.patch"; # https://bugzilla.gnome.org/show_bug.cgi?id=788037
+-      url = "https://git.gnome.org/browse/libsoup/patch/?id=b79689833ba";
+-      sha256 = "1azbk540mbm4c6ip54ixbg9d6w7nkls9y81fzm3csq9a5786r3d3";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" ];
+ 
+-  buildInputs = libintlOrEmpty ++ [ intltool python sqlite ]
+-    ++ stdenv.lib.optionals valaSupport [ vala_0_38 ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  propagatedBuildInputs = [ glib libxml2 gobjectIntrospection ]
+-    ++ stdenv.lib.optionals gnomeSupport [ libgnome-keyring3 ];
++  buildInputs = libintlOrEmpty ++ [ python3 sqlite ];
++  nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ]
++    ++ stdenv.lib.optionals valaSupport [ vala_0_40 ];
++  propagatedBuildInputs = [ glib libxml2 ];
+ 
+   # glib-networking is a runtime dependency, not a compile-time dependency
+-  configureFlags = "--disable-tls-check"
+-    + " --enable-vala=${if valaSupport then "yes" else "no"}"
+-    + stdenv.lib.optionalString (!gnomeSupport) " --without-gnome";
++  configureFlags = [
++    "--disable-tls-check"
++    "--enable-vala=${if valaSupport then "yes" else "no"}"
++    "--with-gnome=${if gnomeSupport then "yes" else "no"}"
++  ];
+ 
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
+ 
