@@ -1,41 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] gnome3.libgnome-games-support: fix darwin build
-Date: Tue, 13 Mar 2018 02:32:58 +0000
-Message-ID: <36893.patch.5f5874811676@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_045/100]_appstream-glib:_0.7.6_=E2=86=92_0.7.7?=
+Date: Tue, 13 Mar 2018 02:32:59 +0000
+Message-ID: <36893.patch.08c023ce6198@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/5f587481167641d689cdf4c6633c2421a342a96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/08c023ce6198c71a7b631faf90bd323200c462af
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update & fix build – installed tests in $out output mentioned binaries
+from $dev output.
 ---
- .../gnome-3/misc/libgnome-games-support/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/appstream-glib/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-index dacdbda2cff5..5712d612e9a1 100644
---- a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, intltool, gnome3 }:
-+{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, intltool, gnome3, libintlOrEmpty }:
+diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
+index 1ccfa85591f4..2499a424c85c 100644
+--- a/pkgs/development/libraries/appstream-glib/default.nix
++++ b/pkgs/development/libraries/appstream-glib/default.nix
+@@ -4,16 +4,16 @@
+ , libuuid, json-glib, meson, gperf, ninja
+ }:
+ stdenv.mkDerivation rec {
+-  name = "appstream-glib-0.7.6";
++  name = "appstream-glib-0.7.7";
  
- let
-   pname = "libgnome-games-support";
-@@ -11,9 +11,11 @@ in stdenv.mkDerivation rec {
-     sha256 = "0mhly6yhdc4kvg8ff09a0syabd6igvcmcm577ypfsjkxv92v328x";
+-  outputs = [ "out" "dev" "man" ];
++  outputs = [ "out" "dev" "man" "installedTests" ];
+   outputBin = "dev";
+ 
+   src = fetchFromGitHub {
+     owner = "hughsie";
+     repo = "appstream-glib";
+     rev = stdenv.lib.replaceStrings ["." "-"] ["_" "_"] name;
+-    sha256 = "1nzm6w9n7fb2m06w88gwszaqf74bnip87ay0ca59wajq6y4mpfgv";
++    sha256 = "127m5ds355i1vfvmn9nd4zqqnqm16jpqcn4p2p2pvn7i4wqxra40";
    };
  
--  nativeBuildInputs = [ pkgconfig intltool ];
-+  nativeBuildInputs = [ pkgconfig intltool ] ++ libintlOrEmpty;
-   buildInputs = [ glib gtk3 libgee ];
+   nativeBuildInputs = [
+@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
+     "-Ddep11=false"
+   ];
  
-+  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
++  postInstall = ''
++    moveToOutput "share/installed-tests" "$installedTests"
++  '';
 +
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
+   meta = with stdenv.lib; {
+     description = "Objects and helper methods to read and write AppStream metadata";
+     homepage = https://people.freedesktop.org/~hughsient/appstream-glib/;
