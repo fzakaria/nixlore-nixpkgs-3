@@ -1,48 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] vala_0_40: init at 0.40.0
-Date: Tue, 13 Mar 2018 02:32:19 +0000
-Message-ID: <36893.patch.94836664a65b@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] gnome3.libhttpseverywhere: fix build
+Date: Tue, 13 Mar 2018 02:32:20 +0000
+Message-ID: <36893.patch.41db0371d418@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/94836664a65b66340291bff0a5e6a44fb592dc9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/41db0371d418b43f8775a8938ab3ff1b5f0bfd52
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vala/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 8 insertions(+)
+ pkgs/development/libraries/libhttpseverywhere/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 34d4932b7f23..83444b53f193 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -73,5 +73,12 @@ in rec {
-     extraBuildInputs = [ graphviz ];
+diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+index 97ac52732b53..6af3f5225d4d 100644
+--- a/pkgs/development/libraries/libhttpseverywhere/default.nix
++++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, meson, ninja, valadoc
++{ stdenv, fetchurl, pkgconfig, meson, ninja, makeFontsConf
+ , gnome3, glib, json-glib, libarchive, libsoup, gobjectIntrospection }:
+ 
+ let
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
+     sha256 = "0vcnimlfcscyvjbh845xbnjb9qc8x0mliaqz2gczxxpakxrbl3gh";
    };
  
-+  vala_0_40 = generic {
-+    major   = "0.40";
-+    minor   = "0";
-+    sha256  = "0wcfljl55a9qvslfcc4sf76wdpwgn83n96b7fgb7r49ib35qz20m";
-+    extraBuildInputs = [ graphviz ];
-+  };
-+
-   vala = vala_0_38;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7f11de15d98..a8ea973db074 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6814,6 +6814,7 @@ with pkgs;
-     vala_0_34
-     vala_0_36
-     vala_0_38
-+    vala_0_40
-     vala;
+-  nativeBuildInputs = [ gnome3.vala gobjectIntrospection meson ninja pkgconfig valadoc ];
++  nativeBuildInputs = [ gnome3.vala gobjectIntrospection meson ninja pkgconfig ];
+   buildInputs = [ glib gnome3.libgee json-glib libsoup libarchive ];
  
-   valadoc = callPackage ../development/tools/valadoc { };
+   mesonFlags = [ "-Denable_valadoc=true" ];
+@@ -21,6 +21,8 @@ in stdenv.mkDerivation rec {
+ 
+   checkPhase = "(cd test && ./httpseverywhere_test)";
+ 
++  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++
+   outputs = [ "out" "devdoc" ];
+ 
+   passthru = {
