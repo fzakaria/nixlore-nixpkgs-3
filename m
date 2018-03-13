@@ -1,19 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd is out of date.
-Date: Tue, 13 Mar 2018 18:17:33 +0000
-Message-ID: <36918.c372767029@nixpkgs.nixlore.dev>
-In-Reply-To: <36918@nixpkgs.nixlore.dev>
-References: <36918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] busybox: backport updates and proper sandbox shell configuration
+Date: Tue, 13 Mar 2018 18:17:43 +0000
+Message-ID: <36919.c372767083@nixpkgs.nixlore.dev>
+In-Reply-To: <36919@nixpkgs.nixlore.dev>
+References: <36919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36918#issuecomment-372767029
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919#issuecomment-372767083
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chiiruno Regarding the PAM fixes: I can't a mention in the NEWS file of systemd. Are they critical? Should we backport this to 18.03?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36919&attempt_id=4458063f-31e8-467c-b2e8-f6bfb6cbacde)
 
-Otherwise the changelog looks fine to me, even for a 18.03 backport.
+Attempted: busybox, busybox-sandbox-shell
 
-To update systemd a new branch has to be created on our systemd fork with all our patches rebased to the current tag. This is pretty easy and I can do it if required.
+Partial log (click to expand)
+```
+
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
+shrinking /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin/busybox
+stripping (with flags -S) in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin  /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/sbin 
+patching script interpreter paths in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
+checking for references to /tmp/nix-build-busybox-1.28.1.drv-0 in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1...
+moving /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/sbin/* to /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin
+/nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
+/nix/store/n1s82m1xrbygz99mv42fcz1yib3c2ggv-busybox-1.28.1
+```
