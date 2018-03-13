@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.1.1 -> 1.2.0
-Date: Tue, 13 Mar 2018 17:45:50 +0000
-Message-ID: <36916.c372756159@nixpkgs.nixlore.dev>
-In-Reply-To: <36916@nixpkgs.nixlore.dev>
-References: <36916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
+Date: Tue, 13 Mar 2018 17:45:57 +0000
+Message-ID: <36881.c372756202@nixpkgs.nixlore.dev>
+In-Reply-To: <36881@nixpkgs.nixlore.dev>
+References: <36881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36916#issuecomment-372756159
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-372756202
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note: qtlocation is broken on darwin (https://github.com/NixOS/nixpkgs/pull/36847).
+@edolstra technically speaking, if NixOS isn't going to select a One True WM, the approach offered doesn't change the status of PulseAudio _API_ that applications support, it can just be routed through an actual daemon or via `apulse` or to bitbucket.
