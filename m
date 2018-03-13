@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sambaMaster: 4.8.0_2018-01-25 -> 2018-03-09
-Date: Tue, 13 Mar 2018 12:50:41 +0000
-Message-ID: <36874.c372654138@nixpkgs.nixlore.dev>
-In-Reply-To: <36874@nixpkgs.nixlore.dev>
-References: <36874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Improve Docker image build reproducibility
+Date: Tue, 13 Mar 2018 12:53:14 +0000
+Message-ID: <36906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36874#issuecomment-372654138
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36906
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36874&attempt_id=4ae94712-cb80-4a7b-95e1-b470870ce843)
+###### Motivation for this change
+Docker archives produced by our docker tools can differ even if the content is the same.
 
-Attempted: sambaMaster
+One of these patches dereferences hard links in the tar stream. I don't know how this can increase the size of produced images. On my images, I didn't observe a big difference.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/zr7ar17yb2k0d0d70vqplc632ayfs5sf-samba-unstable-2018-03-09-dev
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zr7ar17yb2k0d0d70vqplc632ayfs5sf-samba-unstable-2018-03-09-dev/lib
-patching script interpreter paths in /nix/store/zr7ar17yb2k0d0d70vqplc632ayfs5sf-samba-unstable-2018-03-09-dev
-checking for references to /build in /nix/store/zr7ar17yb2k0d0d70vqplc632ayfs5sf-samba-unstable-2018-03-09-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7pabd9rn0niksgmhmc5gjqnhyc7n2mms-samba-unstable-2018-03-09-man
-gzipping man pages under /nix/store/7pabd9rn0niksgmhmc5gjqnhyc7n2mms-samba-unstable-2018-03-09-man/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/7pabd9rn0niksgmhmc5gjqnhyc7n2mms-samba-unstable-2018-03-09-man
-checking for references to /build in /nix/store/7pabd9rn0niksgmhmc5gjqnhyc7n2mms-samba-unstable-2018-03-09-man...
-```
+@Profpatsch @kuznero
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36906
+base-commit: a682ba23d49cd13c92922af3d5dc44efd60ae9e7
