@@ -1,55 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_appstream-glib:_0.7.6_=E2=86=92_0.7.7?=
-Date: Tue, 13 Mar 2018 02:32:59 +0000
-Message-ID: <36893.patch.08c023ce6198@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] gnome3.gnome-weather: fix build
+Date: Tue, 13 Mar 2018 02:33:00 +0000
+Message-ID: <36893.patch.6c66e9dd3c85@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/08c023ce6198c71a7b631faf90bd323200c462af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/6c66e9dd3c8517f168b51b6edda95debf9fb6221
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update & fix build – installed tests in $out output mentioned binaries
-from $dev output.
 ---
- pkgs/development/libraries/appstream-glib/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../gnome-3/apps/gnome-weather/default.nix    | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
-index 1ccfa85591f4..2499a424c85c 100644
---- a/pkgs/development/libraries/appstream-glib/default.nix
-+++ b/pkgs/development/libraries/appstream-glib/default.nix
-@@ -4,16 +4,16 @@
- , libuuid, json-glib, meson, gperf, ninja
- }:
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
+index 9e43a3c52b45..ad759bf5506a 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gjs
+-, libgweather, intltool, itstool, geoclue2 }:
++{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gjs, gobjectIntrospection
++, libgweather, intltool, itstool, geoclue2, gnome-desktop }:
+ 
  stdenv.mkDerivation rec {
--  name = "appstream-glib-0.7.6";
-+  name = "appstream-glib-0.7.7";
- 
--  outputs = [ "out" "dev" "man" ];
-+  outputs = [ "out" "dev" "man" "installedTests" ];
-   outputBin = "dev";
- 
-   src = fetchFromGitHub {
-     owner = "hughsie";
-     repo = "appstream-glib";
-     rev = stdenv.lib.replaceStrings ["." "-"] ["_" "_"] name;
--    sha256 = "1nzm6w9n7fb2m06w88gwszaqf74bnip87ay0ca59wajq6y4mpfgv";
-+    sha256 = "127m5ds355i1vfvmn9nd4zqqnqm16jpqcn4p2p2pvn7i4wqxra40";
+   name = "gnome-weather-${version}";
+@@ -10,13 +10,9 @@ stdenv.mkDerivation rec {
+     sha256 = "965cc0d1b4d4e53c06d494db96f0b124d232af5c0e731ca900edd10f77a74c78";
    };
  
-   nativeBuildInputs = [
-@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
-     "-Ddep11=false"
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gnome-weather"; attrPath = "gnome3.gnome-weather"; };
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig intltool itstool wrapGAppsHook ];
+   buildInputs = [
+-    gtk3 wrapGAppsHook gjs intltool itstool
++    gtk3 gjs gobjectIntrospection gnome-desktop
+     libgweather gnome3.defaultIconTheme geoclue2 gnome3.gsettings-desktop-schemas
    ];
  
-+  postInstall = ''
-+    moveToOutput "share/installed-tests" "$installedTests"
-+  '';
+@@ -30,6 +26,13 @@ stdenv.mkDerivation rec {
+                   "Exec=$out/bin/gnome-weather"
+   '';
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "gnome-weather";
++      attrPath = "gnome3.gnome-weather";
++    };
++  };
 +
    meta = with stdenv.lib; {
-     description = "Objects and helper methods to read and write AppStream metadata";
-     homepage = https://people.freedesktop.org/~hughsient/appstream-glib/;
+     homepage = https://wiki.gnome.org/Apps/Weather;
+     description = "Access current weather conditions and forecasts";
