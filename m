@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
-Date: Tue, 13 Mar 2018 11:34:08 +0000
-Message-ID: <36902.c372635154@nixpkgs.nixlore.dev>
-In-Reply-To: <36902@nixpkgs.nixlore.dev>
-References: <36902@nixpkgs.nixlore.dev>
+Subject: Re: qt*: Failing builds with nix-build, success in nix-shell
+Date: Tue, 13 Mar 2018 11:38:44 +0000
+Message-ID: <36903.c372636264@nixpkgs.nixlore.dev>
+In-Reply-To: <36903@nixpkgs.nixlore.dev>
+References: <36903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#issuecomment-372635154
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36903#issuecomment-372636264
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36902&attempt_id=cb80a88d-0615-4413-a720-829a3bc9f3d6)
-
-Attempted: grass, qgis
-
-Partial log (click to expand)
+@7c6f434c I've tried busybox:
 ```
-                  ^~~~~
-                  int
-/build/hdf-4.2.12/hdf/src/tbbt.h:289:11: error: unknown type name 'VOID'
- HDFLIBAPI VOID        tbbtfree
-           ^~~~
-building of '/nix/store/6bmyb5w02zcghk85w67qb6v9wm1pambi-hdf-4.2.12.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/4b809mcnfnhvilnm6rcm6zlw6bzcky20-gdal-2.2.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6qr0r6pfmsvn8xacnvkhi946r4cl6p4w-grass-7.2.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/gbji5bk9lrfmnrzn3349i17i0axxfinr-qgis-2.18.16.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/6qr0r6pfmsvn8xacnvkhi946r4cl6p4w-grass-7.2.2.drv', '/nix/store/gbji5bk9lrfmnrzn3349i17i0axxfinr-qgis-2.18.16.drv' failed
+$ /nix/store/6mn4895gsmmnz3ayf5br4cbkik8xnb33-busybox-1.28.1/bin/sh -c "command -v moc"
+/nix/store/gfnlb4vixsnlzh0s429c7nk247zf3xni-qtbase-5.10.1-dev/bin/moc
 ```
+and bash:
+```
+$ /nix/store/d35bzzf17lnmx52bgys6m4h4xai3i869-bash-4.4-p12/bin/sh -c "command -v moc"
+/nix/store/w68c6s4vmhamcpj5bnm7gs8w6imn9igl-qtbase-5.10.1-dev/bin/moc
+```
+both should work just fine.
+
+I'm not sure how to check which shell is in `nix-build`, but in `nix-shell` it's bash.
