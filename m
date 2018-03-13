@@ -1,66 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] gnome3.dconf-editor: fix build
-Date: Tue, 13 Mar 2018 02:32:22 +0000
-Message-ID: <36893.patch.b6af56babe51@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_modemmanager:_1.6.8_=E2=86=92_1.7.990?=
+Date: Tue, 13 Mar 2018 02:32:23 +0000
+Message-ID: <36893.patch.04a7df366cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/b6af56babe513a9bec264bd018ebf020921c910d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/04a7df366cd7b2fdaa9bda0f070bbd3ac643ca77
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/dconf-editor/default.nix     | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ pkgs/tools/networking/modemmanager/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-index 91350323f506..57c102d89cc5 100644
---- a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-+++ b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-@@ -1,23 +1,32 @@
--{ stdenv, fetchurl, vala, libxslt, pkgconfig, glib, dbus-glib, gnome3
--, libxml2, intltool, docbook_xsl_ns, docbook_xsl, wrapGAppsHook }:
-+{ stdenv, fetchurl, meson, ninja, vala, libxslt, pkgconfig, glib, dbus-glib, gtk3, gnome3
-+, libxml2, gettext, docbook_xsl, wrapGAppsHook, gobjectIntrospection }:
+diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+index f4631d39b010..064364e37ac3 100644
+--- a/pkgs/tools/networking/modemmanager/default.nix
++++ b/pkgs/tools/networking/modemmanager/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, udev, libgudev, polkit, dbus-glib, ppp, intltool, pkgconfig
++{ stdenv, fetchurl, udev, libgudev, polkit, dbus-glib, ppp, gettext, pkgconfig
+ , libmbim, libqmi, systemd }:
  
--stdenv.mkDerivation rec {
--  name = "dconf-editor-${version}";
-+let
-+  pname = "dconf-editor";
-   version = "3.28.0";
-+in stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   name = "ModemManager-${version}";
+-  version = "1.6.8";
++  version = "1.7.990";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/dconf-editor/${gnome3.versionBranch version}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0nhcpwqrkmpxbhaf0cafvy6dlp6s7vhm5vknl4lgs3l24zc56ns5";
+     url = "http://www.freedesktop.org/software/ModemManager/${name}.tar.xz";
+-    sha256 = "0xj3ng7qcqxkib5qkprwghcivaz0mn449fw08l67h1zbpz23bh7z";
++    sha256 = "1v4hixmghlrw7w4ajq2x4k62js0594h223d0yma365zwqr7hjrfl";
    };
  
--  passthru = {
--    updateScript = gnome3.updateScript { packageName = "dconf-editor"; attrPath = "gnome3.dconf-editor"; };
--  };
-+  nativeBuildInputs = [ meson ninja vala libxslt pkgconfig wrapGAppsHook gettext docbook_xsl libxml2 gobjectIntrospection ];
-+
-+  buildInputs = [ glib dbus-glib gtk3 gnome3.defaultIconTheme gnome3.dconf ];
+-  nativeBuildInputs = [ intltool pkgconfig ];
++  nativeBuildInputs = [ gettext pkgconfig ];
  
--  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
-+  postPatch = ''
-+    chmod +x meson_post_install.py
-+    patchShebangs meson_post_install.py
-+  '';
+   buildInputs = [ udev libgudev polkit dbus-glib ppp libmbim libqmi systemd ];
  
--  buildInputs = [ vala libxslt glib dbus-glib gnome3.gtk libxml2 gnome3.defaultIconTheme
--                  intltool docbook_xsl docbook_xsl_ns gnome3.dconf ];
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = "${pname}";
-+      attrPath = "gnome3.${pname}";
-+    };
-+  };
+@@ -44,9 +44,11 @@ stdenv.mkDerivation rec {
+       $out/etc/systemd/system/dbus-org.freedesktop.ModemManager1.service
+   '';
  
-   meta = with stdenv.lib; {
-     platforms = platforms.linux;
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "WWAN modem manager, part of NetworkManager";
++    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
++    license = licenses.gpl2Plus;
+     maintainers = [ ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
