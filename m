@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Tue, 13 Mar 2018 23:31:52 +0000
-Message-ID: <36893.c372854177@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
+Date: Tue, 13 Mar 2018 23:35:32 +0000
+Message-ID: <36944.c372854959@nixpkgs.nixlore.dev>
+In-Reply-To: <36944@nixpkgs.nixlore.dev>
+References: <36944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-372854177
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#issuecomment-372854959
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makefiles are not used with meson so the substitution can be dropped. `libgweather` 3.5.0 also removed GConf and intltool: https://github.com/GNOME/libgweather/blob/37d1ea3c5d4abb01f27dea4c5e2c7771eafa3d27/NEWS#L642 and we can probably trim it even more.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36944&attempt_id=3a8d0b6e-fc79-4d45-be4c-88dd7daea269)
+
+Attempted: python27Packages.nevow
+
+Partial log (click to expand)
+```
+post-installation fixup
+moving /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/doc to /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/share/doc
+shrinking RPATHs of ELF executables and libraries in /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/lib  /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/bin
+patching script interpreter paths in /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2
+checking for references to /build in /nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2...
+wrapping `/nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/bin/nit'...
+wrapping `/nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2/bin/nevow-xmlgettext'...
+/nix/store/zzc035sr9x04scmyz29sfmn9vmfwcy1m-python2.7-nevow-0.14.2
+```
