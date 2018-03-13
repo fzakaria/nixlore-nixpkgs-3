@@ -1,64 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gnome3.devhelp: fix build
-Date: Tue, 13 Mar 2018 02:33:31 +0000
-Message-ID: <36893.patch.ac38e53c7ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gnome3.geary: fix build
+Date: Tue, 13 Mar 2018 02:33:32 +0000
+Message-ID: <36893.patch.a8bbecd00498@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/ac38e53c7ac82aca3451b5041f3cbcdf2f2ac28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/a8bbecd004984c5bc7b9da4fbe6fa2e85b24566a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/devtools/devhelp/default.nix      | 24 +++++++++++--------
+ pkgs/desktops/gnome-3/misc/geary/default.nix | 24 ++++++++++++--------
  1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
-index 1d04aaa45abe..786eece7194a 100644
---- a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
-+++ b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook
--, webkitgtk, intltool, gsettings-desktop-schemas }:
-+, glib, appstream-glib, gobjectIntrospection
-+, webkitgtk, gettext, itstool, gsettings-desktop-schemas }:
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index f8c296252617..5a95802b81a7 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala_0_38, enchant
+-, wrapGAppsHook, gdk_pixbuf, cmake, desktop-file-utils
+-, libnotify, libcanberra-gtk3, libsecret, gmime
+-, libpthreadstubs, sqlite
++{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala_0_40, enchant
++, wrapGAppsHook, gdk_pixbuf, cmake, ninja, desktop-file-utils
++, libnotify, libcanberra-gtk3, libsecret, gmime, isocodes
++, gobjectIntrospection, libpthreadstubs, sqlite
+ , gnome3, librsvg, gnome-doc-utils, webkitgtk }:
  
- stdenv.mkDerivation rec {
-   name = "devhelp-${version}";
-@@ -10,21 +11,24 @@ stdenv.mkDerivation rec {
-     sha256 = "1b4l71775p3mps1jsv7pz26v0lhd0qczsp6qr1dwv7hyslmpb5qn";
-   };
+ let
+@@ -17,10 +17,16 @@ stdenv.mkDerivation rec {
  
--  passthru = {
--    updateScript = gnome3.updateScript { packageName = "devhelp"; attrPath = "gnome3.devhelp"; };
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig gettext itstool wrapGAppsHook appstream-glib gobjectIntrospection ];
-   buildInputs = [
--    gtk3 wrapGAppsHook webkitgtk intltool gnome3.defaultIconTheme
--    gsettings-desktop-schemas
-+    glib gtk3 webkitgtk
-+    gnome3.defaultIconTheme gsettings-desktop-schemas
-   ];
+   propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
  
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = "devhelp";
-+      attrPath = "gnome3.devhelp";
-+    };
-+  };
+-  nativeBuildInputs = [ vala_0_38 intltool pkgconfig wrapGAppsHook cmake desktop-file-utils gnome-doc-utils ];
+-  buildInputs = [ gtk3 enchant webkitgtk libnotify libcanberra-gtk3 gnome3.libgee libsecret gmime sqlite
+-                  libpthreadstubs gnome3.gsettings-desktop-schemas gnome3.gcr
+-                  gdk_pixbuf librsvg gnome3.defaultIconTheme ];
++  nativeBuildInputs = [ vala_0_40 intltool pkgconfig wrapGAppsHook cmake ninja desktop-file-utils gnome-doc-utils gobjectIntrospection ];
++  buildInputs = [
++    gtk3 enchant webkitgtk libnotify libcanberra-gtk3 gnome3.libgee libsecret gmime sqlite
++    libpthreadstubs gnome3.gsettings-desktop-schemas gnome3.gcr isocodes
++    gdk_pixbuf librsvg gnome3.defaultIconTheme
++  ];
 +
++  cmakeFlags = [
++    "-DISOCODES_DIRECTORY=${isocodes}/share/xml/iso-codes"
++  ];
+ 
+   preConfigure = ''
+     substituteInPlace src/CMakeLists.txt --replace '`''${PKG_CONFIG_EXECUTABLE} --variable=girdir gobject-introspection-1.0`' '${webkitgtk.dev}/share/gir-1.0'
+@@ -31,8 +37,6 @@ stdenv.mkDerivation rec {
+     gappsWrapperArgs+=(--prefix PATH : "$out/bin")
+   '';
+ 
+-  enableParallelBuilding = true;
+-
    meta = with stdenv.lib; {
--    homepage = https://live.gnome.org/devhelp;
-     description = "API documentation browser for GNOME";
--    maintainers = gnome3.maintainers;
-+    homepage = https://wiki.gnome.org/Apps/Devhelp;
-     license = licenses.gpl2;
-+    maintainers = gnome3.maintainers;
-     platforms = platforms.linux;
-   };
- }
+     homepage = https://wiki.gnome.org/Apps/Geary;
+     description = "Mail client for GNOME 3";
