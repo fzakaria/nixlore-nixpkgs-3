@@ -1,17 +1,17 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
-Date: Tue, 13 Mar 2018 20:40:17 +0000
-Message-ID: <36882.c372810798@nixpkgs.nixlore.dev>
-In-Reply-To: <36882@nixpkgs.nixlore.dev>
-References: <36882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xautolock: implement basic test to confirm functionality
+Date: Tue, 13 Mar 2018 20:40:23 +0000
+Message-ID: <36706.c372810828@nixpkgs.nixlore.dev>
+In-Reply-To: <36706@nixpkgs.nixlore.dev>
+References: <36706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-372810798
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36706#issuecomment-372810828
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you properly `umount` and `zpool export tank` the pool from the installer, then the fresh install can boot with forceimport set to false
+well, as it breaks at `journalctl -b SYSLOG_IDENTIFIER=systemd | grep 'session opened'` it's likely that the actual issue on `aarch64` is related to `$machine->waitForX;`.
 
-but if you fail to export the pool and just `shutdown -h now`, it will just hang in the initrd and never boot
+And thanks a lot for your support <3
