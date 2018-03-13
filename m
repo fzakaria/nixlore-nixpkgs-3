@@ -1,31 +1,44 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] haskell-src-exts: update overrides for version 1.20.2
-Date: Tue, 13 Mar 2018 04:21:41 +0000
-Message-ID: <36897.patch.069673fc75d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] opensubdiv: 3.3.0 -> 3.3.1
+Date: Tue, 13 Mar 2018 04:21:42 +0000
+Message-ID: <36897.patch.ec75fd23bd37@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/069673fc75d8f4cc2c51ab3974b8cafec9495ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/ec75fd23bd3727418bbd4ba7344f0396458d3837
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 539513d8a9b8..5d5a03b7547b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -608,7 +608,7 @@ self: super: {
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 3.3.1 with grep in /nix/store/68xswr0fs8b098ww8l832z2gljmfgpwd-opensubdiv-3.3.1
+- found 3.3.1 in filename of file in /nix/store/68xswr0fs8b098ww8l832z2gljmfgpwd-opensubdiv-3.3.1
+---
+ pkgs/development/libraries/opensubdiv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
+index 712deff84448..2886ef2b6b0f 100644
+--- a/pkgs/development/libraries/opensubdiv/default.nix
++++ b/pkgs/development/libraries/opensubdiv/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opensubdiv-${version}";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "PixarAnimationStudios";
+     repo = "OpenSubdiv";
+     rev = "v${lib.replaceChars ["."] ["_"] version}";
+-    sha256 = "0wpjwfik4q9s4r30hndhzmfyzv968mmg5lgng0123l07mn47d2yl";
++    sha256 = "1s96038yvf8wch5gv537iigqflxx7rh9wwn3wlrk8f9yfdwv1mk1";
    };
  
-   # Need newer versions of their dependencies than the ones we have in LTS-10.x.
--  cabal2nix = super.cabal2nix.overrideScope (self: super: { hpack = self.hpack_0_27_0; hackage-db = self.hackage-db_2_0_1; });
-+  cabal2nix = super.cabal2nix.override { hpack = self.hpack_0_27_0; };
-   hlint = super.hlint.overrideScope (self: super: { haskell-src-exts = self.haskell-src-exts_1_20_2; });
- 
-   # https://github.com/bos/configurator/issues/22
+   outputs = [ "out" "dev" ];
