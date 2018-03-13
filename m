@@ -1,32 +1,50 @@
-From: "xeji" <xeji@cat3.de>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] wyrd: fix build error with ncurses-6.0-abi5-compat
-Date: Tue, 13 Mar 2018 04:20:52 +0000
-Message-ID: <36897.patch.a5265e2fe16b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] gitless: 0.8.5 -> 0.8.6
+Date: Tue, 13 Mar 2018 04:20:53 +0000
+Message-ID: <36897.patch.e639237c39b3@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/a5265e2fe16bb71f067d0b4ebf5ffe69d6f79a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/e639237c39b3ad7ae990985761dd3365ac3c3aff
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wyrd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-index 1029dbb29d8c..ec8a92ab8edb 100644
---- a/pkgs/tools/misc/wyrd/default.nix
-+++ b/pkgs/tools/misc/wyrd/default.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+- built on NixOS
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped -h` got 0 exit code
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped --help` got 0 exit code
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped --version` and found version 0.8.6
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl -h` got 0 exit code
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl --help` got 0 exit code
+- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl --version` and found version 0.8.6
+- found 0.8.6 with grep in /nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6
+- found 0.8.6 in filename of file in /nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6
+---
+ pkgs/applications/version-management/gitless/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
+index 2b93a95e45ae..d062c32d018e 100644
+--- a/pkgs/applications/version-management/gitless/default.nix
++++ b/pkgs/applications/version-management/gitless/default.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub, pythonPackages, stdenv }:
  
-   buildInputs = [ ocamlPackages.ocaml ncurses remind ocamlPackages.camlp4 ];
+ pythonPackages.buildPythonApplication rec {
+-  ver = "0.8.5";
++  ver = "0.8.6";
+   name = "gitless-${ver}";
  
-+  # needed for configure phase to succeed
-+  CPPFLAGS = "-DNCURSES_INTERNALS";
-+
-   preferLocalBuild = true;
+   src = fetchFromGitHub {
+     owner = "sdg-mit";
+     repo = "gitless";
+     rev = "v${ver}";
+-    sha256 = "1v22i5lardswpqb6vxjgwra3ac8652qyajbijfj18vlkhajz78hq";
++    sha256 = "1q6y38f8ap6q1livvfy0pfnjr0l8b68hyhc9r5v87fmdyl7y7y8g";
+   };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = with pythonPackages; [ sh pygit2 clint ];
