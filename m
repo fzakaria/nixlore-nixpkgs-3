@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] folly: 2017.11.06.00 -> 2018.02.26.00
-Date: Tue, 13 Mar 2018 04:21:13 +0000
-Message-ID: <36897.patch.f3b3f4a4a435@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] gsm: 1.0.14 -> 1.0.17
+Date: Tue, 13 Mar 2018 04:21:14 +0000
+Message-ID: <36897.patch.614f9a907a37@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/f3b3f4a4a4357daff933ee1341c30e9bd238be30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/614f9a907a375090d2323898260310301abca896
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +15,33 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were done:
 
 - built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 2018.02.26.00 with grep in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00
-- found 2018.02.26.00 in filename of file in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/toast -h` got 0 exit code
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/toast help` got 0 exit code
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/tcat -h` got 0 exit code
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/tcat help` got 0 exit code
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/untoast -h` got 0 exit code
+- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/untoast help` got 0 exit code
+- found 1.0.17 with grep in /nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17
+- found 1.0.17 in filename of file in /nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17
 ---
- pkgs/development/libraries/folly/default.nix | 4 ++--
+ pkgs/development/libraries/gsm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 45e3c964e995..88339e8a8bf3 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/gsm/default.nix b/pkgs/development/libraries/gsm/default.nix
+index 42d36b8406e2..57112e2825ee 100644
+--- a/pkgs/development/libraries/gsm/default.nix
++++ b/pkgs/development/libraries/gsm/default.nix
+@@ -9,11 +9,11 @@ in
  
  stdenv.mkDerivation rec {
-   name = "folly-${version}";
--  version = "2017.11.06.00";
-+  version = "2018.02.26.00";
+   name = "gsm-${version}";
+-  version = "1.0.14";
++  version = "1.0.17";
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "11sn4gwqw94ygc2s4bzqy5k67v3rr20gy375brdcrl5rv0r2hhc0";
-+    sha256 = "1pdb3nnly0x4x8yy1r13xgh9zhn34c9dq0b3nhxr8gwbzf643j1c";
+   src = fetchurl {
+     url = "http://www.quut.com/gsm/${name}.tar.gz";
+-    sha256 = "0b1mx69jq88wva3wk0hi6fcl5a52qhnq2f9p3f3jdh5k61ma252q";
++    sha256 = "00bns0d4wwrvc60lj2w7wz4yk49q1f6rpdrwqzrxsha9d78mfnl5";
    };
  
-   nativeBuildInputs = [ autoreconfHook python pkgconfig ];
+   patchPhase = ''
