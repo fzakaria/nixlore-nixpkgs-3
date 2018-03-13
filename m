@@ -1,22 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtlocation: fix darwin build
-Date: Tue, 13 Mar 2018 22:20:48 +0000
-Message-ID: <36847.c372838671@nixpkgs.nixlore.dev>
-In-Reply-To: <36847@nixpkgs.nixlore.dev>
-References: <36847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libs3: 2015-04-23 -> 2017-06-01, fix build
+Date: Tue, 13 Mar 2018 22:23:34 +0000
+Message-ID: <36939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36847#issuecomment-372838671
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36939
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36847&attempt_id=ebffd30e-3a0a-4a64-883b-c9b0efb8e7ae)
+###### Motivation for this change
 
-Attempted: qt5.qtlocation
+didn't build with gcc7, newer version available
 
-Partial log (click to expand)
-```
-/nix/store/j1gnvpzwybd3hdqlqsa96x6i55dgb1qx-qtlocation-5.10.1-bin
-```
+/cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36939
+base-commit: ba816ee08721d0c2f5f7e6652091bed085ac7687
