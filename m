@@ -1,33 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pkgs: tiny OCD fix
-Date: Tue, 13 Mar 2018 04:21:43 +0000
-Message-ID: <36897.patch.5460504f7124@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] vpnc: fix url
+Date: Tue, 13 Mar 2018 04:21:44 +0000
+Message-ID: <36897.patch.de6f02e82e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/5460504f7124821c7b7d7ecdd7a8f6ca720e15fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/de6f02e82e8acca59c673a26cce1a98a203962b6
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/vpnc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 981376b6664f..09897efdc4c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10400,8 +10400,8 @@ with pkgs;
- 
-   libxmi = callPackage ../development/libraries/libxmi { };
- 
--  libxml2 = callPackage ../development/libraries/libxml2 {
--  };
-+  libxml2 = callPackage ../development/libraries/libxml2 { };
-+
-   libxml2Python = pkgs.buildEnv { # slightly hacky
-     name = "libxml2+py-${self.libxml2.version}";
-     paths = with libxml2; [ dev bin py ];
+diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
+index 86e483114a39..6a23c81569f0 100644
+--- a/pkgs/tools/networking/vpnc/default.nix
++++ b/pkgs/tools/networking/vpnc/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   name = "vpnc-0.5.3-post-r550";
+   src = fetchsvn {
+-    url = "http://svn.unix-ag.uni-kl.de/vpnc";
++    url = "https://svn.unix-ag.uni-kl.de/vpnc";
+     rev = "550";
+     sha256 = "0x4ckfv9lpykwmh28v1kyzz91y1j2v48fi8q5nsawrba4q0wlrls";
+   };
