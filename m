@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.14.1 -> 4.15
-Date: Tue, 13 Mar 2018 03:32:40 +0000
-Message-ID: <36890.c372535478@nixpkgs.nixlore.dev>
-In-Reply-To: <36890@nixpkgs.nixlore.dev>
-References: <36890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
+Date: Tue, 13 Mar 2018 03:35:33 +0000
+Message-ID: <36882.c372535891@nixpkgs.nixlore.dev>
+In-Reply-To: <36882@nixpkgs.nixlore.dev>
+References: <36882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36890#issuecomment-372535478
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-372535891
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+So, what happens if you import the pool on a live cd first and then try to normal boot?
