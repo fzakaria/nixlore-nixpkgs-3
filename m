@@ -1,16 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
-Date: Tue, 13 Mar 2018 00:15:54 +0000
-Message-ID: <36842.c372504317@nixpkgs.nixlore.dev>
-In-Reply-To: <36842@nixpkgs.nixlore.dev>
-References: <36842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: 4.14.1 -> 4.15
+Date: Tue, 13 Mar 2018 00:18:41 +0000
+Message-ID: <36890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-372504317
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36890
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c have you seen [my talk from Nixcon](https://www.youtube.com/watch?v=5Z7IckV6gao)?
-I should be able to finally push the code, not that a lot has changed by I didn’t have the time up until now.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36890
+base-commit: 72c033f8ffa9e81bc01225226d80f88709223b2d
