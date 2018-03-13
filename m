@@ -1,57 +1,35 @@
-From: "Dmitry Moskowski" <me@corpix.ru>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: fixed rocksdb_lite build
-Date: Tue, 13 Mar 2018 18:18:03 +0000
-Message-ID: <36920.patch.219b292d6de1@nixpkgs.nixlore.dev>
-In-Reply-To: <36920@nixpkgs.nixlore.dev>
-References: <36920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
+Date: Tue, 13 Mar 2018 18:18:07 +0000
+Message-ID: <36881.c372767219@nixpkgs.nixlore.dev>
+In-Reply-To: <36881@nixpkgs.nixlore.dev>
+References: <36881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36920/commits/219b292d6de1111527cab4ce501f0662dbab3b5a
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-372767219
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocksdb/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I consider all of the pros rather philosophical than pragmatic, let me argue:
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index fc8a18cfc38f..9dca51ba4176 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-     sha256 = "19d8i8map8qz639mhflmxc0w9gp78fvkq1l46y5s6b5imwh0w7xq";
-   };
--  
-+
-   nativeBuildInputs = [ which perl ];
-   buildInputs = [ snappy google-gflags zlib bzip2 lz4 malloc fixDarwinDylibNames ];
- 
-@@ -43,13 +43,13 @@ stdenv.mkDerivation rec {
-   CMAKE_CXX_FLAGS = "-std=gnu++11";
-   JEMALLOC_LIB = stdenv.lib.optionalString (malloc == jemalloc) "-ljemalloc";
- 
--  ${if enableLite then "LIBNAME" else null} = "librocksdb_lite";
-+  LIBNAME = if enableLite then "librocksdb_lite" else "librocksdb";
-   ${if enableLite then "CXXFLAGS" else null} = "-DROCKSDB_LITE=1";
--  
-+
-   buildAndInstallFlags = [
-     "USE_RTTI=1"
-     "DEBUG_LEVEL=0"
--    "DISABLE_WARNING_AS_ERROR=1"     
-+    "DISABLE_WARNING_AS_ERROR=1"
-   ];
- 
-   buildFlags = buildAndInstallFlags ++ [
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     echo "BUILD CONFIGURATION FOR SANITY CHECKING"
-     cat make_config.mk
-     mkdir -pv $static/lib/
--    mv -vi $out/lib/librocksdb.a $static/lib/
-+    mv -vi $out/lib/${LIBNAME}.a $static/lib/
-   '';
- 
-   enableParallelBuilding = true;
+> Smaller closure size when not using PulseAudio, much smaller closure size when not running either of PulseAudio, SystemD.
+
+```
+2.0M    /nix/store/7h0knqy0dix89i9i1zf2k6yybn5s4rjz-libpulseaudio-10.0
+```
+
+Relative size to the closure size of any running system I'd start elsewhere if closure size was to be improved. 2MB is marginally small.
+
+> You can't statically link against libcardiacarrest by accident, unlike the vanilla libpulseaudio (SDL did this before, see #36377).
+
+That code had `"--disable-pulseaudio-shared"` - I wouldn't consider this an accident. The code instructed to do so.
+
+> Hence, libpulseaudio is no longer an ethical and security liability (see https://github.com/oxij/libcardiacarrest/blob/master/README.org for the case against libpulseaudio).
+
+In that README I see lots of accusations, but no solid proofs about the software as unethical or unpatched.
+
+> Since it's a different implementation, it makes some buggy software crash sometimes. Which is good.
+
+We try to package software so it doesn't crash, while I see benefit in crashing software as a QA, that's not the desired outcome of our work as Linux distribution.
