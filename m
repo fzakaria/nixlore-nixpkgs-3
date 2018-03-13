@@ -1,53 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] gnome3.gnome-boxes: fix build
-Date: Tue, 13 Mar 2018 02:33:41 +0000
-Message-ID: <36893.patch.49d85d42b7e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] geoclue2: build gir
+Date: Tue, 13 Mar 2018 02:33:42 +0000
+Message-ID: <36893.patch.72b3c4a9598a@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/49d85d42b7e1f0ff22e4f000194ab3430d28efb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/72b3c4a9598a68579b5c65c64284b9fa91e1842b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/geoclue/2.0.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-index 054d42b45bbf..52fa45812fa3 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, meson, ninja, wrapGAppsHook, pkgconfig, gettext, libvirt-glib
-+{ stdenv, fetchurl, meson, ninja, wrapGAppsHook, pkgconfig, gettext, itstool, libvirt-glib
- , glib, gobjectIntrospection, libxml2, gtk3, gtkvnc, libvirt, spice-gtk
- , spice-protocol, libsoup, libosinfo, systemd, tracker, tracker-miners, vala
- , libcap, yajl, gmp, gdbm, cyrus_sasl, gnome3, librsvg, desktop-file-utils
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation rec {
-   doCheck = true;
+diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
+index 66aa3b4a2188..b70163789dec 100644
+--- a/pkgs/development/libraries/geoclue/2.0.nix
++++ b/pkgs/development/libraries/geoclue/2.0.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, intltool, libintlOrEmpty, pkgconfig, glib, json-glib, libsoup, geoip
+-, dbus, dbus-glib, modemmanager, avahi, glib-networking, wrapGAppsHook
++, dbus, dbus-glib, modemmanager, avahi, glib-networking, wrapGAppsHook, gobjectIntrospection
+ }:
+ 
+ with stdenv.lib;
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
    nativeBuildInputs = [
--    meson ninja vala pkgconfig gettext wrapGAppsHook gobjectIntrospection desktop-file-utils
-+    meson ninja vala pkgconfig gettext itstool wrapGAppsHook gobjectIntrospection desktop-file-utils
+-    pkgconfig intltool wrapGAppsHook
++    pkgconfig intltool wrapGAppsHook gobjectIntrospection
    ];
  
-   buildInputs = [
-@@ -36,6 +36,15 @@ in stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ mtools cdrkit libcdio qemu ]}")
+   buildInputs = libintlOrEmpty ++
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+      substituteInPlace configure --replace "-Werror" ""
    '';
  
-+  mesonFlags = [
-+    "-Dovirt=false"
-+  ];
-+
-+  postPatch = ''
-+    chmod +x build-aux/post_install.py # patchShebangs requires executable file
-+    patchShebangs build-aux/post_install.py
-+  '';
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = "gnome-boxes";
+-  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" ] ++
++  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" "--enable-introspection" ] ++
+                    optionals stdenv.isDarwin [
+                        "--disable-silent-rules"
+                        "--disable-3g-source"
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Geolocation framework and some data providers";
++    homepage = https://freedesktop.org/wiki/Software/GeoClue/;
+     maintainers = with maintainers; [ raskin garbas ];
+     platforms = with platforms; linux ++ darwin;
+     license = licenses.lgpl2;
