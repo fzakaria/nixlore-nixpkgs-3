@@ -1,27 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] busybox: backport updates and proper sandbox shell configuration
-Date: Tue, 13 Mar 2018 18:07:13 +0000
-Message-ID: <36919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] busybox: bump copybuf 4kB -> 64kB
+Date: Tue, 13 Mar 2018 18:07:14 +0000
+Message-ID: <36919.patch.768d258458af@nixpkgs.nixlore.dev>
+In-Reply-To: <36919@nixpkgs.nixlore.dev>
+References: <36919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919/commits/768d258458af8f6be4fbe23908442e9d2c7261f9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 329db7b49053245875e79fbc3dbe26755759dce8)
 ---
+ pkgs/os-specific/linux/busybox/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36919
-base-commit: c5f141ff7a6403ca8abc3fcff90f13a8fe164fe4
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 878fc5f247c1..9ec84989efb3 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -82,6 +82,9 @@ stdenv.mkDerivation rec {
+     # Set paths for console fonts.
+     CONFIG_DEFAULT_SETFONT_DIR "/etc/kbd"
+ 
++    # Bump from 4KB, much faster I/O
++    CONFIG_FEATURE_COPYBUF_KB 64
++
+     ${extraConfig}
+     CONFIG_CROSS_COMPILER_PREFIX "${stdenv.cc.prefix}"
+     EOF
