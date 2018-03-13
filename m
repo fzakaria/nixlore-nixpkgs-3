@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overmind: init at 1.1.1
-Date: Tue, 13 Mar 2018 15:02:54 +0000
-Message-ID: <36672.closed.1520953374@nixpkgs.nixlore.dev>
-In-Reply-To: <36672@nixpkgs.nixlore.dev>
-References: <36672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Spacy
+Date: Tue, 13 Mar 2018 15:03:48 +0000
+Message-ID: <36899.c372697162@nixpkgs.nixlore.dev>
+In-Reply-To: <36899@nixpkgs.nixlore.dev>
+References: <36899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36672
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36899#issuecomment-372697162
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You need to add yourself to `maintainers/maintainer-list.nix` so that `lib.maintainers.aborsu` is defined (that's what ofborg is complaining about).
