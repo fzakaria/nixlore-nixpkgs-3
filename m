@@ -1,24 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
-Date: Tue, 13 Mar 2018 08:12:42 +0000
-Message-ID: <36882.c372581057@nixpkgs.nixlore.dev>
-In-Reply-To: <36882@nixpkgs.nixlore.dev>
-References: <36882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noteshrink: init at 0.1.1
+Date: Tue, 13 Mar 2018 08:15:29 +0000
+Message-ID: <36900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-372581057
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36900
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjau I wasn't sure of when force importing was necessary myself, so I looked it up in the source code! The important bits of the force import condition is [here](https://github.com/zfsonlinux/zfs/blob/master/cmd/zpool/zpool_main.c#L2258-L2259), I quote:
+###### Motivation for this change
+Just saw this interesting little tool
 
-```c
-if (state != POOL_STATE_EXPORTED && hostid != get_system_hostid())
-  return (B_TRUE);
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (new package)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So, the pool needs to *not* be exported and the hostid must not matching for a force import to be required. This means that assuming the previous system properly exported the pool it shouldn't occur.
+---
 
-Whether that's the case with NixOS I'll have to look into yet.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36900
+base-commit: 9b94dd099913ff0b881a9b7c2f17d0956222cf35
