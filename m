@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdynd: fix build w/gcc7
-Date: Tue, 13 Mar 2018 21:48:58 +0000
-Message-ID: <36935.c372830297@nixpkgs.nixlore.dev>
-In-Reply-To: <36935@nixpkgs.nixlore.dev>
-References: <36935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsemanage: fix build w/gcc7
+Date: Tue, 13 Mar 2018 21:50:41 +0000
+Message-ID: <36936.c372830790@nixpkgs.nixlore.dev>
+In-Reply-To: <36936@nixpkgs.nixlore.dev>
+References: <36936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36935#issuecomment-372830297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36936#issuecomment-372830790
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36935&attempt_id=7f828bfe-2297-466b-974d-44a37b9610b6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36936&attempt_id=fce27624-c785-4798-8d6f-98d129247b07)
 
-Attempted: libdynd
+Attempted: libsemanage
 
 Partial log (click to expand)
 ```
+install -m 755 semanage_migrate_store /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4/libexec/selinux/
+make[1]: Leaving directory '/build/libsemanage-2.4/utils'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4
+shrinking /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4/lib/libsemanage.so.1
 strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2/lib  /nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2/bin
-patching script interpreter paths in /nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2
-/nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2/bin/libdynd-config: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/3kd99ibi869zm2a096x25111l04hmcgq-libdynd-0.7.2-dev
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/3kd99ibi869zm2a096x25111l04hmcgq-libdynd-0.7.2-dev
-checking for references to /build in /nix/store/3kd99ibi869zm2a096x25111l04hmcgq-libdynd-0.7.2-dev...
-/nix/store/hfd0fd7p1xnb370wnzdsz53gh8zds19n-libdynd-0.7.2
+stripping (with command strip and flags -S) in /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4/lib  /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4/libexec
+patching script interpreter paths in /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4
+checking for references to /build in /nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4...
+/nix/store/03vgd3asw8ysq27i63jsgh56mskl6sak-libsemanage-2.4
 ```
