@@ -1,64 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] gnome3.geary: fix build
-Date: Tue, 13 Mar 2018 02:33:32 +0000
-Message-ID: <36893.patch.a8bbecd00498@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] gnome3.gnome-tweak-tool: clean up
+Date: Tue, 13 Mar 2018 02:33:33 +0000
+Message-ID: <36893.patch.f2edcad2d345@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/a8bbecd004984c5bc7b9da4fbe6fa2e85b24566a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/f2edcad2d3451aebe4e472ae493da08ee26260e3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/geary/default.nix | 24 ++++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../gnome-3/misc/gnome-tweak-tool/default.nix | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
-index f8c296252617..5a95802b81a7 100644
---- a/pkgs/desktops/gnome-3/misc/geary/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala_0_38, enchant
--, wrapGAppsHook, gdk_pixbuf, cmake, desktop-file-utils
--, libnotify, libcanberra-gtk3, libsecret, gmime
--, libpthreadstubs, sqlite
-+{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala_0_40, enchant
-+, wrapGAppsHook, gdk_pixbuf, cmake, ninja, desktop-file-utils
-+, libnotify, libcanberra-gtk3, libsecret, gmime, isocodes
-+, gobjectIntrospection, libpthreadstubs, sqlite
- , gnome3, librsvg, gnome-doc-utils, webkitgtk }:
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
+index a01ff6b5e335..92220e231451 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
+@@ -3,27 +3,23 @@
+ , bash, itstool, libxml2, python3Packages
+ , gnome3, librsvg, gdk_pixbuf, file, libnotify, gobjectIntrospection, wrapGAppsHook }:
  
- let
-@@ -17,10 +17,16 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
+-  name = "gnome-tweak-tool-${version}";
++let
++  pname = "gnome-tweak-tool";
+   version = "3.27.3";
++in stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
  
-   propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gnome-tweak-tool/${gnome3.versionBranch version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+     sha256 = "1z8l1ym6qmhqirsny4hcqv989ilv5mm764y8q7920zprdcjprds3";
+   };
  
--  nativeBuildInputs = [ vala_0_38 intltool pkgconfig wrapGAppsHook cmake desktop-file-utils gnome-doc-utils ];
--  buildInputs = [ gtk3 enchant webkitgtk libnotify libcanberra-gtk3 gnome3.libgee libsecret gmime sqlite
--                  libpthreadstubs gnome3.gsettings-desktop-schemas gnome3.gcr
--                  gdk_pixbuf librsvg gnome3.defaultIconTheme ];
-+  nativeBuildInputs = [ vala_0_40 intltool pkgconfig wrapGAppsHook cmake ninja desktop-file-utils gnome-doc-utils gobjectIntrospection ];
-+  buildInputs = [
-+    gtk3 enchant webkitgtk libnotify libcanberra-gtk3 gnome3.libgee libsecret gmime sqlite
-+    libpthreadstubs gnome3.gsettings-desktop-schemas gnome3.gcr isocodes
-+    gdk_pixbuf librsvg gnome3.defaultIconTheme
-+  ];
-+
-+  cmakeFlags = [
-+    "-DISOCODES_DIRECTORY=${isocodes}/share/xml/iso-codes"
-+  ];
- 
-   preConfigure = ''
-     substituteInPlace src/CMakeLists.txt --replace '`''${PKG_CONFIG_EXECUTABLE} --variable=girdir gobject-introspection-1.0`' '${webkitgtk.dev}/share/gir-1.0'
-@@ -31,8 +37,6 @@ stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(--prefix PATH : "$out/bin")
-   '';
- 
--  enableParallelBuilding = true;
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gnome-tweak-tool"; attrPath = "gnome3.gnome-tweak-tool"; };
+-  };
 -
+-  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
+-
+   nativeBuildInputs = [
+-    meson ninja pkgconfig gettext itstool libxml2 file wrapGAppsHook
++    meson ninja pkgconfig gettext itstool libxml2 wrapGAppsHook
+   ];
+   buildInputs = [
+     gtk3 glib gnome3.gsettings-desktop-schemas
+-    gdk_pixbuf gnome3.defaultIconTheme librsvg
++    gdk_pixbuf gnome3.defaultIconTheme
+     libnotify gnome3.gnome-shell python3Packages.pygobject3
+     libsoup gnome3.gnome-settings-daemon gnome3.nautilus
+     gnome3.mutter gnome3.gnome-desktop gobjectIntrospection
+@@ -56,6 +52,13 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
++    };
++  };
++
    meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Geary;
-     description = "Mail client for GNOME 3";
+     homepage = https://wiki.gnome.org/action/show/Apps/GnomeTweakTool;
+     description = "A tool to customize advanced GNOME 3 options";
