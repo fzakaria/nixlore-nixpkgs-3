@@ -1,101 +1,92 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] busybox-sandbox-shell: extract basic shell to new attribute
-Date: Tue, 13 Mar 2018 18:07:15 +0000
-Message-ID: <36919.patch.811b40e5a6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] busybox: 1.27.2 -> 1.28.0
+Date: Tue, 13 Mar 2018 18:07:16 +0000
+Message-ID: <36919.patch.e0194ef74ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <36919@nixpkgs.nixlore.dev>
 References: <36919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919/commits/811b40e5a6b3f1e8d741a2870c6d183659f8098d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919/commits/e0194ef74ba9e81729d1d96544b18ab86228005d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix will use this shell if the attribute is present,
-avoiding duplicating changes in the future.
-
-(cherry picked from commit 6ec60e8c4446c5093fff01a810ed30ed94d7603d)
+(cherry picked from commit 65774cb22e0b40a3ac7bc97adde3767f1d7df20b)
 ---
- .../linux/busybox/sandbox-shell.nix           | 26 +++++++++++++++++++
- pkgs/tools/package-management/nix/default.nix | 14 ++--------
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 29 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/os-specific/linux/busybox/sandbox-shell.nix
+ .../linux/busybox/busybox-in-store.patch      | 12 ++++++------
+ pkgs/os-specific/linux/busybox/default.nix    | 19 ++-----------------
+ 2 files changed, 8 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/busybox/sandbox-shell.nix b/pkgs/os-specific/linux/busybox/sandbox-shell.nix
-new file mode 100644
-index 000000000000..1755bd4f3f74
---- /dev/null
-+++ b/pkgs/os-specific/linux/busybox/sandbox-shell.nix
-@@ -0,0 +1,26 @@
-+{ busybox }:
+diff --git a/pkgs/os-specific/linux/busybox/busybox-in-store.patch b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
+index 0de7348c44fe..2d356b66b3ae 100644
+--- a/pkgs/os-specific/linux/busybox/busybox-in-store.patch
++++ b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
+@@ -1,19 +1,19 @@
+ Allow BusyBox to be invoked as "<something>-busybox". This is
+ necessary when it's run from the Nix store as <hash>-busybox during
+ stdenv bootstrap.
+---- busybox-1.26.1-orig/libbb/appletlib.orig	2016-10-26 19:54:20.510957575 -0400
+-+++ busybox-1.26.1/libbb/appletlib.c	2016-10-26 19:48:31.590862853 -0400
+-@@ -887,7 +887,7 @@
++--- a/libbb/appletlib.c
+++++ b/libbb/appletlib.c
++@@ -947,7 +947,7 @@ void FAST_FUNC run_applet_no_and_exit(int applet_no, const char *name, char **ar
+  static NORETURN void run_applet_and_exit(const char *name, char **argv)
+  {
+  #  if ENABLE_BUSYBOX
+ -	if (is_prefixed_with(name, "busybox"))
+ +	if (strstr(name, "busybox") != 0)
+- 		exit(busybox_main(argv));
++ 		exit(busybox_main(/*unused:*/ 0, argv));
+  #  endif
+  #  if NUM_APPLETS > 0
+-@@ -981,7 +981,7 @@ int main(int argc UNUSED_PARAM, char **argv)
+- 
++@@ -1045,7 +1045,7 @@ int main(int argc UNUSED_PARAM, char **argv)
 +
-+# Minimal shell for use as basic /bin/sh in sandbox builds
-+busybox.override {
-+  useMusl = true;
-+  enableStatic = true;
-+  enableMinimal = true;
-+  extraConfig = ''
-+    CONFIG_FEATURE_FANCY_ECHO y
-+    CONFIG_FEATURE_SH_MATH y
-+    CONFIG_FEATURE_SH_MATH_64 y
-+
-+    CONFIG_ASH y
-+    CONFIG_ASH_OPTIMIZE_FOR_SIZE y
-+
-+    CONFIG_ASH_ALIAS y
-+    CONFIG_ASH_BASH_COMPAT y
-+    CONFIG_ASH_CMDCMD y
-+    CONFIG_ASH_ECHO y
-+    CONFIG_ASH_GETOPTS y
-+    CONFIG_ASH_INTERNAL_GLOB y
-+    CONFIG_ASH_JOB_CONTROL y
-+    CONFIG_ASH_PRINTF y
-+    CONFIG_ASH_TEST y
-+  '';
-+}
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b9a40c5603d6..b33c2b34a269 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, fetchFromGitHub, perl, curl, bzip2, sqlite, openssl ? null, xz
- , pkgconfig, boehmgc, perlPackages, libsodium, aws-sdk-cpp, brotli
- , autoreconfHook, autoconf-archive, bison, flex, libxml2, libxslt, docbook5, docbook5_xsl
--, libseccomp, busybox
-+, libseccomp, busybox-sandbox-shell
- , hostPlatform
- , storeDir ? "/nix/store"
- , stateDir ? "/nix/var"
-@@ -23,17 +23,7 @@ let
-     };
-   });
+  	lbb_prepare("busybox" IF_FEATURE_INDIVIDUAL(, argv));
+  # if !ENABLE_BUSYBOX
+ -	if (argv[1] && is_prefixed_with(bb_basename(argv[0]), "busybox"))
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 9ec84989efb3..0d5c3fd3fc56 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -27,35 +27,20 @@ let
+ in
  
--  sh = busybox.override {
--    useMusl = true;
--    enableStatic = true;
--    enableMinimal = true;
--    extraConfig = ''
--      CONFIG_ASH y
--      CONFIG_ASH_BUILTIN_ECHO y
--      CONFIG_ASH_BUILTIN_TEST y
--      CONFIG_ASH_OPTIMIZE_FOR_SIZE y
--    '';
--  };
-+  sh = busybox-sandbox-shell;
+ stdenv.mkDerivation rec {
+-  name = "busybox-1.27.2";
++  name = "busybox-1.28.0";
  
-   common = { name, suffix ? "", src, fromGit ? false }: stdenv.mkDerivation rec {
-     inherit name src;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfa46278f546..a118ed75d353 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12051,6 +12051,7 @@ with pkgs;
-   bridge-utils = callPackage ../os-specific/linux/bridge-utils { };
+   # Note to whoever is updating busybox: please verify that:
+   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
+   # still builds after the update.
+   src = fetchurl {
+     url = "http://busybox.net/downloads/${name}.tar.bz2";
+-    sha256 = "1pv3vs2w4l2wnw5qb0rkbpvjjdd1fwjv87miavqq0r0ynqbfajwx";
++    sha256 = "1701carjf02y7r3djm1yvyd5kzrcxm4szinp7agfv7fmvfvm6ib0";
+   };
  
-   busybox = callPackage ../os-specific/linux/busybox { };
-+  busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
+   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
  
-   cachefilesd = callPackage ../os-specific/linux/cachefilesd { };
+   patches = [
+     ./busybox-in-store.patch
+-    (fetchpatch {
+-      name = "CVE-2017-15873.patch";
+-      url = "https://git.busybox.net/busybox/patch/?id=0402cb32df015d9372578e3db27db47b33d5c7b0";
+-      sha256 = "1s3xqifd0dww19mbnzrks0i1az0qwd884sxjzrx33d6a9jxv4dzn";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2017-15874.patch";
+-      url = "https://git.busybox.net/busybox/patch/?id=9ac42c500586fa5f10a1f6d22c3f797df11b1f6b";
+-      sha256 = "0169p4ylz9zd14ghhb39yfjvbdca2kb21pphylfh9ny7i484ahql";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2017-16544.patch";
+-      url = "https://git.busybox.net/busybox/patch/?id=c3797d40a1c57352192c6106cc0f435e7d9c11e8";
+-      sha256 = "1q3lkc4xczxrzhz73x2r0w7kmd6y33zhcnz3478nk5xi0qr66mcy";
+-    })
+   ];
  
+   configurePhase = ''
