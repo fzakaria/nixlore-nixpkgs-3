@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xautolock: implement basic test to confirm functionality
-Date: Tue, 13 Mar 2018 17:54:28 +0000
-Message-ID: <36706.c372759124@nixpkgs.nixlore.dev>
-In-Reply-To: <36706@nixpkgs.nixlore.dev>
-References: <36706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeorion: fix build
+Date: Tue, 13 Mar 2018 17:55:08 +0000
+Message-ID: <36659.merged.1520963708@nixpkgs.nixlore.dev>
+In-Reply-To: <36659@nixpkgs.nixlore.dev>
+References: <36659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36706#issuecomment-372759124
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36659
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so... seems like a bug. Looking.
+Merged into master as 134af4c5ac81992b8541c5076489a9fc3807ba32.
