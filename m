@@ -1,35 +1,46 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libs3: 2015-04-23 -> 2017-06-01, fix build
-Date: Tue, 13 Mar 2018 22:23:34 +0000
-Message-ID: <36939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libs3: 2015-04-23 -> 2017-06-01, fix build
+Date: Tue, 13 Mar 2018 22:23:35 +0000
+Message-ID: <36939.patch.823b155adbb4@nixpkgs.nixlore.dev>
+In-Reply-To: <36939@nixpkgs.nixlore.dev>
+References: <36939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36939/commits/823b155adbb43ff9c27af2eecf1a031b31090f3f
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build with gcc7, newer version available
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libs3/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36939
-base-commit: ba816ee08721d0c2f5f7e6652091bed085ac7687
+diff --git a/pkgs/development/libraries/libs3/default.nix b/pkgs/development/libraries/libs3/default.nix
+index 2d8b2a3b5f15..540d84dc2440 100644
+--- a/pkgs/development/libraries/libs3/default.nix
++++ b/pkgs/development/libraries/libs3/default.nix
+@@ -1,17 +1,20 @@
+ { stdenv, fetchFromGitHub, curl, libxml2 }:
+ 
+ stdenv.mkDerivation {
+-  name = "libs3-2015-04-23";
++  name = "libs3-2017-06-01";
+ 
+   src = fetchFromGitHub {
+     owner = "bji";
+     repo = "libs3";
+-    rev = "11a4e976c28ba525e7d61fbc3867c345a2af1519";
+-    sha256 = "0xjjwyw14sk9am6s2m25hxi55vmsrc2yiawd6ln2lvg59xjcr48i";
++    rev = "fd8b149044e429ad30dc4c918f0713cdd40aadd2";
++    sha256 = "0a4c9rsd3wildssvnvph6cd11adn0p3rd4l02z03lvxkjhm20gw3";
+   };
+ 
+   buildInputs = [ curl libxml2 ];
+ 
++  # added to fix build with gcc7, review on update
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=format-truncation" ];
++
+   DESTDIR = "\${out}";
+ 
+   meta = with stdenv.lib; {
