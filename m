@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: add headers output
-Date: Tue, 13 Mar 2018 18:07:04 +0000
-Message-ID: <36910.c372763431@nixpkgs.nixlore.dev>
-In-Reply-To: <36910@nixpkgs.nixlore.dev>
-References: <36910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] busybox: backport updates and proper sandbox shell configuration
+Date: Tue, 13 Mar 2018 18:07:13 +0000
+Message-ID: <36919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36910#issuecomment-372763431
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36910&attempt_id=b4cd3933-4e39-4510-9d84-67c5f971cf43)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: nodejs
+---
 
-Partial log (click to expand)
-```
-shrinking /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0/bin/node
-gzipping man pages under /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0/lib  /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0/bin 
-patching script interpreter paths in /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0
-checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/9s53ngi4d4wzca7g25qpz15v9pr570sn-nodejs-6.13.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/sp4dwyn6knwkyin9l456yklx7p0jb8mb-nodejs-6.13.0-headers
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/sp4dwyn6knwkyin9l456yklx7p0jb8mb-nodejs-6.13.0-headers
-checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/sp4dwyn6knwkyin9l456yklx7p0jb8mb-nodejs-6.13.0-headers...
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36919
+base-commit: c5f141ff7a6403ca8abc3fcff90f13a8fe164fe4
