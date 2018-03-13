@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] altcoins.bitcoin-unlimited: 1.0.2.0 - > 1.0.3.0
-Date: Tue, 13 Mar 2018 08:17:06 +0000
-Message-ID: <36715.c372582045@nixpkgs.nixlore.dev>
-In-Reply-To: <36715@nixpkgs.nixlore.dev>
-References: <36715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noteshrink: init at 0.1.1
+Date: Tue, 13 Mar 2018 08:17:45 +0000
+Message-ID: <36900.c372582207@nixpkgs.nixlore.dev>
+In-Reply-To: <36900@nixpkgs.nixlore.dev>
+References: <36900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36715#issuecomment-372582045
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36900#issuecomment-372582207
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: altcoins.bitcoin-unlimited
-
-No log is available.
+@grahamcOfBorg build noteshrink
