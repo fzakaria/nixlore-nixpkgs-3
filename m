@@ -1,59 +1,57 @@
 From: =?utf-8?q?Maxime_D=C3=A9n=C3=A8s?= <mail@maximedenes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackages.pybtex-docutils: init at 0.2.1
-Date: Tue, 13 Mar 2018 04:20:40 +0000
-Message-ID: <36897.patch.35639f02eae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pythonPackages.oset: init at 0.1.3
+Date: Tue, 13 Mar 2018 04:20:41 +0000
+Message-ID: <36897.patch.1a5b8e755065@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/35639f02eae645c9a9f52d85e0e311d63425c0b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/1a5b8e755065cc10f5a179848354d3d9e2fc6107
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pybtex-docutils/default.nix               | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybtex-docutils/default.nix
+ .../python-modules/oset/default.nix           | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oset/default.nix
 
-diff --git a/pkgs/development/python-modules/pybtex-docutils/default.nix b/pkgs/development/python-modules/pybtex-docutils/default.nix
+diff --git a/pkgs/development/python-modules/oset/default.nix b/pkgs/development/python-modules/oset/default.nix
 new file mode 100644
-index 000000000000..45d907df2233
+index 000000000000..aa435b403e8b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybtex-docutils/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, docutils, pybtex, six }:
++++ b/pkgs/development/python-modules/oset/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  version = "0.2.1";
-+  pname = "pybtex-docutils";
-+
-+  doCheck = false;
-+  buildInputs = [ docutils pybtex six ];
++  pname = "oset";
++  version = "0.1.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0dqk4lplij7rbqqi4dbpw3wzr4wj08ysswvdibls6s0x3ij7bc74";
++    sha256 = "017rr1m72s2fh9bmz5vrvc5mshczgzisi5894v9zkvvfr7gdf7sc";
 +  };
++
++  doCheck = false;
 +
 +  meta = {
-+    description = "A docutils backend for pybtex";
-+    homepage = "https://github.com/mcmtroffaes/pybtex-docutils";
-+    license = stdenv.lib.licenses.mit;
++    description = "Ordered set";
++    license = stdenv.lib.licenses.psfl;
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8efc1a5ac58..5775ceab72f2 100644
+index 5775ceab72f2..3fe2e379ec75 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5765,6 +5765,8 @@ in {
+@@ -5515,6 +5515,7 @@ in {
  
-   pybtex = callPackage ../development/python-modules/pybtex {};
+   odfpy = callPackage ../development/python-modules/odfpy { };
  
-+  pybtex-docutils = callPackage ../development/python-modules/pybtex-docutils {};
-+
-   pycallgraph = buildPythonPackage rec {
-     name = "pycallgraph-${version}";
-     version = "1.0.1";
++  oset = callPackage ../development/python-modules/oset { };
+ 
+   pamela = buildPythonPackage rec {
+     name = "pamela-${version}";
