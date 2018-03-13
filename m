@@ -1,61 +1,59 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] luaposix: 33.4.0 -> 34.0.4
-Date: Tue, 13 Mar 2018 04:21:58 +0000
-Message-ID: <36897.patch.eadd40a6b3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] luaPackages.bit32: init at 5.3.0
+Date: Tue, 13 Mar 2018 04:21:59 +0000
+Message-ID: <36897.patch.3a62c50d6531@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/eadd40a6b3f22d7d8975541642d7b0d5cb894d72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/3a62c50d65313907fb7c72274bf686336fc6a9c0
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes #35581
 ---
- pkgs/top-level/lua-packages.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/top-level/lua-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 3eae051e7c72..e52a9d585ec9 100644
+index e52a9d585ec9..6731c02568fe 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -269,22 +269,34 @@ let
+@@ -43,6 +43,35 @@ let
+     inherit lua;
+   };
  
-   luaposix = buildLuaPackage rec {
-     name = "posix-${version}";
--    version = "33.4.0";
-+    version = "34.0.4";
- 
-     src = fetchFromGitHub {
-       owner = "luaposix";
-       repo = "luaposix";
-       rev = "release-v${version}";
--      sha256 = "0y531p54lx2yf243bcsyp6sv8fvbqidp20yry0xvb85p8zw9dlrq";
-+      sha256 = "0p5583vidsm7s97zihf47c34vscwgbl86axrnj44j328v45kxb2z";
-     };
- 
--    buildInputs = [ perl ];
-+    propagatedBuildInputs = [ std.normalize bit32 ];
++  bit32 = buildLuaPackage rec {
++    version = "5.3.0";
++    name = "bit32-${version}";
++
++    src = fetchFromGitHub {
++      owner = "keplerproject";
++      repo = "lua-compat-5.2";
++      rev = "bitlib-${version}";
++      sha256 = "1ipqlbvb5w394qwhm2f3w6pdrgy8v4q8sps5hh3pqz14dcqwakhj";
++    };
 +
 +    buildPhase = ''
-+      ${lua}/bin/lua build-aux/luke \
-+        package="luaposix" \
-+        version="${version}"
++      cc ${if stdenv.isDarwin then "-bundle -undefined dynamic_lookup -all_load" else "-shared"} -Ic-api lbitlib.c -o bit32.so
 +    '';
 +
 +    installPhase = ''
-+      ${lua}/bin/lua build-aux/luke install --quiet \
-+        INST_LIBDIR="$out/lib/lua/${lua.luaversion}" \
-+        INST_LUADIR="$out/share/lua/${lua.luaversion}"
++      mkdir -p $out/lib/lua/${lua.luaversion}
++      install -p bit32.so $out/lib/lua/${lua.luaversion}
 +    '';
- 
-     meta = with stdenv.lib; {
-       description = "Lua bindings for POSIX API";
-       homepage = "https://github.com/luaposix/luaposix";
-       license = licenses.mit;
--      maintainers = with maintainers; [ vyp ];
-+      maintainers = with maintainers; [ vyp lblasc ];
-       platforms = platforms.unix;
-     };
-   };
++
++    meta = with stdenv.lib; {
++      description = "Lua 5.2 bit manipulation library";
++      homepage = "http://www.lua.org/manual/5.2/manual.html#6.7";
++      license = licenses.mit;
++      maintainers = with maintainers; [ lblasc ];
++      platforms = platforms.unix;
++    };
++  };
++
+   luabitop = buildLuaPackage rec {
+     version = "1.0.2";
+     name = "bitop-${version}";
