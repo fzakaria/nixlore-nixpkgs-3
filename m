@@ -1,17 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
-Date: Tue, 13 Mar 2018 08:41:04 +0000
-Message-ID: <36882.c372587932@nixpkgs.nixlore.dev>
-In-Reply-To: <36882@nixpkgs.nixlore.dev>
-References: <36882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.2 -> 1.6.3
+Date: Tue, 13 Mar 2018 10:00:43 +0000
+Message-ID: <36865.rc174071808@nixpkgs.nixlore.dev>
+In-Reply-To: <36865@nixpkgs.nixlore.dev>
+References: <36865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-372587932
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36865#discussion_r174071808
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, this is not half bad because: Installers from previous NixOS versions will still force import pools, so they continue to work. Now given that proper exporting gets implemented along with this PR everything works out perfectly, because the new installer exports properly *and* doesn't force import (which the installed system also does)
+> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+> @@ -196,37 +189,24 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        serviceConfig = {
+> -        Type = "forking";
+> -        User = "mosquitto";
+> -        Group = "mosquitto";
+> +        DynamicUser = true;
 
-There could however be problems with preexisting zpools and maybe other cases, so I think a period period of 1 release between implementing proper exporting and force importing should be given.
+Right with the new systemd it automatically chown everything on start.
