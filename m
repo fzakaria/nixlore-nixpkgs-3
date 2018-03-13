@@ -1,27 +1,27 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
-Date: Tue, 13 Mar 2018 10:07:12 +0000
-Message-ID: <36902.rc174073620@nixpkgs.nixlore.dev>
-In-Reply-To: <36902.rc174073434@nixpkgs.nixlore.dev>
-References: <36902@nixpkgs.nixlore.dev> <36902.rc174073434@nixpkgs.nixlore.dev>
+Date: Tue, 13 Mar 2018 10:08:01 +0000
+Message-ID: <36902.rc174073874@nixpkgs.nixlore.dev>
+In-Reply-To: <36902.patch.7842e5dda598@nixpkgs.nixlore.dev>
+References: <36902@nixpkgs.nixlore.dev> <36902.patch.7842e5dda598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r174073620
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r174073874
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/noLn.patch b/pkgs/applications/gis/grass/noLn.patch
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+> @@ -1,23 +1,31 @@
 > [...]
-> +--- a/include/Make/Install.make
-> ++++ b/include/Make/Install.make
-> +@@ -118,7 +118,7 @@ real-install: | $(INST_DIR) $(UNIX_BIN)
-> + 
-> + ifneq ($(findstring darwin,$(ARCH)),)
-> + 	@# enable OSX Help Viewer
-> +-	@/bin/ln -sfh "$(INST_DIR)/docs/html" /Library/Documentation/Help/GRASS-$(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR)
-> ++	#@/bin/ln -sfh "$(INST_DIR)/docs/html" /Library/Documentation/Help/GRASS-$(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR)
+>  stdenv.mkDerivation rec {
+>    name = "qgis-2.18.16";
+>  
+>    buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
+> -    fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags ] ++
+> +    fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags pkgconfig
+> +    (stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.IOKit)
+> +    (stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.ApplicationServices)
 
-Yes it is commented out. I can remove it completely as well, I was just trying to make the least change possible.
+Maybe append `lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [IOKit ApplicationServices])` instead of having these individual entries
