@@ -1,21 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromedriver can't find Chromium
-Date: Thu, 15 Feb 2018 23:31:59 +0000
-Message-ID: <12505.c366097688@nixpkgs.nixlore.dev>
-In-Reply-To: <12505@nixpkgs.nixlore.dev>
-References: <12505@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set GTKLookAndFeel in Java (Swing) applications
+Date: Tue, 13 Mar 2018 10:01:12 +0000
+Message-ID: <12472.c372610643@nixpkgs.nixlore.dev>
+In-Reply-To: <12472@nixpkgs.nixlore.dev>
+References: <12472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12505#issuecomment-366097688
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12472#issuecomment-372610643
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sites.google.com/a/chromium.org/chromedriver/capabilities#TOC-Using-a-Chrome-executable-in-a-non-standard-location mentions
-```java
-ChromeOptions options = new ChromeOptions();
-options.setBinary("/path/to/other/chrome/binary");
-```
-
-Maybe this points to a different default we can patch than the OPs?
+Closing this as GTK LaF is the default for a long time.
