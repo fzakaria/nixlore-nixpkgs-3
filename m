@@ -1,17 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
-Date: Tue, 13 Mar 2018 08:23:18 +0000
-Message-ID: <36882.c372583566@nixpkgs.nixlore.dev>
-In-Reply-To: <36882@nixpkgs.nixlore.dev>
-References: <36882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noteshrink: init at 0.1.1
+Date: Tue, 13 Mar 2018 08:26:30 +0000
+Message-ID: <36900.c372584357@nixpkgs.nixlore.dev>
+In-Reply-To: <36900@nixpkgs.nixlore.dev>
+References: <36900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-372583566
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36900#issuecomment-372584357
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: NixOS does indeed seem to not export zpools at all on shutdown (the relevant file would be https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/filesystems/zfs.nix)!
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36900&attempt_id=1ab1080a-e206-444a-ad26-60827e9835bf)
 
-So.. This is probably a showstopper for this PR, I might verify this, but I'm pretty sure this would indeed break the installation process for anybody using zfs. This PR should therefore be delayed by at least 2 releases, while a change to export pools properly should be merged for this release.
+Attempted: noteshrink
+
+Partial log (click to expand)
+```
+writing top-level names to noteshrink.egg-info/top_level.txt
+reading manifest file 'noteshrink.egg-info/SOURCES.txt'
+writing manifest file 'noteshrink.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/8nvj96lknmk2zk0wzvz343363iispn0z-noteshrink-0.1.1
+```
