@@ -1,84 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gnome3.geocode-glib: fix build
-Date: Tue, 13 Mar 2018 02:32:17 +0000
-Message-ID: <36893.patch.8db273f33085@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] gnome3.dconf: fix build
+Date: Tue, 13 Mar 2018 02:32:18 +0000
+Message-ID: <36893.patch.65e147c2fbe8@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/8db273f33085329a32f76118db2945e0a9d887ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/65e147c2fbe85f8a773599783c1e1a7170952e96
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/geocode-glib/default.nix     | 28 ++++++++++++++-----
- .../geocode-glib/installed-tests-path.patch   |  8 ++++++
- 2 files changed, 29 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/desktops/gnome-3/core/geocode-glib/installed-tests-path.patch
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/geocode-glib/default.nix b/pkgs/desktops/gnome-3/core/geocode-glib/default.nix
-index 40071970eec9..910ef01fcb9d 100644
---- a/pkgs/desktops/gnome-3/core/geocode-glib/default.nix
-+++ b/pkgs/desktops/gnome-3/core/geocode-glib/default.nix
-@@ -1,24 +1,38 @@
--{ fetchurl, stdenv, pkgconfig, gnome3, intltool, libsoup, json-glib }:
-+{ fetchurl, stdenv, meson, ninja, pkgconfig, gettext, gtk-doc, docbook_xsl, gobjectIntrospection, gnome3, libsoup, json-glib }:
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index 4c5d0c9637d9..9b1adeb953d6 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, vala, libxslt, pkgconfig, glib, dbus-glib, gnome3
+-, libxml2, intltool, docbook_xsl_ns, docbook_xsl, makeWrapper }:
++{ stdenv, fetchurl, meson, ninja, python3, vala, libxslt, pkgconfig, glib, dbus-glib, gnome3
++, libxml2, docbook_xsl, makeWrapper }:
  
- stdenv.mkDerivation rec {
-   name = "geocode-glib-${version}";
-   version = "3.25.4.1";
- 
-+  outputs = [ "out" "dev" "installedTests" ];
-+
-   src = fetchurl {
-     url = "mirror://gnome/sources/geocode-glib/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0y6p5l2jrr78p7l4hijjhclzbap005y6h06g3aiglg9i5hk6j0gi";
+ let
+   pname = "dconf";
+@@ -13,16 +13,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0hn7v6769xabqz7kvyb2hfm19h46z1whkair7ff752zmbs3b7lv1";
    };
  
-+  nativeBuildInputs = with gnome3; [ meson ninja pkgconfig gettext gtk-doc docbook_xsl gobjectIntrospection ];
-+  buildInputs = with gnome3; [ glib libsoup json-glib ];
-+
-+  patches = [
-+    ./installed-tests-path.patch
-+  ];
-+
 +  postPatch = ''
-+    substituteInPlace geocode-glib/tests/meson.build --subst-var-by "installedTests" "$installedTests"
++    chmod +x meson_post_install.py
++    patchShebangs meson_post_install.py
 +  '';
 +
-   passthru = {
--    updateScript = gnome3.updateScript { packageName = "geocode-glib"; attrPath = "gnome3.geocode-glib"; };
-+    updateScript = gnome3.updateScript {
-+      packageName = "geocode-glib";
-+      attrPath = "gnome3.geocode-glib";
-+    };
-   };
+   outputs = [ "out" "lib" "dev" ];
  
--  buildInputs = with gnome3;
--    [ intltool pkgconfig glib libsoup json-glib ];
+-  nativeBuildInputs = [ vala pkgconfig intltool libxslt libxml2 docbook_xsl docbook_xsl_ns makeWrapper ];
++  nativeBuildInputs = [ meson ninja vala pkgconfig python3 libxslt libxml2 docbook_xsl ];
+   buildInputs = [ glib dbus-glib ];
+ 
+-  postConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace client/Makefile \
+-      --replace "-soname=libdconf.so.1" "-install_name,libdconf.so.1"
+-  '';
 -
-   meta = with stdenv.lib; {
--    platforms = platforms.linux;
-+    description = "A convenience library for the geocoding and reverse geocoding using Nominatim service";
-+    license = licenses.lgpl2Plus;
-     maintainers = gnome3.maintainers;
-+    platforms = platforms.linux;
-   };
--
- }
-diff --git a/pkgs/desktops/gnome-3/core/geocode-glib/installed-tests-path.patch b/pkgs/desktops/gnome-3/core/geocode-glib/installed-tests-path.patch
-new file mode 100644
-index 000000000000..499c68008088
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/geocode-glib/installed-tests-path.patch
-@@ -0,0 +1,8 @@
-+--- a/geocode-glib/tests/meson.build
-++++ b/geocode-glib/tests/meson.build
-+@@ -1,4 +1,4 @@
-+-install_dir = get_option('libexecdir') + '/installed-tests/geocode-glib'
-++install_dir = '@installedTests@/libexec/installed-tests/geocode-glib'
-+ 
-+ e = executable('geo-uri',
-+                'geo-uri.c',
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
