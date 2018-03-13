@@ -1,31 +1,32 @@
-From: "Eli Flanagan" <eflanagan@innovu.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timewarrior: enable for darwin
-Date: Tue, 13 Mar 2018 16:32:30 +0000
-Message-ID: <36913.patch.e0bf8113bf05@nixpkgs.nixlore.dev>
-In-Reply-To: <36913@nixpkgs.nixlore.dev>
-References: <36913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FileTail: init at 1.3
+Date: Tue, 13 Mar 2018 16:33:28 +0000
+Message-ID: <36914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36913/commits/e0bf8113bf05f66077db96ae6d31609dd12e8f1a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36914
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/timewarrior/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add File::Tail module from CPAN.
 
-diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
-index b2dcd418fb26..42f3d1646c57 100644
---- a/pkgs/applications/misc/timewarrior/default.nix
-+++ b/pkgs/applications/misc/timewarrior/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     homepage = https://tasktools.org/projects/timewarrior.html;
-     license = licenses.mit;
-     maintainers = with maintainers; [ matthiasbeyer mrVanDalo ];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36914
+base-commit: 4f17851fb2e63b704627b7b22fa72c5fd8d3d95c
