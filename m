@@ -1,51 +1,53 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] luaPackages.std._debug: init at 1.0
-Date: Tue, 13 Mar 2018 04:21:56 +0000
-Message-ID: <36897.patch.44e17ef24b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] luaPackages.std.normalize: init at 2.0.1
+Date: Tue, 13 Mar 2018 04:21:57 +0000
+Message-ID: <36897.patch.0cb3d70cc228@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/44e17ef24b43112445249b06cbb841090d9adb98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/0cb3d70cc228df13014c375cef9268f0d1f4c46b
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/lua-packages.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ pkgs/top-level/lua-packages.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 2cac3e86c23d..f175e60960af 100644
+index f175e60960af..3eae051e7c72 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -725,6 +725,34 @@ let
+@@ -753,6 +753,36 @@ let
      };
    };
  
-+  std._debug = buildLuaPackage rec {
-+    name = "std._debug-${version}";
-+    version = "1.0";
++  std.normalize = buildLuaPackage rec {
++    name = "std.normalize-${version}";
++    version = "2.0.1";
 +
 +    src = fetchFromGitHub {
 +      owner = "lua-stdlib";
-+      repo = "_debug";
++      repo = "normalize";
 +      rev = "v${version}";
-+      sha256 = "01kfs6k9j9zy4bvk13jx18ssfsmhlciyrni1x32qmxxf4wxyi65n";
++      sha256 = "1yz96r28d2wcgky6by92a21755bf4wzpn65rdv2ps0fxywgw5rda";
 +    };
++
++    propagatedBuildInputs = [ std._debug ];
 +
 +    # No Makefile.
 +    dontBuild = true;
 +
 +    installPhase = ''
 +      mkdir -p $out/share/lua/${lua.luaversion}/std
-+      cp -r lib/std/_debug $out/share/lua/${lua.luaversion}/std/
++      cp -r lib/std/normalize $out/share/lua/${lua.luaversion}/std/
 +    '';
 +
 +    meta = with stdenv.lib; {
-+      description = "Manage an overall debug state, and associated hint substates.";
-+      homepage    = https://lua-stdlib.github.io/_debug;
++      description = "Normalized Lua Functions";
++      homepage    = https://lua-stdlib.github.io/normalize;
 +      license     = licenses.mit;
 +      maintainers = with maintainers; [ lblasc ];
 +      platforms   = platforms.unix;
