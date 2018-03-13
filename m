@@ -1,71 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] gnome3.gnome-tweak-tool: clean up
-Date: Tue, 13 Mar 2018 02:33:33 +0000
-Message-ID: <36893.patch.f2edcad2d345@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] farstream: build gir
+Date: Tue, 13 Mar 2018 02:33:34 +0000
+Message-ID: <36893.patch.90a2e8d4f230@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/f2edcad2d3451aebe4e472ae493da08ee26260e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/90a2e8d4f23008454328e0ff9edc1d93328955a6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/misc/gnome-tweak-tool/default.nix | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/farstream/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
-index a01ff6b5e335..92220e231451 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
-@@ -3,27 +3,23 @@
- , bash, itstool, libxml2, python3Packages
- , gnome3, librsvg, gdk_pixbuf, file, libnotify, gobjectIntrospection, wrapGAppsHook }:
+diff --git a/pkgs/development/libraries/farstream/default.nix b/pkgs/development/libraries/farstream/default.nix
+index ebb581bdbccd..020d04542864 100644
+--- a/pkgs/development/libraries/farstream/default.nix
++++ b/pkgs/development/libraries/farstream/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libnice, pkgconfig, pythonPackages, gstreamer, gst-plugins-base
+-, gst-python, gupnp-igd
++, gst-python, gupnp-igd, gobjectIntrospection
+ , gst-plugins-good, gst-plugins-bad, gst-libav
+ }:
  
--stdenv.mkDerivation rec {
--  name = "gnome-tweak-tool-${version}";
-+let
-+  pname = "gnome-tweak-tool";
-   version = "3.27.3";
-+in stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
- 
+@@ -7,21 +7,25 @@ let
+   inherit (pythonPackages) python pygobject2;
+ in stdenv.mkDerivation rec {
+   name = "farstream-0.2.8";
++
++  outputs = [ "out" "dev" ];
++
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-tweak-tool/${gnome3.versionBranch version}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "1z8l1ym6qmhqirsny4hcqv989ilv5mm764y8q7920zprdcjprds3";
+-    url = "http://www.freedesktop.org/software/farstream/releases/farstream/${name}.tar.gz";
++    url = "https://www.freedesktop.org/software/farstream/releases/farstream/${name}.tar.gz";
+     sha256 = "0249ncd20x5mf884fd8bw75c3118b9fdml837v4fib349xmrqfrb";
    };
  
--  passthru = {
--    updateScript = gnome3.updateScript { packageName = "gnome-tweak-tool"; attrPath = "gnome3.gnome-tweak-tool"; };
--  };
--
--  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
--
-   nativeBuildInputs = [
--    meson ninja pkgconfig gettext itstool libxml2 file wrapGAppsHook
-+    meson ninja pkgconfig gettext itstool libxml2 wrapGAppsHook
-   ];
-   buildInputs = [
-     gtk3 glib gnome3.gsettings-desktop-schemas
--    gdk_pixbuf gnome3.defaultIconTheme librsvg
-+    gdk_pixbuf gnome3.defaultIconTheme
-     libnotify gnome3.gnome-shell python3Packages.pygobject3
-     libsoup gnome3.gnome-settings-daemon gnome3.nautilus
-     gnome3.mutter gnome3.gnome-desktop gobjectIntrospection
-@@ -56,6 +52,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
+   buildInputs = [ libnice python pygobject2 gupnp-igd libnice ];
  
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+      attrPath = "gnome3.${pname}";
-+    };
-+  };
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/action/show/Apps/GnomeTweakTool;
-     description = "A tool to customize advanced GNOME 3 options";
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
+ 
+-  propagatedBuildInputs = [ gstreamer gst-plugins-base gst-python
++  propagatedBuildInputs = [
++    gstreamer gst-plugins-base gst-python
+     gst-plugins-good gst-plugins-bad gst-libav
+-    ];
++  ];
+ 
+   meta = {
+-    homepage = http://www.freedesktop.org/wiki/Software/Farstream;
++    homepage = https://www.freedesktop.org/wiki/Software/Farstream;
+     description = "Audio/Video Communications Framework formely known as farsight";
+     maintainers = [ ];
+     platforms = stdenv.lib.platforms.linux;
