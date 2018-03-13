@@ -1,35 +1,37 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsemanage: fix build w/gcc7
-Date: Tue, 13 Mar 2018 21:42:21 +0000
-Message-ID: <36936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsemanage: fix build w/gcc7
+Date: Tue, 13 Mar 2018 21:42:22 +0000
+Message-ID: <36936.patch.591fd5ee9b4c@nixpkgs.nixlore.dev>
+In-Reply-To: <36936@nixpkgs.nixlore.dev>
+References: <36936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36936/commits/591fd5ee9b4c1a5f1847b090eed83b13e784ff63
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build with gcc7.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libsemanage/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36936
-base-commit: ba816ee08721d0c2f5f7e6652091bed085ac7687
+diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
+index c60d96bba784..587349e4067e 100644
+--- a/pkgs/os-specific/linux/libsemanage/default.nix
++++ b/pkgs/os-specific/linux/libsemanage/default.nix
+@@ -13,7 +13,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ bison flex ];
+   buildInputs = [ libsepol libselinux ustr bzip2 libaudit ];
+ 
+-  NIX_CFLAGS_COMPILE = "-fstack-protector-all -std=gnu89";
++  NIX_CFLAGS_COMPILE = [
++    "-fstack-protector-all"
++    "-std=gnu89"
++    # these were added to fix build with gcc7. review on update
++    "-Wno-error=format-truncation"
++    "-Wno-error=implicit-fallthrough"
++  ];
+ 
+   preBuild = ''
+     makeFlagsArray+=("PREFIX=$out")
