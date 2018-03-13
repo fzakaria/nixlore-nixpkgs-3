@@ -1,115 +1,65 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_057/100]_networkmanager-openvpn:_1.8.0_=E2=86=92_1.8.2?=
-Date: Tue, 13 Mar 2018 02:33:11 +0000
-Message-ID: <36893.patch.e34d2ac4c7ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] gnome3.gnome-software: fix build
+Date: Tue, 13 Mar 2018 02:33:12 +0000
+Message-ID: <36893.patch.03e83a08933b@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/e34d2ac4c7adc1f541f9e3a5e99fa962d427bed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/03e83a08933b76dbe742c91750ee5b1f759ecda0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-manager/fix-paths.patch           | 34 +++++++++++++++++++
- .../networking/network-manager/openvpn.nix    | 25 ++++++--------
- 2 files changed, 45 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/tools/networking/network-manager/fix-paths.patch
+ pkgs/desktops/gnome-3/core/gnome-software/default.nix    | 9 +++------
+ .../desktops/gnome-3/core/gnome-software/fix-paths.patch | 2 +-
+ 2 files changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/fix-paths.patch b/pkgs/tools/networking/network-manager/fix-paths.patch
-new file mode 100644
-index 000000000000..b735da28dca1
---- /dev/null
-+++ b/pkgs/tools/networking/network-manager/fix-paths.patch
-@@ -0,0 +1,34 @@
-+--- a/properties/nm-openvpn-editor.c
-++++ b/properties/nm-openvpn-editor.c
-+@@ -775,8 +775,7 @@
-+ nm_find_openvpn (void)
-+ {
-+ 	static const char *openvpn_binary_paths[] = {
-+-		"/usr/sbin/openvpn",
-+-		"/sbin/openvpn",
-++		"@openvpn@/bin/openvpn",
-+ 		NULL
-+ 	};
-+ 	const char  **openvpn_binary = openvpn_binary_paths;
-+--- a/src/nm-openvpn-service.c
-++++ b/src/nm-openvpn-service.c
-+@@ -522,9 +522,7 @@
-+ openvpn_binary_find_exepath (void)
-+ {
-+ 	static const char *paths[] = {
-+-		"/usr/sbin/openvpn",
-+-		"/sbin/openvpn",
-+-		"/usr/local/sbin/openvpn",
-++		"@openvpn@/bin/openvpn",
-+ 	};
-+ 	int i;
-+ 
-+@@ -2326,7 +2324,7 @@
-+ 	_LOGD ("nm-openvpn-service (version " DIST_VERSION ") starting...");
-+ 
-+ 	if (   !g_file_test ("/sys/class/misc/tun", G_FILE_TEST_EXISTS)
-+-	    && (system ("/sbin/modprobe tun") == -1))
-++	    && (system ("@kmod@/bin/modprobe tun") == -1))
-+ 		return EXIT_FAILURE;
-+ 
-+ 	plugin = nm_openvpn_plugin_new (bus_name);
-diff --git a/pkgs/tools/networking/network-manager/openvpn.nix b/pkgs/tools/networking/network-manager/openvpn.nix
-index edda84ab43e2..b1ee3da1b058 100644
---- a/pkgs/tools/networking/network-manager/openvpn.nix
-+++ b/pkgs/tools/networking/network-manager/openvpn.nix
-@@ -1,22 +1,29 @@
--{ stdenv, fetchurl, openvpn, intltool, pkgconfig, networkmanager, libsecret
-+{ stdenv, fetchurl, substituteAll, openvpn, intltool, libxml2, pkgconfig, networkmanager, libsecret
- , withGnome ? true, gnome3, procps, kmod }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
+index 4fc825096e78..2c4663b54ec7 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, substituteAll, pkgconfig, meson, ninja, gettext, gnome3, wrapGAppsHook, packagekit, ostree
+-, glib, appstream-glib, libsoup, polkit, isocodes, gtkspell3, libxslt
++, glib, appstream-glib, libsoup, polkit, isocodes, gspell, libxslt, gobjectIntrospection
+ , json-glib, libsecret, valgrind-light, docbook_xsl, docbook_xml_dtd_42, gtk-doc, desktop-file-utils }:
  
- let
-   pname   = "NetworkManager-openvpn";
--  version = "1.8.0";
-+  version = "1.8.2";
- in stdenv.mkDerivation rec {
-   name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+ stdenv.mkDerivation rec {
+@@ -20,19 +20,16 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1973n89g66a3jfx8r45a811fga4kadh6r1w35cb25cz1mlii2vhn";
-+    sha256 = "0p9pjk81h1j1dk9jkkvvk17cq21wyq5kfa4j49fmx9b9yg8syqc8";
-   };
- 
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit kmod openvpn;
-+    })
-+  ];
-+
-   buildInputs = [ openvpn networkmanager libsecret ]
-     ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring
-                                         gnome3.networkmanagerapplet ];
- 
--  nativeBuildInputs = [ intltool pkgconfig ];
-+  nativeBuildInputs = [ intltool pkgconfig libxml2 ];
- 
-   configureFlags = [
-     "${if withGnome then "--with-gnome --with-gtkver=3" else "--without-gnome"}"
-@@ -24,16 +31,6 @@ in stdenv.mkDerivation rec {
-     "--localstatedir=/" # needed for the management socket under /run/NetworkManager
+   nativeBuildInputs = [
+     meson ninja pkgconfig gettext wrapGAppsHook libxslt docbook_xml_dtd_42
+-    valgrind-light docbook_xsl gtk-doc desktop-file-utils
++    valgrind-light docbook_xsl gtk-doc desktop-file-utils gobjectIntrospection
    ];
  
--  preConfigure = ''
--     substituteInPlace "configure" \
--       --replace "/sbin/sysctl" "${procps}/sbin/sysctl"
--     substituteInPlace "src/nm-openvpn-service.c" \
--       --replace "/sbin/openvpn" "${openvpn}/bin/openvpn" \
--       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
--     substituteInPlace "properties/auth-helpers.c" \
--       --replace "/sbin/openvpn" "${openvpn}/bin/openvpn"
--  '';
+   buildInputs = [
+     gnome3.gtk glib packagekit appstream-glib libsoup
+     gnome3.gsettings-desktop-schemas gnome3.gnome-desktop
+-    gtkspell3 json-glib libsecret ostree
++    gspell json-glib libsecret ostree
+     polkit
+   ];
+ 
+-  # https://gitlab.gnome.org/GNOME/gnome-software/issues/320
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
 -
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
+   mesonFlags = [
+     "-Denable-flatpak=false"
+     "-Denable-rpm=false"
+diff --git a/pkgs/desktops/gnome-3/core/gnome-software/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-software/fix-paths.patch
+index 239e1781bb1b..6f443a8a43ed 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-software/fix-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gnome-software/fix-paths.patch
+@@ -5,7 +5,7 @@
+  
+  	/* find filename */
+ -	filename = g_build_filename (DATADIR, "xml", "iso-codes", "iso_639.xml", NULL);
+-+	filename = g_build_filename ("@isoCodes@", "share", "xml", "iso-codes", "iso_639.xml", NULL);
+++	filename = g_build_filename ("@isocodes@", "share", "xml", "iso-codes", "iso_639.xml", NULL);
+  	if (!g_file_test (filename, G_FILE_TEST_EXISTS)) {
+  		g_free (filename);
+  		filename = g_build_filename ("/usr", "share", "xml", "iso-codes", "iso_639.xml", NULL);
