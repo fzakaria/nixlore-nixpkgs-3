@@ -1,33 +1,46 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] dotnetPackages.Nuget: fix binary casing issue
-Date: Tue, 13 Mar 2018 04:21:06 +0000
-Message-ID: <36897.patch.95730e18d10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] gource: 0.47 -> 0.48
+Date: Tue, 13 Mar 2018 04:21:07 +0000
+Message-ID: <36897.patch.15d2bcd8c9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/95730e18d10cec2182af6d8427e56f44c5d43fbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/15d2bcd8c9ad742388c1901a9efae2dda17aa0df
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't notice the first time around because macOS isn't case-sensitive
-by default, but on Linux the build failed to produce a wrapper script.
----
- pkgs/top-level/dotnet-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index ce3bbf32fdf2..ca4469e9e998 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -903,7 +903,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+- built on NixOS
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` got 0 exit code
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` got 0 exit code
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` and found version 0.48
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` and found version 0.48
+- found 0.48 with grep in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+- found 0.48 in filename of file in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+---
+ pkgs/applications/version-management/gource/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gource/default.nix b/pkgs/applications/version-management/gource/default.nix
+index e201add472bf..d617d363fa0c 100644
+--- a/pkgs/applications/version-management/gource/default.nix
++++ b/pkgs/applications/version-management/gource/default.nix
+@@ -3,12 +3,12 @@
+ }:
  
-     outputFiles = [ "*" ];
-     dllFiles = [ "NuGet*.dll" ];
--    exeFiles = [ "NuGet.exe" ];
-+    exeFiles = [ "nuget.exe" ];
+ stdenv.mkDerivation rec {
+-  version = "0.47";
++  version = "0.48";
+   name = "gource-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/acaudwell/Gource/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "1llqwdnfa1pff8bxk27qsqff1fcg0a9kfdib0rn7p28vl21n1cgj";
++    sha256 = "04qxcm05qiyr9rg2kv6abfy7kkzqr8ziw4iyp1d14lniv93m61dp";
    };
  
-   Paket = buildDotnetPackage rec {
+   nativeBuildInputs = [ pkgconfig ];
