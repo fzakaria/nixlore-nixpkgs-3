@@ -1,50 +1,53 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] gnome3.gnome-characters: fix build
-Date: Tue, 13 Mar 2018 02:33:02 +0000
-Message-ID: <36893.patch.2c894fb1475e@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] gnome3.gucharmap: clean up
+Date: Tue, 13 Mar 2018 02:33:03 +0000
+Message-ID: <36893.patch.389837b139c3@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/2c894fb1475e56f4cad50a0292f5e4c712762200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/389837b139c3bc5948256a2d3d5bec23796f35f4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-characters/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gucharmap/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-index 8e1b0f33f758..7ca258483747 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, gnome3, glib, gtk3, pango, wrapGAppsHook
--, gobjectIntrospection, gjs, gdk_pixbuf, librsvg }:
-+, gobjectIntrospection, gjs, gdk_pixbuf, librsvg, libunistring }:
+diff --git a/pkgs/desktops/gnome-3/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
+index e30676e3c7cc..45a4a97205b8 100644
+--- a/pkgs/desktops/gnome-3/core/gucharmap/default.nix
++++ b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
+@@ -1,11 +1,8 @@
+-{ stdenv, intltool, fetchurl, pkgconfig, gtk3
++{ stdenv, intltool, fetchurl, pkgconfig, gtk3, defaultIconTheme
+ , glib, desktop-file-utils, bash, appdata-tools
+ , wrapGAppsHook, gnome3, itstool, libxml2
+ , callPackage, unzip, gobjectIntrospection }:
  
+-# TODO: icons and theme still does not work
+-# use packaged gnome3.adwaita-icon-theme
+-
  stdenv.mkDerivation rec {
-   name = "gnome-characters-${version}";
-@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
-     sha256 = "14q92ysg7krawxlwv6ymgsxz2plk81wgfz6knlma7lm13jsczmf0";
-   };
+   name = "gucharmap-${version}";
+   version = "10.0.4";
+@@ -21,8 +18,6 @@ stdenv.mkDerivation rec {
  
-+  postPatch = ''
-+    chmod +x meson_post_install.py # patchShebangs requires executable file
-+    patchShebangs meson_post_install.py
-+  '';
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = "gnome-characters";
-@@ -18,7 +23,7 @@ stdenv.mkDerivation rec {
-   };
+   doCheck = true;
  
-   nativeBuildInputs = [ meson ninja pkgconfig gettext wrapGAppsHook gobjectIntrospection ];
--  buildInputs = [ glib gtk3 gjs pango gnome3.gsettings-desktop-schemas gnome3.defaultIconTheme ];
-+  buildInputs = [ glib gtk3 gjs pango gnome3.gsettings-desktop-schemas gnome3.defaultIconTheme libunistring ];
+-  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
+-
+   preConfigure = "patchShebangs gucharmap/gen-guch-unicode-tables.pl";
  
-   mesonFlags = [
-     "-Ddbus_service_dir=${placeholder "out"}/share/dbus-1/services"
+   nativeBuildInputs = [
+@@ -30,7 +25,7 @@ stdenv.mkDerivation rec {
+     gnome3.yelp-tools libxml2 desktop-file-utils gobjectIntrospection
+   ];
+ 
+-  buildInputs = [ gtk3 glib gnome3.gsettings-desktop-schemas ];
++  buildInputs = [ gtk3 glib gnome3.gsettings-desktop-schemas defaultIconTheme ];
+ 
+   unicode-data = callPackage ./unicode-data.nix {};
+ 
