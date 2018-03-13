@@ -1,100 +1,103 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] webkitgtk220x: cleanup
-Date: Tue, 13 Mar 2018 02:33:45 +0000
-Message-ID: <36893.patch.9fa2844784c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] networkmanagerapplet: clean up
+Date: Tue, 13 Mar 2018 02:33:46 +0000
+Message-ID: <36893.patch.8dc518c2dfb5@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/9fa2844784c7f76ba1c74896975e0260a95eefa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/8dc518c2dfb58e986d5ea2ddc5a630862725276f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/webkitgtk/2.20.nix | 31 +++----------------
- 1 file changed, 5 insertions(+), 26 deletions(-)
+ .../network-manager-applet/default.nix        | 47 ++++++++++---------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
-index 8adef46356d9..8b44f11ee930 100644
---- a/pkgs/development/libraries/webkitgtk/2.20.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.20.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake
-+{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake, ninja
- , pkgconfig, gettext, gobjectIntrospection, libnotify, gnutls, libgcrypt
--, gtk3, wayland, libwebp, enchant, xorg, libxkbcommon, epoxy, at-spi2-core
-+, gtk3, wayland, libwebp, enchant2, xorg, libxkbcommon, epoxy, at-spi2-core
- , libxml2, libsoup, libsecret, libxslt, harfbuzz, libpthreadstubs, pcre, nettle, libtasn1, p11-kit
- , libidn, libedit, readline, libGLU_combined, libintlOrEmpty
- , enableGeoLocation ? true, geoclue2, sqlite
-@@ -26,30 +26,11 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ ];
-   };
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index 578505f1e247..dd32cebea111 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -1,45 +1,46 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, libglade, networkmanager, gnome3
+-, libnotify, libsecret, polkit, isocodes, modemmanager
++{ stdenv, fetchurl, meson, ninja, intltool, gtk-doc, pkgconfig, networkmanager, gnome3
++, libnotify, libsecret, polkit, isocodes, modemmanager, libxml2, docbook_xsl
+ , mobile-broadband-provider-info, glib-networking, gsettings-desktop-schemas
+-, udev, libgudev, hicolor-icon-theme, jansson, wrapGAppsHook, webkitgtk
++, libgudev, hicolor-icon-theme, jansson, wrapGAppsHook, webkitgtk, gobjectIntrospection
+ , libindicator-gtk3, libappindicator-gtk3, withGnome ? false }:
  
--  postConfigure = optionalString stdenv.isDarwin ''
--    substituteInPlace Source/WebKit2/CMakeFiles/WebKit2.dir/link.txt \
--        --replace "../../lib/libWTFGTK.a" ""
--    substituteInPlace Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/link.txt \
--        --replace "../../lib/libbmalloc.a" ""
--    sed -i "s|[\./]*\.\./lib/lib[^\.]*\.a||g" \
--        Source/JavaScriptCore/CMakeFiles/LLIntOffsetsExtractor.dir/link.txt \
--        Source/JavaScriptCore/shell/CMakeFiles/jsc.dir/link.txt \
--        Source/JavaScriptCore/shell/CMakeFiles/testb3.dir/link.txt \
--        Source/WebKit2/CMakeFiles/DatabaseProcess.dir/link.txt \
--        Source/WebKit2/CMakeFiles/NetworkProcess.dir/link.txt \
--        Source/WebKit2/CMakeFiles/webkit2gtkinjectedbundle.dir/link.txt \
--        Source/WebKit2/CMakeFiles/WebProcess.dir/link.txt
--    substituteInPlace Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/link.txt \
--        --replace "../../lib/libWTFGTK.a" "-Wl,-all_load ../../lib/libWTFGTK.a"
--  '';
--
+ let
+-  pname   = "network-manager-applet";
++  pname = "network-manager-applet";
+   version = "1.8.10";
+ in stdenv.mkDerivation rec {
+-  name    = "${pname}-${version}";
++  name = "${pname}-${version}";
+ 
    src = fetchurl {
-     url = "http://webkitgtk.org/releases/${name}.tar.xz";
-     sha256 = "0g0an3pc2yz13gzpaysfgch2yp510gw1qcpk0xr8m6mx43vl1xjp";
+-    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+     sha256 = "1hy9ni2rwpy68h7jhn5lm2s1zm1vjchfy8lwj8fpm7xlx3x4pp0a";
    };
  
--  # see if we can clean this up....
--
-   patches = optionals stdenv.isDarwin [
-     ## TODO add necessary patches for Darwin
-   ];
-@@ -61,13 +42,13 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-   "-DPORT=GTK"
-   "-DUSE_LIBHYPHEN=0"
-+  "-DENABLE_INTROSPECTION=ON"
-   ]
-   ++ optional (!enableGtk2Plugins) "-DENABLE_PLUGIN_PROCESS_GTK2=OFF"
-   ++ optional stdenv.isLinux "-DENABLE_GLES2=ON"
-   ++ optionals stdenv.isDarwin [
-   "-DUSE_SYSTEM_MALLOC=ON"
-   "-DUSE_ACCELERATE=0"
--  "-DENABLE_INTROSPECTION=ON"
-   "-DENABLE_MINIBROWSER=OFF"
-   "-DENABLE_VIDEO=ON"
-   "-DENABLE_QUARTZ_TARGET=ON"
-@@ -82,12 +63,12 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
- 
-   nativeBuildInputs = [
--    cmake perl python2 ruby bison gperf
-+    cmake ninja perl python2 ruby bison gperf
-     pkgconfig gettext gobjectIntrospection
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    "--without-selinux"
+-    "--with-appindicator"
++  mesonFlags = [
++    "-Dselinux=false"
++    "-Dappindicator=true"
++    "-Dgcr=${if withGnome then "true" else "false"}"
    ];
  
-   buildInputs = libintlOrEmpty ++ [
--    libwebp enchant libnotify gnutls pcre nettle libidn libgcrypt woff2
-+    libwebp enchant2 libnotify gnutls pcre nettle libidn libgcrypt woff2
-     libxml2 libsecret libxslt harfbuzz libpthreadstubs libtasn1 p11-kit
-     sqlite gst-plugins-base gst-plugins-bad libxkbcommon epoxy at-spi2-core
-   ] ++ optional enableGeoLocation geoclue2
-@@ -100,7 +81,5 @@ stdenv.mkDerivation rec {
-     libsoup gtk3
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "devdoc" ];
+ 
+   buildInputs = [
+-    gnome3.gtk libglade networkmanager libnotify libsecret gsettings-desktop-schemas
+-    polkit isocodes udev libgudev gnome3.libgnome-keyring
++    gnome3.gtk networkmanager libnotify libsecret gsettings-desktop-schemas
++    polkit isocodes libgudev
+     modemmanager jansson glib-networking
+     libindicator-gtk3 libappindicator-gtk3
+-  ] ++ stdenv.lib.optional withGnome webkitgtk;
++  ] ++ stdenv.lib.optionals withGnome [ gnome3.gcr webkitgtk ];
+ 
+-  nativeBuildInputs = [ intltool pkgconfig wrapGAppsHook ];
++  nativeBuildInputs = [ meson ninja intltool pkgconfig wrapGAppsHook gobjectIntrospection gtk-doc docbook_xsl libxml2 ];
+ 
+-  propagatedUserEnvPkgs = [ gnome3.gnome-keyring hicolor-icon-theme ];
++  propagatedUserEnvPkgs = [ hicolor-icon-theme ];
+ 
+-  makeFlags = [
+-    ''CFLAGS=-DMOBILE_BROADBAND_PROVIDER_INFO=\"${mobile-broadband-provider-info}/share/mobile-broadband-provider-info/serviceproviders.xml\"''
++  NIX_CFLAGS = [
++    ''-DMOBILE_BROADBAND_PROVIDER_INFO=\"${mobile-broadband-provider-info}/share/mobile-broadband-provider-info/serviceproviders.xml\"''
    ];
  
--  enableParallelBuilding = true;
--
-   outputs = [ "out" "dev" ];
+-  preInstall = ''
+-    installFlagsArray=( "sysconfdir=$out/etc" )
++  postPatch = ''
++    chmod +x meson_post_install.py # patchShebangs requires executable file
++    patchShebangs meson_post_install.py
+   '';
+ 
+   passthru = {
+@@ -50,10 +51,10 @@ in stdenv.mkDerivation rec {
+   };
+ 
+   meta = with stdenv.lib; {
+-    homepage    = http://projects.gnome.org/NetworkManager/;
++    homepage = https://wiki.gnome.org/Projects/NetworkManager;
+     description = "NetworkManager control applet for GNOME";
+-    license     = licenses.gpl2;
++    license = licenses.gpl2;
+     maintainers = with maintainers; [ phreedom rickynils ];
+-    platforms   = platforms.linux;
++    platforms = platforms.linux;
+   };
  }
