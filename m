@@ -1,126 +1,116 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] gtksourceview4: init at 4.0.0
-Date: Tue, 13 Mar 2018 02:32:38 +0000
-Message-ID: <36893.patch.a9dbcdb6269a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gnome3.gnome-settings-daemon: fix build
+Date: Tue, 13 Mar 2018 02:32:39 +0000
+Message-ID: <36893.patch.d345dd963ebf@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/a9dbcdb6269a68fdce7b229f9ce98f8b241cd60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/d345dd963ebf6b273eb7e03a7cee121fb18a1217
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/default.nix             |  2 +-
- .../gtksourceview/4.x-nix_share_path.patch    | 11 ++++
- .../libraries/gtksourceview/4.x.nix           | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 68 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/gtksourceview/4.x-nix_share_path.patch
- create mode 100644 pkgs/development/libraries/gtksourceview/4.x.nix
+ .../core/gnome-settings-daemon/default.nix    | 51 +++++++++++++------
+ .../gnome-settings-daemon/fix-paths.patch     | 15 ++++++
+ 2 files changed, 50 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
 
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 03a2f91c1fa6..5fe7f25b61e9 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -53,7 +53,7 @@ let
-   ];
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index fdbf8c5277f2..99b66fc1fe72 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -1,7 +1,7 @@
+-{ fetchurl, stdenv, pkgconfig, gnome3, intltool, glib, libnotify, lcms2, libXtst
+-, libxkbfile, libpulseaudio, libcanberra-gtk3, upower, colord, libgweather, polkit
+-, geoclue2, librsvg, xf86_input_wacom, udev, libgudev, libwacom, libxslt, libtool, networkmanager
+-, docbook_xsl, docbook_xsl_ns, wrapGAppsHook, ibus, xkeyboard_config, tzdata }:
++{ fetchurl, substituteAll, stdenv, meson, ninja, pkgconfig, gnome3, perl, gettext, glib, libnotify, lcms2, libXtst
++, libxkbfile, libpulseaudio, alsaLib, libcanberra-gtk3, upower, colord, libgweather, polkit
++, geoclue2, librsvg, xf86_input_wacom, udev, libgudev, libwacom, libxslt, libxml2, networkmanager
++, docbook_xsl, wrapGAppsHook, ibus, xkeyboard_config, tzdata, nss }:
  
-   inherit (pkgs) atk glib gobjectIntrospection gtk2 webkitgtk gtk3 gtkmm3 libcanberra-gtk2
--    libgtop libgudev libhttpseverywhere librsvg libsecret gdk_pixbuf gtksourceview
-+    libgtop libgudev libhttpseverywhere librsvg libsecret gdk_pixbuf gtksourceview gtksourceview4
-     easytag meld orca rhythmbox shotwell
-     clutter clutter-gst clutter-gtk cogl gtkvnc;
+ stdenv.mkDerivation rec {
+   name = "gnome-settings-daemon-${version}";
+@@ -12,27 +12,46 @@ stdenv.mkDerivation rec {
+     sha256 = "1p3ccf4a4qbz73hqyx9i55hkp6l7c7la5kazqawcndl7bksywgny";
+   };
  
-diff --git a/pkgs/development/libraries/gtksourceview/4.x-nix_share_path.patch b/pkgs/development/libraries/gtksourceview/4.x-nix_share_path.patch
-new file mode 100644
-index 000000000000..a35d9a88d0df
---- /dev/null
-+++ b/pkgs/development/libraries/gtksourceview/4.x-nix_share_path.patch
-@@ -0,0 +1,11 @@
-+--- a/gtksourceview/gtksourceutils.c
-++++ b/gtksourceview/gtksourceutils.c
-+@@ -232,6 +232,8 @@
-+ 							 NULL));
-+ 	}
-+ 
-++	g_ptr_array_add (dirs, g_build_filename (DATADIR, GSV_DATA_SUBDIR, basename, NULL));
-++
-+ 	g_ptr_array_add (dirs, NULL);
-+ 
-+ 	return (gchar **) g_ptr_array_free (dirs, FALSE);
-diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
-new file mode 100644
-index 000000000000..2501e0253b39
---- /dev/null
-+++ b/pkgs/development/libraries/gtksourceview/4.x.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchurl, pkgconfig, atk, cairo, glib, gtk3, pango, vala_0_40
-+, libxml2, perl, gettext, gnome3, gobjectIntrospection, dbus, xvfb_run, shared-mime-info }:
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gnome-settings-daemon"; attrPath = "gnome3.gnome-settings-daemon"; };
+-  };
++  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit tzdata;
++    })
++  ];
+ 
+   # fatal error: gio/gunixfdlist.h: No such file or directory
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+-  buildInputs = with gnome3;
+-    [ intltool pkgconfig ibus gtk glib gsettings-desktop-schemas networkmanager
+-      libnotify gnome-desktop lcms2 libXtst libxkbfile libpulseaudio
+-      libcanberra-gtk3 upower colord libgweather xkeyboard_config
+-      polkit geocode-glib geoclue2 librsvg xf86_input_wacom udev libgudev libwacom libxslt
+-      libtool docbook_xsl docbook_xsl_ns wrapGAppsHook gnome-themes-standard ];
++  nativeBuildInputs = [ meson ninja pkgconfig perl gettext libxml2 libxslt docbook_xsl wrapGAppsHook ];
 +
-+let
-+  checkInputs = [ xvfb_run dbus ];
-+in stdenv.mkDerivation rec {
-+  name = "gtksourceview-${version}";
-+  version = "4.0.0";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gtksourceview/${gnome3.versionBranch version}/${name}.tar.xz";
-+    sha256 = "0amkspjsvxr3rjznmnwjwsgw030hayf6bw49ya4nligslwl7lp3f";
-+  };
-+
-+  propagatedBuildInputs = [
-+    # Required by gtksourceview-4.0.pc
-+    gtk3
-+    # Used by gtk_source_language_manager_guess_language
-+    shared-mime-info
++  buildInputs = with gnome3; [
++    ibus gtk glib gsettings-desktop-schemas networkmanager
++    libnotify gnome-desktop lcms2 libXtst libxkbfile libpulseaudio alsaLib
++    libcanberra-gtk3 upower colord libgweather xkeyboard_config nss
++    polkit geocode-glib geoclue2 librsvg xf86_input_wacom udev libgudev libwacom
 +  ];
 +
-+  outputs = [ "out" "dev" ];
-+
-+  nativeBuildInputs = [ pkgconfig gettext perl gobjectIntrospection vala_0_40 ]
-+    ++ stdenv.lib.optionals doCheck checkInputs;
-+
-+  buildInputs = [ atk cairo glib pango libxml2 ];
-+
-+  patches = [ ./4.x-nix_share_path.patch ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = stdenv.isLinux;
-+  checkPhase = ''
-+    export NO_AT_BRIDGE=1
-+    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-+      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-+      make check
-+  '';
-+
++  mesonFlags = [
++    "-Dudev_dir=${placeholder "out"}/lib/udev"
++  ];
+ 
+   postPatch = ''
+-    substituteInPlace plugins/datetime/tz.h --replace /usr/share/zoneinfo/zone.tab ${tzdata}/share/zoneinfo/zone.tab
++    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
++      chmod +x $f
++      patchShebangs $f
++    done
+   '';
+ 
 +  passthru = {
 +    updateScript = gnome3.updateScript {
-+      packageName = "gtksourceview";
-+      attrPath = "gnome3.gtksourceview";
++      packageName = "gnome-settings-daemon";
++      attrPath = "gnome3.gnome-settings-daemon";
 +    };
 +  };
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Projects/GtkSourceView;
-+    platforms = with platforms; linux ++ darwin;
-+    license = licenses.lgpl21;
-+    maintainers = gnome3.maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ed1b750c91e..850b09631f10 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9234,6 +9234,8 @@ with pkgs;
- 
-   gtksourceview3 = callPackage ../development/libraries/gtksourceview/3.x.nix { };
- 
-+  gtksourceview4 = callPackage ../development/libraries/gtksourceview/4.x.nix { };
-+
-   gtkspell2 = callPackage ../development/libraries/gtkspell { };
- 
-   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
+   meta = with stdenv.lib; {
+-    platforms = platforms.linux;
++    license = licenses.gpl2Plus;
+     maintainers = gnome3.maintainers;
++    platforms = platforms.linux;
+   };
+-
+ }
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
+new file mode 100644
+index 000000000000..2229302cab7c
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
+@@ -0,0 +1,15 @@
++--- a/plugins/datetime/tz.h
+++++ b/plugins/datetime/tz.h
++@@ -27,11 +27,7 @@
++ 
++ #include <glib.h>
++ 
++-#ifndef __sun
++-#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
++-#else
++-#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
++-#endif
+++#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
++ 
++ typedef struct _TzDB TzDB;
++ typedef struct _TzLocation TzLocation;
