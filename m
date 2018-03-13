@@ -1,72 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libsoup: fix build & clean up
-Date: Tue, 13 Mar 2018 02:32:24 +0000
-Message-ID: <36893.patch.af766c764ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] gnome3.eog: update dependencies
+Date: Tue, 13 Mar 2018 02:32:25 +0000
+Message-ID: <36893.patch.039b2923ebcc@nixpkgs.nixlore.dev>
 In-Reply-To: <36893@nixpkgs.nixlore.dev>
 References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/af766c764ed598e1761008a1f075e2cb1b09f617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893/commits/039b2923ebcc0591b8f7cb353325ac359377686a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libsoup/default.nix | 34 +++++++------------
- 1 file changed, 13 insertions(+), 21 deletions(-)
+ pkgs/desktops/gnome-3/core/eog/default.nix | 40 ++++++++++++++--------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 853219ba5398..dad245d0791e 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, fetchpatch, glib, libxml2, pkgconfig, gnome3
--, gnomeSupport ? true, libgnome-keyring3, sqlite, glib-networking, gobjectIntrospection
--, valaSupport ? true, vala_0_38
-+{ stdenv, fetchurl, glib, libxml2, pkgconfig, gnome3
-+, gnomeSupport ? true, sqlite, glib-networking, gobjectIntrospection
-+, valaSupport ? true, vala_0_40
- , libintlOrEmpty
--, intltool, python }:
-+, intltool, python3 }:
- let
-   pname = "libsoup";
-   version = "2.62.0";
-@@ -22,27 +22,19 @@ stdenv.mkDerivation rec {
-      substituteInPlace libsoup/Makefile.in --replace "\$(DESTDIR)\$(vapidir)" "\$(DESTDIR)\$(girdir)/../vala/vapi"
-   '';
+diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
+index ba25a24f587b..502485862614 100644
+--- a/pkgs/desktops/gnome-3/core/eog/default.nix
++++ b/pkgs/desktops/gnome-3/core/eog/default.nix
+@@ -1,30 +1,42 @@
+-{ fetchurl, stdenv, gettext, pkgconfig, itstool, libxml2, libjpeg, gnome3
++{ fetchurl, stdenv, meson, ninja, gettext, itstool, pkgconfig, libxml2, libjpeg, libpeas, gnome3
++, gtk3, glib, gsettings-desktop-schemas, adwaita-icon-theme, gnome-desktop, lcms2, gdk_pixbuf, exempi
+ , shared-mime-info, wrapGAppsHook, librsvg, libexif, gobjectIntrospection }:
  
--  patches = [
--    # remove for >= 2.60.3
--    (fetchpatch {
--      name = "buffer-overflow.patch"; # https://bugzilla.gnome.org/show_bug.cgi?id=788037
--      url = "https://git.gnome.org/browse/libsoup/patch/?id=b79689833ba";
--      sha256 = "1azbk540mbm4c6ip54ixbg9d6w7nkls9y81fzm3csq9a5786r3d3";
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
+-stdenv.mkDerivation rec {
+-  name = "eog-${version}";
++let
++  pname = "eog";
+   version = "3.28.0";
++in stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
  
--  buildInputs = libintlOrEmpty ++ [ intltool python sqlite ]
--    ++ stdenv.lib.optionals valaSupport [ vala_0_38 ];
--  nativeBuildInputs = [ pkgconfig ];
--  propagatedBuildInputs = [ glib libxml2 gobjectIntrospection ]
--    ++ stdenv.lib.optionals gnomeSupport [ libgnome-keyring3 ];
-+  buildInputs = libintlOrEmpty ++ [ python3 sqlite ];
-+  nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ]
-+    ++ stdenv.lib.optionals valaSupport [ vala_0_40 ];
-+  propagatedBuildInputs = [ glib libxml2 ];
+   src = fetchurl {
+-    url = "mirror://gnome/sources/eog/${gnome3.versionBranch version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+     sha256 = "0d8fi5ydsh8n7d85dps8svl1bhid1p8jbnlwiqywj2gd2wpxpyjv";
+   };
  
-   # glib-networking is a runtime dependency, not a compile-time dependency
--  configureFlags = "--disable-tls-check"
--    + " --enable-vala=${if valaSupport then "yes" else "no"}"
--    + stdenv.lib.optionalString (!gnomeSupport) " --without-gnome";
-+  configureFlags = [
-+    "--disable-tls-check"
-+    "--enable-vala=${if valaSupport then "yes" else "no"}"
-+    "--with-gnome=${if gnomeSupport then "yes" else "no"}"
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "eog"; attrPath = "gnome3.eog"; };
+-  };
++  nativeBuildInputs = [ meson ninja pkgconfig gettext itstool wrapGAppsHook libxml2 gobjectIntrospection ];
+ 
+-  nativeBuildInputs = [ pkgconfig gettext itstool wrapGAppsHook gobjectIntrospection ];
++  buildInputs = [
++    libjpeg gtk3 gdk_pixbuf glib libpeas librsvg lcms2 gnome-desktop libexif exempi
++    gsettings-desktop-schemas shared-mime-info adwaita-icon-theme
 +  ];
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
+-  buildInputs = with gnome3;
+-    [ libxml2 libjpeg gtk glib libpeas librsvg
+-      gsettings-desktop-schemas shared-mime-info adwaita-icon-theme
+-      gnome-desktop libexif dconf ];
++  postPatch = ''
++    chmod +x meson_post_install.py
++    patchShebangs meson_post_install.py
++  '';
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
++    };
++  };
  
+   meta = with stdenv.lib; {
+-    homepage = https://wiki.gnome.org/Apps/EyeOfGnome;
+-    platforms = platforms.linux;
+     description = "GNOME image viewer";
++    homepage = https://wiki.gnome.org/Apps/EyeOfGnome;
++    license = licenses.gpl2Plus;
+     maintainers = gnome3.maintainers;
++    platforms = platforms.unix;
+   };
+ }
