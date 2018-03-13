@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.0.0 -> 5.0.1
-Date: Mon, 12 Mar 2018 22:37:30 +0000
-Message-ID: <36523.merged.1520894250@nixpkgs.nixlore.dev>
-In-Reply-To: <36523@nixpkgs.nixlore.dev>
-References: <36523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update scripts
+Date: Tue, 13 Mar 2018 08:22:16 +0000
+Message-ID: <36233.c372583301@nixpkgs.nixlore.dev>
+In-Reply-To: <36233@nixpkgs.nixlore.dev>
+References: <36233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36523
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36233#issuecomment-372583301
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef90ff2d8ea13ebf222eb437fb6db8fcbbc1a554.
+Actually, `tp_smapi` does [precisely that](https://github.com/NixOS/nixpkgs/blob/9b94dd099913ff0b881a9b7c2f17d0956222cf35/pkgs/os-specific/linux/tp_smapi/update.nix) with GitHub tags.
