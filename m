@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] busybox: backport updates and proper sandbox shell configuration
-Date: Tue, 13 Mar 2018 18:17:43 +0000
-Message-ID: <36919.c372767083@nixpkgs.nixlore.dev>
-In-Reply-To: <36919@nixpkgs.nixlore.dev>
-References: <36919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocksdb: fixed rocksdb_lite build
+Date: Tue, 13 Mar 2018 18:18:02 +0000
+Message-ID: <36920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919#issuecomment-372767083
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36920
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36919&attempt_id=4458063f-31e8-467c-b2e8-f6bfb6cbacde)
+###### Motivation for this change
+I saw `rocksdb_lite` [is failing](https://hydra.nixos.org/build/70885758) in the latest builds, so I decided to fix it :)
 
-Attempted: busybox, busybox-sandbox-shell
+###### Things done
 
-Partial log (click to expand)
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
-shrinking /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin/busybox
-stripping (with flags -S) in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin  /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/sbin 
-patching script interpreter paths in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
-checking for references to /tmp/nix-build-busybox-1.28.1.drv-0 in /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1...
-moving /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/sbin/* to /nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1/bin
-/nix/store/17fjxw3n80zm72lgkmbvhf50mcrly3mj-busybox-1.28.1
-/nix/store/n1s82m1xrbygz99mv42fcz1yib3c2ggv-busybox-1.28.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36920
+base-commit: 2e7577c99b53357ba3f0076d808e83273394b70a
