@@ -1,40 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] busybox: 1.28.0 -> 1.28.1
-Date: Tue, 13 Mar 2018 18:07:17 +0000
-Message-ID: <36919.patch.38676a9eb8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <36919@nixpkgs.nixlore.dev>
-References: <36919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: add headers output
+Date: Tue, 13 Mar 2018 18:07:43 +0000
+Message-ID: <36910.c372763682@nixpkgs.nixlore.dev>
+In-Reply-To: <36910@nixpkgs.nixlore.dev>
+References: <36910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36919/commits/38676a9eb8f99fd48a39fd2301f4071fbe57dd3f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36910#issuecomment-372763682
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9261c17ad01b69018f50f5f8e1a5b979bacf5d4a)
----
- pkgs/os-specific/linux/busybox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36910&attempt_id=ccf55ee3-84eb-4ea6-ab13-daf702bd0780)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 0d5c3fd3fc56..bf1faccb7023 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -27,14 +27,14 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "busybox-1.28.0";
-+  name = "busybox-1.28.1";
- 
-   # Note to whoever is updating busybox: please verify that:
-   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-   # still builds after the update.
-   src = fetchurl {
-     url = "http://busybox.net/downloads/${name}.tar.bz2";
--    sha256 = "1701carjf02y7r3djm1yvyd5kzrcxm4szinp7agfv7fmvfvm6ib0";
-+    sha256 = "0bk52cxxlya5hg9va87snr9caz9ppdrpdyjwrnbwamhi64y1vzlq";
-   };
- 
-   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
+Attempted: nodejs
+
+Partial log (click to expand)
+```
+/nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/lib/node_modules/npm/scripts/maketest: interpreter directive changed from "/usr/bin/env node" to "/nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/bin/node"
+/nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/lib/node_modules/npm/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/bin/node"
+post-installation fixup
+gzipping man pages under /nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/lib  /nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0/bin
+patching script interpreter paths in /nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/llrys77apnw13191nic4h557w6g2wvrc-nodejs-6.13.0-headers
+/nix/store/pc2jcs6a934jlzhi0j0mf114h1n0xzy8-nodejs-6.13.0
+```
