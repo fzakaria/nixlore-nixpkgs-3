@@ -1,59 +1,47 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] gramps: 4.2.6 -> 4.2.8
-Date: Tue, 13 Mar 2018 04:21:10 +0000
-Message-ID: <36897.patch.27652399268e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] darwin: disable broken packages
+Date: Tue, 13 Mar 2018 04:21:11 +0000
+Message-ID: <36897.patch.5b8952c25ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <36897@nixpkgs.nixlore.dev>
 References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/27652399268ed513522a265accb3e3c78c51d839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897/commits/5b8952c25ba8171e51ce24c138215020a0027075
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/gramps -h` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/gramps --help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/gramps help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/gramps -v` and found version 4.2.8
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/gramps --version` and found version 4.2.8
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/..gramps-wrapped-wrapped -h` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/..gramps-wrapped-wrapped --help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/..gramps-wrapped-wrapped help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/..gramps-wrapped-wrapped -v` and found version 4.2.8
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/..gramps-wrapped-wrapped --version` and found version 4.2.8
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped -h` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped --help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped help` got 0 exit code
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped -v` and found version 4.2.8
-- ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped --version` and found version 4.2.8
-- found 4.2.8 with grep in /nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8
 ---
- pkgs/applications/misc/gramps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/bcal/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-index ace91bfafffd..9b8628d15270 100644
---- a/pkgs/applications/misc/gramps/default.nix
-+++ b/pkgs/applications/misc/gramps/default.nix
-@@ -7,7 +7,7 @@
- let
-   inherit (pythonPackages) python buildPythonApplication;
- in buildPythonApplication rec {
--  version = "4.2.6";
-+  version = "4.2.8";
-   name = "gramps-${version}";
+diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
+index 8db4bd157df6..2c2065a94847 100644
+--- a/pkgs/applications/science/math/bcal/default.nix
++++ b/pkgs/applications/science/math/bcal/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ intltool gtk3 ] 
-@@ -22,7 +22,7 @@ in buildPythonApplication rec {
-     owner = "gramps-project";
-     repo = "gramps";
-     rev = "v${version}";
--    sha256 = "0k0bx6msc2kvkg0nwa9v2mp3qy7lmnxjd97n6a1zdzlq8yzw29f1";
-+    sha256 = "17y6rjvvcz7lwjck4f5nmhnn07i9k5vzk5dp1jk7j3ldxjagscsd";
-   };
+   nativeBuildInputs = [ python3Packages.pytest ];
  
-   pythonPath = with pythonPackages; [ bsddb3 PyICU pygobject3 pycairo ] ++ [ pango ];
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+   checkPhase = ''
+     python3 -m pytest test.py
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 851b1e21eed7..0c4470f99a8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20007,7 +20007,9 @@ with pkgs;
+ 
+   pcalc = callPackage ../applications/science/math/pcalc { };
+ 
+-  bcal = callPackage ../applications/science/math/bcal { };
++  bcal = callPackage ../applications/science/math/bcal {
++    stdenv = gccStdenv;
++  };
+ 
+   pspp = callPackage ../applications/science/math/pspp {
+     inherit (gnome3) gtksourceview;
