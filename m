@@ -1,35 +1,31 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teamviewer version bump to 12.0.90041
-Date: Tue, 13 Mar 2018 22:36:33 +0000
-Message-ID: <36941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtlocation: fix darwin build
+Date: Tue, 13 Mar 2018 22:38:04 +0000
+Message-ID: <36847.c372842725@nixpkgs.nixlore.dev>
+In-Reply-To: <36847@nixpkgs.nixlore.dev>
+References: <36847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36941
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36847#issuecomment-372842725
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Teamviewer package in 17.09 (which is currently stable) is unreachable and needs www/checksum update.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36847&attempt_id=cf0c967c-47ee-4bea-9e90-99a04bf9d120)
 
-See pull #36673 on master.
+Attempted: qt5.qtlocation
 
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3149.ae0b65aacc6 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-unstable-18.03pre130932.cc4677c36ee, nixos-17.09.3149.ae0b65aacc6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36941
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev/lib
+patching script interpreter paths in /nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev
+postPatchMkspecs
+fixQtModulePaths: Fixing module paths in `/nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_positioning.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_location.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_positioning_private.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/mfj027damanfk1bs5ww7hwdzw8w9xagi-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_location_private.pri'...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/frbnnqpdfldrh55ziydnjiwx4vv6f8lq-qtlocation-5.10.1-bin
+```
