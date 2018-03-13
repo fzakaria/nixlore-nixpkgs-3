@@ -1,15 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.14.1 -> 4.15
-Date: Tue, 13 Mar 2018 04:03:41 +0000
-Message-ID: <36890.merged.1520913821@nixpkgs.nixlore.dev>
-In-Reply-To: <36890@nixpkgs.nixlore.dev>
-References: <36890@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Teleconsole
+Date: Tue, 13 Mar 2018 04:20:32 +0000
+Message-ID: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36890
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2d2d5329561c52cd4616bd25a9f96697c2240dc.
+###### Motivation for this change
+
+Add support for [Teleconsole](https://www.teleconsole.com/).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36897
+base-commit: 5176389f1d931e2862a87205d478eff2586f1df2
