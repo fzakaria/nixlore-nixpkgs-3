@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeorion: fix build
-Date: Tue, 13 Mar 2018 17:04:35 +0000
-Message-ID: <36659.c372741810@nixpkgs.nixlore.dev>
-In-Reply-To: <36659@nixpkgs.nixlore.dev>
-References: <36659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport] setup-hooks: Add autoPatchelfHook
+Date: Tue, 13 Mar 2018 17:13:24 +0000
+Message-ID: <36798.c372744839@nixpkgs.nixlore.dev>
+In-Reply-To: <36798@nixpkgs.nixlore.dev>
+References: <36798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36659#issuecomment-372741810
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36798#issuecomment-372744839
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz @pbogdan thanks, done %)
+Applied to release-17.09 (c5f141ff7a6403ca8abc3fcff90f13a8fe164fe4).
