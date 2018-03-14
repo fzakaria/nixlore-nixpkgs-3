@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix qca-qt5 build on darwin
-Date: Wed, 14 Mar 2018 18:30:09 +0000
-Message-ID: <36930.c373128477@nixpkgs.nixlore.dev>
-In-Reply-To: <36930@nixpkgs.nixlore.dev>
-References: <36930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_client: use qt56
+Date: Wed, 14 Mar 2018 18:31:24 +0000
+Message-ID: <37004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36930#issuecomment-373128477
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37004
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36930&attempt_id=03747495-fdb6-4b66-bf86-cf4a1abf4acb)
+Fixes #36793
 
-Attempted: qca-qt5
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/qca-qt5/crypto/libqca-logger.so
-shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/qca-qt5/crypto/libqca-gnupg.so
-shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/libqca-qt5.so.2.1.3
-gzipping man pages under /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib  /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/bin
-patching script interpreter paths in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3
-checking for references to /build in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3...
-postPatchMkspecs
-/nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37004
+base-commit: c8a7aa1e1b8854dbeb44f8c25fd810fa8d40036c
