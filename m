@@ -1,12 +1,12 @@
 From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
-Date: Wed, 14 Mar 2018 07:32:31 +0000
-Message-ID: <35841.rc174371439@nixpkgs.nixlore.dev>
-In-Reply-To: <35841.rc171673792@nixpkgs.nixlore.dev>
-References: <35841@nixpkgs.nixlore.dev> <35841.rc171673792@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 07:50:51 +0000
+Message-ID: <35841.rc174374618@nixpkgs.nixlore.dev>
+In-Reply-To: <35841.rc171677896@nixpkgs.nixlore.dev>
+References: <35841@nixpkgs.nixlore.dev> <35841.rc171677896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#discussion_r174371439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#discussion_r174374618
 X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
 > @@ -53,20 +59,27 @@ in
 > [...]
-> +          } // optionalAttrs (defaultGateways != [ ]) {
-> +            gateway = override defaultGateways;
->            } // optionalAttrs (domains != [ ]) {
->              domains = override domains;
-> +          } // optionalAttrs (! cfg.enableIPv6) {
-> +            # if IPv6 is disabled, we shoud define additionnal attributes
-> +            # see https://github.com/coreos/bugs/issues/1419
 > +            networkConfig.LinkLocalAddressing = "no";
+> +            networkConfig.IPv6AcceptRA = "no";
+>            };
+>        in mkMerge [ {
+>          enable = true;
+> -        networks."99-main" = genericNetwork mkDefault;
+>        }
+> +      (mkIf (domains  != [ ] || defaultGateways != [ ] || cfg.useDHCP)  {
 
-I'll think about a test, do you have any pointers for writing one ?
+I also don't like this implementation very much.
 
-Also, I need to fix the `error: The unique option `systemd.network.networks.40-pLAN.networkConfig.IPv6AcceptRA' is defined multiple times, in `/var/nixpkgs/nixos/modules/tasks/network-interfaces-systemd.nix' and `/var/nixpkgs/nixos/modules/tasks/network-interfaces-systemd.nix'.
-` error I am having with the current implementation (due to the fact that, for vlans, the underlying physical interface is referred to multiple times). Do you know anyone would could help me fix this ?
+We can use the following to prevent networkd from messing with all the interfaces :
+```
+[Link]
+Unmanaged=yes
+```
 
-Thanks
+What do you think about the following solution: we add a global parameter `networking.acceptRA`, if `networking.useDHCP=false` and `networking.enableIPv6=false` and `networking.acceptRA=false` we add the unmanaged flag in the "99-main" unit.
+
+I think this is simpler, and enables use of domains and defaultGateway without messing with interfaces (e.g. tunnels) when it's not needed. I will test this if you think this is better.
