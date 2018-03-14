@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Wed, 14 Mar 2018 11:39:31 +0000
-Message-ID: <36927.rc174430579@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 11:44:31 +0000
+Message-ID: <36927.rc174431709@nixpkgs.nixlore.dev>
 In-Reply-To: <36927.rc174283733@nixpkgs.nixlore.dev>
 References: <36927@nixpkgs.nixlore.dev> <36927.rc174283733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174430579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174431709
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --encryption ${cfg.encryption.mode} \
 > +      || true
 
-I think borg has some safety measures in case somebody creates backup on an external drive/remote filesystem and the mount is currently not active to avoid making backups on the underlying device.
-Can we cover this as well?
+The reason is that user might thing their backup works, while they backup the whole time on the same filesystem where the data is located.
