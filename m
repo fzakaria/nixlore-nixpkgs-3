@@ -1,34 +1,31 @@
-From: "Hendrik Schaeidt" <he.schaeidt@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add hschaeidt to maintainer list
-Date: Wed, 14 Mar 2018 15:47:10 +0000
-Message-ID: <36988.patch.86ff559f8282@nixpkgs.nixlore.dev>
-In-Reply-To: <36988@nixpkgs.nixlore.dev>
-References: <36988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fricas: 1.3.2 -> 1.3.3
+Date: Wed, 14 Mar 2018 15:49:12 +0000
+Message-ID: <36986.c373070739@nixpkgs.nixlore.dev>
+In-Reply-To: <36986@nixpkgs.nixlore.dev>
+References: <36986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36988/commits/86ff559f8282cdffd108933f48f9d3b13539ab74
-X-GitHub-Login: hschaeidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36986#issuecomment-373070739
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36986&attempt_id=2471b46b-0b39-4251-806a-c2ef4ac95d88)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2f4e43556731..b31ed2d083dc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1523,6 +1523,11 @@
-     github = "hrdinka";
-     name = "Christoph Hrdinka";
-   };
-+  hschaeidt = {
-+    email = "he.schaeidt@gmail.com";
-+    github = "hschaeidt";
-+    name = "Hendrik Schaeidt";
-+  };
-   htr = {
-     email = "hugo@linux.com";
-     github = "htr";
+Attempted: fricas
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3/bin/efricas: interpreter directive changed from "/bin/sh -" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -"
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3/bin/fricas: interpreter directive changed from "/bin/sh -" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -"
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3/lib/fricas/target/aarch64-unknown-linux-gnu/bin/fricas: interpreter directive changed from "/bin/sh -" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -"
+basename: invalid option -- 'f'
+Try 'basename --help' for more information.
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3/lib/fricas/target/aarch64-unknown-linux-gnu/lib/htsearch: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3/lib/fricas/target/aarch64-unknown-linux-gnu/lib/SPADEDIT: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3...
+/nix/store/jv2fpicm7xi98xdhmz7z5b1gzbmccdjj-fricas-1.3.3
+```
