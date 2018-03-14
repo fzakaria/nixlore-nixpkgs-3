@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Wed, 14 Mar 2018 13:42:32 +0000
-Message-ID: <36948.c373024636@nixpkgs.nixlore.dev>
-In-Reply-To: <36948@nixpkgs.nixlore.dev>
-References: <36948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: 3.26.0 -> 3.28.0
+Date: Wed, 14 Mar 2018 13:43:35 +0000
+Message-ID: <36975.c373024965@nixpkgs.nixlore.dev>
+In-Reply-To: <36975@nixpkgs.nixlore.dev>
+References: <36975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-373024636
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36975#issuecomment-373024965
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah we need to get change GCC at some point so the compiler itself and runtime libraries are built separately. That will make the one problem caused by this go away!
+GNOME is being updated in https://github.com/NixOS/nixpkgs/pull/36893
