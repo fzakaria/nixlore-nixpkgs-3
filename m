@@ -1,19 +1,32 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Wed, 14 Mar 2018 14:17:50 +0000
-Message-ID: <36893.c373036638@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Config-IniFiles: init at 2.94
+Date: Wed, 14 Mar 2018 14:24:25 +0000
+Message-ID: <36983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373036638
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36983
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome :)
+###### Motivation for this change
+Add Config::IniFiles module from CPAN.
 
-Looks like `libgxps` was already failing before at least: https://hydra.nixos.org/build/70728312
+###### Things done
 
-`gspell` needs `enchant` argument changed to `enchant2`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36983
+base-commit: eb0fa09232a35148aaffcfbfb900663a166a11bf
