@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Wed, 14 Mar 2018 20:12:26 +0000
-Message-ID: <35557.c373158731@nixpkgs.nixlore.dev>
-In-Reply-To: <35557@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 1.37.16 -> 1.37.34
+Date: Wed, 14 Mar 2018 20:14:14 +0000
+Message-ID: <35636.c373159272@nixpkgs.nixlore.dev>
+In-Reply-To: <35636@nixpkgs.nixlore.dev>
+References: <35636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#issuecomment-373158731
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35636#issuecomment-373159272
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no thx :)
+@matthiasbeyer it worked out in the end :)
