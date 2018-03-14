@@ -1,15 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "chrisburr" <chrisburr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdynd: fix build w/gcc7
-Date: Wed, 14 Mar 2018 06:19:37 +0000
-Message-ID: <36935.c372916786@nixpkgs.nixlore.dev>
-In-Reply-To: <36935@nixpkgs.nixlore.dev>
-References: <36935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cfitsio: Change hash for 3.43 to reflect upstream
+Date: Wed, 14 Mar 2018 06:19:40 +0000
+Message-ID: <36959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36935#issuecomment-372916786
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36959
+X-GitHub-Login: chrisburr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream seems to be far from fixing such issues (https://github.com/libdynd/libdynd/commit/760ec4e1579b3d861e486af3296e1886b1ecc3b4#diff-354f30a63fb0907d4ad57269548329e3R94) this is probably an okay-ish fix for this issue.
+###### Motivation for this change
+
+The file for cfitsio 3.43 was updated 2 days after #36316 (see below). I can't find a reason for this change, however it renders the current version unbuildable as the source is unavailable.
+
+As FTP links seem to not work, here is the URL showing the modified time of the file:
+ftp://heasarc.gsfc.nasa.gov/software/fitsio/c/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36959
+base-commit: ecbb9027eaa30d9bdae013d820baf5568a14f9a3
