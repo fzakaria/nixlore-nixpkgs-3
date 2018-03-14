@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
-Date: Wed, 14 Mar 2018 18:11:15 +0000
-Message-ID: <36944.c373122138@nixpkgs.nixlore.dev>
-In-Reply-To: <36944@nixpkgs.nixlore.dev>
-References: <36944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
+Date: Wed, 14 Mar 2018 18:12:03 +0000
+Message-ID: <36842.c373122420@nixpkgs.nixlore.dev>
+In-Reply-To: <36842@nixpkgs.nixlore.dev>
+References: <36842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#issuecomment-373122138
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-373122420
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I accidentally cherry-picked to staging before. But I don't think this is a problem, is it?
+>Yes, that sounds sensible; only exporting the necessary parts from the `default.nix` attribute set would be the other half (i.e. use `let … in { oneortwofunctions }`).
+
+Hm. Maybe move the current default.nix to composer.nix, and create default.nix that imports composer and exports only tests?
