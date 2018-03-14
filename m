@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: envForPackages (hs: with hs; [A B]) should contain all dependencies of A and B, but not A, B themselves
-Date: Wed, 07 Mar 2018 11:44:45 +0000
-Message-ID: <23023.closed.1520423085@nixpkgs.nixlore.dev>
-In-Reply-To: <23023@nixpkgs.nixlore.dev>
-References: <23023@nixpkgs.nixlore.dev>
+Subject: Re: .meld-wrapped 3.16.2 cannot store configuration
+Date: Wed, 14 Mar 2018 18:56:56 +0000
+Message-ID: <22626.c373137047@nixpkgs.nixlore.dev>
+In-Reply-To: <22626@nixpkgs.nixlore.dev>
+References: <22626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23023
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22626#issuecomment-373137047
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/NixOS/nixpkgs/issues/11239
