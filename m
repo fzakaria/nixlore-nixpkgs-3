@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
-Date: Wed, 14 Mar 2018 17:31:36 +0000
-Message-ID: <36842.c373108542@nixpkgs.nixlore.dev>
-In-Reply-To: <36842@nixpkgs.nixlore.dev>
-References: <36842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
+Date: Wed, 14 Mar 2018 17:31:51 +0000
+Message-ID: <36944.rc174545828@nixpkgs.nixlore.dev>
+In-Reply-To: <36944.rc174544524@nixpkgs.nixlore.dev>
+References: <36944@nixpkgs.nixlore.dev> <36944.rc174544524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-373108542
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#discussion_r174545828
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit of craziness to illustrate non-locality: if I don't set a font for `xelatex`, the result works with `evince` but not `zathura`; at the same time, a similar minimal test with `pdflatex` produces a PDF that works fine for `zathura`. As I was creating a test, I declared this a problem with the test itself; if it were a regression — I am not sure if it can be reasonably assigned to either Zathura or TeXLive.
+> diff --git a/pkgs/development/python-modules/nevow/default.nix b/pkgs/development/python-modules/nevow/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, isPy3k, twisted }:
+> +
+> +buildPythonPackage rec {
+> +  name = "nevow-${version}";
+
+I dropped that before  but then the package name is capitalized (it's capitalized on pypi). If we do that, it will be called python2.7-Nevow. Do we want that?
