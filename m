@@ -1,31 +1,35 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "Roosembert Palacios" <roosembert.palacios@epfl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] init Limesuite, SoapySDR
-Date: Wed, 14 Mar 2018 20:13:46 +0000
-Message-ID: <37020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add name to maintainers' list
+Date: Wed, 14 Mar 2018 20:13:47 +0000
+Message-ID: <37020.patch.30a8773048bc@nixpkgs.nixlore.dev>
+In-Reply-To: <37020@nixpkgs.nixlore.dev>
+References: <37020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37020/commits/30a8773048bc9d70e1524d00875ac2ceda503692
 X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Roosembert Palacios <roosembert.palacios@epfl.ch>
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37020
-base-commit: 1583cc6449f0d5c05c27963e17a9db38236b9768
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2f4e43556731..ec357d370859 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -111,6 +111,11 @@
+     github = "Profpatsch";
+     name = "Profpatsch";
+   };
++  roosemberth = {
++    email = "roosembert.palacios+nixpkgs@gmail.com";
++    github = "roosemberth";
++    name = "Roosembert (Roosemberth) Palacios";
++  };
+   SShrike = {
+     email = "severen@shrike.me";
+     github = "severen";
