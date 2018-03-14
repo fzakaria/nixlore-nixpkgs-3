@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdwarf: 20170709 -> 20180129
-Date: Wed, 14 Mar 2018 20:45:29 +0000
-Message-ID: <37025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdwarf: 20170709 -> 20180129
+Date: Wed, 14 Mar 2018 20:45:30 +0000
+Message-ID: <37025.patch.4bc0f88bb30c@nixpkgs.nixlore.dev>
+In-Reply-To: <37025@nixpkgs.nixlore.dev>
+References: <37025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37025/commits/4bc0f88bb30cc51f88851fe3af352a39a1546e8a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +16,28 @@ Upstream describes changes:
 
 Fixes libdwarf/dwarfdump vulnerabilities related to detecting corrupt
 DWARF and includes other small improvements
-
-Replaces https://github.com/NixOS/nixpkgs/pull/36606
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libdwarf/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37025
-base-commit: 7c08d10a4335899a9b8098fbe2e017fc76ac6c92
+diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
+index 4bb91878bd35..6057dae4be2e 100644
+--- a/pkgs/development/libraries/libdwarf/default.nix
++++ b/pkgs/development/libraries/libdwarf/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl, libelf }:
+ 
+ let
+-  version = "20170709";
++  version = "20180129";
+   src = fetchurl {
+     url = "http://www.prevanders.net/libdwarf-${version}.tar.gz";
+-    sha512 = "afff6716ef1af5d8aae2b887f36b9a6547fb576770bc6f630b82725ed1e59cbd"
+-           + "387779aa729bbd1a5ae026a25ac76aacf64b038cd898b2419a8676f9aa8c59f1";
++    # Upstream displays this hash broken into three parts:
++    sha512 = "02f8024bb9959c91a1fe322459f7587a589d096595"
++           + "6d643921a173e6f9e0a184db7aef66f0fd2548d669"
++           + "5be7f9ee368f1cc8940cea4ddda01ff99d28bbf1fe58";
+   };
+   meta = {
+     homepage = https://www.prevanders.net/dwarf.html;
