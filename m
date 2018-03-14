@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 14 Mar 2018 12:34:55 +0000
-Message-ID: <30429.c373005165@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 13:35:24 +0000
+Message-ID: <30429.c373022460@nixpkgs.nixlore.dev>
 In-Reply-To: <30429@nixpkgs.nixlore.dev>
 References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-373005165
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-373022460
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.30429&attempt_id=067d15ef-055f-488b-a797-d226e5dd5476)
-
-Attempted: alot, gpgme
-
-Partial log (click to expand)
+I just wanted to check  if I could reenable the tests  from a nix-shell with `export out=toto` but these 2 simple tests still fail https://github.com/pazz/alot/blob/master/tests/helper_test.py#L442
 ```
-patching script interpreter paths in /nix/store/7jsr93skjk0qpnnwdivinrsrql2gmls9-python2.7-alot-0.7
-checking for references to /build in /nix/store/7jsr93skjk0qpnnwdivinrsrql2gmls9-python2.7-alot-0.7...
-shrinking RPATHs of ELF executables and libraries in /nix/store/6zpriyhca33h23y17vszxjsb7llmi96a-python2.7-alot-0.7-man
-gzipping man pages under /nix/store/6zpriyhca33h23y17vszxjsb7llmi96a-python2.7-alot-0.7-man/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/6zpriyhca33h23y17vszxjsb7llmi96a-python2.7-alot-0.7-man
-checking for references to /build in /nix/store/6zpriyhca33h23y17vszxjsb7llmi96a-python2.7-alot-0.7-man...
-wrapping `/nix/store/7jsr93skjk0qpnnwdivinrsrql2gmls9-python2.7-alot-0.7/bin/.alot-wrapped'...
-/nix/store/7jsr93skjk0qpnnwdivinrsrql2gmls9-python2.7-alot-0.7
-/nix/store/d909mg95hlgqb8hxqhsxmr2j0434x45r-gpgme-1.10.0
+test_simple_address_with_real_name (tests.completion_test.AbooksCompleterTest) ... ok
+test_dont_choke_on_special_regex_characters (tests.completion_test.StringlistCompleterTest) ... ok
+
+======================================================================
+ERROR: test_env_doesnt_pollute (tests.helper_test.TestCallCmdAsync)
+test_env_doesnt_pollute
+----------------------------------------------------------------------
+ProcessTerminated: A process has ended with a probable error condition: process ended with exit code 1.
+
+======================================================================
+ERROR: test_env_set (tests.helper_test.TestCallCmdAsync)
+test_env_set
+----------------------------------------------------------------------
+ProcessTerminated: A process has ended with a probable error condition: process ended with exit code 1.
+
+----------------------------------------------------------------------
+Ran 340 tests in 6.602s
+
+FAILED (errors=2, expected failures=2)
+Test failed: <unittest.runner.TextTestResult run=340 errors=2 failures=0>
+error: Test failed: <unittest.runner.TextTestResult run=340 errors=2 failures=0>
+
+nix-shell -A python27Packages.alot ~/nixpkgs  10,03s user 1,82s system 43% cpu 27,462 total
 ```
