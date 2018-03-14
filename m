@@ -1,34 +1,38 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freenect: 0.5.5 -> 0.5.7, Enable Darwin
-Date: Wed, 14 Mar 2018 22:13:39 +0000
-Message-ID: <37033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freenect: 0.5.5 -> 0.5.7
+Date: Wed, 14 Mar 2018 22:13:40 +0000
+Message-ID: <37033.patch.0175bf648af3@nixpkgs.nixlore.dev>
+In-Reply-To: <37033@nixpkgs.nixlore.dev>
+References: <37033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37033/commits/0175bf648af397675472cf7be9478b22457cc685
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump which fixes issues with device scanning.
-
-Also enabled support for Darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/freenect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37033
-base-commit: 84b0016a3a4bd6d0e41022c65911dd6526bba48a
+diff --git a/pkgs/development/libraries/freenect/default.nix b/pkgs/development/libraries/freenect/default.nix
+index d6767a4cbd3b..07a40bcecf2c 100644
+--- a/pkgs/development/libraries/freenect/default.nix
++++ b/pkgs/development/libraries/freenect/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "freenect-${version}";
+-  version = "0.5.5";
++  version = "0.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenKinect";
+     repo = "libfreenect";
+     rev = "v${version}";
+-    sha256 = "0qmbagfkxjgbwd2ajn7i5lkic9gx5y02bsnmqm7cjay99zfw9ifx";
++    sha256 = "0vnc7z2avckh4mccqq6alsd2z7xvsh3kaslc5b0gnfxw0j269gl6";
+   };
+ 
+   buildInputs = [ libusb freeglut libGLU_combined libXi libXmu ];
