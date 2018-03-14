@@ -1,24 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Wed, 14 Mar 2018 02:36:23 +0000
-Message-ID: <36893.c372885235@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
+Date: Wed, 14 Mar 2018 02:41:00 +0000
+Message-ID: <36881.c372885962@nixpkgs.nixlore.dev>
+In-Reply-To: <36881@nixpkgs.nixlore.dev>
+References: <36881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-372885235
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-372885962
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gets `glib-networking` building (though will probably fail on darwin): https://github.com/hedning/nixpkgs/commit/086f460d4a93a3b5a417ea98eedbb54d8cbc1993 
+Sound servers are better for applications than directly consuming APIs of the underlying platform. It allows much more flexibility in sound output. I think we should embrace PulseAudio, allow Jack for professional real-time sound I/O, and deprecate direct use of ALSA.
 
-Three problems I encountered:
-1. meson will try to look for certificates at build time
-2. ninja will try to install `libgiognutls.so` to `/nix/store/*glib-*/lib/gio/modules/`
-3. `--without-ca-certificates` doesn't exist anymore
+Additionally, with an audio server, say PulseAudio, it is feasible to write a client in a scripting language and use it without any native code or even platform dependency (PulseAudio also runs on macOS, FreeBSD, OpenBSD, and Windows). This is a step in the right direction towards truly portable interactive applications.
 
-I worked around 1. and 2. with patches that hardcode the certificate path and install `libgiognutls.so` to `$out/lib/gio/modules`. This makes the build successful, though not sure if it's actually correct. Added `p11_kit` as I didn't get it building without it.
-
-Not sure how to replicate `--without-ca-certificates` on darwin, unsetting `ca_certificates_path` might work though.
+OpenBSD also ships a sound server turned on by default, called `sndiod`.
