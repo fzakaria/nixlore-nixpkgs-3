@@ -1,34 +1,34 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] libiconvOrNull: deprecate
-Date: Wed, 14 Mar 2018 19:24:28 +0000
-Message-ID: <37012.patch.223a77c31161@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] gettext: add -lintl to setup-hook
+Date: Wed, 14 Mar 2018 19:24:29 +0000
+Message-ID: <37012.patch.90c132c7f105@nixpkgs.nixlore.dev>
 In-Reply-To: <37012@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/223a77c311610b92f25dccd5d621498ed4a39213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/90c132c7f1052703e236b6a6c46602e207f09e47
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gettext/gettext-setup-hook.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa20bbaf47de..e3ad45d15f80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9990,7 +9990,10 @@ with pkgs;
-   };
+diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+index 5932ef6a44f9..bdd34f453942 100644
+--- a/pkgs/development/libraries/gettext/gettext-setup-hook.sh
++++ b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+@@ -5,3 +5,11 @@ gettextDataDirsHook() {
+ }
  
-   # On non-GNU systems we need GNU Gettext for libintl.
--  libintlOrEmpty = stdenv.lib.optional (!stdenv.isLinux || hostPlatform.libc != "glibc") gettext;
-+  libintl = if hostPlatform.libc != "glibc" then gettext else null;
+ addEnvHooks "$hostOffset" gettextDataDirsHook
 +
-+  # deprecated: provided for compatability
-+  libintlOrEmpty = [ libintl ];
- 
-   libid3tag = callPackage ../development/libraries/libid3tag {
-     gperf = gperf_3_0;
++# libintl must be listed in load flags on non-Glibc
++# it doesn't hurt to have it in Glibc either though
++gettextLdflags() {
++    export NIX_LDFLAGS="$NIX_LDFLAGS -lintl"
++}
++
++addEnvHooks "$hostOffset" gettextLdflags
