@@ -1,43 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdwarf: 20170709 -> 20180129
-Date: Wed, 14 Mar 2018 20:45:30 +0000
-Message-ID: <37025.patch.4bc0f88bb30c@nixpkgs.nixlore.dev>
-In-Reply-To: <37025@nixpkgs.nixlore.dev>
-References: <37025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten{,fastcomp}: -> 1.37.36
+Date: Wed, 14 Mar 2018 20:53:57 +0000
+Message-ID: <37022.c373171092@nixpkgs.nixlore.dev>
+In-Reply-To: <37022@nixpkgs.nixlore.dev>
+References: <37022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37025/commits/4bc0f88bb30cc51f88851fe3af352a39a1546e8a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37022#issuecomment-373171092
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream describes changes:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37022&attempt_id=f3527801-9cc4-44db-a880-5ea05e2b280c)
 
-Fixes libdwarf/dwarfdump vulnerabilities related to detecting corrupt
-DWARF and includes other small improvements
----
- pkgs/development/libraries/libdwarf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Attempted: emscripten
 
-diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
-index 4bb91878bd35..6057dae4be2e 100644
---- a/pkgs/development/libraries/libdwarf/default.nix
-+++ b/pkgs/development/libraries/libdwarf/default.nix
-@@ -1,11 +1,13 @@
- { stdenv, fetchurl, libelf }:
- 
- let
--  version = "20170709";
-+  version = "20180129";
-   src = fetchurl {
-     url = "http://www.prevanders.net/libdwarf-${version}.tar.gz";
--    sha512 = "afff6716ef1af5d8aae2b887f36b9a6547fb576770bc6f630b82725ed1e59cbd"
--           + "387779aa729bbd1a5ae026a25ac76aacf64b038cd898b2419a8676f9aa8c59f1";
-+    # Upstream displays this hash broken into three parts:
-+    sha512 = "02f8024bb9959c91a1fe322459f7587a589d096595"
-+           + "6d643921a173e6f9e0a184db7aef66f0fd2548d669"
-+           + "5be7f9ee368f1cc8940cea4ddda01ff99d28bbf1fe58";
-   };
-   meta = {
-     homepage = https://www.prevanders.net/dwarf.html;
+Partial log (click to expand)
+```
+[ 91%] Building CXX object tools/clang/lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/CallAndMessageChecker.cpp.o
+[ 91%] Building CXX object tools/clang/lib/StaticAnalyzer/Core/CMakeFiles/clangStaticAnalyzerCore.dir/CheckerRegistry.cpp.o
+[ 91%] Building CXX object tools/clang/lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/CastSizeChecker.cpp.o
+[ 91%] Building CXX object tools/clang/lib/StaticAnalyzer/Core/CMakeFiles/clangStaticAnalyzerCore.dir/CommonBugCategories.cpp.o
+[ 91%] Building CXX object tools/clang/lib/StaticAnalyzer/Core/CMakeFiles/clangStaticAnalyzerCore.dir/ConstraintManager.cpp.o
+building of '/nix/store/ggwhagayw06fjki531a1rs54p1vqrw69-emscripten-fastcomp-1.37.36.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/9msvfzci9qjf38p93z55l3dfv7pixf1z-emscripten-fastcomp-wrapper-1.37.36.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6lpqbnd3qjvr1b3gkz7aj80528z1gsy8-emscriptenfastcomp.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/j9x65llyhkric2lm4c0bc58gw3b0sn3m-emscripten-1.37.36.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/j9x65llyhkric2lm4c0bc58gw3b0sn3m-emscripten-1.37.36.drv' failed
+```
