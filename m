@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Wed, 14 Mar 2018 22:05:08 +0000
-Message-ID: <37012.c373190562@nixpkgs.nixlore.dev>
-In-Reply-To: <37012@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Wed, 14 Mar 2018 22:05:09 +0000
+Message-ID: <36927.rc174624498@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc174622627@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc174622627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373190562
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174624498
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is great, very much approve :1:.
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,488 @@
+> [...]
+> +      { name, config, ... }: {
+> +        options = {
+> +
+> +          paths = mkOption {
+> +            type = with types; either path (nonEmptyListOf path);
+> +            description = "Paths to back up.";
+> +            example = "/home/user";
+> +            apply = x: if isList x then x else [ x ];
+
+It's fine. I'm just talking out loud :-)
