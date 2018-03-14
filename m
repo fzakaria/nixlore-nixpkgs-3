@@ -1,15 +1,21 @@
-From: "hschaeidt" <hschaeidt@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: fix build on darwin
-Date: Wed, 14 Mar 2018 19:51:10 +0000
-Message-ID: <36992.c373152778@nixpkgs.nixlore.dev>
-In-Reply-To: <36992@nixpkgs.nixlore.dev>
-References: <36992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.03.10 -> 2018.03.14
+Date: Wed, 14 Mar 2018 19:51:53 +0000
+Message-ID: <37003.rc174589860@nixpkgs.nixlore.dev>
+In-Reply-To: <37003.rc174575724@nixpkgs.nixlore.dev>
+References: <37003@nixpkgs.nixlore.dev> <37003.rc174575724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36992#issuecomment-373152778
-X-GitHub-Login: hschaeidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37003#discussion_r174589860
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, that's because the package from #36988 is a direct dependency for profanity. not sure if we need 2 pull requests or if both can be merged with this one?
+> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+> @@ -16,11 +16,11 @@ with stdenv.lib;
+>  buildPythonApplication rec {
+>  
+>    name = "youtube-dl-${version}";
+
+ @dotlambda What do you mean?
