@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "chisui" <chisui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-release: 0.6.2 -> 0.7.2
-Date: Wed, 14 Mar 2018 19:50:33 +0000
-Message-ID: <36543.closed.1521057033@nixpkgs.nixlore.dev>
-In-Reply-To: <36543@nixpkgs.nixlore.dev>
-References: <36543@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc841.either fails to build
+Date: Wed, 14 Mar 2018 19:54:05 +0000
+Message-ID: <36374.c373153637@nixpkgs.nixlore.dev>
+In-Reply-To: <36374@nixpkgs.nixlore.dev>
+References: <36374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36543
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36374#issuecomment-373153637
+X-GitHub-Login: chisui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+On. `Linux 4.14.24, NixOS, 18.03pre130932.cc4677c36ee (Impala)` it still doen't build.
