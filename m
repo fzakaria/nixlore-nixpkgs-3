@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flashplayer: download link broken (404)
-Date: Wed, 14 Mar 2018 21:50:08 +0000
-Message-ID: <36945.c373186614@nixpkgs.nixlore.dev>
-In-Reply-To: <36945@nixpkgs.nixlore.dev>
-References: <36945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Wed, 14 Mar 2018 21:50:54 +0000
+Message-ID: <36927.rc174621309@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36945#issuecomment-373186614
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174621309
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported update to 17.09 in 7ca656d8930864518e48fcc6c5c35560af0c42d5 and to 18.03 in 37b31ea04fef1ad1ef63b4e62b7ae23c96431702 .  Should be in next channel update!
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,488 @@
+> [...]
+> +        chown ${cfg.user}:${cfg.group} ${escapeShellArg cfg.path}
+> +      '';
+> +      serviceConfig = {
+> +        # The service's only task is to ensure that the specified path exists
+> +        Type = "oneshot";
+> +      };
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "multi-user.service" ];
+
+Is this "after" needed? (I don't see this pattern anywhere in nixpkgs.)
