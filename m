@@ -1,31 +1,28 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] perl-packages: undo typo
-Date: Wed, 14 Mar 2018 19:24:42 +0000
-Message-ID: <37012.patch.4f3c212696d5@nixpkgs.nixlore.dev>
-In-Reply-To: <37012@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev>
+Subject: grub: terminal_output console
+Date: Wed, 14 Mar 2018 19:26:15 +0000
+Message-ID: <37013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/4f3c212696d5b54c0df376a3cd2f16e7791aecd8
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37013
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+I'm trying to set up serial console, and for that I need to change "terminal_output gfxterm" to "terminal_output console"  in grub conf. But it seems to be hardcoded in nixos/modules/system/boot/loader/grub/install-grub.pl  and if I replace it in Perl file, my change will be overwritten during update. Is there any good way to change that permanently on my server?
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 50f0d0a57cce..4349b22dea7b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3877,7 +3877,7 @@ let self = _self // overrides; _self = with self; {
-       \$(BASEEXT)\$(OBJ_EXT): \$(BASEEXT).xsi
- 
-       \$(BASEEXT).xsi: \$(DBI_DRIVER_XST) $autodir/Driver_xst.h
--       \$(PERL) -p -e "s/~DRIVER~/\$(BASEEXT)/g" \$(DBI_DRIVER_XST) > \$(BASEEXT).xsif
-+      	\$(PERL) -p -e "s/~DRIVER~/\$(BASEEXT)/g" \$(DBI_DRIVER_XST) > \$(BASEEXT).xsi
- 
-       # ---
-       ';
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.7, NixOS, 18.03pre130932.cc4677c36ee (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0pre5968_a6c0b773`
+ - channels(lf): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37013
