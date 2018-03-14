@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm6: Build with support for the experimental WASM backend
-Date: Wed, 14 Mar 2018 21:25:36 +0000
-Message-ID: <37023.c373180150@nixpkgs.nixlore.dev>
-In-Reply-To: <37023@nixpkgs.nixlore.dev>
-References: <37023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 5.14.7 -> 5.14.9
+Date: Wed, 14 Mar 2018 21:26:11 +0000
+Message-ID: <37021.c373180310@nixpkgs.nixlore.dev>
+In-Reply-To: <37021@nixpkgs.nixlore.dev>
+References: <37021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37023#issuecomment-373180150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37021#issuecomment-373180310
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37023&attempt_id=0cf777d3-2421-480a-9dba-5873040304d9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37021&attempt_id=93795cf6-eecd-44d5-9857-f66d6f2f95af)
 
-Attempted: llvm_6
+Attempted: insomnia
 
 Partial log (click to expand)
 ```
-[ 94%] Building CXX object unittests/Linker/CMakeFiles/LinkerTests.dir/LinkModulesTest.cpp.o
-[ 94%] Building CXX object unittests/ExecutionEngine/Orc/CMakeFiles/OrcJITTests.dir/RemoteObjectLayerTest.cpp.o
-[ 94%] Building CXX object unittests/ExecutionEngine/Orc/CMakeFiles/OrcJITTests.dir/RPCUtilsTest.cpp.o
-[ 94%] Building CXX object unittests/IR/CMakeFiles/IRTests.dir/CFGBuilder.cpp.o
-[ 94%] Linking CXX executable LinkerTests
-[ 94%] Built target LinkerTests
-[ 94%] Building CXX object unittests/IR/CMakeFiles/IRTests.dir/ConstantRangeTest.cpp.o
-[ 94%] Building CXX object unittests/IR/CMakeFiles/IRTests.dir/ConstantsTest.cpp.o
-building of ‘/nix/store/vxxss5p0i358rvjwkr1snaa2y28rfash-llvm-6.0.0.drv’ timed out after 1800 seconds
-error: build of ‘/nix/store/vxxss5p0i358rvjwkr1snaa2y28rfash-llvm-6.0.0.drv’ failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9
+shrinking /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9/share/insomnia/insomnia
+shrinking /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9/lib/libffmpeg.so
+shrinking /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9/lib/libnode.so
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9/lib  /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9/bin 
+patching script interpreter paths in /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9
+checking for references to /tmp/nix-build-insomnia-5.14.9.drv-0 in /nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9...
+/nix/store/5pw045b91pq83nph1x95pqqfd3fbjpi1-insomnia-5.14.9
 ```
