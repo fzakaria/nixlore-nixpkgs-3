@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
-Date: Wed, 14 Mar 2018 18:12:03 +0000
-Message-ID: <36842.c373122420@nixpkgs.nixlore.dev>
-In-Reply-To: <36842@nixpkgs.nixlore.dev>
-References: <36842@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak_client is broken in master
+Date: Wed, 14 Mar 2018 18:12:41 +0000
+Message-ID: <36793.c373122654@nixpkgs.nixlore.dev>
+In-Reply-To: <36793@nixpkgs.nixlore.dev>
+References: <36793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-373122420
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373122654
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Yes, that sounds sensible; only exporting the necessary parts from the `default.nix` attribute set would be the other half (i.e. use `let … in { oneortwofunctions }`).
+http://lpaste.net/7481055881069592576 (crash trace)
 
-Hm. Maybe move the current default.nix to composer.nix, and create default.nix that imports composer and exports only tests?
+Any other idea about what to try?
