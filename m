@@ -1,19 +1,47 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "krey" <krey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
-Date: Wed, 14 Mar 2018 16:02:13 +0000
-Message-ID: <36944.c373075901@nixpkgs.nixlore.dev>
-In-Reply-To: <36944@nixpkgs.nixlore.dev>
-References: <36944@nixpkgs.nixlore.dev>
+Subject: spotify: can't install
+Date: Wed, 14 Mar 2018 16:07:09 +0000
+Message-ID: <36991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#issuecomment-373075901
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36991
+X-GitHub-Login: krey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [this hydra log](https://nix-cache.s3.amazonaws.com/log/hxl8shhlrxiypw3hxkgzlx5ghg5acy0v-python2.7-nevow-0.14.2.drv). The error occurs in setting up some javascript-related test case.
+## Issue description
 
-Strangely though, nevow wasn't changed since 17.09, and the same expression [builds in 17.09](https://nix-cache.s3.amazonaws.com/log/gwx8h4323fk19hagwjmvlzswqn9pmk2m-python2.7-nevow-0.14.2.drv) without running any tests. So the broken test case may have been there for much longer.
+```
+error: cannot download spotify-client_1.0.69.336.g7edcc575-39_amd64.deb from any mirror
+builder for ‘/nix/store/vzplq6hkqlp4sq6kwa5dls1skpalqsy3-spotify-client_1.0.69.336.g7edcc575-39_amd64.deb.drv’ failed with exit code 1
+```
 
-No idea what change triggered the tests to be run now. That's why I propose to disable them.
+Commit that seems have to broken things:
+https://github.com/NixOS/nixpkgs/commit/b7569bfb386607d41305c9b497a2d4063e921e5e
+
+The 1.0.69 deb was removed from https://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+
+@globin 
+
+### Steps to reproduce
+
+```
+nix-env -i spotify
+```
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.78, NixOS, 17.09.3159.c665fcca9e7 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3159.c665fcca9e7, nixos-unstable-18.03pre130932.cc4677c36ee"`
+ - channels(krey): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36991
