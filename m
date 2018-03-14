@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fricas: 1.3.2 -> 1.3.3
-Date: Wed, 14 Mar 2018 15:21:35 +0000
-Message-ID: <36986.c373060291@nixpkgs.nixlore.dev>
-In-Reply-To: <36986@nixpkgs.nixlore.dev>
-References: <36986@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
+Date: Wed, 14 Mar 2018 15:22:47 +0000
+Message-ID: <36893.c373060711@nixpkgs.nixlore.dev>
+In-Reply-To: <36893@nixpkgs.nixlore.dev>
+References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36986#issuecomment-373060291
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373060711
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: fricas
-
-No log is available.
+:+1: for using gnutls's notion of system trust store.  That way the behavior should get more unified, and we can more easily patch it nixpkgs-wide (just in the few common crypto-libs).
