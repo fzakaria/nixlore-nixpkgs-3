@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Wed, 14 Mar 2018 23:43:52 +0000
-Message-ID: <37012.c373211667@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 23:45:18 +0000
+Message-ID: <37012.c373211958@nixpkgs.nixlore.dev>
 In-Reply-To: <37012@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373211667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373211958
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=244ebe57-7e33-4035-8157-105db9b0d8f8)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=d11284af-9d00-4e2e-a427-157e32e71d70)
 
 Attempted: gettext, libiconv
 
