@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: teamspeak_client is broken in master
-Date: Wed, 14 Mar 2018 18:39:57 +0000
-Message-ID: <36793.c373131686@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 18:40:38 +0000
+Message-ID: <36793.c373131915@nixpkgs.nixlore.dev>
 In-Reply-To: <36793@nixpkgs.nixlore.dev>
 References: <36793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373131686
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373131915
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it breaks on Qt 5.10 here, but works with 5.6.  Hmm.
+WHAT? Works on 56? Really?
