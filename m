@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanficfare: 2.22.0 -> 2.23.0
-Date: Wed, 14 Mar 2018 10:15:22 +0000
-Message-ID: <36977.c372970239@nixpkgs.nixlore.dev>
-In-Reply-To: <36977@nixpkgs.nixlore.dev>
-References: <36977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atk: 2.26.1 -> 2.28.1
+Date: Wed, 14 Mar 2018 10:19:22 +0000
+Message-ID: <36960.merged.1521022762@nixpkgs.nixlore.dev>
+In-Reply-To: <36960@nixpkgs.nixlore.dev>
+References: <36960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36977#issuecomment-372970239
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36960
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: fanficfare
-
-No log is available.
+Merged into staging as 72bdf3bfe06cf4b93637a1e45af56572828883d3.
