@@ -1,15 +1,37 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
-Date: Wed, 14 Mar 2018 15:33:44 +0000
-Message-ID: <36881.c373064800@nixpkgs.nixlore.dev>
-In-Reply-To: <36881@nixpkgs.nixlore.dev>
-References: <36881@nixpkgs.nixlore.dev>
+Subject: Question: Why doesn't overrideAttrs preserve passthru?
+Date: Wed, 14 Mar 2018 15:35:40 +0000
+Message-ID: <36987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-373064800
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36987
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Path renamer might be more risky than reference detection: the reference detection needs to find at least one instance of all the copies of a string, path renamer needs to catch them all…
+I bet there's a good reason, but I can't figure it out.
+
+This will fail as a NixOS kernel, because there are assertions in place in the module system that look for certain features in `passthru`:
+
+```
+self: super: {
+  linux = super.linux.overrideAttrs (oldAttrs: {
+    # actual overrides
+  });
+}
+```
+
+Of course, we can always plumb it by hand...
+
+```
+self: super: {
+  linux = let old = super.linux; in old.overrideAttrs (oldAttrs: {
+    passthru = old.passthru;
+    # actual overrides
+  });
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36987
