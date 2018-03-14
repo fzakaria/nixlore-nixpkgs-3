@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.3.3 -> 3.3.4
-Date: Wed, 14 Mar 2018 06:29:55 +0000
-Message-ID: <36958.c372918462@nixpkgs.nixlore.dev>
-In-Reply-To: <36958@nixpkgs.nixlore.dev>
-References: <36958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.5.21 -> 2.5.23
+Date: Wed, 14 Mar 2018 06:33:17 +0000
+Message-ID: <36926.merged.1521009197@nixpkgs.nixlore.dev>
+In-Reply-To: <36926@nixpkgs.nixlore.dev>
+References: <36926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36958#issuecomment-372918462
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36926
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: arangodb
-
-No log is available.
+Merged into master as 3887b6bf3a5fae6cba6ef8ad91b604df02bab097.
