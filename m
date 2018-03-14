@@ -1,56 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] all-packages: remove legacy darwin.libiconv override
-Date: Wed, 14 Mar 2018 19:24:35 +0000
-Message-ID: <37012.patch.63b41e2be7c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] libiconv: fix bad setup-hook
+Date: Wed, 14 Mar 2018 19:24:36 +0000
+Message-ID: <37012.patch.c295e7a7f53e@nixpkgs.nixlore.dev>
 In-Reply-To: <37012@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/63b41e2be7c50605ba055143b5991436af31b764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/c295e7a7f53e336c3654618b836404ba2bfb733b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/development/libraries/libiconv/setup-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e3ad45d15f80..4c59ab88c618 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8898,12 +8898,10 @@ with pkgs;
-   icon-lang = callPackage ../development/interpreters/icon-lang { };
+diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
+index d8e1b4597a06..80843e19809b 100644
+--- a/pkgs/development/libraries/libiconv/setup-hook.sh
++++ b/pkgs/development/libraries/libiconv/setup-hook.sh
+@@ -1,7 +1,7 @@
+-# libintl must be listed in load flags on non-Glibc
++# libiconv must be listed in load flags on non-Glibc
+ # it doesn't hurt to have it in Glibc either though
+ iconvLdflags() {
+-    export NIX_LDFLAGS="$NIX_LDFLAGS -iconv"
++    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
+ }
  
-   libgit2 = callPackage ../development/libraries/git2 {
--    inherit (darwin) libiconv;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-   libgit2_0_25 = callPackage ../development/libraries/git2/0.25.nix {
--    inherit (darwin) libiconv;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-@@ -9908,9 +9906,6 @@ with pkgs;
-   };
- 
-   libnatspec = callPackage ../development/libraries/libnatspec (
--    stdenv.lib.optionalAttrs stdenv.isDarwin {
--      inherit (darwin) libiconv;
--    }
-   );
- 
-   libndp = callPackage ../development/libraries/libndp { };
-@@ -11702,9 +11697,7 @@ with pkgs;
-     stdenv = overrideCC stdenv gcc6; # upstream code incompatible with gcc7
-   };
- 
--  wavpack = callPackage ../development/libraries/wavpack {
--    inherit (darwin) libiconv;
--  };
-+  wavpack = callPackage ../development/libraries/wavpack { };
- 
-   wayland = callPackage ../development/libraries/wayland {
-     graphviz = graphviz-nox;
+ addEnvHooks "$hostOffset" iconvLdflags
