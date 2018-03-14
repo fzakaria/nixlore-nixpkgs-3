@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installed nodePackage has a dependency issue
-Date: Wed, 14 Mar 2018 13:36:29 +0000
-Message-ID: <36981.c373022779@nixpkgs.nixlore.dev>
-In-Reply-To: <36981@nixpkgs.nixlore.dev>
-References: <36981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
+Date: Wed, 14 Mar 2018 13:42:32 +0000
+Message-ID: <36948.c373024636@nixpkgs.nixlore.dev>
+In-Reply-To: <36948@nixpkgs.nixlore.dev>
+References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36981#issuecomment-373022779
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-373024636
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @svanderburg that sounds like the issue I mentioned on IRC
+Yeah we need to get change GCC at some point so the compiler itself and runtime libraries are built separately. That will make the one problem caused by this go away!
