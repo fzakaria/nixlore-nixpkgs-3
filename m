@@ -1,27 +1,23 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Spacy
-Date: Wed, 14 Mar 2018 19:21:17 +0000
-Message-ID: <36899.rc174581912@nixpkgs.nixlore.dev>
-In-Reply-To: <36899.rc174562699@nixpkgs.nixlore.dev>
-References: <36899@nixpkgs.nixlore.dev> <36899.rc174562699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
+Date: Wed, 14 Mar 2018 19:22:19 +0000
+Message-ID: <36902.rc174582164@nixpkgs.nixlore.dev>
+In-Reply-To: <36902.rc174074573@nixpkgs.nixlore.dev>
+References: <36902@nixpkgs.nixlore.dev> <36902.rc174074573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36899#discussion_r174581912
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r174582164
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +   msgpack-python
-> +   numpy
-> +  ];
-> +
-> +  doCheck = true;
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
+>      wrapPythonPrograms
+>    '';
+>  
+> -  enableParallelBuilding = true;
+> +  enableParallelBuilding = false;
 
-Why not? There are tests, they work an they take less than 10ms to run?
+There were files missing in the installation before I set it to `false`.
