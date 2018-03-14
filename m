@@ -1,19 +1,28 @@
-From: "mattywillo" <mattywillo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update unity3d to 2017.3.0
-Date: Tue, 13 Mar 2018 07:20:49 +0000
-Message-ID: <34399.c372570023@nixpkgs.nixlore.dev>
-In-Reply-To: <34399@nixpkgs.nixlore.dev>
-References: <34399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doitlive: init at 3.0.3
+Date: Wed, 14 Mar 2018 12:27:21 +0000
+Message-ID: <34361.rc174441621@nixpkgs.nixlore.dev>
+In-Reply-To: <34361.rc164323793@nixpkgs.nixlore.dev>
+References: <34361@nixpkgs.nixlore.dev> <34361.rc164323793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34399#issuecomment-372570023
-X-GitHub-Login: mattywillo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34361#discussion_r174441621
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The installation procedure for Unity3d > 2017.3.0 has changed, you now need to run a small binary they provide, which downloads the actual files.
+> diff --git a/pkgs/development/python-modules/doitlive/default.nix b/pkgs/development/python-modules/doitlive/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "19i16ca835rb3gal1sxyvpyilj9a80n6nikf0smlzmxck38x86fj";
+> +  };
+> +
+> +  propagatedBuildInputs = [ click ];
+> +
+> +  checkInputs = [ ipython ];
 
-Taking a look at the 2018.1.0b8 version, the downloader seems to fetch an [ini](http://beta.unity3d.com/download/ee2fb9f9da52/unity-2018.1.0b8-linux.ini) that contains a list of components with urls that are publicly accessible. 
-
-Not sure what the best way to package the new versions is, as it seems like we either need to download the components individually and put them together on our end, or patch and run the installer which I'm not sure if thats compatible with nix packaging?
+Okay, let's keep the tests disabled. Please add a comment that there were too many failures or something like that.
+However, tests are nice to have for automatic updates.
