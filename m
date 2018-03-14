@@ -1,15 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 2.0.0.5085 -> 2.0.0.5153
-Date: Wed, 14 Mar 2018 19:59:12 +0000
-Message-ID: <36693.merged.1521057552@nixpkgs.nixlore.dev>
-In-Reply-To: <36693@nixpkgs.nixlore.dev>
-References: <36693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.03.10 -> 2018.03.14
+Date: Wed, 14 Mar 2018 19:59:49 +0000
+Message-ID: <37003.rc174591990@nixpkgs.nixlore.dev>
+In-Reply-To: <37003.rc174575724@nixpkgs.nixlore.dev>
+References: <37003@nixpkgs.nixlore.dev> <37003.rc174575724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36693
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37003#discussion_r174591990
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c35fe9c0ab081d4a48cabc469dd309b8fefa7f8.
+> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+> @@ -16,11 +16,11 @@ with stdenv.lib;
+>  buildPythonApplication rec {
+>  
+>    name = "youtube-dl-${version}";
+
+That's because `${name}` is used in the url. You'll have to replace it by `${pname}-${version}`.
