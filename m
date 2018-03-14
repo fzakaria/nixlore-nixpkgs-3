@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: Fix build
-Date: Wed, 14 Mar 2018 17:07:21 +0000
-Message-ID: <36806.c373100096@nixpkgs.nixlore.dev>
-In-Reply-To: <36806@nixpkgs.nixlore.dev>
-References: <36806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
+Date: Wed, 14 Mar 2018 17:09:03 +0000
+Message-ID: <36948.c373100670@nixpkgs.nixlore.dev>
+In-Reply-To: <36948@nixpkgs.nixlore.dev>
+References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36806#issuecomment-373100096
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-373100670
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau Please be quick with the follow-up PR as this is hindering me from updating Home Assistant! (Some issue where a script of mine finds two versions of `distro` and doesn't know which one to choose)
+Plus 18.03's tested job already succeeded so as I understand it this shouldn't block channel updates (I can't see the channel being created yet but I suppose that's a different issue).
