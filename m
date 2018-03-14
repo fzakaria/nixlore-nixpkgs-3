@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.diff_cover: fix build
-Date: Wed, 14 Mar 2018 18:39:56 +0000
-Message-ID: <36934.c373131676@nixpkgs.nixlore.dev>
-In-Reply-To: <36934@nixpkgs.nixlore.dev>
-References: <36934@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak_client is broken in master
+Date: Wed, 14 Mar 2018 18:39:57 +0000
+Message-ID: <36793.c373131686@nixpkgs.nixlore.dev>
+In-Reply-To: <36793@nixpkgs.nixlore.dev>
+References: <36793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36934#issuecomment-373131676
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373131686
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think someday this might be changed for all Python packages, but until it is I'd keep it as is.
+Well it breaks on Qt 5.10 here, but works with 5.6.  Hmm.
