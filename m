@@ -1,29 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm6: Build with support for the experimental WASM backend
-Date: Wed, 14 Mar 2018 20:36:38 +0000
-Message-ID: <37023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm6: Build with support for the experimental WASM backend
+Date: Wed, 14 Mar 2018 20:36:39 +0000
+Message-ID: <37023.patch.f911edaf43e0@nixpkgs.nixlore.dev>
+In-Reply-To: <37023@nixpkgs.nixlore.dev>
+References: <37023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37023/commits/f911edaf43e08495ef983b4a4eea57a28774fc7e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So folks can try building things with it :).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/6/llvm.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37023
-base-commit: c461c00201e9727ad0ce403bdf6245a9f94b6236
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 4f7a2835cc93..256b9120c826 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -16,6 +16,7 @@
+ , debugVersion ? false
+ , enableManpages ? false
+ , enableSharedLibraries ? true
++, enableWasm ? true
+ , darwin
+ }:
+ 
+@@ -115,7 +116,9 @@ in stdenv.mkDerivation (rec {
+ 
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+-  ];
++  ] ++ stdenv.lib.optional enableWasm
++   "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
++  ;
+ 
+   postBuild = ''
+     rm -fR $out
