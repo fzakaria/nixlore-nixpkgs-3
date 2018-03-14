@@ -1,39 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage does not apply patches
-Date: Wed, 14 Mar 2018 02:41:23 +0000
-Message-ID: <36952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
+Date: Wed, 14 Mar 2018 02:56:54 +0000
+Message-ID: <36881.c372888403@nixpkgs.nixlore.dev>
+In-Reply-To: <36881@nixpkgs.nixlore.dev>
+References: <36881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36952
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-372888403
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@yegortimoshenko Sound daemons and "directly consuming APIs of the underlying platform" are completely separate issues. The first is a process, the second is an API.
 
-I developed a overlay for my imag project. imag does not (yet) ship a `Cargo.lock` in its project repository, so I created a `Cargo.lock` and provided it as patch next to the overlay, with the intention to apply this patch to the repository before building it.
+In your own example, you won't be able to implement PA client in pure Python or LISP because PA is very far from being anything like 9P (of Plan9) or OSS, you'd need at least some FFI library for it (because just look at the actual PA API). And, I argue, `libpulse` is the worst possible such library. Literally anything else (be it `libao` or `openal`) is better (smaller, saner API, better code quality). They also work on anything, including Windows. And don't need a sound daemon for it.
 
-Unfortunately does `buildRustPackage` not apply this patch and thus the overlay does not work:
-
-```
-ERROR: The Cargo.lock file doesn't exist
-
-Cargo.lock is needed to make sure that cargoSha256 doesn't change
-when the registry is updated.
-```
-
-Can we please change `buildRustPackage` so that it applies the patches right after fetching the repository?
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.24, NixOS, 18.03pre130932.cc4677c36ee (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03pre130932.cc4677c36ee"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36952
+OpenBSD ships with `sndiod` because they don't have a library that can do `dmix`. (Also, I would think, because they have a different security model for `sndio` as compared to `/dev/dsp` of ALSA). In Linux terms `sndiod` is, basically, `jackd` (v1, not v2). Even the list of features is pretty much the same.
