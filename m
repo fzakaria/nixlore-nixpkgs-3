@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igv: 2.4.8 -> 2.4.9
-Date: Wed, 14 Mar 2018 19:24:23 +0000
-Message-ID: <37009.c373145079@nixpkgs.nixlore.dev>
-In-Reply-To: <37009@nixpkgs.nixlore.dev>
-References: <37009@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] Make "localizations" sane again
+Date: Wed, 14 Mar 2018 19:24:27 +0000
+Message-ID: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37009#issuecomment-373145079
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37009&attempt_id=13ead062-6d47-4801-903d-479c56097344)
+###### Motivation for this change
+This is a fairly big PR, so I'll list out what it does:
 
-Attempted: igv
+- deprecate "libintlOrEmpty". This was an ugly name for an attribute. Instead you can just use "libintl" which is an alias to gettext when libc != glibc. It now acts similarly to "libiconv" and you can add it to any derivation needing libintl (no need to use stdenv.isDarwin anymore!)
+- adds setup-hook to gettext to add "-lintl" to LDFLAGS
+- adds setup-hook to iconv to add "-liconv" to LDFLAGS
+- removes all of the hacks adding "-liconv" and "-lintl", treewide
 
-Partial log (click to expand)
-```
-'igv.command' -> '/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/share/igv.command'
-'igv.jar' -> '/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/share/igv.jar'
-'igv.sh' -> '/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/share/igv.sh'
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/bin
-patching script interpreter paths in /nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9
-/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/share/igv.sh: interpreter directive changed from "/bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
-/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9/share/igv.command: interpreter directive changed from "/bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
-/nix/store/adzbfdy6bgrj9ndm46avr61j1qybzyw0-igv-2.4.9
-```
+I'm interested in comments on whether this is a good idea!
+
+/cc @Ericson2314 @LnL7 @copumpkin @NixOS/darwin-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37012
+base-commit: e5ab8585e4cbd8b66e5033c09d7d00eb16582a2f
