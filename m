@@ -1,68 +1,31 @@
-From: "Luke Adams" <luke.adams@belljar.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freenect: enable Darwin building
-Date: Wed, 14 Mar 2018 22:13:41 +0000
-Message-ID: <37033.patch.4576ff80124b@nixpkgs.nixlore.dev>
-In-Reply-To: <37033@nixpkgs.nixlore.dev>
-References: <37033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.7.3 -> 0.7.4
+Date: Wed, 14 Mar 2018 22:13:52 +0000
+Message-ID: <37030.c373192746@nixpkgs.nixlore.dev>
+In-Reply-To: <37030@nixpkgs.nixlore.dev>
+References: <37030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37033/commits/4576ff80124b6b5c58bf964b963efa08ecacf6c9
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37030#issuecomment-373192746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freenect/default.nix | 14 +++++++++-----
- pkgs/top-level/all-packages.nix                 |  4 +++-
- 2 files changed, 12 insertions(+), 6 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37030&attempt_id=65156246-b71d-47c4-b638-4d7604f1823e)
 
-diff --git a/pkgs/development/libraries/freenect/default.nix b/pkgs/development/libraries/freenect/default.nix
-index 07a40bcecf2c..3771880d3608 100644
---- a/pkgs/development/libraries/freenect/default.nix
-+++ b/pkgs/development/libraries/freenect/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchFromGitHub, cmake, libusb, pkgconfig, freeglut, libGLU_combined, libXi, libXmu }:
-+{ stdenv, lib, fetchFromGitHub, cmake, libusb, pkgconfig, freeglut, libGLU_combined, libXi, libXmu
-+, GLUT, Cocoa
-+ }:
- 
- stdenv.mkDerivation rec {
-   name = "freenect-${version}";
-@@ -11,15 +13,17 @@ stdenv.mkDerivation rec {
-     sha256 = "0vnc7z2avckh4mccqq6alsd2z7xvsh3kaslc5b0gnfxw0j269gl6";
-   };
- 
--  buildInputs = [ libusb freeglut libGLU_combined libXi libXmu ];
-+  buildInputs = [ libusb freeglut libGLU_combined libXi libXmu ]
-+    ++ lib.optionals stdenv.isDarwin [ GLUT Cocoa ];
-+
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   meta = {
-     description = "Drivers and libraries for the Xbox Kinect device on Windows, Linux, and macOS";
-     inherit version;
-     homepage = http://openkinect.org;
--    license = with stdenv.lib.licenses; [ gpl2 asl20 ];
--    maintainers = with stdenv.lib.maintainers; [ bennofs ];
--    platforms = stdenv.lib.platforms.linux;
-+    license = with lib.licenses; [ gpl2 asl20 ];
-+    maintainers = with lib.maintainers; [ bennofs ];
-+    platforms = with lib.platforms; linux ++ darwin ;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ac59bb27394..8e84a2658aed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8807,7 +8807,9 @@ with pkgs;
- 
-   freeglut = callPackage ../development/libraries/freeglut { };
- 
--  freenect = callPackage ../development/libraries/freenect { };
-+  freenect = callPackage ../development/libraries/freenect {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa GLUT;
-+  };
- 
-   freetype = callPackage ../development/libraries/freetype { };
- 
+Attempted: latte-dock
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4
+shrinking /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4/bin/latte-dock
+shrinking /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4/lib/qt-5.10/qml/org/kde/latte/liblattedockplugin.so
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4/lib  /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4/bin
+patching script interpreter paths in /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4
+checking for references to /build in /nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/ch34kkg2za0pay1yxc9khbkiq70ss28h-latte-dock-0.7.4
+```
