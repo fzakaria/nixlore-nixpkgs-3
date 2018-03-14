@@ -1,19 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use non-official branding by default for Pale Moon
-Date: Wed, 14 Mar 2018 18:58:34 +0000
-Message-ID: <36917.c373137565@nixpkgs.nixlore.dev>
-In-Reply-To: <36917@nixpkgs.nixlore.dev>
-References: <36917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.03.10 -> 2018.03.14
+Date: Wed, 14 Mar 2018 18:58:46 +0000
+Message-ID: <37003.rc174575724@nixpkgs.nixlore.dev>
+In-Reply-To: <37003.patch.95f1754a527e@nixpkgs.nixlore.dev>
+References: <37003@nixpkgs.nixlore.dev> <37003.patch.95f1754a527e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36917#issuecomment-373137565
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37003#discussion_r174575724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand your reasons well, I just disagree with the means. Regarding OpenBSD, if you say that was a mistake then that's fine with me. The free and open source software community is already small and fragile without people hating and attacking each other.
+> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+> @@ -16,11 +16,11 @@ with stdenv.lib;
+>  buildPythonApplication rec {
+>  
+>    name = "youtube-dl-${version}";
 
-Anyway non-technical matter aside, It's just that this is generally against the design of Nix and other distributions of maintaining a curated set of packages where each package should use the dependencies provided by the package manager to reduce disk space and compile time, allow easy patching, not mixing licenses, tracking dependencies etc.
-
-Firefox, Chromium, other browsers and the vast majority of packages are doing this but there are exceptions, so I guess this could be one but I don't have a lot of experience and knowledge of Nix to say a definitive yes or no. I can surely say that I don't want the package removed because that would the possible worst solution for everybody, particularly for users that may see their browser of choice removed for reasons they couldn't care less.
+`pname`
