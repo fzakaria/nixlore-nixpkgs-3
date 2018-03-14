@@ -1,21 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.03.10 -> 2018.03.14
-Date: Wed, 14 Mar 2018 18:58:46 +0000
-Message-ID: <37003.rc174575724@nixpkgs.nixlore.dev>
-In-Reply-To: <37003.patch.95f1754a527e@nixpkgs.nixlore.dev>
-References: <37003@nixpkgs.nixlore.dev> <37003.patch.95f1754a527e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pycurl: Fix darwin build
+Date: Wed, 14 Mar 2018 19:00:58 +0000
+Message-ID: <37008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37003#discussion_r174575724
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37008
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-> @@ -16,11 +16,11 @@ with stdenv.lib;
->  buildPythonApplication rec {
->  
->    name = "youtube-dl-${version}";
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
 
-`pname`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37008
+base-commit: 9b044a1dba64f08762157f131aed18684602ff01
