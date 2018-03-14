@@ -1,15 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak_client is broken in master
-Date: Wed, 14 Mar 2018 19:33:45 +0000
-Message-ID: <36793.c373147791@nixpkgs.nixlore.dev>
-In-Reply-To: <36793@nixpkgs.nixlore.dev>
-References: <36793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inboxer: 1.0.2 -> 1.0.3
+Date: Wed, 14 Mar 2018 19:37:02 +0000
+Message-ID: <37011.c373148709@nixpkgs.nixlore.dev>
+In-Reply-To: <37011@nixpkgs.nixlore.dev>
+References: <37011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373147791
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37011#issuecomment-373148709
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I've read here and there, that may be a libc++ problem…
+No attempt on aarch64-linux
+
+The following builds were skipped because they don't evaluate on aarch64-linux: inboxer
+
+No log is available.
