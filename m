@@ -1,15 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Error_updating_nix_store_on_NFS:_removing_extended_attribut?= =?utf-8?q?e_=E2=80=98system.nfs4=5Facl=E2=80=99?=
-Date: Mon, 12 Mar 2018 22:16:56 +0000
-Message-ID: <29778.c372481228@nixpkgs.nixlore.dev>
-In-Reply-To: <29778@nixpkgs.nixlore.dev>
-References: <29778@nixpkgs.nixlore.dev>
+Subject: Re: A GNOME Shell extension breaks GNOME Shell
+Date: Wed, 14 Mar 2018 21:10:30 +0000
+Message-ID: <30022.c373175910@nixpkgs.nixlore.dev>
+In-Reply-To: <30022@nixpkgs.nixlore.dev>
+References: <30022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29778#issuecomment-372481228
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-373175910
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp : Thank you for the tip, but do you have any idea why this fix is not included upstream?
+After an update to the extension, it is still not working, but does not cash Gnome Shell any more.
+
+I am closing this for now.
