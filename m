@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: fix on Darwin (in staging)
-Date: Wed, 14 Mar 2018 18:28:34 +0000
-Message-ID: <36990.c373127953@nixpkgs.nixlore.dev>
-In-Reply-To: <36990@nixpkgs.nixlore.dev>
-References: <36990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gucharmap: 10.0.3 -> 10.0.4
+Date: Wed, 14 Mar 2018 18:29:14 +0000
+Message-ID: <37001.c373128185@nixpkgs.nixlore.dev>
+In-Reply-To: <37001@nixpkgs.nixlore.dev>
+References: <37001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36990#issuecomment-373127953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37001#issuecomment-373128185
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36990&attempt_id=47f2264c-bc17-4da0-8c1f-1741d737c343)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37001&attempt_id=06022d27-a221-40a8-b90b-a35e1efd1a29)
 
-Attempted: pixman
+Attempted: gucharmap
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-exec-am'.
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/rqvxam0kpwvvmvpk4gzvs5ix71qrx3r4-pixman-0.34.0/lib/pkgconfig'
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 pixman-1.pc '/nix/store/rqvxam0kpwvvmvpk4gzvs5ix71qrx3r4-pixman-0.34.0/lib/pkgconfig'
-make[2]: Leaving directory '/private/tmp/nix-build-pixman-0.34.0.drv-0/pixman-0.34.0'
-make[1]: Leaving directory '/private/tmp/nix-build-pixman-0.34.0.drv-0/pixman-0.34.0'
-post-installation fixup
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rqvxam0kpwvvmvpk4gzvs5ix71qrx3r4-pixman-0.34.0/lib
-patching script interpreter paths in /nix/store/rqvxam0kpwvvmvpk4gzvs5ix71qrx3r4-pixman-0.34.0
-/nix/store/rqvxam0kpwvvmvpk4gzvs5ix71qrx3r4-pixman-0.34.0
+Wrapping program /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/bin/charmap
+Wrapping program /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/bin/gucharmap
+shrinking RPATHs of ELF executables and libraries in /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4
+shrinking /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/bin/.gucharmap-wrapped
+shrinking /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/lib/libgucharmap_2_90.so.7.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/lib  /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4/bin
+patching script interpreter paths in /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4
+checking for references to /build in /nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4...
+/nix/store/9vg6m90pzwmkzawmf77mjkj8h3c23l19-gucharmap-10.0.4
 ```
