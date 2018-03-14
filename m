@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf: 20170709 -> 20180129
-Date: Wed, 14 Mar 2018 21:27:42 +0000
-Message-ID: <37025.c373180691@nixpkgs.nixlore.dev>
-In-Reply-To: <37025@nixpkgs.nixlore.dev>
-References: <37025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Make "localizations" sane again
+Date: Wed, 14 Mar 2018 21:30:29 +0000
+Message-ID: <37012.c373181447@nixpkgs.nixlore.dev>
+In-Reply-To: <37012@nixpkgs.nixlore.dev>
+References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37025#issuecomment-373180691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373181447
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37025&attempt_id=a2405054-e64c-45ca-8bcd-394cf994b995)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=1df98392-5370-42c3-8dfa-43a8cef07549)
 
-Attempted: libdwarf, dwarfdump
+Attempted: gettext, libiconv
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129
-shrinking /nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129/bin/dwarfdump
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129/bin 
-patching script interpreter paths in /nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129
-checking for references to /tmp/nix-build-dwarfdump-20180129.drv-0 in /nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129...
-/nix/store/23437y6s20qdgdr5vqbwk94dizqibwni-libdwarf-20180129
-/nix/store/fingpxc22ka5qcx9v7bfkbf003f9np4c-dwarfdump-20180129
+cannot build derivation ‘/nix/store/jk1zz0s15yycck554d9r4yhmgs7i582g-diffutils-3.6.drv’: 3 dependencies couldn't be built
+cannot build derivation ‘/nix/store/laz9k81r1k792rjzpmmb0y1yw3xqsc8s-ed-1.14.2.drv’: 2 dependencies couldn't be built
+cannot build derivation ‘/nix/store/hn6zshz3xr72lk7hlxba1aah6414ybci-findutils-4.6.0.drv’: 2 dependencies couldn't be built
+cannot build derivation ‘/nix/store/7fmzxrzc8h167q0fr5vnh6v8aina1plx-gcc-wrapper-7.3.0.drv’: 5 dependencies couldn't be built
+cannot build derivation ‘/nix/store/dk98y3argxkb7gm4i0pk7aiqvw2ya3fy-patch-2.7.6.drv’: 2 dependencies couldn't be built
+cannot build derivation ‘/nix/store/j2h5059p7i6jbqd3zbbf5zyl2wdm1gp2-stdenv-linux.drv’: 23 dependencies couldn't be built
+cannot build derivation ‘/nix/store/qfas4r6j6bqsvqpjfmcybavzgh4ikwk4-stdenv-linux.drv’: 23 dependencies couldn't be built
+cannot build derivation ‘/nix/store/nk9lgv621rkq31lc1hwj0kr56qba5y3a-gettext-0.19.8.drv’: 3 dependencies couldn't be built
+cannot build derivation ‘/nix/store/8ypdk4zdxm2qbm9pp1xq4l9377h8ih5l-glibc-iconv-2.26-131.drv’: 2 dependencies couldn't be built
+error: build of ‘/nix/store/8ypdk4zdxm2qbm9pp1xq4l9377h8ih5l-glibc-iconv-2.26-131.drv’, ‘/nix/store/nk9lgv621rkq31lc1hwj0kr56qba5y3a-gettext-0.19.8.drv’ failed
 ```
