@@ -1,43 +1,31 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] firefox, firefox-bin: 58.0.2 -> 59.0, firefos-esr: 52.6.0esr -> 52.7.0esr [Critical security fixes]
-Date: Wed, 14 Mar 2018 23:20:28 +0000
-Message-ID: <37040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] firefox: Fix update.nix
+Date: Wed, 14 Mar 2018 23:20:29 +0000
+Message-ID: <37040.patch.13df7202d7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <37040@nixpkgs.nixlore.dev>
+References: <37040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040/commits/13df7202d7d430b0f2e658b692074a61e8d9c004
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Critical security fixes
-- Performance improvements
-- Other improvements
-
-https://www.mozilla.org/en-US/firefox/59.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2018-06/
-https://www.mozilla.org/en-US/firefox/52.7.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2018-07/
-https://www.mozilla.org/en-US/firefox/52.7.1/releasenotes/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The source archive is now distributed at different URL, so I have updated the update script. The script will not work for 58.0.2 -> 59.0 but will work for 59.0 -> next update. The script should still work for ESR versions. To test the script, replace the old URL from `mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz` to `mirror://mozilla/firefox/releases/58.0.2/source/firefox-58.0.2.source.tar.xz` first.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37040
-base-commit: c940d2e1acdb17b947401f754cd3270d7ec5005c
+diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+index 0f4651228069..6c264a94673b 100644
+--- a/pkgs/applications/networking/browsers/firefox/update.nix
++++ b/pkgs/applications/networking/browsers/firefox/update.nix
+@@ -22,7 +22,7 @@ writeScript "update-${attrPath}" ''
+   #  - removes trailing slash
+   #  - sorts everything with semver in mind
+   #  - picks up latest release
+-  version=`xidel -q $url --extract "//a" | \
++  version=`xidel -s $url --extract "//a" | \
+            grep "^[0-9.]*${versionSuffix}/$" | \
+            sed s/[/]$// | \
+            sort --version-sort | \
