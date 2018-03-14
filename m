@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Wed, 14 Mar 2018 22:05:09 +0000
-Message-ID: <36927.rc174624498@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 22:05:26 +0000
+Message-ID: <36927.rc174624568@nixpkgs.nixlore.dev>
 In-Reply-To: <36927.rc174622627@nixpkgs.nixlore.dev>
 References: <36927@nixpkgs.nixlore.dev> <36927.rc174622627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174624498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174624568
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            example = "/home/user";
 > +            apply = x: if isList x then x else [ x ];
 
-It's fine. I'm just talking out loud :-)
+*thinking* out loud
