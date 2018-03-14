@@ -1,17 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Wed, 14 Mar 2018 01:00:52 +0000
-Message-ID: <36947.c372869736@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
+Date: Wed, 14 Mar 2018 01:07:09 +0000
+Message-ID: <36842.rc174329521@nixpkgs.nixlore.dev>
+In-Reply-To: <36842.rc174238450@nixpkgs.nixlore.dev>
+References: <36842@nixpkgs.nixlore.dev> <36842.rc174238450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-372869736
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#discussion_r174329521
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: This is actually the reason gcc7 is broken with i686 everywhere! ("undefined refeences to `__divmoddi4` and such).
+> diff --git a/tests/data/latex-file.tex b/tests/data/latex-file.tex
+> @@ -0,0 +1,10 @@
+> [...]
+> +\begin{document}
+> +
+> +\LARGE
+> +
+> +Test LaTeX content
+> +
+> +\end{document}
+> +
 
-Sure enough the libgcc_s we *should* be using has that symbol, but it is missing in the one from bootstrap tools (that we manage to use instead).
+Separated tests for generation and viewing of PDFs, created some folders
