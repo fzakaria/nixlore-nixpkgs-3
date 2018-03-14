@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.03.10 -> 2018.03.14
-Date: Wed, 14 Mar 2018 19:59:49 +0000
-Message-ID: <37003.rc174591990@nixpkgs.nixlore.dev>
-In-Reply-To: <37003.rc174575724@nixpkgs.nixlore.dev>
-References: <37003@nixpkgs.nixlore.dev> <37003.rc174575724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gllvm: init at 2018-02-09
+Date: Wed, 14 Mar 2018 20:01:29 +0000
+Message-ID: <37016.merged.1521057689@nixpkgs.nixlore.dev>
+In-Reply-To: <37016@nixpkgs.nixlore.dev>
+References: <37016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37003#discussion_r174591990
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37016
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-> @@ -16,11 +16,11 @@ with stdenv.lib;
->  buildPythonApplication rec {
->  
->    name = "youtube-dl-${version}";
-
-That's because `${name}` is used in the url. You'll have to replace it by `${pname}-${version}`.
+Merged into master as 66a0aaddbb9a332dd9dbe53f5060fd291b138436.
