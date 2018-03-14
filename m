@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atk: 2.26.1 -> 2.28.1
-Date: Wed, 14 Mar 2018 10:19:22 +0000
-Message-ID: <36960.merged.1521022762@nixpkgs.nixlore.dev>
-In-Reply-To: <36960@nixpkgs.nixlore.dev>
-References: <36960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
+Date: Wed, 14 Mar 2018 10:22:57 +0000
+Message-ID: <36948.c372972407@nixpkgs.nixlore.dev>
+In-Reply-To: <36948@nixpkgs.nixlore.dev>
+References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36960
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-372972407
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 72bdf3bfe06cf4b93637a1e45af56572828883d3.
+@dtzWill if you are at it, could you maybe also teach clang to find c++ stdlib headers without compiler wrappers on linux? This would fix all tooling that uses libclang. I tried to fix it in https://github.com/llvm-mirror/clang/blob/master/lib/Driver/ToolChains/Linux.cpp#L758 but this only affects clang from a build directory.
