@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 28.0.0.161 -> 29.0.0.113
-Date: Wed, 14 Mar 2018 12:46:19 +0000
-Message-ID: <36980.merged.1521031579@nixpkgs.nixlore.dev>
-In-Reply-To: <36980@nixpkgs.nixlore.dev>
-References: <36980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgksu: fix build
+Date: Wed, 14 Mar 2018 12:47:36 +0000
+Message-ID: <36940.c373008489@nixpkgs.nixlore.dev>
+In-Reply-To: <36940@nixpkgs.nixlore.dev>
+References: <36940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36980
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36940#issuecomment-373008489
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fabbf35d8dcc31fd1f5d9f4ff55fcf48d3746f9e.
+AFAICT it was already the case that the package didn't contain documentation, docs were built but then discarded in post fixup (you can see it in the last successful Hydra build - https://hydra.nixos.org/build/70666909/log). Further `gtk-doc` and `gnome2.gtk-doc` appear to be the same thing so I'm not sure what else to try..
