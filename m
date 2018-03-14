@@ -1,15 +1,22 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvkbd: 3.8 -> 3.9
-Date: Wed, 14 Mar 2018 19:53:43 +0000
-Message-ID: <36725.merged.1521057223@nixpkgs.nixlore.dev>
-In-Reply-To: <36725@nixpkgs.nixlore.dev>
-References: <36725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 20170709 -> 20180129
+Date: Wed, 14 Mar 2018 19:55:53 +0000
+Message-ID: <36606.rc174590964@nixpkgs.nixlore.dev>
+In-Reply-To: <36606.patch.22eeed806b8b@nixpkgs.nixlore.dev>
+References: <36606@nixpkgs.nixlore.dev> <36606.patch.22eeed806b8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36606#discussion_r174590964
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc4217c830b53bf99253caca15dcbbfdc1d9e926.
+> diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, fetchurl, libelf }:
+>  
+>  let
+> -  version = "20170709";
+
+Only the version changes, not the hash; is that intentional?
