@@ -1,22 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: fix on Darwin (in staging)
-Date: Wed, 14 Mar 2018 16:08:10 +0000
-Message-ID: <36990.c373078281@nixpkgs.nixlore.dev>
-In-Reply-To: <36990@nixpkgs.nixlore.dev>
-References: <36990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
+Date: Wed, 14 Mar 2018 16:12:44 +0000
+Message-ID: <36944.c373080095@nixpkgs.nixlore.dev>
+In-Reply-To: <36944@nixpkgs.nixlore.dev>
+References: <36944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36990#issuecomment-373078281
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#issuecomment-373080095
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36990&attempt_id=f1e73a7e-dee3-41d8-8ccd-8b431694f1f7)
-
-Attempted: pixman
-
-Partial log (click to expand)
+It seems like
 ```
-/nix/store/3mczgq1ykiiml6m7g3fnl89f8qz09lh6-pixman-0.34.0
+checkPhase = ''
+  trial formless nevow
+'';
 ```
+makes the tests work.
+I'd also ask you to move the expression to a dedicated directory in pkgs/development/python-modules.
