@@ -1,105 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] treewide: remove libiconv hacks
-Date: Wed, 14 Mar 2018 19:24:32 +0000
-Message-ID: <37012.patch.929f469ede27@nixpkgs.nixlore.dev>
-In-Reply-To: <37012@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igv: 2.4.8 -> 2.4.9
+Date: Wed, 14 Mar 2018 19:24:33 +0000
+Message-ID: <37009.c373145124@nixpkgs.nixlore.dev>
+In-Reply-To: <37009@nixpkgs.nixlore.dev>
+References: <37009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012/commits/929f469ede271ada14b47cb62fe086710f952771
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37009#issuecomment-373145124
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnatspec/default.nix | 1 -
- pkgs/development/libraries/stfl/default.nix       | 3 ---
- pkgs/tools/misc/aescrypt/default.nix              | 2 --
- pkgs/tools/networking/whois/default.nix           | 2 --
- pkgs/tools/text/odt2txt/default.nix               | 2 --
- pkgs/tools/text/unrtf/default.nix                 | 3 +--
- 6 files changed, 1 insertion(+), 12 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37009&attempt_id=e95ecf34-c8b8-423b-9747-869c7f9b9709)
 
-diff --git a/pkgs/development/libraries/libnatspec/default.nix b/pkgs/development/libraries/libnatspec/default.nix
-index fe38755f10c5..9b692e9e3b2e 100644
---- a/pkgs/development/libraries/libnatspec/default.nix
-+++ b/pkgs/development/libraries/libnatspec/default.nix
-@@ -19,6 +19,5 @@ stdenv.mkDerivation (rec {
-     maintainers = [ ];
-   };
- } // stdenv.lib.optionalAttrs (!stdenv.isLinux) {
--  NIX_LDFLAGS = "-liconv";
-   propagatedBuildInputs = [ libiconv ];
- })
-diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
-index fd9ab5a2036d..89261b665f50 100644
---- a/pkgs/development/libraries/stfl/default.nix
-+++ b/pkgs/development/libraries/stfl/default.nix
-@@ -13,8 +13,6 @@ stdenv.mkDerivation rec {
-   buildPhase = ''
-     sed -i s/gcc/cc/g Makefile
-     sed -i s%ncursesw/ncurses.h%ncurses.h% stfl_internals.h
--  '' + stdenv.lib.optionalString (stdenv.hostPlatform.libc != "glibc") ''
--    sed -i 's/LDLIBS += -lncursesw/LDLIBS += -lncursesw -liconv/' Makefile
-   '' + ( stdenv.lib.optionalString stdenv.isDarwin ''
-     sed -i s/-soname/-install_name/ Makefile
-   '' ) + ''
-@@ -36,4 +34,3 @@ stdenv.mkDerivation rec {
-     platforms   = stdenv.lib.platforms.unix;
-   };
- }
--
-diff --git a/pkgs/tools/misc/aescrypt/default.nix b/pkgs/tools/misc/aescrypt/default.nix
-index d11392599220..d1125d572ee9 100644
---- a/pkgs/tools/misc/aescrypt/default.nix
-+++ b/pkgs/tools/misc/aescrypt/default.nix
-@@ -21,8 +21,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libiconv ];
- 
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
--
-   meta = with stdenv.lib; {
-     description = "Encrypt files with Advanced Encryption Standard (AES)";
-     homepage    = https://www.aescrypt.com/;
-diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
-index 48a3d1591fc9..4a40c3200407 100644
---- a/pkgs/tools/networking/whois/default.nix
-+++ b/pkgs/tools/networking/whois/default.nix
-@@ -18,8 +18,6 @@ stdenv.mkDerivation rec {
-     for i in Makefile po/Makefile; do
-       substituteInPlace $i --replace "prefix = /usr" "prefix = $out"
-     done
--  '' + stdenv.lib.optionalString (stdenv.isDarwin || stdenv.hostPlatform.isMusl) ''
--    echo "whois_LDADD += -liconv" >> Makefile
-   '';
- 
-   makeFlags = [ "HAVE_ICONV=1" ];
-diff --git a/pkgs/tools/text/odt2txt/default.nix b/pkgs/tools/text/odt2txt/default.nix
-index 187a6526dc3c..3feecdf4f53c 100644
---- a/pkgs/tools/text/odt2txt/default.nix
-+++ b/pkgs/tools/text/odt2txt/default.nix
-@@ -12,8 +12,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib libiconv ];
- 
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
--
-   meta = {
-     description = "Simple .odt to .txt converter";
-     homepage = http://stosberg.net/odt2txt;
-diff --git a/pkgs/tools/text/unrtf/default.nix b/pkgs/tools/text/unrtf/default.nix
-index c1b4aa1cf2c6..361b6782526b 100644
---- a/pkgs/tools/text/unrtf/default.nix
-+++ b/pkgs/tools/text/unrtf/default.nix
-@@ -19,8 +19,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoconf automake ];
- 
--  buildInputs = [ ] ++ stdenv.lib.optional stdenv.isDarwin libiconv;
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
-+  buildInputs = [ libiconv ];
- 
-   preConfigure = "./bootstrap";
- 
+Attempted: igv
+
+Partial log (click to expand)
+```
+'igv.sh' -> '/nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9/share/igv.sh'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9/bin 
+patching script interpreter paths in /nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9
+/nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9/share/igv.command: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9/share/igv.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-igv-2.4.9.drv-0 in /nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9...
+/nix/store/q5c9jyg6gc4v3ns7rw5lxj7v4v916a7f-igv-2.4.9
+```
