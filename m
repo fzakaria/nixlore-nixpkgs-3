@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Wed, 14 Mar 2018 21:30:35 +0000
-Message-ID: <37012.c373181472@nixpkgs.nixlore.dev>
-In-Reply-To: <37012@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: 0.92.2 -> 0.92.3
+Date: Wed, 14 Mar 2018 21:31:40 +0000
+Message-ID: <37018.c373181754@nixpkgs.nixlore.dev>
+In-Reply-To: <37018@nixpkgs.nixlore.dev>
+References: <37018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373181472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37018#issuecomment-373181754
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=d4960162-af17-44c7-b7a3-7021ee1810a3)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37018&attempt_id=60f28817-99b3-4840-8f8a-64f68f25fd59)
 
-Attempted: gettext, libiconv
+Attempted: inkscape
 
 Partial log (click to expand)
 ```
-cannot build derivation ‘/nix/store/jk1zz0s15yycck554d9r4yhmgs7i582g-diffutils-3.6.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/laz9k81r1k792rjzpmmb0y1yw3xqsc8s-ed-1.14.2.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/hn6zshz3xr72lk7hlxba1aah6414ybci-findutils-4.6.0.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/7fmzxrzc8h167q0fr5vnh6v8aina1plx-gcc-wrapper-7.3.0.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/dk98y3argxkb7gm4i0pk7aiqvw2ya3fy-patch-2.7.6.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/j2h5059p7i6jbqd3zbbf5zyl2wdm1gp2-stdenv-linux.drv’: 23 dependencies couldn't be built
-cannot build derivation ‘/nix/store/qfas4r6j6bqsvqpjfmcybavzgh4ikwk4-stdenv-linux.drv’: 23 dependencies couldn't be built
-cannot build derivation ‘/nix/store/nk9lgv621rkq31lc1hwj0kr56qba5y3a-gettext-0.19.8.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/8ypdk4zdxm2qbm9pp1xq4l9377h8ih5l-glibc-iconv-2.26-131.drv’: 2 dependencies couldn't be built
-error: build of ‘/nix/store/8ypdk4zdxm2qbm9pp1xq4l9377h8ih5l-glibc-iconv-2.26-131.drv’, ‘/nix/store/nk9lgv621rkq31lc1hwj0kr56qba5y3a-gettext-0.19.8.drv’ failed
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/floating-behavior.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/font-substitution.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/glyphs.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/grid-arrange-tab.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/guides.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/icon-preview.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/inkscape-preferences.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/inkscape_base.dir/ui/dialog/input.cpp.o
+building of '/nix/store/ls9ffjzzmn4vvnkjmf7bqi7278gy0m9s-inkscape-0.92.3.drv' timed out after 3600 seconds
+error: build of '/nix/store/ls9ffjzzmn4vvnkjmf7bqi7278gy0m9s-inkscape-0.92.3.drv' failed
 ```
