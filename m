@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services.xserver: fix defaults of X11
-Date: Tue, 13 Mar 2018 21:35:00 +0000
-Message-ID: <31268.c372826511@nixpkgs.nixlore.dev>
-In-Reply-To: <31268@nixpkgs.nixlore.dev>
-References: <31268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Wed, 14 Mar 2018 02:18:40 +0000
+Message-ID: <31263.c372882438@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31268#issuecomment-372826511
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-372882438
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PierreR thanks for the ping. As the entire change happened some time ago is it ok when I have a look at it tomorrow? %)
+RFC for another, similar to the OP, but, IMHO, better, solution https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-372880874
+
+Will that work for Steam?
