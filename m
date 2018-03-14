@@ -1,19 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_hubstaff:_1.3.0_=E2=86=92_1.3.1?=
-Date: Wed, 14 Mar 2018 09:22:20 +0000
-Message-ID: <36972.c372955027@nixpkgs.nixlore.dev>
-In-Reply-To: <36972@nixpkgs.nixlore.dev>
-References: <36972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chunksync: 0.3 -> 0.4
+Date: Wed, 14 Mar 2018 09:22:25 +0000
+Message-ID: <36968.c372955064@nixpkgs.nixlore.dev>
+In-Reply-To: <36968@nixpkgs.nixlore.dev>
+References: <36968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36972#issuecomment-372955027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36968#issuecomment-372955064
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36968&attempt_id=6d038010-5349-480b-ac69-98b145f56fa3)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: hubstaff
+Attempted: chunksync
 
-No log is available.
+Partial log (click to expand)
+```
+/nix/store/bgpzi08y1w7zgv0iaisdd974mdy6pdpl-chunksync-0.4
+```
