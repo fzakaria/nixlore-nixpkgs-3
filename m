@@ -1,37 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Question: Why doesn't overrideAttrs preserve passthru?
-Date: Wed, 14 Mar 2018 15:35:40 +0000
-Message-ID: <36987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
+Date: Wed, 14 Mar 2018 15:37:18 +0000
+Message-ID: <36881.c373066138@nixpkgs.nixlore.dev>
+In-Reply-To: <36881@nixpkgs.nixlore.dev>
+References: <36881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36987
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881#issuecomment-373066138
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bet there's a good reason, but I can't figure it out.
-
-This will fail as a NixOS kernel, because there are assertions in place in the module system that look for certain features in `passthru`:
-
-```
-self: super: {
-  linux = super.linux.overrideAttrs (oldAttrs: {
-    # actual overrides
-  });
-}
-```
-
-Of course, we can always plumb it by hand...
-
-```
-self: super: {
-  linux = let old = super.linux; in old.overrideAttrs (oldAttrs: {
-    passthru = old.passthru;
-    # actual overrides
-  });
-}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36987
+Mmmm, good point @7c6f434c
