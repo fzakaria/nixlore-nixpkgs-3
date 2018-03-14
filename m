@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itstool: 2.0.2 -> 2.0.4
-Date: Wed, 14 Mar 2018 21:58:42 +0000
-Message-ID: <37028.c373188851@nixpkgs.nixlore.dev>
-In-Reply-To: <37028@nixpkgs.nixlore.dev>
-References: <37028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Wed, 14 Mar 2018 22:01:10 +0000
+Message-ID: <36927.rc174623555@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc174622627@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc174622627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37028#issuecomment-373188851
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174623555
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37028&attempt_id=dd3211e3-5924-4def-8d80-35dd5d5c70b1)
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,488 @@
+> [...]
+> +      { name, config, ... }: {
+> +        options = {
+> +
+> +          paths = mkOption {
+> +            type = with types; either path (nonEmptyListOf path);
+> +            description = "Paths to back up.";
+> +            example = "/home/user";
+> +            apply = x: if isList x then x else [ x ];
 
-Attempted: itstool
-
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/itstool-2.0.4'
-make[1]: Leaving directory '/build/itstool-2.0.4'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4
-gzipping man pages under /nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4/bin
-patching script interpreter paths in /nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4
-checking for references to /build in /nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4...
-/nix/store/pg0jpmczm1gb3rzp3qfnnjl0xfd48nqz-itstool-2.0.4
-```
+It's just for convenience. I usually back up just one directory and this way I don't have to write the brackets. I can write `Path(s) to back up.` if you want :)
