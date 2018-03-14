@@ -1,31 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Wed, 14 Mar 2018 20:44:18 +0000
-Message-ID: <31263.c373168218@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 21:52:38 +0000
+Message-ID: <31263.c373187250@nixpkgs.nixlore.dev>
 In-Reply-To: <31263@nixpkgs.nixlore.dev>
 References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-373168218
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-373187250
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can patch `libglvnd` to look into `/run/opengl-driver` first, but that wouldn't be that different from just setting `LD_LIBRARY_PATH`, really. Just a bit cleaner.
-
-Yeah, we already do just that -- override `libglvnd` (and other similar libraries like `vulkan-loader`) to look there. I agree that's similar but avoids problems with `LD_LIBRARY_PATH` and friends.
-
-> - non-Nix binaries loaded with their ld-linux on NixOS
-
-Yeah, that's definitely a case which we don't want to support.
-
-> - non-Nix binaries loaded with our ld-linux on NixOS: `NIX_LD_LATE_RUNPATH` and/or `ld.so.cache` provide paths to the common libs your app doesn't explicitly override,
-
-Note: this is a non-existent case outside of FHS environments, otherwise agreed.
-
-> - Nix binaries on non-NixOS: `LD_LIBRARY_PATH`-wrapper like nixGL and/or `libglvnd` for `libGL` emulate NixOS environment, nix binaries work as if they are run under NixOS completely ignoring the host environment (unless you override it explicitly yourself),
-
-If by "environment" you mean installed stuff in `/usr` (sans explicit overrides) then yeah.
-
-Overall that's pretty much what I believed we are going to do. I have half-finished branch moving us to `libglvnd` which I abandoned at that time because Mesa was still believed to be unstable with it.
+@oxij Please steal everything you want from `nixGL` (most of its current state is anyway stolen from @deepfire's [nix-install-vendor-gl](https://github.com/deepfire/nix-install-vendor-gl). But please add me to the future discussions / pull requests ;)
