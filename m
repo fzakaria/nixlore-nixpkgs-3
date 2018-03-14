@@ -1,24 +1,17 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: get rid of platforms.allBut
-Date: Wed, 14 Mar 2018 17:09:50 +0000
-Message-ID: <36985.rc174537597@nixpkgs.nixlore.dev>
-In-Reply-To: <36985.patch.f79f80dbf267@nixpkgs.nixlore.dev>
-References: <36985@nixpkgs.nixlore.dev> <36985.patch.f79f80dbf267@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 17:12:21 +0000
+Message-ID: <36985.r103913258@nixpkgs.nixlore.dev>
+In-Reply-To: <36985@nixpkgs.nixlore.dev>
+References: <36985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36985#discussion_r174537597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36985#pullrequestreview-103913258
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ahoviewer/default.nix b/pkgs/applications/graphics/ahoviewer/default.nix
-> @@ -37,7 +37,9 @@ stdenv.mkDerivation rec {
->      description = "A GTK2 image viewer, manga reader, and booru browser";
->      maintainers = with maintainers; [ skrzyp xzfc ];
->      license = licenses.mit;
-> -    platforms = platforms.allBut [ "darwin" "cygwin" ];
-> +    # Unintentionally not working on Darwin:
-> +    # https://github.com/ahodesuka/ahoviewer/issues/63
+Approved.
 
-That's a dead link ;)
+Reviewed-by: globin <globin@users.noreply.github.com>
