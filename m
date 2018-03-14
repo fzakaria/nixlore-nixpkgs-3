@@ -1,17 +1,21 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: fix on Darwin (in staging)
-Date: Wed, 14 Mar 2018 18:38:20 +0000
-Message-ID: <36990.r103948688@nixpkgs.nixlore.dev>
-In-Reply-To: <36990@nixpkgs.nixlore.dev>
-References: <36990@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak_client is broken in master
+Date: Wed, 14 Mar 2018 18:38:22 +0000
+Message-ID: <36793.c373131171@nixpkgs.nixlore.dev>
+In-Reply-To: <36793@nixpkgs.nixlore.dev>
+References: <36793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36990#pullrequestreview-103948688
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36793#issuecomment-373131171
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+I have that in my overlay:
+```
+  nixpkgs.overlays = [ (self: super: {
+    timspik = super.libsForQt510.callPackage ./pkgs/ts.nix {};
+  }) ];
+```
+I've tried with 56, 59, 510, … to no avail.
