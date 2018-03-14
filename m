@@ -1,37 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten{,fastcomp}: -> 1.37.36
-Date: Wed, 14 Mar 2018 21:13:59 +0000
-Message-ID: <37022.c373176864@nixpkgs.nixlore.dev>
-In-Reply-To: <37022@nixpkgs.nixlore.dev>
-References: <37022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Make "localizations" sane again
+Date: Wed, 14 Mar 2018 21:14:19 +0000
+Message-ID: <37012.c373176950@nixpkgs.nixlore.dev>
+In-Reply-To: <37012@nixpkgs.nixlore.dev>
+References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37022#issuecomment-373176864
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-373176950
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error:
-```
---------------------
-./configure --prefix=/nix/store/gjdd23kqvbhsy0dbgqzp1xcpgdckxpv7-emscripten-zlib-1.2.11
-Wed Mar 14 16:13:03 CDT 2018
-=== ztest1647.c ===
-extern int getchar();
-int hello() {return getchar();}
-===
-python /nix/store/97nzz1a2a1z234g3cajs62l5nsh4rmwy-emscripten-1.37.36/share/emscripten/emcc.py -c ztest1647.c
-... using python /nix/store/97nzz1a2a1z234g3cajs62l5nsh4rmwy-emscripten-1.37.36/share/emscripten/emcc.py
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=c9144a35-307b-42e6-aefe-9646b2f370dd)
 
-Checking for obsessive-compulsive compiler options...
-=== ztest1647.c ===
-int foo() { return 0; }
-===
-python /nix/store/97nzz1a2a1z234g3cajs62l5nsh4rmwy-emscripten-1.37.36/share/emscripten/emcc.py -c ztest1647.c
-./configure: line 370: python: command not found
-(exit code 127)
-Compiler error reporting is too harsh for ./configure (perhaps remove -Werror).
-** ./configure aborting.
---------------------
+Attempted: gettext, libiconv
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/wi9hlarrigqwww4grplsnz5g0nsjh6z4-diffutils-3.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/mqqc508gyxv3l0y16szb0qz7wm8mwvhj-ed-1.14.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/anlnl09bv7r98qb8b6kh3rahczs8596q-findutils-4.6.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/598csxjgxxcys0aw9l7032w1xfpqi8k4-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/7zbfjb02sbcjxl7knfhvdsppg085lzm3-patch-2.7.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5n15lfxd58nlkfj0aimqj4m5qbygwyvs-stdenv-linux.drv': 25 dependencies couldn't be built
+cannot build derivation '/nix/store/jp0xj8plhpjpmn6pnv60vwxahn7brw74-stdenv-linux.drv': 25 dependencies couldn't be built
+cannot build derivation '/nix/store/ikdnsi6v05fq7mfbzzd669rd56x0vmv1-gettext-0.19.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/r6wwlk30m79g91xgkgx0a2ylk65pigis-glibc-iconv-2.26-131.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/ikdnsi6v05fq7mfbzzd669rd56x0vmv1-gettext-0.19.8.drv', '/nix/store/r6wwlk30m79g91xgkgx0a2ylk65pigis-glibc-iconv-2.26-131.drv' failed
 ```
