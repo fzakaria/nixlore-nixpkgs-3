@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
-Date: Wed, 14 Mar 2018 18:29:47 +0000
-Message-ID: <36902.rc174565157@nixpkgs.nixlore.dev>
-In-Reply-To: <36902.rc174073434@nixpkgs.nixlore.dev>
-References: <36902@nixpkgs.nixlore.dev> <36902.rc174073434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix qca-qt5 build on darwin
+Date: Wed, 14 Mar 2018 18:30:09 +0000
+Message-ID: <36930.c373128477@nixpkgs.nixlore.dev>
+In-Reply-To: <36930@nixpkgs.nixlore.dev>
+References: <36930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r174565157
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36930#issuecomment-373128477
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/noLn.patch b/pkgs/applications/gis/grass/noLn.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> +--- a/include/Make/Install.make
-> ++++ b/include/Make/Install.make
-> +@@ -118,7 +118,7 @@ real-install: | $(INST_DIR) $(UNIX_BIN)
-> + 
-> + ifneq ($(findstring darwin,$(ARCH)),)
-> + 	@# enable OSX Help Viewer
-> +-	@/bin/ln -sfh "$(INST_DIR)/docs/html" /Library/Documentation/Help/GRASS-$(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR)
-> ++	#@/bin/ln -sfh "$(INST_DIR)/docs/html" /Library/Documentation/Help/GRASS-$(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36930&attempt_id=03747495-fdb6-4b66-bf86-cf4a1abf4acb)
 
-I would just remove it, that makes it much easier to read the diff.
+Attempted: qca-qt5
+
+Partial log (click to expand)
+```
+shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/qca-qt5/crypto/libqca-logger.so
+shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/qca-qt5/crypto/libqca-gnupg.so
+shrinking /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib/libqca-qt5.so.2.1.3
+gzipping man pages under /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/lib  /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3/bin
+patching script interpreter paths in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3
+checking for references to /build in /nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3...
+postPatchMkspecs
+/nix/store/ssldcfl31ifqga0i5x19bi0vvbhhzmmz-qca-qt5-2.1.3
+```
