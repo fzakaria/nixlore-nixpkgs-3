@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.nevow: fix build, 0.14.2->0.14.3
-Date: Wed, 14 Mar 2018 17:29:52 +0000
-Message-ID: <36944.rc174545117@nixpkgs.nixlore.dev>
-In-Reply-To: <36944.patch.9a10c55a8ae1@nixpkgs.nixlore.dev>
-References: <36944@nixpkgs.nixlore.dev> <36944.patch.9a10c55a8ae1@nixpkgs.nixlore.dev>
+Date: Wed, 14 Mar 2018 17:30:14 +0000
+Message-ID: <36944.rc174545290@nixpkgs.nixlore.dev>
+In-Reply-To: <36944.rc174545117@nixpkgs.nixlore.dev>
+References: <36944@nixpkgs.nixlore.dev> <36944.rc174545117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#discussion_r174545117
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36944#discussion_r174545290
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postInstall = "twistd --help > /dev/null";
 
-What is this line intended to do?
+dunno. was there before.
