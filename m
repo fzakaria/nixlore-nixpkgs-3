@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: 2.18 -> 2.20
-Date: Thu, 15 Mar 2018 12:41:29 +0000
-Message-ID: <37050.c373362506@nixpkgs.nixlore.dev>
-In-Reply-To: <37050@nixpkgs.nixlore.dev>
-References: <37050@nixpkgs.nixlore.dev>
+Subject: Re: asciidoc-full depends on Java
+Date: Thu, 15 Mar 2018 12:59:39 +0000
+Message-ID: <37045.c373367329@nixpkgs.nixlore.dev>
+In-Reply-To: <37045@nixpkgs.nixlore.dev>
+References: <37045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37050#issuecomment-373362506
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37045#issuecomment-373367329
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, it does not build for me without `libgcrypt` on unstable.
+Yes, it's certainly not a perfect solution, but I can then use an overlay which sets `disableJava = true` for `asciidoc-full`.
+Alternatively, we could enable Java for x86 only by default.
