@@ -1,32 +1,30 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: fix install-grub.pl dependencies
-Date: Thu, 15 Mar 2018 04:54:19 +0000
-Message-ID: <37067.patch.8bbd48e40f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <37067@nixpkgs.nixlore.dev>
-References: <37067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pkgs: some speech-related things
+Date: Thu, 15 Mar 2018 05:04:42 +0000
+Message-ID: <37068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37067/commits/8bbd48e40f3b5d06b6c93de6ab795d2554717fd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37068
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fallback from updates to perl
----
- nixos/modules/system/boot/loader/grub/grub.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 0d83391de893..1590708dab18 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -538,7 +538,7 @@ in
-         in pkgs.writeScript "install-grub.sh" (''
-         #!${pkgs.stdenv.shell}
-         set -e
--        export PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX ListCompare ])}
-+        export PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX XMLSAXBase ListCompare ])}
-         ${optionalString cfg.enableCryptodisk "export GRUB_ENABLE_CRYPTODISK=y"}
-       '' + flip concatMapStrings cfg.mirroredBoots (args: ''
-         ${pkgs.perl}/bin/perl ${install-grub-pl} ${grubConfig args} $@
+An easy to port from SLNOS.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37068
+base-commit: 2e7577c99b53357ba3f0076d808e83273394b70a
