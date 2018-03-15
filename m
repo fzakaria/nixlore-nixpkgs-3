@@ -1,19 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.6.2 -> 8.6.3
-Date: Thu, 15 Mar 2018 19:29:48 +0000
-Message-ID: <37139.c373495858@nixpkgs.nixlore.dev>
-In-Reply-To: <37139@nixpkgs.nixlore.dev>
-References: <37139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tkinter: fix darwin build
+Date: Thu, 15 Mar 2018 19:31:20 +0000
+Message-ID: <37141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37139#issuecomment-373495858
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37141
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
+I looked over to homebrew for how they build their python and took the lovely patch:
+https://github.com/Homebrew/homebrew-core/blob/8d530a70f8fcf02129d924090d73efbe12ff438d/Formula/python.rb#L378-L425
+Fixes #10667
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: vips
+###### Things done
 
-No log is available.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37141
+base-commit: 4e1ab9d44c02cbbff452d5c60288d764542e72a3
