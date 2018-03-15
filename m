@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splix: move to DRVs over PPDs
-Date: Thu, 15 Mar 2018 01:31:10 +0000
-Message-ID: <37048.c373230304@nixpkgs.nixlore.dev>
-In-Reply-To: <37048@nixpkgs.nixlore.dev>
-References: <37048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvm-{4,5,6}: patch compiler-rt to enable basic sanitizer and xray support on musl
+Date: Thu, 15 Mar 2018 01:31:30 +0000
+Message-ID: <37049.c373230358@nixpkgs.nixlore.dev>
+In-Reply-To: <37049@nixpkgs.nixlore.dev>
+References: <37049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37048#issuecomment-373230304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37049#issuecomment-373230358
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37048&attempt_id=b74d94ac-a841-42e4-8248-f4c309f7885a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37049&attempt_id=1db352a7-f8c1-44f8-9a80-2f43c5594063)
 
-Attempted: splix
+Attempted: llvm_5
 
 Partial log (click to expand)
 ```
-
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315
-shrinking /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315/lib/cups/filter/pstoqpdl
-shrinking /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315/lib/cups/filter/rastertoqpdl
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315/lib
-patching script interpreter paths in /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315
-checking for references to /build in /nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315...
-/nix/store/3lcgmfrjmxqnglw33wggs7pcsv3bhrjx-splix-svn-315
+/nix/store/23619w9a7k5xamna2mimq3b7vlmvz0m0-llvm-5.0.1
 ```
