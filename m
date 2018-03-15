@@ -1,19 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Thu, 15 Mar 2018 19:07:01 +0000
-Message-ID: <36739.c373489485@nixpkgs.nixlore.dev>
-In-Reply-To: <36739@nixpkgs.nixlore.dev>
-References: <36739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
+Date: Thu, 15 Mar 2018 19:10:47 +0000
+Message-ID: <36893.c373490511@nixpkgs.nixlore.dev>
+In-Reply-To: <36893@nixpkgs.nixlore.dev>
+References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-373489485
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373490511
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux
+Yes, for hydra admins.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.kubernetes.dns.singlenode, tests.kubernetes.dns.multinode, tests.kubernetes.rbac.singlenode, tests.kubernetes.rbac.multinode
-
-No log is available.
+Another round of rebuilds because everything depends on geoclue via webkit.
