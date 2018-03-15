@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sassc: 3.4.8 -> 3.5.0
-Date: Thu, 15 Mar 2018 13:37:14 +0000
-Message-ID: <37106.c373377933@nixpkgs.nixlore.dev>
+Date: Thu, 15 Mar 2018 13:37:31 +0000
+Message-ID: <37106.c373378025@nixpkgs.nixlore.dev>
 In-Reply-To: <37106@nixpkgs.nixlore.dev>
 References: <37106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37106#issuecomment-373377933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37106#issuecomment-373378025
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37106&attempt_id=88de4a4b-70a9-4759-8424-3e92d8624ede)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37106&attempt_id=a28f6c06-24de-4063-a3d5-25b3472b62e3)
 
 Attempted: sassc
 
 Partial log (click to expand)
 ```
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0/bin'
+  /nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash ./libtool   --mode=install /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c sassc '/nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0/bin'
+libtool: install: /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c sassc /nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0/bin/sassc
 make[1]: Nothing to be done for 'install-data-am'.
-make[1]: Leaving directory '/tmp/nix-build-sassc-3.5.0.drv-0/sassc-3.5.0'
+make[1]: Leaving directory '/private/tmp/nix-build-sassc-3.5.0.drv-0/sassc-3.5.0'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0
-shrinking /nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0/bin/sassc
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0/bin 
-patching script interpreter paths in /nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0
-checking for references to /tmp/nix-build-sassc-3.5.0.drv-0 in /nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0...
-/nix/store/jw8q07zqpmpzny6qz3zx2slxjng7lf9i-sassc-3.5.0
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0/bin
+patching script interpreter paths in /nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0
+/nix/store/sjb6a735vh6adyqmipi1b6y0q0dz1c55-sassc-3.5.0
 ```
