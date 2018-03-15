@@ -1,25 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas, numpy: fix w/musl
-Date: Thu, 15 Mar 2018 01:07:05 +0000
-Message-ID: <37047.c373226308@nixpkgs.nixlore.dev>
-In-Reply-To: <37047@nixpkgs.nixlore.dev>
-References: <37047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] splix: move to DRVs over PPDs
+Date: Thu, 15 Mar 2018 01:09:48 +0000
+Message-ID: <37048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37047#issuecomment-373226308
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37048
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37047&attempt_id=e18376ee-6080-48d7-ad83-afc40b1e5db2)
+###### Motivation for this change
 
-Attempted: openblas
+Install .drvs instead of .ppds for CUPS to generate PPDs by itself. Hopefully fixes #36876.
 
-Partial log (click to expand)
-```
-these paths will be fetched (4.72 MiB download, 81.36 MiB unpacked):
-  /nix/store/1whh949s8a87k887rmcxi28hzdcfyw0g-openblas-0.2.20
-copying path '/nix/store/1whh949s8a87k887rmcxi28hzdcfyw0g-openblas-0.2.20' from 'https://cache.nixos.org'...
-/nix/store/1whh949s8a87k887rmcxi28hzdcfyw0g-openblas-0.2.20
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@husnoo Can you test if this fixes the issue for you? Probably you'll need to:
+
+1. Remove your printer;
+2. Verify that adding it again doesn't work (prints garbage) to ensure your fixed PPD is gone;
+3. Remove printer;
+4. Apply this patch to nixpkgs and `nixos-rebuild switch`;
+5. Add the printer and see if it works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37048
+base-commit: 80582c600dadd6bd2a15f64a4e3e7da074adc71d
