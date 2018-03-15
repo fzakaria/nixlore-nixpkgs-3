@@ -1,33 +1,32 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whois: fix darwin build
-Date: Thu, 15 Mar 2018 16:53:02 +0000
-Message-ID: <37124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whois: fix darwin build
+Date: Thu, 15 Mar 2018 16:53:03 +0000
+Message-ID: <37124.patch.a1152710e9bf@nixpkgs.nixlore.dev>
+In-Reply-To: <37124@nixpkgs.nixlore.dev>
+References: <37124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37124/commits/a1152710e9bf791f58814128912ed4e30d2dac71
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#36454
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/whois/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37124
-base-commit: de08384909bf5204cc4d3ae0faa84e2500f15a2d
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index 6f37e88f4f6d..dcc1a55b9385 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+       substituteInPlace $i --replace "prefix = /usr" "prefix = $out"
+     done
+ 
+-    substituteInPlace Makefile --replace "DEFS += HAVE_ICONV" "DEFS += HAVE_ICONV\nwhois_LDADD += -liconv"
++    substituteInPlace Makefile --replace "DEFS += -DHAVE_ICONV" \
++      "$(printf "%s\n%s" "DEFS += -DHAVE_ICONV" "whois_LDADD += -liconv")"
+   '';
+ 
+   makeFlags = [ "HAVE_ICONV=1" ];
