@@ -1,64 +1,31 @@
-From: "Max Zerzouri" <maxdamantus@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] edbrowse: 3.6.1 -> 3.7.2
-Date: Thu, 15 Mar 2018 07:52:15 +0000
-Message-ID: <37077.patch.cff69fdd5017@nixpkgs.nixlore.dev>
-In-Reply-To: <37077@nixpkgs.nixlore.dev>
-References: <37077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs: some speech-related things
+Date: Thu, 15 Mar 2018 07:54:38 +0000
+Message-ID: <37068.c373290800@nixpkgs.nixlore.dev>
+In-Reply-To: <37068@nixpkgs.nixlore.dev>
+References: <37068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37077/commits/cff69fdd50173f018c586abb59a15d7bb42b9b41
-X-GitHub-Login: Maxdamantus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37068#issuecomment-373290800
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmarked as broken, as the newer version uses duktape rather than an
-incompatible version of spidermonkey.
----
- pkgs/applications/editors/edbrowse/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37068&attempt_id=bd8a0e0c-89de-4720-a228-90156489e9f8)
 
-diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
-index e5e64a32e977..9ca64678cb96 100644
---- a/pkgs/applications/editors/edbrowse/default.nix
-+++ b/pkgs/applications/editors/edbrowse/default.nix
-@@ -1,26 +1,24 @@
--{ stdenv, fetchurl, spidermonkey, unzip, curl, pcre, readline, openssl, perl, html-tidy }:
-+{ stdenv, fetchurl, duktape, curl, pcre, readline, openssl, perl, html-tidy }:
- 
- stdenv.mkDerivation rec {
-   name = "edbrowse-${version}";
--  version = "3.6.1";
-+  version = "3.7.2";
- 
--  nativeBuildInputs = [ unzip ];
--  buildInputs = [ curl pcre readline openssl spidermonkey perl html-tidy ];
-+  buildInputs = [ curl pcre readline openssl duktape perl html-tidy ];
- 
-   patchPhase = ''
--    substituteInPlace src/ebjs.c --replace \"edbrowse-js\" \"$out/bin/edbrowse-js\"
-     for i in ./tools/*.pl
-     do
-       substituteInPlace $i --replace "/usr/bin/perl" "${perl}/bin/perl"
-     done
-   '';
- 
--  NIX_CFLAGS_COMPILE = "-I${spidermonkey}/include/mozjs-31";
-   makeFlags = "-C src prefix=$(out)";
- 
-   src = fetchurl {
--    url = "http://edbrowse.org/${name}.zip";
--    sha256 = "1grkn09r31nmvcnm76jkd8aclmd9n5141mpqvb86wndp9pa7gz7q";
-+    name = "${name}.tar.gz";
-+    url = "https://github.com/CMB/edbrowse/archive/v${version}.tar.gz";
-+    sha256 = "1g9cwk4wszahk2m8k34i3rx44yhqfnv67zls0lk5g7jhrhpbf433";
-   };
-   meta = with stdenv.lib; {
-     description = "Command Line Editor Browser";
-@@ -35,6 +33,5 @@ stdenv.mkDerivation rec {
-     homepage = http://edbrowse.org/;
-     maintainers = [ maintainers.schmitthenner maintainers.vrthra ];
-     platforms = platforms.linux;
--    broken = true;  # no compatible spidermonkey
-   };
- }
+Attempted: eflite, flite, speech-tools
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0/bin/make_wagon_desc: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0/bin/est_examples: interpreter directive changed from " /bin/sh -eu" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh -eu"
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0/bin/est_program: interpreter directive changed from " /bin/sh -eu" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh -eu"
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0/bin/est_gdb: interpreter directive changed from "/bin/sh -eux" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh -eux"
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0/bin/resynth: interpreter directive changed from "/bin/sh -eu" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh -eu"
+checking for references to /build in /nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0...
+/nix/store/i64l98m03xdi5ba0vd02kgggzh9zymxd-eflite-0.4.1
+/nix/store/in8j4h4wf00isfypv7kyp7wwc0nkg72y-flite-2.1.0
+/nix/store/ak435380g9sw4y95p4jz5fi4dpbgcqil-speech_tools-2.5.0
+```
