@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: 2.21 -> 2.26
-Date: Thu, 15 Mar 2018 13:07:20 +0000
-Message-ID: <37099.c373369377@nixpkgs.nixlore.dev>
-In-Reply-To: <37099@nixpkgs.nixlore.dev>
-References: <37099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] st: 0.7 -> 0.8
+Date: Thu, 15 Mar 2018 13:08:45 +0000
+Message-ID: <37105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37099#issuecomment-373369377
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37105
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37099&attempt_id=cd6c42c7-2b2f-44c7-9f15-776d1dbe56de)
+###### Motivation for this change
 
-Attempted: s3ql
+Upgrade `st` from 0.7 to 0.8. Note that testing locally, the Delete key wasn't working with the patch (but worked without it), so I removed it, assuming the reason that caused it to be here was fixed upstream.
 
-Partial log (click to expand)
-```
-tests/t6_upgrade.py::TestPlainUpgrade::test[True] SKIPPED                [ 99%]
-tests/t6_upgrade.py::TestPlainUpgrade::test[False] SKIPPED               [100%]
+###### Things done
 
-=============================== warnings summary ===============================
-None
-  pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-============= 321 passed, 30 skipped, 1 warnings in 110.47 seconds =============
-/nix/store/997v397i8sxjgpwfj8prgb3hdq0jvqwg-s3ql-2.26
-```
+---
+
+cc @viric @andsild
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37105
+base-commit: b239b00c4871be44e8d52d72bb2de9ceb27e8c64
