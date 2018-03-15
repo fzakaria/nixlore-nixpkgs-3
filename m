@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] libva: make `libva-full` the default
-Date: Thu, 15 Mar 2018 00:36:15 +0000
-Message-ID: <35115.c373221088@nixpkgs.nixlore.dev>
-In-Reply-To: <35115@nixpkgs.nixlore.dev>
-References: <35115@nixpkgs.nixlore.dev>
+Subject: Re: Cross glibc retains references to static gcc
+Date: Thu, 15 Mar 2018 02:23:04 +0000
+Message-ID: <35251.c373238951@nixpkgs.nixlore.dev>
+In-Reply-To: <35251@nixpkgs.nixlore.dev>
+References: <35251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115#issuecomment-373221088
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35251#issuecomment-373238951
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @garbas ping! Just look at the `master`, more and more things get `libva = libva-full` every week.
+https://github.com/NixOS/nixpkgs/pull/36948 probably also fixes this?
