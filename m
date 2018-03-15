@@ -1,34 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-instantiate output toys with neomake output parsing
-Date: Thu, 15 Mar 2018 14:38:29 +0000
-Message-ID: <37114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.27.4 -> 0.28.0
+Date: Thu, 15 Mar 2018 14:41:49 +0000
+Message-ID: <37112.c373399598@nixpkgs.nixlore.dev>
+In-Reply-To: <37112@nixpkgs.nixlore.dev>
+References: <37112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37114
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37112#issuecomment-373399598
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I was wondering why neomake's nix maker stopped working after updating to nix-shell 2.0. It seems like it can't parse the output of nix-instantiate anymore because of the CSI color characters according to neomake.log
-```
-06:21:42 [D      ] [1.1:5:1] cwd: /home/teto/nixpkgs.
-06:21:42 [D      ] [-.-:5:1] automake: started jobs: [1].
-06:21:42 [D +0.07] [1.1:5:1] stderr: nix_instantiate: ['[31;1merror:[0m syntax error, unexpected ''='', expecting '';'', at [1m/home/teto/nixpkgs/pkgs/top-level/lua-packages.nix[0m:66:10', ''].
-06:21:42 [D      ] [1.1:5:1] exit: nix_instantiate: 1.
-06:21:42 [D      ] [1.1:5:1] nix_instantiate: processing 1 lines of output.
-06:21:42 [D      ] [1.1:5:1] Creating location list.
-06:21:42 [D      ] [1.1:5:1] Processing 1 entries.
-06:21:42 [D      ] [1.-:5:1] File-level errors cleaned.
-06:21:42 [D      ] [1.1:5:1] Skipped 1 entries without bufnr: [{'lnum': 0, 'bufnr': 0, 'col': 0, 'valid': 0, 'vcol': 0, 'nr': -1, 'type': 'W', 'maker_name': 'nix_instantiate', 'pattern': '', 'text': '[31;1merror:[0m syntax error, unexpected ''='', expecting '';'', at [1m/home/teto/nixpkgs/pkgs/top-level/lua-packages.nix[0m:66:10'}].
-06:21:42 [D      ] [1.1:5:1] Handling location list: executing lwindow.
-```
-shouldn't nix-instantiate doesn't try to print colors when not on a tty ?
-Is there a flag to disable the color (couldn't find in man).
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37112&attempt_id=67d1e0a4-c4f9-46a0-8f4e-b9559a8d33b0)
 
-### Steps to reproduce
-Install neomake on vim/neovim (https://github.com/neomake/neomake), then add an error into a nix file and save it. Neomake doesn't show the error as it did.
+Attempted: shotwell
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37114
+Partial log (click to expand)
+```
+make: *** [Makefile:6746: all] Error 2
+builder for '/nix/store/w16a2sspzsknag3qpwprh7n8311lf1hg-network-manager-1.10.4.drv' failed with exit code 2
+cannot build derivation '/nix/store/rndjdmf1gkyipxlfi7lywvybb2rzgnwl-libproxy-0.4.15.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hr9gqvvbicapypgad1fhk74jgpbma7ax-glib-networking-2.54.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/52qn8b742r9q2397yc66iwp1gswm2hi7-geoclue-2.4.7.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/anq1msg4fsimmbm3ykmbwx3y17wng0av-webkitgtk-2.18.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/kdrlgs933iblndv45wdgg0zw9s5p49v1-gnome-online-accounts-3.26.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/h4k2943z2ibvz6d54anjli4khryq5xh8-libgdata-0.17.9.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/y6lflil04yl00lccnp8bcj747ypjq288-shotwell-0.28.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/y6lflil04yl00lccnp8bcj747ypjq288-shotwell-0.28.0.drv' failed
+```
