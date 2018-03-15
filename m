@@ -1,57 +1,52 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] llvm_5: patch sanitizers to enable w/musl
-Date: Thu, 15 Mar 2018 01:12:32 +0000
-Message-ID: <37049.patch.a8824ab4fb67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] llvm6: patch to enable sanitizers w/musl
+Date: Thu, 15 Mar 2018 01:12:33 +0000
+Message-ID: <37049.patch.60bf299e6aff@nixpkgs.nixlore.dev>
 In-Reply-To: <37049@nixpkgs.nixlore.dev>
 References: <37049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37049/commits/a8824ab4fb67e414daa820dd1c9e36ee37dec276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37049/commits/60bf299e6affada1aec05e6bcbbb44652e417a5d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitweb.gentoo.org/proj/musl.git/plain/sys-libs/compiler-rt-sanitizers/files/compiler-rt-sanitizers-5.0.0-musl-patches.patch
 ---
- pkgs/development/compilers/llvm/5/llvm.nix    |   4 +-
- .../compilers/llvm/5/sanitizers-nongnu.patch  | 370 ++++++++++++++++++
- pkgs/development/compilers/llvm/6/llvm.nix    |   9 +-
- 3 files changed, 377 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/5/sanitizers-nongnu.patch
+ pkgs/development/compilers/llvm/6/llvm.nix    |   5 -
+ .../compilers/llvm/6/sanitizers-nongnu.patch  | 377 ++++++++++++++++++
+ 2 files changed, 377 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
 
-diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
-index f574eb05f92b..ac575a0bf7aa 100644
---- a/pkgs/development/compilers/llvm/5/llvm.nix
-+++ b/pkgs/development/compilers/llvm/5/llvm.nix
-@@ -79,6 +79,7 @@ in stdenv.mkDerivation (rec {
-     substituteInPlace unittests/Support/CMakeLists.txt \
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 80702f3d8fe3..307b2e3a3f20 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -78,11 +78,6 @@ in stdenv.mkDerivation (rec {
        --replace "add_subdirectory(DynamicLibrary)" ""
      rm unittests/Support/DynamicLibrary/DynamicLibraryTest.cpp
-+    patch -p1 -i ${./sanitizers-nongnu.patch} -d projects/compiler-rt
+     patch -p1 -i ${./sanitizers-nongnu.patch} -d projects/compiler-rt
+-    sed -i projects/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cc \
+-      -e '1i#define _LINUX_SYSINFO_H'
+-    substituteInPlace projects/compiler-rt/lib/interception/interception_linux.h \
+-      --replace '!defined(__ANDROID__)' \
+-                '!defined(__ANDROID__) && !SANITIZER_NONGNU'
    '';
  
    # hacky fix: created binaries need to be run before installation
-@@ -114,9 +115,6 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-     "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
--
--    "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
--    "-DCOMPILER_RT_BUILD_XRAY=OFF"
-   ];
- 
-   postBuild = ''
-diff --git a/pkgs/development/compilers/llvm/5/sanitizers-nongnu.patch b/pkgs/development/compilers/llvm/5/sanitizers-nongnu.patch
+diff --git a/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch b/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
 new file mode 100644
-index 000000000000..c9ddfe45c898
+index 000000000000..39a9bbbd207a
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/5/sanitizers-nongnu.patch
-@@ -0,0 +1,370 @@
-+From 3e1fcb7d4909db8f0f7dd0109b2eee20115c8be3 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
+@@ -0,0 +1,377 @@
++From 8c74f8274369f527f2ada3772f4a0b406cb481ec Mon Sep 17 00:00:00 2001
 +From: "Jory A. Pratt" <anarchy@gentoo.org>
 +Date: Sat, 9 Sep 2017 08:31:15 -0500
-+Subject: [PATCH] Ported to compiler-rt-sanitizers-5.0.0. Taken from
++Subject: [PATCH] Ported to 6.0, taken from gentoo-musl project.
++
++------
++Ported to compiler-rt-sanitizers-5.0.0. Taken from
 +
 +https://gist.githubusercontent.com/pwaller/2337f3290f12634cad3e3730cff0a6c1/raw/83c87a8585e2f9662494db5662e5361beb093c26/nongnu.patch
 +Signed-off-by: Jory A. Pratt <anarchy@gentoo.org>
@@ -60,31 +55,31 @@ index 000000000000..c9ddfe45c898
 +---
 + lib/asan/asan_linux.cc                             |  4 +--
 + lib/interception/interception_linux.cc             |  2 +-
-+ lib/interception/interception_linux.h              |  2 +-
++ lib/interception/interception_linux.h              |  3 +-
 + lib/msan/msan_linux.cc                             |  2 +-
 + .../sanitizer_common_interceptors_ioctl.inc        |  4 +--
 + lib/sanitizer_common/sanitizer_common_syscalls.inc |  2 +-
-+ lib/sanitizer_common/sanitizer_linux_libcdep.cc    | 12 +++----
-+ lib/sanitizer_common/sanitizer_platform.h          |  7 ++++
-+ .../sanitizer_platform_interceptors.h              |  2 +-
++ lib/sanitizer_common/sanitizer_linux_libcdep.cc    | 10 +++---
++ lib/sanitizer_common/sanitizer_platform.h          |  6 ++++
++ .../sanitizer_platform_interceptors.h              |  4 +--
 + .../sanitizer_platform_limits_posix.cc             | 40 +++++++++++++---------
 + lib/tsan/rtl/tsan_platform_linux.cc                |  2 +-
-+ 11 files changed, 47 insertions(+), 32 deletions(-)
++ 11 files changed, 46 insertions(+), 33 deletions(-)
 +
 +diff --git a/lib/asan/asan_linux.cc b/lib/asan/asan_linux.cc
-+index 6d47ba432..c58dd4864 100644
++index 625f32d40..73cf77aca 100644
 +--- a/lib/asan/asan_linux.cc
 ++++ b/lib/asan/asan_linux.cc
-+@@ -39,7 +39,7 @@
-+ #include <sys/link_elf.h>
++@@ -46,7 +46,7 @@
++ #include <link.h>
 + #endif
 + 
-+-#if SANITIZER_ANDROID || SANITIZER_FREEBSD
-++#if SANITIZER_ANDROID || SANITIZER_FREEBSD || SANITIZER_NONGNU
++-#if SANITIZER_ANDROID || SANITIZER_FREEBSD || SANITIZER_SOLARIS
+++#if SANITIZER_ANDROID || SANITIZER_FREEBSD || SANITIZER_SOLARIS || SANITIZER_NONGNU
 + #include <ucontext.h>
 + extern "C" void* _DYNAMIC;
-+ #else
-+@@ -86,7 +86,7 @@ void AsanApplyToGlobals(globals_op_fptr op, const void *needle) {
++ #elif SANITIZER_NETBSD
++@@ -139,7 +139,7 @@ void AsanApplyToGlobals(globals_op_fptr op, const void *needle) {
 +   UNIMPLEMENTED();
 + }
 + 
@@ -94,49 +89,50 @@ index 000000000000..c9ddfe45c898
 + void AsanCheckDynamicRTPrereqs() {}
 + void AsanCheckIncompatibleRT() {}
 +diff --git a/lib/interception/interception_linux.cc b/lib/interception/interception_linux.cc
-+index 6e908ac01..76c1688ce 100644
++index c991550a4..2b706418b 100644
 +--- a/lib/interception/interception_linux.cc
 ++++ b/lib/interception/interception_linux.cc
-+@@ -24,7 +24,7 @@ bool GetRealFunctionAddress(const char *func_name, uptr *func_addr,
-+   return real == wrapper;
++@@ -43,7 +43,7 @@ bool GetRealFunctionAddress(const char *func_name, uptr *func_addr,
 + }
 + 
-+-#if !defined(__ANDROID__)  // android does not have dlvsym
-++#if !defined(__ANDROID__) && defined(__GLIBC__)  // android does not have dlvsym
++ // Android and Solaris do not have dlvsym
++-#if !SANITIZER_ANDROID && !SANITIZER_SOLARIS
+++#if !SANITIZER_ANDROID && !SANITIZER_SOLARIS && !SANITIZER_NONGNU
 + void *GetFuncAddrVer(const char *func_name, const char *ver) {
 +   return dlvsym(RTLD_NEXT, func_name, ver);
 + }
 +diff --git a/lib/interception/interception_linux.h b/lib/interception/interception_linux.h
-+index 27a66c882..f60c38991 100644
++index 98fe51b85..c13302b98 100644
 +--- a/lib/interception/interception_linux.h
 ++++ b/lib/interception/interception_linux.h
-+@@ -34,7 +34,7 @@ void *GetFuncAddrVer(const char *func_name, const char *ver);
++@@ -35,8 +35,7 @@ void *GetFuncAddrVer(const char *func_name, const char *ver);
 +       (::__interception::uptr) & (func),                                   \
 +       (::__interception::uptr) & WRAP(func))
 + 
-+-#if !defined(__ANDROID__)  // android does not have dlvsym
-++#if !defined(__ANDROID__) && !SANITIZER_NONGNU // android does not have dlvsym
++-// Android and Solaris do not have dlvsym
++-#if !SANITIZER_ANDROID && !SANITIZER_SOLARIS
+++#if !SANITIZER_ANDROID && !SANITIZER_SOLARIS && !SANITIZER_NONGNU
 + #define INTERCEPT_FUNCTION_VER_LINUX_OR_FREEBSD(func, symver) \
 +   (::__interception::real_##func = (func##_f)(                \
 +        unsigned long)::__interception::GetFuncAddrVer(#func, symver))
 +diff --git a/lib/msan/msan_linux.cc b/lib/msan/msan_linux.cc
-+index 0a687f620..0852d97d7 100644
++index 4e6321fcb..4d50feb82 100644
 +--- a/lib/msan/msan_linux.cc
 ++++ b/lib/msan/msan_linux.cc
 +@@ -13,7 +13,7 @@
 + //===----------------------------------------------------------------------===//
 + 
 + #include "sanitizer_common/sanitizer_platform.h"
-+-#if SANITIZER_FREEBSD || SANITIZER_LINUX
-++#if SANITIZER_FREEBSD || SANITIZER_LINUX && !SANITIZER_NONGNU
++-#if SANITIZER_FREEBSD || SANITIZER_LINUX || SANITIZER_NETBSD
+++#if SANITIZER_FREEBSD || (SANITIZER_LINUX && !SANITIZER_NONGNU) || SANITIZER_NETBSD
 + 
 + #include "msan.h"
 + #include "msan_thread.h"
 +diff --git a/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc b/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
-+index 4ed9afedf..64f584e93 100644
++index 24e7548a5..20259b1d6 100644
 +--- a/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
 ++++ b/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
-+@@ -100,7 +100,7 @@ static void ioctl_table_fill() {
++@@ -102,7 +102,7 @@ static void ioctl_table_fill() {
 +   _(SIOCGETVIFCNT, WRITE, struct_sioc_vif_req_sz);
 + #endif
 + 
@@ -145,7 +141,7 @@ index 000000000000..c9ddfe45c898
 +   // Conflicting request ids.
 +   // _(CDROMAUDIOBUFSIZ, NONE, 0);
 +   // _(SNDCTL_TMR_CONTINUE, NONE, 0);
-+@@ -361,7 +361,7 @@ static void ioctl_table_fill() {
++@@ -363,7 +363,7 @@ static void ioctl_table_fill() {
 +   _(VT_WAITACTIVE, NONE, 0);
 + #endif
 + 
@@ -168,24 +164,19 @@ index 000000000000..c9ddfe45c898
 +                        void *old_rlim) {
 +   if (new_rlim) PRE_READ(new_rlim, struct_rlimit64_sz);
 +diff --git a/lib/sanitizer_common/sanitizer_linux_libcdep.cc b/lib/sanitizer_common/sanitizer_linux_libcdep.cc
-+index 52196db12..045d9331f 100644
++index 56fdfc870..a932d5db1 100644
 +--- a/lib/sanitizer_common/sanitizer_linux_libcdep.cc
 ++++ b/lib/sanitizer_common/sanitizer_linux_libcdep.cc
-+@@ -148,7 +148,7 @@ bool SanitizerGetThreadName(char *name, int max_len) {
-+ #endif
++@@ -174,7 +174,7 @@ bool SanitizerGetThreadName(char *name, int max_len) {
 + }
 + 
-+-#if !SANITIZER_FREEBSD && !SANITIZER_ANDROID && !SANITIZER_GO
-++#if !SANITIZER_FREEBSD && !SANITIZER_ANDROID && !SANITIZER_GO && !SANITIZER_NONGNU
++ #if !SANITIZER_FREEBSD && !SANITIZER_ANDROID && !SANITIZER_GO && \
++-    !SANITIZER_NETBSD && !SANITIZER_SOLARIS
+++    !SANITIZER_NETBSD && !SANITIZER_SOLARIS && !SANITIZER_NONGNU
 + static uptr g_tls_size;
 + 
 + #ifdef __i386__
-+@@ -176,11 +176,11 @@ void InitTlsSize() {
-+ }
-+ #else
-+ void InitTlsSize() { }
-+-#endif  // !SANITIZER_FREEBSD && !SANITIZER_ANDROID && !SANITIZER_GO
-++#endif  // !SANITIZER_FREEBSD && !SANITIZER_ANDROID && !SANITIZER_GO && !SANITIZER_NONGNU
++@@ -207,7 +207,7 @@ void InitTlsSize() { }
 + 
 + #if (defined(__x86_64__) || defined(__i386__) || defined(__mips__) \
 +     || defined(__aarch64__) || defined(__powerpc64__) || defined(__s390__) \
@@ -194,7 +185,7 @@ index 000000000000..c9ddfe45c898
 + // sizeof(struct pthread) from glibc.
 + static atomic_uintptr_t kThreadDescriptorSize;
 + 
-+@@ -335,7 +335,7 @@ uptr ThreadSelf() {
++@@ -391,7 +391,7 @@ int GetSizeFromHdr(struct dl_phdr_info *info, size_t size, void *data) {
 + 
 + #if !SANITIZER_GO
 + static void GetTls(uptr *addr, uptr *size) {
@@ -203,33 +194,32 @@ index 000000000000..c9ddfe45c898
 + # if defined(__x86_64__) || defined(__i386__) || defined(__s390__)
 +   *addr = ThreadSelf();
 +   *size = GetTlsSize();
-+@@ -362,7 +362,7 @@ static void GetTls(uptr *addr, uptr *size) {
-+     *addr = (uptr) dtv[2];
-+     *size = (*addr == 0) ? 0 : ((uptr) segbase[0] - (uptr) dtv[2]);
++@@ -432,7 +432,7 @@ static void GetTls(uptr *addr, uptr *size) {
++       *addr = (uptr)tcb->tcb_dtv[1];
++     }
 +   }
 +-#elif SANITIZER_ANDROID
 ++#elif SANITIZER_ANDROID || SANITIZER_NONGNU
 +   *addr = 0;
 +   *size = 0;
-+ #else
-+@@ -373,7 +373,7 @@ static void GetTls(uptr *addr, uptr *size) {
-+ 
++ #elif SANITIZER_SOLARIS
++@@ -448,7 +448,7 @@ static void GetTls(uptr *addr, uptr *size) {
 + #if !SANITIZER_GO
 + uptr GetTlsSize() {
-+-#if SANITIZER_FREEBSD || SANITIZER_ANDROID
-++#if SANITIZER_FREEBSD || SANITIZER_ANDROID || SANITIZER_NONGNU
++ #if SANITIZER_FREEBSD || SANITIZER_ANDROID || SANITIZER_NETBSD || \
++-    SANITIZER_SOLARIS
+++    SANITIZER_SOLARIS || SANITIZER_NONGNU
 +   uptr addr, size;
 +   GetTls(&addr, &size);
 +   return size;
 +diff --git a/lib/sanitizer_common/sanitizer_platform.h b/lib/sanitizer_common/sanitizer_platform.h
-+index 396f7c934..5af6f1ed5 100644
++index 334903c26..fc2afac2c 100644
 +--- a/lib/sanitizer_common/sanitizer_platform.h
 ++++ b/lib/sanitizer_common/sanitizer_platform.h
-+@@ -175,6 +175,13 @@
-+ # define SANITIZER_ARM 0
++@@ -195,6 +195,12 @@
++ # define SANITIZER_SOLARIS32 0
 + #endif
 + 
-++
 ++#if defined(__linux__) && !defined(__GLIBC__)
 ++# define SANITIZER_NONGNU 1
 ++#else
@@ -240,11 +230,11 @@ index 000000000000..c9ddfe45c898
 + // But in some cases (e.g. AArch64's 39-bit address space) SizeClassAllocator64
 + // does not work well and we need to fallback to SizeClassAllocator32.
 +diff --git a/lib/sanitizer_common/sanitizer_platform_interceptors.h b/lib/sanitizer_common/sanitizer_platform_interceptors.h
-+index 0380cee92..0a39abbd0 100644
++index b99ac4480..628d226a1 100644
 +--- a/lib/sanitizer_common/sanitizer_platform_interceptors.h
 ++++ b/lib/sanitizer_common/sanitizer_platform_interceptors.h
-+@@ -31,7 +31,7 @@
-+ # define SI_POSIX 0
++@@ -38,7 +38,7 @@
++ # include "sanitizer_platform_limits_solaris.h"
 + #endif
 + 
 +-#if SANITIZER_LINUX && !SANITIZER_ANDROID
@@ -252,8 +242,17 @@ index 000000000000..c9ddfe45c898
 + # define SI_LINUX_NOT_ANDROID 1
 + #else
 + # define SI_LINUX_NOT_ANDROID 0
++@@ -291,7 +291,7 @@
++   (SI_FREEBSD || SI_MAC || SI_LINUX_NOT_ANDROID)
++ #define SANITIZER_INTERCEPT_ETHER_R (SI_FREEBSD || SI_LINUX_NOT_ANDROID)
++ #define SANITIZER_INTERCEPT_SHMCTL                       \
++-  (SI_NETBSD || SI_SOLARIS || ((SI_FREEBSD || SI_LINUX_NOT_ANDROID) && \
+++  (SI_NETBSD || SI_SOLARIS || ((SI_FREEBSD || SI_LINUX_NOT_ANDROID || SANITIZER_NONGNU) && \
++                  SANITIZER_WORDSIZE == 64))  // NOLINT
++ #define SANITIZER_INTERCEPT_RANDOM_R SI_LINUX_NOT_ANDROID
++ #define SANITIZER_INTERCEPT_PTHREAD_ATTR_GET SI_POSIX
 +diff --git a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
-+index 83f4fd22f..fa8c1b8bd 100644
++index f12e8206a..8880197b0 100644
 +--- a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
 ++++ b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
 +@@ -14,6 +14,9 @@
@@ -296,7 +295,7 @@ index 000000000000..c9ddfe45c898
 + #include <linux/cyclades.h>
 + #include <linux/if_eql.h>
 + #include <linux/if_plip.h>
-+@@ -251,7 +257,7 @@ namespace __sanitizer {
++@@ -252,7 +258,7 @@ namespace __sanitizer {
 +   unsigned struct_itimerspec_sz = sizeof(struct itimerspec);
 + #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
 + 
@@ -305,7 +304,7 @@ index 000000000000..c9ddfe45c898
 +   unsigned struct_ustat_sz = sizeof(struct ustat);
 +   unsigned struct_rlimit64_sz = sizeof(struct rlimit64);
 +   unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
-+@@ -309,7 +315,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(ElfW(Phdr));
++@@ -311,7 +317,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(ElfW(Phdr));
 + unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
 + #endif
 + 
@@ -314,7 +313,7 @@ index 000000000000..c9ddfe45c898
 +   int glob_nomatch = GLOB_NOMATCH;
 +   int glob_altdirfunc = GLOB_ALTDIRFUNC;
 + #endif
-+@@ -403,7 +409,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
++@@ -405,7 +411,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
 +   unsigned struct_termios_sz = sizeof(struct termios);
 +   unsigned struct_winsize_sz = sizeof(struct winsize);
 + 
@@ -323,7 +322,7 @@ index 000000000000..c9ddfe45c898
 +   unsigned struct_arpreq_sz = sizeof(struct arpreq);
 +   unsigned struct_cdrom_msf_sz = sizeof(struct cdrom_msf);
 +   unsigned struct_cdrom_multisession_sz = sizeof(struct cdrom_multisession);
-+@@ -453,7 +459,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
++@@ -455,7 +461,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
 +   unsigned struct_vt_mode_sz = sizeof(struct vt_mode);
 + #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
 + 
@@ -332,7 +331,7 @@ index 000000000000..c9ddfe45c898
 +   unsigned struct_ax25_parms_struct_sz = sizeof(struct ax25_parms_struct);
 +   unsigned struct_cyclades_monitor_sz = sizeof(struct cyclades_monitor);
 + #if EV_VERSION > (0x010000)
-+@@ -821,7 +827,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
++@@ -823,7 +829,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
 +   unsigned IOCTL_VT_WAITACTIVE = VT_WAITACTIVE;
 + #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
 + 
@@ -341,7 +340,7 @@ index 000000000000..c9ddfe45c898
 +   unsigned IOCTL_CYGETDEFTHRESH = CYGETDEFTHRESH;
 +   unsigned IOCTL_CYGETDEFTIMEOUT = CYGETDEFTIMEOUT;
 +   unsigned IOCTL_CYGETMON = CYGETMON;
-+@@ -976,7 +982,7 @@ CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phdr);
++@@ -978,7 +984,7 @@ CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phdr);
 + CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phnum);
 + #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
 + 
@@ -350,7 +349,7 @@ index 000000000000..c9ddfe45c898
 + CHECK_TYPE_SIZE(glob_t);
 + CHECK_SIZE_AND_OFFSET(glob_t, gl_pathc);
 + CHECK_SIZE_AND_OFFSET(glob_t, gl_pathv);
-+@@ -1010,6 +1016,7 @@ CHECK_TYPE_SIZE(iovec);
++@@ -1012,6 +1018,7 @@ CHECK_TYPE_SIZE(iovec);
 + CHECK_SIZE_AND_OFFSET(iovec, iov_base);
 + CHECK_SIZE_AND_OFFSET(iovec, iov_len);
 + 
@@ -358,7 +357,7 @@ index 000000000000..c9ddfe45c898
 + CHECK_TYPE_SIZE(msghdr);
 + CHECK_SIZE_AND_OFFSET(msghdr, msg_name);
 + CHECK_SIZE_AND_OFFSET(msghdr, msg_namelen);
-+@@ -1023,6 +1030,7 @@ CHECK_TYPE_SIZE(cmsghdr);
++@@ -1025,6 +1032,7 @@ CHECK_TYPE_SIZE(cmsghdr);
 + CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_len);
 + CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_level);
 + CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_type);
@@ -366,7 +365,7 @@ index 000000000000..c9ddfe45c898
 + 
 + COMPILER_CHECK(sizeof(__sanitizer_dirent) <= sizeof(dirent));
 + CHECK_SIZE_AND_OFFSET(dirent, d_ino);
-+@@ -1125,7 +1133,7 @@ CHECK_SIZE_AND_OFFSET(mntent, mnt_passno);
++@@ -1127,7 +1135,7 @@ CHECK_SIZE_AND_OFFSET(mntent, mnt_passno);
 + 
 + CHECK_TYPE_SIZE(ether_addr);
 + 
@@ -375,7 +374,7 @@ index 000000000000..c9ddfe45c898
 + CHECK_TYPE_SIZE(ipc_perm);
 + # if SANITIZER_FREEBSD
 + CHECK_SIZE_AND_OFFSET(ipc_perm, key);
-+@@ -1186,7 +1194,7 @@ CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_dstaddr);
++@@ -1188,7 +1196,7 @@ CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_dstaddr);
 + CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_data);
 + #endif
 + 
@@ -384,7 +383,7 @@ index 000000000000..c9ddfe45c898
 + COMPILER_CHECK(sizeof(__sanitizer_mallinfo) == sizeof(struct mallinfo));
 + #endif
 + 
-+@@ -1236,7 +1244,7 @@ COMPILER_CHECK(__sanitizer_XDR_DECODE == XDR_DECODE);
++@@ -1238,7 +1246,7 @@ COMPILER_CHECK(__sanitizer_XDR_DECODE == XDR_DECODE);
 + COMPILER_CHECK(__sanitizer_XDR_FREE == XDR_FREE);
 + #endif
 + 
@@ -393,7 +392,7 @@ index 000000000000..c9ddfe45c898
 + COMPILER_CHECK(sizeof(__sanitizer_FILE) <= sizeof(FILE));
 + CHECK_SIZE_AND_OFFSET(FILE, _flags);
 + CHECK_SIZE_AND_OFFSET(FILE, _IO_read_ptr);
-+@@ -1255,7 +1263,7 @@ CHECK_SIZE_AND_OFFSET(FILE, _chain);
++@@ -1257,7 +1265,7 @@ CHECK_SIZE_AND_OFFSET(FILE, _chain);
 + CHECK_SIZE_AND_OFFSET(FILE, _fileno);
 + #endif
 + 
@@ -403,10 +402,10 @@ index 000000000000..c9ddfe45c898
 + CHECK_SIZE_AND_OFFSET(_obstack_chunk, limit);
 + CHECK_SIZE_AND_OFFSET(_obstack_chunk, prev);
 +diff --git a/lib/tsan/rtl/tsan_platform_linux.cc b/lib/tsan/rtl/tsan_platform_linux.cc
-+index ead1e5704..2c020e3fe 100644
++index e14d5f575..389a3bc88 100644
 +--- a/lib/tsan/rtl/tsan_platform_linux.cc
 ++++ b/lib/tsan/rtl/tsan_platform_linux.cc
-+@@ -284,7 +284,7 @@ void InitializePlatform() {
++@@ -285,7 +285,7 @@ void InitializePlatform() {
 + // This is required to properly "close" the fds, because we do not see internal
 + // closes within glibc. The code is a pure hack.
 + int ExtractResolvFDs(void *state, int *fds, int nfd) {
@@ -418,30 +417,3 @@ index 000000000000..c9ddfe45c898
 +-- 
 +2.16.2
 +
-diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
-index 4f7a2835cc93..80702f3d8fe3 100644
---- a/pkgs/development/compilers/llvm/6/llvm.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm.nix
-@@ -77,6 +77,12 @@ in stdenv.mkDerivation (rec {
-     substituteInPlace unittests/Support/CMakeLists.txt \
-       --replace "add_subdirectory(DynamicLibrary)" ""
-     rm unittests/Support/DynamicLibrary/DynamicLibraryTest.cpp
-+    patch -p1 -i ${./sanitizers-nongnu.patch} -d projects/compiler-rt
-+    sed -i projects/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cc \
-+      -e '1i#define _LINUX_SYSINFO_H'
-+    substituteInPlace projects/compiler-rt/lib/interception/interception_linux.h \
-+      --replace '!defined(__ANDROID__)' \
-+                '!defined(__ANDROID__) && !SANITIZER_NONGNU'
-   '';
- 
-   # hacky fix: created binaries need to be run before installation
-@@ -112,9 +118,6 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-     "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
--
--    "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
--    "-DCOMPILER_RT_BUILD_XRAY=OFF"
-   ];
- 
-   postBuild = ''
