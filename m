@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 1.12.1 -> 1.12.2
-Date: Thu, 15 Mar 2018 03:42:56 +0000
-Message-ID: <37059.c373251319@nixpkgs.nixlore.dev>
-In-Reply-To: <37059@nixpkgs.nixlore.dev>
-References: <37059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: 3.13.0 -> 3.14.0
+Date: Thu, 15 Mar 2018 03:50:14 +0000
+Message-ID: <37061.c373252262@nixpkgs.nixlore.dev>
+In-Reply-To: <37061@nixpkgs.nixlore.dev>
+References: <37061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37059#issuecomment-373251319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37061#issuecomment-373252262
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37059&attempt_id=8c95dacd-9081-4d6b-9c4b-d41294288795)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37061&attempt_id=dc908f6a-72de-4925-b803-e659d22faa51)
 
-Attempted: liferea
+Attempted: logrotate
 
 Partial log (click to expand)
 ```
-make[1]: *** [Makefile:16339: all-recursive] Error 1
-make[1]: Leaving directory '/build/NetworkManager-1.10.4'
-make: *** [Makefile:6746: all] Error 2
-builder for '/nix/store/sjv378pq7z13gnzdacb28cyg7bg1c3m1-network-manager-1.10.4.drv' failed with exit code 2
-cannot build derivation '/nix/store/hxr738cagz1c9vpvzrjl3m4cr43qp5sl-libproxy-0.4.15.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/kmy2f4diqsfhhacmd349kck4p440p82g-glib-networking-2.54.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/b242mjxvm3dpgqmc5wapinqcwvbahwli-geoclue-2.4.7.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/2hj6ck3mv439xxki0grvnfxciv7489ng-webkitgtk-2.18.6.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pmi9k97nl0m9hwqvnbqgxps976kw0mn9-liferea-1.12.2.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/pmi9k97nl0m9hwqvnbqgxps976kw0mn9-liferea-1.12.2.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0
+shrinking /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0/sbin/logrotate
+gzipping man pages under /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0/sbin
+patching script interpreter paths in /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0
+checking for references to /build in /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0...
+moving /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0/sbin/* to /nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0/bin
+/nix/store/4y9bpdd23v1jpibrqzpnc4y4qipmz06y-logrotate-3.14.0
 ```
