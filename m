@@ -1,35 +1,38 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ghcWithPackages: Wrap haddock with GHC lib dir
-Date: Thu, 15 Mar 2018 18:11:19 +0000
-Message-ID: <37132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ghcWithPackages: Wrap haddock with GHC lib dir
+Date: Thu, 15 Mar 2018 18:11:20 +0000
+Message-ID: <37132.patch.2956cc87603b@nixpkgs.nixlore.dev>
+In-Reply-To: <37132@nixpkgs.nixlore.dev>
+References: <37132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37132/commits/2956cc87603b1961ddc0f930c07e51c82613b59a
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#36976
-
-haddock isn't wrapped up in ghcWithPackages and friends. I think it's safe to do so, but I'm unsure whether this is the right approach, so I'm looking for feedback.
-
-###### Things done
-Wrapped up haddock with *only* `-B$NIX_${ghcCommandCaps}_LIBDIR`. I think this is sufficient, but maybe it doesn't hurt to simply use [the wrapper used for eg. the ghc executable](https://github.com/srhb/nixpkgs/blob/ddfe28de224ea279ac4c5117bbe3b459fc742f90/pkgs/development/haskell-modules/with-packages-wrapper.nix#L64), which adds more env vars?
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/with-packages-wrapper.nix            | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37132
-base-commit: 2c0188428626909ddb58e34eb2c12c4329fe214e
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index d858787f43cd..03f0a1dd0a3e 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -95,6 +95,15 @@ symlinkJoin {
+         makeWrapper ${ghc}/bin/$prg $out/bin/$prg --add-flags "${packageDBFlag}=${packageCfgDir}"
+       fi
+     done
++
++    # haddock was referring to the base ghc, https://github.com/NixOS/nixpkgs/issues/36976
++    if [[ -x "${ghc}/bin/haddock" ]]; then
++      rm -f $out/bin/haddock
++      makeWrapper ${ghc}/bin/haddock $out/bin/haddock    \
++        --add-flags '"-B$NIX_${ghcCommandCaps}_LIBDIR"'  \
++        --set "NIX_${ghcCommandCaps}_LIBDIR" "${libDir}"
++    fi
++
+   '' + (lib.optionalString targetPlatform.isDarwin ''
+     # Work around a linker limit in macOS Sierra (see generic-builder.nix):
+     local packageConfDir="$out/lib/${ghc.name}/package.conf.d";
