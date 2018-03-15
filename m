@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 1.12.1 -> 1.12.2
-Date: Thu, 15 Mar 2018 03:24:24 +0000
-Message-ID: <37059.c373248716@nixpkgs.nixlore.dev>
-In-Reply-To: <37059@nixpkgs.nixlore.dev>
-References: <37059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.9.7 -> 2.9.8
+Date: Thu, 15 Mar 2018 03:32:26 +0000
+Message-ID: <37058.c373249958@nixpkgs.nixlore.dev>
+In-Reply-To: <37058@nixpkgs.nixlore.dev>
+References: <37058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37059#issuecomment-373248716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37058#issuecomment-373249958
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37059&attempt_id=c1e68226-3b7a-4dbf-bfcb-0191c3216392)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37058&attempt_id=c1129c9b-2f1a-4e8e-9183-6a0a440a39cd)
 
-Attempted: liferea
+Attempted: libxml2
 
 Partial log (click to expand)
 ```
-make[1]: *** [Makefile:16339: all-recursive] Error 1
-make[1]: Leaving directory '/tmp/nix-build-network-manager-1.10.4.drv-0/NetworkManager-1.10.4'
-make: *** [Makefile:6746: all] Error 2
-builder for ‘/nix/store/70mgfhdr14hr2q5bxbh2j279kg8l58v8-network-manager-1.10.4.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/ap2b0lmwfy372as9nmcr32npsv7pkj44-libproxy-0.4.15.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/swn36hyn180rfm1yr91dislabfpbd04i-glib-networking-2.54.1.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/xiv453kskybfcr8bz93lvrynz4xf53v7-geoclue-2.4.7.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/m90n68b7n917blqb2p4qrkxdrmvyilcv-webkitgtk-2.18.6.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/5p8sqdcw21cj6h3gz81lfnianljyhkk0-liferea-1.12.2.drv’: 2 dependencies couldn't be built
-error: build of ‘/nix/store/5p8sqdcw21cj6h3gz81lfnianljyhkk0-liferea-1.12.2.drv’ failed
+stripping (with command strip and flags -S) in /nix/store/8h6qhd3cmpv07gqm00wgzh2xnzg764vw-libxml2-2.9.8-py/lib
+patching script interpreter paths in /nix/store/8h6qhd3cmpv07gqm00wgzh2xnzg764vw-libxml2-2.9.8-py
+checking for references to /build in /nix/store/8h6qhd3cmpv07gqm00wgzh2xnzg764vw-libxml2-2.9.8-py...
+Moving /nix/store/p6afsiv9112m5dvlhgr4rn6vv3prlc3n-libxml2-2.9.8-bin/bin/xml2-config to /nix/store/gv1ginr7zs2vqbll73rwyyxlnk0vmw4h-libxml2-2.9.8-dev/bin/xml2-config
+rmdir: failed to remove '/nix/store/p6afsiv9112m5dvlhgr4rn6vv3prlc3n-libxml2-2.9.8-bin/bin': Directory not empty
+Moving /nix/store/lfscpas5dnc4jii7qcm8f6zrn6ckplg5-libxml2-2.9.8/lib/xml2Conf.sh to /nix/store/gv1ginr7zs2vqbll73rwyyxlnk0vmw4h-libxml2-2.9.8-dev/lib/xml2Conf.sh
+rmdir: failed to remove '/nix/store/lfscpas5dnc4jii7qcm8f6zrn6ckplg5-libxml2-2.9.8/lib': Directory not empty
+Moving /nix/store/jhyml98yq75n15dk85w0ga4jap887nny-libxml2-2.9.8-man/share/man/man1 to /nix/store/p6afsiv9112m5dvlhgr4rn6vv3prlc3n-libxml2-2.9.8-bin/share/man/man1
+rmdir: failed to remove '/nix/store/jhyml98yq75n15dk85w0ga4jap887nny-libxml2-2.9.8-man/share/man': Directory not empty
+/nix/store/p6afsiv9112m5dvlhgr4rn6vv3prlc3n-libxml2-2.9.8-bin
 ```
