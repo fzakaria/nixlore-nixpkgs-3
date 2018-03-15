@@ -1,15 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: Locally pin deps, enable tests
-Date: Thu, 15 Mar 2018 12:55:51 +0000
-Message-ID: <37094.c373366288@nixpkgs.nixlore.dev>
-In-Reply-To: <37094@nixpkgs.nixlore.dev>
-References: <37094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itk: 4.11.0 -> 4.12.2, fix build
+Date: Thu, 15 Mar 2018 12:56:47 +0000
+Message-ID: <37101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37094#issuecomment-373366288
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37101
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked in 177e20c14e07763fc46137017844d9210bceaf7a
+###### Motivation for this change
+
+previous version didn't build w/gcc7.
+
+/cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37101
+base-commit: b239b00c4871be44e8d52d72bb2de9ceb27e8c64
