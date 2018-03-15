@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into auto-update/osrm-backend
-Date: Thu, 15 Mar 2018 06:29:49 +0000
-Message-ID: <37072.patch.a0f55de22f15@nixpkgs.nixlore.dev>
-In-Reply-To: <37072@nixpkgs.nixlore.dev>
-References: <37072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs: some speech-related things
+Date: Thu, 15 Mar 2018 06:30:46 +0000
+Message-ID: <37068.c373274486@nixpkgs.nixlore.dev>
+In-Reply-To: <37068@nixpkgs.nixlore.dev>
+References: <37068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37072/commits/a0f55de22f15c5c56664e464e3753a27f868d5eb
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37068#issuecomment-373274486
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a0f55de22f15c5c56664e464e3753a27f868d5eb is a merge and has no patch of its own.]
+Overall LGTM.  Please consider adding the top three commits here (all for speech-tools): https://github.com/dtzWill/nixpkgs/commits/speech
+
+* 2.4 -> 2.5
+* run tests
+* fix w/musl
