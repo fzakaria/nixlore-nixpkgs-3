@@ -1,15 +1,16 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: never assert stdenv.isLinux or stdenv.isDarwin
-Date: Thu, 15 Mar 2018 07:45:57 +0000
-Message-ID: <37029.c373289056@nixpkgs.nixlore.dev>
-In-Reply-To: <37029@nixpkgs.nixlore.dev>
-References: <37029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcm: init at 201710
+Date: Thu, 15 Mar 2018 07:48:07 +0000
+Message-ID: <36928.c373289518@nixpkgs.nixlore.dev>
+In-Reply-To: <36928@nixpkgs.nixlore.dev>
+References: <36928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37029#issuecomment-373289056
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36928#issuecomment-373289518
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or hmm, maybe it's actually that `sysdig` declares `darwin` in `meta.platforms` when it shouldn't. Regardless, something to investigate.
+ahh, i'm feeling a bit stupid regarding aarch64 :)
+Thanks for your contrib!
