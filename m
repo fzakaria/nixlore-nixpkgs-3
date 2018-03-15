@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.8.1 -> 1.9.0
-Date: Thu, 15 Mar 2018 09:21:01 +0000
-Message-ID: <37081.c373311174@nixpkgs.nixlore.dev>
-In-Reply-To: <37081@nixpkgs.nixlore.dev>
-References: <37081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/window-managers: actually add evilwm to default.nix
+Date: Thu, 15 Mar 2018 09:24:01 +0000
+Message-ID: <37084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37081#issuecomment-373311174
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37084
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37081&attempt_id=6a79a0e7-0454-488e-af65-d88ed04988cf)
+Commit 1f2b938 introduced a module for evilwm as a window-manager, but
+did not actually add this module to window-manager's default.nix which
+renders it useless.
 
-Attempted: poco
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoDataSQLite.so.60
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoRedis.so.60
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoData.so.60
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoMongoDB.so.60
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoUtil.so.60
-shrinking /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib/libPocoZip.so.60
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/lib  /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0/bin
-patching script interpreter paths in /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0
-checking for references to /build in /nix/store/n66s6hq39pqk83sn77pz2ff02m642hzs-poco-1.9.0...
-```
+Without this, evilwm isn't actually usable in configuration.nix.  This should please go into 18.03!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37084
+base-commit: 2e7577c99b53357ba3f0076d808e83273394b70a
