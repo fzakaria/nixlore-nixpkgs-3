@@ -1,27 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas, numpy: fix w/musl
-Date: Thu, 15 Mar 2018 23:56:08 +0000
-Message-ID: <37047.c373559623@nixpkgs.nixlore.dev>
-In-Reply-To: <37047@nixpkgs.nixlore.dev>
-References: <37047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Thu, 15 Mar 2018 23:59:43 +0000
+Message-ID: <36927.rc174967076@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc174957131@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc174957131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37047#issuecomment-373559623
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174967076
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37047&attempt_id=3f5039fd-9878-45c2-97fe-cdbf011dfb09)
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,492 @@
+> [...]
+> +      serviceConfig = {
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        # Only run when no other process is using CPU or disk
+> +        CPUSchedulingPolicy = "idle";
+> +        IOSchedulingClass = "idle";
+> +        ProtectSystem = "full";
+> +        #FIXME:
 
-Attempted: openblas
-
-Partial log (click to expand)
-```
-these paths will be fetched (5.19 MiB download, 44.12 MiB unpacked):
-  /nix/store/8psxnx4jdpr052mhzfw2f0fy749va2gs-gfortran-7.3.0-lib
-  /nix/store/mksjkzkxj7g7qws782dhlwb6zxyma5ks-openblas-0.2.20
-copying path '/nix/store/8psxnx4jdpr052mhzfw2f0fy749va2gs-gfortran-7.3.0-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/mksjkzkxj7g7qws782dhlwb6zxyma5ks-openblas-0.2.20' from 'https://cache.nixos.org'...
-/nix/store/mksjkzkxj7g7qws782dhlwb6zxyma5ks-openblas-0.2.20
-```
+I went for the assertion, but `root` doesn't have an entry in `config.users` by default, so it is treated specially.
