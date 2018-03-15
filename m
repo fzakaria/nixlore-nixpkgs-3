@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: Strip bonus libraries
-Date: Thu, 15 Mar 2018 17:49:22 +0000
-Message-ID: <37056.c373465549@nixpkgs.nixlore.dev>
-In-Reply-To: <37056@nixpkgs.nixlore.dev>
-References: <37056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tortoisehg: 4.5 -> 4.5.2
+Date: Thu, 15 Mar 2018 17:56:25 +0000
+Message-ID: <37129.c373467923@nixpkgs.nixlore.dev>
+In-Reply-To: <37129@nixpkgs.nixlore.dev>
+References: <37129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37056#issuecomment-373465549
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37129#issuecomment-373467923
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that might be easily fixed:
+No attempt on x86_64-darwin
 
-"gettext" does not provide libintl for Linux while it does for macOS. "libiconv" provides libiconv regardless of system though.
+The following builds were skipped because they don't evaluate on x86_64-darwin: tortoisehg
+
+No log is available.
