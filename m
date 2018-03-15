@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 1.9.2 -> 2.0.0
-Date: Thu, 15 Mar 2018 18:48:31 +0000
-Message-ID: <37136.c373484082@nixpkgs.nixlore.dev>
-In-Reply-To: <37136@nixpkgs.nixlore.dev>
-References: <37136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resilio-sync: 2.5.2 -> 2.5.12
+Date: Thu, 15 Mar 2018 18:49:21 +0000
+Message-ID: <37137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37136#issuecomment-373484082
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37137
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37136&attempt_id=7a0607ec-98d8-4e13-a6bd-c1efd4b782f8)
+###### Motivation for this change
 
-Attempted: urh
+resilio-sync: 2.5.2 -> 2.5.12
 
-Partial log (click to expand)
-```
-shrinking /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/lib/python3.6/site-packages/urh/cythonext/signalFunctions.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/lib/python3.6/site-packages/urh/cythonext/util.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/lib/python3.6/site-packages/urh/dev/native/lib/hackrf.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/lib/python3.6/site-packages/urh/dev/native/lib/rtlsdr_fallback.cpython-36m-aarch64-linux-gnu.so
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/lib  /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/bin
-patching script interpreter paths in /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0
-checking for references to /build in /nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0...
-wrapping `/nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0/bin/urh'...
-/nix/store/rfdns50324nz4xxzbrknr2im7mcvb17v-urh-2.0.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37137
+base-commit: 5931f463ad7ce027d20041a0e316275dbda6d77b
