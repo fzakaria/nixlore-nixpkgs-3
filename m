@@ -1,27 +1,27 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 1.6.2 -> 1.6.3
-Date: Thu, 15 Mar 2018 02:16:20 +0000
-Message-ID: <36865.rc174661065@nixpkgs.nixlore.dev>
-In-Reply-To: <36865.rc173865308@nixpkgs.nixlore.dev>
-References: <36865@nixpkgs.nixlore.dev> <36865.rc173865308@nixpkgs.nixlore.dev>
+Date: Thu, 15 Mar 2018 02:16:27 +0000
+Message-ID: <36865.rc174661082@nixpkgs.nixlore.dev>
+In-Reply-To: <36865.rc173865867@nixpkgs.nixlore.dev>
+References: <36865@nixpkgs.nixlore.dev> <36865.rc173865867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36865#discussion_r174661065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36865#discussion_r174661082
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-> @@ -196,15 +195,14 @@ in
+> diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+> @@ -1,36 +1,37 @@
 > [...]
->          RuntimeDirectory = "mosquitto";
->          WorkingDirectory = cfg.dataDir;
->          Restart = "on-failure";
-> -        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf} -d";
-> +        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf}";
->          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> -        PIDFile = "/run/mosquitto/pid";
-> +        PrivateTmp = true;
+> +  meta = with lib; {
+>      description = "An open source MQTT v3.1/3.1.1 broker";
+> -    platforms = stdenv.lib.platforms.unix;
+> +    homepage = https://mosquitto.org/;
+>      # http://www.eclipse.org/legal/epl-v10.html (free software, copyleft)
+> -    license = stdenv.lib.licenses.epl10;
+> +    license = licenses.epl10;
+> +    maintainer = with maintainers; [ peterhoeg ];
 
-I don't know if it does put anything there but it's one of those "just to be on the safe side" things. In any case, with ```DynamicUser = true;``` this is set anyway.
+:+1:
