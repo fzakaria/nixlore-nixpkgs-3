@@ -1,23 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ravloony" <ravloony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv5tel-linux bootstrap tarball SIGILLs
-Date: Tue, 06 Mar 2018 19:05:18 +0000
-Message-ID: <17988.c370891705@nixpkgs.nixlore.dev>
-In-Reply-To: <17988@nixpkgs.nixlore.dev>
-References: <17988@nixpkgs.nixlore.dev>
+Subject: Re: autossh: systemd service doesn't get ssh agent socket path
+Date: Thu, 15 Mar 2018 08:30:39 +0000
+Message-ID: <17901.c373298504@nixpkgs.nixlore.dev>
+In-Reply-To: <17901@nixpkgs.nixlore.dev>
+References: <17901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17988#issuecomment-370891705
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17901#issuecomment-373298504
+X-GitHub-Login: ravloony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like this was built using musl 1.1.11, and bouncing through commit logs shortly thereafter indeed an armv5 atomics/TLS issue was fixed:
->
-> https://git.musl-libc.org/cgit/musl/commit/?id=9ee57db8834ee0d9adb1e6a84a75b0818dbfca69
+Sorry for the zombie resurrection, but is this still current? I have no ssh-agent socket in /run/user/1000/  and instead I use a unique ssh key for this purpose.
 
-Ah, thanks! That does sound plausible.
-
-> Alignment issue also explains why it seems to work on qemu, which probably (?) doesn't die as badly with unaligned things. Or maybe it does and that's unrelated :). Anyway it seems likely you either already saw that commit and that's partly what informed your conclusion above, or that that commit sure seems to address the problem you describe (and has long been included in the musl used by nixpkgs).
-
-I don't have either ARMv5 hardware or QEMU set up for ARMv5, it's just that the instruction set versions are (mostly) backwards-compatible and in practice the binaries for older ARMs run fine on newer ARMs (possibly with some obsolete instructions trapped and emulated in the kernel). And to clarify the same broken v5 binary runs fine on v6/v7 so I couldn't debug it on my actual HW.  I did look in musl sources once and saw it use different mechanism for various things (including fetching the TLS pointer like in the commit above) depending on the ARM ISA version, it was mostly a guess though.
+But, as a question, doesn't the ssh-agent go away after a while when I am not using the computer? Surely this would defeat the whole purpose of the autossh tunnel in the first place? There are probably other scenarios, but in my usage, the autossh tunnel remains connected to my server, so that I can ssh to it from elsewhere.
