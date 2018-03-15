@@ -1,22 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 15 Mar 2018 23:42:58 +0000
-Message-ID: <37012.rc174964762@nixpkgs.nixlore.dev>
-In-Reply-To: <37012.rc174880385@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev> <37012.rc174880385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openblas, numpy: fix w/musl
+Date: Thu, 15 Mar 2018 23:55:35 +0000
+Message-ID: <37047.c373559528@nixpkgs.nixlore.dev>
+In-Reply-To: <37047@nixpkgs.nixlore.dev>
+References: <37047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r174964762
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37047#issuecomment-373559528
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-> @@ -14,6 +14,8 @@ appleDerivation {
->        -Wl,-reexport_library -Wl,$out/lib/libcharset.dylib
->    '';
->  
-> +  setup-hook = ../../../../development/libraries/libiconv/setup-hook.sh;
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37047&attempt_id=6706a1aa-12cd-449e-91b0-e29bec7d3756)
 
-Define it once elsewhere and pass it in as an argument?
+Attempted: openblas
+
+Partial log (click to expand)
+```
+these paths will be fetched (5.86 MiB download, 86.99 MiB unpacked):
+  /nix/store/7x23jksd0lnxah2rhnf56xlfysdyl15r-openblas-0.2.20
+  /nix/store/jar95aljq4zcwxkxq981yv0bpk9ii1px-gfortran-7.3.0-lib
+copying path '/nix/store/jar95aljq4zcwxkxq981yv0bpk9ii1px-gfortran-7.3.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/7x23jksd0lnxah2rhnf56xlfysdyl15r-openblas-0.2.20' from 'https://cache.nixos.org'...
+/nix/store/7x23jksd0lnxah2rhnf56xlfysdyl15r-openblas-0.2.20
+```
