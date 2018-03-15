@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spice-gtk-0.34 fails to install from nixpkgs-18.09pre131986.893b69a54cb
-Date: Thu, 15 Mar 2018 17:22:46 +0000
-Message-ID: <37110.c373456924@nixpkgs.nixlore.dev>
-In-Reply-To: <37110@nixpkgs.nixlore.dev>
-References: <37110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: 1.8 -> 1.9
+Date: Thu, 15 Mar 2018 17:28:15 +0000
+Message-ID: <37125.merged.1521134895@nixpkgs.nixlore.dev>
+In-Reply-To: <37125@nixpkgs.nixlore.dev>
+References: <37125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37110#issuecomment-373456924
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37125
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your report. I could reproduce this and will look into it.
+Merged into master as f6cdd2f5f7def7c275fa81645509830ac709eb69.
