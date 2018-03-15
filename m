@@ -1,15 +1,15 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Spacy
-Date: Thu, 15 Mar 2018 07:07:40 +0000
-Message-ID: <36899.c373281785@nixpkgs.nixlore.dev>
-In-Reply-To: <36899@nixpkgs.nixlore.dev>
-References: <36899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: 2017-11-10 -> 2018-03-10
+Date: Thu, 15 Mar 2018 07:21:59 +0000
+Message-ID: <36795.c373284254@nixpkgs.nixlore.dev>
+In-Reply-To: <36795@nixpkgs.nixlore.dev>
+References: <36795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36899#issuecomment-373281785
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36795#issuecomment-373284254
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I would be saddened if spacy was disabled on python3 as I personally don't use python2 anymore. What about creating a ftfy_v4 package alongside the ftfy package?
+@teto I think it would be better if you propose your changes in a separate PR. I'm not sure I follow all of them.
