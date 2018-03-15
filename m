@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, firefox-bin: 58.0.2 -> 59.0, firefos-esr: 52.6.0esr -> 52.7.0esr [Critical security fixes]
-Date: Thu, 15 Mar 2018 06:22:20 +0000
-Message-ID: <37040.c373273145@nixpkgs.nixlore.dev>
-In-Reply-To: <37040@nixpkgs.nixlore.dev>
-References: <37040@nixpkgs.nixlore.dev>
+Subject: Re: "With-packages" wrapper for GHC does not wrap Haddock
+Date: Thu, 15 Mar 2018 06:34:23 +0000
+Message-ID: <36976.c373275087@nixpkgs.nixlore.dev>
+In-Reply-To: <36976@nixpkgs.nixlore.dev>
+References: <36976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040#issuecomment-373273145
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36976#issuecomment-373275087
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37040&attempt_id=dc4532a4-7f6f-4669-ac5e-7e0c01783562)
-
-Attempted: firefox
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-glibPreFixupPhase
-hicolorPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a970i2k2phxa4ibf2x2fwn6j1v5c6c8c-adwaita-icon-theme-3.26.1
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/a970i2k2phxa4ibf2x2fwn6j1v5c6c8c-adwaita-icon-theme-3.26.1
-checking for references to /build in /nix/store/a970i2k2phxa4ibf2x2fwn6j1v5c6c8c-adwaita-icon-theme-3.26.1...
-cannot build derivation '/nix/store/39zzdkpmidgwh58kcwfd2lgmqxpxy1mg-firefox-59.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/39zzdkpmidgwh58kcwfd2lgmqxpxy1mg-firefox-59.0.drv' failed
-```
+Oh, I see, the resulting haddock is just a symlink to the generic (ghc-8.2) haddock, which does not point its -B flag at the combined set from ghcWithPackages. I wonder how difficult that would be to fix...
