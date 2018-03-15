@@ -1,19 +1,27 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: add a binary wheel release for Darwin
-Date: Thu, 15 Mar 2018 02:15:58 +0000
-Message-ID: <37044.c373237807@nixpkgs.nixlore.dev>
-In-Reply-To: <37044@nixpkgs.nixlore.dev>
-References: <37044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.2 -> 1.6.3
+Date: Thu, 15 Mar 2018 02:16:20 +0000
+Message-ID: <36865.rc174661065@nixpkgs.nixlore.dev>
+In-Reply-To: <36865.rc173865308@nixpkgs.nixlore.dev>
+References: <36865@nixpkgs.nixlore.dev> <36865.rc173865308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37044#issuecomment-373237807
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36865#discussion_r174661065
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar [python36 builds but errors in Keras due to lack of absl (nixpkgs: `pythonPackages.absl-py`)](https://gist.github.com/lukeadams/02675dac3c8d109ccd1ad06f3f805898)
+> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+> @@ -196,15 +195,14 @@ in
+> [...]
+>          RuntimeDirectory = "mosquitto";
+>          WorkingDirectory = cfg.dataDir;
+>          Restart = "on-failure";
+> -        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf} -d";
+> +        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf}";
+>          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> -        PIDFile = "/run/mosquitto/pid";
+> +        PrivateTmp = true;
 
-[python27 build fails with this error](https://gist.github.com/lukeadams/4d011e0a944b6ee212b4782745819b6e) Looks like `pythonPackages.enum-compat` in nixpkgs would solve it (Or just adding `python27Packages.enum34` on python2.x only)
-
-I'll have more time to test tomorrow
+I don't know if it does put anything there but it's one of those "just to be on the safe side" things. In any case, with ```DynamicUser = true;``` this is set anyway.
