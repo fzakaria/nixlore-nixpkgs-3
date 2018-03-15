@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix minimal-kernel override mechanism
-Date: Fri, 02 Mar 2018 08:20:55 +0000
-Message-ID: <19970.closed.1519978855@nixpkgs.nixlore.dev>
-In-Reply-To: <19970@nixpkgs.nixlore.dev>
-References: <19970@nixpkgs.nixlore.dev>
+Subject: Re: fetchbower: ability to fetch local package
+Date: Thu, 15 Mar 2018 22:26:58 +0000
+Message-ID: <19644.c373542701@nixpkgs.nixlore.dev>
+In-Reply-To: <19644@nixpkgs.nixlore.dev>
+References: <19644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19970
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19644#issuecomment-373542701
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there an update on this? I'm currently running into this issue.
