@@ -1,37 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: add a binary wheel release for Darwin
-Date: Thu, 15 Mar 2018 02:26:23 +0000
-Message-ID: <37044.c373239451@nixpkgs.nixlore.dev>
-In-Reply-To: <37044@nixpkgs.nixlore.dev>
-References: <37044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 2.4.1 -> 2.4.2
+Date: Thu, 15 Mar 2018 02:35:30 +0000
+Message-ID: <37055.c373240874@nixpkgs.nixlore.dev>
+In-Reply-To: <37055@nixpkgs.nixlore.dev>
+References: <37055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37044#issuecomment-373239451
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37055#issuecomment-373240874
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can't but there is not much risk. Do it anyway is say! :)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37055&attempt_id=26f15611-d546-4b4b-b778-eafb5c42d9ae)
 
-On Mar 14, 2018 10:16 PM, "Luke Adams" <notifications@github.com> wrote:
+Attempted: libwebsockets
 
-> @abbradar <https://github.com/abbradar> python36 builds but errors in
-> Keras due to lack of absl (nixpkgs: pythonPackages.absl-py)
-> <https://gist.github.com/lukeadams/02675dac3c8d109ccd1ad06f3f805898>
->
-> python27 build fails with this error
-> <https://gist.github.com/lukeadams/4d011e0a944b6ee212b4782745819b6e>
-> Looks like pythonPackages.enum-compat in nixpkgs would solve it (Or just
-> adding python27Packages.enum34 on python2.x only)
->
-> I'll have more time to test tomorrow
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/37044#issuecomment-373237807>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAErrFWEipdGtcQaaBDwHXaTN9dRjW8Qks5tec7jgaJpZM4SrXgr>
-> .
->
+Partial log (click to expand)
+```
+shrinking /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/bin/libwebsockets-test-server-extpoll
+shrinking /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/bin/libwebsockets-test-server-libuv
+shrinking /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/bin/libwebsockets-test-fuzxy
+shrinking /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/bin/libwebsockets-test-server
+shrinking /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/lib/libwebsockets.so.12
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/lib  /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2/bin
+patching script interpreter paths in /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2
+checking for references to /build in /nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2...
+/nix/store/6nm01ygxkl4bg43aavnyicabwg73xsi0-libwebsockets-2.4.2
+```
