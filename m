@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Weechat plugin split
-Date: Thu, 15 Mar 2018 12:04:32 +0000
-Message-ID: <25274.c373353668@nixpkgs.nixlore.dev>
+Date: Thu, 15 Mar 2018 12:32:10 +0000
+Message-ID: <25274.c373360161@nixpkgs.nixlore.dev>
 In-Reply-To: <25274@nixpkgs.nixlore.dev>
 References: <25274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#issuecomment-373353668
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#issuecomment-373360161
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it doesn't currently have support for this, largely because lua library support in nixpkgs isn't that great in general as far as I remember. I seem to remember @teto doing some work on that, maybe you can advise?
+the work is visible here https://github.com/NixOS/nixpkgs/pull/33903. It works well except for some torch packages. I have yet to understand what's the problem there.
