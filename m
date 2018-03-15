@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 0.8.6 -> 0.9.0
-Date: Thu, 15 Mar 2018 13:29:59 +0000
-Message-ID: <37104.c373375748@nixpkgs.nixlore.dev>
-In-Reply-To: <37104@nixpkgs.nixlore.dev>
-References: <37104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.0.1 -> 5.0.2
+Date: Thu, 15 Mar 2018 13:30:33 +0000
+Message-ID: <37108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37104#issuecomment-373375748
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37108
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37104&attempt_id=93114742-76c8-4b3a-9e8a-2427ade6edb8)
+###### Motivation for this change
+[bugfixes](https://github.com/grafana/grafana/releases/tag/v5.0.2)
 
-Attempted: samplv1
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/lib/lv2/samplv1.lv2/samplv1.so
-shrinking /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/lib/libsamplv1_ui.so.0.9.0
-shrinking /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/lib/libsamplv1.so.0.9.0
-gzipping man pages under /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/lib  /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0/bin
-patching script interpreter paths in /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0
-checking for references to /build in /nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0...
-postPatchMkspecs
-/nix/store/ifwnw8ij6fa71fgqxjsxgzhc68pnx9l2-samplv1-0.9.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37108
+base-commit: b239b00c4871be44e8d52d72bb2de9ceb27e8c64
