@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Spacy
-Date: Thu, 15 Mar 2018 08:39:58 +0000
-Message-ID: <36899.c373300747@nixpkgs.nixlore.dev>
-In-Reply-To: <36899@nixpkgs.nixlore.dev>
-References: <36899@nixpkgs.nixlore.dev>
+Subject: Re: QGIS problem with ~/.qgis2/qgis.db permissions
+Date: Thu, 15 Mar 2018 08:50:48 +0000
+Message-ID: <37042.c373303340@nixpkgs.nixlore.dev>
+In-Reply-To: <37042@nixpkgs.nixlore.dev>
+References: <37042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36899#issuecomment-373300747
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37042#issuecomment-373303340
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, it's the other way round. Ftfy v5 only works with Python 3.
-`pythonPackages` should be a consistent set of packages. Therefore, we usually do not want multiple versions of the same package in there.
+This doesn't happen for me on darwin.
