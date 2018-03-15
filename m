@@ -1,39 +1,23 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos ddclient: support multiple domains and run via systemd timer
-Date: Thu, 15 Mar 2018 19:40:06 +0000
-Message-ID: <36864.rc174907846@nixpkgs.nixlore.dev>
-In-Reply-To: <36864.patch.642c8a8d8dae@nixpkgs.nixlore.dev>
-References: <36864@nixpkgs.nixlore.dev> <36864.patch.642c8a8d8dae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
+Date: Thu, 15 Mar 2018 20:07:12 +0000
+Message-ID: <36739.c373506254@nixpkgs.nixlore.dev>
+In-Reply-To: <36739@nixpkgs.nixlore.dev>
+References: <36739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36864#discussion_r174907846
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-373506254
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-> @@ -75,9 +68,12 @@ with lib;
-> [...]
-> -        default = 600;
-> -        type = int;
-> -        description = "The interval at which to run the check and update.";
-> +        default = "10min";
-> +        type = str;
-> +        description = ''
-> +          The interval at which to run the check and update.
-> +          See <command>man 7 systemd.time</command> for the format.
+```
+❯ nix-build nixos/release.nix -A tests.kubernetes.dns.singlenode -A tests.kubernetes.dns.multinode -A tests.kubernetes.rbac.singlenode -A tests.kubernetes.rbac.multinode
+/nix/store/jnc32k3xixs12bchmpdwahcsn9hvb4k3-vm-test-run-kubernetes-dns-singlenode
+/nix/store/rf5sw70z1g2hxq3zxh5k6jh4z7kagahd-vm-test-run-kubernetes-dns-multinode
+/nix/store/yak4mp3j61mn74g89bj9blwkl8pcp2xb-vm-test-run-kubernetes-rbac-singlenode
+/nix/store/jypgf9zbwhiwcpcqwlxlcpgd42c7dw35-vm-test-run-kubernetes-rbac-multinode
+```
 
-Instead of
-```xml
-See <command>man 7 systemd.time</command> for the format.
-```
-it is nicer to directly reference the document:
-```xml
-See
-<citerefentry>
-  <refentrytitle>systemd.time</refentrytitle>
-  <manvolnum>7</manvolnum>
-</citerefentry>
-for the format.
-```
+Looks good to me. @Mic92 Should I keep in the changes you made to release.nix or not? It seems they do nothing for ofborg, not sure about Hydra.
