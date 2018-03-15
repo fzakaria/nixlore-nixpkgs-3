@@ -1,15 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiabl: 0.87 -> 2017-09-26
-Date: Thu, 15 Mar 2018 13:12:10 +0000
-Message-ID: <37100.c373370735@nixpkgs.nixlore.dev>
-In-Reply-To: <37100@nixpkgs.nixlore.dev>
-References: <37100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 0.63.3 -> 0.65.5
+Date: Thu, 15 Mar 2018 13:14:02 +0000
+Message-ID: <37103.c373371255@nixpkgs.nixlore.dev>
+In-Reply-To: <37103@nixpkgs.nixlore.dev>
+References: <37103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37100#issuecomment-373370735
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37103#issuecomment-373371255
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stefano-m  Find out your current commit with `nixos-version` (look at the suffix), then clone nixpkgs repository (`git clone https://github.com/NixOS/nixpkgs`), checkout current commit (`git checkout commit_hash`), fetch my changes (`git fetch origin refs/pull/37100/head`) and cherry-pick my patch atop your current commit (`git cherry-pick 085be65ae14491551a0997801e0e802d3aef5510`). Then you can rebuild NixOS with `nixos-rebuild switch -I /path/to/repository`.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37103&attempt_id=0aa7252a-babd-443c-82db-4011fc21bdfb)
+
+Attempted: tests.home-assistant
+
+Partial log (click to expand)
+```
+cleaning up
+killing hass (pid 627)
+
+### home-assistant.log ###
+2018-03-15 13:13:51 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2018-03-15 13:14:01 WARNING (MainThread) [hbmqtt.mqtt.protocol.handler] BrokerProtocolHandler Unhandled exception in reader coro: IncompleteReadError('0 bytes read on a total of 1 expected bytes',)
+
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/mvw06b856lzlfpn5905ps9wnbqdr5pxm-vm-test-run-home-assistant
+```
