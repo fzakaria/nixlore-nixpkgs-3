@@ -1,46 +1,31 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 5.0.1 -> 5.0.2
-Date: Thu, 15 Mar 2018 13:30:34 +0000
-Message-ID: <37108.patch.12cce9cf6a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <37108@nixpkgs.nixlore.dev>
-References: <37108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 0.63.3 -> 0.65.5
+Date: Thu, 15 Mar 2018 13:34:39 +0000
+Message-ID: <37103.c373377142@nixpkgs.nixlore.dev>
+In-Reply-To: <37103@nixpkgs.nixlore.dev>
+References: <37103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37108/commits/12cce9cf6a0f2e090ac73eb0e305f0ce95e70e82
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37103#issuecomment-373377142
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37103&attempt_id=ded40209-adff-4481-9d95-cf2839861df5)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index b255a153a2b9..dbc24e55c20c 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
- 
- buildGoPackage rec {
--  version = "5.0.1";
-+  version = "5.0.2";
-   name = "grafana-${version}";
-   goPackagePath = "github.com/grafana/grafana";
- 
-@@ -9,12 +9,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "0nvns6ysnl7a4blcq9iyhhn9nxhk8fpwkfzlyvm8dx6y8hwawlq1";
-+    sha256 = "0lwv6k8yp1jpp3ghizvrnnb5zpnsbkyd1i9ggy4gbs68mg8xzp19";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://grafana-releases.s3.amazonaws.com/release/grafana-${version}.linux-x64.tar.gz";
--    sha256 = "1zjy4h2w8dghqziafn23msl29yds9w4q0ryywv1sdrzkb1331cyk";
-+    sha256 = "06qqi5v9s9ni4a380alsc3f53hvmmypqgm3cc25hl3ld5w3zdlkd";
-   };
- 
-   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
+Attempted: home-assistant, python36Packages.hbmqtt
+
+Partial log (click to expand)
+```
+tests/components/test_introduction.py .                                  [ 73%]
+tests/components/test_logger.py ....                                     [ 75%]
+tests/components/test_script.py .....                                    [ 78%]
+tests/components/test_shell_command.py ......                            [ 82%]
+tests/components/test_system_log.py ...............                      [ 91%]
+tests/components/test_websocket_api.py ..............                    [100%]
+
+========================= 163 passed in 28.03 seconds ==========================
+/nix/store/gyg7xakyyjqby4sai6fd5cziqy73b1m8-homeassistant-0.65.5
+/nix/store/xrjkr2ks1ca825d1vr01zqny4aikjilh-python3.6-hbmqtt-0.9.2
+```
