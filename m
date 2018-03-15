@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Thu, 15 Mar 2018 02:21:54 +0000
-Message-ID: <36948.c373238782@nixpkgs.nixlore.dev>
-In-Reply-To: <36948@nixpkgs.nixlore.dev>
-References: <36948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webkitgtk: 2.18 -> 2.20
+Date: Thu, 15 Mar 2018 02:24:09 +0000
+Message-ID: <37050.c373239115@nixpkgs.nixlore.dev>
+In-Reply-To: <37050@nixpkgs.nixlore.dev>
+References: <37050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-373238782
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37050#issuecomment-373239115
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the 18.09 milestone because I definitely want this to happen by then. *Not* trying to say it shouldn't also happen for 18.03 :).
+It worked. Binaries seem to run.
+Since there don't seem to be any critical security fixes, I'll leave this till the weekend to see if somebody wants to take care of darwin support. If nobody shows up, I'll re-add the 2.18 file for Darwin.
