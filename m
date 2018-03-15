@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbouncer: 1.7.2 -> 1.8.1
-Date: Thu, 15 Mar 2018 07:55:39 +0000
-Message-ID: <37076.c373291020@nixpkgs.nixlore.dev>
-In-Reply-To: <37076@nixpkgs.nixlore.dev>
-References: <37076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs: some speech-related things
+Date: Thu, 15 Mar 2018 07:56:40 +0000
+Message-ID: <37068.c373291229@nixpkgs.nixlore.dev>
+In-Reply-To: <37068@nixpkgs.nixlore.dev>
+References: <37068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37076#issuecomment-373291020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37068#issuecomment-373291229
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37076&attempt_id=c6065b14-26e0-4ff0-995d-99f887ddd33d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37068&attempt_id=47466893-58b0-4f41-93ac-749382a463cf)
 
-Attempted: pgbouncer
+Attempted: speech-tools
 
 Partial log (click to expand)
 ```
-     INSTALL  doc/pgbouncer.5 /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1/share/man/man5
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1
-shrinking /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1/bin/pgbouncer
-gzipping man pages under /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1/bin 
-patching script interpreter paths in /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1
-checking for references to /tmp/nix-build-pgbouncer-1.8.1.drv-0 in /nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1...
-/nix/store/29ywgqx9kl3bv67b4r19yydrvwj29ssb-pgbouncer-1.8.1
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/lib  /nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin
+patching script interpreter paths in /nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin/resynth: interpreter directive changed from "/bin/sh -eu" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -eu"
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin/make_wagon_desc: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin/est_program: interpreter directive changed from " /bin/sh -eu" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -eu"
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin/est_gdb: interpreter directive changed from "/bin/sh -eux" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -eux"
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0/bin/est_examples: interpreter directive changed from " /bin/sh -eu" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh -eu"
+checking for references to /build in /nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0...
+/nix/store/nzr3cvqwjwf23hzf1kwy1hvxq4rsy7yi-speech_tools-2.5.0
 ```
