@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt*: Failing builds with nix-build, success in nix-shell
-Date: Thu, 15 Mar 2018 09:03:40 +0000
-Message-ID: <36903.c373306622@nixpkgs.nixlore.dev>
-In-Reply-To: <36903@nixpkgs.nixlore.dev>
-References: <36903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teyjus: 2.0b2 -> 2.1
+Date: Thu, 15 Mar 2018 09:08:45 +0000
+Message-ID: <36702.c373307935@nixpkgs.nixlore.dev>
+In-Reply-To: <36702@nixpkgs.nixlore.dev>
+References: <36702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36903#issuecomment-373306622
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-373307935
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please check out #37082 - my attempt at forcing qmake to use bash instead of `/bin/sh`
+This change does not do what the commit message claims (it probably fixes the hash but does not perform any update). @ryantm did you look at this patch before opening this PR?
