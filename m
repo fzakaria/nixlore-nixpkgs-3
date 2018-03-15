@@ -1,17 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant: broken due incorrect bundler version
-Date: Thu, 15 Mar 2018 15:13:07 +0000
-Message-ID: <36880.c373411011@nixpkgs.nixlore.dev>
-In-Reply-To: <36880@nixpkgs.nixlore.dev>
-References: <36880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teyjus: 2.0b2 -> 2.1
+Date: Thu, 15 Mar 2018 15:17:00 +0000
+Message-ID: <36702.c373412435@nixpkgs.nixlore.dev>
+In-Reply-To: <36702@nixpkgs.nixlore.dev>
+References: <36702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36880#issuecomment-373411011
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-373412435
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick note as vagrant maintainer - I haven't dived into the depths of bundler enough to understand how vagrant is using it to manage plugins, and I don't use plugins myself, so any support in the current vagrant package for plugins is purely incidental. Happy to have help from others on improving the story around this!
-
-I'm curious where the bundler 1.6.1 requirement is coming from - I don't see it in our gemset.nix for vagrant.
+It would have been hard to notice the version update anyway: https://github.com/teyjus/teyjus/issues/117
