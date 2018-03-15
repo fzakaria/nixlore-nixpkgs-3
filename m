@@ -1,19 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "nmattia" <nmattia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenPackages: deprecate Xen 4.5, security support ended
-Date: Thu, 15 Mar 2018 11:01:51 +0000
-Message-ID: <36770.c373338557@nixpkgs.nixlore.dev>
-In-Reply-To: <36770@nixpkgs.nixlore.dev>
-References: <36770@nixpkgs.nixlore.dev>
+Subject: Re: haskell.compiler.ghc.841 is ghc 8.4.0
+Date: Thu, 15 Mar 2018 11:21:36 +0000
+Message-ID: <37026.c373343481@nixpkgs.nixlore.dev>
+In-Reply-To: <37026@nixpkgs.nixlore.dev>
+References: <37026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36770#issuecomment-373338557
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37026#issuecomment-373343481
+X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving to `slim` (guess that's what you mean) sounds good - we'll get upstream qemu fixes earlier. One caveat is that the Xen project claims to add some extra fixes: 
+> In what way having 840 or 841rcX would reduce the confusion?
 
->  The qemu-xen code is maintained upstream in the qemu.org git trees. In addition the Xen project also maintains its own stable branch of qemu, based on the upstream stable branches with a small number of additional fixes for Xen. 
- 
-Don't know about the number or importance of such additional fixes.
+Having `840` would, IMHO, reduce the confusion because
+1. It is clear that `840` is packaged. If you're looking for `840` explicitly but only see `841` you might not realize that the package you're looking for is actually there.
+1. It is clear that `841` is _not_ packaged. If you're looking for `841` explicitly but only see `840` you avoid trying to figure out why you `841` compiler behaves like `840`.
+
+Those are the two points I made above, let me know if you think they don't make sense. Regarding `841rcX`, at least the name tells you it's a release candidate and not the Real Thing.
+
+
+I think there's a lot of room for personal opinions here, so I'm closing. Would be good to have a notice somewhere to warn people trying to use the un-released compiler. Not sure what a good place would be.
