@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] pythonPackages.astropy: fix build
-Date: Thu, 15 Mar 2018 13:23:35 +0000
-Message-ID: <36180.c373373940@nixpkgs.nixlore.dev>
-In-Reply-To: <36180@nixpkgs.nixlore.dev>
-References: <36180@nixpkgs.nixlore.dev>
+Subject: Re: Please update nvidiabl package to use madsherlock/nvidiabl fork that adds support for Kernels >= 4.0.0
+Date: Thu, 15 Mar 2018 13:37:53 +0000
+Message-ID: <36356.c373378120@nixpkgs.nixlore.dev>
+In-Reply-To: <36356@nixpkgs.nixlore.dev>
+References: <36356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36180#issuecomment-373373940
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36356#issuecomment-373378120
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Should I disable the tests or mark as broken?
+He's not merging my pull-request though. You can use https://github.com/yorickvp/nvidiabl, I use this myself.
