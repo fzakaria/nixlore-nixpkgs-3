@@ -1,17 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-auth: remove
-Date: Thu, 15 Mar 2018 03:57:31 +0000
-Message-ID: <36938.r104069317@nixpkgs.nixlore.dev>
-In-Reply-To: <36938@nixpkgs.nixlore.dev>
-References: <36938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh: drop DSA support, fixes #33381
+Date: Thu, 15 Mar 2018 04:00:00 +0000
+Message-ID: <36937.c373253565@nixpkgs.nixlore.dev>
+In-Reply-To: <36937@nixpkgs.nixlore.dev>
+References: <36937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36938#pullrequestreview-104069317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#issuecomment-373253565
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+@GrahamcOfBorg test ssh-keys nix-ssh-serve openssh initrd-network-ssh
