@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microcode-intel: 20171117 -> 20180312
-Date: Thu, 15 Mar 2018 03:55:59 +0000
-Message-ID: <36950.c373253034@nixpkgs.nixlore.dev>
+Date: Thu, 15 Mar 2018 03:56:02 +0000
+Message-ID: <36950.c373253040@nixpkgs.nixlore.dev>
 In-Reply-To: <36950@nixpkgs.nixlore.dev>
 References: <36950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36950#issuecomment-373253034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36950#issuecomment-373253040
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36950&attempt_id=70cf84bf-5198-492d-ba82-bcda3f7431f1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36950&attempt_id=b8bd3fb5-493d-4214-a688-2f8637825eb0)
 
 Attempted: microcodeIntel
 
@@ -24,8 +24,8 @@ size:      16384
 installing
 3259 blocks
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/j8dx191kpcly04985rw2aswq7qy6a7fq-microcode-intel-20180312
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/j8dx191kpcly04985rw2aswq7qy6a7fq-microcode-intel-20180312
-checking for references to /build in /nix/store/j8dx191kpcly04985rw2aswq7qy6a7fq-microcode-intel-20180312...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9y1198xvqmckzdah14k8cj7y587s2sgd-microcode-intel-20180312
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/9y1198xvqmckzdah14k8cj7y587s2sgd-microcode-intel-20180312
+checking for references to /build in /nix/store/9y1198xvqmckzdah14k8cj7y587s2sgd-microcode-intel-20180312...
 ```
