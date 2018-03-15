@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samsung printer (splix) - NixOS [doesn't work with stock ppd] v/s Raspbian [works - generates good ppd]
-Date: Thu, 15 Mar 2018 10:58:13 +0000
-Message-ID: <36876.c373337693@nixpkgs.nixlore.dev>
-In-Reply-To: <36876@nixpkgs.nixlore.dev>
-References: <36876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenPackages: deprecate Xen 4.5, security support ended
+Date: Thu, 15 Mar 2018 11:01:51 +0000
+Message-ID: <36770.c373338557@nixpkgs.nixlore.dev>
+In-Reply-To: <36770@nixpkgs.nixlore.dev>
+References: <36770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36876#issuecomment-373337693
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36770#issuecomment-373338557
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@husnoo Find out your current commit with `nixos-version` (look at the suffix), then clone nixpkgs repository (`git clone https://github.com/NixOS/nixpkgs`), checkout current commit (`git checkout commit_hash`), fetch my changes (`git fetch origin refs/pull/37048/head`) and cherry-pick my patch atop your current commit (`git cherry-pick 6b2d303b0624619c85377967d30fb00ab1cfc25e`). Then you can rebuild nixpkgs with `nixos-rebuild switch -I /path/to/repository`.
+Moving to `slim` (guess that's what you mean) sounds good - we'll get upstream qemu fixes earlier. One caveat is that the Xen project claims to add some extra fixes: 
+
+>  The qemu-xen code is maintained upstream in the qemu.org git trees. In addition the Xen project also maintains its own stable branch of qemu, based on the upstream stable branches with a small number of additional fixes for Xen. 
+ 
+Don't know about the number or importance of such additional fixes.
