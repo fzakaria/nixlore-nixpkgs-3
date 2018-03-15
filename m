@@ -1,35 +1,35 @@
-From: "xeji" <xeji@cat3.de>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] policycoreutils: build with gcc6
-Date: Thu, 15 Mar 2018 21:43:40 +0000
-Message-ID: <37148.patch.553de6f3d8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <37148@nixpkgs.nixlore.dev>
-References: <37148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 65.0.3325.146 -> 65.0.3325.162
+Date: Thu, 15 Mar 2018 21:47:59 +0000
+Message-ID: <37149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37148/commits/553de6f3d8f99da1b13bd9b536bafaf78f8b26d9
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37149
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this version (2.4) doesn't build w/gcc7
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Also bump dev branch to ensure that next beta will work.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77bb97eace3f..364732b7559f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13694,7 +13694,10 @@ with pkgs;
- 
-   pmtools = callPackage ../os-specific/linux/pmtools { };
- 
--  policycoreutils = callPackage ../os-specific/linux/policycoreutils { };
-+  policycoreutils = callPackage ../os-specific/linux/policycoreutils {
-+    # v2.4 doesn't build with gcc7. remove this for v2.7
-+    stdenv = overrideCC stdenv gcc6;
-+  };
- 
-   powerdns = callPackage ../servers/dns/powerdns { };
- 
+###### Motivation for this change
+
+New versions of stable and dev branches are out.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37149
+base-commit: dc7557a2f07d93e583af7f2d25ccf9e102e2b238
