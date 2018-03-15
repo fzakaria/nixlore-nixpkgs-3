@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20171117 -> 20180312
-Date: Thu, 15 Mar 2018 04:44:06 +0000
-Message-ID: <36950.c373259325@nixpkgs.nixlore.dev>
-In-Reply-To: <36950@nixpkgs.nixlore.dev>
-References: <36950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox, firefox-bin: 58.0.2 -> 59.0, firefos-esr: 52.6.0esr -> 52.7.0esr [Critical security fixes]
+Date: Thu, 15 Mar 2018 05:18:19 +0000
+Message-ID: <37040.c373263729@nixpkgs.nixlore.dev>
+In-Reply-To: <37040@nixpkgs.nixlore.dev>
+References: <37040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36950#issuecomment-373259325
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040#issuecomment-373263729
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: microcodeIntel
-
-No log is available.
+@GrahamcOfBorg build firefox
