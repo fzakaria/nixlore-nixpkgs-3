@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.1.2 -> 1.1.3
-Date: Thu, 15 Mar 2018 17:08:09 +0000
-Message-ID: <37123.c373451974@nixpkgs.nixlore.dev>
-In-Reply-To: <37123@nixpkgs.nixlore.dev>
-References: <37123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: 1.8 -> 1.9
+Date: Thu, 15 Mar 2018 17:15:42 +0000
+Message-ID: <37125.c373454487@nixpkgs.nixlore.dev>
+In-Reply-To: <37125@nixpkgs.nixlore.dev>
+References: <37125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37123#issuecomment-373451974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37125#issuecomment-373454487
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37123&attempt_id=8009ffb3-e10a-4120-8b74-f2eaeafbc60f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37125&attempt_id=0d602b13-1115-4a1e-8020-fc5863d73122)
 
-Attempted: tiled
+Attempted: time
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3/lib/tiled/plugins/libcsv.so
-shrinking /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3/lib/libtiled.so.1.0.0
-gzipping man pages under /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3/lib  /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3/bin
-patching script interpreter paths in /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3
-checking for references to /build in /nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/gh8gs310i066npyn0mkm3bji5k0ds90d-tiled-1.1.3
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9/bin'
+  /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c time '/nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9/bin'
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9/share/info'
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 ./doc/time.info '/nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9/share/info'
+make[2]: Leaving directory '/private/tmp/nix-build-time-1.9.drv-0/time-1.9'
+make[1]: Leaving directory '/private/tmp/nix-build-time-1.9.drv-0/time-1.9'
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9/bin
+patching script interpreter paths in /nix/store/1g5kqrbayl8721qs2mbihcc9446mq2x8-time-1.9
 ```
