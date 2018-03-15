@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiabl: 0.87 -> 2017-09-26
-Date: Thu, 15 Mar 2018 13:40:41 +0000
-Message-ID: <37100.c373378994@nixpkgs.nixlore.dev>
-In-Reply-To: <37100@nixpkgs.nixlore.dev>
-References: <37100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: 4.7 -> 4.8
+Date: Thu, 15 Mar 2018 13:42:53 +0000
+Message-ID: <37107.c373379679@nixpkgs.nixlore.dev>
+In-Reply-To: <37107@nixpkgs.nixlore.dev>
+References: <37107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37100#issuecomment-373378994
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37107#issuecomment-373379679
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `nativeBuildInputs = kernel.moduleBuildDependencies;` and remove the libelf one. You can switch to my fork, it has a patch for that kernel warning.
+@GrahamcOfBorg build dmenu
