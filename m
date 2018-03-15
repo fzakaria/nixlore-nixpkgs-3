@@ -1,36 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: 1.4.10 -> 1.4.15
-Date: Thu, 15 Mar 2018 02:07:21 +0000
-Message-ID: <37054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sdk-cpp: 1.4.10 -> 1.4.15
+Date: Thu, 15 Mar 2018 02:07:22 +0000
+Message-ID: <37054.patch.48c3e600612d@nixpkgs.nixlore.dev>
+In-Reply-To: <37054@nixpkgs.nixlore.dev>
+References: <37054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37054/commits/48c3e600612d74ce71706cd3b603d9db839c68f7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump.
-
-Motivated by using address sanitizer,
-which aws-sdk-cpp fails due to mismatched
-use of new/delete vs malloc/free.
-
-New version does not cause these error reports,
-which seems a good reason to upgrade ;).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37054
-base-commit: a2d8a9aad70d76e965ff33c8722604b068ca4bc8
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 8d13a55887dd..3e1edcdcfbfd 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -15,13 +15,13 @@ let
+         else throw "Unsupported system!";
+ in stdenv.mkDerivation rec {
+   name = "aws-sdk-cpp-${version}";
+-  version = "1.4.10";
++  version = "1.4.15";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-sdk-cpp";
+     rev = version;
+-    sha256 = "0gw0ph6v2w4zqmixqfw5ab08c0r3d7iy2z1hll5pydlp5vwfmn7g";
++    sha256 = "10nk8zbrh2sgw7cp03g8yqylyi29bb99w8v6dbw97pnxf689m635";
+   };
+ 
+   # FIXME: might be nice to put different APIs in different outputs
