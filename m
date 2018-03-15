@@ -1,17 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: 1.3.1 -> 1.4.1
-Date: Thu, 15 Mar 2018 00:16:39 +0000
-Message-ID: <34420.c373217758@nixpkgs.nixlore.dev>
-In-Reply-To: <34420@nixpkgs.nixlore.dev>
-References: <34420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: Fix #30902
+Date: Thu, 15 Mar 2018 05:00:16 +0000
+Message-ID: <34444.c373261296@nixpkgs.nixlore.dev>
+In-Reply-To: <34444@nixpkgs.nixlore.dev>
+References: <34444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34420#issuecomment-373217758
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444#issuecomment-373261296
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp Ah, for some reason I thought you had a Darwin machine too, sorry. I did this myself in https://github.com/NixOS/nixpkgs/pull/37044
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34444&attempt_id=c46057ca-e03c-49b4-9864-757001adda04)
 
-@lukeadams Maybe you can help me test it?
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+/nix/store/l3nz0167a4xhb78ldcjns5p4dwvlm1cw-stdenv
+```
