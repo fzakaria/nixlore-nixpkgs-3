@@ -1,17 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh: drop DSA support, fixes #33381
-Date: Thu, 15 Mar 2018 15:57:40 +0000
-Message-ID: <36937.r104266138@nixpkgs.nixlore.dev>
-In-Reply-To: <36937@nixpkgs.nixlore.dev>
-References: <36937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splix: move to DRVs over PPDs
+Date: Thu, 15 Mar 2018 16:29:04 +0000
+Message-ID: <37048.c373438375@nixpkgs.nixlore.dev>
+In-Reply-To: <37048@nixpkgs.nixlore.dev>
+References: <37048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#pullrequestreview-104266138
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37048#issuecomment-373438375
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 from me, but I believe @edolstra in the past has resurrected the DSA support (https://github.com/NixOS/nixpkgs/commit/a7b7ac8bfb948f05c8956f8de23d806fb7686438, https://github.com/NixOS/nixpkgs/commit/1f2eef5ae96169780e3ebe4fcebcafecf5e06dfe). I'd like to hear from him about this.
-
-Also, can you add a note about this to the release notes?
+I, no, I am sorry. I didn't. I completely overlooked your message above. I saw no open reviews and the change looked sensible to me, so I just merged. In fact, I do have a Samsung printer and I can test the new code. If that comes out bad, I'll revoke.
