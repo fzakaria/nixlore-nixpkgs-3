@@ -1,25 +1,54 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lierdakil" <lierdakil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ES_JVM_OPTIONS is ignored with Elasticsearch 6
-Date: Thu, 15 Mar 2018 13:56:09 +0000
-Message-ID: <37102.c373383857@nixpkgs.nixlore.dev>
-In-Reply-To: <37102@nixpkgs.nixlore.dev>
-References: <37102@nixpkgs.nixlore.dev>
+Subject: spice-gtk-0.34 fails to install from nixpkgs-18.09pre131986.893b69a54cb
+Date: Thu, 15 Mar 2018 13:57:02 +0000
+Message-ID: <37110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37102#issuecomment-373383857
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37110
+X-GitHub-Login: lierdakil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk another question: In https://github.com/NixOS/nixpkgs/commit/3230645c5a6572697f23b4a89c43003774adac09#diff-2d12e9f116784c475c19d55f07fee064L8
-```diff
+## Issue description
 
-   es5 = builtins.compareVersions (builtins.parseDrvName cfg.package.name).version "5" >= 0;
-+  es6 = builtins.compareVersions (builtins.parseDrvName cfg.package.name).version "6" >= 0;
+`spice-gtk-0.34` fails to install complaining about missing `spice-client-glib-usb-acl-helper`
+
+(more specifically, current `nixpkgs.spice-gtk`)
+
+### Steps to reproduce
+
 ```
-did you intend that for ES 6, both `es5 = true` and `es6 = true`? Because that is what happening.
+$ nix-env -i spice-gtk-0.34
+warning: there are multiple derivations named 'spice-gtk-0.34'; using the first one
+installing 'spice-gtk-0.34'
+these paths will be fetched (1.78 MiB download, 9.41 MiB unpacked):
+  /nix/store/1gv5mifakl7nfz3zymh89n3y9agc6ifn-spice-gtk-0.34
+  /nix/store/b40d0299y8y8kxfvf4zn2b541f5yn7n6-usbredir-0.7.1
+  /nix/store/h78l3k4172nmp0qx2pcisxpn6nc4rqkf-usbutils-009
+  /nix/store/jid52565zlg8jhgqarln207dcj5g9njn-hwdata-0.309
+  /nix/store/k6l7vajclwlds4cf8pc1d9gk34jk6jff-celt-0.5.1.3
+copying path '/nix/store/k6l7vajclwlds4cf8pc1d9gk34jk6jff-celt-0.5.1.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/jid52565zlg8jhgqarln207dcj5g9njn-hwdata-0.309' from 'https://cache.nixos.org'...
+copying path '/nix/store/b40d0299y8y8kxfvf4zn2b541f5yn7n6-usbredir-0.7.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/h78l3k4172nmp0qx2pcisxpn6nc4rqkf-usbutils-009' from 'https://cache.nixos.org'...
+copying path '/nix/store/1gv5mifakl7nfz3zymh89n3y9agc6ifn-spice-gtk-0.34' from 'https://cache.nixos.org'...
+building '/nix/store/37y4l41lyf9k9n8dszharcvfx2z3d56m-user-environment.drv'...
+error: getting status of '/nix/store/1gv5mifakl7nfz3zymh89n3y9agc6ifn-spice-gtk-0.34/bin/spice-client-glib-usb-acl-helper': No such file or directory
+builder for '/nix/store/37y4l41lyf9k9n8dszharcvfx2z3d56m-user-environment.drv' failed with exit code 1
+error: build of '/nix/store/37y4l41lyf9k9n8dszharcvfx2z3d56m-user-environment.drv' failed
+```
 
-So if in the current configs it says `if es5 ...`, that also applies to `es5`.
+## Technical details
 
-~Also, it's not clear to me what `else` branches like [this one](https://github.com/NixOS/nixpkgs/blob/3230645c5a6572697f23b4a89c43003774adac09/nixos/modules/services/search/elasticsearch.nix#L113) are for; are they for versions of Elasticsearch < 5?~ [Yes, that part is for ES < 5.](https://github.com/NixOS/nixpkgs/commit/47d038c21d9ba99230d0c2f36a8174e24128258e#diff-2d12e9f116784c475c19d55f07fee064L88)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.7-gentoo, Gentoo, noversion`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `""`
+ - channels(livid): `"nixpkgs-18.09pre131986.893b69a54cb"`
+ - nixpkgs: `/home/livid/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37110
