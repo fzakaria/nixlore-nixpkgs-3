@@ -1,15 +1,17 @@
-From: "husnoo" <husnoo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samsung printer (splix) - NixOS [doesn't work with stock ppd] v/s Raspbian [works - generates good ppd]
-Date: Thu, 15 Mar 2018 08:57:54 +0000
-Message-ID: <36876.c373305150@nixpkgs.nixlore.dev>
-In-Reply-To: <36876@nixpkgs.nixlore.dev>
-References: <36876@nixpkgs.nixlore.dev>
+Subject: Re: asciidoc-full depends on Java
+Date: Thu, 15 Mar 2018 09:01:08 +0000
+Message-ID: <37045.c373305958@nixpkgs.nixlore.dev>
+In-Reply-To: <37045@nixpkgs.nixlore.dev>
+References: <37045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36876#issuecomment-373305150
-X-GitHub-Login: husnoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37045#issuecomment-373305958
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look tomorrow evening - how do i use the new splix without upgrading everything to the same commit?
+Making new granular options is fine, but I think enableStandardFeatures should still include java. (Or else the option is dishonest.)
+
+Alternatively, can we switch to openjdk (assuming that works on aarch64)?
