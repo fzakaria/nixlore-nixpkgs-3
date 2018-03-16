@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] freetype+fontconfig update
-Date: Fri, 16 Mar 2018 13:25:08 +0000
-Message-ID: <29704.closed.1521206708@nixpkgs.nixlore.dev>
-In-Reply-To: <29704@nixpkgs.nixlore.dev>
-References: <29704@nixpkgs.nixlore.dev>
+Subject: Re: mono50 doesn't include msbuild
+Date: Fri, 16 Mar 2018 16:51:32 +0000
+Message-ID: <29817.c373775943@nixpkgs.nixlore.dev>
+In-Reply-To: <29817@nixpkgs.nixlore.dev>
+References: <29817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29704
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29817#issuecomment-373775943
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+xbuild is missing some features and I can't build a project I'm working on. @kuznero
