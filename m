@@ -1,32 +1,36 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] WIP: nixos/kubernetes: Fix tests on Hydra and OfBorg
-Date: Fri, 16 Mar 2018 22:01:54 +0000
-Message-ID: <37199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
+Date: Fri, 16 Mar 2018 22:01:55 +0000
+Message-ID: <37199.patch.afd57326419a@nixpkgs.nixlore.dev>
+In-Reply-To: <37199@nixpkgs.nixlore.dev>
+References: <37199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199/commits/afd57326419aa74a4f99fab18a8892094acc349a
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the test issues discussed in #36739
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/cluster/kubernetes/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37199
-base-commit: 4dd5948134022b3353442b8f47be4028f25cc237
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 090fc98566de..a906da0ba21c 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -35,6 +35,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/kubernetes/kubernetes/commit/a990b04dc8a7d8408a71eee40db93621cf2b6d1b.patch";
+       sha256 = "0piqilc5c9frikl74hamkffawwg1mvdwfxqvjnmk6wdma43dbb7w";
+     })
++    (fetchpatch {
++      # https://github.com/kubernetes/kubernetes/pull/60978
++      # Fixes critical kube-proxy failure on iptables-restore >= 1.6.2 and
++      # non-critical failures on prior versions.
++      url = "https://github.com/kubernetes/kubernetes/commit/34ce573e9992ecdbc06dff1b4e3d0e9baa8353dd.patch";
++      sha256 = "189jajilys5zd0x4asbp6by8y3jl5hfaifqqjiq1h2bv00v1qdym";
++    })
+   ];
+ 
+   postPatch = ''
