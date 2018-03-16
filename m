@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update tor browsers
-Date: Fri, 16 Mar 2018 04:58:07 +0000
-Message-ID: <37158.c373603714@nixpkgs.nixlore.dev>
-In-Reply-To: <37158@nixpkgs.nixlore.dev>
-References: <37158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dino: unstable-2018-02-11 -> unstable-2018-03-10
+Date: Fri, 16 Mar 2018 07:11:13 +0000
+Message-ID: <37160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37158#issuecomment-373603714
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37160
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37158&attempt_id=d0f44e9c-8361-4f4f-ae55-05dc83829b10)
+###### Motivation for this change
 
-Attempted: firefoxPackages.tor-browser, nss
+Update to a newer version. This version fixes connecting to `xmpps://`-servers by providing the correct hostname.
 
-Partial log (click to expand)
-```
-   Compiling rustc_trans_utils v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_trans_utils)
-   Compiling rustc_const_eval v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_eval)
-   Compiling rustc_resolve v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_resolve)
-   Compiling rustc_mir v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_mir)
-   Compiling rustc_lint v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_lint)
-   Compiling rustc_passes v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_passes)
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/wsycxxpy4fin6rmfmx67n1b5pdzjww20-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3iwjyjd16s1f0bwxprk3gaqn0f6632pi-tor-browser-unwrapped-7.5.2.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/3iwjyjd16s1f0bwxprk3gaqn0f6632pi-tor-browser-unwrapped-7.5.2.drv', '/nix/store/7bnw7sxnrj8qz7p214d9j1rlf4bl0wf5-nss-3.35.drv' failed
-```
+/cc @Mic92 (since you are also (sometimes?) using Dino)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37160
+base-commit: 75fb58a8c25de1c291c6fd0c3d7165f17a729b66
