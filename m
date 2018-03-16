@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update tor browsers
-Date: Fri, 16 Mar 2018 17:11:07 +0000
-Message-ID: <37158.c373781958@nixpkgs.nixlore.dev>
-In-Reply-To: <37158@nixpkgs.nixlore.dev>
-References: <37158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpx: init at 2.5.2
+Date: Fri, 16 Mar 2018 17:12:37 +0000
+Message-ID: <37150.c373782370@nixpkgs.nixlore.dev>
+In-Reply-To: <37150@nixpkgs.nixlore.dev>
+References: <37150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37158#issuecomment-373781958
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37150#issuecomment-373782370
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build firefoxPackages.tor-browser
+@GrahamcOfBorg build gpx
