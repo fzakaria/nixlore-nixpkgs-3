@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-themes-standard: 3.22.3 -> 3.27.90
-Date: Fri, 16 Mar 2018 20:26:29 +0000
-Message-ID: <37191.c373835199@nixpkgs.nixlore.dev>
-In-Reply-To: <37191@nixpkgs.nixlore.dev>
-References: <37191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Fri, 16 Mar 2018 20:29:06 +0000
+Message-ID: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37191#issuecomment-373835199
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37191&attempt_id=15ab33b3-07ec-4515-903f-dff1c8b13d6a)
+###### Motivation for this change
 
-Attempted: gnome-themes-standard
+###### Things done
 
-Partial log (click to expand)
-```
-   Compiling rustc_passes v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_passes)
-   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_save_analysis)
-   Compiling rustc_privacy v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_privacy)
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/wsycxxpy4fin6rmfmx67n1b5pdzjww20-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/46dabb3yhvbzls28k7qhwvlxsm59sw04-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/pgakdnigpgzc4cfjvx9pfpalcbli5dm0-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pd5ihykb00pgxm3gn5mv0vb2s03brdap-adwaita-icon-theme-3.26.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/lykakq3y5j62yrz2jk79dfb917d1yfkg-gnome-themes-standard-3.27.90.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/lykakq3y5j62yrz2jk79dfb917d1yfkg-gnome-themes-standard-3.27.90.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37196
+base-commit: 4f00c380f5dfa93a9d121eda570b85d95fbd000a
