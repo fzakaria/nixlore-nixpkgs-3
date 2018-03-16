@@ -1,29 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Fri, 16 Mar 2018 00:59:53 +0000
-Message-ID: <36927.rc174974739@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc174957131@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc174957131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
+Date: Fri, 16 Mar 2018 01:11:09 +0000
+Message-ID: <36739.c373571803@nixpkgs.nixlore.dev>
+In-Reply-To: <36739@nixpkgs.nixlore.dev>
+References: <36739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174974739
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-373571803
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,492 @@
-> [...]
-> +      serviceConfig = {
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        # Only run when no other process is using CPU or disk
-> +        CPUSchedulingPolicy = "idle";
-> +        IOSchedulingClass = "idle";
-> +        ProtectSystem = "full";
-> +        #FIXME:
+The following patch seems to cause the tests to break, but is the right way to go to have this no longer violate IFD issues:
 
-Dropped the assertion again. Home dirs can also be created in other ways:
-https://github.com/NixOS/nixpkgs/blob/9c8137ca81fec5db81e0b9dc28055fa02548eeae/nixos/modules/config/users-groups.nix#L530-L533
-I think the error messages should be clear enough though.
+```diff
+diff --git a/nixos/tests/kubernetes/certs.nix b/nixos/tests/kubernetes/certs.nix
+index d3eff910c46..097488c46e0 100644
+--- a/nixos/tests/kubernetes/certs.nix
++++ b/nixos/tests/kubernetes/certs.nix
+@@ -7,11 +7,26 @@
+ }:
+ let
+   runWithCFSSL = name: cmd:
+-    builtins.fromJSON (builtins.readFile (
+-      pkgs.runCommand "${name}-cfss.json" {
+-        buildInputs = [ pkgs.cfssl ];
+-      } "cfssl ${cmd} > $out"
+-    ));
++    let secrets = pkgs.runCommand "${name}-cfss.json" {
++        buildInputs = [ pkgs.cfssl pkgs.jq ];
++        outputs = [ "out" "cert" "key" "csr" ];
++      }
++      ''
++        (
++          echo "${cmd}"
++          cfssl ${cmd} > tmp
++          cat tmp | jq -r .key > $key
++          cat tmp | jq -r .cert > $cert
++          cat tmp | jq -r .csr > $csr
++
++          touch $out
++        ) 2>&1 | fold -w 80 -s
++      '';
++    in {
++      key = secrets.key;
++      cert = secrets.cert;
++      csr = secrets.csr;
++    };
+ 
+   writeCFSSL = content:
+     pkgs.runCommand content.name {
+@@ -25,10 +40,10 @@ let
+   noCSR = content: pkgs.lib.filterAttrs (n: v: n != "csr") content;
+   noKey = content: pkgs.lib.filterAttrs (n: v: n != "key") content;
+ 
+-  writeFile = content: pkgs.writeText "content" (
+-    if pkgs.lib.isAttrs content then builtins.toJSON content
+-    else toString content
+-  );
++  writeFile = content:
++    if pkgs.lib.isDerivation content
++    then content
++    else pkgs.writeText "content" (builtins.toJSON content);
+ 
+   createServingCertKey = { ca, cn, hosts? [], size ? 2048, name ? cn }:
+     noCSR (
+
+```
