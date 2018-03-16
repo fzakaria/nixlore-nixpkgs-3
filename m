@@ -1,19 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bot comments are distracting
-Date: Fri, 16 Mar 2018 20:56:59 +0000
-Message-ID: <37181.c373842866@nixpkgs.nixlore.dev>
-In-Reply-To: <37181@nixpkgs.nixlore.dev>
-References: <37181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gucharmap: 10.0.3 -> 10.0.4
+Date: Fri, 16 Mar 2018 20:57:07 +0000
+Message-ID: <37197.c373842897@nixpkgs.nixlore.dev>
+In-Reply-To: <37197@nixpkgs.nixlore.dev>
+References: <37197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37181#issuecomment-373842866
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37197#issuecomment-373842897
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the goal is to have straightforward «never merge on red status» rule, and builds can, at the very least, timeout
+No attempt on x86_64-darwin
 
-Ok, I see the issue now.
+The following builds were skipped because they don't evaluate on x86_64-darwin: gucharmap
 
-An ugly hack around this would be to always report a build as "success" but also provide text saying that the build failed and a link to the log.
+No log is available.
