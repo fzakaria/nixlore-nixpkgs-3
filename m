@@ -1,70 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Fri, 16 Mar 2018 01:11:09 +0000
-Message-ID: <36739.c373571803@nixpkgs.nixlore.dev>
-In-Reply-To: <36739@nixpkgs.nixlore.dev>
-References: <36739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Fri, 16 Mar 2018 01:34:09 +0000
+Message-ID: <36927.rc174978387@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-373571803
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r174978387
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following patch seems to cause the tests to break, but is the right way to go to have this no longer violate IFD issues:
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,510 @@
+> [...]
+> +        ''
+> +          cd "${config.users.users.${cfg.user}.home}"                                                                                                         
+> +          ${install} -d .config/borg
+> +          ${install} -d .cache/borg
+> +        '' + optionalString (isPath cfg.repo) ''                                                                                                              
+> +          ${install} -d ${escapeShellArg cfg.repo}
+> +        ''
+> +      ));
 
-```diff
-diff --git a/nixos/tests/kubernetes/certs.nix b/nixos/tests/kubernetes/certs.nix
-index d3eff910c46..097488c46e0 100644
---- a/nixos/tests/kubernetes/certs.nix
-+++ b/nixos/tests/kubernetes/certs.nix
-@@ -7,11 +7,26 @@
- }:
- let
-   runWithCFSSL = name: cmd:
--    builtins.fromJSON (builtins.readFile (
--      pkgs.runCommand "${name}-cfss.json" {
--        buildInputs = [ pkgs.cfssl ];
--      } "cfssl ${cmd} > $out"
--    ));
-+    let secrets = pkgs.runCommand "${name}-cfss.json" {
-+        buildInputs = [ pkgs.cfssl pkgs.jq ];
-+        outputs = [ "out" "cert" "key" "csr" ];
-+      }
-+      ''
-+        (
-+          echo "${cmd}"
-+          cfssl ${cmd} > tmp
-+          cat tmp | jq -r .key > $key
-+          cat tmp | jq -r .cert > $cert
-+          cat tmp | jq -r .csr > $csr
-+
-+          touch $out
-+        ) 2>&1 | fold -w 80 -s
-+      '';
-+    in {
-+      key = secrets.key;
-+      cert = secrets.cert;
-+      csr = secrets.csr;
-+    };
- 
-   writeCFSSL = content:
-     pkgs.runCommand content.name {
-@@ -25,10 +40,10 @@ let
-   noCSR = content: pkgs.lib.filterAttrs (n: v: n != "csr") content;
-   noKey = content: pkgs.lib.filterAttrs (n: v: n != "key") content;
- 
--  writeFile = content: pkgs.writeText "content" (
--    if pkgs.lib.isAttrs content then builtins.toJSON content
--    else toString content
--  );
-+  writeFile = content:
-+    if pkgs.lib.isDerivation content
-+    then content
-+    else pkgs.writeText "content" (builtins.toJSON content);
- 
-   createServingCertKey = { ca, cn, hosts? [], size ? 2048, name ? cn }:
-     noCSR (
-
-```
+@bjornfor @Mic92 I'd be glad if you could have a look at the above lines and tell me if you think that's an acceptable solution for creating the cache and config directories. Creating those is only necessary in order to restrict filesystem access using `ProtectSystem = "strict"` and `ReadWritePaths`.
