@@ -1,15 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: 1.6.5 -> 1.6.6
-Date: Fri, 16 Mar 2018 03:39:56 +0000
-Message-ID: <37146.c373594270@nixpkgs.nixlore.dev>
-In-Reply-To: <37146@nixpkgs.nixlore.dev>
-References: <37146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update tor browsers
+Date: Fri, 16 Mar 2018 03:42:55 +0000
+Message-ID: <37158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37146#issuecomment-373594270
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37158
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+###### Motivation for this change
+
+Repackaging of two patches from SLNOS and a patch from #37040 (with a fixed commit message).
+
+###### Things done
+
+- [X] Writing this using it.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37158
+base-commit: 4695569260849d708d2e6bbea2de9064d0fbf83f
