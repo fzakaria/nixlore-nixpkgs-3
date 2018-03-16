@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Fri, 16 Mar 2018 16:58:47 +0000
-Message-ID: <36927.rc175153929@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc175018210@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc175018210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox, firefox-bin: 58.0.2 -> 59.0, firefos-esr: 52.6.0esr -> 52.7.0esr [Critical security fixes]
+Date: Fri, 16 Mar 2018 18:10:36 +0000
+Message-ID: <37040.c373799357@nixpkgs.nixlore.dev>
+In-Reply-To: <37040@nixpkgs.nixlore.dev>
+References: <37040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175153929
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040#issuecomment-373799357
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,510 @@
-> [...]
-> +    if ! borg list; then
-> +      borg init \
-> +        --encryption ${cfg.encryption.mode} \
-> +        ${cfg.extraInitArgs}
-> +      ${cfg.postInit}
-> +    fi
-> +  '' + ''
-> +    borg create \
-
-Yes, exactly.
+@GrahamcOfBorg build firefox
