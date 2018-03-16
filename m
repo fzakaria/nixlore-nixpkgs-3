@@ -1,15 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install -I is broken
-Date: Thu, 15 Mar 2018 18:44:21 +0000
-Message-ID: <29986.c373482826@nixpkgs.nixlore.dev>
-In-Reply-To: <29986@nixpkgs.nixlore.dev>
-References: <29986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] freetype+fontconfig update
+Date: Fri, 16 Mar 2018 13:25:07 +0000
+Message-ID: <29704.c373712104@nixpkgs.nixlore.dev>
+In-Reply-To: <29704@nixpkgs.nixlore.dev>
+References: <29704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29986#issuecomment-373482826
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29704#issuecomment-373712104
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a heads up, I fixed this in #34527 without knowing this issue existed.
+Closed by https://github.com/NixOS/nixpkgs/pull/36371
