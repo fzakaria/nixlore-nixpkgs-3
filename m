@@ -1,32 +1,40 @@
-From: "sargon" <sargon@users.noreply.github.com>
+From: "Daniel Ehlers" <danielehlers@mindeye.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trayer: 1.1.7 -> 1.1.8
-Date: Fri, 16 Mar 2018 15:19:08 +0000
-Message-ID: <37178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trayer: 1.1.7 -> 1.1.8
+Date: Fri, 16 Mar 2018 15:19:09 +0000
+Message-ID: <37178.patch.3f2f5e5c4bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <37178@nixpkgs.nixlore.dev>
+References: <37178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37178/commits/3f2f5e5c4bd6d2b3cbce462ae871d4e77df0dbd7
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New trayer version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/trayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37178
-base-commit: 253cbcf7e832d68e9da6a792b38623306bbba946
+diff --git a/pkgs/applications/window-managers/trayer/default.nix b/pkgs/applications/window-managers/trayer/default.nix
+index 020a7bbb3577..5aec0973a7c6 100644
+--- a/pkgs/applications/window-managers/trayer/default.nix
++++ b/pkgs/applications/window-managers/trayer/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, pkgconfig, gdk_pixbuf, gtk2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "trayer-1.1.7";
++  name = "trayer-1.1.8";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gdk_pixbuf gtk2 ];
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "sargon";
+     repo = "trayer-srg";
+     rev = name;
+-    sha256 = "06lpgralggh5546qgvpilzxh4anshli2za41x68x2zbaizyqb09a";
++    sha256 = "1mvhwaqa9bng9wh3jg3b7y8gl7nprbydmhg963xg0r076jyzv0cg";
+   };
+ 
+   preConfigure = ''
