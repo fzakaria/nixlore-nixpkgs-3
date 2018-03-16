@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gucharmap: 10.0.3 -> 10.0.4
-Date: Fri, 16 Mar 2018 21:57:22 +0000
-Message-ID: <37197.c373855968@nixpkgs.nixlore.dev>
-In-Reply-To: <37197@nixpkgs.nixlore.dev>
-References: <37197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] WIP: nixos/kubernetes: Fix tests on Hydra and OfBorg
+Date: Fri, 16 Mar 2018 22:01:54 +0000
+Message-ID: <37199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37197#issuecomment-373855968
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37197&attempt_id=935edbf6-b1e4-4fcd-a901-6645aa07e61e)
+###### Motivation for this change
+Fix the test issues discussed in #36739
 
-Attempted: gucharmap
+###### Things done
 
-Partial log (click to expand)
-```
-   Compiling rustc_passes v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_passes)
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/wsycxxpy4fin6rmfmx67n1b5pdzjww20-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/46dabb3yhvbzls28k7qhwvlxsm59sw04-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ghb2lx3ij1jyj0aa4v097pcxpyrrkk7p-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pgakdnigpgzc4cfjvx9pfpalcbli5dm0-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pd5ihykb00pgxm3gn5mv0vb2s03brdap-adwaita-icon-theme-3.26.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/l3bpnahpmmya2lghx5wxpgyak88vsy03-gnome-themes-standard-3.22.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/135a1594c11ryp5hs6q9r6m76ygvblja-gucharmap-10.0.4.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/135a1594c11ryp5hs6q9r6m76ygvblja-gucharmap-10.0.4.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37199
+base-commit: 4dd5948134022b3353442b8f47be4028f25cc237
