@@ -1,16 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlas: 3.10.2 -> 3.10.3
-Date: Fri, 16 Mar 2018 16:29:00 +0000
-Message-ID: <37162.c373768923@nixpkgs.nixlore.dev>
-In-Reply-To: <37162@nixpkgs.nixlore.dev>
-References: <37162@nixpkgs.nixlore.dev>
+Subject: Bot comments are distracting
+Date: Fri, 16 Mar 2018 16:32:42 +0000
+Message-ID: <37181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37162#issuecomment-373768923
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37181
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg linux is failing because of build timeout, it definitely built on my machine though.
-Here's the directory tree listing: https://gist.github.com/ryantm/68be088eabd6dbeee4978b192adb10b6
+## Issue description
+I am interested in seeing issues which have comments on them, but the bot(s) also generate comments, but I am not interested in those. Doesn't GitHub have some interface to filter out such comments in the web UI?
+
+One used to be able to easily identify issues which nobody responded to, but that operation is now gone.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37181
