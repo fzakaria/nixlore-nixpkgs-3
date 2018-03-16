@@ -1,29 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Fri, 16 Mar 2018 08:00:44 +0000
-Message-ID: <36927.rc175018210@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
+Date: Fri, 16 Mar 2018 08:57:41 +0000
+Message-ID: <36842.c373646200@nixpkgs.nixlore.dev>
+In-Reply-To: <36842@nixpkgs.nixlore.dev>
+References: <36842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175018210
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-373646200
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,510 @@
-> [...]
-> +    if ! borg list; then
-> +      borg init \
-> +        --encryption ${cfg.encryption.mode} \
-> +        ${cfg.extraInitArgs}
-> +      ${cfg.postInit}
-> +    fi
-> +  '' + ''
-> +    borg create \
-
-Doh. I just realized that to use this module, I need a way to add extra arguments to "borg create", that are only known at runtime. See https://github.com/borgbackup/borg/issues/3635#issuecomment-369044029.
-
-Hm, an alternative would be to inspect the NixOS configuration to find and exclude autofs mountpoints. But ugh...
+Added `meta.description`. The current plan is: as this is a pure addition, and the external interface is very limited and similar to the NixOS tests, I will merge it after a day or so (unless there are explicit objections here — I reserve the right but make no promise to copy them here from elsewhere, of course). Then I submit Nixpkgs test support to ofBorg. Once tests are useful, I hope to get more of them; once there are more tests, better abstractions can be put behind the same interface.
