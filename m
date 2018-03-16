@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Fri, 16 Mar 2018 16:40:38 +0000
-Message-ID: <36927.rc175148664@nixpkgs.nixlore.dev>
+Date: Fri, 16 Mar 2018 16:58:47 +0000
+Message-ID: <36927.rc175153929@nixpkgs.nixlore.dev>
 In-Reply-To: <36927.rc175018210@nixpkgs.nixlore.dev>
 References: <36927@nixpkgs.nixlore.dev> <36927.rc175018210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175148664
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175153929
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' + ''
 > +    borg create \
 
-So the NixOS option initialized $extraCreateArgs, and then the hook can prepend/append to it? Sounds good.
+Yes, exactly.
