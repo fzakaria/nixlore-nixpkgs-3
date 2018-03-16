@@ -1,30 +1,69 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/kubernetes: also remove old test attribute
-Date: Fri, 16 Mar 2018 22:01:59 +0000
-Message-ID: <37199.patch.d48772a90e69@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/kubernetes: IFD changes https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-373571803
+Date: Fri, 16 Mar 2018 22:02:00 +0000
+Message-ID: <37199.patch.ee55ff6c669f@nixpkgs.nixlore.dev>
 In-Reply-To: <37199@nixpkgs.nixlore.dev>
 References: <37199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199/commits/d48772a90e698aeaca4e983e1674e03a30935b60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199/commits/ee55ff6c669ff6f69ed6fe8bd9adaf6d5ddae8ff
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/release.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/kubernetes/certs.nix | 33 +++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 9c9e0b4b2477..151d6f6f089b 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -300,7 +300,6 @@ in rec {
-   ## kubernetes.e2e should eventually replace kubernetes.rbac when it works
-   #tests.kubernetes.e2e = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/e2e.nix {};
-   tests.kubernetes.rbac = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/rbac.nix {};
--  tests.kubernetes = callSubTestsOnTheseSystems ["x86_64-linux"] tests/kubernetes/default.nix {};
-   tests.latestKernel.login = callTest tests/login.nix { latestKernel = true; };
-   tests.ldap = callTest tests/ldap.nix {};
-   #tests.lightdm = callTest tests/lightdm.nix {};
+diff --git a/nixos/tests/kubernetes/certs.nix b/nixos/tests/kubernetes/certs.nix
+index d3eff910c467..097488c46e00 100644
+--- a/nixos/tests/kubernetes/certs.nix
++++ b/nixos/tests/kubernetes/certs.nix
+@@ -7,11 +7,26 @@
+ }:
+ let
+   runWithCFSSL = name: cmd:
+-    builtins.fromJSON (builtins.readFile (
+-      pkgs.runCommand "${name}-cfss.json" {
+-        buildInputs = [ pkgs.cfssl ];
+-      } "cfssl ${cmd} > $out"
+-    ));
++    let secrets = pkgs.runCommand "${name}-cfss.json" {
++        buildInputs = [ pkgs.cfssl pkgs.jq ];
++        outputs = [ "out" "cert" "key" "csr" ];
++      }
++      ''
++        (
++          echo "${cmd}"
++          cfssl ${cmd} > tmp
++          cat tmp | jq -r .key > $key
++          cat tmp | jq -r .cert > $cert
++          cat tmp | jq -r .csr > $csr
++
++          touch $out
++        ) 2>&1 | fold -w 80 -s
++      '';
++    in {
++      key = secrets.key;
++      cert = secrets.cert;
++      csr = secrets.csr;
++    };
+ 
+   writeCFSSL = content:
+     pkgs.runCommand content.name {
+@@ -25,10 +40,10 @@ let
+   noCSR = content: pkgs.lib.filterAttrs (n: v: n != "csr") content;
+   noKey = content: pkgs.lib.filterAttrs (n: v: n != "key") content;
+ 
+-  writeFile = content: pkgs.writeText "content" (
+-    if pkgs.lib.isAttrs content then builtins.toJSON content
+-    else toString content
+-  );
++  writeFile = content:
++    if pkgs.lib.isDerivation content
++    then content
++    else pkgs.writeText "content" (builtins.toJSON content);
+ 
+   createServingCertKey = { ca, cn, hosts? [], size ? 2048, name ? cn }:
+     noCSR (
