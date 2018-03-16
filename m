@@ -1,13 +1,13 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Fri, 16 Mar 2018 23:33:52 +0000
-Message-ID: <37196.rc175236510@nixpkgs.nixlore.dev>
-In-Reply-To: <37196.patch.af86bf34ff2d@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev> <37196.patch.af86bf34ff2d@nixpkgs.nixlore.dev>
+Date: Fri, 16 Mar 2018 23:37:39 +0000
+Message-ID: <37196.rc175236874@nixpkgs.nixlore.dev>
+In-Reply-To: <37196.rc175236510@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev> <37196.rc175236510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#discussion_r175236510
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#discussion_r175236874
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +  preConfigure = ''
 > +    substituteInPlace CMakeLists.txt --replace "-Werror" ""
 
-Can you add a comment why we need to disable errors completely?
+We could add
+```-Wno-error=zero-as-null-pointer-constant``` and ```-Wno-error=shadow``` to use with modern clang, but what is the point? Compilers will get more sophisticated diagnostics, there will be more warnings and it's not like we actually going to fix any of the code. So we should just let developers compile with ```-Werror```
