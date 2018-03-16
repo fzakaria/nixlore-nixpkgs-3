@@ -1,46 +1,31 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 4.7.2 -> 4.8.0
-Date: Fri, 16 Mar 2018 22:19:06 +0000
-Message-ID: <37200.patch.aa0224878170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 4.7.2 -> 4.8.0
+Date: Fri, 16 Mar 2018 22:29:56 +0000
+Message-ID: <37200.c373862176@nixpkgs.nixlore.dev>
 In-Reply-To: <37200@nixpkgs.nixlore.dev>
 References: <37200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37200/commits/aa02248781700e8a4030f1e1c7ee5aa1bd835226
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37200#issuecomment-373862176
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37200&attempt_id=0b2a3d43-6c06-4e3f-976d-5351115ae9cb)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index f0c1a0fcec55..936e457eb336 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchFromGitHub, buildGoPackage }:
- 
- let
--  version = "4.7.2";
-+  version = "4.8.0";
-   goPackagePath = "github.com/mattermost/mattermost-server";
-   buildFlags = "-ldflags \"-X '${goPackagePath}/model.BuildNumber=nixpkgs-${version}'\"";
- in
-@@ -13,12 +13,12 @@ buildGoPackage rec {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    sha256 = "129rvmwf9c19jbdpiclysb870svs2fbhdybcal0jbmzgx2zr8qma";
-+    sha256 = "16yf4p0n3klgh0zw2ikbahj9cy1wcxbwg86pld0yz63cfvfz5ns4";
-   };
- 
-   webApp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-team-${version}-linux-amd64.tar.gz";
--    sha256 = "14gr7zzx77q862qccjcdwrzd6n8g2z8yngw8aa4g3q6hypsqi4v3";
-+    sha256 = "0ykp9apsv2514bircgay0xi0jigiai65cnb8q77v1qxjzdyx8s75";
-   };
- 
-   inherit goPackagePath;
+Attempted: mattermost
+
+Partial log (click to expand)
+```
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/stretchr/testify/.travis.govet.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/stretchr/testify/.travis.gogenerate.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0/share/go/src/github.com/mattermost/mattermost-server/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash -e"
+checking for references to /tmp/nix-build-mattermost-4.8.0.drv-0 in /nix/store/rb5z2d0rxd21w8sgrrr9p3b59frf8jnd-mattermost-4.8.0...
+/nix/store/ypjvzqzz62nhv6jrkl2lq4lc6n8r6nvy-mattermost-4.8.0-bin
+```
