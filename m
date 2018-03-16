@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, firefox-bin: 58.0.2 -> 59.0, firefos-esr: 52.6.0esr -> 52.7.0esr [Critical security fixes]
-Date: Fri, 16 Mar 2018 21:53:30 +0000
-Message-ID: <37040.c373855174@nixpkgs.nixlore.dev>
-In-Reply-To: <37040@nixpkgs.nixlore.dev>
-References: <37040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] SELinux libs and tools: 2.4 -> 2.7
+Date: Fri, 16 Mar 2018 21:53:36 +0000
+Message-ID: <36978.c373855195@nixpkgs.nixlore.dev>
+In-Reply-To: <36978@nixpkgs.nixlore.dev>
+References: <36978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37040#issuecomment-373855174
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-373855195
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Rebuilding here to see what the heck.
+@GrahamcOfBorg build libsepol libselinux libsemanage policycoreutils checkpolicy
