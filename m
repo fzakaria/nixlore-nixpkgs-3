@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Fri, 16 Mar 2018 10:42:48 +0000
-Message-ID: <36927.rc175051994@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc175018210@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc175018210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh: drop DSA support, fixes #33381
+Date: Fri, 16 Mar 2018 10:56:13 +0000
+Message-ID: <36937.c373678883@nixpkgs.nixlore.dev>
+In-Reply-To: <36937@nixpkgs.nixlore.dev>
+References: <36937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175051994
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#issuecomment-373678883
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,510 @@
-> [...]
-> +    if ! borg list; then
-> +      borg init \
-> +        --encryption ${cfg.encryption.mode} \
-> +        ${cfg.extraInitArgs}
-> +      ${cfg.postInit}
-> +    fi
-> +  '' + ''
-> +    borg create \
-
-I will use `$extraCreateArgs` as a bash variable, just like `$archiveName`. Would that be okay?
+The main issue here is how to prevent irrevocably locking users out of remote machines. For instance, if you have a NixOps-deployed EC2 instance, and the only SSH key is a DSA key, then running `nixops deploy` with this PR will lock you of the instance, with no way to recover access.
