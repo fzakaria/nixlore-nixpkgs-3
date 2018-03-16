@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-wrapper: 0.4.0 -> 0.4.1
-Date: Fri, 16 Mar 2018 14:07:41 +0000
-Message-ID: <37174.c373723958@nixpkgs.nixlore.dev>
-In-Reply-To: <37174@nixpkgs.nixlore.dev>
-References: <37174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal: 4.11 -> 4.11.1
+Date: Fri, 16 Mar 2018 14:15:28 +0000
+Message-ID: <37169.c373726313@nixpkgs.nixlore.dev>
+In-Reply-To: <37169@nixpkgs.nixlore.dev>
+References: <37169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37174#issuecomment-373723958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37169#issuecomment-373726313
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37174&attempt_id=c83e4212-de43-484a-8826-d61aef4aa03a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37169&attempt_id=1d0e4d54-efe4-4499-a404-3d8519696f31)
 
-Attempted: dnscrypt-wrapper
+Attempted: openscad
 
 Partial log (click to expand)
 ```
-install -p dnscrypt-wrapper '/nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1/sbin'
+glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1
-shrinking /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1/sbin/dnscrypt-wrapper
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1/sbin
-patching script interpreter paths in /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1
-checking for references to /build in /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1...
-moving /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1/sbin/* to /nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1/bin
-/nix/store/jfznykpk0d0c9b3skff1ld930f0lj8w8-dnscrypt-wrapper-0.4.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3
+shrinking /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3/bin/openscad
+gzipping man pages under /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3/bin
+patching script interpreter paths in /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3
+checking for references to /build in /nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3...
+/nix/store/ys6r726vgcxdkw17xng0vd3b754511im-openscad-2015.03-3
 ```
