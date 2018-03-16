@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiabl: 0.87 -> 2017-09-26
-Date: Fri, 16 Mar 2018 13:45:16 +0000
-Message-ID: <37100.merged.1521207916@nixpkgs.nixlore.dev>
-In-Reply-To: <37100@nixpkgs.nixlore.dev>
-References: <37100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal: 4.11 -> 4.11.1
+Date: Fri, 16 Mar 2018 13:47:38 +0000
+Message-ID: <37169.c373717994@nixpkgs.nixlore.dev>
+In-Reply-To: <37169@nixpkgs.nixlore.dev>
+References: <37169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37100
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37169#issuecomment-373717994
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff2045053ca8d9defda15990bd1aba194381a7b.
+@GrahamcOfBorg build openscad
