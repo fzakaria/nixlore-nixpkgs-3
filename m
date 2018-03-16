@@ -1,19 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Thu, 15 Mar 2018 22:53:05 +0000
-Message-ID: <35127.r104408553@nixpkgs.nixlore.dev>
-In-Reply-To: <35127@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Hollow Knight freezes
+Date: Fri, 16 Mar 2018 00:04:03 +0000
+Message-ID: <35453.c373561074@nixpkgs.nixlore.dev>
+In-Reply-To: <35453@nixpkgs.nixlore.dev>
+References: <35453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#pullrequestreview-104408553
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35453#issuecomment-373561074
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Many thanks for including the LTS version!
-
-Reviewed-by: jokogr <jokogr@users.noreply.github.com>
+I've investigated this a bit; seems native-only Steam is broken now due to segfault inside our `libdbus` called by vendor-provided `libSDL-2.0.so` (which we cannot easily override). Your initial issue however is because of some problem with stock Steam Runtime. Given that most libraries there are unchanged it may be possible there's a bug in the game or it explicitly expects no Steam Runtime. Are there reports of successful Hollow Knight runs on Linux?
