@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-desktop-schemas: 3.24.1 -> 3.28.0
-Date: Fri, 16 Mar 2018 20:23:31 +0000
-Message-ID: <37195.c373834400@nixpkgs.nixlore.dev>
-In-Reply-To: <37195@nixpkgs.nixlore.dev>
-References: <37195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-themes-standard: 3.22.3 -> 3.27.90
+Date: Fri, 16 Mar 2018 20:26:29 +0000
+Message-ID: <37191.c373835199@nixpkgs.nixlore.dev>
+In-Reply-To: <37191@nixpkgs.nixlore.dev>
+References: <37191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37195#issuecomment-373834400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37191#issuecomment-373835199
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37195&attempt_id=4016a336-b737-44da-8e21-2a2cc3d7e1cb)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37191&attempt_id=15ab33b3-07ec-4515-903f-dff1c8b13d6a)
 
-Attempted: gsettings-desktop-schemas
+Attempted: gnome-themes-standard
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/gsettings-desktop-schemas-3.28.0'
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lbbq3z8wpys29vsi8j1sp7zfqd3j96fi-gsettings-desktop-schemas-3.28.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lbbq3z8wpys29vsi8j1sp7zfqd3j96fi-gsettings-desktop-schemas-3.28.0/lib
-patching script interpreter paths in /nix/store/lbbq3z8wpys29vsi8j1sp7zfqd3j96fi-gsettings-desktop-schemas-3.28.0
-checking for references to /build in /nix/store/lbbq3z8wpys29vsi8j1sp7zfqd3j96fi-gsettings-desktop-schemas-3.28.0...
-/nix/store/lbbq3z8wpys29vsi8j1sp7zfqd3j96fi-gsettings-desktop-schemas-3.28.0
+   Compiling rustc_passes v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_passes)
+   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_save_analysis)
+   Compiling rustc_privacy v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_privacy)
+building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/wsycxxpy4fin6rmfmx67n1b5pdzjww20-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/46dabb3yhvbzls28k7qhwvlxsm59sw04-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/pgakdnigpgzc4cfjvx9pfpalcbli5dm0-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pd5ihykb00pgxm3gn5mv0vb2s03brdap-adwaita-icon-theme-3.26.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/lykakq3y5j62yrz2jk79dfb917d1yfkg-gnome-themes-standard-3.27.90.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/lykakq3y5j62yrz2jk79dfb917d1yfkg-gnome-themes-standard-3.27.90.drv' failed
 ```
