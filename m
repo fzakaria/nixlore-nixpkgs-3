@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "giraffito" <giraffito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bot comments are distracting
-Date: Fri, 16 Mar 2018 21:49:47 +0000
-Message-ID: <37181.c373854452@nixpkgs.nixlore.dev>
-In-Reply-To: <37181@nixpkgs.nixlore.dev>
-References: <37181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sudo: fix description of sudo.wheelNeedsPassword
+Date: Fri, 16 Mar 2018 21:51:12 +0000
+Message-ID: <37198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37181#issuecomment-373854452
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37198
+X-GitHub-Login: giraffito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently there is another slightly less ugly huck worth investigating, so maybe in the medium run the situation will improve.
+###### Motivation for this change
+
+The original description was reversed compared to the interpretation of the option.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37198
+base-commit: 545eab2bfa456022189390da80f8e45e9425ee94
