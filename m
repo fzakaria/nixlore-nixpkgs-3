@@ -1,31 +1,45 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/44] Hardcode the sourceforge mirror, while sourceforge is down.
-Date: Sat, 17 Mar 2018 15:41:44 +0000
-Message-ID: <37254.patch.9351258e3fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/44] Fix /bin/haddock not found.
+Date: Sat, 17 Mar 2018 15:41:45 +0000
+Message-ID: <37254.patch.bd294f25febe@nixpkgs.nixlore.dev>
 In-Reply-To: <37254@nixpkgs.nixlore.dev>
 References: <37254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/9351258e3fcbc0484f9585a45e63401396dd438d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/bd294f25febeffbf0759538b481d68b77baf9ffa
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Only paxmark `haddock` if it was built (not all configuration build haddock).
 ---
- pkgs/os-specific/windows/mingw-w64/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/head.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/common.nix b/pkgs/os-specific/windows/mingw-w64/common.nix
-index 102d9489fe9f..2e6e3834b046 100644
---- a/pkgs/os-specific/windows/mingw-w64/common.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/common.nix
-@@ -5,7 +5,7 @@ rec {
-   name = "mingw-w64-${version}";
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index c069e6eeeb6d..50cb6258df23 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -155,7 +155,7 @@ stdenv.mkDerivation rec {
+   # masss-rebuild.
+   crossConfig = true;
  
-   src = fetchurl {
--    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
-+    url = "http://cfhcable.dl.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/mingw-w64-v${version}.tar.bz2";
-     sha256 = "1d4wrjfdlq5xqpv9zg6ssw4lm8jnv6522xf7d6zbjygmkswisq1a";
-   };
+-  nativeBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
++  nativeBuildInputs = [ ghc perl autoconf automake happy alex python3 m4 ];
  
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+@@ -177,7 +177,11 @@ stdenv.mkDerivation rec {
+   # zsh and other shells are smart about `{ghc}` but bash isn't, and doesn't
+   # treat that as a unary `{x,y,z,..}` repetition.
+   postInstall = ''
+-    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
++    for f in $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}; do
++      if [ -f $f ]; then
++        paxmark m $f
++      fi
++    done
+ 
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
