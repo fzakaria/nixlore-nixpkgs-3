@@ -1,55 +1,32 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No manual entry for nixos-rebuild without the nixos manual service enabled
-Date: Sat, 17 Mar 2018 23:56:10 +0000
-Message-ID: <37282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r-prusa3d: 1.38.7 -> 1.39.1
+Date: Sat, 17 Mar 2018 23:57:17 +0000
+Message-ID: <37283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37282
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37283
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+keep slic3r-prusa3d up to date
 
-The manual entry for `nixos-rebuild` is missing without enabling the NixOS manual service. The reference manuals for all standard Nix and NixOS tools should be available by default and access to them should be unrelated to the generation of a customized manual. For example, I want access to all reference manuals, but I do not want the overhead of generating customized manuals, since I prefer to check the online manuals anyway.
+###### Things done
 
-### Steps to reproduce
-
-In your `configuration.nix`:
-```
-services.nixosManual.enable = false;
-```
-
-Gives the following result: 
-```
-> man nixos-rebuild
-No manual entry for nixos-rebuild
-```
-
-While this in your `configuration.nix`:
-```
-services.nixosManual.enable = true;
-```
-
-Gives the following result: 
-```
-> man nixos-rebuild
-...
-NAME
-       nixos-rebuild - reconfigure a NixOS machine
-...
-```
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.4.116, NixOS, 17.09.git.4daffb9 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0` (from nixos-unstable around 5 Mar)
- - channels(root): `""`
- - channels(matthijs): `""`
- - nixpkgs: `/wheel/fork/nixpkgs` (nixos-17.09 around 22 Feb)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37282
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37283
+base-commit: 856bbf010a3241bb3c3467d8cba740863350327d
