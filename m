@@ -1,31 +1,36 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.0.47 -> 2.0.50
-Date: Sat, 17 Mar 2018 09:12:38 +0000
-Message-ID: <37235.c373905979@nixpkgs.nixlore.dev>
-In-Reply-To: <37235@nixpkgs.nixlore.dev>
-References: <37235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] activemq: 5.13.4 -> 5.14.5
+Date: Sat, 17 Mar 2018 09:15:20 +0000
+Message-ID: <37236.c373906134@nixpkgs.nixlore.dev>
+In-Reply-To: <37236@nixpkgs.nixlore.dev>
+References: <37236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37235#issuecomment-373905979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37236#issuecomment-373906134
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37235&attempt_id=39305424-ab27-40a7-a1bd-19899109e76a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37236&attempt_id=0ce41e1d-8343-43fa-99e8-c66940f67a2d)
 
-Attempted: anki
+Attempted: activemq
 
 Partial log (click to expand)
 ```
-vidix/pci_dev_ids.c:9:33: warning: 'dev_lst_001a' defined but not used [-Wunused-const-variable=]
- static const struct device_id_s dev_lst_001a[] = {
-                                 ^~~~~~~~~~~~
-vidix/pci_dev_ids.c:6:33: warning: 'dev_lst_0000' defined but not used [-Wunused-const-variable=]
- static const struct device_id_s dev_lst_0000[] = {
-                                 ^~~~~~~~~~~~
-builder for '/nix/store/3yr9fqhpr3mmfbiz65b61msbk6vdp126-mplayer-1.3.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/kyb7nf9kb1413b37xyr2wijskicb1isc-fix-paths.patch.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/h15q4f83yb6kdaqh1cy3yz3ciaqs8v4p-anki-2.0.50.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/h15q4f83yb6kdaqh1cy3yz3ciaqs8v4p-anki-2.0.50.drv' failed
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+ 77 51.7M   77 40.3M    0     0  19.3M      0  0:00:02  0:00:02 --:--:-- 19.3M
+100 51.7M  100 51.7M    0     0  22.9M      0  0:00:02  0:00:02 --:--:-- 22.9M
+building path(s) ‘/nix/store/p2s5kfwq5ladpf3aw7jr7akllw6b1njn-apache-activemq-5.14.5’
+unpacking sources
+unpacking source archive /nix/store/4svmp7s022ma5xxb8lghf14ns4pr7m0i-apache-activemq-5.14.5-bin.tar.gz
+source root is apache-activemq-5.14.5
+setting SOURCE_DATE_EPOCH to timestamp 1491926261 of file apache-activemq-5.14.5/webapps/index.html
+installing
+/nix/store/p2s5kfwq5ladpf3aw7jr7akllw6b1njn-apache-activemq-5.14.5
 ```
