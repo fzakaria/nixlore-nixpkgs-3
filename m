@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pyspark
-Date: Sat, 17 Mar 2018 14:11:45 +0000
-Message-ID: <36529.merged.1521295905@nixpkgs.nixlore.dev>
-In-Reply-To: <36529@nixpkgs.nixlore.dev>
-References: <36529@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc841.either fails to build
+Date: Sat, 17 Mar 2018 14:40:57 +0000
+Message-ID: <36374.closed.1521297657@nixpkgs.nixlore.dev>
+In-Reply-To: <36374@nixpkgs.nixlore.dev>
+References: <36374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36529
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36374
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2963d76ca34c4ccddf81348194ca5335f30787a3.
+Closed.
