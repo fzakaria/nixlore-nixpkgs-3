@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mal: init at 2018-03-01
-Date: Sat, 17 Mar 2018 12:27:13 +0000
-Message-ID: <36762.rc175256657@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 12:27:19 +0000
+Message-ID: <36762.rc175256660@nixpkgs.nixlore.dev>
 In-Reply-To: <36762.patch.84d36b6257a0@nixpkgs.nixlore.dev>
 References: <36762@nixpkgs.nixlore.dev> <36762.patch.84d36b6257a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36762#discussion_r175256657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36762#discussion_r175256660
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,8 @@ Content-Transfer-Encoding: 8bit
 > +{ stdenv, buildPythonPackage, fetchPypi, isPy27, isPy34, isPy35, isPy36 }:
 > +
 > +assert (isPy27 || isPy34 || isPy35 || isPy36);
+> +
+> +buildPythonPackage rec {
+> +  name = "${pname}-${version}";
 
-this should be removed and replaced with a `disabled = ...;` argument passed to `buildPython*`
+The `name` attribute is added by `buildPython*` and should therefore be removed.
