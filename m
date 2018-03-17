@@ -1,23 +1,34 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <tazjin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kontemplate: 1.3.0 -> 1.4.0
-Date: Sat, 17 Mar 2018 23:23:36 +0000
-Message-ID: <37280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add tazjin
+Date: Sat, 17 Mar 2018 23:23:37 +0000
+Message-ID: <37280.patch.db2da8097c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <37280@nixpkgs.nixlore.dev>
+References: <37280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37280/commits/db2da8097c6a14503e0809a66a13f840f33d1fae
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates kontemplate to the 1.4.0 release from today.
-
-Dependencies are pinned according to the upstream `deps.nix` file to avoid inconsistent functionality between upstream release builds and Nix builds.
-
-Built & result binaries tested on NixOS.
-
-cc @mbode
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37280
-base-commit: 856bbf010a3241bb3c3467d8cba740863350327d
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 445fd7122986..2128777aed44 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3447,6 +3447,11 @@
+     github = "tavyc";
+     name = "Octavian Cerna";
+   };
++  tazjin = {
++    email = "mail@tazj.in";
++    github = "tazjin";
++    name = "Vincent Ambo";
++  };
+   teh = {
+     email = "tehunger@gmail.com";
+     github = "teh";
