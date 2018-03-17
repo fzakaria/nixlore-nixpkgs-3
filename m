@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Sat, 17 Mar 2018 23:38:03 +0000
-Message-ID: <36893.c373960853@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.5.0 -> 1.7.2
+Date: Sat, 17 Mar 2018 23:43:29 +0000
+Message-ID: <36801.r104781291@nixpkgs.nixlore.dev>
+In-Reply-To: <36801@nixpkgs.nixlore.dev>
+References: <36801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373960853
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36801#pullrequestreview-104781291
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I already opened an issue about it https://github.com/NixOS/nixpkgs/issues/34988. Anyway now that we know what is causing it, we just need to fix it.
+Approved.
+
+Reviewed-by: langston-barrett <langston-barrett@users.noreply.github.com>
