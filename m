@@ -1,35 +1,19 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restore ability to build Nix from a git checkout
-Date: Sat, 17 Mar 2018 16:23:15 +0000
-Message-ID: <37201.c373932810@nixpkgs.nixlore.dev>
-In-Reply-To: <37201@nixpkgs.nixlore.dev>
-References: <37201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20180209 -> 20180313
+Date: Sat, 17 Mar 2018 16:26:25 +0000
+Message-ID: <37256.c373933076@nixpkgs.nixlore.dev>
+In-Reply-To: <37256@nixpkgs.nixlore.dev>
+References: <37256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37201#issuecomment-373932810
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37256#issuecomment-373933076
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That override should work but due to how the "common" attributes are constructed the "fromGit" change will have no effect. The result is the derivation missing hte "nativeBuildInputs" required.
+No attempt on x86_64-darwin
 
-There is still an override that works, requires adding those dependencies in manually:
+The following builds were skipped because they don't evaluate on x86_64-darwin: acpica-tools
 
-~~~
-nixUnstable = super.nixUnstable.overrideAttrs (oldAttrs: rec
-  {
-    rev = "48662d151bdf4a38670897beacea9d1bd750376a";
-
-    src = self.fetchgit
-    {
-      rev = "48662d151bdf4a38670897beacea9d1bd750376a";
-      url = "https://github.com/NixOS/nix.git";
-      sha256 = "0avrdd5k138s2zlrwabxd60dz8jzhil0z29sdqs1g1cm5yxx83cp";
-    };
-
-    nativeBuildInputs = with self; [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook5_xsl pkgconfig boost ];
-});
-~~~
-
-Still, the nix derivation should support overriding "fromGit" as expected.
+No log is available.
