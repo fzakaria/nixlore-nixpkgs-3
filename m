@@ -1,52 +1,81 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] lib/types-simple: test whether restrict works transitively
-Date: Sat, 17 Mar 2018 15:20:22 +0000
-Message-ID: <37252.patch.c872eec0c745@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] lib/types-simple: improve indentation a bit
+Date: Sat, 17 Mar 2018 15:20:23 +0000
+Message-ID: <37252.patch.58a32c82a3a5@nixpkgs.nixlore.dev>
 In-Reply-To: <37252@nixpkgs.nixlore.dev>
 References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252/commits/c872eec0c745ed15b55a2e7e5196912150a20119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252/commits/58a32c82a3a52fb15707c73fce1d14f1559df3ea
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/types-simple.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ lib/types-simple.nix | 48 ++++++++++++++++++++++----------------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
-diff --git a/lib/tests/types-simple.nix b/lib/tests/types-simple.nix
-index 8a46b2aafa67..390331b7654b 100644
---- a/lib/tests/types-simple.nix
-+++ b/lib/tests/types-simple.nix
-@@ -210,6 +210,16 @@ in lib.runTests ({
-     + " ]";
-   };
+diff --git a/lib/types-simple.nix b/lib/types-simple.nix
+index 68a07745aaaa..831d3517b35e 100644
+--- a/lib/types-simple.nix
++++ b/lib/types-simple.nix
+@@ -314,34 +314,34 @@ let
+     # opt and rec fields must not contain the same fields
+     assert (lib.intersectLists reqfs optfs == []);
+     mkBaseType {
+-    name = "product";
+-    description = "{ " +
+-      lib.concatStringsSep ", "
+-        (  lib.mapAttrsToList (n: t: "${n}: ${describe t}") req
+-        ++ lib.mapAttrsToList (n: t: "[${n}: ${describe t}]") opt
+-        # TODO: maybe but this at the beginning: [ …,
+-        # so that it’s easier to see that an attrset is open
+-        ++ lib.optional open "…")
+-      + " }";
+-    check = v:
++      name = "product";
++      description = "{ " +
++        lib.concatStringsSep ", "
++          (  lib.mapAttrsToList (n: t: "${n}: ${describe t}") req
++          ++ lib.mapAttrsToList (n: t: "[${n}: ${describe t}]") opt
++          # TODO: maybe but this at the beginning: [ …,
++          # so that it’s easier to see that an attrset is open
++          ++ lib.optional open "…")
++        + " }";
++      check = v:
+         let vfs = builtins.attrNames v; in
+         lib.foldl lib.and (builtins.isAttrs v) [
+-      # if there’s only required fields, this is an optimization
+-        (opt == {} && !open -> reqfs == vfs)
+-        # all required fields have to exist in the value
+-        # reqfs - vfs
+-        (lib.subtractLists vfs reqfs == [])
+-        # whithout req, and if the product is not open
+-        # only opt fields must be in the value
+-        # (vfs - reqfs) - otfs
+-        (!open -> [] == lib.subtractLists optfs
+-                          (lib.subtractLists reqfs vfs))
+-      ];
+-    variant = variants.product;
+-    extraFields = {
++          # if there’s only required fields, this is an optimization
++          (opt == {} && !open -> reqfs == vfs)
++          # all required fields have to exist in the value
++          # reqfs - vfs
++          (lib.subtractLists vfs reqfs == [])
++          # whithout req, and if the product is not open
++          # only opt fields must be in the value
++          # (vfs - reqfs) - otfs
++          (!open -> [] == lib.subtractLists optfs
++                            (lib.subtractLists reqfs vfs))
++        ];
++      variant = variants.product;
++      extraFields = {
+         inherit opt req open;
++      };
+     };
+-  };
  
-+  transitive = restrict {
-+    description = "neither a nor b";
-+    check = v: v != "b";
-+    type = restrict {
-+      description = "not a";
-+      check = v: v != "a";
-+      type = string;
-+    };
-+  };
-+
- in {
-   testRestrictEvenOk = test (list even)
-     [ 2 4 128 42 ] ok;
-@@ -238,6 +248,12 @@ in {
-     [ [] [] [24] [] [] ]
-     (err thirdElementIsListOf23 [ [] [] [24] [] [] ]);
- 
-+  testRestrictTransitiveOk = test transitive "c" ok;
-+  testRestrictTransitiveA = test transitive "a"
-+    (err transitive "a");
-+  testRestrictTransitiveB = test transitive "b"
-+    (err transitive "b");
-+
-   testRestrictIntBetweenOk = test (list (intBetween (-2) 3))
-     [ (-2) (-1) 0 1 2 3 ] ok;
-   testRestrictIntBetweenFoo = test (list (intBetween 0 0))
+   # sum type with alternatives of the specified types
+   # sum { left = string; right = bool; }:
