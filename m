@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.8.1 -> 1.9.0
-Date: Sat, 17 Mar 2018 18:03:39 +0000
-Message-ID: <37081.c373940430@nixpkgs.nixlore.dev>
-In-Reply-To: <37081@nixpkgs.nixlore.dev>
-References: <37081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-activemq: 5.13.4 -> 5.14.5
+Date: Sat, 17 Mar 2018 18:04:32 +0000
+Message-ID: <37261.closed.1521309872@nixpkgs.nixlore.dev>
+In-Reply-To: <37261@nixpkgs.nixlore.dev>
+References: <37261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37081#issuecomment-373940430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37261
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It just says it timed out.
+Closed without merging.
