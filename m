@@ -1,64 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] pythonPackages.allpairspy: init at 2.4.0
-Date: Sat, 17 Mar 2018 14:59:23 +0000
-Message-ID: <37250.patch.bd7a7bd81736@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] pythonPackages.robomachine: fix build
+Date: Sat, 17 Mar 2018 14:59:24 +0000
+Message-ID: <37250.patch.edc94294c89d@nixpkgs.nixlore.dev>
 In-Reply-To: <37250@nixpkgs.nixlore.dev>
 References: <37250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/bd7a7bd817367b3c77f7184ca9fbca6e437d321e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/edc94294c89d1f3f1188e7192578e83efbbda8eb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/allpairspy/default.nix     | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/allpairspy/default.nix
+ .../python-modules/robomachine/default.nix            | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/allpairspy/default.nix b/pkgs/development/python-modules/allpairspy/default.nix
-new file mode 100644
-index 000000000000..e21b43c60e0d
---- /dev/null
-+++ b/pkgs/development/python-modules/allpairspy/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchPypi, six, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "allpairspy";
-+  version = "2.4.0";
-+
+diff --git a/pkgs/development/python-modules/robomachine/default.nix b/pkgs/development/python-modules/robomachine/default.nix
+index 72407131cb15..f29cafb7aeed 100644
+--- a/pkgs/development/python-modules/robomachine/default.nix
++++ b/pkgs/development/python-modules/robomachine/default.nix
+@@ -1,16 +1,15 @@
+-{ stdenv, fetchurl, buildPythonPackage, pyparsing, argparse, robotframework }:
++{ stdenv, fetchPypi, buildPythonPackage, pyparsing, argparse, robotframework, allpairspy }:
+ 
+ buildPythonPackage rec {
+-  pname = "robomachine";
++  pname = "RoboMachine";
+   version = "0.8.0";
+-  name = pname + "-" + version;
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/R/RoboMachine/RoboMachine-0.6.tar.gz";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9fb7962ee523bd96c5098cd3c97ac1b8eb73021d3df9314657ee9de00f52e034";
-+  };
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with lib; {
-+    description = "Pairwise test combinations generator";
-+    homepage = https://github.com/thombashi/allpairspy;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2327aaea4001..de559564edf7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -456,6 +456,8 @@ in {
+     sha256 = "242cfd9be0f7591138eaeba03c9c190f894ce045e1767ab7b90eca330259fc45";
+   };
  
-   alembic = callPackage ../development/python-modules/alembic {};
+-  propagatedBuildInputs = [ pyparsing argparse robotframework ];
++  propagatedBuildInputs = [ pyparsing argparse robotframework allpairspy ];
  
-+  allpairspy = callPackage ../development/python-modules/allpairspy { };
-+
-   ansicolors = callPackage ../development/python-modules/ansicolors {};
- 
-   aniso8601 = callPackage ../development/python-modules/aniso8601 {};
+   # Remove Windows .bat files
+   postInstall = ''
