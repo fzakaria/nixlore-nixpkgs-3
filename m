@@ -1,35 +1,31 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 52.7.1esr -> 52.7.2esr
-Date: Sat, 17 Mar 2018 03:05:55 +0000
-Message-ID: <37208.patch.d947db7e3cad@nixpkgs.nixlore.dev>
-In-Reply-To: <37208@nixpkgs.nixlore.dev>
-References: <37208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbitcoin-client: 3.4.0 -> 3.5.0
+Date: Sat, 17 Mar 2018 03:16:16 +0000
+Message-ID: <37207.c373890444@nixpkgs.nixlore.dev>
+In-Reply-To: <37207@nixpkgs.nixlore.dev>
+References: <37207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37208/commits/d947db7e3cad7f4423c1679890f3d5f314bfaf9b
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37207#issuecomment-373890444
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37207&attempt_id=bcee5062-ef8b-49b9-b27e-06b9df3221cf)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a9a596b1a44f..19a16dfe3a22 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -41,10 +41,10 @@ rec {
- 
-   firefox-esr = common rec {
-     pname = "firefox-esr";
--    version = "52.7.1esr";
-+    version = "52.7.2esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "0275ca9c093fd0dcf09cfd31a4bca8c6ddb87aa74ace6b273a62f61079eeed11c2c0330c52c5f76aa73ed97e9cd18aa63cee69387e1fe346a30e4f9affc91ba7";
-+      sha512 = "e275fd10fd32a0dc237135af3395e3a1ae501844632c973ff3b9bca1456702ee36dbee99fc57300598403c924c0db63bd62a199845c8f4a2e29db5d1e5973395";
-     };
- 
-     patches = nixpkgsPatches;
+Attempted: libbitcoin-client
+
+Partial log (click to expand)
+```
+ /nix/store/qrxs7sabhqcr3j9ai0j0cp58zfnny0jz-coreutils-8.29/bin/install -c -m 644 libbitcoin-client.pc '/nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0/lib/pkgconfig'
+make[1]: Leaving directory '/tmp/nix-build-libbitcoin-client-3.5.0.drv-0/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0
+shrinking /nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0/lib/libbitcoin-client.so.0.0.0
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0/lib 
+patching script interpreter paths in /nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0
+checking for references to /tmp/nix-build-libbitcoin-client-3.5.0.drv-0 in /nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0...
+/nix/store/gmwvkr4gj2n0ak2ppxwmhakqsr8ihxhc-libbitcoin-client-3.5.0
+```
