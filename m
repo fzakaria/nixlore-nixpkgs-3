@@ -1,15 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.43 -> 5.44
-Date: Sat, 17 Mar 2018 16:18:43 +0000
-Message-ID: <36868.c373932437@nixpkgs.nixlore.dev>
-In-Reply-To: <36868@nixpkgs.nixlore.dev>
-References: <36868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Sat, 17 Mar 2018 16:37:52 +0000
+Message-ID: <36621.rc175263053@nixpkgs.nixlore.dev>
+In-Reply-To: <36621.rc175255230@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev> <36621.rc175255230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36868#issuecomment-373932437
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175263053
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any idea why this wants to rebuild so many packages on Linux?
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    substituteInPlace raphodo/copyfiles.py \
+> +      --replace "import problemnotification" "import raphodo.problemnotification"
+> +  '';
+> +
+> +  nativeBuildInputs = [ file intltool ];
+> +
+> +  buildInputs = [
+> +    gobjectIntrospection
+
+Yes, you are right.
