@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kube-proxy is broken by iptables 1.6.1 -> 1.6.2
-Date: Sat, 17 Mar 2018 01:43:53 +0000
-Message-ID: <35544.closed.1521251033@nixpkgs.nixlore.dev>
-In-Reply-To: <35544@nixpkgs.nixlore.dev>
-References: <35544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
+Date: Sat, 17 Mar 2018 12:39:12 +0000
+Message-ID: <35347.c373917085@nixpkgs.nixlore.dev>
+In-Reply-To: <35347@nixpkgs.nixlore.dev>
+References: <35347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35544
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#issuecomment-373917085
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build chkcrontab
