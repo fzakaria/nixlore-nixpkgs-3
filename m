@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stabber: init at 2016-11-09
-Date: Sat, 17 Mar 2018 19:46:51 +0000
-Message-ID: <36988.r104776533@nixpkgs.nixlore.dev>
-In-Reply-To: <36988@nixpkgs.nixlore.dev>
-References: <36988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: add option for cgroup accounting
+Date: Sat, 17 Mar 2018 21:22:03 +0000
+Message-ID: <36772.r104778678@nixpkgs.nixlore.dev>
+In-Reply-To: <36772@nixpkgs.nixlore.dev>
+References: <36772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36988#pullrequestreview-104776533
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36772#pullrequestreview-104778678
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
+
+:+1: for the option. This is something everybody using nixos for desktop should enable. but for servers it should be false since it comes with a bit of performance hit. For this reason I would like to change the default value to false.
