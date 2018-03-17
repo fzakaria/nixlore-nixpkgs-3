@@ -1,67 +1,52 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/44] Adds custom Setup derivation.
-Date: Sat, 17 Mar 2018 15:41:57 +0000
-Message-ID: <37254.patch.6c7fb304c7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/44] use/provide setup in package sets.
+Date: Sat, 17 Mar 2018 15:41:58 +0000
+Message-ID: <37254.patch.2a8ded3620ad@nixpkgs.nixlore.dev>
 In-Reply-To: <37254@nixpkgs.nixlore.dev>
 References: <37254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/6c7fb304c7c426f8e36a7e0001b25df1537e8f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/2a8ded3620ad057456756cd315284638a91e2ab0
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/setup.nix | 42 ++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/setup.nix
+ pkgs/development/haskell-modules/make-package-set.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/setup.nix b/pkgs/development/haskell-modules/setup.nix
-new file mode 100644
-index 000000000000..ec7cf17acf0a
---- /dev/null
-+++ b/pkgs/development/haskell-modules/setup.nix
-@@ -0,0 +1,42 @@
-+# This is the generic `Setup` installer for haskell packages.
-+#
-+# For now we just build the `Setup.hs` against the 
-+{ stdenv, ghc, lib }:
-+{ setupHaskellDepends ? []
-+, setupHs ? ''
-+  import Distribution.Simple
-+  main = defaultMain
-+''
-+} @ args:
-+stdenv.mkDerivation (rec {
-+  name = "Setup";
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index bde4f85f6784..1d5d57767a8a 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -40,6 +40,11 @@ let
+   inherit (stdenv.lib) fix' extends makeOverridable;
+   inherit (haskellLib) overrideCabal;
+ 
++  setupImpl = pkgs.callPackage ./setup.nix {
++    inherit stdenv;
++    inherit (self) ghc;
++  };
 +
-+  phases = [ "buildPhase" ];
-+
-+  buildInputs = [ ghc ] ++ setupHaskellDepends;
-+  LANG = "en_US.UTF-8";
-+
-+  # build up the package database, with the additional dependencies 
-+  preBuild = ''
-+    setupPackageConfDir="$TMPDIR/setup-package.conf.d"
-+    mkdir -p "$setupPackageConfDir"
-+
-+    # Add the setupHaskellDepends to a custom package-db,
-+    # which ghc will be provided with.
-+
-+    for p in ${lib.escapeShellArgs setupHaskellDepends}; do
-+      if [ -d "$p/lib/${ghc.name}/package.conf.d" ]; then
-+        cp -f "$p/lib/${ghc.name}/package.conf.d/"*.conf $setupPackageConfDir/
-+      fi
-+    done
-+    ${ghc.targetPrefix}ghc-pkg --package-db="$setupPackageConfDir" recache
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    echo "$setupPackageConfDir"
-+    mkdir -p $out
-+    GHC_PACKAGE_PATH="$setupPackageConfDir:" ghc --make -o $out/Setup -odir $TMPDIR -hidir $TMPDIR ${builtins.toFile "Setup.hs" setupHs}
-+    runHook postBuild
-+  '';
-+})
+   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
+     inherit stdenv;
+     nodejs = buildPackages.nodejs-slim;
+@@ -66,6 +71,8 @@ let
+   };
+ 
+   mkDerivation = makeOverridable mkDerivationImpl;
++  setup        = makeOverridable setupImpl;
++  
+ 
+   # manualArgs are the arguments that were explictly passed to `callPackage`, like:
+   #
+@@ -151,7 +158,7 @@ let
+ 
+ in package-set { inherit pkgs stdenv callPackage; } self // {
+ 
+-    inherit mkDerivation callPackage haskellSrc2nix hackage2nix;
++    inherit mkDerivation setup callPackage haskellSrc2nix hackage2nix;
+ 
+     inherit (haskellLib) packageSourceOverrides;
+ 
