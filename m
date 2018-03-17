@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] st: 0.7 -> 0.8
-Date: Sat, 17 Mar 2018 15:38:48 +0000
-Message-ID: <37105.c373929412@nixpkgs.nixlore.dev>
-In-Reply-To: <37105@nixpkgs.nixlore.dev>
-References: <37105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] communi: fix darwin build
+Date: Sat, 17 Mar 2018 15:40:28 +0000
+Message-ID: <37253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37105#issuecomment-373929412
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37253
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37105&attempt_id=dd9174b3-7016-4ba1-a203-6295b5397874)
+###### Motivation for this change
 
-Attempted: st
+/cc ZHF #36454
 
-Partial log (click to expand)
-```
-Please see the README file regarding the terminfo entry of st.
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8
-shrinking /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8/bin/st
-gzipping man pages under /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8/bin
-patching script interpreter paths in /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8
-checking for references to /build in /nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8...
-/nix/store/5i8pscdvpas5l7axa6d1kp1jnhv0gf80-st-0.8
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37253
+base-commit: c66e5e0c109248c18e4d438c70bbadccd0751c36
