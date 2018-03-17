@@ -1,89 +1,31 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] parameterize buildMK; allow ghcFlavour to be overridden.
-Date: Sat, 17 Mar 2018 15:41:43 +0000
-Message-ID: <37254.patch.df2bbe046169@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] Hardcode the sourceforge mirror, while sourceforge is down.
+Date: Sat, 17 Mar 2018 15:41:44 +0000
+Message-ID: <37254.patch.9351258e3fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <37254@nixpkgs.nixlore.dev>
 References: <37254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/df2bbe0461695aa9adfc2f84964f60df601d7403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/9351258e3fcbc0484f9585a45e63401396dd438d
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/head.nix | 26 +++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/os-specific/windows/mingw-w64/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 7e1c73d166a2..c069e6eeeb6d 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -15,16 +15,26 @@
+diff --git a/pkgs/os-specific/windows/mingw-w64/common.nix b/pkgs/os-specific/windows/mingw-w64/common.nix
+index 102d9489fe9f..2e6e3834b046 100644
+--- a/pkgs/os-specific/windows/mingw-w64/common.nix
++++ b/pkgs/os-specific/windows/mingw-w64/common.nix
+@@ -5,7 +5,7 @@ rec {
+   name = "mingw-w64-${version}";
  
- , # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--  enableIntegerSimple ? false, gmp ? null
-+  enableIntegerSimple ? targetPlatform != hostPlatform, gmp ? null
- 
- , # If enabled, use -fPIC when compiling static libs.
-   enableRelocatedStaticLibs ? targetPlatform != hostPlatform
- 
- , # Whether to build dynamic libs for the standard library (on the target
-   # platform). Static libs are always built.
--  enableShared ? !targetPlatform.useAndroidPrebuilt
-+  #
-+  # We don't do this by default if target != host, or if we target windows.
-+  enableShared ? (targetPlatform == hostPlatform && !targetPlatform.isWindows && !targetPlatform.useAndroidPrebuilt)
-+
-+, # Whetherto build terminfo.
-+  enableTerminfo ? !targetPlatform.isWindows
- 
- , version ? "8.5.20180118"
-+, ghcRevision ? "e1d4140be4d2a1508015093b69e1ef53516e1eb6"
-+, ghcSha256 ? "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58"
-+, ghcFlavour ? ""
-+, ghcCrossFlavour ? "perf-cross"
-+, ghcDiffs ? []
- }:
- 
- assert !enableIntegerSimple -> gmp != null;
-@@ -38,11 +48,14 @@ let
-     "${targetPlatform.config}-";
- 
-   buildMK = ''
-+    BuildFlavour = ${if targetPlatform != hostPlatform then ghcCrossFlavour else ghcFlavour}
-+    ifneq \"\$(BuildFlavour)\" \"\"
-+    include mk/flavours/\$(BuildFlavour).mk
-+    endif
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-   '' + stdenv.lib.optionalString enableIntegerSimple ''
-     INTEGER_LIBRARY = integer-simple
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    BuildFlavour = perf-cross
-     Stage1Only = YES
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-@@ -54,8 +67,9 @@ let
-     EXTRA_CC_OPTS += -std=gnu99
-   '';
- 
-+
-   # Splicer will pull out correct variations
--  libDeps = platform: [ ncurses ]
-+  libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
-     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
-     ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
- 
-@@ -75,8 +89,8 @@ stdenv.mkDerivation rec {
- 
-   src = fetchgit {
-     url = "git://git.haskell.org/ghc.git";
--    rev = "e1d4140be4d2a1508015093b69e1ef53516e1eb6";
--    sha256 = "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58";
-+    rev = "${ghcRevision}";
-+    sha256 = "${ghcSha256}";
+   src = fetchurl {
+-    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
++    url = "http://cfhcable.dl.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/mingw-w64-v${version}.tar.bz2";
+     sha256 = "1d4wrjfdlq5xqpv9zg6ssw4lm8jnv6522xf7d6zbjygmkswisq1a";
    };
  
-   enableParallelBuilding = true;
