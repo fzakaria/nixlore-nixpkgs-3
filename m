@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 13:17:26 +0000
-Message-ID: <36927.c373919413@nixpkgs.nixlore.dev>
-In-Reply-To: <36927@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
+Date: Sat, 17 Mar 2018 14:06:52 +0000
+Message-ID: <36893.c373922664@nixpkgs.nixlore.dev>
+In-Reply-To: <36893@nixpkgs.nixlore.dev>
+References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#issuecomment-373919413
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373922664
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Are you ok with using `--json` or should I go back to using `borg list --short --last 1`?
-
-From my point of view, this is ready to be merged. I'm already using it to back up my mails :)
+@vcunat it does sound like it, but when I try with `enableParallelBuilding = false;` the build still fails locally. And looking at top it doesn't seem like it ever did use more than one thread (even with parallel building turned on).
