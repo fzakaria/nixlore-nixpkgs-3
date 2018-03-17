@@ -1,27 +1,27 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Sat, 17 Mar 2018 16:37:52 +0000
-Message-ID: <36621.rc175263053@nixpkgs.nixlore.dev>
-In-Reply-To: <36621.rc175255230@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev> <36621.rc175255230@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 16:40:47 +0000
+Message-ID: <36621.rc175263130@nixpkgs.nixlore.dev>
+In-Reply-To: <36621.patch.2137f5b7c086@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev> <36621.patch.2137f5b7c086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175263053
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175263130
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    substituteInPlace raphodo/copyfiles.py \
-> +      --replace "import problemnotification" "import raphodo.problemnotification"
+> +                'CDLL("${libmediainfo}/lib/libmediainfo.0${stdenv.hostPlatform.extensions.sharedLibrary}")' \
+> +      --replace 'CDLL("libmediainfo.dylib")' \
+> +                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
+> +      --replace 'CDLL("libmediainfo.so.0")' \
+> +                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0")'
 > +  '';
 > +
-> +  nativeBuildInputs = [ file intltool ];
-> +
-> +  buildInputs = [
-> +    gobjectIntrospection
+> +  buildInputs = [ libmediainfo glibcLocales ];
 
-Yes, you are right.
+`libmediainfo` should not be necessary here because it is referenced in `postPatch`. `glibcLocales` can go into `checkInputs`.
