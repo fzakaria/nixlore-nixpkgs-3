@@ -1,17 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.5 -> 3.3.0
-Date: Sat, 17 Mar 2018 12:27:21 +0000
-Message-ID: <36674.r104765009@nixpkgs.nixlore.dev>
-In-Reply-To: <36674@nixpkgs.nixlore.dev>
-References: <36674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mal: init at 2018-03-01
+Date: Sat, 17 Mar 2018 12:27:35 +0000
+Message-ID: <36762.rc175256666@nixpkgs.nixlore.dev>
+In-Reply-To: <36762.patch.5a144afafb77@nixpkgs.nixlore.dev>
+References: <36762@nixpkgs.nixlore.dev> <36762.patch.5a144afafb77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36674#pullrequestreview-104765009
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36762#discussion_r175256666
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mal/default.nix b/pkgs/development/python-modules/mal/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchFromGitHub
+> +, buildPythonPackage, isPy34, isPy35
+> +, appdirs, requests, decorating
+> +}:
+> +
+> +# tests currently fail on Python 3.6, try adding isPy36 when the next version
+> +# after 0.3.2 is released
+> +assert (isPy34 || isPy35);
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+same here
