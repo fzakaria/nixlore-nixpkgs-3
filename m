@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 09:49:03 +0000
-Message-ID: <36927.rc175253609@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc175253577@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc175253577@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 09:50:21 +0000
+Message-ID: <36927.rc175253626@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc175253536@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc175253536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175253609
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175253626
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
 > @@ -0,0 +1,531 @@
 > [...]
-> +        ++ mapAttrsToList mkKeysAssertion repos;
+> +      mode != "none" -> passCommand != null || passphrase != null;
+> +    message =
+> +      ''passCommand or passphrase have to be specified ''
+> +      + ''because borgbackup.jobs.${name}.encryption != "none"'';
+> +  };
 > +
-> +      system.activationScripts = mapAttrs' mkActivationScript jobs;
-> +
-> +      systemd.services =
-> +        # A job named "foo" is mapped to systemd.services.borgbackup-foo
-> +        mapAttrs' mkBackupService jobs
-> +        # A repo named "foo" is mapped to systemd.services.borgbackup-repo-foo
+> +  mkRepoService = name: cfg:
+> +    nameValuePair "borgbackup-repo-${name}" {
 
-And it should be borgbackup-job-foo above
+I think I take it back. I see how the current name maps nicely to the configuration name (borgbackup.repo).
