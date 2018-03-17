@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
-Date: Sat, 17 Mar 2018 12:39:12 +0000
-Message-ID: <35347.c373917085@nixpkgs.nixlore.dev>
-In-Reply-To: <35347@nixpkgs.nixlore.dev>
-References: <35347@nixpkgs.nixlore.dev>
+Subject: Re: Fail to build scikit-learn. tests fail.
+Date: Sat, 17 Mar 2018 18:38:49 +0000
+Message-ID: <35436.c373942823@nixpkgs.nixlore.dev>
+In-Reply-To: <35436@nixpkgs.nixlore.dev>
+References: <35436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#issuecomment-373917085
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35436#issuecomment-373942823
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build chkcrontab
+Did someone raise an issue over at scikit-learn yet? I included a commit that disables doctests in https://github.com/NixOS/nixpkgs/pull/37250.
