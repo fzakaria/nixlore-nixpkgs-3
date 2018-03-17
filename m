@@ -1,34 +1,33 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/44] Revert incorrect naming.
-Date: Sat, 17 Mar 2018 15:42:04 +0000
-Message-ID: <37254.patch.55f320f06321@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/44] Use buildpackages for nix and nix-prefetch-scripts
+Date: Sat, 17 Mar 2018 15:42:05 +0000
+Message-ID: <37254.patch.5666ec858ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <37254@nixpkgs.nixlore.dev>
 References: <37254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/55f320f0632174678d084121eee6e8c21c5516fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/5666ec858ebe4bc806de40912b91d21a3aba73c0
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index a781a2d2fca3..2d966af47ade 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -271,8 +271,9 @@ stdenv.mkDerivation ({
-     for p in "''${pkgsHostHost[@]}" "''${pkgsHostTarget[@]}"; do
-       ${optionalString doVerbose ''
-         echo $p
--    ''}if [ -d "$p/lib/${ghc.targetPrefix}${ghc.name}/package.conf.d" ]; then
--        cp -f "$p/lib/${ghc.targetPrefix}${ghc.name}/package.conf.d/"*.conf $packageConfDir/
-+        echo $p/lib/${ghc.name}/package.conf.d
-+    ''}if [ -d "$p/lib/${ghc.name}/package.conf.d" ]; then
-+        cp -f "$p/lib/${ghc.name}/package.conf.d/"*.conf $packageConfDir/
-         continue
-       fi
-       if [ -d "$p/include" ]; then
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66bdda119d0b..7cdb5bdcf41d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -940,8 +940,8 @@ with pkgs;
+       install -D $out/bin/${drv.pname} $exe
+       rm -rf $out/{bin,lib,share}
+       makeWrapper $exe $out/bin/${drv.pname} \
+-        --prefix PATH ":" "${nix}/bin" \
+-        --prefix PATH ":" "${nix-prefetch-scripts}/bin"
++        --prefix PATH ":" "${buildPackages.nix}/bin" \
++        --prefix PATH ":" "${buildPackages.nix-prefetch-scripts}/bin"
+       mkdir -p $out/share/{bash-completion/completions,zsh/vendor-completions,fish/completions}
+       $exe --bash-completion-script $exe >$out/share/bash-completion/completions/${drv.pname}
+       $exe --zsh-completion-script $exe >$out/share/zsh/vendor-completions/_${drv.pname}
