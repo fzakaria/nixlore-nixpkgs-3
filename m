@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.5 -> 3.3.0
-Date: Sat, 17 Mar 2018 11:55:56 +0000
-Message-ID: <36674.c373914577@nixpkgs.nixlore.dev>
-In-Reply-To: <36674@nixpkgs.nixlore.dev>
-References: <36674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspino: fix build
+Date: Sat, 17 Mar 2018 11:56:29 +0000
+Message-ID: <36933.rc175255994@nixpkgs.nixlore.dev>
+In-Reply-To: <36933.patch.29bc0a00a1e3@nixpkgs.nixlore.dev>
+References: <36933@nixpkgs.nixlore.dev> <36933.patch.29bc0a00a1e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36674#issuecomment-373914577
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36933#discussion_r175255994
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36674&attempt_id=06a18dc6-eb07-4784-ac75-39c6fd16c29e)
+> diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+> @@ -1,34 +1,48 @@
+> -{ stdenv, fetchFromGitHub, zlib, boost, glucose }:
+> +{ stdenv, fetchurl, fetchFromGitHub, zlib, boost, glucose }:
+> +
+> +let
+> +  glucose' = glucose.overrideAttrs (_: {
 
-Attempted: tests.dovecot
+We don't even need to build glucose here, we just need the sources.  Please remove the override and just use `glucoseSrc = fetchurl ...`.
 
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 30.38s
-cleaning up
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/di0lb4dhrki2ywl60vl6avdx84qvyvas-vm-test-run-dovecot
-```
+It's unfortunate that upstream did not manage to use versioned tarballs, but there's nothing we can do about that.
