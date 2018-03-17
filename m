@@ -1,51 +1,42 @@
 From: "Michael Bishop" <michael.bishop@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/44] fix lz4 cross-build
-Date: Sat, 17 Mar 2018 15:42:10 +0000
-Message-ID: <37254.patch.a7f951740058@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/44] make rocksdb use cmake (doesnt work)
+Date: Sat, 17 Mar 2018 15:42:11 +0000
+Message-ID: <37254.patch.3443dd3c7e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <37254@nixpkgs.nixlore.dev>
 References: <37254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/a7f951740058dd619cf4d13bb64ec5db6dd8084b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254/commits/3443dd3c7e1a083854f4df5b6ee4c5c307a0634a
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/lz4/default.nix   |  2 +-
- pkgs/tools/compression/lz4/windows.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/compression/lz4/windows.patch
+ pkgs/development/libraries/rocksdb/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 04c83fa03fcf..19c54de876ca 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   doCheck = false; # tests take a very long time
-   checkTarget = "test";
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 8c7a99760d97..1783c51ad32b 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , fetchFromGitHub
+ , fixDarwinDylibNames
+-, which, perl
++, which, perl, cmake
  
--  patches = [ ./install-on-freebsd.patch ] ;
-+  patches = [ ./install-on-freebsd.patch ./windows.patch ] ;
+ # Optional Arguments
+ , snappy ? null, google-gflags ? null, zlib ? null, bzip2 ? null, lz4 ? null
+@@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ which perl snappy google-gflags ];
+   buildInputs = [ zlib bzip2 lz4 malloc fixDarwinDylibNames ];
  
-   postInstall = "rm $out/lib/*.a";
- 
-diff --git a/pkgs/tools/compression/lz4/windows.patch b/pkgs/tools/compression/lz4/windows.patch
-new file mode 100644
-index 000000000000..8d67ded90766
---- /dev/null
-+++ b/pkgs/tools/compression/lz4/windows.patch
-@@ -0,0 +1,12 @@
-+diff -u -r source-orig/programs/lz4io.c source/programs/lz4io.c
-+--- source-orig/programs/lz4io.c	2018-05-09 03:06:04.447422696 -0300
-++++ source/programs/lz4io.c	2018-05-09 03:06:21.383557382 -0300
-+@@ -66,7 +66,7 @@
-+ #  include <io.h>      /* _setmode, _fileno, _get_osfhandle */
-+ #  if !defined(__DJGPP__)
-+ #    define SET_BINARY_MODE(file) { int unused=_setmode(_fileno(file), _O_BINARY); (void)unused; }
-+-#    include <Windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
-++#    include <windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
-+ #    define SET_SPARSE_FILE_MODE(file) { DWORD dw; DeviceIoControl((HANDLE) _get_osfhandle(_fileno(file)), FSCTL_SET_SPARSE, 0, 0, 0, 0, &dw, 0); }
-+ #    if defined(_MSC_VER) && (_MSC_VER >= 1400)  /* Avoid MSVC fseek()'s 2GiB barrier */
-+ #      define fseek _fseeki64
++  crossAttrs = {
++    nativeBuildInputs = [ which perl snappy google-gflags cmake ];
++  };
++
+   postPatch = ''
+     # Hack to fix typos
+     sed -i 's,#inlcude,#include,g' build_tools/build_detect_platform
