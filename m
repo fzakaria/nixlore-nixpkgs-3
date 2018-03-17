@@ -1,15 +1,15 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nq: 0.2.2 -> 0.3.1
-Date: Sat, 17 Mar 2018 12:31:50 +0000
-Message-ID: <37234.merged.1521289910@nixpkgs.nixlore.dev>
-In-Reply-To: <37234@nixpkgs.nixlore.dev>
-References: <37234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapfilter: 2.6.10 -> 2.6.11
+Date: Sat, 17 Mar 2018 12:32:40 +0000
+Message-ID: <37202.merged.1521289960@nixpkgs.nixlore.dev>
+In-Reply-To: <37202@nixpkgs.nixlore.dev>
+References: <37202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37202
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a4733f953f13fa0dfd922c03202d6796b847fe8.
+Merged into master as 2c02923e73eca28804cba33d5750e4900c5b179b.
