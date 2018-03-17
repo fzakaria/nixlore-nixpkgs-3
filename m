@@ -1,24 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: kubernetes fixes
-Date: Sat, 17 Mar 2018 14:15:33 +0000
-Message-ID: <37218.c373923254@nixpkgs.nixlore.dev>
-In-Reply-To: <37218@nixpkgs.nixlore.dev>
-References: <37218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tablib: fix build
+Date: Sat, 17 Mar 2018 14:15:34 +0000
+Message-ID: <37247.rc175259306@nixpkgs.nixlore.dev>
+In-Reply-To: <37247.patch.4a0c0401b53d@nixpkgs.nixlore.dev>
+References: <37247@nixpkgs.nixlore.dev> <37247.patch.4a0c0401b53d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37218#issuecomment-373923254
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37247#discussion_r175259306
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is these evaluate to nothing:
+> diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.12.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "11wxchj0qz77dn79yiq30k4b4gsm429f4bizk4lm4rb63nk51kxq";
+> +  };
+> +
+> +  buildInputs = [ pytest unicodecsv pandas ];
 
-```
-[nix-shell:~/projects/nixpkgs]$ HOME=/homeless-shelter NIX_PATH=nixpkgs=$(pwd) nix-instantiate ./nixos/release.nix -A tests.kubernetes.rbac --option restrict-eval true --option build-timeout 1800 --arg supportedSystem '["x86_64-linux"]' --show-trace
-
-[nix-shell:~/projects/nixpkgs]$ HOME=/homeless-shelter NIX_PATH=nixpkgs=$(pwd) nix-instantiate ./nixos/release.nix -A tests.kubernetes.dns --option restrict-eval true --option build-timeout 1800 --arg supportedSystem '["x86_64-linux"]' --show-trace
-
-```
-
-so evaluation "Succeeds" but then there is nothing to do. I'll write a test and fix this!
+`checkInputs`? (at least `pytest`)
