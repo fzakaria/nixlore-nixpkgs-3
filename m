@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 09:33:28 +0000
-Message-ID: <36927.rc175253262@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 09:42:46 +0000
+Message-ID: <36927.rc175253491@nixpkgs.nixlore.dev>
 In-Reply-To: <36927.rc175017440@nixpkgs.nixlore.dev>
 References: <36927@nixpkgs.nixlore.dev> <36927.rc175017440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175253262
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175253491
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              # (and those during which a warning occurred)
 > +              borg rename "::$archiveName" "$archiveName-success"
 
-With appendFailedSuffix, I don't think I need to know the exit status in the postHook. If I want to know about overall service, I can use systemd.services.*.onFailure. Thanks!
-
-Btw, the exit status won't be available in $? for the postHook, because the command that saves the status, "$exit_status=$?", sets the status to 0.
+One final thing I am slightly worried about: Because the lock is released between `borg create` and `borg rename`, another archive might have been created. I don't know a way to keep the lock during multiple operations but I think it is highly unlikely that this causes problems.
