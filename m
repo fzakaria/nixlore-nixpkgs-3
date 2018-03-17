@@ -1,33 +1,54 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chuck: fix darwin build
-Date: Sat, 17 Mar 2018 13:10:28 +0000
-Message-ID: <37246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin-frameworks: add hook for private frameworks to CoreMIDI
+Date: Sat, 17 Mar 2018 13:10:29 +0000
+Message-ID: <37246.patch.adf11dcc01ed@nixpkgs.nixlore.dev>
+In-Reply-To: <37246@nixpkgs.nixlore.dev>
+References: <37246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37246/commits/adf11dcc01ed413a03597d119bae414de70b9e55
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-/cc ZHF #36454
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Some parts of CoreMIDI depend on private frameworks, this enables eg.
+adding -framework MultitouchSupport to a build.
 ---
+ pkgs/os-specific/darwin/apple-sdk/default.nix             | 7 +++++++
+ .../darwin/apple-sdk/private-frameworks-setup-hook.sh     | 8 ++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/apple-sdk/private-frameworks-setup-hook.sh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37246
-base-commit: c40576862286f1813187da1210ebf35dfa4245d3
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 5a58410ae926..7f6f0cdd0c48 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -210,6 +210,13 @@ in rec {
+       ];
+     });
+ 
++    CoreMIDI = stdenv.lib.overrideDerivation super.CoreMIDI (drv: {
++      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
++        "/System/Library/PrivateFrameworks/"
++      ];
++      setupHook = ./private-frameworks-setup-hook.sh;
++    });
++
+     Security = stdenv.lib.overrideDerivation super.Security (drv: {
+       setupHook = ./security-setup-hook.sh;
+     });
+diff --git a/pkgs/os-specific/darwin/apple-sdk/private-frameworks-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk/private-frameworks-setup-hook.sh
+new file mode 100644
+index 000000000000..fbd977f8552d
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-sdk/private-frameworks-setup-hook.sh
+@@ -0,0 +1,8 @@
++addPrivateFrameworks() {
++    flag="-F/System/Library/PrivateFrameworks"
++    if [[ "$NIX_CFLAGS_COMPILE" != *$flag* ]]; then
++        NIX_CFLAGS_COMPILE+=" $flag"
++    fi
++}
++
++addEnvHooks "$hostOffset" addPrivateFrameworks
