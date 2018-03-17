@@ -1,51 +1,46 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] lib/types-simple: assert `req` and `opt` are disjunct
-Date: Sat, 17 Mar 2018 15:20:19 +0000
-Message-ID: <37252.patch.f3bca07b4ac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] lib/generators: include name in toPretty for derivations
+Date: Sat, 17 Mar 2018 15:20:20 +0000
+Message-ID: <37252.patch.589d1c5177b1@nixpkgs.nixlore.dev>
 In-Reply-To: <37252@nixpkgs.nixlore.dev>
 References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252/commits/f3bca07b4ac979206d5c44ca0e73b193518af22a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252/commits/589d1c5177b1a8b0ac27724f5f57db2d4cd9de5b
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When defining a `productOpt` type, `req` and `opt` must not contain the same
-fields, otherwise the type checking behaviour is undefined.
 ---
- lib/types-simple.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ lib/generators.nix | 3 ++-
+ lib/tests/misc.nix | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/lib/types-simple.nix b/lib/types-simple.nix
-index fadf6ed4e364..bdecf0465c98 100644
---- a/lib/types-simple.nix
-+++ b/lib/types-simple.nix
-@@ -299,7 +299,12 @@ let
-   # productOpt { req = { a = int; }; opt = {}; open = true; }
-   #   { a = 23; }
-   #   { a = 42; b = "foo"; c = false; }
--  productOpt = { req, opt, open ? false }: mkBaseType {
-+  productOpt = { req, opt, open ? false }:
-+    let reqfs = builtins.attrNames req;
-+        optfs = builtins.attrNames opt; in
-+    # opt and rec fields must not contain the same fields
-+    assert (lib.intersectLists reqfs optfs == []);
-+    mkBaseType {
-     name = "product";
-     description = "{ " +
-       lib.concatStringsSep ", "
-@@ -310,10 +315,8 @@ let
-         ++ lib.optional open "…")
-       + " }";
-     check = v:
--      let reqfs = builtins.attrNames req;
--          optfs = builtins.attrNames opt;
--          vfs   = builtins.attrNames v;
--      in lib.foldl lib.and (builtins.isAttrs v) [
-+        let vfs = builtins.attrNames v; in
-+        lib.foldl lib.and (builtins.isAttrs v) [
-       # if there’s only required fields, this is an optimization
-         (opt == {} && !open -> reqfs == vfs)
-         # all required fields have to exist in the value
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 73017f2c6796..28c8a96b7c83 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -126,7 +126,8 @@ rec {
+       if attrNames v == [ "__pretty" "val" ] && allowPrettyValues
+          then v.__pretty v.val
+       # TODO: there is probably a better representation?
+-      else if v ? type && v.type == "derivation" then "<δ>"
++      else if v ? type && v.type == "derivation" then
++        "<δ:${v.name}>"
+       else "{ "
+           + libStr.concatStringsSep " " (libAttr.mapAttrsToList
+               (name: value:
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index a889eda8c63f..275d9b2e56f8 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -312,7 +312,7 @@ import ./types-simple.nix
+       functionArgs = "<λ:{(arg),foo}>";
+       list = "[ 3 4 ${function} [ false ] ]";
+       attrs = "{ \"foo\" = null; \"foo bar\" = \"baz\"; }";
+-      drv = "<δ>";
++      drv = "<δ:test>";
+     };
+   };
+ 
