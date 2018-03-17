@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbitcoin-explorer: 3.4.0 -> 3.5.0
-Date: Sat, 17 Mar 2018 03:57:45 +0000
-Message-ID: <37210.c373892214@nixpkgs.nixlore.dev>
-In-Reply-To: <37210@nixpkgs.nixlore.dev>
-References: <37210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: nixos/kubernetes: Fix tests on Hydra and OfBorg
+Date: Sat, 17 Mar 2018 04:06:27 +0000
+Message-ID: <37199.c373892575@nixpkgs.nixlore.dev>
+In-Reply-To: <37199@nixpkgs.nixlore.dev>
+References: <37199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37210#issuecomment-373892214
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37199#issuecomment-373892575
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37210&attempt_id=5e89327a-e82f-439a-94e8-7dbdd7d951eb)
+The tests seem to get stuck here:
 
-Attempted: libbitcoin-explorer
+```
+machine1: running command: kubectl get pod redis | grep Running
+[...]
+machine1# [   70.895417] kubelet[1394]: I0317 03:50:04.953107    1394 plugins.go:412] Calling network plugin cni to set up pod "probe_default"
+machine1# [   70.898231] kubelet[1394]: I0317 03:50:04.955162    1394 cni.go:284] Got netns path /proc/3271/ns/net
+machine1# [   70.899945] kubelet[1394]: I0317 03:50:04.955179    1394 cni.go:285] Using podns path default
+machine1# [   70.902613] kubelet[1394]: I0317 03:50:04.955243    1394 cni.go:256] About to add CNI network cni-loopback (type=loopback)
+machine1# [   70.905511] kubelet[1394]: E0317 03:50:04.955271    1394 cni.go:259] Error adding network: failed to find plugin "loopback" in path [/opt/loopback/bin /opt/cni/bin]
+machine1# [   70.910955] kubelet[1394]: E0317 03:50:04.955287    1394 cni.go:220] Error while adding to cni lo network: failed to find plugin "loopback" in path [/opt/loopback/bin /opt/cni/bin]
+```
 
-Partial log (click to expand)
-```
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/lib/pkgconfig'
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 libbitcoin-explorer.pc '/nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/lib/pkgconfig'
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/etc/libbitcoin'
- /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 data/bx.cfg '/nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/etc/libbitcoin'
-make[1]: Leaving directory '/private/tmp/nix-build-libbitcoin-explorer-3.5.0.drv-0/source'
-post-installation fixup
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/lib  /nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0/bin
-patching script interpreter paths in /nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0
-/nix/store/mp5b83zq0vqwil9mx3fqc4igh8kmb4sc-libbitcoin-explorer-3.5.0
-```
+Note that last line. I'm not a K8S guru, so I'll have to give some thought to both
+
+* what is wrong, and
+* how to fix it
