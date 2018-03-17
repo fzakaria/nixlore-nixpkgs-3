@@ -1,54 +1,31 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workrave: fix alert sounds by including the right GST plugins
-Date: Sat, 17 Mar 2018 03:16:51 +0000
-Message-ID: <37209.patch.5b0985d05518@nixpkgs.nixlore.dev>
-In-Reply-To: <37209@nixpkgs.nixlore.dev>
-References: <37209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbitcoin-client: 3.4.0 -> 3.5.0
+Date: Sat, 17 Mar 2018 03:17:12 +0000
+Message-ID: <37207.c373890475@nixpkgs.nixlore.dev>
+In-Reply-To: <37207@nixpkgs.nixlore.dev>
+References: <37207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37209/commits/5b0985d05518cc9a8043e00af7c01b663a8bb062
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37207#issuecomment-373890475
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/workrave/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37207&attempt_id=4069e975-ef07-4e21-bc27-93f7ad588ae8)
 
-diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
-index 7378a8cb4760..6e92e98481ea 100644
---- a/pkgs/applications/misc/workrave/default.nix
-+++ b/pkgs/applications/misc/workrave/default.nix
-@@ -2,7 +2,8 @@
- , autoconf, autoconf-archive, automake, gettext, intltool, libtool, pkgconfig
- , libICE, libSM, libXScrnSaver, libXtst, cheetah
- , gobjectIntrospection, glib, glibmm, gtkmm3, atk, pango, pangomm, cairo
--, cairomm , dbus, dbus-glib, gdome2, gstreamer, libsigcxx }:
-+, cairomm , dbus, dbus-glib, gdome2, gstreamer, gst-plugins-base
-+, gst-plugins-good, libsigcxx }:
- 
- stdenv.mkDerivation rec {
-   name = "workrave-${version}";
-@@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libICE libSM libXScrnSaver libXtst cheetah
-     gobjectIntrospection glib glibmm gtkmm3 atk pango pangomm cairo cairomm
--    dbus dbus-glib gdome2 gstreamer libsigcxx
-+    dbus dbus-glib gdome2 gstreamer gst-plugins-base gst-plugins-good libsigcxx
-   ];
- 
-   preConfigure = "./autogen.sh";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18c3625d38d4..5c4e9ebd63b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18190,6 +18190,7 @@ with pkgs;
- 
-   workrave = callPackage ../applications/misc/workrave {
-     inherit (python27Packages) cheetah;
-+    inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good;
-   };
- 
-   worldengine-cli = python3Packages.worldengine;
+Attempted: libbitcoin-client
+
+Partial log (click to expand)
+```
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -c -m 644 libbitcoin-client.pc '/nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0/lib/pkgconfig'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0
+shrinking /nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0/lib/libbitcoin-client.so.0.0.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0/lib
+patching script interpreter paths in /nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0
+checking for references to /build in /nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0...
+/nix/store/sic06ybp5s1km3xakhgy8dlginzvgrdc-libbitcoin-client-3.5.0
+```
