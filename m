@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2018.02.22 -> 2018.03.08
-Date: Sat, 17 Mar 2018 10:43:33 +0000
-Message-ID: <37232.merged.1521283413@nixpkgs.nixlore.dev>
-In-Reply-To: <37232@nixpkgs.nixlore.dev>
-References: <37232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 0.2.0.980 -> 0.2.0.995
+Date: Sat, 17 Mar 2018 10:53:34 +0000
+Message-ID: <37241.c373911281@nixpkgs.nixlore.dev>
+In-Reply-To: <37241@nixpkgs.nixlore.dev>
+References: <37241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37232
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37241#issuecomment-373911281
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e830562419eb08176a4fea7f122f51950a07fd4a.
+No attempt on aarch64-linux
+
+The following builds were skipped because they don't evaluate on aarch64-linux: radarr
+
+No log is available.
