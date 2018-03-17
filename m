@@ -1,23 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CVE-2018-5146 updates (libvorbis & tremor)
-Date: Sat, 17 Mar 2018 18:55:53 +0000
-Message-ID: <37267.c373944148@nixpkgs.nixlore.dev>
-In-Reply-To: <37267@nixpkgs.nixlore.dev>
-References: <37267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
+Date: Sat, 17 Mar 2018 18:57:06 +0000
+Message-ID: <37092.rc175266849@nixpkgs.nixlore.dev>
+In-Reply-To: <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
+References: <37092@nixpkgs.nixlore.dev> <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37267#issuecomment-373944148
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#discussion_r175266849
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37267&attempt_id=e4abbfe6-2f74-4c6b-81f8-d165c779a30a)
+> diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +let
+> +  mpi = hdf5.mpi;
+> +  mpiSupport = hdf5.mpiSupport;
+> +in stdenv.mkDerivation rec {
+> +  version = "1.13";
+> +  name = "h5utils-${version}";
+> +
+> +  src = fetchurl {
 
-Attempted: libvorbis, tremor
-
-Partial log (click to expand)
-```
-/nix/store/fclhkhz31cp95kh86vr48856878l64f0-libvorbis-1.3.6
-/nix/store/660bdkam8224v39igxfr4jhgn6y9wfb9-tremor-git-562307a4a7082e24553f3d2c55dab397a17c4b4f
-```
+Could you please switch to `fetchFromGitHub`.
