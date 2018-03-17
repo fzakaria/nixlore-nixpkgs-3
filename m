@@ -1,27 +1,35 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
-Date: Sat, 17 Mar 2018 19:02:39 +0000
-Message-ID: <37092.rc175267013@nixpkgs.nixlore.dev>
-In-Reply-To: <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
-References: <37092@nixpkgs.nixlore.dev> <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heapster: fix build
+Date: Sat, 17 Mar 2018 19:03:15 +0000
+Message-ID: <37270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#discussion_r175267013
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37270
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  name = "h5utils-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/stevengj/h5utils/releases/download/${version}/h5utils-${version}.tar.gz";
-> +    sha256 = "1574wrymvcp3zh1m57f2c2ajxhbvpkfb04hyx1am95q856a0b2vy";
-> +  };
-> +
-> +  preBuild = if mpiSupport then "export CC=${mpi}/bin/mpicc" else "";
+###### Motivation for this change
 
-tips: you could use `lib.optionalString`
+didn't build because fetchFromGitHub returned a different sha256 for the same revision.
+
+/cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37270
+base-commit: 1798563e62e32f4c07428bdae818d15cd3c8369e
