@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Sat, 17 Mar 2018 16:40:47 +0000
-Message-ID: <36621.rc175263130@nixpkgs.nixlore.dev>
-In-Reply-To: <36621.patch.2137f5b7c086@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev> <36621.patch.2137f5b7c086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixos/zfs: Don't force import by default
+Date: Sat, 17 Mar 2018 16:45:46 +0000
+Message-ID: <36882.c373934530@nixpkgs.nixlore.dev>
+In-Reply-To: <36882@nixpkgs.nixlore.dev>
+References: <36882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175263130
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36882#issuecomment-373934530
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +                'CDLL("${libmediainfo}/lib/libmediainfo.0${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-> +      --replace 'CDLL("libmediainfo.dylib")' \
-> +                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-> +      --replace 'CDLL("libmediainfo.so.0")' \
-> +                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0")'
-> +  '';
-> +
-> +  buildInputs = [ libmediainfo glibcLocales ];
+>`forceImportRoot` will force import any ZFS storage that happens to be connected at boot time, won't it?
 
-`libmediainfo` should not be necessary here because it is referenced in `postPatch`. `glibcLocales` can go into `checkInputs`.
+No, just the pool that has the root filesystem on it, as far as I understand (that's what forceImportAll is for).
