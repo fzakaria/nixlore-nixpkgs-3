@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: 1.10.8 -> 1.12.0
-Date: Sat, 17 Mar 2018 19:01:12 +0000
-Message-ID: <37268.c373944589@nixpkgs.nixlore.dev>
-In-Reply-To: <37268@nixpkgs.nixlore.dev>
-References: <37268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
+Date: Sat, 17 Mar 2018 19:01:26 +0000
+Message-ID: <37092.rc175266991@nixpkgs.nixlore.dev>
+In-Reply-To: <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
+References: <37092@nixpkgs.nixlore.dev> <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37268#issuecomment-373944589
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#discussion_r175266991
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37268&attempt_id=a107a6ef-b112-49cd-b2c4-773d27675882)
+> diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchurl, hdf5, lib }:
+> +
+> +let
+> +  mpi = hdf5.mpi;
 
-Attempted: asio
-
-Partial log (click to expand)
-```
-make[1]: Entering directory '/private/tmp/nix-build-asio-1.12.0.drv-0/asio-1.12.0'
-make[2]: Entering directory '/private/tmp/nix-build-asio-1.12.0.drv-0/asio-1.12.0'
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-asio-1.12.0.drv-0/asio-1.12.0'
-make[1]: Leaving directory '/private/tmp/nix-build-asio-1.12.0.drv-0/asio-1.12.0'
-post-installation fixup
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/bgzqg0h4fdg8znjv6022ysihg3qsxnf2-asio-1.12.0
-/nix/store/bgzqg0h4fdg8znjv6022ysihg3qsxnf2-asio-1.12.0
-```
+(non blocking) This was not helping me to read your code. So from my point of view, this could be removed.
