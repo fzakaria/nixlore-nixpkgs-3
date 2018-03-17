@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 09:28:08 +0000
-Message-ID: <36927.rc175252942@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 09:33:16 +0000
+Message-ID: <36927.c373907039@nixpkgs.nixlore.dev>
+In-Reply-To: <36927@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175252942
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#issuecomment-373907039
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,531 @@
-> [...]
-> +    borg create \
-> +      --compression ${cfg.compression} \
-> +      --exclude-from ${mkExcludeFile cfg} \
-> +      $extraCreateArgs \
-> +      "::$archiveName$archiveSuffix" \
-> +      ${escapeShellArgs cfg.paths}
-> +  '' + optionalString cfg.appendFailedSuffix ''
-> +    lastArchive=$(borg list --short | tail -1)
-
-```borg list --short --last 1```? (Should be a more stable interface, I think.)
+@bjornfor Did you read https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175051737?
