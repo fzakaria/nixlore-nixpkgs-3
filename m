@@ -1,22 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: 20180209 -> 20180313
-Date: Sat, 17 Mar 2018 16:27:14 +0000
-Message-ID: <37256.c373933136@nixpkgs.nixlore.dev>
-In-Reply-To: <37256@nixpkgs.nixlore.dev>
-References: <37256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 13.0.0 -> 13.0.1
+Date: Sat, 17 Mar 2018 16:28:05 +0000
+Message-ID: <37258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37256#issuecomment-373933136
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37258
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37256&attempt_id=ee476353-4655-4563-ac8a-d90f5d274192)
+###### Motivation for this change
 
-Attempted: acpica-tools
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/gw0qa13bp476045jwmy73w8ijzr5fqvf-acpica-tools-20180313
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37258
+base-commit: c66e5e0c109248c18e4d438c70bbadccd0751c36
