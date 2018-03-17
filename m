@@ -1,32 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/25] pythonPackages.pyhomematic: disable tests because of unreliable timimg
-Date: Sat, 17 Mar 2018 14:59:21 +0000
-Message-ID: <37250.patch.97e54c4f758c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/25] pythonPackages.pyshphere: uninit
+Date: Sat, 17 Mar 2018 14:59:22 +0000
+Message-ID: <37250.patch.097dd635facf@nixpkgs.nixlore.dev>
 In-Reply-To: <37250@nixpkgs.nixlore.dev>
 References: <37250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/97e54c4f758c3032c9da94cdca45981127a042f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/097dd635facf9be587edba59ae63ad0b37a2ad3c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build is broken and project is unmaintained since 2013.
 ---
- pkgs/development/python-modules/pyhomematic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhomematic/default.nix b/pkgs/development/python-modules/pyhomematic/default.nix
-index 1191b09ec389..be6fb7c8bb61 100644
---- a/pkgs/development/python-modules/pyhomematic/default.nix
-+++ b/pkgs/development/python-modules/pyhomematic/default.nix
-@@ -14,6 +14,9 @@ buildPythonPackage rec {
-     sha256 = "1g181x2mrhxcaswr6vi2m7if97wv4rf2g2pny60334sciga8njfz";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 75f88517d67f..2327aaea4001 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13862,23 +13862,6 @@ in {
+     };
    };
  
-+  # Unreliable timing: https://github.com/danielperna84/pyhomematic/issues/126
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     description = "Python 3 Interface to interact with Homematic devices";
-     homepage = https://github.com/danielperna84/pyhomematic;
+-  pysphere = buildPythonPackage rec {
+-    name = "pysphere-0.1.8";
+-
+-    src = pkgs.fetchurl {
+-      url = "http://pysphere.googlecode.com/files/${name}.zip";
+-      sha256 = "b3f9ba1f67afb17ac41725b01737cd42e8a39d9e745282dd9b692ae631af0add";
+-    };
+-
+-    disabled = isPy3k;
+-
+-    meta = {
+-      homepage    = "https://code.google.com/p/pysphere/";
+-      license     = "BSD";
+-      description = "Python API for interaction with the VMWare vSphere";
+-    };
+-  };
+-
+   pysqlite = buildPythonPackage rec {
+     name = "pysqlite-2.8.3";
+ 
