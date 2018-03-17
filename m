@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 1.37.16 -> 1.37.34
-Date: Sat, 17 Mar 2018 13:04:28 +0000
-Message-ID: <35636.c373918594@nixpkgs.nixlore.dev>
-In-Reply-To: <35636@nixpkgs.nixlore.dev>
-References: <35636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: fix build on Darwin
+Date: Sat, 17 Mar 2018 20:56:22 +0000
+Message-ID: <35667.c373951992@nixpkgs.nixlore.dev>
+In-Reply-To: <35667@nixpkgs.nixlore.dev>
+References: <35667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35636#issuecomment-373918594
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35667#issuecomment-373951992
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so everything from my perspective is now working. someone interested in helping me to write the documentation?
+Can someone merge this patch please?
