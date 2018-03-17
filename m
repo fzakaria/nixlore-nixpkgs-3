@@ -1,12 +1,12 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libcommuni: fix darwin build
-Date: Sat, 17 Mar 2018 15:40:29 +0000
-Message-ID: <37253.patch.421ac6983090@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] communi: fix darwin build
+Date: Sat, 17 Mar 2018 15:40:30 +0000
+Message-ID: <37253.patch.99d56c542e49@nixpkgs.nixlore.dev>
 In-Reply-To: <37253@nixpkgs.nixlore.dev>
 References: <37253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37253/commits/421ac6983090d2f153e1e6e480f050cbbadbe15c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37253/commits/99d56c542e4914b3f6dd06deeb14e0495a2abd31
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 /cc ZHF #36454
 ---
- pkgs/development/libraries/libcommuni/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/irc/communi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libcommuni/default.nix b/pkgs/development/libraries/libcommuni/default.nix
-index 6192266bd4aa..0788236b6017 100644
---- a/pkgs/development/libraries/libcommuni/default.nix
-+++ b/pkgs/development/libraries/libcommuni/default.nix
-@@ -19,12 +19,16 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   dontUseQmakeConfigure = true;
--  configureFlags = "-config release";
-+  configureFlags = [ "-config" "release" ];
-+
-   preConfigure = ''
-     sed -i -e 's|/bin/pwd|pwd|g' configure
+diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
+index 25e5a61f2722..917de745d277 100644
+--- a/pkgs/applications/networking/irc/communi/default.nix
++++ b/pkgs/applications/networking/irc/communi/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     "
    '';
  
--  doCheck = true;
-+  # The tests fail on darwin because of install_name if they run
-+  # before the frameworks are installed.
-+  doInstallCheck = true;
-+  installCheckTarget = "check";
- 
-   # Hack to avoid TMPDIR in RPATHs.
-   preFixup = "rm -rf lib";
+-  postInstall = ''
++  postInstall = stdenv.lib.optionalString stdenv.isLinux ''
+     substituteInPlace "$out/share/applications/communi.desktop" \
+       --replace "/usr/bin" "$out/bin"
+   '';
