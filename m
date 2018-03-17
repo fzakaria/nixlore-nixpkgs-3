@@ -1,35 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heapster: fix build
-Date: Sat, 17 Mar 2018 19:03:15 +0000
-Message-ID: <37270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heapster: fix build
+Date: Sat, 17 Mar 2018 19:03:16 +0000
+Message-ID: <37270.patch.690939730ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <37270@nixpkgs.nixlore.dev>
+References: <37270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37270/commits/690939730ad227a19072e3390c6b0bc5ea3e2f22
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build because fetchFromGitHub returned a different sha256 for the same revision.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fetchFromGitHub returned a different sha256 for the same revision
 ---
+ pkgs/servers/monitoring/heapster/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37270
-base-commit: 1798563e62e32f4c07428bdae818d15cd3c8369e
+diff --git a/pkgs/servers/monitoring/heapster/default.nix b/pkgs/servers/monitoring/heapster/default.nix
+index db3c518c7296..39c048576388 100644
+--- a/pkgs/servers/monitoring/heapster/default.nix
++++ b/pkgs/servers/monitoring/heapster/default.nix
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "kubernetes";
+     repo = "heapster";
+-    sha256 = "057z9imgd2gvcbvahja3i26jzgm33dmfaxraakmcr4a2xfhj50hq";
++    sha256 = "1vg83207y7yigydnnhlvzs3s94vx02i56lqgs6a96c6i3mr3ydpb";
+   };
+ 
+   preBuild = ''
