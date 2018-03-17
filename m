@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 18:35:04 +0000
-Message-ID: <36927.rc175266180@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+Date: Sat, 17 Mar 2018 18:38:11 +0000
+Message-ID: <36927.rc175266249@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc175266180@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc175266180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175266180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175266249
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      $extraPruneArgs
 > +    ${cfg.postPrune}
 
-This prunes all archives. I think it should only prune archives created by this job. The problem is knowing which archive prefix to use, given the current module interface. (We could solve the borg placeholder thing by disallowing curly brackets in archive name, checked at build time?)
+The archive (base) name can be derived from the job attrname.
