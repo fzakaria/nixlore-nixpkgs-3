@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sat, 17 Mar 2018 17:07:25 +0000
-Message-ID: <36927.c373936334@nixpkgs.nixlore.dev>
-In-Reply-To: <36927@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Merge swi-prolog 7.4.2 -> 7.6.4 plus enable JPL feature
+Date: Sat, 17 Mar 2018 17:23:12 +0000
+Message-ID: <36956.merged.1521307392@nixpkgs.nixlore.dev>
+In-Reply-To: <36956@nixpkgs.nixlore.dev>
+References: <36956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#issuecomment-373936334
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36956
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went for `borg info $lastArchive` in the example. The module already seems way too complex as is.
+Merged into master as f54cd16ba5892638f8ebcd952cd99da27311ea6f.
