@@ -1,42 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] pythonPackages.bleach: 2.1.2 -> 2.1.3
-Date: Sat, 17 Mar 2018 14:59:06 +0000
-Message-ID: <37250.patch.9f276ccd3887@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] pythonPackages.readme_renderer: 17.2 -> 17.4
+Date: Sat, 17 Mar 2018 14:59:07 +0000
+Message-ID: <37250.patch.922b0cec828d@nixpkgs.nixlore.dev>
 In-Reply-To: <37250@nixpkgs.nixlore.dev>
 References: <37250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/9f276ccd3887c03523fe6655670bad50ac373929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250/commits/922b0cec828d31799b975c1df103cc05666c56f2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bleach/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/readme_renderer/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
-index e4ccb0c92d66..786564b92e01 100644
---- a/pkgs/development/python-modules/bleach/default.nix
-+++ b/pkgs/development/python-modules/bleach/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/readme_renderer/default.nix b/pkgs/development/python-modules/readme_renderer/default.nix
+index af0b64fc3404..d99829194939 100644
+--- a/pkgs/development/python-modules/readme_renderer/default.nix
++++ b/pkgs/development/python-modules/readme_renderer/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytest
++, CommonMark
+ , bleach
+ , docutils
+ , pygments
+@@ -10,18 +11,17 @@
  
  buildPythonPackage rec {
-   pname = "bleach";
--  version = "2.1.2";
-+  version = "2.1.3";
+   pname = "readme_renderer";
+-  version = "17.2";
+-  name = "${pname}-${version}";
++  version = "17.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "38fc8cbebea4e787d8db55d6f324820c7f74362b70db9142c1ac7920452d1a19";
-+    sha256 = "eb7386f632349d10d9ce9d4a838b134d4731571851149f9cc2c05a9a837a9a44";
+-    sha256 = "9deab442963a63a71ab494bf581b1c844473995a2357f4b3228a1df1c8cba8da";
++    sha256 = "82d68175feec897af2a38fe8590778f14c3be5324cc62e3ce5752a9b1e4b60ab";
    };
  
-   checkInputs = [ pytest pytestrunner ];
-@@ -41,4 +41,4 @@ buildPythonPackage rec {
+   checkInputs = [ pytest ];
+ 
+   propagatedBuildInputs = [
+-    bleach docutils pygments six
++    CommonMark bleach docutils pygments six
+   ];
+ 
+   checkPhase = ''
+@@ -33,4 +33,4 @@ buildPythonPackage rec {
+     homepage = https://github.com/pypa/readme_renderer;
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ prikhi ];
    };
 -}
 \ No newline at end of file
