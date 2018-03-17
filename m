@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: Why doesn't overrideAttrs preserve passthru?
-Date: Sat, 17 Mar 2018 09:19:49 +0000
-Message-ID: <36987.c373906349@nixpkgs.nixlore.dev>
-In-Reply-To: <36987@nixpkgs.nixlore.dev>
-References: <36987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Sat, 17 Mar 2018 09:28:08 +0000
+Message-ID: <36927.rc175252942@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36987#issuecomment-373906349
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175252942
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could make a bug for rewriting the kernel expression to be compatible with overrideAttrs, though.
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,531 @@
+> [...]
+> +    borg create \
+> +      --compression ${cfg.compression} \
+> +      --exclude-from ${mkExcludeFile cfg} \
+> +      $extraCreateArgs \
+> +      "::$archiveName$archiveSuffix" \
+> +      ${escapeShellArgs cfg.paths}
+> +  '' + optionalString cfg.appendFailedSuffix ''
+> +    lastArchive=$(borg list --short | tail -1)
+
+```borg list --short --last 1```? (Should be a more stable interface, I think.)
