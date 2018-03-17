@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Sat, 17 Mar 2018 03:43:11 +0000
-Message-ID: <36893.c373891581@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webkitgtk: 2.18 -> 2.20
+Date: Sat, 17 Mar 2018 04:13:23 +0000
+Message-ID: <37050.c373892898@nixpkgs.nixlore.dev>
+In-Reply-To: <37050@nixpkgs.nixlore.dev>
+References: <37050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-373891581
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37050#issuecomment-373892898
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aaargh! The install_dir patch suddenly stopped working. Something obviously hates me.
+Hydra have managed to build it now: https://nix-cache.s3.amazonaws.com/log/6qghl7v3bzdq1gpvdf16ankcmr3v6c22-webkitgtk-2.20.0.drv
+
+Not sure what the problem was.
