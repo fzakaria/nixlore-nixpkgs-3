@@ -1,28 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: 2.18 -> 2.20
-Date: Sat, 17 Mar 2018 00:44:44 +0000
-Message-ID: <37050.c373880370@nixpkgs.nixlore.dev>
-In-Reply-To: <37050@nixpkgs.nixlore.dev>
-References: <37050@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine is not being built with proprietary codecs
+Date: Sat, 17 Mar 2018 01:15:49 +0000
+Message-ID: <36729.c373882827@nixpkgs.nixlore.dev>
+In-Reply-To: <36729@nixpkgs.nixlore.dev>
+References: <36729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37050#issuecomment-373880370
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36729#issuecomment-373882827
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to build this (this exact commit, and on top of master). The error:
-```
-[ 25%] Building CXX object Source/JavaScriptCore/CMakeFiles/LLIntOffsetsExtractor.dir/llint/LLIntOffsetsExtractor.cpp.o
-In file included from /build/webkitgtk-2.20.0/Source/JavaScriptCore/heap/HeapFinalizerCallback.h:28:0,
-                 from /build/webkitgtk-2.20.0/Source/JavaScriptCore/heap/Heap.h:33,
-                 from /build/webkitgtk-2.20.0/Source/JavaScriptCore/heap/DeferGC.h:29,
-                 from /build/webkitgtk-2.20.0/Source/JavaScriptCore/runtime/ConcurrentJSLock.h:28,
-                 from /build/webkitgtk-2.20.0/Source/JavaScriptCore/bytecode/ArrayProfile.h:28,
-                 from /build/webkitgtk-2.20.0/Source/JavaScriptCore/llint/LLIntOffsetsExtractor.cpp:28:
-/build/webkitgtk-2.20.0/Source/JavaScriptCore/API/JSHeapFinalizerPrivate.h:29:41: fatal error: JavaScriptCore/JSContextRef.h: No such file or directory
- #include <JavaScriptCore/JSContextRef.h>
-                                         ^
-```
-Full log from hydra: https://nix-cache.s3.amazonaws.com/log/xfy72vycyzrb0rg39s32gq92dmdbkprv-webkitgtk-2.20.0.drv
+Where did you find out that the answer was to add `-- -proprietary-codecs`? I'm trying to understand, in particular, what the `--` does, because this solution feels like doing an injection attack inside our own code :-S. @ttuegel, do you happen to know this sort of stuff about qtmake?
