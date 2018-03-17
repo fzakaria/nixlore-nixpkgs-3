@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.5 -> 3.3.0
-Date: Sat, 17 Mar 2018 11:04:41 +0000
-Message-ID: <36674.c373911828@nixpkgs.nixlore.dev>
-In-Reply-To: <36674@nixpkgs.nixlore.dev>
-References: <36674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Sat, 17 Mar 2018 11:15:15 +0000
+Message-ID: <36621.rc175255230@nixpkgs.nixlore.dev>
+In-Reply-To: <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev> <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36674#issuecomment-373911828
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175255230
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36674&attempt_id=c6f5d77a-f01d-4e76-b4a3-838ca6c955c9)
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    substituteInPlace raphodo/copyfiles.py \
+> +      --replace "import problemnotification" "import raphodo.problemnotification"
+> +  '';
+> +
+> +  nativeBuildInputs = [ file intltool ];
+> +
+> +  buildInputs = [
+> +    gobjectIntrospection
 
-Attempted: tests.dovecot
-
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 30.95s
-cleaning up
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/gqi4p02iqmrlrppmdsyrdc3b9y7x9vm9-vm-test-run-dovecot
-```
+Shouldn't this go into `nativeBuildInputs`?
