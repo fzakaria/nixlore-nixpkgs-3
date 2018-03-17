@@ -1,27 +1,24 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
-Date: Sat, 17 Mar 2018 18:57:06 +0000
-Message-ID: <37092.rc175266849@nixpkgs.nixlore.dev>
-In-Reply-To: <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
-References: <37092@nixpkgs.nixlore.dev> <37092.patch.8ade9e670570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CVE-2018-5146 updates (libvorbis & tremor)
+Date: Sat, 17 Mar 2018 18:57:53 +0000
+Message-ID: <37267.rc175266867@nixpkgs.nixlore.dev>
+In-Reply-To: <37267.rc175266598@nixpkgs.nixlore.dev>
+References: <37267@nixpkgs.nixlore.dev> <37267.rc175266598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#discussion_r175266849
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37267#discussion_r175266867
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +let
-> +  mpi = hdf5.mpi;
-> +  mpiSupport = hdf5.mpiSupport;
-> +in stdenv.mkDerivation rec {
-> +  version = "1.13";
-> +  name = "h5utils-${version}";
-> +
-> +  src = fetchurl {
+> diff --git a/pkgs/development/libraries/tremor/default.nix b/pkgs/development/libraries/tremor/default.nix
+> @@ -1,12 +1,12 @@
+> -{ stdenv, fetchsvn, autoreconfHook, pkgconfig, libogg }:
+> +{ stdenv, fetchgit, autoreconfHook, pkgconfig, libogg }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "tremor-svn-${src.rev}";
+> +  name = "tremor-git-${src.rev}";
 
-Could you please switch to `fetchFromGitHub`.
+That's already getting covered by the hash for the version, so I think we should take it out.
