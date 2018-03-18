@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exempi: 2.4.4 -> 2.4.5
-Date: Sun, 18 Mar 2018 00:38:57 +0000
-Message-ID: <37286.c373963564@nixpkgs.nixlore.dev>
-In-Reply-To: <37286@nixpkgs.nixlore.dev>
-References: <37286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
+Date: Sun, 18 Mar 2018 00:41:51 +0000
+Message-ID: <37288.rc175274187@nixpkgs.nixlore.dev>
+In-Reply-To: <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
+References: <37288@nixpkgs.nixlore.dev> <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37286#issuecomment-373963564
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#discussion_r175274187
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37286&attempt_id=a0aa7286-142d-4dcf-9d04-8bb040d1c5c7)
+> diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
+> @@ -54,8 +53,8 @@ mkdir -p $out/tarball
+>  
+>  rm env-vars
+>  
+> -tar --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner -cvJf $out/tarball/$fileName.tar.xz * $extraArgs
+> +time tar --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner -c * $extraArgs | $compression $compressorFlags > $out/tarball/$fileName.tar.${extension}
 
-Attempted: exempi
-
-Partial log (click to expand)
-```
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5/lib/libexempi.3.dylib: fixing dylib
-/nix/store/cczl77bf11yg5mghhni1rf4vs64w067i-exempi-2.4.5
-```
+did you intend to leave time in here or was it just for testing?
