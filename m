@@ -1,53 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Jetbrains update
-Date: Sun, 18 Mar 2018 16:35:39 +0000
-Message-ID: <37328.c374013992@nixpkgs.nixlore.dev>
-In-Reply-To: <37328@nixpkgs.nixlore.dev>
-References: <37328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slic3r-prusa3d: 1.38.7 -> 1.39.1
+Date: Sun, 18 Mar 2018 16:36:19 +0000
+Message-ID: <37283.c374014042@nixpkgs.nixlore.dev>
+In-Reply-To: <37283@nixpkgs.nixlore.dev>
+References: <37283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37328#issuecomment-374013992
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37283#issuecomment-374014042
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-webstorm does not start:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37283&attempt_id=b5aa8909-613c-427a-9acb-1a7f521bee20)
+
+Attempted: slic3r-prusa3d
+
+Partial log (click to expand)
 ```
-$ webstorm
-Start Failed: Internal error. Please report to http://jb.gg/ide/critical-startup-errors
-java.lang.reflect.InvocationTargetException
-        at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-        at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.lang.reflect.Method.invoke(Method.java:498)
-        at com.intellij.ide.Bootstrap.main(Bootstrap.java:39)
-        at com.intellij.idea.Main.main(Main.java:78)
-Caused by: java.lang.UnsatisfiedLinkError: /nix/store/v39g3hkkkvzv620xgs3dwikjzm6mg0wg-webstorm-2017.3.5/webstorm-2017.3.5/jre64/lib/amd64/libawt_xawt.so: libXext.so.6: cannot open shared object file: No such file or directory
-        at java.lang.ClassLoader$NativeLibrary.load(Native Method)
-        at java.lang.ClassLoader.loadLibrary0(ClassLoader.java:1941)
-        at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1824)
-        at java.lang.Runtime.load0(Runtime.java:809)
-        at java.lang.System.load(System.java:1086)
-        at java.lang.ClassLoader$NativeLibrary.load(Native Method)
-        at java.lang.ClassLoader.loadLibrary0(ClassLoader.java:1941)
-        at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1845)
-        at java.lang.Runtime.loadLibrary0(Runtime.java:870)
-        at java.lang.System.loadLibrary(System.java:1122)
-        at java.awt.Toolkit$3.run(Toolkit.java:1636)
-        at java.awt.Toolkit$3.run(Toolkit.java:1634)
-        at java.security.AccessController.doPrivileged(Native Method)
-        at java.awt.Toolkit.loadLibraries(Toolkit.java:1633)
-        at java.awt.Toolkit.<clinit>(Toolkit.java:1668)
-        at java.awt.Cursor.<clinit>(Cursor.java:195)
-        at javax.swing.text.html.HTMLEditorKit.<clinit>(HTMLEditorKit.java:623)
-        at com.intellij.util.ui.UIUtil.<clinit>(UIUtil.java:102)
-        at com.intellij.ide.plugins.PluginManager.start(PluginManager.java:78)
-        ... 6 more
-Also, an UI exception occurred on attempt to show above message:
-java.lang.NoClassDefFoundError: Could not initialize class java.awt.Toolkit
-        at java.awt.Component.<clinit>(Component.java:594)
-        at com.intellij.idea.Main.showMessage(Main.java:172)
-        at com.intellij.idea.Main.showMessage(Main.java:148)
-        at com.intellij.idea.Main.main(Main.java:81)
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1
+shrinking /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1/lib/slic3r-prusa3d/auto/Slic3r/XS/XS.so
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1/lib  /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1/bin
+patching script interpreter paths in /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1
+/nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1/bin/.slic3r-prusa3d-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/icf1qhlpnbq1gag3x0dp2qsa0kkfvgan-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1...
+/nix/store/a3h8d4n2mlzkjz1b25adx79ns1i8i98v-slic3r-prusa-edition-1.39.1
 ```
