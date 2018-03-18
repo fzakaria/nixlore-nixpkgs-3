@@ -1,33 +1,38 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 13.0.0 -> 13.0.1
-Date: Sun, 18 Mar 2018 23:10:09 +0000
-Message-ID: <37349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 13.0.0 -> 13.0.1
+Date: Sun, 18 Mar 2018 23:10:10 +0000
+Message-ID: <37349.patch.cef5ff55680c@nixpkgs.nixlore.dev>
+In-Reply-To: <37349@nixpkgs.nixlore.dev>
+References: <37349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37349/commits/cef5ff55680ccaac043cba6b17c221b0c8beb1bf
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Bug fixes, hardening, and added integration with [haveibeenpwned](https://haveibeenpwned.com).
 [Changelog](https://nextcloud.com/changelog/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37349
-base-commit: 940fab424a9859945e8c48315d9287075d79fcf4
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 2e423246c515..e6baf9e64d8b 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name= "nextcloud-${version}";
+-  version = "13.0.0";
++  version = "13.0.1";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "38e6064432a2d1a044f219028d3fd46cb7a943a47e11eef346810bd289705aec";
++    sha256 = "048x3x6d11m75ghxjcjzm8amjm6ljirv6djbl53awwp9f5532hsp";
+   };
+ 
+   installPhase = ''
