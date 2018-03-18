@@ -1,36 +1,27 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
-Date: Sun, 18 Mar 2018 14:39:45 +0000
-Message-ID: <36834.rc175291385@nixpkgs.nixlore.dev>
-In-Reply-To: <36834.rc173905508@nixpkgs.nixlore.dev>
-References: <36834@nixpkgs.nixlore.dev> <36834.rc173905508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Sun, 18 Mar 2018 15:26:58 +0000
+Message-ID: <36621.rc175292775@nixpkgs.nixlore.dev>
+In-Reply-To: <36621.rc175289909@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev> <36621.rc175289909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834#discussion_r175291385
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175292775
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
-> @@ -1,13 +1,15 @@
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
->  
->  assert withQt5 -> qtbase != null;
->  assert withQt5 -> qttools != null;
-> +assert stdenv.isDarwin -> darwin != null;
->  
->  stdenv.mkDerivation rec {
->    name = "qtkeychain-${if withQt5 then "qt5" else "qt4"}-${version}";
-> -  version = "0.7.0";
+> +    requests
+> +    colorlog
+> +    pyprind
+> +  ]);
+> +
+> +  makeWrapperArgs = [
+> +    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
+> +    "--set PYTHONPATH \"$PYTHONPATH\""
 
-Yea I overlooked changing `sha256`. I was seeing some odd behavior though: changing `sha256` controlled the version build, regardless of the value of `rev`, but it seems that a `nix-collect-garbage` may work around this.
-
-1. set correct `rev` and `sha256` (eg `v0.6.0` and `0sbgy1vxabcnn1qi9dfxi6yd0gbbqfgx7sj0c381mp4xay9fxl21`)
-1. `nix-build -A qtkeychain` (successfully builds)
-1. built version is `0.6.0` (`set(PACKAGE_VERSION "0.6.0")` in `result/lib/cmake/QtKeychain/QtKeychainConfigVersion.cmake`)
-1. fudge the `rev` but keep `sha256` (eg `rev -> v0.8.0`)
-1. `nix-build -A qtkeychain` (successfully builds)
-1. built version is  still`0.6.0`
-
-I'll set the correct hash
+This was the only way I was able to make it work.
