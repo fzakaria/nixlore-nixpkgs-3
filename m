@@ -1,27 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fox: 1.6.49 -> 1.6.56
-Date: Sun, 18 Mar 2018 03:04:36 +0000
-Message-ID: <37290.c373969351@nixpkgs.nixlore.dev>
-In-Reply-To: <37290@nixpkgs.nixlore.dev>
-References: <37290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pushover: init at 0.3
+Date: Sun, 18 Mar 2018 04:17:23 +0000
+Message-ID: <37293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37290#issuecomment-373969351
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37293
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37290&attempt_id=071815b0-e372-4864-893b-7c3b635a573b)
+###### Motivation for this change
 
-Attempted: fox
+Needed for home-assistant.
 
-Partial log (click to expand)
-```
-these paths will be fetched (3.49 MiB download, 10.29 MiB unpacked):
-  /nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9
-  /nix/store/b7b72lf83x6xqplar53nigz7v98frlz6-libpng-1.2.57
-copying path '/nix/store/b7b72lf83x6xqplar53nigz7v98frlz6-libpng-1.2.57' from 'https://cache.nixos.org'...
-copying path '/nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9' from 'https://cache.nixos.org'...
-/nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9
-```
+Cc: @FRidh @dotlambda
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37293
+base-commit: 8b097fc7f66a657467e566ea1c1ff94f66c5b03a
