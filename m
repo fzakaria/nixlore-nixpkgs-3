@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycurl: Fix darwin build
-Date: Sun, 18 Mar 2018 22:40:52 +0000
-Message-ID: <37008.c374060094@nixpkgs.nixlore.dev>
-In-Reply-To: <37008@nixpkgs.nixlore.dev>
-References: <37008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "spotify: 1.0.69 -> 1.0.72"
+Date: Sun, 18 Mar 2018 22:46:53 +0000
+Message-ID: <36750.c374060877@nixpkgs.nixlore.dev>
+In-Reply-To: <36750@nixpkgs.nixlore.dev>
+References: <36750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37008#issuecomment-374060094
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36750#issuecomment-374060877
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup. checkPhase doesn't succeed with python3. Let's just disable failing tests for now.
+@Synthetica9 This was re-reverted in febe728bf5b88b0a7c4f50deaa06fad705aa0b96 (master branch)
