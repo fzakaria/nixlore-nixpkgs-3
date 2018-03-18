@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [17.09] firefox updates (59.0 -> 59.0.1, firefox-esr: 52.7.1esr -> 52.7.2esr)
-Date: Sun, 18 Mar 2018 12:12:58 +0000
-Message-ID: <37313.c373993630@nixpkgs.nixlore.dev>
-In-Reply-To: <37313@nixpkgs.nixlore.dev>
-References: <37313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.26.0 -> 0.26.1
+Date: Sun, 18 Mar 2018 12:16:55 +0000
+Message-ID: <37159.c373993890@nixpkgs.nixlore.dev>
+In-Reply-To: <37159@nixpkgs.nixlore.dev>
+References: <37159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37313#issuecomment-373993630
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37159#issuecomment-373993890
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the commit messages to reflect the actual changes.
+@GrahamcOfBorg test matrix-synapse
