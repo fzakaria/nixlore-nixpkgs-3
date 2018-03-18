@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Python fixes
-Date: Sun, 18 Mar 2018 12:45:24 +0000
-Message-ID: <37250.c373995738@nixpkgs.nixlore.dev>
-In-Reply-To: <37250@nixpkgs.nixlore.dev>
-References: <37250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: correct install order for WoW wine build.
+Date: Sun, 18 Mar 2018 12:46:21 +0000
+Message-ID: <37064.merged.1521377181@nixpkgs.nixlore.dev>
+In-Reply-To: <37064@nixpkgs.nixlore.dev>
+References: <37064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37250#issuecomment-373995738
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37064
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer I think https://github.com/ryantm/nix-update will take care of maintaining :D
+Merged into master as 6ff341dee56b3ebd5e32ef41e6c0225e6908e8f7.
