@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream-glib: 0.7.6 -> 0.7.7
-Date: Sun, 18 Mar 2018 01:06:51 +0000
-Message-ID: <37266.c373964793@nixpkgs.nixlore.dev>
-In-Reply-To: <37266@nixpkgs.nixlore.dev>
-References: <37266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tablib: fix build
+Date: Sun, 18 Mar 2018 01:07:05 +0000
+Message-ID: <37247.c373964800@nixpkgs.nixlore.dev>
+In-Reply-To: <37247@nixpkgs.nixlore.dev>
+References: <37247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37266#issuecomment-373964793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37247#issuecomment-373964800
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37266&attempt_id=22f9f4d6-eb26-44af-bd84-4bee09fb1837)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37247&attempt_id=add06d26-b3a2-44de-a1eb-95100ecc4239)
 
-Attempted: appstream-glib
+Attempted: python2.pkgs.tablib, python3.pkgs.tablib
 
 Partial log (click to expand)
 ```
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev/lib
-patching script interpreter paths in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev
-checking for references to /build in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man
-gzipping man pages under /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man
-checking for references to /build in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man...
-/nix/store/brwc3b2jcc6d0gv1396m1lvwy18j62fh-appstream-glib-0.7.7
+copying path '/nix/store/a6s07mmbq5m2hnbk8mdj424ws6c5g2d9-python3.6-lxml-4.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/yi0qifn42qvk03mcsgslxw2b5k9siwgh-python2.7-openpyxl-2.5.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/8xq1m9glc79ycffh0mfgfc9dyk6z3419-python3.6-odfpy-1.3.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/cai896am72mpamqnd7mk060vbxwwn9vq-python3.6-xlrd-0.9.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/wzv1kkmk5r5vg3ldfdr04ba52l5pfgxy-python3.6-xlwt-1.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/7vzc731hh64hq5pq2g92w5bc5y5rkhrg-python2.7-tablib-0.12.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/fn5nrpwsabwc04q4099whf18fvsz9ksv-python3.6-openpyxl-2.5.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/bnx916lm0ckj4d2h390kiig2zknlqbgh-python3.6-tablib-0.12.1' from 'https://cache.nixos.org'...
+/nix/store/7vzc731hh64hq5pq2g92w5bc5y5rkhrg-python2.7-tablib-0.12.1
+/nix/store/bnx916lm0ckj4d2h390kiig2zknlqbgh-python3.6-tablib-0.12.1
 ```
