@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycurl: fix darwin build
+Subject: Re: [PATCH 0/1] mythtv: 0.27.4 -> 29.1
 Date: Sun, 18 Mar 2018 22:49:39 +0000
-Message-ID: <37347.c374061230@nixpkgs.nixlore.dev>
-In-Reply-To: <37347@nixpkgs.nixlore.dev>
-References: <37347@nixpkgs.nixlore.dev>
+Message-ID: <37348.r104815030@nixpkgs.nixlore.dev>
+In-Reply-To: <37348@nixpkgs.nixlore.dev>
+References: <37348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37347#issuecomment-374061230
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37348#pullrequestreview-104815030
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37347&attempt_id=e6596021-1a25-4542-a5cc-eeefc820292d)
+Approved.
 
-Attempted: python2.pkgs.pycurl
-
-Partial log (click to expand)
-```
-===End Flaky Test Report===
-
-=============================== warnings summary ===============================
-tests/setopt_lifecycle_test.py::TestString
-  cannot collect test class 'TestString' because it has a __new__ constructor
-
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-============================= 11 tests deselected ==============================
-====== 338 passed, 7 skipped, 11 deselected, 1 warnings in 71.21 seconds =======
-/nix/store/7bhianr8cx1y9kw2ffx9j898g5nvy1x5-python2.7-pycurl-7.43.0.1
-```
+Reviewed-by: titanous <titanous@users.noreply.github.com>
