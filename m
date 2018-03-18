@@ -1,37 +1,40 @@
-From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 5.6.30 -> 5.6.36
-Date: Sun, 18 Mar 2018 23:33:13 +0000
-Message-ID: <37351.patch.754911847e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <37351@nixpkgs.nixlore.dev>
-References: <37351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
+Date: Sun, 18 Mar 2018 23:38:52 +0000
+Message-ID: <37316.c374067200@nixpkgs.nixlore.dev>
+In-Reply-To: <37316@nixpkgs.nixlore.dev>
+References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37351/commits/754911847e2a5ab3bebb252facd222ae4f87c3c9
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-374067200
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release Notes](https://community.ubnt.com/t5/UniFi-Updates-Blog/UniFi-5-6-36-LTS-Stable-has-been-released/ba-p/2277323)
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@rnhmjoj
+Thanks for doing this.
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 040a2ece303f..e9d2fd07dc56 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifi-controller-${version}";
--  version = "5.6.30";
-+  version = "5.6.36";
- 
-   src = fetchurl {
-     url = "https://dl.ubnt.com/unifi/${version}/unifi_sysvinit_all.deb";
--    sha256 = "083bh29i7dpn0ajc6h584vhkybiavnln3xndpb670chfrbywxyj4";
-+    sha256 = "075q7vm56fdsjwh72y2cb1pirl2pxdkvqnhvd3bf1c2n64mvp6bi";
-   };
- 
-   buildInputs = [ dpkg ];
+I tried to run
+```
+/nix/store/h7x5r5rsciscgwp86lnjyh3cyg77h42g-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py install en-US
+```
+but I got:
+```
+Installing en-US: English (United States)
+/nix/store/cv836804w0lcbmpan1aljzlzq6v3f66z-qtbase-5.10.1/qtwebengine_dictionaries does not exist, creating the directory
+Traceback (most recent call last):
+  File "/nix/store/h7x5r5rsciscgwp86lnjyh3cyg77h42g-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py", line 281, in <module>
+    main()
+  File "/nix/store/h7x5r5rsciscgwp86lnjyh3cyg77h42g-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py", line 275, in main
+    install(filter_languages(languages, args.language))
+  File "/nix/store/h7x5r5rsciscgwp86lnjyh3cyg77h42g-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py", line 232, in install
+    install_lang(lang)
+  File "/nix/store/h7x5r5rsciscgwp86lnjyh3cyg77h42g-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py", line 220, in install_lang
+    os.makedirs(spell.dictionary_dir())
+  File "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/lib/python3.6/os.py", line 220, in makedirs
+    mkdir(name, mode)
+OSError: [Errno 30] Read-only file system: '/nix/store/cv836804w0lcbmpan1aljzlzq6v3f66z-qtbase-5.10.1/qtwebengine_dictionaries'
+```
+Did I run it correctly?
+I manually copy-pasted your patch, and might have messed that up.
