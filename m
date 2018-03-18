@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add Deja-Vu fonts to jenkins environment and run as AWT headless
-Date: Sun, 18 Mar 2018 08:38:20 +0000
-Message-ID: <37297.c373981546@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 08:38:44 +0000
+Message-ID: <37297.c373981572@nixpkgs.nixlore.dev>
 In-Reply-To: <37297@nixpkgs.nixlore.dev>
 References: <37297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37297#issuecomment-373981546
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37297#issuecomment-373981572
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test jenkins
+No attempt on aarch64-linux
+
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.jenkins
+
+No log is available.
