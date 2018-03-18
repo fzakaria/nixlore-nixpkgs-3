@@ -1,17 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtbase: force to use bash in glibc system() and popen() calls
-Date: Sun, 18 Mar 2018 12:17:38 +0000
-Message-ID: <37082.c373993929@nixpkgs.nixlore.dev>
-In-Reply-To: <37082@nixpkgs.nixlore.dev>
-References: <37082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
+Date: Sun, 18 Mar 2018 12:20:36 +0000
+Message-ID: <37092.c373994121@nixpkgs.nixlore.dev>
+In-Reply-To: <37092@nixpkgs.nixlore.dev>
+References: <37092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37082#issuecomment-373993929
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#issuecomment-373994121
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 `system` *is* relying on `/bin/sh`. Not strictly in the standard, but in every single actual implementation I know of.
+I've implemented @nlewo's suggestions, but I've also extended the derivation with some optional dependencies so it could use another look; it seemed to me that different packages use slightly different ways to do this (nullable dependencies, or boolean flags), so please let me know if I should change the way I did it here.
 
-As for "why not make it the default glibc", I don't know. I tried proposing it years ago and it was rejected. Note that it's not completely trivial, as there is a bootstrapping issue to fix, but certainly fixable. See e.g. https://github.com/NixOS/nixpkgs/pull/4998 (though the conversation spread across multiple threads)
+Also, it seems that the tarball release currently does not include some build fixes needed for some of the optional dependencies, so I've asked the upstream author to cut a new release if possible. If no response is forthcoming I could switch to fetchFromGitHub after all.
