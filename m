@@ -2,14 +2,14 @@ From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
 Date: Sun, 18 Mar 2018 17:13:48 +0000
-Message-ID: <36232.c374017849@nixpkgs.nixlore.dev>
+Message-ID: <36232.closed.1521393228@nixpkgs.nixlore.dev>
 In-Reply-To: <36232@nixpkgs.nixlore.dev>
 References: <36232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#issuecomment-374017849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied to master.
+Closed without merging.
