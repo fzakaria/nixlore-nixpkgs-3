@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [18.03] firefox updates (59.0 -> 59.0.1, firefox-esr: 52.7.1esr -> 52.7.2esr)
-Date: Sun, 18 Mar 2018 15:44:46 +0000
-Message-ID: <37309.c374009426@nixpkgs.nixlore.dev>
-In-Reply-To: <37309@nixpkgs.nixlore.dev>
-References: <37309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
+Date: Sun, 18 Mar 2018 15:44:57 +0000
+Message-ID: <37326.rc175293296@nixpkgs.nixlore.dev>
+In-Reply-To: <37326.r104800937@nixpkgs.nixlore.dev>
+References: <37326@nixpkgs.nixlore.dev> <37326.r104800937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37309#issuecomment-374009426
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#discussion_r175293296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will probably be good after picking 16ee6b5ed97a, but I haven't finished the build yet.
+> diff --git a/pkgs/applications/gis/open-orienteering-mapper/default.nix b/pkgs/applications/gis/open-orienteering-mapper/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  buildInputs = [ gdal qtbase qttools qtlocation qtsensors clipper zlib proj doxygen cups];
+> +
+> +  nativeBuildInputs = [ cmake makeWrapper ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  # Don't build the manual or bundle licenses
+> +  patches = [ ./license.patch ];
+
+You can use `-DLICENSING_PROVIDER:BOOL=OFF` https://github.com/OpenOrienteering/mapper/issues/886#issuecomment-308337508
