@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eigen: 3.3.3 -> 3.3.4
-Date: Sun, 18 Mar 2018 08:04:38 +0000
-Message-ID: <37279.c373979879@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 08:04:47 +0000
+Message-ID: <37279.c373979882@nixpkgs.nixlore.dev>
 In-Reply-To: <37279@nixpkgs.nixlore.dev>
 References: <37279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37279#issuecomment-373979879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37279#issuecomment-373979882
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37279&attempt_id=dd8f9307-74a0-4d68-8e9c-8d8bd776d760)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37279&attempt_id=d510ca6c-a0c7-4de4-a704-4c0aabd69ec5)
 
 Attempted: eigen3_3
 
 Partial log (click to expand)
 ```
-  /nix/store/1wnx4f5xvls3l5hfckdan4b5761hw39r-cmake-3.10.2/share/cmake-3.10/Modules/FindMPI.cmake:1167 (_MPI_check_lang_works)
-  cmake/FindPASTIX.cmake:235 (find_package)
-  test/CMakeLists.txt:83 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-eigen-3.3.4.drv-0/eigen-eigen-5a0156e40feb/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-eigen-3.3.4.drv-0/eigen-eigen-5a0156e40feb/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/q4alvpagx5q4h35ak5idzaya9c37d61r-eigen-3.3.4.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/q4alvpagx5q4h35ak5idzaya9c37d61r-eigen-3.3.4.drv' failed
+-- Installing: /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4/include/eigen3/unsupported/Eigen/CXX11/src/ThreadPool/RunQueue.h
+-- Installing: /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4/include/eigen3/unsupported/Eigen/CXX11/src/ThreadPool/ThreadYield.h
+-- Installing: /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4/include/eigen3/unsupported/Eigen/CXX11/src/ThreadPool/ThreadPoolInterface.h
+-- Installing: /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4/include/eigen3/unsupported/Eigen/CXX11/src/ThreadPool/NonBlockingThreadPool.h
+-- Installing: /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4/include/eigen3/unsupported/Eigen/CXX11/src/ThreadPool/ThreadLocal.h
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4
+checking for references to /tmp/nix-build-eigen-3.3.4.drv-0 in /nix/store/q5xnlq781hvj0skjlhnb1qw1k69pf048-eigen-3.3.4...
 ```
