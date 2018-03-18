@@ -1,19 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_rasqal: 0.9.32 -> 0.9.33
-Date: Sun, 18 Mar 2018 17:55:57 +0000
-Message-ID: <37336.c374023349@nixpkgs.nixlore.dev>
-In-Reply-To: <37336@nixpkgs.nixlore.dev>
-References: <37336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
+Date: Sun, 18 Mar 2018 17:56:28 +0000
+Message-ID: <37326.rc175297639@nixpkgs.nixlore.dev>
+In-Reply-To: <37326.patch.71d2ab08a3fb@nixpkgs.nixlore.dev>
+References: <37326@nixpkgs.nixlore.dev> <37326.patch.71d2ab08a3fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37336#issuecomment-374023349
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#discussion_r175297639
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
+> diff --git a/pkgs/development/libraries/clipper/default.nix b/pkgs/development/libraries/clipper/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchurl, cmake, ninja, unzip }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "6.4.2";
+> +  name = "Clipper-${version}";
+> +  src = fetchurl {
+> +    url = "https://download.sourceforge.net/project/polyclipping/clipper_ver${version}.zip";
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: librdf_rasqal
-
-No log is available.
+You can use sourceforge `mirror:` protocol.
