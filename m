@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lprndn" <lprndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmark: init at 1.3.6
-Date: Sun, 18 Mar 2018 11:46:31 +0000
-Message-ID: <37211.c373991852@nixpkgs.nixlore.dev>
-In-Reply-To: <37211@nixpkgs.nixlore.dev>
-References: <37211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luakit: init at 2018.08.10
+Date: Sun, 18 Mar 2018 11:50:27 +0000
+Message-ID: <37312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37211#issuecomment-373991852
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37312
+X-GitHub-Login: lprndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37211&attempt_id=fb9c7f46-3b5e-40d2-9614-3e9fc25f344d)
+###### Motivation for this change
+Since the package removal #23205 there has been two releases. Switching to a newer version of webkitgtk.
+Most alternatives in nixpkgs seem to still use webkitgtk2.4.
 
-Attempted: mmark
+###### Things done
+It's based on the previous definition of luakit. It builds and I used it without troubles during the past 24h.
+Still, some parts of nixpkgs are still a mystery to me so a review would be very welcome. (wrappers and gstreamer for example).
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/aarkfxlqw6v0xzy8wmj767z84lg4ybd6-mmark-1.3.6-bin/bin
-patching script interpreter paths in /nix/store/aarkfxlqw6v0xzy8wmj767z84lg4ybd6-mmark-1.3.6-bin
-checking for references to /build in /nix/store/aarkfxlqw6v0xzy8wmj767z84lg4ybd6-mmark-1.3.6-bin...
-cannot find section .dynamic
-shrinking RPATHs of ELF executables and libraries in /nix/store/1hbxl8c617kwy6f3104azbqa30507gpz-mmark-1.3.6
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/1hbxl8c617kwy6f3104azbqa30507gpz-mmark-1.3.6
-/nix/store/1hbxl8c617kwy6f3104azbqa30507gpz-mmark-1.3.6/share/go/src/github.com/miekg/mmark/.rel.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/1hbxl8c617kwy6f3104azbqa30507gpz-mmark-1.3.6...
-/nix/store/aarkfxlqw6v0xzy8wmj767z84lg4ybd6-mmark-1.3.6-bin
-```
+@matthiasbeyer , as previous maintainer, maybe you are still interested.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37312
+base-commit: 2859483fe952adf3fca90ae6615fec90ef955b4f
