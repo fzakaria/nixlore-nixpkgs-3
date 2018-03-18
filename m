@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotify: can't install
-Date: Sun, 18 Mar 2018 22:51:19 +0000
-Message-ID: <36991.c374061448@nixpkgs.nixlore.dev>
-In-Reply-To: <36991@nixpkgs.nixlore.dev>
-References: <36991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: init
+Date: Sun, 18 Mar 2018 23:11:52 +0000
+Message-ID: <36927.rc175308680@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36991#issuecomment-374061448
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175308680
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 This can be closed, as #37273 got merged.
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -0,0 +1,579 @@
+> [...]
+> +            default = "";
+> +          };
+> +
+> +          postCreate = mkOption {
+> +            type = types.lines;
+> +            description = ''
+> +              Shell commands to run after <command>borg create</command>. The name
+> +              of the created archive is stored in <literal>$achiveName</literal>.
+
+The new name is $archive_name.
