@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xml2rfc: init at 2.9.6
-Date: Sun, 18 Mar 2018 07:32:48 +0000
-Message-ID: <37304.rc175280033@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 07:40:43 +0000
+Message-ID: <37304.rc175280158@nixpkgs.nixlore.dev>
 In-Reply-To: <37304.rc175280015@nixpkgs.nixlore.dev>
 References: <37304@nixpkgs.nixlore.dev> <37304.rc175280015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304#discussion_r175280033
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304#discussion_r175280158
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  xml2rfc = pythonPackages.callPackage ../tools/typesetting/xml2rfc { };
 
- I typically recommend the latter in case of applications, because it may happen you need to override a version of a dependency in the expression
+What about aws_shell, ddar, wakatime, pyprof2calltree, udocker, almonds, sc-controller? They seem to use `pythonPackages.callPackage` without parameters for dependencies. Am I missing something here?
