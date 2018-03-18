@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 17.11.3 -> 17.11.4
-Date: Sun, 18 Mar 2018 13:27:59 +0000
-Message-ID: <37117.closed.1521379679@nixpkgs.nixlore.dev>
-In-Reply-To: <37117@nixpkgs.nixlore.dev>
-References: <37117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tkinter: fix darwin build
+Date: Sun, 18 Mar 2018 13:29:29 +0000
+Message-ID: <37141.c373999261@nixpkgs.nixlore.dev>
+In-Reply-To: <37141@nixpkgs.nixlore.dev>
+References: <37141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37117
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37141#issuecomment-373999261
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm working to add evaluation outputs to these messages, but it is a bit complicated. For now, if the evaluator gives you confusing results, you might try testing yourself via the same command, also documented here: https://github.com/nixos/ofborg#how-does-ofborg-call-nix-instantiate
