@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.26.0 -> 0.26.1
-Date: Sun, 18 Mar 2018 12:21:35 +0000
-Message-ID: <37159.c373994188@nixpkgs.nixlore.dev>
-In-Reply-To: <37159@nixpkgs.nixlore.dev>
-References: <37159@nixpkgs.nixlore.dev>
+Subject: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
+Date: Sun, 18 Mar 2018 12:23:50 +0000
+Message-ID: <37314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37159#issuecomment-373994188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37159&attempt_id=e212a128-409b-41c4-a5bb-ba83f73bff9e)
+## Issue description
+Since commit 27c57b03325e644d548975a210f9ffa2463984a6 (chromium: 64.0.3282.186 -> 65.0.3325.146) and ae0b65aacc6ae35c8920aac0bde8445a60f4e623 (Merge pull request #36690 from YorikSar/fix-chromium-build), I can no longer copy text (Ctrl-C or right-click and select "copy") in Chromium. Pressing Ctrl-C results in this error from Chromium:
 
-Attempted: tests.matrix-synapse
+```
+  Aw, snap!
+  Something went wrong while displaying this webpage.
+```
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/1gl9qr3bb118p80z32n3vn8ay0hbsa3b-nixos-system-server_sqlite-18.09.git.9e16586.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7ghi4q81j8pv2k0sfs0fqq20waavkm1n-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/snqv7fbs37z60ahcy6bz02d3ixxlvjmh-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/m1dhg16nb2wds8srgjfhmlsr26p3fgyz-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/zzxvl0g0cc80jmgsjsljvxdgsm0n783y-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/7g9g1dbnps0n3mc7y40jpidb6c5aii1j-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/y93mxsylnffn07k4ba5a42h4csh0f5yg-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/17l9gmcmkw427y75i8nbc0i81ja81ivi-nixos-test-driver-matrix-synapse.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/dgsh5858mpia148al630laxpb81yin9z-vm-test-run-matrix-synapse.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/dgsh5858mpia148al630laxpb81yin9z-vm-test-run-matrix-synapse.drv' failed
-```
+### Steps to reproduce
+0. Rebuild system on recent NixOS 17.09 channel.
+1. Open a webpage in Chromium.
+2. Select some text.
+3. Press Ctrl-C (or right-click and select "copy").
+4. See the following error message:
+  Aw, snap!
+  Something went wrong while displaying this webpage.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.git.ae0b65a (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3149.ae0b65aacc6"`
+ - channels(bfo): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37314
