@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Sun, 18 Mar 2018 10:18:13 +0000
-Message-ID: <36621.r104791898@nixpkgs.nixlore.dev>
-In-Reply-To: <36621@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
+Date: Sun, 18 Mar 2018 10:19:12 +0000
+Message-ID: <36834.rc175283821@nixpkgs.nixlore.dev>
+In-Reply-To: <36834.rc173905508@nixpkgs.nixlore.dev>
+References: <36834@nixpkgs.nixlore.dev> <36834.rc173905508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#pullrequestreview-104791898
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834#discussion_r175283821
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you know how to run the tests in https://bazaar.launchpad.net/~dlynch3/rapid/zeromq_pyqt/files/head:/raphodo/tests/, that would be nice to have in `checkPhase`. But overall, seems fine.
+> diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
+> @@ -1,13 +1,15 @@
+> [...]
+>  
+>  assert withQt5 -> qtbase != null;
+>  assert withQt5 -> qttools != null;
+> +assert stdenv.isDarwin -> darwin != null;
+>  
+>  stdenv.mkDerivation rec {
+>    name = "qtkeychain-${if withQt5 then "qt5" else "qt4"}-${version}";
+> -  version = "0.7.0";
+
+Right, the unchanged hash is a mistake, apparently.
