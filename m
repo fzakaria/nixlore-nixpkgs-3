@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autofs: 5.1.3 -> 5.1.4
-Date: Sun, 18 Mar 2018 08:04:04 +0000
-Message-ID: <37271.merged.1521360244@nixpkgs.nixlore.dev>
-In-Reply-To: <37271@nixpkgs.nixlore.dev>
-References: <37271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigen: 3.3.3 -> 3.3.4
+Date: Sun, 18 Mar 2018 08:04:14 +0000
+Message-ID: <37279.c373979860@nixpkgs.nixlore.dev>
+In-Reply-To: <37279@nixpkgs.nixlore.dev>
+References: <37279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37271
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37279#issuecomment-373979860
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cd68c2ad9a5e0820b03e4c81c0c1c7dbd2ef789.
+@GrahamcOfBorg build eigen3_3
