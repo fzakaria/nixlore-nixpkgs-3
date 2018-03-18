@@ -1,67 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: checkMeta works in strange ways?
-Date: Sun, 18 Mar 2018 23:19:26 +0000
-Message-ID: <37350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi: 5.6.30 -> 5.6.36
+Date: Sun, 18 Mar 2018 23:33:12 +0000
+Message-ID: <37351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37350
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37351
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to better understand the semantics of `checkMeta`. When applying the following patch on top of commit 4e1ab9d44c0
+[Release Notes](https://community.ubnt.com/t5/UniFi-Updates-Blog/UniFi-5-6-36-LTS-Stable-has-been-released/ba-p/2277323)
 
-```diff
-diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
-index 423eea914b9..8b2c006ffe6 100644
---- a/pkgs/applications/misc/gmtp/default.nix
-+++ b/pkgs/applications/misc/gmtp/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
-     description = "A simple MP3 and Media player client for UNIX and UNIX like systems.";
-     homepage = https://gmtp.sourceforge.io;
-     platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.pbogdan ];
-+    maintainer = stdenv.lib.maintainers.doesnotexist;
-     license = stdenv.lib.licenses.bsd3;
-   };
- }
-```
+###### Motivation for this change
 
-performing the following
+###### Things done
 
-```
-~/Code/nixpkgs master@4e1ab9d44c0 ✗ nix-env -qaP  --arg config '{ checkMeta = true; }'  --show-trace -f .  --meta --json --out-path -A gmtp -I nixpkgs=.
-{}%                                                                                                                                                                                                                  ~/Code/nixpkgs master@4e1ab9d44c0 ✗ echo $?
-0
-~/Code/nixpkgs master@4e1ab9d44c0 ✗ nix-env -qaP  --show-trace -f .  --meta --json --out-path -A gmtp -I nixpkgs=.                                      
-{
-  "gmtp": {
-    "name": "gmtp-1.3.11",
-    "system": "x86_64-linux",
-    "meta": {
-      "available": true,
-      "description": "A simple MP3 and Media player client for UNIX and UNIX like systems.",
-      "homepage": "https://gmtp.sourceforge.io",
-      "license": {
-        "fullName": "BSD 3-clause \"New\" or \"Revised\" License",
-        "shortName": "bsd3",
-        "spdxId": "BSD-3-Clause",
-        "url": "http://spdx.org/licenses/BSD-3-Clause.html"
-      },
-      "maintainer": 
-    }
-  }
-error: while evaluating the attribute 'lib.maintainers.doesnotexist' at /shared/Code/nixpkgs/lib/default.nix:24:5:
-attribute 'doesnotexist' missing, at /shared/Code/nixpkgs/pkgs/applications/misc/gmtp/default.nix:24:18
-}%                             
- ~/Code/nixpkgs master@4e1ab9d44c0 ✗ echo $?
-1
-```
-
-yields results that are unexpected to me. I would expect adding `checkMeta` to result in more stringent evaluation of the result, instead it appears to return with no result at all with exit code indicating a success. Without `checkMeta` the evaluation fails with an error and exit code indicating so.
-
-I'm probably misunderstanding what `checkMeta` is supposed to do - I would appreciate any help in trying to understand it better.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37350
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37351
+base-commit: 940fab424a9859945e8c48315d9287075d79fcf4
