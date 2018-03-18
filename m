@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcr: 3.20.0 -> 3.28.0
-Date: Sun, 18 Mar 2018 07:00:44 +0000
-Message-ID: <37300.closed.1521356444@nixpkgs.nixlore.dev>
-In-Reply-To: <37300@nixpkgs.nixlore.dev>
-References: <37300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Sun, 18 Mar 2018 07:01:01 +0000
+Message-ID: <37252.rc175279147@nixpkgs.nixlore.dev>
+In-Reply-To: <37252.patch.b7e4e0ab23b5@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev> <37252.patch.b7e4e0ab23b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37300
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#discussion_r175279147
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/types-simple.nix b/lib/types-simple.nix
+> @@ -0,0 +1,457 @@
+> [...]
+> +  any = mkScalar {
+> +    name = "any";
+> +    description = "any type";
+> +    check = lib.const true;
+> +  };
+> +
+> +  # the type with exactly one inhabitant
+> +  unit = mkScalar {
+
+Why do we need this type?
