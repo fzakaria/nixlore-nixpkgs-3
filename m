@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Deja-Vu fonts to jenkins environment and run as AWT headless
-Date: Sun, 18 Mar 2018 08:40:46 +0000
-Message-ID: <37297.c373981691@nixpkgs.nixlore.dev>
-In-Reply-To: <37297@nixpkgs.nixlore.dev>
-References: <37297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dnsdist: init module
+Date: Sun, 18 Mar 2018 08:42:45 +0000
+Message-ID: <37289.rc175281425@nixpkgs.nixlore.dev>
+In-Reply-To: <37289.patch.f515ca67f5b3@nixpkgs.nixlore.dev>
+References: <37289@nixpkgs.nixlore.dev> <37289.patch.f515ca67f5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37297#issuecomment-373981691
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37289#discussion_r175281425
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37297&attempt_id=377f4432-d061-4fc0-8579-c0246256c6a2)
+> diff --git a/nixos/modules/services/networking/dnsdist.nix b/nixos/modules/services/networking/dnsdist.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      serviceConfig = {
+> +        Restart="on-failure";
+> +        RestartSec="1";
+> +        StartLimitInterval="0";
+> +        PrivateTmp=true;
+> +        PrivateDevices=true;
+> +        CapabilityBoundingSet="CAP_NET_BIND_SERVICE CAP_SETGID CAP_SETUID";
+> +        ExecStart = "${pkgs.dnsdist}/bin/dnsdist --uid=nobody --gid=nogroup --supervised --disable-syslog --config ${configFile}";
 
-Attempted: tests.jenkins
-
-Partial log (click to expand)
-```
-master: exit status 0
-test script finished in 88.85s
-cleaning up
-killing slave (pid 593)
-killing master (pid 604)
-0jenkins users
-0jenkins users
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/gg97jbw6gphm0c9miz2126hwhnkn356j-vm-test-run-jenkins
-```
+Can you look into systemd's `DynamicUser` instead of nobody? If we run every service as nobody the user separation is undermined.
