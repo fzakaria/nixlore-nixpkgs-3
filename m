@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Sun, 18 Mar 2018 13:49:46 +0000
-Message-ID: <36621.rc175289909@nixpkgs.nixlore.dev>
-In-Reply-To: <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev> <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] p4v: init at 2017.3.1601999
+Date: Sun, 18 Mar 2018 14:33:57 +0000
+Message-ID: <36884.c374003990@nixpkgs.nixlore.dev>
+In-Reply-To: <36884@nixpkgs.nixlore.dev>
+References: <36884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175289909
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36884#issuecomment-374003990
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    requests
-> +    colorlog
-> +    pyprind
-> +  ]);
-> +
-> +  makeWrapperArgs = [
-> +    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
-> +    "--set PYTHONPATH \"$PYTHONPATH\""
-
-this will add build-time dependencies as run-time dependencies. Is the default wrapper not sufficient?
+@GrahamcOfBorg build p4v
