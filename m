@@ -1,13 +1,13 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
-Date: Sun, 18 Mar 2018 21:17:31 +0000
-Message-ID: <36834.rc175304277@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 21:18:48 +0000
+Message-ID: <36834.rc175304309@nixpkgs.nixlore.dev>
 In-Reply-To: <36834.rc173905508@nixpkgs.nixlore.dev>
 References: <36834@nixpkgs.nixlore.dev> <36834.rc173905508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834#discussion_r175304277
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834#discussion_r175304309
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    name = "qtkeychain-${if withQt5 then "qt5" else "qt4"}-${version}";
 > -  version = "0.7.0";
 
-Ahhh :) I understand now, thanks!
+You can force a check with `nix-build '<nixpkgs>' -A hello.src --check` for example.
