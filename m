@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luakit: init at 2018.08.10
-Date: Sun, 18 Mar 2018 15:45:46 +0000
-Message-ID: <37312.c374009500@nixpkgs.nixlore.dev>
-In-Reply-To: <37312@nixpkgs.nixlore.dev>
-References: <37312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
+Date: Sun, 18 Mar 2018 15:46:06 +0000
+Message-ID: <37326.rc175293336@nixpkgs.nixlore.dev>
+In-Reply-To: <37326.r104800937@nixpkgs.nixlore.dev>
+References: <37326@nixpkgs.nixlore.dev> <37326.r104800937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37312#issuecomment-374009500
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#discussion_r175293336
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37312&attempt_id=ea0b832a-faf7-4e2d-9097-86763352e34b)
+> diff --git a/pkgs/applications/gis/open-orienteering-mapper/default.nix b/pkgs/applications/gis/open-orienteering-mapper/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  cmakeFlags =
+> +    # Usually enabled on Darwin
+> +    ["-DCMAKE_FIND_FRAMEWORK=never"] ++
+> +    # Required by the build to be specified
+> +    ["-DPROJ4_ROOT=${proj}"] ++
+> +    # FindGDAL is broken and always finds /Library/Framework unless this is
+> +    # specified
+> +    ["-DGDAL_INCLUDE_DIR=${gdal}/include"] ++
 
-Attempted: luakit
-
-Partial log (click to expand)
-```
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGInPlaceAbstractState.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGInferredTypeCheck.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGInsertionSet.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGIntegerCheckCombiningPhase.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGIntegerRangeOptimizationPhase.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGInvalidationPointInjectionPhase.cpp.o
-[  8%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGJITCode.cpp.o
-building of '/nix/store/jpv973yg03pg27dwk9ppf403732588m9-webkitgtk-2.18.6.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/6xa97dhx66vbl821scvdnrrcq27k9cg7-luakit-2017.08.10.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6xa97dhx66vbl821scvdnrrcq27k9cg7-luakit-2017.08.10.drv' failed
-```
+Could you make the darwin specific flags conditional?
