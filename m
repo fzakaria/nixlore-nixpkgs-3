@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dnsdist: init module
-Date: Sun, 18 Mar 2018 03:04:23 +0000
-Message-ID: <37289.c373969343@nixpkgs.nixlore.dev>
-In-Reply-To: <37289@nixpkgs.nixlore.dev>
-References: <37289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fox: 1.6.49 -> 1.6.56
+Date: Sun, 18 Mar 2018 03:04:36 +0000
+Message-ID: <37290.c373969351@nixpkgs.nixlore.dev>
+In-Reply-To: <37290@nixpkgs.nixlore.dev>
+References: <37290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37289#issuecomment-373969343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37290#issuecomment-373969351
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37289&attempt_id=d492d9fb-2262-45a2-84cc-d2d26b2fb098)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37290&attempt_id=071815b0-e372-4864-893b-7c3b635a573b)
 
-Attempted: dnsdist, powerdns
+Attempted: fox
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1
-shrinking /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1/bin/dnsdist
-gzipping man pages under /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1/lib  /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1/bin
-patching script interpreter paths in /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1
-checking for references to /build in /nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1...
-/nix/store/24mvm9p8d6vzcz8lb5fylswjp9wr24nc-dnsdist-1.2.1
-/nix/store/qf30lgdzn4xhysjfpbry2w0mg7f4k7ns-powerdns-4.1.1
+these paths will be fetched (3.49 MiB download, 10.29 MiB unpacked):
+  /nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9
+  /nix/store/b7b72lf83x6xqplar53nigz7v98frlz6-libpng-1.2.57
+copying path '/nix/store/b7b72lf83x6xqplar53nigz7v98frlz6-libpng-1.2.57' from 'https://cache.nixos.org'...
+copying path '/nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9' from 'https://cache.nixos.org'...
+/nix/store/007g6cr3ic7xsa05m02rryrdx7rpf132-fox-1.7.9
 ```
