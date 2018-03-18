@@ -1,23 +1,31 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
-Date: Sun, 18 Mar 2018 00:46:06 +0000
-Message-ID: <37288.rc175274263@nixpkgs.nixlore.dev>
-In-Reply-To: <37288.rc175274187@nixpkgs.nixlore.dev>
-References: <37288@nixpkgs.nixlore.dev> <37288.rc175274187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exempi: 2.4.4 -> 2.4.5
+Date: Sun, 18 Mar 2018 00:46:14 +0000
+Message-ID: <37286.c373963916@nixpkgs.nixlore.dev>
+In-Reply-To: <37286@nixpkgs.nixlore.dev>
+References: <37286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#discussion_r175274263
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37286#issuecomment-373963916
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
-> @@ -54,8 +53,8 @@ mkdir -p $out/tarball
->  
->  rm env-vars
->  
-> -tar --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner -cvJf $out/tarball/$fileName.tar.xz * $extraArgs
-> +time tar --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner -c * $extraArgs | $compression $compressorFlags > $out/tarball/$fileName.tar.${extension}
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37286&attempt_id=b8e66153-dc4e-48ff-af66-f15f2ecb72cf)
 
-a bit of both, with the `-v` gone its a bit too silent, and it could be handy to know how long just the compression phase took, since half the time is taken up by a `cp`
+Attempted: exempi
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5
+shrinking /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5/bin/exempi
+shrinking /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5/lib/libexempi.so.3.4.5
+gzipping man pages under /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5/lib  /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5/bin
+patching script interpreter paths in /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5
+checking for references to /build in /nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5...
+/nix/store/gy3s0fyypk1c66dfvbssd4p29rmkgx2k-exempi-2.4.5
+```
