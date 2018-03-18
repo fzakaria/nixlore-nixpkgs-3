@@ -2,17 +2,17 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
 Date: Sun, 18 Mar 2018 09:21:59 +0000
-Message-ID: <35347.c373983672@nixpkgs.nixlore.dev>
+Message-ID: <35347.c373983674@nixpkgs.nixlore.dev>
 In-Reply-To: <35347@nixpkgs.nixlore.dev>
 References: <35347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#issuecomment-373983672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#issuecomment-373983674
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35347&attempt_id=c83583f6-16c3-4055-ae76-c2f9a444c1ee)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35347&attempt_id=2e82b020-7c02-45e2-bb47-4ab98f0ef1fb)
 
 Attempted: chkcrontab
 
