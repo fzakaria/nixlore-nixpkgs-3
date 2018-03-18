@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-gtk-theme: 17.10.5 -> 17.10.6
-Date: Sun, 18 Mar 2018 16:20:37 +0000
-Message-ID: <37322.merged.1521390037@nixpkgs.nixlore.dev>
-In-Reply-To: <37322@nixpkgs.nixlore.dev>
-References: <37322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Jetbrains update
+Date: Sun, 18 Mar 2018 16:23:41 +0000
+Message-ID: <37328.c374012480@nixpkgs.nixlore.dev>
+In-Reply-To: <37328@nixpkgs.nixlore.dev>
+References: <37328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37322
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37328#issuecomment-374012480
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250527c0d80dc389cb4ecfa12db366bc051c9b84.
+No attempt on aarch64-linux
+
+The following builds were skipped because they don't evaluate on aarch64-linux: jetbrains.datagrip, jetbrains.goland, jetbrains.idea-community, jetbrains.idea-ultimate, jetbrains.phpstorm, jetbrains.pycharm-community, jetbrains.pycharm-professional, jetbrains.ruby-mine, jetbrains.webstorm
+
+No log is available.
