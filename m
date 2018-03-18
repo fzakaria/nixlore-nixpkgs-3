@@ -1,33 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Jetbrains update
-Date: Sun, 18 Mar 2018 19:08:59 +0000
-Message-ID: <37328.c374034726@nixpkgs.nixlore.dev>
-In-Reply-To: <37328@nixpkgs.nixlore.dev>
-References: <37328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samtools: make gcc dependency explicit
+Date: Sun, 18 Mar 2018 19:09:11 +0000
+Message-ID: <37182.c374034769@nixpkgs.nixlore.dev>
+In-Reply-To: <37182@nixpkgs.nixlore.dev>
+References: <37182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37328#issuecomment-374034726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37182#issuecomment-374034769
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37328&attempt_id=b296d567-f425-4a9f-8da3-dabe66bfeb5f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37182&attempt_id=17c35951-c4ee-4759-975f-c135ae686b56)
 
-Attempted: jetbrains.idea-community, jetbrains.pycharm-community
-
-The following builds were skipped because they don't evaluate on x86_64-linux: jetbrains.datagrip, jetbrains.goland, jetbrains.idea-ultimate, jetbrains.phpstorm, jetbrains.pycharm-professional, jetbrains.ruby-mine, jetbrains.webstorm
+Attempted: samtools_0_1_19
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/idea-community-2017.3.5/jre64/bin/rmid
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/idea-community-2017.3.5/jre64/bin/rmiregistry
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/idea-community-2017.3.5/jre64/bin/servertool
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/idea-community-2017.3.5/jre64/bin/tnameserv
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/idea-community-2017.3.5/jre64/bin/unpack200
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/libexec/idea-community-2017.3.5/fsnotifier
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/libexec/idea-community-2017.3.5/fsnotifier-arm
-shrinking /nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5/libexec/idea-community-2017.3.5/fsnotifier64
-/nix/store/8p5zg1jx1590xb39x8kmb5jlph231w8d-idea-community-2017.3.5
-/nix/store/qmqh70dxms7azkwkqc0zm6nm4w8d1ydr-pycharm-community-2017.3.4
+these paths will be fetched (0.18 MiB download, 0.43 MiB unpacked):
+  /nix/store/smfbgy94cchhsgd66mxsdhmynla4vnz8-samtools-0.1.19
+copying path '/nix/store/smfbgy94cchhsgd66mxsdhmynla4vnz8-samtools-0.1.19' from 'https://cache.nixos.org'...
+/nix/store/smfbgy94cchhsgd66mxsdhmynla4vnz8-samtools-0.1.19
 ```
