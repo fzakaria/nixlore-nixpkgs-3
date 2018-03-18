@@ -1,24 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "svsdep" <svsdep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CVE-2018-5146 updates (libvorbis & tremor)
-Date: Sun, 18 Mar 2018 08:55:42 +0000
-Message-ID: <37267.rc175281717@nixpkgs.nixlore.dev>
-In-Reply-To: <37267.rc175266598@nixpkgs.nixlore.dev>
-References: <37267@nixpkgs.nixlore.dev> <37267.rc175266598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.timepp: init at 2018.03.17
+Date: Sun, 18 Mar 2018 09:01:16 +0000
+Message-ID: <37306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37267#discussion_r175281717
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37306
+X-GitHub-Login: svsdep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tremor/default.nix b/pkgs/development/libraries/tremor/default.nix
-> @@ -1,12 +1,12 @@
-> -{ stdenv, fetchsvn, autoreconfHook, pkgconfig, libogg }:
-> +{ stdenv, fetchgit, autoreconfHook, pkgconfig, libogg }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "tremor-svn-${src.rev}";
-> +  name = "tremor-git-${src.rev}";
+###### Motivation for this change
+I need this extension for my desktop setup.
 
-Actually, [our docs](https://nixos.org/nixpkgs/manual/#sec-package-naming) imply `tremor-unstable-2018-03-16`, so let's go for that.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37306
+base-commit: 65cf33571557af2574289f504176745512389717
