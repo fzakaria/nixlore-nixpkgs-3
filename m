@@ -1,80 +1,67 @@
 From: "Joachim Schiele" <js@lastlog.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] added common revisioning
-Date: Sun, 18 Mar 2018 01:31:15 +0000
-Message-ID: <37291.patch.fb866beb2d6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] revision bump to 1.37.36 (not tested)
+Date: Sun, 18 Mar 2018 01:31:16 +0000
+Message-ID: <37291.patch.d80e348ab2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <37291@nixpkgs.nixlore.dev>
 References: <37291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37291/commits/fb866beb2d6aa3ef2bc7e3cc03218274552f6825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37291/commits/d80e348ab2ade45282888f6cf5f71e3da5cdce3b
 X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/emscripten-fastcomp/emscripten-fastcomp.nix  | 4 ++--
- pkgs/development/compilers/emscripten/default.nix          | 7 ++++---
- pkgs/top-level/all-packages.nix                            | 2 ++
- 3 files changed, 8 insertions(+), 5 deletions(-)
+ .../compilers/emscripten-fastcomp/emscripten-fastcomp.nix     | 4 ++--
+ pkgs/development/compilers/emscripten/default.nix             | 2 +-
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/emscripten-fastcomp/emscripten-fastcomp.nix b/pkgs/development/compilers/emscripten-fastcomp/emscripten-fastcomp.nix
-index 8f6a5502cc0d..20f3bb871640 100644
+index 20f3bb871640..5317cf25d41b 100644
 --- a/pkgs/development/compilers/emscripten-fastcomp/emscripten-fastcomp.nix
 +++ b/pkgs/development/compilers/emscripten-fastcomp/emscripten-fastcomp.nix
-@@ -1,7 +1,7 @@
--{ stdenv, llvm, fetchFromGitHub, cmake, python, gtest, ... }:
-+{ emscriptenVersion, stdenv, llvm, fetchFromGitHub, cmake, python, gtest, ... }:
+@@ -10,14 +10,14 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "kripken";
+     repo = "emscripten-fastcomp";
+-    sha256 = "0cdn1c9ybjf8qnq05as01n2d8hv6m9qz2gw3414czxk3faqkkj1y";
++    sha256 = "04j698gmp686b5lricjakm5hyh2z2kh28m1ffkghmkyz4zkzmx98";
+     inherit rev;
+   };
  
- let
--  rev = "1.37.28";
-+  rev = emscriptenVersion;
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in
- stdenv.mkDerivation rec {
+   srcFL = fetchFromGitHub {
+     owner = "kripken";
+     repo = "emscripten-fastcomp-clang";
+-    sha256 = "1l4pym8ak7ighkdi555zggs1c4km39myw2wpq1cj7r990hk9gcdg";
++    sha256 = "1ici51mmpgg80xk3y8f376nbbfak6rz27qdy98l8lxkrymklp5g5";
+     inherit rev;
+   };
+ 
 diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index c9b3106508ba..25d5ff266d81 100644
+index 25d5ff266d81..ac972c99a959 100644
 --- a/pkgs/development/compilers/emscripten/default.nix
 +++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitHub, emscriptenfastcomp, python, nodejs, closurecompiler, pkgs
-+{ emscriptenVersion, stdenv, fetchFromGitHub, emscriptenfastcomp, python, nodejs, closurecompiler, pkgs
- , jre, binaryen, enableWasm ? true ,  python2Packages, cmake
- }:
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "kripken";
+     repo = "emscripten";
+-    sha256 = "0hix1m7lgw63dgsxcgdp2fj0r2va0afdz9srm9m4lv28g459a5mw";
++    sha256 = "02p0cp86vd1mydlpq544xbydggpnrq9dhbxx7h08j235frjm5cdc";
+     inherit rev;
+   };
  
- let
--  rev = "1.37.28";
-+  rev = emscriptenVersion;
-   appdir = "share/emscripten";
- in
- 
-@@ -40,7 +40,7 @@ stdenv.mkDerivation {
-     echo "COMPILER_ENGINE = NODE_JS" >> $out/${appdir}/config
-     echo "CLOSURE_COMPILER = '${closurecompiler}/share/java/closure-compiler-v${closurecompiler.version}.jar'" >> $out/${appdir}/config
-     echo "JAVA = '${jre}/bin/java'" >> $out/${appdir}/config
--    # to make the tests work
-+    # to make the test(s) below work
-     echo "SPIDERMONKEY_ENGINE = []" >> $out/${appdir}/config
-   ''
-   + stdenv.lib.optionalString enableWasm ''
-@@ -49,6 +49,7 @@ stdenv.mkDerivation {
-   +
-   ''
-     echo "--------------- running test -----------------"
-+    # quick hack to get the test working
-     HOME=$TMPDIR
-     cp $out/${appdir}/config $HOME/.emscripten
-     export PATH=$PATH:$out/bin
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09f7d232e432..285d6211ce27 100644
+index 285d6211ce27..589136e43fb6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2075,6 +2075,8 @@ with pkgs;
+@@ -2075,7 +2075,7 @@ with pkgs;
  
    buildEmscriptenPackage = callPackage ../development/em-modules/generic { };
  
-+  emscriptenVersion = "1.37.28";
-+
+-  emscriptenVersion = "1.37.28";
++  emscriptenVersion = "1.37.36";
+ 
    emscripten = callPackage ../development/compilers/emscripten { };
  
-   emscriptenfastcompPackages = callPackage ../development/compilers/emscripten-fastcomp { };
