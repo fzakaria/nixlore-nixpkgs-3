@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
-Date: Sun, 18 Mar 2018 18:58:19 +0000
-Message-ID: <37316.c374033396@nixpkgs.nixlore.dev>
-In-Reply-To: <37316@nixpkgs.nixlore.dev>
-References: <37316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slic3r-prusa3d: 1.38.7 -> 1.39.1
+Date: Sun, 18 Mar 2018 19:00:47 +0000
+Message-ID: <37283.c374033754@nixpkgs.nixlore.dev>
+In-Reply-To: <37283@nixpkgs.nixlore.dev>
+References: <37283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-374033396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37283#issuecomment-374033754
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37316&attempt_id=6630aa11-7871-4753-a1e4-f0487521935f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37283&attempt_id=c24b0e5e-c940-4152-b34a-0a8405e133a3)
 
-Attempted: qutebrowser
+Attempted: slic3r-prusa3d
 
 Partial log (click to expand)
 ```
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/userscripts/view_in_mpv: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/userscripts/cast: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/userscripts/readability: interpreter directive changed from "/usr/bin/env python" to "/nix/store/b8gd0cbvkm59x8flbc53bvsvmskyig5a-python3-3.6.4/bin/python"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/scripts/dictcli.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/b8gd0cbvkm59x8flbc53bvsvmskyig5a-python3-3.6.4/bin/python3"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/scripts/keytester.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/b8gd0cbvkm59x8flbc53bvsvmskyig5a-python3-3.6.4/bin/python3"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/scripts/open_url_in_instance.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/share/qutebrowser/scripts/importer.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/b8gd0cbvkm59x8flbc53bvsvmskyig5a-python3-3.6.4/bin/python3"
-checking for references to /tmp/nix-build-qutebrowser-1.2.0.drv-0 in /nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0...
-wrapping `/nix/store/b0xflafb31cxvb0ayjndaqzvsb768z75-qutebrowser-1.2.0/bin/.qutebrowser-wrapped'...
-postPatchMkspecs
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1
+shrinking /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1/lib/slic3r-prusa3d/auto/Slic3r/XS/XS.so
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1/lib  /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1/bin
+patching script interpreter paths in /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1
+/nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1/bin/.slic3r-prusa3d-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/ggb7k5x9855j10dz99467djx4rplg32b-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1...
+/nix/store/4iys40kj5sn57ygalqs8xiks42x6pk7a-slic3r-prusa-edition-1.39.1
 ```
