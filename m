@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml2rfc: init at 2.9.6
-Date: Sun, 18 Mar 2018 07:50:48 +0000
-Message-ID: <37304.merged.1521359448@nixpkgs.nixlore.dev>
-In-Reply-To: <37304@nixpkgs.nixlore.dev>
-References: <37304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: fix build
+Date: Sun, 18 Mar 2018 07:54:47 +0000
+Message-ID: <37147.c373979459@nixpkgs.nixlore.dev>
+In-Reply-To: <37147@nixpkgs.nixlore.dev>
+References: <37147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37147#issuecomment-373979459
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715740415191828bbed4e4bb6bed1a911d91fdfc.
+@FRidh changed it. The motivation written in the PR is also available in the commit message, so it should be well-documented now.
