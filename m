@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecm: 6.4.4 -> 7.0.4
-Date: Sun, 18 Mar 2018 11:31:52 +0000
-Message-ID: <36435.c373990949@nixpkgs.nixlore.dev>
-In-Reply-To: <36435@nixpkgs.nixlore.dev>
-References: <36435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos home-assistant: a couple of fixes
+Date: Sun, 18 Mar 2018 11:44:50 +0000
+Message-ID: <36338.c373991754@nixpkgs.nixlore.dev>
+In-Reply-To: <36338@nixpkgs.nixlore.dev>
+References: <36338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36435#issuecomment-373990949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36338#issuecomment-373991754
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36435&attempt_id=8123da1b-af14-4f45-9f10-e2f2d8856dd1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36338&attempt_id=a07c787d-f190-4109-be54-0d3af7f85e4f)
 
-Attempted: ecm
+Attempted: tests.home-assistant
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/ecm-7.0.4'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4
-shrinking /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4/bin/ecm
-gzipping man pages under /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4/lib  /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4/bin
-patching script interpreter paths in /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4
-checking for references to /build in /nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4...
-/nix/store/qrxgi0rs4q19j40sjkc0gvzvn2w1k91d-ecm-7.0.4
+cleaning up
+killing hass (pid 593)
+
+### home-assistant.log ###
+2018-03-18 11:44:39 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2018-03-18 11:44:48 WARNING (MainThread) [hbmqtt.mqtt.protocol.handler] BrokerProtocolHandler Unhandled exception in reader coro: IncompleteReadError('0 bytes read on a total of 1 expected bytes',)
+
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/87zl7v2qhc3bimbjaivrawbxg767v46b-vm-test-run-home-assistant
 ```
