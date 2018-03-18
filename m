@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.0.1 -> 3.93.0.174
-Date: Sun, 18 Mar 2018 00:59:43 +0000
-Message-ID: <37257.c373964532@nixpkgs.nixlore.dev>
-In-Reply-To: <37257@nixpkgs.nixlore.dev>
-References: <37257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allegro: 5.2.3.0 -> 5.2.4.0
+Date: Sun, 18 Mar 2018 00:59:50 +0000
+Message-ID: <37259.c373964537@nixpkgs.nixlore.dev>
+In-Reply-To: <37259@nixpkgs.nixlore.dev>
+References: <37259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37257#issuecomment-373964532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37259#issuecomment-373964537
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37257&attempt_id=3fa41011-83f0-45a5-bdd6-5d9f502a07fa)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37259&attempt_id=bce10b02-ffec-4ae7-bf97-397e4bfc50c4)
 
-Attempted: adapta-gtk-theme
+Attempted: allegro
 
 Partial log (click to expand)
 ```
-make[3]: Leaving directory '/build/source'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0sivxydwrqn9r4kazq9fnccgb1973cw0-adapta-gtk-theme-3.93.0.174
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/0sivxydwrqn9r4kazq9fnccgb1973cw0-adapta-gtk-theme-3.93.0.174
-checking for references to /build in /nix/store/0sivxydwrqn9r4kazq9fnccgb1973cw0-adapta-gtk-theme-3.93.0.174...
+these paths will be fetched (0.99 MiB download, 5.34 MiB unpacked):
+  /nix/store/01zs9y4hcanm17cwff847kmh26jvh01k-libXxf86dga-1.1.4
+  /nix/store/lir820mzb2lazbcwc48m50iff75q7hfa-allegro-4.4.2
+copying path '/nix/store/01zs9y4hcanm17cwff847kmh26jvh01k-libXxf86dga-1.1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/lir820mzb2lazbcwc48m50iff75q7hfa-allegro-4.4.2' from 'https://cache.nixos.org'...
+/nix/store/lir820mzb2lazbcwc48m50iff75q7hfa-allegro-4.4.2
 ```
