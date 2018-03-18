@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sun, 18 Mar 2018 23:11:52 +0000
-Message-ID: <36927.rc175308680@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.patch.fdf0f037be55@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 23:13:38 +0000
+Message-ID: <36927.rc175308764@nixpkgs.nixlore.dev>
+In-Reply-To: <36927.rc175308680@nixpkgs.nixlore.dev>
+References: <36927@nixpkgs.nixlore.dev> <36927.rc175308680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175308680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175308764
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              Shell commands to run after <command>borg create</command>. The name
 > +              of the created archive is stored in <literal>$achiveName</literal>.
 
-The new name is $archive_name.
+Why change naming style for this variable? (The other variables are lowerCamelCase.)
