@@ -1,16 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Sun, 18 Mar 2018 10:04:18 +0000
-Message-ID: <34642.c373986001@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 10:58:31 +0000
+Message-ID: <34642.r104793036@nixpkgs.nixlore.dev>
 In-Reply-To: <34642@nixpkgs.nixlore.dev>
 References: <34642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-373986001
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#pullrequestreview-104793036
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@y0no Can you rebase on master?
-@FRidh Any objections against merging?
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
