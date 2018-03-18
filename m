@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skrooge: do not build designer library, switch to qtwebengine
-Date: Sun, 18 Mar 2018 14:20:44 +0000
-Message-ID: <35571.c374002975@nixpkgs.nixlore.dev>
-In-Reply-To: <35571@nixpkgs.nixlore.dev>
-References: <35571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] x11idle: update version, repository
+Date: Sun, 18 Mar 2018 14:21:58 +0000
+Message-ID: <35676.c374003063@nixpkgs.nixlore.dev>
+In-Reply-To: <35676@nixpkgs.nixlore.dev>
+References: <35676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35571#issuecomment-374002975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35676#issuecomment-374003063
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35571&attempt_id=3f9ca4a8-6825-41b0-8c28-d04837c727ac)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35676&attempt_id=24930cb7-c4d1-431b-a632-bb8e6c8e9af2)
 
-Attempted: skrooge
+Attempted: x11idle
 
 Partial log (click to expand)
 ```
-[7822/17597] CXX obj/ui/gfx/mojo/mojo/accelerated_widget.mojom.o
-[7823/17597] CXX obj/ui/gfx/mojo/mojo/icc_profile.mojom.o
-[7824/17597] CXX obj/ui/gfx/mojo/mojo/overlay_transform.mojom.o
-[7825/17597] STAMP obj/ui/gfx/mojo/mojo_shared_cpp_sources.inputdeps.stamp
-[7826/17597] CXX obj/ui/gfx/mojo/mojo/color_space.mojom.o
-[7827/17597] CXX obj/ui/gfx/mojo/mojo/selection_bound.mojom.o
-[7828/17597] CXX obj/ui/gfx/mojo/mojo/buffer_types.mojom.o
-building of '/nix/store/ypwg1mvprjapa6p986jzw31nnw294nms-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/w2zcjfpzkk6hg08f1l0jxn8k8gnh140d-skrooge-2.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/w2zcjfpzkk6hg08f1l0jxn8k8gnh140d-skrooge-2.11.0.drv' failed
+ * [new tag]         2.1        -> 2.1
+ * [new tag]         2.2        -> 2.2
+ * [new tag]         2.3        -> 2.3
+ * [new tag]         2.4        -> 2.4
+ * [new tag]         2.5        -> 2.5
+Switched to a new branch 'fetchgit'
+removing `.git'...
+output path '/nix/store/0gnv0x139klnldpq2mwbcl21q47pyq72-org-mode-e445894' has r:sha256 hash '05q78z2kjj86whxcff32c5iqdcivjmbnyg6jv9k2wjj68arafpbc' when '1pdxn73pdb9fhch7nsr97n8vwbbw5xd47zjxlkxyqcrrc5plx978' was expected
+cannot build derivation '/nix/store/m9n9w8gh3v4khsxrgli8adpsla7m6mrp-x11idle-unstable-2018-02-26.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/m9n9w8gh3v4khsxrgli8adpsla7m6mrp-x11idle-unstable-2018-02-26.drv' failed
 ```
