@@ -1,41 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appdaemon: 3.0.0b4 -> 3.0.0
-Date: Sun, 18 Mar 2018 16:38:24 +0000
-Message-ID: <37331.patch.9d98f0cbe801@nixpkgs.nixlore.dev>
-In-Reply-To: <37331@nixpkgs.nixlore.dev>
-References: <37331@nixpkgs.nixlore.dev>
+Subject: isDir in pkgs/top-level/impure.nix always succeeds if path exists
+Date: Sun, 18 Mar 2018 16:39:47 +0000
+Message-ID: <37332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37331/commits/9d98f0cbe80111c283ed87a7d470ef4184c268ca
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37332
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/appdaemon.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
-index db6380bcf128..a6119e58d7cf 100644
---- a/pkgs/servers/home-assistant/appdaemon.nix
-+++ b/pkgs/servers/home-assistant/appdaemon.nix
-@@ -33,16 +33,11 @@ let
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "appdaemon";
--  version = "3.0.0b4";
-+  version = "3.0.0";
- 
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "0dfc37ecd8e1344001d4970d32813c581aba1385cf3b82c69f8b7df2eca6c019";
--  };
--
--  patches = fetchpatch {
--    url = "${meta.homepage}/pull/252.patch";
--    sha256 = "164qvgdibd2645yxm4n16bhnan13wrchfi70jp2ff806fwdg9mg0";
-+    sha256 = "ed925d3cb25db2c3f57304a0bca8fd0d9072d7ffe347ac5fcf68c4a30b7f1721";
-   };
- 
-   propagatedBuildInputs = with python.pkgs; [
+The `isDir` function [defined in pkgs/top-level/impure.nix](https://github.com/NixOS/nixpkgs/blob/0c368ef02f40fdc01641959be0d6a3ee8c1df5ff/pkgs/top-level/impure.nix#L43) will always succeed if the path exists, even if the path is not a directory. This makes it impossible to supply a `overlays.nix` with a list of overlays [as documented](https://nixos.org/nixpkgs/manual/#sec-overlays-install):
+> If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
+
+Instead `overlays.nix` will succeed the the `isDir` check, because `builtins.pathExists (path + "/.")` does not work as intended.
+
+### Steps to reproduce
+
+```
+matthijs> echo $NIX_PATH
+nixpkgs-overlays=/etc/nixpkgs/overlays.nix:nixpkgs=/wheel/fork/nixpkgs
+
+matthijs> readlink -f /etc/nixpkgs/overlays.nix
+/wheel/proj/nixcfg-shared/config/overlays.nix
+
+matthijs> [[ -d /wheel/proj/nixcfg-shared/config/overlays.nix ]]
+[1] (i.e. exit code of 1)
+
+matthijs> [[ -f /wheel/proj/nixcfg-shared/config/overlays.nix ]]
+(i.e. exit code of 0)
+
+nix-repl> builtins.pathExists (/wheel/proj/nixcfg-shared/config/overlays.nix + "/.")
+true
+
+nix-repl> builtins.pathExists (/wheel/proj/nixcfg-shared/config + "/.")
+true
+
+nix-repl> builtins.pathExists (/wheel/proj/nixcfg-shared/config2 + "/.")
+false
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.116, NixOS, 17.09.git.4daffb9 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0` (from nixos-unstable around 5 Mar)
+ - channels(root): `""`
+ - channels(matthijs): `""`
+ - nixpkgs: `/wheel/fork/nixpkgs` (nixos-17.09 around 22 Feb)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37332
