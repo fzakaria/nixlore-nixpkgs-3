@@ -1,38 +1,34 @@
-From: "Corey O'Connor" <coreyoconnor@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jenkins: Add "java.awt.headless=true" to JDK options.
-Date: Sun, 18 Mar 2018 05:21:19 +0000
-Message-ID: <37297.patch.28a55f5bd60c@nixpkgs.nixlore.dev>
-In-Reply-To: <37297@nixpkgs.nixlore.dev>
-References: <37297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyslurm: 20171102 -> 20170302 to fix after slurm bump
+Date: Sun, 18 Mar 2018 05:23:32 +0000
+Message-ID: <37298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37297/commits/28a55f5bd60c5f21139de58ee01eb90e25b20b9d
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37298
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is consistent with the recommended jenkins startup script. See:
+###### Motivation for this change
 
-* https://wiki.jenkins.io/display/JENKINS/JenkinsLinuxStartupScript
+Fix #37294
+Fix #36023
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../modules/services/continuous-integration/jenkins/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index 84e3fec5c40b..c2f4e9c0c5a7 100644
---- a/nixos/modules/services/continuous-integration/jenkins/default.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -205,10 +205,12 @@ in {
-           ${replacePlugins}
-         '';
- 
-+      # For reference: https://wiki.jenkins.io/display/JENKINS/JenkinsLinuxStartupScript
-       script = ''
-         ${pkgs.jdk}/bin/java ${concatStringsSep " " cfg.extraJavaOptions} -jar ${cfg.package}/webapps/jenkins.war --httpListenAddress=${cfg.listenAddress} \
-                                                   --httpPort=${toString cfg.port} \
-                                                   --prefix=${cfg.prefix} \
-+                                                  -Djava.awt.headless=true \
-                                                   ${concatStringsSep " " cfg.extraOptions}
-       '';
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37298
+base-commit: 453a60ed9556f4cbbd1d3868419abd0a6c35992b
