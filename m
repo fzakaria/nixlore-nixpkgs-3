@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slic3r-prusa3d: 1.38.7 -> 1.39.1
-Date: Sun, 18 Mar 2018 16:17:31 +0000
-Message-ID: <37283.merged.1521389851@nixpkgs.nixlore.dev>
-In-Reply-To: <37283@nixpkgs.nixlore.dev>
-References: <37283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: fix build
+Date: Sun, 18 Mar 2018 16:18:30 +0000
+Message-ID: <37147.merged.1521389910@nixpkgs.nixlore.dev>
+In-Reply-To: <37147@nixpkgs.nixlore.dev>
+References: <37147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37283
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f7a23baeb19657338fd91225b6d7b0d271ba352.
+Merged into master as 024acca3f438b8a452095602ecb96456bb315635.
