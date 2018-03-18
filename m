@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 17.11.3 -> 17.11.4
-Date: Sun, 18 Mar 2018 09:06:23 +0000
-Message-ID: <37117.c373982902@nixpkgs.nixlore.dev>
-In-Reply-To: <37117@nixpkgs.nixlore.dev>
-References: <37117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CVE-2018-5146 updates (libvorbis & tremor)
+Date: Sun, 18 Mar 2018 09:06:39 +0000
+Message-ID: <37267.c373982917@nixpkgs.nixlore.dev>
+In-Reply-To: <37267@nixpkgs.nixlore.dev>
+References: <37267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37117#issuecomment-373982902
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37267#issuecomment-373982917
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto no that would mean too many builds. It is up to maintainers of the package to review automatic updates.
+~This breaks `SDL` build.~  Tried on master and 18.03.  I have no idea why yet.
+```
+make: *** No rule to make target 'build/*.lo', needed by 'build/libSDL.la'.  Stop.
+```
