@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fox: 1.6.49 -> 1.6.56
-Date: Sun, 18 Mar 2018 01:05:40 +0000
-Message-ID: <37290.c373964748@nixpkgs.nixlore.dev>
-In-Reply-To: <37290@nixpkgs.nixlore.dev>
-References: <37290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.6 -> 0.7.7
+Date: Sun, 18 Mar 2018 01:06:51 +0000
+Message-ID: <37266.c373964793@nixpkgs.nixlore.dev>
+In-Reply-To: <37266@nixpkgs.nixlore.dev>
+References: <37266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37290#issuecomment-373964748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37266#issuecomment-373964793
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37290&attempt_id=3b81b1e8-d135-4c06-9c52-40b9757dc1f9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37266&attempt_id=22f9f4d6-eb26-44af-bd84-4bee09fb1837)
 
-Attempted: fox
+Attempted: appstream-glib
 
 Partial log (click to expand)
 ```
-these paths will be fetched (3.44 MiB download, 10.39 MiB unpacked):
-  /nix/store/01impxknqdpmzn97df4bcb13rdxi2zbd-fox-1.7.9
-  /nix/store/0kpl8l3fix5vcin3zcxvxkd02g81mhh8-libpng-1.2.57
-copying path '/nix/store/0kpl8l3fix5vcin3zcxvxkd02g81mhh8-libpng-1.2.57' from 'https://cache.nixos.org'...
-copying path '/nix/store/01impxknqdpmzn97df4bcb13rdxi2zbd-fox-1.7.9' from 'https://cache.nixos.org'...
-/nix/store/01impxknqdpmzn97df4bcb13rdxi2zbd-fox-1.7.9
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev/lib
+patching script interpreter paths in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev
+checking for references to /build in /nix/store/vhhakbv01567fv5d4mgzzmfjl9yrk208-appstream-glib-0.7.7-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man
+gzipping man pages under /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man
+checking for references to /build in /nix/store/xagr046p6x01agvh76f2mlcnr9v4glh7-appstream-glib-0.7.7-man...
+/nix/store/brwc3b2jcc6d0gv1396m1lvwy18j62fh-appstream-glib-0.7.7
 ```
