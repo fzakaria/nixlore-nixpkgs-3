@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sun, 18 Mar 2018 13:47:07 +0000
-Message-ID: <36927.rc175289813@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc175266180@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc175266180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Sun, 18 Mar 2018 13:49:46 +0000
+Message-ID: <36621.rc175289909@nixpkgs.nixlore.dev>
+In-Reply-To: <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev> <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175289813
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r175289909
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,557 @@
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +    borg rename "::$lastArchive" "''${lastArchive%.failed}"
-> +  '' + ''
-> +    ${cfg.postCreate}
-> +  '' + optionalString (cfg.prune.keep != { }) ''
-> +    borg prune \
-> +      ${mkKeepArgs cfg} \
-> +      $extraPruneArgs
-> +    ${cfg.postPrune}
+> +    requests
+> +    colorlog
+> +    pyprind
+> +  ]);
+> +
+> +  makeWrapperArgs = [
+> +    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
+> +    "--set PYTHONPATH \"$PYTHONPATH\""
 
-I added `--prefix`, removed `--json` and documented all changes. The prune prefix can be changed using `prune.prefix`.
+this will add build-time dependencies as run-time dependencies. Is the default wrapper not sufficient?
