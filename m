@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tablib: fix build
-Date: Sun, 18 Mar 2018 01:07:05 +0000
-Message-ID: <37247.c373964800@nixpkgs.nixlore.dev>
-In-Reply-To: <37247@nixpkgs.nixlore.dev>
-References: <37247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dnsdist: init module
+Date: Sun, 18 Mar 2018 01:07:32 +0000
+Message-ID: <37289.c373964815@nixpkgs.nixlore.dev>
+In-Reply-To: <37289@nixpkgs.nixlore.dev>
+References: <37289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37247#issuecomment-373964800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37289#issuecomment-373964815
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37247&attempt_id=add06d26-b3a2-44de-a1eb-95100ecc4239)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37289&attempt_id=467a6d2b-043c-4eab-b60e-65b4a5f63a50)
 
-Attempted: python2.pkgs.tablib, python3.pkgs.tablib
+Attempted: dnsdist
+
+The following builds were skipped because they don't evaluate on aarch64-linux: powerdns
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/a6s07mmbq5m2hnbk8mdj424ws6c5g2d9-python3.6-lxml-4.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/yi0qifn42qvk03mcsgslxw2b5k9siwgh-python2.7-openpyxl-2.5.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/8xq1m9glc79ycffh0mfgfc9dyk6z3419-python3.6-odfpy-1.3.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/cai896am72mpamqnd7mk060vbxwwn9vq-python3.6-xlrd-0.9.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/wzv1kkmk5r5vg3ldfdr04ba52l5pfgxy-python3.6-xlwt-1.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/7vzc731hh64hq5pq2g92w5bc5y5rkhrg-python2.7-tablib-0.12.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/fn5nrpwsabwc04q4099whf18fvsz9ksv-python3.6-openpyxl-2.5.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/bnx916lm0ckj4d2h390kiig2zknlqbgh-python3.6-tablib-0.12.1' from 'https://cache.nixos.org'...
-/nix/store/7vzc731hh64hq5pq2g92w5bc5y5rkhrg-python2.7-tablib-0.12.1
-/nix/store/bnx916lm0ckj4d2h390kiig2zknlqbgh-python3.6-tablib-0.12.1
+make[1]: Leaving directory '/build/dnsdist-1.2.1'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1
+shrinking /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1/bin/dnsdist
+gzipping man pages under /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1/lib  /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1/bin
+patching script interpreter paths in /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1
+checking for references to /build in /nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1...
+/nix/store/wanlm33rc5z3gi0cblkg0zg9qgn7vb2y-dnsdist-1.2.1
 ```
