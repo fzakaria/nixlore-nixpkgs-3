@@ -1,12 +1,12 @@
 From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xml2rfc: init at 2.9.6
-Date: Sun, 18 Mar 2018 07:40:43 +0000
-Message-ID: <37304.rc175280158@nixpkgs.nixlore.dev>
+Date: Sun, 18 Mar 2018 07:42:06 +0000
+Message-ID: <37304.rc175280171@nixpkgs.nixlore.dev>
 In-Reply-To: <37304.rc175280015@nixpkgs.nixlore.dev>
 References: <37304@nixpkgs.nixlore.dev> <37304.rc175280015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304#discussion_r175280158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304#discussion_r175280171
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  xml2rfc = pythonPackages.callPackage ../tools/typesetting/xml2rfc { };
 
-What about aws_shell, ddar, wakatime, pyprof2calltree, udocker, almonds, sc-controller? They seem to use `pythonPackages.callPackage` without parameters for dependencies. Am I missing something here?
+Nevermind :) I will re-work my patch.
