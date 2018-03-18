@@ -1,15 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml2rfc: init at 2.9.6
-Date: Sun, 18 Mar 2018 07:22:57 +0000
-Message-ID: <37304.c373978011@nixpkgs.nixlore.dev>
-In-Reply-To: <37304@nixpkgs.nixlore.dev>
-References: <37304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: fix build
+Date: Sun, 18 Mar 2018 07:28:04 +0000
+Message-ID: <37147.c373978241@nixpkgs.nixlore.dev>
+In-Reply-To: <37147@nixpkgs.nixlore.dev>
+References: <37147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304#issuecomment-373978011
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37147#issuecomment-373978241
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh how about now?
+@FRidh anything to add here? :)
