@@ -1,27 +1,33 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
-Date: Sun, 18 Mar 2018 06:44:47 +0000
-Message-ID: <37252.rc175278928@nixpkgs.nixlore.dev>
-In-Reply-To: <37252.patch.b7e4e0ab23b5@nixpkgs.nixlore.dev>
-References: <37252@nixpkgs.nixlore.dev> <37252.patch.b7e4e0ab23b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xml2rfc: init at 2.9.6
+Date: Sun, 18 Mar 2018 06:44:59 +0000
+Message-ID: <37304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#discussion_r175278928
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37304
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types-simple.nix b/lib/types-simple.nix
-> @@ -0,0 +1,457 @@
-> [...]
-> +    product = 3;
-> +    # TODO: it feels like union (or sum or product) is not axiomatic
-> +    union = 4;
-> +  };
-> +
-> +  ## -- HELPERS --
-> +
-> +  unimplemented = abort "unimplemented";
+###### Motivation for this change
 
-This is not used anywhere, maybe remove?
+xml2rfc not present in nixpkgs
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37304
+base-commit: 691fe19db9515ee20f3ae98766312b9653312f9e
