@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosmore: fix build with gcc7
-Date: Mon, 19 Mar 2018 17:32:37 +0000
-Message-ID: <37285.c374298983@nixpkgs.nixlore.dev>
-In-Reply-To: <37285@nixpkgs.nixlore.dev>
-References: <37285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobjectIntrospection: fix incorrect GIR shared library paths
+Date: Mon, 19 Mar 2018 17:35:17 +0000
+Message-ID: <37381.rc175522345@nixpkgs.nixlore.dev>
+In-Reply-To: <37381.patch.e468c0438306@nixpkgs.nixlore.dev>
+References: <37381@nixpkgs.nixlore.dev> <37381.patch.e468c0438306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37285#issuecomment-374298983
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37381#discussion_r175522345
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Could it be cherry-picked to 18.03 as well ?
+> diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+> @@ -53,57 +51,50 @@ index 89ec193..54f1d2e 100755
+> [...]
+>                       del patterns[library]
+>  -                    shlibs.append(m.group(1))
+> -+                    match = m.group(1)
+> -+                    if not match.startswith('/') \
+> -+                       and len(options.fallback_libpath) > 0:
+> -+                        match = os.path.join(options.fallback_libpath, match)
+> -+                    shlibs.append(match)
+> ++                    shlibs.append(os.path.join(options.fallback_libpath, m.group(1)))
+
+I'm guessing `fallback_libpath` is known to be empty when dealing with absolute paths?
