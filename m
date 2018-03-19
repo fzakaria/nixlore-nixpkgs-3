@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "With-packages" wrapper for GHC does not wrap Haddock
-Date: Mon, 19 Mar 2018 18:08:40 +0000
-Message-ID: <36976.c374311135@nixpkgs.nixlore.dev>
-In-Reply-To: <36976@nixpkgs.nixlore.dev>
-References: <36976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openblas, numpy: fix w/musl
+Date: Mon, 19 Mar 2018 18:33:52 +0000
+Message-ID: <37047.c374319214@nixpkgs.nixlore.dev>
+In-Reply-To: <37047@nixpkgs.nixlore.dev>
+References: <37047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36976#issuecomment-374311135
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37047#issuecomment-374319214
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrkkrp Does this fix your issue? :)
+Makes me sad to disable openmp but other distributions seem to be doing the same (Alpine) or skipping this version of OpenBlas altogether due to this and other bugs.  At least this seems to work.
