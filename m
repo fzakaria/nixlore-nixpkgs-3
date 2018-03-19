@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycurl: fix darwin build
-Date: Mon, 19 Mar 2018 06:26:23 +0000
-Message-ID: <37347.c374112996@nixpkgs.nixlore.dev>
-In-Reply-To: <37347@nixpkgs.nixlore.dev>
-References: <37347@nixpkgs.nixlore.dev>
+Subject: zed: very ancient version of nwjs
+Date: Mon, 19 Mar 2018 07:24:49 +0000
+Message-ID: <37361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37347#issuecomment-374112996
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37361
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37347&attempt_id=df174956-76d9-4cb8-9e8b-b08ab2f27acd)
+zed uses the binary release of `nwjs 0.9` (at this time still called `node_webkit`), while the newest version is `0.29`.
 
-Attempted: python3Packages.pycurl
+As this is basically a Chromium binary that can execute arbitrary Javascript and deliberately breaks all sandboxing features, we should at least keep it on a current version.
 
-Partial log (click to expand)
-```
-=============================== warnings summary ===============================
-tests/setopt_lifecycle_test.py::TestString
-  cannot collect test class 'TestString' because it has a __new__ constructor
+cc @Ma27 
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-============================= 11 tests deselected ==============================
-= 9 failed, 328 passed, 5 skipped, 11 deselected, 1 warnings in 125.08 seconds =
-part1part2
-builder for '/nix/store/giczlfv1gn1srgpw9dkg70vdr4q3ivn5-python3.6-pycurl-7.43.0.1.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/giczlfv1gn1srgpw9dkg70vdr4q3ivn5-python3.6-pycurl-7.43.0.1.drv' failed
-```
+I’m pushing an update of `nwjs` to 0.26 at the moment, but the `zed` package can’t handle it, so I’m pinning to `0.9` for the time being.
+https://github.com/NixOS/nixpkgs/pull/27882
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37361
