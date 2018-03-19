@@ -1,33 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Mon, 19 Mar 2018 22:37:18 +0000
-Message-ID: <37369.c374407833@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: wrap python scripts
+Date: Mon, 19 Mar 2018 22:38:35 +0000
+Message-ID: <37384.c374408253@nixpkgs.nixlore.dev>
+In-Reply-To: <37384@nixpkgs.nixlore.dev>
+References: <37384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374407833
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37384#issuecomment-374408253
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel @dezgeg @oxij  Thanks for the review!
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37384&attempt_id=8973b66d-971d-4af4-821f-22fc2a2a943e)
 
-@oxij
+Attempted: cgit
 
-> Ah, you're right. That's unfortunate. libcapsule seems to be half-finished and abandoned and I'm not particularly exited about the idea of finishing the work myself. It's not my itch.
-
-Nah, I didn't even consider you would implement it ^^" Just mentioned this to you since it was discussed before.
-
-> And I'd prefer non-NixOS users to simply use drivers built by nix anyway. I.e. the only non-pure thing nix-built binaries would use on non-NixOS would be the kernel.
-
-As @dezgeg said, unfortunately this is a problem for non-free drivers.
-
-> As to this PR, everything except ad1d918 LGTM (but I have not run it yet). We ship `nvidiaLegacy*` and old AMD drivers in nixpkgs (and I use them on some of my machines), hence those should be fixed before merging the patch, I think.
-
-`nvidia` (except really old ones) should be built by the generic builder nowadays so if it works with the latest driver it should work at least up to these. But as you noticed I haven't tried this on except latest nvidia drivers so yeah, this might need further fixing for AMD/very old nvidia. It's too hacky as is though, better to fix this in the drivers.
-
-> - that assumes a distro that already does `libglvnd`, - doesn't solve the libcapsule problem. To be honest, I would remove all FHS/non-NixOS hacks from this PR so that people would not start to depend on this not-entirely-correct-not-always-working behavior and do everything `nixGL`-style.
-
-Hm, I usually prefer things in order "don't work at all" < "work sometimes but you'll need a documented fix for others" < "don't work at all with clear instructions _when attempted_ what do you need to do" < "just work" so it seems better to me than current state (I don't think we can make binaries output a warning prompting for `nixGL`).
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib
+patching script interpreter paths in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/syntax-highlighting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/txt2html: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/rst2html: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/man2html: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/commit-links.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/about-formatting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1...
+/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1
+```
