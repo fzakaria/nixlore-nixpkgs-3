@@ -1,31 +1,30 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] intel-gpu-tools: enable parallel building
-Date: Mon, 19 Mar 2018 11:08:23 +0000
-Message-ID: <37369.patch.3b202492f7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] opengl service: don't override mesa non-drivers in runtime
+Date: Mon, 19 Mar 2018 11:08:24 +0000
+Message-ID: <37369.patch.f4bacd06784b@nixpkgs.nixlore.dev>
 In-Reply-To: <37369@nixpkgs.nixlore.dev>
 References: <37369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369/commits/3b202492f7c96f0ad1ef69818ea9fddd43185118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369/commits/f4bacd06784b77b931c3aacf01c2dbb546112237
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/intel-gpu-tools/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/hardware/opengl.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/intel-gpu-tools/default.nix b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-index 775a31df2b17..5176be123018 100644
---- a/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-+++ b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace tests/Makefile.am --replace '$(CAIRO_CFLAGS)' '$(CAIRO_CFLAGS) $(GLIB_CFLAGS)'
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = https://01.org/linuxgraphics/;
-     description = "Tools for development and testing of the Intel DRM driver";
+diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+index 95c6eb03b048..b371af353cf9 100644
+--- a/nixos/modules/hardware/opengl.nix
++++ b/nixos/modules/hardware/opengl.nix
+@@ -14,7 +14,6 @@ let
+     name = "mesa-drivers+txc-${p.mesa_drivers.version}";
+     paths =
+       [ p.mesa_drivers
+-        p.mesa_drivers.out # mainly for libGL
+         (if cfg.s3tcSupport then p.libtxc_dxtn else p.libtxc_dxtn_s2tc)
+       ];
+   };
