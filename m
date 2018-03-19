@@ -1,16 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus: init at 1.0.0-alpha.42
-Date: Mon, 19 Mar 2018 17:57:21 +0000
-Message-ID: <37341.c374307346@nixpkgs.nixlore.dev>
-In-Reply-To: <37341@nixpkgs.nixlore.dev>
-References: <37341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobjectIntrospection: fix incorrect GIR shared library paths
+Date: Mon, 19 Mar 2018 18:00:42 +0000
+Message-ID: <37381.r105075633@nixpkgs.nixlore.dev>
+In-Reply-To: <37381@nixpkgs.nixlore.dev>
+References: <37381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37341#issuecomment-374307346
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37381#pullrequestreview-105075633
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 good catch.
-Not sure about it, I can add it if you think it's a good idea
+Approved.
+
+LGTM, tested the _ldd_nix_pattern function minimally, and it seemed to do the job :)
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
