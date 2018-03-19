@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.notebook: fix darwin build
-Date: Mon, 19 Mar 2018 23:07:53 +0000
-Message-ID: <37354.c374416228@nixpkgs.nixlore.dev>
-In-Reply-To: <37354@nixpkgs.nixlore.dev>
-References: <37354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Emscripten 1.37.16 to 1.37.36
+Date: Mon, 19 Mar 2018 23:08:41 +0000
+Message-ID: <37291.c374416411@nixpkgs.nixlore.dev>
+In-Reply-To: <37291@nixpkgs.nixlore.dev>
+References: <37291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37354#issuecomment-374416228
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37291#issuecomment-374416411
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37354&attempt_id=16e355fe-2f5f-4b4b-87db-e39abc9a71da)
+@Ericson2314 Unfortunately, the wasm backend in LLVM isn't nearly mature enough for most people's use cases. The compiler is fine, but it lacks critical components like libc. I've been getting by without by just porting stuff myself, but it's all very thrown-together and I probably wouldn't recommend it to be anyone's default at the moment. Emscripten is a reasonably production ready toolchain, plus it supports compiling to JS. As much as I dislike Emscripten, I think it'll be here for a while until the wasm story gets more fleshed out as a proper cross target.
 
-Attempted: pythonPackages.notebook
-
-Partial log (click to expand)
-```
-  Warning)
-/nix/store/f8lwnpv7mi69zxhixvl4sp9zi32jyyfz-python2.7-ipython_genutils-0.2.0/lib/python2.7/site-packages/ipython_genutils/tempdir.py:58: Warning: Implicitly cleaning up <ipython_genutils.tempdir.TemporaryDirectory object at 0xffffb4276d10>
-  Warning)
-/nix/store/f8lwnpv7mi69zxhixvl4sp9zi32jyyfz-python2.7-ipython_genutils-0.2.0/lib/python2.7/site-packages/ipython_genutils/tempdir.py:58: Warning: Implicitly cleaning up <ipython_genutils.tempdir.TemporaryDirectory object at 0xffffb4276810>
-  Warning)
-/nix/store/f8lwnpv7mi69zxhixvl4sp9zi32jyyfz-python2.7-ipython_genutils-0.2.0/lib/python2.7/site-packages/ipython_genutils/tempdir.py:58: Warning: Implicitly cleaning up <ipython_genutils.tempdir.TemporaryDirectory object at 0xffffb4281c50>
-  Warning)
-/nix/store/f8lwnpv7mi69zxhixvl4sp9zi32jyyfz-python2.7-ipython_genutils-0.2.0/lib/python2.7/site-packages/ipython_genutils/tempdir.py:58: Warning: Implicitly cleaning up <ipython_genutils.tempdir.TemporaryDirectory object at 0xffffb4281bd0>
-  Warning)
-/nix/store/rjbnvkq4qyhb7l2xz18363admg6gdr2n-python2.7-notebook-5.4.0
-```
+That said, I'm not super happy seeing all kinds of special cases for Emscripten in nixpkgs. As a toolchain, Emscripten is really poorly designed.
