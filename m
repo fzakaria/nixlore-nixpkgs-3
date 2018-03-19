@@ -1,22 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: add enableJava option
-Date: Mon, 19 Mar 2018 21:17:45 +0000
-Message-ID: <37379.c374381250@nixpkgs.nixlore.dev>
-In-Reply-To: <37379@nixpkgs.nixlore.dev>
-References: <37379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
+Date: Mon, 19 Mar 2018 21:31:59 +0000
+Message-ID: <37369.rc175593079@nixpkgs.nixlore.dev>
+In-Reply-To: <37369.patch.ad1d918dc709@nixpkgs.nixlore.dev>
+References: <37369@nixpkgs.nixlore.dev> <37369.patch.ad1d918dc709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37379#issuecomment-374381250
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#discussion_r175593079
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37379&attempt_id=b3cfe9e4-b9a3-4a80-830e-b1d3e31587d6)
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -640,9 +640,7 @@ in
+>  
+>          environment =
+>            {
+> -            XORG_DRI_DRIVER_PATH = "/run/opengl-driver/lib/dri"; # !!! Depends on the driver selected at runtime.
+> -            LD_LIBRARY_PATH = concatStringsSep ":" (
+> -              [ "${xorg.libX11.out}/lib" "${xorg.libXext.out}/lib" "/run/opengl-driver/lib" ]
+> +            LD_LIBRARY_PATH = concatStringsSep ":" ([ "/run/opengl-driver/lib" ]
 
-Attempted: asciidoc
-
-Partial log (click to expand)
-```
-/nix/store/g9vh92yj33nkgjxpzydxinpkyxfw6i3k-asciidoc-8.6.9
-```
+~~Redundant code here.~~ Never mind, just looked confusing in the GitHub view.
