@@ -1,15 +1,33 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
-Date: Mon, 19 Mar 2018 14:58:37 +0000
-Message-ID: <37288.c374242168@nixpkgs.nixlore.dev>
-In-Reply-To: <37288@nixpkgs.nixlore.dev>
-References: <37288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add `gcompris` educational package
+Date: Mon, 19 Mar 2018 15:05:57 +0000
+Message-ID: <37377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#issuecomment-374242168
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that can work, just move everything to arguments, and remove the mappings
+###### Motivation for this change
+
+Add `gcompris`, which is a mandatory educational package for kids.
+
+###### Things done
+
+- [ X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37377
+base-commit: fb72ee1d2b22ce2b0cd1847d6c4b541dc3824d74
