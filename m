@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hologram: 20170130 -> 20180319
-Date: Mon, 19 Mar 2018 22:35:02 +0000
-Message-ID: <37393.c374407192@nixpkgs.nixlore.dev>
-In-Reply-To: <37393@nixpkgs.nixlore.dev>
-References: <37393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: wrap python scripts
+Date: Mon, 19 Mar 2018 22:35:12 +0000
+Message-ID: <37384.c374407230@nixpkgs.nixlore.dev>
+In-Reply-To: <37384@nixpkgs.nixlore.dev>
+References: <37384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37393#issuecomment-374407192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37384#issuecomment-374407230
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37393&attempt_id=349d7135-4b0e-496c-a676-4b1f6ff2a782)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37384&attempt_id=1e8c7dd2-097e-498b-82c8-f80c4e97b642)
 
-Attempted: hologram
+Attempted: cgit
 
 Partial log (click to expand)
 ```
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/buildscripts/build_osx_pkgs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/buildscripts/build_linux_pkgs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/docker/server/start.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/docker/server/build-container.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/hologram.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/vendor/github.com/peterbourgon/g2s/fix.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/agent/support/darwin/postinstall.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58/share/go/src/github.com/AdRoll/hologram/agent/support/darwin/preinstall.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/4jln98aqiglx6p5975jd35kyfpzi70s4-hologram-20180319-a7bab58...
-/nix/store/q3srvdn1sc1j29qlncp5brg3w3a31xdc-hologram-20180319-a7bab58-bin
+stripping (with command strip and flags -S) in /nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib
+patching script interpreter paths in /nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/html-converters/txt2html: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/html-converters/man2html: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/html-converters/rst2html: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/commit-links.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/about-formatting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1/lib/cgit/filters/syntax-highlighting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+checking for references to /tmp/nix-build-cgit-1.1.drv-0 in /nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1...
+/nix/store/z79hdpx5nj2d3fqcpxh57wmz77gbnyv7-cgit-1.1
 ```
