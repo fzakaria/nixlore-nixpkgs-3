@@ -1,12 +1,12 @@
 From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.utilmacros: 1.19.1 -> 1.19.2
-Date: Mon, 19 Mar 2018 00:11:49 +0000
-Message-ID: <37342.c374069555@nixpkgs.nixlore.dev>
-In-Reply-To: <37342@nixpkgs.nixlore.dev>
-References: <37342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminus: init at 1.0.0-alpha.42
+Date: Mon, 19 Mar 2018 00:12:08 +0000
+Message-ID: <37341.c374069572@nixpkgs.nixlore.dev>
+In-Reply-To: <37341@nixpkgs.nixlore.dev>
+References: <37341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37342#issuecomment-374069555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37341#issuecomment-374069572
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
