@@ -1,15 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elpa-packages 2018-03-15
-Date: Mon, 19 Mar 2018 08:33:11 +0000
-Message-ID: <37156.merged.1521448391@nixpkgs.nixlore.dev>
-In-Reply-To: <37156@nixpkgs.nixlore.dev>
-References: <37156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: mark as broken under Python 3
+Date: Mon, 19 Mar 2018 08:36:09 +0000
+Message-ID: <37363.rc175358893@nixpkgs.nixlore.dev>
+In-Reply-To: <37363.patch.d8c26c0db7a5@nixpkgs.nixlore.dev>
+References: <37363@nixpkgs.nixlore.dev> <37363.patch.d8c26c0db7a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37156
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37363#discussion_r175358893
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79a40fc30cf75775dab9d21c255312188341f2f7.
+> diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
+> @@ -46,6 +46,7 @@ buildPythonPackage rec {
+>    doCheck = false;
+>  
+>    meta = with stdenv.lib; {
+> +    broken = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
+
+shouldn’t we use the disabled property? This gives an error message which is way more helpful
