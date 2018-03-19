@@ -1,27 +1,37 @@
-From: "hschaeidt" <hschaeidt@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stabber: init at 2016-11-09
-Date: Mon, 19 Mar 2018 20:43:29 +0000
-Message-ID: <36988.rc175578633@nixpkgs.nixlore.dev>
-In-Reply-To: <36988.rc175268233@nixpkgs.nixlore.dev>
-References: <36988@nixpkgs.nixlore.dev> <36988.rc175268233@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
+Date: Mon, 19 Mar 2018 20:44:31 +0000
+Message-ID: <36893.c374368791@nixpkgs.nixlore.dev>
+In-Reply-To: <36893@nixpkgs.nixlore.dev>
+References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36988#discussion_r175578633
-X-GitHub-Login: hschaeidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-374368791
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/stabber/default.nix b/pkgs/misc/stabber/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, expat
-> +, libmicrohttpd
-> +}:
-> +
-> +with stdenv.lib;
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "stabber-${version}";
-
-sure, thanks for the hint. i haven't seen that part in the manual yet.
-package is updated.
+This adds a cache file:
+```diff
+modified   pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
+     ''
+       moveToOutput "bin" "$dev"
+       moveToOutput "bin/gdk-pixbuf-thumbnailer" "$out"
++      $dev/bin/gdk-pixbuf-query-loaders --update-cache
+     '';
+ 
+   # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
+```
+But `gtk2` still fails:
+```
+make[2]: Entering directory '/build/gtk+-2.24.32/demos'
+/nix/store/1yw8wiyzg1sa5s5bwqlk055wrsmvkmp6-gdk-pixbuf-2.36.11-dev/bin/gdk-pixbuf-csource --raw --build-list            \
+        apple_red  ./apple-red.png      \
+                gnome_foot ./gnome-foot.png     \
+        > test-inline-pixbufs.h                         \
+|| (rm -f test-inline-pixbufs.h && false)
+failed to load "./apple-red.png": Couldn't recognize the image file format for file './apple-red.png'
+```
+Running the command manually works fine, so does running the build manually through `nix-shell`, so not sure what the problem is.
