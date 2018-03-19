@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vo-amrwbenc: init at 0.1.3
-Date: Mon, 19 Mar 2018 09:04:09 +0000
-Message-ID: <36413.c374143370@nixpkgs.nixlore.dev>
-In-Reply-To: <36413@nixpkgs.nixlore.dev>
-References: <36413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: fix build
+Date: Mon, 19 Mar 2018 12:07:24 +0000
+Message-ID: <36166.c374190190@nixpkgs.nixlore.dev>
+In-Reply-To: <36166@nixpkgs.nixlore.dev>
+References: <36166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36413#issuecomment-374143370
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36166#issuecomment-374190190
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works find on macOS for me. Can you add "platforms = stdenv.lib.platforms.unix;" to meta?
+FYI: Still broken for me on 17.09 release channel, but works correctly when installed from `unstable`. Possibly this patch may have actually broken something?
