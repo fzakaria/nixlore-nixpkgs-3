@@ -1,72 +1,41 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.Pyomo: init at 5.4.3
-Date: Mon, 19 Mar 2018 12:11:44 +0000
-Message-ID: <37372.patch.f663b1b09db5@nixpkgs.nixlore.dev>
-In-Reply-To: <37372@nixpkgs.nixlore.dev>
-References: <37372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add space for NIX_CXXSTDLIB_COMPILE+=' ...' as NIX_CXXSTDLIB_COMPILE might not be empty.
+Date: Mon, 19 Mar 2018 12:23:58 +0000
+Message-ID: <37373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372/commits/f663b1b09db5435ac1b8544e2d4350bbfe4881e9
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37373
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyomo/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyomo/default.nix
+###### Motivation for this change
+In some nix-shell, I saw the following broken NIX_CXXSTDLIB_COMPILE
+```
+NIX_CXXSTDLIB_COMPILE='-isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0 -isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0/x86_64-unknown-linux-gnu-isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0 -isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0/x86_64-unknown-linux-gnu'
+```
+Adding line-breaks to that for each -isystem makes the mistake more visible:
+```
+NIX_CXXSTDLIB_COMPILE='
+  -isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0
+  -isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0/x86_64-unknown-linux-gnu-isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0
+  -isystem /nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/include/c++/7.3.0/x86_64-unknown-linux-gnu'
+```
+###### Things done
 
-diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
-new file mode 100644
-index 000000000000..a96d3f3583a4
---- /dev/null
-+++ b/pkgs/development/python-modules/pyomo/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pyutilib
-+, ply
-+, appdirs
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "Pyomo";
-+  version = "5.4.3";
-+
-+  propagatedBuildInputs = [ pyutilib ply appdirs ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "08hgpf8fs8n8zlpmv3zlcgdw6306ymq1m9ma92v3x5nqnkhqfa3j";
-+  };
-+
-+  # Tests try to install packages
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage    = http://www.pyomo.org/;
-+    description = "Collection of software packages for formulating optimization models";
-+    longDescription = ''
-+      Pyomo is a Python-based, open-source optimization modeling language
-+      with a diverse set of optimization capabilities.
-+    '';
-+    license     = lib.licenses.bsd3;
-+    maintainers = with maintainers; [ ericsagnes ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5cc961293a7d..8135bc224d26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12993,6 +12993,8 @@ in {
- 
-   pylint = callPackage ../development/python-modules/pylint { };
- 
-+  pyomo = callPackage ../development/python-modules/pyomo { };
-+
-   pyopencl = callPackage ../development/python-modules/pyopencl { };
- 
-   pyproj = callPackage ../development/python-modules/pyproj {
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37373
+base-commit: 86dd3f854b45ea07710b2ea729de35c2041a533e
