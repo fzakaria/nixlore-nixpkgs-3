@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Mon, 19 Mar 2018 02:14:10 +0000
-Message-ID: <37196.c374081596@nixpkgs.nixlore.dev>
-In-Reply-To: <37196@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.utilmacros: 1.19.1 -> 1.19.2
+Date: Mon, 19 Mar 2018 02:25:23 +0000
+Message-ID: <37342.c374083022@nixpkgs.nixlore.dev>
+In-Reply-To: <37342@nixpkgs.nixlore.dev>
+References: <37342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374081596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37342#issuecomment-374083022
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=f6b1e4e3-b8bc-47f8-afa3-ed4a7fdc6619)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37342&attempt_id=b43dbe4a-e9ab-4ee7-91e7-dc2aa3fa515e)
 
-Attempted: python2Packages.pyarrow
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: python35Packages.pyarrow, python36Packages.pyarrow
+Attempted: xorg.utilmacros
 
 Partial log (click to expand)
 ```
-    self.module)
-  File "/nix/store/3718rlrfyagq6ld783wa5a09fd6fsxir-python-2.7.14/lib/python2.7/unittest/loader.py", line 130, in loadTestsFromNames
-    suites = [self.loadTestsFromName(name, module) for name in names]
-  File "/nix/store/3718rlrfyagq6ld783wa5a09fd6fsxir-python-2.7.14/lib/python2.7/unittest/loader.py", line 91, in loadTestsFromName
-    module = __import__('.'.join(parts_copy))
-  File "/private/tmp/nix-build-python2.7-pyarrow-0.8.0.drv-0/apache-arrow-0.8.0/python/pyarrow/__init__.py", line 32, in <module>
-    from pyarrow.lib import cpu_count, set_cpu_count
-ImportError: No module named lib
-builder for '/nix/store/kpr272hpia48rhikvxvmxbd5f0nby45l-python2.7-pyarrow-0.8.0.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/kpr272hpia48rhikvxvmxbd5f0nby45l-python2.7-pyarrow-0.8.0.drv' failed
+make  install-data-hook
+make[2]: Entering directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+rm -f /nix/store/52ncpi00zmdsrc59c7fl3brkhaq5i6gv-util-macros-1.19.2/share/aclocal/xorgversion.m4
+make[2]: Leaving directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+make[1]: Leaving directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+propagating requisites
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/52ncpi00zmdsrc59c7fl3brkhaq5i6gv-util-macros-1.19.2
+/nix/store/52ncpi00zmdsrc59c7fl3brkhaq5i6gv-util-macros-1.19.2
 ```
