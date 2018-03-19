@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit: wrap python scripts
-Date: Mon, 19 Mar 2018 22:38:35 +0000
-Message-ID: <37384.c374408253@nixpkgs.nixlore.dev>
-In-Reply-To: <37384@nixpkgs.nixlore.dev>
-References: <37384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.8.0 -> 0.8.2
+Date: Mon, 19 Mar 2018 22:45:35 +0000
+Message-ID: <37394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37384#issuecomment-374408253
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37394
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37384&attempt_id=8973b66d-971d-4af4-821f-22fc2a2a943e)
+###### Motivation for this change
+Update kitty to 0.8.2
 
-Attempted: cgit
+###### Things done
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib
-patching script interpreter paths in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/syntax-highlighting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/txt2html: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/rst2html: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/html-converters/man2html: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/commit-links.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1/lib/cgit/filters/about-formatting.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1...
-/nix/store/1d6rdhp7j3jnj5bqks6yz0ahz7b05cwp-cgit-1.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37394
+base-commit: 34624ecca2a0e6f3b175d2d3ad93ccdb61b76487
