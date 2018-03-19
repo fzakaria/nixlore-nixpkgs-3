@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Sun, 18 Mar 2018 23:38:14 +0000
-Message-ID: <36927.rc175309655@nixpkgs.nixlore.dev>
-In-Reply-To: <36927.rc175308680@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev> <36927.rc175308680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Make "localizations" sane again
+Date: Mon, 19 Mar 2018 00:31:23 +0000
+Message-ID: <37012.c374070894@nixpkgs.nixlore.dev>
+In-Reply-To: <37012@nixpkgs.nixlore.dev>
+References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#discussion_r175309655
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-374070894
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -0,0 +1,579 @@
-> [...]
-> +            default = "";
-> +          };
-> +
-> +          postCreate = mkOption {
-> +            type = types.lines;
-> +            description = ''
-> +              Shell commands to run after <command>borg create</command>. The name
-> +              of the created archive is stored in <literal>$achiveName</literal>.
-
-:+1: 
-I named them `$archiveName`, `$archiveSuffix` and `$exitStatus`.
+Note that documentation is definitely needed in this area, especially in "Packaging in a cross-friendly manner".
