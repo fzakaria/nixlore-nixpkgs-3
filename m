@@ -1,15 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix fallout from #36275
-Date: Mon, 19 Mar 2018 08:37:54 +0000
-Message-ID: <37296.merged.1521448674@nixpkgs.nixlore.dev>
-In-Reply-To: <37296@nixpkgs.nixlore.dev>
-References: <37296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: mark as broken under Python 3
+Date: Mon, 19 Mar 2018 08:38:01 +0000
+Message-ID: <37363.rc175359249@nixpkgs.nixlore.dev>
+In-Reply-To: <37363.rc175358893@nixpkgs.nixlore.dev>
+References: <37363@nixpkgs.nixlore.dev> <37363.rc175358893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37296
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37363#discussion_r175359249
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfdc4029284037c7ba59cf5658e8d19215f32808.
+> diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
+> @@ -46,6 +46,7 @@ buildPythonPackage rec {
+>    doCheck = false;
+>  
+>    meta = with stdenv.lib; {
+> +    broken = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
+
+Yes, we use `disabled`.
