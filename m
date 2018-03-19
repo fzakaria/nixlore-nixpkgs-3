@@ -1,15 +1,20 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j: 3.1.2 -> 3.1.4
-Date: Sun, 18 Mar 2018 19:46:29 +0000
-Message-ID: <25747.closed.1521402389@nixpkgs.nixlore.dev>
-In-Reply-To: <25747@nixpkgs.nixlore.dev>
-References: <25747@nixpkgs.nixlore.dev>
+Subject: Re: gephi: garbled text
+Date: Mon, 19 Mar 2018 10:50:36 +0000
+Message-ID: <25639.c374171908@nixpkgs.nixlore.dev>
+In-Reply-To: <25639@nixpkgs.nixlore.dev>
+References: <25639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25747
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25639#issuecomment-374171908
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I fonts looks ugly I also recommend to set `_JAVA_OPTIONS` as follow in .zshrc/.bashrc:
+```
+export _JAVA_OPTIONS='-Dawt.useSystemAAFontSettings=lcd -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel'
+```
+
+This enables antialiasing.
