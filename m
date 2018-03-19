@@ -1,34 +1,94 @@
 From: "Andreas Schaefer" <andreas@darkhalo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add psyky to maintainer list
-Date: Mon, 19 Mar 2018 00:18:21 +0000
-Message-ID: <37353.patch.d09bd9085104@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] easystroke: init at 0.6.0-9-gf7c1614
+Date: Mon, 19 Mar 2018 00:18:22 +0000
+Message-ID: <37353.patch.720d8a488f0e@nixpkgs.nixlore.dev>
 In-Reply-To: <37353@nixpkgs.nixlore.dev>
 References: <37353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37353/commits/d09bd9085104751385ccfefa8b38e00a480eec5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37353/commits/720d8a488f0e0ffeaf00d3cacf8357901757630a
 X-GitHub-Login: psyky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/misc/easystroke/default.nix | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/applications/misc/easystroke/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index abc47e6beb68..275ff7a804d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2857,6 +2857,11 @@
-     email = "philipp@xndr.de";
-     name = "Philipp Steinpaß";
-   };
-+  psyky = {
-+    email = "andreas@darkhalo.org";
-+    github = "psyky";
-+    name = "Andreas Schaefer";
+diff --git a/pkgs/applications/misc/easystroke/default.nix b/pkgs/applications/misc/easystroke/default.nix
+new file mode 100644
+index 000000000000..2eea1c183904
+--- /dev/null
++++ b/pkgs/applications/misc/easystroke/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, boost, dbus_glib, gnome3,
++ xorg, help2man, intltool, libsigcxx, gcc7, wrapGAppsHook}: 
++
++with stdenv.lib;
++
++let
++  version = "0.6.0-9-gf7c1614";
++in stdenv.mkDerivation {
++  name = "easystroke-${version}";
++
++  src = fetchFromGitHub {
++    owner = "thjaeger";
++    repo = "easystroke";
++    rev = "f7c1614004e9c518bd4f6f4b3a2ddaf23911a5ef";
++    sha256 = "0map8zbnq993gchgw97blf085cbslry2sa3z4ambdcwbl0r9rd6x";
 +  };
-   puffnfresh = {
-     email = "brian@brianmckenna.org";
-     github = "puffnfresh";
++
++  nativeBuildInputs = [ pkgconfig gcc7 wrapGAppsHook help2man ];
++  buildInputs = [ boost dbus_glib gnome3.gtkmm xorg.libXtst xorg.inputproto 
++    xorg.xorgserver intltool libsigcxx gnome3.defaultIconTheme
++  ]; 
++
++  enableParallelBuild = true; 
++
++  patches = [ 
++    (fetchpatch {
++      url = "https://github.com/thjaeger/easystroke/pull/8.patch";
++      sha256 = "1z6hhh7qvzfvryjiwxg2ki4xx00b53f3vha5amqc6bhyajndxpk4";
++    })
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/add-toggle-option.patch?h=easystroke-git";
++      sha256 = "02bfd3bfvg7awid4l46jslwsqab7kc01gkjg8vfpjvb2h4aak30i";
++    })
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/dont-ignore-xshape-when-saving.patch?h=easystroke-git";
++      sha256 = "0br37pn1ii46qz08rkprhaxq0s480h3vybc1q2sgym32wq7fv375";
++    })
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/sigc.patch?h=easystroke-git";
++      sha256 = "0ygl2rk3aghsxpnj1i0g1bqwxadhgijazjd9jra2v3l8nvnwn6qr";
++    })
++  ];
++
++  installPhase = ''
++    make install PREFIX=$out
++  '';
++
++  meta = {
++    homepage = https://github.com/thjaeger/easystroke/wiki;
++    description = "X11 gesture recognition application";
++    license = licenses.isc;
++    maintainers = with maintainers; [ psyky ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c4d2277d07c..585a71bf6d2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15140,6 +15140,8 @@ with pkgs;
+ 
+   eaglemode = callPackage ../applications/misc/eaglemode { };
+ 
++  easystroke = callPackage ../applications/misc/easystroke { };
++
+   eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { webkitgtk24x-gtk2 = null; });
+ 
+   ecs-agent = callPackage ../applications/virtualization/ecs-agent { };
