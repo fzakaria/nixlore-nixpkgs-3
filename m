@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq module: test config on system build
-Date: Mon, 19 Mar 2018 11:39:51 +0000
-Message-ID: <34019.rc175405495@nixpkgs.nixlore.dev>
-In-Reply-To: <34019.rc162438830@nixpkgs.nixlore.dev>
-References: <34019@nixpkgs.nixlore.dev> <34019.rc162438830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 17.10 -> 17.40
+Date: Mon, 19 Mar 2018 17:40:04 +0000
+Message-ID: <33685.merged.1521481204@nixpkgs.nixlore.dev>
+In-Reply-To: <33685@nixpkgs.nixlore.dev>
+References: <33685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019#discussion_r175405495
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33685
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-> @@ -19,6 +19,22 @@ let
-> [...]
-> +    contain the string /etc/, but it's better than falsely rejecting a valid
-> +    config file.
-> +  */
-> +  configChecked = pkgs.runCommand "dnsmasq-config-checked" {} ''
-> +    sed '/\/etc\//d' ${dnsmasqConf} > dnsmasq.conf
-> +
-> +    ${dnsmasq}/bin/dnsmasq --test -C dnsmasq.conf && touch $out
-> +    echo "dnsmasq config file: ${dnsmasqConf}"
-
-Maybe. If we would allow impure nixos evaluation there are modules that could be tested. nginx for example.
+Merged into master as ce01740daeaf1288cc973942d80ed8bf69e9d1d1.
