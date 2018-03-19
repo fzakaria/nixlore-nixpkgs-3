@@ -1,27 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobjectIntrospection: fix incorrect GIR shared library paths
-Date: Mon, 19 Mar 2018 17:35:17 +0000
-Message-ID: <37381.rc175522345@nixpkgs.nixlore.dev>
-In-Reply-To: <37381.patch.e468c0438306@nixpkgs.nixlore.dev>
-References: <37381@nixpkgs.nixlore.dev> <37381.patch.e468c0438306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk+: 3.22.28 -> 3.22.29
+Date: Mon, 19 Mar 2018 17:54:29 +0000
+Message-ID: <37382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37381#discussion_r175522345
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37382
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
-> @@ -53,57 +51,50 @@ index 89ec193..54f1d2e 100755
-> [...]
->                       del patterns[library]
->  -                    shlibs.append(m.group(1))
-> -+                    match = m.group(1)
-> -+                    if not match.startswith('/') \
-> -+                       and len(options.fallback_libpath) > 0:
-> -+                        match = os.path.join(options.fallback_libpath, match)
-> -+                    shlibs.append(match)
-> ++                    shlibs.append(os.path.join(options.fallback_libpath, m.group(1)))
+###### Motivation for this change
 
-I'm guessing `fallback_libpath` is known to be empty when dealing with absolute paths?
+gtk+3.22.28 is broken on darwin; programs fail with:
+```
+dyld: lazy symbol binding failed: Symbol not found: _gdk_quartz_atom_to_pasteboard_type_libgtk_only
+  Referenced from: /nix/store/qyrw7v59rvq0zj2gzc2qaa2q6nbky8av-gtk+3-3.22.28/lib/libgtk-3.0.dylib
+  Expected in: flat namespace
+```
+More details: https://gitlab.gnome.org/GNOME/gtk/issues/32.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37382
+base-commit: ce01740daeaf1288cc973942d80ed8bf69e9d1d1
