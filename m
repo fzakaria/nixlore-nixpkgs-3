@@ -1,38 +1,16 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmailieer: 0.5 -> 0.6
-Date: Mon, 19 Mar 2018 19:32:31 +0000
-Message-ID: <37389.patch.4cb10bf3296e@nixpkgs.nixlore.dev>
-In-Reply-To: <37389@nixpkgs.nixlore.dev>
-References: <37389@nixpkgs.nixlore.dev>
+Subject: Download page should mention EC2 configuration via user data
+Date: Mon, 19 Mar 2018 19:33:30 +0000
+Message-ID: <37390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37389/commits/4cb10bf3296e4afb2f35e539ecda62e139c6baf6
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37390
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gmailieer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The [download page](https://nixos.org/nixos/download.html) has handy links to launch EC2 instances, but it neglects to mention the coolest feature: That you can drop a NixOS config file into the user data when you launch, and it will automatically boot into that configuration. It is a shame to be omitting this from the documentation.
 
-diff --git a/pkgs/applications/networking/gmailieer/default.nix b/pkgs/applications/networking/gmailieer/default.nix
-index e56dbe0817e7..c3085519ec4c 100644
---- a/pkgs/applications/networking/gmailieer/default.nix
-+++ b/pkgs/applications/networking/gmailieer/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   name = "gmailieer";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "gauteh";
-     repo = "gmailieer";
-     rev = "v${version}";
--    sha256 = "152ky06k1wc3jffb48c6zh7c7pr732m9f4g1i316zaa4nx2ynfsa";
-+    sha256 = "1z7r78ck81l8xdpjynjv8dfm4j0p6a1cbzgdckp41id27sq1vc76";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37390
