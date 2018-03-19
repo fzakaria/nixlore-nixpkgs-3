@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: 1.12.3 -> 1.14.2
-Date: Mon, 19 Mar 2018 00:34:08 +0000
-Message-ID: <37343.c374071099@nixpkgs.nixlore.dev>
-In-Reply-To: <37343@nixpkgs.nixlore.dev>
-References: <37343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.utilmacros: 1.19.1 -> 1.19.2
+Date: Mon, 19 Mar 2018 00:43:43 +0000
+Message-ID: <37342.c374071875@nixpkgs.nixlore.dev>
+In-Reply-To: <37342@nixpkgs.nixlore.dev>
+References: <37342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37343#issuecomment-374071099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37342#issuecomment-374071875
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37343&attempt_id=92eb3aa4-831a-4788-841d-39f9d9d49de5)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37342&attempt_id=594dceb4-6a44-4470-bd7c-6426ad13baeb)
 
-Attempted: libv4l
+Attempted: xorg.utilmacros
 
 Partial log (click to expand)
 ```
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iwa7mvfsaqp14763pba6a71scsf1cxpc-v4l-utils-1.14.2/lib
-patching script interpreter paths in /nix/store/iwa7mvfsaqp14763pba6a71scsf1cxpc-v4l-utils-1.14.2
-checking for references to /build in /nix/store/iwa7mvfsaqp14763pba6a71scsf1cxpc-v4l-utils-1.14.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/mrzk0jidbi0d22pdfky8clj4z4ra8vv7-v4l-utils-1.14.2-dev
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mrzk0jidbi0d22pdfky8clj4z4ra8vv7-v4l-utils-1.14.2-dev/lib
-patching script interpreter paths in /nix/store/mrzk0jidbi0d22pdfky8clj4z4ra8vv7-v4l-utils-1.14.2-dev
-checking for references to /build in /nix/store/mrzk0jidbi0d22pdfky8clj4z4ra8vv7-v4l-utils-1.14.2-dev...
-/nix/store/iwa7mvfsaqp14763pba6a71scsf1cxpc-v4l-utils-1.14.2
+make  install-data-hook
+make[2]: Entering directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+rm -f /nix/store/ikqacia3kzbcffdr95flnb7psnwzg5b1-util-macros-1.19.2/share/aclocal/xorgversion.m4
+make[2]: Leaving directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+make[1]: Leaving directory '/private/tmp/nix-build-util-macros-1.19.2.drv-0/util-macros-1.19.2'
+propagating requisites
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/ikqacia3kzbcffdr95flnb7psnwzg5b1-util-macros-1.19.2
+/nix/store/ikqacia3kzbcffdr95flnb7psnwzg5b1-util-macros-1.19.2
 ```
