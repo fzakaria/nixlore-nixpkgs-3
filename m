@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Add Rtree library
-Date: Mon, 19 Mar 2018 15:07:31 +0000
-Message-ID: <36760.rc175468583@nixpkgs.nixlore.dev>
-In-Reply-To: <36760.rc175254653@nixpkgs.nixlore.dev>
-References: <36760@nixpkgs.nixlore.dev> <36760.rc175254653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrtools: 3.02a06 -> 3.01
+Date: Mon, 19 Mar 2018 15:14:13 +0000
+Message-ID: <36966.c374247894@nixpkgs.nixlore.dev>
+In-Reply-To: <36966@nixpkgs.nixlore.dev>
+References: <36966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36760#discussion_r175468583
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36966#issuecomment-374247894
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -21125,6 +21125,8 @@ EOF
->    wsproto = callPackage ../development/python-modules/wsproto { };
->  
->    h11 = callPackage ../development/python-modules/h11 { };
-> +
-> +  Rtree = callPackage ../development/python-modules/Rtree { inherit (pkgs) libspatialindex; };
-
-I prefer lowercase, but I think it's up to you.
-However, plaese try to stick with the alphabetical ordering of `python-packages.nix`.
+What do other distros run? I think this is the third auto-PR I've seen in a short period, that downgrades cdrtools. I just want to check with you guys if that's intentional.
