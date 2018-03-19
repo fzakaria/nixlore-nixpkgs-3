@@ -1,25 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: add enableJava option
-Date: Mon, 19 Mar 2018 16:40:24 +0000
-Message-ID: <37379.c374279408@nixpkgs.nixlore.dev>
-In-Reply-To: <37379@nixpkgs.nixlore.dev>
-References: <37379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed: remove
+Date: Mon, 19 Mar 2018 16:42:45 +0000
+Message-ID: <37380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37379#issuecomment-374279408
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37380
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37379&attempt_id=3345ab18-4b81-4cfe-8fab-4e7a0c73b226)
+###### Motivation for this change
 
-Attempted: asciidoc
+`zed` is obviously dead and not maintained anymore
+(https://zef.me/how-to-abandon-open-source-d5ebbc6e45e5).
 
-Partial log (click to expand)
-```
-these paths will be fetched (0.16 MiB download, 0.75 MiB unpacked):
-  /nix/store/77rbx9hd33qvj25wc261drgxkkyl4fcf-asciidoc-8.6.9
-copying path '/nix/store/77rbx9hd33qvj25wc261drgxkkyl4fcf-asciidoc-8.6.9' from 'https://cache.nixos.org'...
-/nix/store/77rbx9hd33qvj25wc261drgxkkyl4fcf-asciidoc-8.6.9
-```
+As the last upstream commit was in 2015 we faced and will face many
+issues with its dependencies due to the outdated upstream which can be
+fatal when having security issues in the NodeJS ecosystem to fix.
+
+One example is the handling of `nwjs` which is currently version `0.23`,
+but `zed` relies on `0.9`. In order to reduce the maintenance overload
+because of dead packages it's better to get rid of `zed` entirely.
+
+Fixes #37361
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37380
+base-commit: 4607201cf2216eefe025f22eec739aa45783b2b4
