@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hschaeidt" <hschaeidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Mon, 19 Mar 2018 19:55:01 +0000
-Message-ID: <36893.c374348977@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stabber: init at 2016-11-09
+Date: Mon, 19 Mar 2018 20:43:29 +0000
+Message-ID: <36988.rc175578633@nixpkgs.nixlore.dev>
+In-Reply-To: <36988.rc175268233@nixpkgs.nixlore.dev>
+References: <36988@nixpkgs.nixlore.dev> <36988.rc175268233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-374348977
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36988#discussion_r175578633
+X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cache seems to be built but not installed: https://github.com/GNOME/gdk-pixbuf/blob/e48c4d5d69bed5b93a1cc63df21ff97dcecc658c/gdk-pixbuf/meson.build#L235-L242
+> diff --git a/pkgs/misc/stabber/default.nix b/pkgs/misc/stabber/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, expat
+> +, libmicrohttpd
+> +}:
+> +
+> +with stdenv.lib;
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "stabber-${version}";
 
-We might need to run `gdk-pixbuf-query-loaders --update-cache` in `postInstall`.
+sure, thanks for the hint. i haven't seen that part in the manual yet.
+package is updated.
