@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.1.1 -> 0.2.0
-Date: Mon, 19 Mar 2018 19:30:54 +0000
-Message-ID: <37352.c374339895@nixpkgs.nixlore.dev>
-In-Reply-To: <37352@nixpkgs.nixlore.dev>
-References: <37352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmailieer: 0.5 -> 0.6
+Date: Mon, 19 Mar 2018 19:32:30 +0000
+Message-ID: <37389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37352#issuecomment-374339895
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37389
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37352&attempt_id=6714dd31-73bf-49ff-8a29-8374561e1690)
+###### Things done
 
-Attempted: zig
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/3gb80cmzsdqf570zdny3dwgw61k087vx-apple-framework-CoreText.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ik6iapz43kzn6phfjmk0m7mkgks95816-apple-framework-ImageIO.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/q9hx85z61f6jazqab2d68wn243dl002m-apple-framework-ApplicationServices.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/0s82jc87ram76pcmpwmsphr984vi7ipj-libuv-1.19.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/57mplk5zh3ljzmcmnx2wd6z8jil0vcjh-cmake-3.10.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/8p37sgyv0kdys52rz4sdc17fhf3nqsw5-libc++abi-6.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/kwpssdvp1xfpm6b6w3m982vribj1gfz2-llvm-6.0.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/6clgfc6n1ppip71g93djddasjq8lmidc-clang-6.0.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/fs995yfwbfpsfjphcwfi3qp13d63py5b-zig-0.2.0.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/fs995yfwbfpsfjphcwfi3qp13d63py5b-zig-0.2.0.drv' failed
-```
+---
+
+cc @KaiHa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37389
+base-commit: c484079ac7b4cf003f6b09e64cde59cb9a98b923
