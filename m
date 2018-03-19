@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rhvoice: init at 0.5
-Date: Mon, 19 Mar 2018 05:44:34 +0000
-Message-ID: <32979.c374107271@nixpkgs.nixlore.dev>
+Date: Mon, 19 Mar 2018 05:50:44 +0000
+Message-ID: <32979.c374108070@nixpkgs.nixlore.dev>
 In-Reply-To: <32979@nixpkgs.nixlore.dev>
 References: <32979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979#issuecomment-374107271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979#issuecomment-374108070
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32979&attempt_id=034d0e60-228c-4b7f-a7e7-4537f2d779be)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32979&attempt_id=9e747bc6-3296-4b17-8a24-b32c910d3a78)
 
 Attempted: rhvoice
 
@@ -26,6 +26,6 @@ src/lib/lib.cpp:332:98:   required from here
 src/include/core/xml.hpp:361:20: error: invalid operands of types '<unresolved overloaded function type>' and 'const int' to binary 'operator<'
 scons: *** [build/linux/lib/lib.os] Error 1
 scons: building terminated because of errors.
-builder for '/nix/store/wnhdrym0srydif48khszhxllja1ri5p5-rhvoice-0.5.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/wnhdrym0srydif48khszhxllja1ri5p5-rhvoice-0.5.drv' failed
+builder for '/nix/store/7fwigv7w55708vq8hszz7znfgvjhiidn-rhvoice-0.5.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/7fwigv7w55708vq8hszz7znfgvjhiidn-rhvoice-0.5.drv' failed
 ```
