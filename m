@@ -1,27 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
-Date: Mon, 19 Mar 2018 14:17:00 +0000
-Message-ID: <37288.rc175449518@nixpkgs.nixlore.dev>
-In-Reply-To: <37288.rc175446024@nixpkgs.nixlore.dev>
-References: <37288@nixpkgs.nixlore.dev> <37288.rc175446024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chromium: fix aarch64 build
+Date: Mon, 19 Mar 2018 14:20:56 +0000
+Message-ID: <37120.c374228496@nixpkgs.nixlore.dev>
+In-Reply-To: <37120@nixpkgs.nixlore.dev>
+References: <37120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#discussion_r175449518
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37120#issuecomment-374228496
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-system-tarball.nix b/nixos/lib/make-system-tarball.nix
-> @@ -21,14 +21,33 @@
-> [...]
->    name = "tarball";
->    builder = ./make-system-tarball.sh;
-> -  buildInputs = [perl xz];
-> +  buildInputs = [ perl (inputMap.${compression}) ];
->  
-> -  inherit fileName pathsFromGraph extraArgs extraCommands;
-> +  inherit fileName pathsFromGraph extraArgs extraCommands compressorFlags;
-> +  compression = if (compression == "none") then "cat" else compression;
-
-yeah, that can work
+I'm still waiting for my nix-debug-shell build to complete, ~4000 files left. Given it builds for you, I assume it's good, so I've removed the [WIP] prefix.
