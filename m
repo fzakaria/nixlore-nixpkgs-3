@@ -1,36 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk+: 3.22.28 -> 3.22.29
-Date: Mon, 19 Mar 2018 17:54:30 +0000
-Message-ID: <37382.patch.da3db8489fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <37382@nixpkgs.nixlore.dev>
-References: <37382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobjectIntrospection: fix incorrect GIR shared library paths
+Date: Mon, 19 Mar 2018 17:55:11 +0000
+Message-ID: <37381.rc175529348@nixpkgs.nixlore.dev>
+In-Reply-To: <37381.rc175522345@nixpkgs.nixlore.dev>
+References: <37381@nixpkgs.nixlore.dev> <37381.rc175522345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37382/commits/da3db8489fc14500980c98199a7f582bb7d6c924
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37381#discussion_r175529348
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+> @@ -53,57 +51,50 @@ index 89ec193..54f1d2e 100755
+> [...]
+>                       del patterns[library]
+>  -                    shlibs.append(m.group(1))
+> -+                    match = m.group(1)
+> -+                    if not match.startswith('/') \
+> -+                       and len(options.fallback_libpath) > 0:
+> -+                        match = os.path.join(options.fallback_libpath, match)
+> -+                    shlibs.append(match)
+> ++                    shlibs.append(os.path.join(options.fallback_libpath, m.group(1)))
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 189af86708ef..0b70b423b235 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -13,11 +13,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "gtk+3-${version}";
--  version = "3.22.28";
-+  version = "3.22.29";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${gnome3.versionBranch version}/gtk+-${version}.tar.xz";
--    sha256 = "d299612b018cfed7b2c689168ab52b668023708e17c335eb592260d186f15e1f";
-+    sha256 = "a07d64b939fcc034a066b7723fdf9b24e92c9cfb6a8497593f3471fe56fbbbf8";
-   };
- 
-   outputs = [ "out" "dev" ];
+> If a component is an absolute path, all previous components are thrown away and joining continues from the absolute path component.
+
+https://docs.python.org/3/library/os.path.html#os.path.join
