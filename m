@@ -1,17 +1,15 @@
-From: "pjan" <pjan@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
-Date: Mon, 19 Mar 2018 05:21:08 +0000
-Message-ID: <37314.c374104214@nixpkgs.nixlore.dev>
-In-Reply-To: <37314@nixpkgs.nixlore.dev>
-References: <37314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 5.6.30 -> 5.6.36
+Date: Mon, 19 Mar 2018 05:23:54 +0000
+Message-ID: <37351.merged.1521437034@nixpkgs.nixlore.dev>
+In-Reply-To: <37351@nixpkgs.nixlore.dev>
+References: <37351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314#issuecomment-374104214
-X-GitHub-Login: pjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37351
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-at this point, I'm probably stating the obvious, but breaks here as well. Clean installation.
-
-EDIT: also crashes when the copy to clipboard gets initialized through js
+Merged into master as 4fe3edd7253c5286ac7a2c54304f055d22a3c744.
