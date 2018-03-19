@@ -1,15 +1,27 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 5.6.30 -> 5.6.36
-Date: Mon, 19 Mar 2018 12:24:49 +0000
-Message-ID: <37351.c374194245@nixpkgs.nixlore.dev>
-In-Reply-To: <37351@nixpkgs.nixlore.dev>
-References: <37351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Pyomo: init at 5.4.3
+Date: Mon, 19 Mar 2018 12:32:27 +0000
+Message-ID: <37372.rc175418178@nixpkgs.nixlore.dev>
+In-Reply-To: <37372.patch.13b8cab25143@nixpkgs.nixlore.dev>
+References: <37372@nixpkgs.nixlore.dev> <37372.patch.13b8cab25143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37351#issuecomment-374194245
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372#discussion_r175418178
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Just to clarify, I should cherry pick onto the 18.03 branch and submit PR targeting that?
+> diff --git a/pkgs/development/python-modules/pyutilib/default.nix b/pkgs/development/python-modules/pyutilib/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    homepage    = "https://github.com/PyUtilib/pyutilib";
+> +    description = ''
+> +      The PyUtilib project supports a collection of Python utilities, including
+> +      a well-developed component architecture and extensions to the PyUnit testing
+> +      framework.
+> +    '';
+> +    license     = licenses.bsdOriginal;
+> +    maintainers = with maintainers; [ ericsagnes ];
+
+I think if you don't set platforms hydra won't build it
