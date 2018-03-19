@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texpretty: init at 0.02
-Date: Mon, 19 Mar 2018 10:18:38 +0000
-Message-ID: <35538.r104900265@nixpkgs.nixlore.dev>
-In-Reply-To: <35538@nixpkgs.nixlore.dev>
-References: <35538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Some QuantStack libraries
+Date: Mon, 19 Mar 2018 10:21:36 +0000
+Message-ID: <35096.c374164446@nixpkgs.nixlore.dev>
+In-Reply-To: <35096@nixpkgs.nixlore.dev>
+References: <35096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35538#pullrequestreview-104900265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35096#issuecomment-374164446
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Networkx v2 is in master. Please rebase and remove your expression for v2.
