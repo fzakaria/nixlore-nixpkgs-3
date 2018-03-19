@@ -1,56 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dnsdist: init module
-Date: Mon, 19 Mar 2018 01:04:49 +0000
-Message-ID: <37289.c374073746@nixpkgs.nixlore.dev>
-In-Reply-To: <37289@nixpkgs.nixlore.dev>
-References: <37289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Mon, 19 Mar 2018 01:14:58 +0000
+Message-ID: <37196.c374074890@nixpkgs.nixlore.dev>
+In-Reply-To: <37196@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37289#issuecomment-374073746
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374074890
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test that and update pr tomorrow. Should I make that suggestion for
-upstream unit as well? They don't set uid or gid in upstream.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=68f287b0-3e36-403a-80ed-f57cb556975c)
 
-Thanks,
-Sam
+Attempted: arrow-cpp, gflags, rapidjson
 
-On Sun, Mar 18, 2018, 04:42 Jörg Thalheim <notifications@github.com> wrote:
-
-> *@Mic92* commented on this pull request.
-> ------------------------------
->
-> In nixos/modules/services/networking/dnsdist.nix
-> <https://github.com/NixOS/nixpkgs/pull/37289#discussion_r175281425>:
->
-> > +  };
-> +
-> +  config = mkIf config.services.dnsdist.enable {
-> +    systemd.services.dnsdist = {
-> +      description = "dnsdist load balancer";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = ["network.target"];
-> +
-> +      serviceConfig = {
-> +        Restart="on-failure";
-> +        RestartSec="1";
-> +        StartLimitInterval="0";
-> +        PrivateTmp=true;
-> +        PrivateDevices=true;
-> +        CapabilityBoundingSet="CAP_NET_BIND_SERVICE CAP_SETGID CAP_SETUID";
-> +        ExecStart = "${pkgs.dnsdist}/bin/dnsdist --uid=nobody --gid=nogroup --supervised --disable-syslog --config ${configFile}";
->
-> Can you look into systemd's DynamicUser instead of nobody? If we run
-> every service as nobody the user separation is undermined.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/37289#pullrequestreview-104789706>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAnvxQqKpcAB25bZSSrjvmhfmfjYn5Yvks5tfh4JgaJpZM4SvBUg>
-> .
->
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0
+shrinking /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0/lib/libarrow_python.so.0.0.0
+shrinking /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0/lib/libarrow.so.0.0.0
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0/lib
+patching script interpreter paths in /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0
+checking for references to /tmp/nix-build-arrow-cpp-0.8.0.drv-0 in /nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0...
+/nix/store/b9lfbqj2852ygbdkjc0fwwdb144g8maq-arrow-cpp-0.8.0
+/nix/store/fgb8lksg8if621xfgiq5vxhgdhb8j44c-gflags-2.2.1
+/nix/store/vqcay13srn61609ja4bzzn27c0mnf6r6-rapidjson-1.1.0
+```
