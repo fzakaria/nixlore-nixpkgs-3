@@ -1,44 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.notebook: fix darwin build
-Date: Mon, 19 Mar 2018 00:19:39 +0000
-Message-ID: <37354.patch.8aaa17c52a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <37354@nixpkgs.nixlore.dev>
-References: <37354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8_6_x: 6.2.414.27 -> 6.6.335
+Date: Mon, 19 Mar 2018 00:27:11 +0000
+Message-ID: <37344.c374070600@nixpkgs.nixlore.dev>
+In-Reply-To: <37344@nixpkgs.nixlore.dev>
+References: <37344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37354/commits/8aaa17c52a1b07874a0cf4fb03d2ac3ca9e8c2ea
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37344#issuecomment-374070600
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The send2trash library, which is now included in the notebook doesn't
-succeed during build, even though it works.
----
- pkgs/development/python-modules/notebook/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37344&attempt_id=5d897688-c404-4a03-ad00-bce9b20c0277)
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index be5a798b6c6d..d4e7de2872d4 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -1,4 +1,5 @@
--{ lib
-+{ stdenv
-+, lib
- , buildPythonPackage
- , fetchPypi
- , nose
-@@ -48,7 +49,11 @@ buildPythonPackage rec {
-   checkPhase = ''
-     runHook preCheck
-     mkdir tmp
--    HOME=tmp nosetests -v
-+    HOME=tmp nosetests -v ${if (stdenv.isDarwin) then ''
-+      --exclude test_delete \
-+      --exclude test_checkpoints_follow_file
-+    ''
-+    else ""}
-   '';
- 
-   meta = {
+Attempted: v8_6_x
+
+Partial log (click to expand)
+```
+shrinking /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/lib/libicuuc.so
+shrinking /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/lib/libv8_libbase.so
+shrinking /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/lib/libicui18n.so
+shrinking /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/lib/libv8_libplatform.so
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/lib  /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335/bin
+patching script interpreter paths in /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+checking for references to /tmp/nix-build-v8-6.6.335.drv-0 in /nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335...
+/nix/store/la04m55w302h4jzmhh44yzd2kgjcxm1m-v8-6.6.335
+```
