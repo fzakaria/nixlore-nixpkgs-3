@@ -1,72 +1,72 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.PyUtilib: init at 5.6.2
-Date: Mon, 19 Mar 2018 12:11:43 +0000
-Message-ID: <37372.patch.13b8cab25143@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.Pyomo: init at 5.4.3
+Date: Mon, 19 Mar 2018 12:11:44 +0000
+Message-ID: <37372.patch.f663b1b09db5@nixpkgs.nixlore.dev>
 In-Reply-To: <37372@nixpkgs.nixlore.dev>
 References: <37372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372/commits/13b8cab25143658b30061d1ae5ab7a8984e6fbd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372/commits/f663b1b09db5435ac1b8544e2d4350bbfe4881e9
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyutilib/default.nix       | 33 +++++++++++++++++++
+ .../python-modules/pyomo/default.nix          | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyutilib/default.nix
+ create mode 100644 pkgs/development/python-modules/pyomo/default.nix
 
-diff --git a/pkgs/development/python-modules/pyutilib/default.nix b/pkgs/development/python-modules/pyutilib/default.nix
+diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
 new file mode 100644
-index 000000000000..a2904865fc42
+index 000000000000..a96d3f3583a4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyutilib/default.nix
++++ b/pkgs/development/python-modules/pyomo/default.nix
 @@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, six
++, pyutilib
++, ply
++, appdirs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "PyUtilib";
-+  version = "5.6.2";
++  pname = "Pyomo";
++  version = "5.4.3";
 +
-+  propagatedBuildInputs = [ six nose ];
++  propagatedBuildInputs = [ pyutilib ply appdirs ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "17rynkkq728b7iy65m2rz9gcycipk0r8xiplfb5lvg5l27zm52gv";
++    sha256 = "08hgpf8fs8n8zlpmv3zlcgdw6306ymq1m9ma92v3x5nqnkhqfa3j";
 +  };
 +
-+  # Tests requires text files that are not included in the pypi package
++  # Tests try to install packages
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage    = https://github.com/PyUtilib/pyutilib;
-+    description = "collection of Python utilities";
++    homepage    = http://www.pyomo.org/;
++    description = "Collection of software packages for formulating optimization models";
 +    longDescription = ''
-+      The PyUtilib project supports a collection of Python utilities, including
-+      a well-developed component architecture and extensions to the PyUnit testing
-+      framework.
++      Pyomo is a Python-based, open-source optimization modeling language
++      with a diverse set of optimization capabilities.
 +    '';
-+    license     = licenses.bsdOriginal;
++    license     = lib.licenses.bsd3;
 +    maintainers = with maintainers; [ ericsagnes ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67a088731fe3..5cc961293a7d 100644
+index 5cc961293a7d..8135bc224d26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13009,6 +13009,8 @@ in {
+@@ -12993,6 +12993,8 @@ in {
  
-   pyspread = callPackage ../development/python-modules/pyspread { };
+   pylint = callPackage ../development/python-modules/pylint { };
  
-+  pyutilib = callPackage ../development/python-modules/pyutilib { };
++  pyomo = callPackage ../development/python-modules/pyomo { };
 +
-   pyx = buildPythonPackage rec {
-     name = "pyx-${version}";
-     version = "0.14.1";
+   pyopencl = callPackage ../development/python-modules/pyopencl { };
+ 
+   pyproj = callPackage ../development/python-modules/pyproj {
