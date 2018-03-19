@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Wrapper & Chromium have a very limited mime type list
-Date: Mon, 19 Mar 2018 20:11:54 +0000
-Message-ID: <37366.c374355682@nixpkgs.nixlore.dev>
-In-Reply-To: <37366@nixpkgs.nixlore.dev>
-References: <37366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Mon, 19 Mar 2018 20:28:30 +0000
+Message-ID: <37196.c374362391@nixpkgs.nixlore.dev>
+In-Reply-To: <37196@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37366#issuecomment-374355682
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374362391
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a DE and so I have never used files associations but it seems pretty straightforward: just add more mime types [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/wrapper.nix#L89) and [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/chromium/default.nix#L44)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=aee6f17a-f719-411d-8377-8da1040037ca)
+
+Attempted: arrow-cpp, gflags, rapidjson
+
+Partial log (click to expand)
+```
+/nix/store/3lx8llanv7kr738m6h29idgflj3jnvdf-arrow-cpp-0.8.0
+/nix/store/vdjsajrwyzyijdi2a1i7hirigjaqjzbj-gflags-2.2.1
+/nix/store/dc0wid0y5k0rm9y2csx5azqq5qvdw5mf-rapidjson-1.1.0
+```
