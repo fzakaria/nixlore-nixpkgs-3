@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus: init at 1.0.0-alpha.42
-Date: Mon, 19 Mar 2018 10:20:15 +0000
-Message-ID: <37341.c374164126@nixpkgs.nixlore.dev>
-In-Reply-To: <37341@nixpkgs.nixlore.dev>
-References: <37341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Minor JetBrains products update
+Date: Mon, 19 Mar 2018 10:23:28 +0000
+Message-ID: <37368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37341#issuecomment-374164126
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37368
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The plugin manager wants `npm`, should this package add `npm` to its path?
+###### Motivation for this change
+
+My IDE wanted a minor update.
+
+###### Things done
+
+Just run the update.pl script and tested the IDEA Ultimate edition.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37368
+base-commit: b451519ec6b92a520892ab9c1434fb1159dc1392
