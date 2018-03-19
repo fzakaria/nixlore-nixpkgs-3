@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivemount: 0.8.7 -> 0.8.9
-Date: Mon, 19 Mar 2018 09:52:17 +0000
-Message-ID: <37155.merged.1521453137@nixpkgs.nixlore.dev>
-In-Reply-To: <37155@nixpkgs.nixlore.dev>
-References: <37155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment: 0.22.1 -> 0.22.2
+Date: Mon, 19 Mar 2018 09:52:41 +0000
+Message-ID: <37367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37155
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37367
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b451519ec6b92a520892ab9c1434fb1159dc1392.
+###### Motivation for this change
+
+Update to version [0.22.2](https://git.enlightenment.org/core/enlightenment.git/tree/NEWS?h=v0.22.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37367
+base-commit: b451519ec6b92a520892ab9c1434fb1159dc1392
