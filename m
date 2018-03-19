@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snpeff: 4.3t -> 4.3q
-Date: Mon, 19 Mar 2018 17:26:34 +0000
-Message-ID: <36846.merged.1521480394@nixpkgs.nixlore.dev>
-In-Reply-To: <36846@nixpkgs.nixlore.dev>
-References: <36846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redo-sh: 1.2.6 -> 2.0.3
+Date: Mon, 19 Mar 2018 17:28:04 +0000
+Message-ID: <36681.merged.1521480484@nixpkgs.nixlore.dev>
+In-Reply-To: <36681@nixpkgs.nixlore.dev>
+References: <36681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36681
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964c32bcb3c4cce049e03b4c7568e9e55bd3f091.
+Merged into master as 4f338db60011db06bfa3831902322bd4eefb168a.
