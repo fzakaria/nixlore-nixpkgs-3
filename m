@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ssh: drop DSA support, fixes #33381
-Date: Mon, 19 Mar 2018 19:08:54 +0000
-Message-ID: <36937.c374331874@nixpkgs.nixlore.dev>
+Date: Mon, 19 Mar 2018 19:14:45 +0000
+Message-ID: <36937.c374334034@nixpkgs.nixlore.dev>
 In-Reply-To: <36937@nixpkgs.nixlore.dev>
 References: <36937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#issuecomment-374331874
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#issuecomment-374334034
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if we can only move this along by starting a deprecation cycle, I suppose we should guard it by an option that defaults to having DSA enabled, and issue a warning? That'll make a ton of noise for everyone, of course, but it will get the ball rolling, and then we can maybe get rid of it in a year?
+Also. can we also use `stateVersion` to disable DSA by default on `18.09` and later?
