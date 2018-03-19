@@ -1,29 +1,25 @@
-From: "benkolera" <benkolera@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Wrapper & Chromium have a very limited mime type list
-Date: Mon, 19 Mar 2018 21:36:00 +0000
-Message-ID: <37366.c374387962@nixpkgs.nixlore.dev>
-In-Reply-To: <37366@nixpkgs.nixlore.dev>
-References: <37366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
+Date: Mon, 19 Mar 2018 21:39:58 +0000
+Message-ID: <37369.c374389334@nixpkgs.nixlore.dev>
+In-Reply-To: <37369@nixpkgs.nixlore.dev>
+References: <37369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37366#issuecomment-374387962
-X-GitHub-Login: benkolera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374389334
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That list appears to be the list of mime types that are linked to being opened by a web browser. Say when you xdg-open a html file in a terminal or click a file in your file browser.
+> because host and nixpkgs `libc`/`libstdc++` can be of different versions (which I completely forgot)
 
-This is a little different, isn't it? The information the browser needs is information for a linking of *all* file extensions and mime types, not just the mime types that are setup to be opened by a browser. The thing is, my xdg-mime query shows that the system does know what which mime type an xlsx is (and xdg-open knows how to open it with libre office) but the browser just cannot find this information from NixOS (firefox is looking at /etc/mime.types at least and I'm not sure where chromium is looking).
+Ah, you're right. That's unfortunate. libcapsule seems to be half-finished and abandoned and I'm not particularly exited about the idea of finishing the work myself. It's not my itch. And I'd prefer non-NixOS users to simply use drivers built by nix anyway. I.e. the only non-pure thing nix-built binaries would use on non-NixOS would be the kernel.
 
-This is an issue for anyone in NixOS Chrome or firefox uploading files to a web application which does some kind of javascript checking of the file type before uploading if the type of file isn't something a browser cares about like images/html/txt/pdf/etc. It may well be because I do not have a DE either and the browsers are expecting to be able to talk to some other file or api that isn't present / populated on my pure XOrg + XMonad system.
+Also, it's not like this PR solves the need for `LD_LIBRARY_PATH`/`LD_FALLBACK_PATH` on non-NixOS anyway because `driverLink` is NixOS-specific.
 
-If we don't have any ideas, I may setup a separate setup with GNOME 3 or something and see if that makes any difference. I'm not actually sure whether the other DEs use xdg entirely or whether they mix in their own stuff for file extensions.
+Hence, this PR and those other issues are separate issues. Hence, I'll proceed as planned before with my itches.
 
-We need to figure out where the browsers source this information and whether it's configurable enough to weave in from Nix. If no one has any ideas, I can do the detective work in the gecko/chromium code bases if people want.
+As to this PR, everything except ad1d918dc709a2e5f6ef51b2e8bbec7abc311654 LGTM (but I have not run it yet). We ship `nvidiaLegacy*` and old AMD drivers in nixpkgs (and I use them on some of my machines), hence those should be fixed before merging the patch, I think.
 
-As per https://help.ubuntu.com/community/AddingMimeTypes, the mime.types file has lines that look like the the following (and seems to be a fairly large list and not tied to file-program associations [I got a mime.types file off a ubuntu server and it still had xlsx even without any office apps]). Given that that article seems to suggest that there are multiple unrelated sources of this information (/etc/mime.types vs  /usr/share/mime/) I guess that it's not surprising that FF and Chromium are different for sourcing this list from the system.
-
-Sample mime.types lines:
-application/x-python-code                       pyc pyo
-text/x-python                                           py
+Also, `libGL`/`mesa_noglu` usage got really confusing with the `.stubs` thing, we just had the `mesa -> libGL` tree-wide rewrite, and now this PR does the reverse for some packages. (I think I understand why, but it got confusing for a second.) I think this needs some clear documentation somewhere near that `libGL` attr in `pkgs/top-level/all-packages.nix` that explains which attr to use when.
