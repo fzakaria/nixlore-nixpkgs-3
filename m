@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: init
-Date: Mon, 19 Mar 2018 12:14:01 +0000
-Message-ID: <36927.c374191761@nixpkgs.nixlore.dev>
-In-Reply-To: <36927@nixpkgs.nixlore.dev>
-References: <36927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Add Rtree library
+Date: Mon, 19 Mar 2018 15:00:44 +0000
+Message-ID: <36760.rc175466081@nixpkgs.nixlore.dev>
+In-Reply-To: <36760.rc175254632@nixpkgs.nixlore.dev>
+References: <36760@nixpkgs.nixlore.dev> <36760.rc175254632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36927#issuecomment-374191761
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36760#discussion_r175466081
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I merge?
+> diff --git a/pkgs/development/python-modules/Rtree/default.nix b/pkgs/development/python-modules/Rtree/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "Rtree";
+> +  version = "0.8.3";
+> +  name = "${pname}-${version}";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = null;
+
+Oh dear, good catch.
