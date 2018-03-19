@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Mon, 19 Mar 2018 23:18:23 +0000
-Message-ID: <37369.c374418458@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Emscripten 1.37.16 to 1.37.36
+Date: Mon, 19 Mar 2018 23:22:23 +0000
+Message-ID: <37291.c374419251@nixpkgs.nixlore.dev>
+In-Reply-To: <37291@nixpkgs.nixlore.dev>
+References: <37291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374418458
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37291#issuecomment-374419251
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the "libcapsule problem" isn't solveable in any way, except by using libcapsule. The problem of a Nixpkgs app on non-NixOS loading a non-Nixpkgs OpenGL driver are the exactly the same problems that happen when a Nixpkgs x.y app loading a NixOS (x+1).z OpenGL driver. Or a proprietary game depending on a vendored dynamically linked libstdc++ on a NixOS OpenGL driver, for that matter.
+I mean we could piecemeal rewrite and repackage enscripten, slowly turning things into pain WASM-via-LLVM.
