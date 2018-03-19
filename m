@@ -1,25 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Mon, 19 Mar 2018 21:39:58 +0000
-Message-ID: <37369.c374389334@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h5utils: init at 1.13.1
+Date: Mon, 19 Mar 2018 21:42:40 +0000
+Message-ID: <37092.c374390336@nixpkgs.nixlore.dev>
+In-Reply-To: <37092@nixpkgs.nixlore.dev>
+References: <37092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374389334
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37092#issuecomment-374390336
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because host and nixpkgs `libc`/`libstdc++` can be of different versions (which I completely forgot)
+@nlewo The package author has made a 1.13.1 point release, so my previous build errors are now fixed.
 
-Ah, you're right. That's unfortunate. libcapsule seems to be half-finished and abandoned and I'm not particularly exited about the idea of finishing the work myself. It's not my itch. And I'd prefer non-NixOS users to simply use drivers built by nix anyway. I.e. the only non-pure thing nix-built binaries would use on non-NixOS would be the kernel.
-
-Also, it's not like this PR solves the need for `LD_LIBRARY_PATH`/`LD_FALLBACK_PATH` on non-NixOS anyway because `driverLink` is NixOS-specific.
-
-Hence, this PR and those other issues are separate issues. Hence, I'll proceed as planned before with my itches.
-
-As to this PR, everything except ad1d918dc709a2e5f6ef51b2e8bbec7abc311654 LGTM (but I have not run it yet). We ship `nvidiaLegacy*` and old AMD drivers in nixpkgs (and I use them on some of my machines), hence those should be fixed before merging the patch, I think.
-
-Also, `libGL`/`mesa_noglu` usage got really confusing with the `.stubs` thing, we just had the `mesa -> libGL` tree-wide rewrite, and now this PR does the reverse for some packages. (I think I understand why, but it got confusing for a second.) I think this needs some clear documentation somewhere near that `libGL` attr in `pkgs/top-level/all-packages.nix` that explains which attr to use when.
+I did run into another issue though: with the optional `octave` dependency, a plugin is built that is copied into the `octave` directory in the Nix store, which obviously is read-only. It doesn't look like plugins are supported by the octave derivation, so I've removed this optional dependency for now, unless you think there is a way to handle this gracefully?
