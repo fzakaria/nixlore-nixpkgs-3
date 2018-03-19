@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas, numpy: fix w/musl
-Date: Mon, 19 Mar 2018 18:39:25 +0000
-Message-ID: <37047.merged.1521484765@nixpkgs.nixlore.dev>
-In-Reply-To: <37047@nixpkgs.nixlore.dev>
-References: <37047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh: drop DSA support, fixes #33381
+Date: Mon, 19 Mar 2018 19:08:54 +0000
+Message-ID: <36937.c374331874@nixpkgs.nixlore.dev>
+In-Reply-To: <36937@nixpkgs.nixlore.dev>
+References: <36937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37047
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36937#issuecomment-374331874
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 161253f0e0075163444e17eb1bde77ef4a4c8090.
+Well, if we can only move this along by starting a deprecation cycle, I suppose we should guard it by an option that defaults to having DSA enabled, and issue a warning? That'll make a ton of noise for everyone, of course, but it will get the ball rolling, and then we can maybe get rid of it in a year?
