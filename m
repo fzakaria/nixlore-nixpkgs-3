@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed: very ancient version of nwjs
-Date: Mon, 19 Mar 2018 14:04:41 +0000
-Message-ID: <37361.c374222843@nixpkgs.nixlore.dev>
-In-Reply-To: <37361@nixpkgs.nixlore.dev>
-References: <37361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
+Date: Mon, 19 Mar 2018 14:07:02 +0000
+Message-ID: <37288.rc175446024@nixpkgs.nixlore.dev>
+In-Reply-To: <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
+References: <37288@nixpkgs.nixlore.dev> <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37361#issuecomment-374222843
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#discussion_r175446024
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d be in favor of a drop; people will complain if they still use it, if that happens we can restore & update, or the package is pulled outside of nixpkgs until someone can push and maintain a recent update.
+> diff --git a/nixos/lib/make-system-tarball.nix b/nixos/lib/make-system-tarball.nix
+> @@ -21,14 +21,33 @@
+> [...]
+>    name = "tarball";
+>    builder = ./make-system-tarball.sh;
+> -  buildInputs = [perl xz];
+> +  buildInputs = [ perl (inputMap.${compression}) ];
+>  
+> -  inherit fileName pathsFromGraph extraArgs extraCommands;
+> +  inherit fileName pathsFromGraph extraArgs extraCommands compressorFlags;
+> +  compression = if (compression == "none") then "cat" else compression;
+
+Maybe move this in to the inputMap so there is no special case.
