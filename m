@@ -1,33 +1,31 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.thumbor: mark as broken under Python 3
-Date: Mon, 19 Mar 2018 07:51:52 +0000
-Message-ID: <37363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.thumbor: mark as broken under Python 3
+Date: Mon, 19 Mar 2018 07:51:53 +0000
+Message-ID: <37363.patch.d8c26c0db7a5@nixpkgs.nixlore.dev>
+In-Reply-To: <37363@nixpkgs.nixlore.dev>
+References: <37363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37363/commits/d8c26c0db7a510d586167ec6d7a10fe1c53d7048
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/37362
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/thumbor/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37363
-base-commit: 00e7b063f57a0b62bdd4c8e0fca4ff80117af948
+diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
+index 21b391b8e758..94261b10e3d0 100644
+--- a/pkgs/development/python-modules/thumbor/default.nix
++++ b/pkgs/development/python-modules/thumbor/default.nix
+@@ -7,6 +7,8 @@ buildPythonPackage rec {
+   pname = "thumbor";
+   version = "6.4.2";
+ 
++  disabled = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0y9mf78j80vjh4y0xvgnybc1wqfcwm5s19xhsfgkn12hh8pmh14d";
