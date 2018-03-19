@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Mon, 19 Mar 2018 20:58:26 +0000
-Message-ID: <36893.c374374072@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freenect: 0.5.5 -> 0.5.7, Enable Darwin
+Date: Mon, 19 Mar 2018 21:53:15 +0000
+Message-ID: <37033.c374393899@nixpkgs.nixlore.dev>
+In-Reply-To: <37033@nixpkgs.nixlore.dev>
+References: <37033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-374374072
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37033#issuecomment-374393899
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might make sense, I'll check it out.
+Note: there are sporadic segfaults when detecting kinect devices, but running the program (e.g. `freenect-cppview`) multiple times eventually works. I think this is due to this package using system CoreFoundation while libusb uses a nix-provided one. I'll submit a patch this weekend.
