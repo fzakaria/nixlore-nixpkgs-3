@@ -1,26 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.Pyomo: init at 5.4.3
-Date: Mon, 19 Mar 2018 13:13:37 +0000
-Message-ID: <37372.rc175428267@nixpkgs.nixlore.dev>
-In-Reply-To: <37372.rc175420375@nixpkgs.nixlore.dev>
-References: <37372@nixpkgs.nixlore.dev> <37372.rc175420375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mq-cli: init at 1.0.0
+Date: Mon, 19 Mar 2018 13:20:51 +0000
+Message-ID: <37376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37372#discussion_r175428267
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37376
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12995,6 +12995,10 @@ in {
->  
->    pyopencl = callPackage ../development/python-modules/pyopencl { };
->  
-> +  pyomo = callPackage ../development/python-modules/pyomo { };
-> +
-> +  pyutilib = callPackage ../development/python-modules/pyutilib { };
-> +
->    pyproj = callPackage ../development/python-modules/pyproj {
+Adds mq-cli, a simple command line utility to administrate POSIX
+message queues.
 
-Yes, but we can still try
+Built and tested on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37376
+base-commit: f97c4668abb630875318f057d452f8ebfe52f8e2
