@@ -1,15 +1,17 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [17.09] firefox updates (59.0 -> 59.0.1, firefox-esr: 52.7.1esr -> 52.7.2esr)
-Date: Tue, 20 Mar 2018 12:32:11 +0000
-Message-ID: <37313.c374580756@nixpkgs.nixlore.dev>
-In-Reply-To: <37313@nixpkgs.nixlore.dev>
-References: <37313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qscintilla: 2.9.4 -> 2.10.3
+Date: Tue, 20 Mar 2018 12:36:29 +0000
+Message-ID: <37330.c374581849@nixpkgs.nixlore.dev>
+In-Reply-To: <37330@nixpkgs.nixlore.dev>
+References: <37330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37313#issuecomment-374580756
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37330#issuecomment-374581849
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like this needs nss update as well - https://hydra.nixos.org/build/71543368/nixlog/1 ?
+Can you please fix the darwin build? The change should be to just add the macextras dependency.
+
+https://github.com/NixOS/nixpkgs/pull/36902/commits/b4bd7a54fbe66308f7b19d06722e5ee9a6d66ff6
