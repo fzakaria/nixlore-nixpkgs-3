@@ -1,75 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] pythonPackages.slimit: init at 0.8.1
-Date: Tue, 20 Mar 2018 12:08:12 +0000
-Message-ID: <37439.patch.127045d8e0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] pythonPackages.django_pipeline: 1.5.1 -> 1.6.14
+Date: Tue, 20 Mar 2018 12:08:13 +0000
+Message-ID: <37439.patch.6e78005ef1de@nixpkgs.nixlore.dev>
 In-Reply-To: <37439@nixpkgs.nixlore.dev>
 References: <37439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/127045d8e0a9481084649567c1520468582e3f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/6e78005ef1de6dca89abc6df4877722cc3ed841a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slimit/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/slimit/default.nix
+ .../django-pipeline/default.nix               | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slimit/default.nix b/pkgs/development/python-modules/slimit/default.nix
-new file mode 100644
-index 000000000000..ff4c63891e55
---- /dev/null
-+++ b/pkgs/development/python-modules/slimit/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, fetchpatch, python, ply }:
-+
-+buildPythonPackage rec {
-+  pname = "slimit";
-+  version = "0.8.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "f433dcef899f166b207b67d91d3f7344659cb33b8259818f084167244e17720b";
-+  };
-+
-+  # Some patches from https://github.com/rspivak/slimit/pull/65
-+  patches = lib.optionals isPy3k [
-+    (fetchpatch {
-+      url = https://github.com/lelit/slimit/commit/a61e12d88cc123c4b7af2abef21d06fd182e561a.patch;
-+      sha256 = "0lbhvkgn4l8g9fwvb81rfwjx7hsaq2pid8a5gczdk1ba65wfvdq5";
-+    })
-+    (fetchpatch {
-+      url = https://github.com/lelit/slimit/commit/e8331659fb89e8a4613c5e4e338c877fead9c551.patch;
-+      sha256 = "1hv4ysn09c9bfd5bxhhrp51hsi81hdidmx0y7zcrjjiich9ayrni";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [ ply ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s src/slimit
-+  '';
-+
-+  meta = with lib; {
-+    description = "JavaScript minifier";
-+    homepage = http://slimit.readthedocs.org/;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5e3f96d8494..96d3cd2f75ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15021,6 +15021,8 @@ in {
-     };
+diff --git a/pkgs/development/python-modules/django-pipeline/default.nix b/pkgs/development/python-modules/django-pipeline/default.nix
+index f29ae3658775..58e9d746b97f 100644
+--- a/pkgs/development/python-modules/django-pipeline/default.nix
++++ b/pkgs/development/python-modules/django-pipeline/default.nix
+@@ -1,16 +1,32 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, django, futures }:
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
++, django, futures, mock, jinja2, jsmin, slimit }:
+ 
+ buildPythonPackage rec {
+   pname = "django-pipeline";
+-  version = "1.5.1";
++  version = "1.6.14";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1y49fa8jj7x9qjj5wzhns3zxwj0s73sggvkrv660cqw5qb7d8hha";
++  # no tests on PyPI
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = pname;
++    rev = version;
++    sha256 = "1xf732bd17mgha75jfhlnms46ib2pffhpfa0ca7bmng9jhbvsl9j";
    };
  
-+  slimit = callPackage ../development/python-modules/slimit { };
+-  propagatedBuildInputs = [ django futures ];
++  postPatch = ''
++    substituteInPlace tests/tests/test_compiler.py \
++      --replace "/usr/bin/env" ""
++  '';
 +
-   slob = buildPythonPackage rec {
-     name = "slob-unstable-2016-11-03";
++  propagatedBuildInputs = [ django ] ++ lib.optional (!isPy3k) futures;
++
++  checkInputs = [ jinja2 jsmin slimit ] ++ lib.optional (!isPy3k) mock;
++
++  checkPhase = ''
++    export PYTHONPATH=.:$PYTHONPATH
++    export DJANGO_SETTINGS_MODULE=tests.settings
++    ${django}/bin/django-admin.py test tests
++  '';
  
+   meta = with lib; {
+     description = "Pipeline is an asset packaging library for Django";
