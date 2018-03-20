@@ -1,51 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pythonPackages.klein: 15.3.1 -> 17.10.0
-Date: Tue, 20 Mar 2018 12:08:21 +0000
-Message-ID: <37439.patch.b34af9188935@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] pythonPackages.astropy: disable for python 2
+Date: Tue, 20 Mar 2018 12:08:22 +0000
+Message-ID: <37439.patch.3d989e3d7a27@nixpkgs.nixlore.dev>
 In-Reply-To: <37439@nixpkgs.nixlore.dev>
 References: <37439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/b34af91889356f815156adf9dd13263ded5ab773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/3d989e3d7a27c0c01f97ee5817f5dd1223f13f93
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/klein/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/astropy/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/klein/default.nix b/pkgs/development/python-modules/klein/default.nix
-index f4748a93277b..3dfbb4e17db2 100644
---- a/pkgs/development/python-modules/klein/default.nix
-+++ b/pkgs/development/python-modules/klein/default.nix
-@@ -1,17 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, werkzeug, twisted }:
-+{ lib, buildPythonPackage, fetchPypi
-+, six, twisted, werkzeug, incremental
-+, mock }:
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index ccf988fc56db..4ff4841cf5f9 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -1,16 +1,18 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
++, isPy3k
+ , numpy
+ , pytest }:
  
  buildPythonPackage rec {
-   pname = "klein";
--  version = "15.3.1";
-+  version = "17.10.0";
+-  
+   pname = "astropy";
+   version = "3.0";
  
+-  name = "${pname}-${version}";
++  disabled = !isPy3k; # according to setup.py
++
+   doCheck = false; #Some tests are failing. More importantly setup.py hangs on completion. Needs fixing with a proper shellhook.
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1hl2psnn1chm698rimyn9dgcpl1mxgc8dj11b3ipp8z37yfjs3z9";
-+    sha256 = "30aaf0d78a987d5dbfe0968a07367ad0c73e02823cc8eef4c54f80ab848370d0";
-   };
+     sha256 = "9e0ad19b9d6d227bdf0932bbe64a8c5dd4a47d4ec078586cf24bf9f0c61d9ecf";
+@@ -18,7 +20,6 @@ buildPythonPackage rec {
  
--  disabled = isPy3k;
-+  propagatedBuildInputs = [ six twisted werkzeug incremental ];
+   propagatedBuildInputs = [ pytest numpy ]; # yes it really has pytest in install_requires
  
--  propagatedBuildInputs = [ werkzeug twisted ];
-+  checkInputs = [ mock ];
-+
-+  checkPhase = ''
-+    trial klein
-+  '';
- 
-   meta = with lib; {
-     description = "Klein Web Micro-Framework";
+-
+   meta = {
+     description = "Astronomy/Astrophysics library for Python";
+     homepage = http://www.astropy.org;
