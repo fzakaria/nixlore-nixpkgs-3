@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tkinter problem on darwin
-Date: Sun, 18 Mar 2018 22:23:32 +0000
-Message-ID: <10667.closed.1521411812@nixpkgs.nixlore.dev>
-In-Reply-To: <10667@nixpkgs.nixlore.dev>
-References: <10667@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Home Directory Permissions
+Date: Tue, 20 Mar 2018 16:16:29 +0000
+Message-ID: <10888.c374659295@nixpkgs.nixlore.dev>
+In-Reply-To: <10888@nixpkgs.nixlore.dev>
+References: <10888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10667
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-374659295
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still happening. Furthermore, switching my only user's `home` from "/home/users/username" to just "/home/username" does not delete the empty "/home/users" directory, although I'm not sure if that should be expected or not.
