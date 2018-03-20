@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `gcompris` educational package
-Date: Tue, 20 Mar 2018 07:28:54 +0000
-Message-ID: <37377.rc175672897@nixpkgs.nixlore.dev>
-In-Reply-To: <37377.patch.74de977fddc6@nixpkgs.nixlore.dev>
-References: <37377@nixpkgs.nixlore.dev> <37377.patch.74de977fddc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: 5.8.0 -> 5.9.0
+Date: Tue, 20 Mar 2018 07:32:11 +0000
+Message-ID: <37415.c374501556@nixpkgs.nixlore.dev>
+In-Reply-To: <37415@nixpkgs.nixlore.dev>
+References: <37415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#discussion_r175672897
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37415#issuecomment-374501556
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  name = "gcompris-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
-> +    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
-> +  };
-> +
-> +  enableParallelBuilding = true;
+No attempt on x86_64-darwin
 
-cmake builds in parallel by default.
+The following builds were skipped because they don't evaluate on x86_64-darwin: digikam
+
+No partial log is available.
