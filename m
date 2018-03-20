@@ -1,13 +1,13 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.dkimpy: 0.6.2 -> 0.7.1
-Date: Tue, 20 Mar 2018 21:48:12 +0000
-Message-ID: <34980.rc175933726@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 21:49:43 +0000
+Message-ID: <34980.rc175934070@nixpkgs.nixlore.dev>
 In-Reply-To: <34980.rc175471179@nixpkgs.nixlore.dev>
 References: <34980@nixpkgs.nixlore.dev> <34980.rc175471179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34980#discussion_r175933726
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34980#discussion_r175934070
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkInputs = [ pytest ];
 
-I tried, but the checks are WIP.  I cannot see how they should currently work. I suggest leaving as is.
+Well, they work if you use what I wrote above.
