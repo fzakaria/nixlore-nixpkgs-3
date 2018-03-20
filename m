@@ -1,42 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: only use glibcLocales when using glibc
-Date: Tue, 20 Mar 2018 19:43:03 +0000
-Message-ID: <37486.patch.8727284a4b21@nixpkgs.nixlore.dev>
-In-Reply-To: <37486@nixpkgs.nixlore.dev>
-References: <37486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srtp: 1.5.4 -> 2.1.0
+Date: Tue, 20 Mar 2018 19:45:38 +0000
+Message-ID: <37483.c374732080@nixpkgs.nixlore.dev>
+In-Reply-To: <37483@nixpkgs.nixlore.dev>
+References: <37483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37486/commits/8727284a4b211556f59d700c41fa40ec33a78cd2
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37483#issuecomment-374732080
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes eval w/musl.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37483&attempt_id=5586442d-07c7-452f-b549-b75d2651a576)
 
-Possible alternative would be using glibcLocales
-when it is non-null, to avoid duplicating the logic.
----
- pkgs/development/haskell-modules/generic-builder.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Attempted: srtp
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 1a788ae642ea..0f948f42f256 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -386,7 +386,7 @@ stdenv.mkDerivation ({
-       buildInputs = systemBuildInputs;
-       nativeBuildInputs = [ ghcEnv ] ++ nativeBuildInputs;
-       LANG = "en_US.UTF-8";
--      LOCALE_ARCHIVE = optionalString stdenv.isLinux "${glibcLocales}/lib/locale/locale-archive";
-+      LOCALE_ARCHIVE = optionalString (stdenv.hostPlatform.libc == "glibc") "${glibcLocales}/lib/locale/locale-archive";
-       shellHook = ''
-         export NIX_${ghcCommandCaps}="${ghcEnv}/bin/${ghcCommand}"
-         export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
-@@ -430,5 +430,5 @@ stdenv.mkDerivation ({
- // optionalAttrs (postFixup != "")      { inherit postFixup; }
- // optionalAttrs (dontStrip)            { inherit dontStrip; }
- // optionalAttrs (hardeningDisable != []) { inherit hardeningDisable; }
--// optionalAttrs (buildPlatform.isLinux){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
-+// optionalAttrs (buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
- )
+Partial log (click to expand)
+```
+                ln -sfn libsrtp2.1.dylib /nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0/lib/libsrtp2.dylib; \
+        fi; \
+fi
+/nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -d /nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0/lib/pkgconfig
+cp ./libsrtp2.pc /nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0/lib/pkgconfig/
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0/lib
+patching script interpreter paths in /nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0
+/nix/store/zbpqr0h59vypap8c2xpbj0whzk73qsyj-libsrtp-2.1.0
+```
