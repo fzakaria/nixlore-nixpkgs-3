@@ -1,66 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] pythonPackages.deform: 2.0.a2 -> 2.0.5
-Date: Tue, 20 Mar 2018 12:08:19 +0000
-Message-ID: <37439.patch.86f21360acb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] pythonPackages.klein: move expression
+Date: Tue, 20 Mar 2018 12:08:20 +0000
+Message-ID: <37439.patch.86e007bd3139@nixpkgs.nixlore.dev>
 In-Reply-To: <37439@nixpkgs.nixlore.dev>
 References: <37439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/86f21360acb0319509536164046da918d0002dff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/86e007bd31391c4bddf6c1610aa3fb2538896861
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/deform/default.nix         | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ .../python-modules/klein/default.nix          | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 ++----------------
+ 2 files changed, 23 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/klein/default.nix
 
-diff --git a/pkgs/development/python-modules/deform/default.nix b/pkgs/development/python-modules/deform/default.nix
-index 60b8c0814c85..53286b38722b 100644
---- a/pkgs/development/python-modules/deform/default.nix
-+++ b/pkgs/development/python-modules/deform/default.nix
-@@ -1,25 +1,35 @@
- { lib, buildPythonPackage, fetchPypi
--, beautifulsoup4, peppercorn, colander, translationstring
--, chameleon, zope_deprecation, coverage, nose }:
-+, chameleon, colander, iso8601, peppercorn, translationstring, zope_deprecation
-+, nose, coverage, beautifulsoup4, flaky }:
- 
- buildPythonPackage rec {
-   pname = "deform";
--  version = "2.0a2";
-+  version = "2.0.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3fa4d287c8da77a83556e4a5686de006ddd69da359272120b915dc8f5a70cabd";
-+    sha256 = "874d3346a02c500432efdcc73b1a7174aa0ea69cd52a99bb9a812967f54f6f79";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "iso8601<=0.1.11" iso8601
-+  '';
+diff --git a/pkgs/development/python-modules/klein/default.nix b/pkgs/development/python-modules/klein/default.nix
+new file mode 100644
+index 000000000000..f4748a93277b
+--- /dev/null
++++ b/pkgs/development/python-modules/klein/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k, werkzeug, twisted }:
 +
-   propagatedBuildInputs = [
--    beautifulsoup4
--    peppercorn
-+    chameleon
-     colander
-+    iso8601
-+    peppercorn
-     translationstring
--    chameleon
-     zope_deprecation
--    coverage
-+  ];
++buildPythonPackage rec {
++  pname = "klein";
++  version = "15.3.1";
 +
-+  checkInputs = [
-     nose
-+    coverage
-+    beautifulsoup4
-+    flaky
-   ];
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1hl2psnn1chm698rimyn9dgcpl1mxgc8dj11b3ipp8z37yfjs3z9";
++  };
++
++  disabled = isPy3k;
++
++  propagatedBuildInputs = [ werkzeug twisted ];
++
++  meta = with lib; {
++    description = "Klein Web Micro-Framework";
++    homepage    = "https://github.com/twisted/klein";
++    license     = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 81740f34e521..246f92e8e73f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8835,24 +8835,8 @@ in {
  
-   meta = with lib; {
+   keyutils = callPackage ../development/python-modules/keyutils { };
+ 
+-  klein = buildPythonPackage rec {
+-    name = "klein-15.3.1";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/k/klein/${name}.tar.gz";
+-      sha256 = "1hl2psnn1chm698rimyn9dgcpl1mxgc8dj11b3ipp8z37yfjs3z9";
+-    };
+-
+-    disabled = isPy3k;
+-
+-    propagatedBuildInputs = with self; [ werkzeug twisted ];
+-
+-    meta = {
+-      description = "Klein Web Micro-Framework";
+-      homepage    = "https://github.com/twisted/klein";
+-      license     = licenses.mit;
+-    };
+-  };
+-
++  klein = callPackage ../development/python-modules/klein { };
++ 
+   koji = callPackage ../development/python-modules/koji { };
+ 
+   kombu = buildPythonPackage rec {
