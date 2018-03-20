@@ -1,15 +1,18 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.1.1 -> 0.2.0
-Date: Tue, 20 Mar 2018 17:43:27 +0000
-Message-ID: <37352.merged.1521567807@nixpkgs.nixlore.dev>
-In-Reply-To: <37352@nixpkgs.nixlore.dev>
-References: <37352@nixpkgs.nixlore.dev>
+Subject: Add Darwin support for Swift
+Date: Tue, 20 Mar 2018 17:46:55 +0000
+Message-ID: <37473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37352
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37473
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d5797472e25ec65d8e8120614c28dce647302add.
+Swift should support macOS/iOS correctly. Currently, it's disabled for Darwin stdenvs.
+
+/cc @NixOS/darwin-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37473
