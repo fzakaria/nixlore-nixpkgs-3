@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua52Packages.lpeg: 0.12 -> 1.0.1
-Date: Tue, 20 Mar 2018 23:18:45 +0000
-Message-ID: <37501.c374790028@nixpkgs.nixlore.dev>
-In-Reply-To: <37501@nixpkgs.nixlore.dev>
-References: <37501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
+Date: Tue, 20 Mar 2018 23:21:12 +0000
+Message-ID: <37316.c374790504@nixpkgs.nixlore.dev>
+In-Reply-To: <37316@nixpkgs.nixlore.dev>
+References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37501#issuecomment-374790028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-374790504
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37501&attempt_id=f1578402-f348-45fd-9c61-0af47c21286a)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37316&attempt_id=395d890c-2f8b-43ae-a987-2b5c7e694766)
 
-Attempted: lua52Packages.lpeg
+Attempted: qutebrowser
 
 Partial log (click to expand)
 ```
-clang -Wall -Wextra -pedantic -Waggregate-return -Wcast-align -Wcast-qual -Wdisabled-optimization -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wwrite-strings -Wbad-function-cast -Wdeclaration-after-statement -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes  -O2 -std=c99 -I../lua/ -fPIC   -c -o lpcode.o lpcode.c
-clang -Wall -Wextra -pedantic -Waggregate-return -Wcast-align -Wcast-qual -Wdisabled-optimization -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wwrite-strings -Wbad-function-cast -Wdeclaration-after-statement -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes  -O2 -std=c99 -I../lua/ -fPIC   -c -o lpprint.o lpprint.c
-env clang -bundle -undefined dynamic_lookup lpvm.o lpcap.o lptree.o lpcode.o lpprint.o -o lpeg.so
-make[1]: Leaving directory '/private/tmp/nix-build-lua5.2-lpeg-1.0.1.drv-0/lpeg-1.0.1'
-installing
-post-installation fixup
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8f82fz142l23ygbp1vj7jzl0v390pab8-lua5.2-lpeg-1.0.1/lib
-patching script interpreter paths in /nix/store/8f82fz142l23ygbp1vj7jzl0v390pab8-lua5.2-lpeg-1.0.1
-/nix/store/8f82fz142l23ygbp1vj7jzl0v390pab8-lua5.2-lpeg-1.0.1
+[6786/17597] CXX obj/skia/skia/SkRadialGradient.o
+[6787/17597] CXX obj/skia/skia/SkTwoPointConicalGradient.o
+[6788/17597] CXX obj/skia/skia/SkLinearGradient.o
+[6789/17597] CXX obj/skia/skia/SkBase64.o
+[6790/17597] CXX obj/skia/skia/SkTwoPointConicalGradient_gpu.o
+building of '/nix/store/zvk6gw7arn169jxccw9sxmji9sg8ivlk-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+building of '/nix/store/55m2aczrfs7axs3s7nv8w5a0clrcyp8z-qtwebkit-5.9.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/br7waf6dvmxvy1p8h29wmava3vwy1j28-python3.6-PyQt-5.10.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1ab7wnrcwmdsrwfqpmyrfqac0naf8qik-qutebrowser-1.2.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/1ab7wnrcwmdsrwfqpmyrfqac0naf8qik-qutebrowser-1.2.0.drv' failed
 ```
