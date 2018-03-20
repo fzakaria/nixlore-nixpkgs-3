@@ -1,33 +1,51 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idrisPackages: add packages
-Date: Tue, 20 Mar 2018 00:35:58 +0000
-Message-ID: <37358.c374432543@nixpkgs.nixlore.dev>
-In-Reply-To: <37358@nixpkgs.nixlore.dev>
-References: <37358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
+Date: Tue, 20 Mar 2018 00:42:35 +0000
+Message-ID: <37369.c374433631@nixpkgs.nixlore.dev>
+In-Reply-To: <37369@nixpkgs.nixlore.dev>
+References: <37369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37358#issuecomment-374432543
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374433631
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37358&attempt_id=b3ec12f9-0203-48bd-9019-b9497650d365)
+@abbradar
 
-Attempted: idrisPackages.array, idrisPackages.bi, idrisPackages.bifunctors, idrisPackages.bytes, idrisPackages.canvas, idrisPackages.categories, idrisPackages.coda, idrisPackages.config, idrisPackages.comonad, idrisPackages.composition, idrisPackages.containers, idrisPackages.cube, idrisPackages.curses, idrisPackages.data, idrisPackages.derive, idrisPackages.descncrunch, idrisPackages.dict, idrisPackages.electron, idrisPackages.eternal, idrisPackages.farrp, idrisPackages.free, idrisPackages.fsm, idrisPackages.glfw, idrisPackages.graphviz, idrisPackages.hamt, idrisPackages.heyting-algebra, idrisPackages.hezarfen, idrisPackages.http, idrisPackages.http4idris, idrisPackages.iaia, idrisPackages.idrishighlighter, idrisPackages.idrisscript, idrisPackages.ipkgparser, idrisPackages.jheiling-extras, idrisPackages.jheiling-js, idrisPackages.js, idrisPackages.lens, idrisPackages.lightyear, idrisPackages.logic, idrisPackages.mhd, idrisPackages.pacman, idrisPackages.patricia, idrisPackages.permutations, idrisPackages.pfds, idrisPackages.pipes, idrisPackages.posix, idrisPackages.rationals, idrisPackages.recursion_schemes, idrisPackages.refined, idrisPackages.sdl, idrisPackages.sdl2, idrisPackages.semidirect, idrisPackages.setoids, idrisPackages.smproc, idrisPackages.snippets, idrisPackages.software_foundations, idrisPackages.specdris, idrisPackages.tap, idrisPackages.test, idrisPackages.tlhydra, idrisPackages.tomladris, idrisPackages.tp, idrisPackages.tparsec, idrisPackages.transducers, idrisPackages.trees, idrisPackages.union_type, idrisPackages.vecspace, idrisPackages.wl-pprint, idrisPackages.wyvern, idrisPackages.yaml, idrisPackages.yampa
+> As @dezgeg said, unfortunately this is a problem for non-free drivers.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: idrisPackages.console, idrisPackages.dom, idrisPackages.html, idrisPackages.hrtime, idrisPackages.mapping, idrisPackages.protobuf, idrisPackages.webgl, idrisPackages.xhr
+Why? `nixGL`-style wrapper can wrap any version of the driver, including exactly the same version as used by the distro.
 
-Partial log (click to expand)
-```
-Installing Helper.ibc to /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15/libs/descncrunch
-Installing Interfaces.ibc to /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15/libs/descncrunch
-Installing 00descncrunch-idx.ibc to /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15/libs/descncrunch
-Leaving directory `./src'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15
-checking for references to /build in /nix/store/z8cz9icvfmmvjahnbd0kwsij93ag7nrn-descncrunch-2017-11-15...
-error: build of '/nix/store/5b08djk8b9is89l5pl6wiavdw7css3rs-trees-2018-03-19.drv', '/nix/store/nx5pwhywrfwk0ljz2cw2fmba4gd0wkj6-cube-2017-07-05.drv', '/nix/store/p095wgv9nw4ahgj92pgb3xxn7ydydvc2-vecspace-2018-01-12.drv', '/nix/store/qrb30m8qkyniziwjw73bn66si6als1x7-bi-2018-01-17.drv' failed
-```
+> It's too hacky as is though, better to fix this in the drivers.
+
+I agree, but making someone's machine to boot into tty instead of X would be unfortunate. I'll check all the drivers I can with this branch later this week.
+
+> I don't think we can make binaries output a warning prompting for `nixGL`
+
+We can't. But we can make `nix-env` to print a warning when installing and updating packages and we can make a version of `buildEnv` that wraps all binaries.
+
+A simple idea how that can be done without patching `nix`: just `trace` warnings in stdenv's `mkDerivation` when evaluating without `config.binariesWillRunInNixOSLikeEnvironment` (or `config.IKnowIShouldUseTheWrapper`, or whatever) option (and set that option in NixOS by default). (And I wanted to implement such warnings for https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-370241125 anyway).
+
+> order of preference
+
+If things never work without you doing the proper thing (the wrapper) then (if you didn't already see the warning described above) you would simply look up the "no libGL" error message and find #9415/the documentation. Meanwhile, with the FHS hacks in place errors are going to be wildly different depending on the user's config/installed libraries.
+
+@dezgeg
+
+> ... Nixpkgs x.y app loading a NixOS (x+1).z OpenGL driver. Or a proprietary game depending on a vendored dynamically linked libstdc++ on a NixOS OpenGL driver, for that matter
+
+Hm, right. I guess, strictly speaking, anything installed outside of `systemPackages` can have the same problem on a given booted system. Including `nix-env -i`-installed packages from a different revision of nixpkgs.
+
+But, if `libstdc++`s (or any other library for that matter) disagrees with another version of itself we can't really do anything without libcapsule. And even with libcapsule stuff can break (think two versions libstdc++ doing their own buffering on the same file descriptor), just with a smaller probability.
+
+@abbradar, @descriptor
+
+Personally, I would be ok with leaving the hacks in (I don't run nix things on non-NixOS, nor do I run any unfree software except for the drivers), but it still seems wise to me to push as much of responsibility for consistency into nixpkgs and make all inconsistent use cases to fail with a deterministic error message when possible.
+
+I would even go as far as to replace the `driverLink` thing with a env variable NixOS would set by default. This way NixOS would use the same code path as non-NixOS with `nixGL`-style wrapper and non-NixOS problems like #9415 would simply be impossible. This also would alleviate
+
+> Nixpkgs x.y app loading a NixOS (x+1).z OpenGL driver
+
+somewhat by allowing you to use different `nixGL`-style wrappers for NixOS itself.
