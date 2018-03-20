@@ -1,33 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idrisPackages: add packages
-Date: Tue, 20 Mar 2018 00:03:59 +0000
-Message-ID: <37358.c374426891@nixpkgs.nixlore.dev>
-In-Reply-To: <37358@nixpkgs.nixlore.dev>
-References: <37358@nixpkgs.nixlore.dev>
+Subject: Re: psc-package fails to install on unstable
+Date: Tue, 20 Mar 2018 00:06:36 +0000
+Message-ID: <37374.c374427405@nixpkgs.nixlore.dev>
+In-Reply-To: <37374@nixpkgs.nixlore.dev>
+References: <37374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37358#issuecomment-374426891
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37374#issuecomment-374427405
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37358&attempt_id=b3fdc784-f618-4530-b22c-d93489cf3af7)
-
-Attempted: idrisPackages.array, idrisPackages.bi, idrisPackages.bifunctors, idrisPackages.bytes, idrisPackages.canvas, idrisPackages.categories, idrisPackages.coda, idrisPackages.config, idrisPackages.comonad, idrisPackages.composition, idrisPackages.containers, idrisPackages.cube, idrisPackages.curses, idrisPackages.data, idrisPackages.derive, idrisPackages.descncrunch, idrisPackages.dict, idrisPackages.electron, idrisPackages.eternal, idrisPackages.farrp, idrisPackages.free, idrisPackages.fsm, idrisPackages.glfw, idrisPackages.graphviz, idrisPackages.hamt, idrisPackages.heyting-algebra, idrisPackages.hezarfen, idrisPackages.http, idrisPackages.http4idris, idrisPackages.iaia, idrisPackages.idrishighlighter, idrisPackages.idrisscript, idrisPackages.ipkgparser, idrisPackages.jheiling-extras, idrisPackages.jheiling-js, idrisPackages.js, idrisPackages.lens, idrisPackages.lightyear, idrisPackages.logic, idrisPackages.mhd, idrisPackages.pacman, idrisPackages.patricia, idrisPackages.permutations, idrisPackages.pfds, idrisPackages.pipes, idrisPackages.posix, idrisPackages.rationals, idrisPackages.recursion_schemes, idrisPackages.refined, idrisPackages.sdl, idrisPackages.sdl2, idrisPackages.semidirect, idrisPackages.setoids, idrisPackages.smproc, idrisPackages.snippets, idrisPackages.software_foundations, idrisPackages.specdris, idrisPackages.tap, idrisPackages.test, idrisPackages.tlhydra, idrisPackages.tomladris, idrisPackages.tp, idrisPackages.tparsec, idrisPackages.transducers, idrisPackages.trees, idrisPackages.union_type, idrisPackages.vecspace, idrisPackages.wl-pprint, idrisPackages.wyvern, idrisPackages.yaml, idrisPackages.yampa
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: idrisPackages.console, idrisPackages.dom, idrisPackages.html, idrisPackages.hrtime, idrisPackages.mapping, idrisPackages.protobuf, idrisPackages.webgl, idrisPackages.xhr
-
-Partial log (click to expand)
-```
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-/nix/store/fzppldsjga5hn4fq1dnzkvc6x65kl1x9-SDL_gfx-2.0.25/lib/libSDL_gfx.15.dylib: fixing dylib
-cannot build derivation '/nix/store/jvaw0pmps42qilyghlv3cb6sbf6r738p-sdl-2017-03-24.drv': 4 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/02kl66vklbgr32p2zbgfiy4swzhpa77c-pfds-2017-09-25.drv', '/nix/store/0cyhilia44fir0jpy8cacir6vpn0x6fc-rationals-2017-04-29.drv', '/nix/store/1m5ibwm6f8paaiip3ikavkqqqv68rzaf-graphviz-2017-01-16.drv', '/nix/store/1vnry5lsw65xhqkdgzx6zmjj69g8k7xv-setoids-2017-03-13.drv', '/nix/store/1yqkk3fzbdal6p6rc0ilh6m7zccic4fp-farrp-2018-02-13.drv', '/nix/store/2q25h714w80my55gan0fhj296vq26cy8-tap-2017-04-08.drv', '/nix/store/3b3nid6sffidspnvdy5gyvmlr10ddi2l-refined-2017-12-28.drv', '/nix/store/41gsg2iidvyvvkbf5rnbpwsvhhsi0mjj-containers-2017-09-10.drv', '/nix/store/4c09rvr1alwqz4iz927yfnpn0d2qji40-config-2017-11-06.drv', '/nix/store/4h627ygqx1jlwpk8d8rgwpmbgpsybsvd-lens-2017-09-25.drv', '/nix/store/5pr6byjwrwv5jlghyvcs7yrif3ppgn3f-tomladris-2017-11-14.drv', '/nix/store/6jxynq1xdfv1zixj9slp6q710ngzzsp4-heyting-algebra-2017-08-18.drv', '/nix/store/7d02igvmy069jqk1vapdw1wfyy4dy3q5-yampa-2016-07-05.drv', '/nix/store/7ljvl5ml7qhcw8y86khh5v25cdh15bak-idrisscript-2017-07-01.drv', '/nix/store/8wbzzaykrjrf3wbi1r4696z0p3ka68c5-union_type-2018-01-30.drv', '/nix/store/916qz91wgi9mmc920l2j923810ksxhz4-wyvern-2017-06-26.drv', '/nix/store/9xrbblnb0n12fys63ykhlvm3z4rjmqgb-wl-pprint-2017-03-13.drv', '/nix/store/bib64ahyr6p86mllr14rrn0shk9s3dgx-snippets-2018-03-17.drv', '/nix/store/c2kiy9lvi3yr3x7adqf1s8ki233lyy0r-glfw-2016-12-05.drv', '/nix/store/c3d3hcc6sp53m3lkm7kvvisxf7v41f7b-comonad-2018-02-26.drv', '/nix/store/cjrf6x5vy53iqfk4n19r4y1my12f1r3b-smproc-2018-02-08.drv', '/nix/store/d697gmk5b8hcy22qjwyrsa7022hvdg8p-specdris-2018-01-23.drv', '/nix/store/da918acmbsllsv67gng61w57y52hiim8-extras-2018-03-06.drv', '/nix/store/fi8prqk5pmf29q5c11dwm3x2134hmgvk-mhd-2016-04-22.drv', '/nix/store/fmafnbsa3z8rh6k093vacvx408ndmbpc-tparsec-2017-12-12.drv', '/nix/store/fr5syzwflivchaccbkd9bcyx83nll7gy-semidirect-2018-02-06.drv', '/nix/store/g9bynwh7jkas8mcmi1y477vscxk7rx1j-bi-2018-01-17.drv', '/nix/store/hip1qgdi1c0pk9av197wxrwxbpjmfsv2-canvas-2017-11-09.drv', '/nix/store/hlaiz8rd8maaim4g036k1yz8g9wklshx-transducers-2017-07-28.drv', '/nix/store/i18q4ixnbnbbm9r4194090ikmkig44s4-cube-2017-07-05.drv', '/nix/store/ipmk43jzhb1x2d9h2mz3lyhbmxjaabca-ipkgparser-2017-11-14.drv', '/nix/store/iv68p4nl3ncsgraffl3hpdnywf1mym2z-patricia-2017-10-27.drv', '/nix/store/j42idkz0nysn9n8qkh294hfi8x24wlqi-posix-2017-11-18.drv', '/nix/store/jvaw0pmps42qilyghlv3cb6sbf6r738p-sdl-2017-03-24.drv', '/nix/store/l0vcp0sdy3888hlmhfz67kwvyvdj7pn2-trees-2018-03-19.drv', '/nix/store/l3ha00mgsf3vcvraq0ipkc9hwd0b7amd-descncrunch-2017-11-15.drv', '/nix/store/l8msba4gx4sazdpzwnbrdc25m8zllqsh-curses-2017-10-12.drv', '/nix/store/m0as5rvzfhhpi0gm4r37b8ci1nq5fcgz-test-2017-03-30.drv', '/nix/store/mdxygx94sf2p09m0rynwclwx4bxix7kb-vecspace-2018-01-12.drv', '/nix/store/mjmqjqmzb8pk0l22ps72y41w9y0snaam-array-2016-10-14.drv', '/nix/store/mn4mb3llcrqyn33fbic40x4ni42yh220-hezarfen-2018-02-03.drv', '/nix/store/mn9kma0jchisnzllvarrd8s4pd09j63m-pipes-2017-12-02.drv', '/nix/store/mxw3dvb6im1fn9bljp48cvnp0zv16dzq-free-2017-07-03.drv', '/nix/store/n0d6jj6ikw2avknbc6sc2bnydzmbpa1b-http4idris-2018-01-16.drv', '/nix/store/n1i36x74ixcldykmf4pki57ha815jf1w-permutations-2018-01-19.drv', '/nix/store/nkdzzq78zrni4bllib39167fhzjhgb2a-categories-2017-03-01.drv', '/nix/store/p76a99gf19z5lfv398yzg26zmwr494kj-pacman-2017-11-10.drv', '/nix/store/p7cxr417v3phbd6hpdy9fawxfcn2rv9b-http-2018-02-25.drv', '/nix/store/pg42fjbfdc17p3i676sjvn9sbf5zfxxl-js-2018-11-27.drv', '/nix/store/pjqwfva120nrnipvdpvwr4dkxaay9bhb-derive-2018-02-15.drv', '/nix/store/ppbdd7882bmkq53rkgd5k7ak628p86w3-bytes-2018-02-10.drv', '/nix/store/q0b9sgw0nliwpdghq3qzcyfgrn0c6kwj-idris-hamt-2016-11-15.drv', '/nix/store/qh3m5ar1z00d0wk2cji07yq99s2vb754-yaml-2018-01-25.drv', '/nix/store/rkvi50lwp9l417ls8fhwzxcghpp471ca-fsm-2017-04-16.drv', '/nix/store/rvacn5l8aibbs3siamkz93p7j9x4m9k4-jheiling-js-2016-03-09.drv', '/nix/store/s52lzfk4ab2rfmv7xfydijs60kc79wsi-software_foundations-2017-11-04.drv', '/nix/store/siigc9g92949mqv4dq6dadayjlf3hs1x-electron-2016-03-07.drv', '/nix/store/sqbmly5fz7k5g3d8xi1b55lkfj90k53w-iaia-2017-11-10.drv', '/nix/store/vz623qsvx1dyq8bw69waf5zqhkkdb26r-tp-2017-08-15.drv', '/nix/store/w82xbkjpf0968k9nr3nv2cl1ixyv7c2g-dict-2016-12-26.drv', '/nix/store/wh63pw9mn61bqqf1ayqq6p0pqkcpad3c-coda-2018-01-25.drv', '/nix/store/wlbf8bbc0c1a118prhz1qwf2wi210fij-logic-2016-12-02.drv', '/nix/store/wx1jv6ay25hjzndriqakrv7wcghvs1qm-idrishighlighter-2018-02-22.drv', '/nix/store/x9cg9pc3ifnyi6nzykm7b4rv18azhw6c-recursion_schemes-2018-01-19.drv', '/nix/store/xg2a62yd8pla647w3yh3fjq2ic7z9y20-lightyear-2017-09-10.drv', '/nix/store/xilc8yqcdxijhg3xd5bfdh5qh47pv0nw-composition-2017-11-12.drv', '/nix/store/y09k44z4nh80j109af8fwwsmzj8xa99y-eternal-2018-01-25.drv', '/nix/store/yy1bvka7g4qy9jas59qmzc9i1ilmx0ba-sdl2-2018-01-19.drv', '/nix/store/yzzy903sq8fi1dv2zd1aawyfmca4dxv4-bifunctors-2017-02-07.drv', '/nix/store/z2shnd7wvl7h7hqdmjnc49zr16rpiyz2-tlhydra-2017-13-26.drv', '/nix/store/zjg9b91ppw1zbmq251x5xw3xayr8s1vw-data-2018-03-19.drv' failed
+This is an issue in [psc-package](https://github.com/purescript/psc-package/pull/79), and [fixed in its master branch](https://github.com/purescript/psc-package/commit/cda2f0521c9d070d84d1a634454cc9b0aa05247f). You can use the following workaround meanwhile:
+```nix
+(psc-package.overrideAttrs (oldAttrs: {
+  patches = [ (fetchpatch {
+    url="https://github.com/purescript/psc-package/pull/79.patch";
+    sha256="1ghlvp8bbaqfkca6j591smwbfjmn6yzib0khwbf9msfkzlcfcm9j";
+  })];
+}))
 ```
