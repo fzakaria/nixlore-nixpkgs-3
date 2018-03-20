@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paraview needs numpy for Python Calculator filter
-Date: Tue, 20 Mar 2018 09:22:11 +0000
-Message-ID: <37118.c374528231@nixpkgs.nixlore.dev>
-In-Reply-To: <37118@nixpkgs.nixlore.dev>
-References: <37118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
+Date: Tue, 20 Mar 2018 09:24:57 +0000
+Message-ID: <37316.c374529033@nixpkgs.nixlore.dev>
+In-Reply-To: <37316@nixpkgs.nixlore.dev>
+References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37118#issuecomment-374528231
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-374529033
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange. Maybe @FRidh can help.
-
-Yeah, you're right. Didn't think about the recursion. You could do something like taking `python2` as argument instead of `python`.
+The path it tries to write to is `QLibraryInfo::DataPath`. I'm trying to patch this to use $XDG_DATA_HOME instead.
