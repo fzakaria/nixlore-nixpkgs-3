@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gsmartcontrol 0.8.7 -> 1.1.3 version bump needed, current package broken.
-Date: Tue, 20 Mar 2018 13:23:59 +0000
-Message-ID: <37444.c374595682@nixpkgs.nixlore.dev>
-In-Reply-To: <37444@nixpkgs.nixlore.dev>
-References: <37444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.table: 1.9.16 -> 1.9.18
+Date: Tue, 20 Mar 2018 13:27:06 +0000
+Message-ID: <37446.c374596736@nixpkgs.nixlore.dev>
+In-Reply-To: <37446@nixpkgs.nixlore.dev>
+References: <37446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37444#issuecomment-374595682
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37446#issuecomment-374596736
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Polkit should be supported with GSmartControl 1.1.0, look at https://gsmartcontrol.sourceforge.io/home/
+No attempt on x86_64-darwin
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: ibus-engines.table
+
+No partial log is available.
