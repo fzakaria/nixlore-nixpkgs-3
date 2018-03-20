@@ -1,15 +1,19 @@
-From: "Esteth" <Esteth@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' of https://github.com/Esteth/nixpkgs into ffmpeg
-Date: Tue, 20 Mar 2018 10:51:56 +0000
-Message-ID: <37432.patch.a5f07910fc02@nixpkgs.nixlore.dev>
-In-Reply-To: <37432@nixpkgs.nixlore.dev>
-References: <37432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxel: 0.7.2 -> 0.7.3
+Date: Tue, 20 Mar 2018 10:52:23 +0000
+Message-ID: <37431.c374554291@nixpkgs.nixlore.dev>
+In-Reply-To: <37431@nixpkgs.nixlore.dev>
+References: <37431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37432/commits/a5f07910fc026512f74772a7aae976ae918270db
-X-GitHub-Login: Esteth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37431#issuecomment-374554291
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5f07910fc026512f74772a7aae976ae918270db is a merge and has no patch of its own.]
+No attempt on x86_64-darwin
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: goxel
+
+No partial log is available.
