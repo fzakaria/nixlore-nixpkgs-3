@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kdb: 3.0.2 -> 3.1.0
-Date: Tue, 20 Mar 2018 15:19:25 +0000
-Message-ID: <37456.c374637037@nixpkgs.nixlore.dev>
-In-Reply-To: <37456@nixpkgs.nixlore.dev>
-References: <37456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
+Date: Tue, 20 Mar 2018 15:22:14 +0000
+Message-ID: <37401.c374638074@nixpkgs.nixlore.dev>
+In-Reply-To: <37401@nixpkgs.nixlore.dev>
+References: <37401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37456#issuecomment-374637037
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#issuecomment-374638074
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37456&attempt_id=1c14cb56-cb1e-439d-ae10-ea470b1dd531)
+@dezgeg What I don't understand about your argument is I didn't rename any *concrete* architecture. `arm` `armv5tel` `armv6l` `armv7a` form our current (arbitrary) whitelist, just as as before. And so target triples will be parsed or not parsed just as before. Target triple wise, these are only called "arm" insofar that they start with arm. Target triple land doesn't have equivalence classes.
 
-Attempted: libsForQt5.kdb
+CPP is a better of your argument. Yes `__arm__` is defined just for 32-bit, and `__aarch64__` just for 64-bit.  *But*, `__ARM_ARCH_8` and similar is defined in both cases (when the chip in question is new enough), so clearly the open source community also think Aarch64 is ARM. The treatment of `__arm__` looks more like a necessity for backwards compatibility than something anyone would desire in a vacuum.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_postgresqldriver.so
-shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_mysqldriver.so
-shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/sqlite3/kdb_sqlite_icu.so
-shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_sqlitedriver.so
-shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/libKDb3.so.4.1.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib  /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/bin
-patching script interpreter paths in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0
-checking for references to /build in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0...
-postPatchMkspecs
-```
+We, with our monorepo, are not so constrained by backwards compatibility, and again, by not defining an `isArm` at all, we avoid directly contradicting any past precedent.
