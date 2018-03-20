@@ -1,33 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim-python: 0.2.3 -> 0.2.4
-Date: Tue, 20 Mar 2018 02:49:34 +0000
-Message-ID: <37400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.neovim: 0.2.3 -> 0.2.4
+Date: Tue, 20 Mar 2018 02:49:35 +0000
+Message-ID: <37400.patch.366c79e17f21@nixpkgs.nixlore.dev>
+In-Reply-To: <37400@nixpkgs.nixlore.dev>
+References: <37400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37400/commits/366c79e17f212e581d16a17ca67eb186fd005c61
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-required to work with latest deoplete for instance (else it prints error message)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+required to work with latest deoplete for instance
 ---
+ pkgs/development/python-modules/neovim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37400
-base-commit: 1857c35359f180274a57647f4a893a7b1a605e22
+diff --git a/pkgs/development/python-modules/neovim/default.nix b/pkgs/development/python-modules/neovim/default.nix
+index c4b2a7e9cc89..646a8e7bb112 100644
+--- a/pkgs/development/python-modules/neovim/default.nix
++++ b/pkgs/development/python-modules/neovim/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "neovim";
+-  version = "0.2.3";
++  version = "0.2.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "989d720dc7636aa4260aa7774fa79aa524f51515b262eb8d7e9ba4336f758a99";
++    sha256 = "0accfgyvihs08bwapgakx6w93p4vbrq2448n2z6gw88m2hja9jm3";
+   };
+ 
+   checkInputs = [ nose ];
