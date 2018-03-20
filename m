@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
-Date: Tue, 20 Mar 2018 23:21:12 +0000
-Message-ID: <37316.c374790504@nixpkgs.nixlore.dev>
-In-Reply-To: <37316@nixpkgs.nixlore.dev>
-References: <37316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyamlcpp: 0.6.1 -> 0.6.2
+Date: Tue, 20 Mar 2018 23:21:19 +0000
+Message-ID: <37490.c374790526@nixpkgs.nixlore.dev>
+In-Reply-To: <37490@nixpkgs.nixlore.dev>
+References: <37490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-374790504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37490#issuecomment-374790526
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37316&attempt_id=395d890c-2f8b-43ae-a987-2b5c7e694766)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37490&attempt_id=85719320-8019-4dc1-b83e-1c7338f36718)
 
-Attempted: qutebrowser
+Attempted: libyamlcpp
 
 Partial log (click to expand)
 ```
-[6786/17597] CXX obj/skia/skia/SkRadialGradient.o
-[6787/17597] CXX obj/skia/skia/SkTwoPointConicalGradient.o
-[6788/17597] CXX obj/skia/skia/SkLinearGradient.o
-[6789/17597] CXX obj/skia/skia/SkBase64.o
-[6790/17597] CXX obj/skia/skia/SkTwoPointConicalGradient_gpu.o
-building of '/nix/store/zvk6gw7arn169jxccw9sxmji9sg8ivlk-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-building of '/nix/store/55m2aczrfs7axs3s7nv8w5a0clrcyp8z-qtwebkit-5.9.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/br7waf6dvmxvy1p8h29wmava3vwy1j28-python3.6-PyQt-5.10.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1ab7wnrcwmdsrwfqpmyrfqac0naf8qik-qutebrowser-1.2.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1ab7wnrcwmdsrwfqpmyrfqac0naf8qik-qutebrowser-1.2.0.drv' failed
+/nix/store/cfm3y6c18a0ys0ndbv4g4zixay7zh331-libyaml-cpp-0.6.2
 ```
