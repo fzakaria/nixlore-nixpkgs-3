@@ -1,15 +1,19 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build nix: error: opening file '/proc/813/maps': Permission denied
-Date: Tue, 20 Mar 2018 14:58:11 +0000
-Message-ID: <37157.c374629134@nixpkgs.nixlore.dev>
-In-Reply-To: <37157@nixpkgs.nixlore.dev>
-References: <37157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: 0.9.5 -> 0.10.0
+Date: Tue, 20 Mar 2018 14:58:46 +0000
+Message-ID: <37455.c374629370@nixpkgs.nixlore.dev>
+In-Reply-To: <37455@nixpkgs.nixlore.dev>
+References: <37455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37157#issuecomment-374629134
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37455#issuecomment-374629370
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thank you, and sorry for the wrong issue report. For people interested, here is the new report : https://github.com/NixOS/nix/issues/1996
+No attempt on aarch64-linux
+
+The following builds were skipped because they don't evaluate on aarch64-linux: jsonnet
+
+No partial log is available.
