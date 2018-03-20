@@ -1,15 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spl/zfs: 0.7.6 -> 0.7.7
-Date: Tue, 20 Mar 2018 09:19:25 +0000
-Message-ID: <37424.c374527474@nixpkgs.nixlore.dev>
-In-Reply-To: <37424@nixpkgs.nixlore.dev>
-References: <37424@nixpkgs.nixlore.dev>
+Subject: Re: paraview needs numpy for Python Calculator filter
+Date: Tue, 20 Mar 2018 09:22:11 +0000
+Message-ID: <37118.c374528231@nixpkgs.nixlore.dev>
+In-Reply-To: <37118@nixpkgs.nixlore.dev>
+References: <37118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37424#issuecomment-374527474
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37118#issuecomment-374528231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that splUnstable probably requires a bump too as I am updating a patch shared by stable and unstable.
+That's strange. Maybe @FRidh can help.
+
+Yeah, you're right. Didn't think about the recursion. You could do something like taking `python2` as argument instead of `python`.
