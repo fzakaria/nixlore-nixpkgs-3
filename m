@@ -1,10 +1,12 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi: 5.6.30 -> 5.6.36
-Date: Tue, 20 Mar 2018 03:09:20 +0000
-Message-ID: <37402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi: 5.6.30 -> 5.6.36
+Date: Tue, 20 Mar 2018 03:09:21 +0000
+Message-ID: <37402.patch.9553628c229a@nixpkgs.nixlore.dev>
+In-Reply-To: <37402@nixpkgs.nixlore.dev>
+References: <37402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37402/commits/9553628c229a92f128edcb3f2b830e40d3f3c0e5
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,25 @@ Content-Transfer-Encoding: 8bit
 [Release Notes](https://community.ubnt.com/t5/UniFi-Updates-Blog/UniFi-5-6-36-LTS-Stable-has-been-released/ba-p/2277323)
 
 (cherry picked from commit 754911847e2a5ab3bebb252facd222ae4f87c3c9)
-
-###### Motivation for this change
-Follow up of https://github.com/NixOS/nixpkgs/pull/37351
-/cc @peterhoeg
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/unifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37402
-base-commit: e530ee1af5ee16bcc72cd4065c3b2b71d2093a97
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 040a2ece303f..e9d2fd07dc56 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unifi-controller-${version}";
+-  version = "5.6.30";
++  version = "5.6.36";
+ 
+   src = fetchurl {
+     url = "https://dl.ubnt.com/unifi/${version}/unifi_sysvinit_all.deb";
+-    sha256 = "083bh29i7dpn0ajc6h584vhkybiavnln3xndpb670chfrbywxyj4";
++    sha256 = "075q7vm56fdsjwh72y2cb1pirl2pxdkvqnhvd3bf1c2n64mvp6bi";
+   };
+ 
+   buildInputs = [ dpkg ];
