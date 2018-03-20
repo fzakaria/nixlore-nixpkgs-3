@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.postgrest broken
-Date: Tue, 20 Mar 2018 12:38:41 +0000
-Message-ID: <37442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdparm: 9.54 -> 9.55
+Date: Tue, 20 Mar 2018 12:42:30 +0000
+Message-ID: <37441.c374583448@nixpkgs.nixlore.dev>
+In-Reply-To: <37441@nixpkgs.nixlore.dev>
+References: <37441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37442
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37441#issuecomment-374583448
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Some dependencies did not build due to outdated test dependencies and I fixed it in 47bbd819c78, Tests of critbit are failing for some other reason, though, and even if I disable them, postgrest will not build due to outdated dependencies. Jailbreaking does not help – the version bounds seem to be there for a reason.
+No attempt on x86_64-darwin
 
-nixpkgs 47bbd819c78b6966165b5a35050191e5700e8460
+The following builds were skipped because they don't evaluate on x86_64-darwin: hdparm
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37442
+No partial log is available.
