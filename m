@@ -1,55 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] pythonPackages.altair: fix build
-Date: Tue, 20 Mar 2018 12:08:25 +0000
-Message-ID: <37439.patch.43d822178bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <37439@nixpkgs.nixlore.dev>
-References: <37439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gstreamer: 1.12.3 -> 1.13.1
+Date: Tue, 20 Mar 2018 12:09:26 +0000
+Message-ID: <37437.c374574806@nixpkgs.nixlore.dev>
+In-Reply-To: <37437@nixpkgs.nixlore.dev>
+References: <37437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/43d822178bc933bc5dce38d4ff71b50dab081758
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37437#issuecomment-374574806
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/altair/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37437&attempt_id=2c907c34-3d15-46f8-8a4c-e9ca5f37e3d5)
 
-diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-index d3cdc0f43f23..d98eba693d23 100644
---- a/pkgs/development/python-modules/altair/default.nix
-+++ b/pkgs/development/python-modules/altair/default.nix
-@@ -1,17 +1,20 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest, vega, pandas, ipython, traitlets }:
-+, pytest, glibcLocales, vega, pandas, ipython, traitlets }:
- 
- buildPythonPackage rec {
-   pname = "altair";
-   version = "1.2.1";
--  name = "${pname}-${version}";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "c1303f77f1ba4d632f2958c83c0f457b2b969860b1ac9adfb872aefa1780baa7";
-   };
- 
--  buildInputs = [ pytest ];
-+  postPatch = ''
-+    sed -i "s/vega==/vega>=/g" setup.py
-+  '';
-+
-+  checkInputs = [ pytest glibcLocales ];
- 
-   checkPhase = ''
-     export LANG=en_US.UTF-8
-@@ -19,8 +22,6 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [ vega pandas ipython traitlets ];
--  # Disabling checks, MockRequest object has no method send()
--  doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "A declarative statistical visualization library for Python.";
+Attempted: gst_all_1.gstreamer
+
+Partial log (click to expand)
+```
+make[4]: Leaving directory '/private/tmp/nix-build-gstreamer-1.13.1.drv-0/gstreamer-1.13.1/gst'
+make[3]: *** [Makefile:1728: all-recursive] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-gstreamer-1.13.1.drv-0/gstreamer-1.13.1/gst'
+make[2]: *** [Makefile:932: all] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-gstreamer-1.13.1.drv-0/gstreamer-1.13.1/gst'
+make[1]: *** [Makefile:761: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-gstreamer-1.13.1.drv-0/gstreamer-1.13.1'
+make: *** [Makefile:667: all] Error 2
+builder for '/nix/store/hrm27wxav4k05fsyg1dxmlx6pn4ixwxb-gstreamer-1.13.1.drv' failed with exit code 2
+error: build of '/nix/store/hrm27wxav4k05fsyg1dxmlx6pn4ixwxb-gstreamer-1.13.1.drv' failed
+```
