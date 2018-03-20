@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jags: 4.1.0 -> 4.3.0
-Date: Tue, 20 Mar 2018 15:02:06 +0000
-Message-ID: <37454.c374630658@nixpkgs.nixlore.dev>
-In-Reply-To: <37454@nixpkgs.nixlore.dev>
-References: <37454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: 0.9.5 -> 0.10.0
+Date: Tue, 20 Mar 2018 15:02:57 +0000
+Message-ID: <37455.c374630993@nixpkgs.nixlore.dev>
+In-Reply-To: <37455@nixpkgs.nixlore.dev>
+References: <37455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37454#issuecomment-374630658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37455#issuecomment-374630993
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37454&attempt_id=9df2a562-60e5-414c-9b3b-681a75a7fbfa)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37455&attempt_id=81c6231a-c458-410f-9b9d-75c1ead5e3ee)
 
-Attempted: jags
+Attempted: jsonnet
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/lib/JAGS/modules-4/basemod.so
-shrinking /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/lib/libjrmath.so.0.0.0
-shrinking /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/lib/libjags.so.4.0.3
-gzipping man pages under /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/lib  /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/libexec  /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/bin
-patching script interpreter paths in /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0
-/nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0/bin/jags: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0...
-/nix/store/1isri3wprsz2ix385xva7cdx8972lfms-JAGS-4.3.0
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0
+shrinking /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0/bin/jsonnet
+shrinking /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0/lib/libjsonnet.so
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0/lib  /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0/bin
+patching script interpreter paths in /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0
+checking for references to /tmp/nix-build-jsonnet-0.10.0.drv-0 in /nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0...
+/nix/store/8njsr52kapjjvir9srfyv9sr8mgb6bpp-jsonnet-0.10.0
 ```
