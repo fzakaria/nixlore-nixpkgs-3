@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtirpc: 1.0.2 -> 1.0.3
-Date: Tue, 20 Mar 2018 20:35:51 +0000
-Message-ID: <37487.c374747436@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 20:36:18 +0000
+Message-ID: <37487.c374747586@nixpkgs.nixlore.dev>
 In-Reply-To: <37487@nixpkgs.nixlore.dev>
 References: <37487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37487#issuecomment-374747436
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37487#issuecomment-374747586
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rpcbind
+No attempt on x86_64-darwin
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: rpcbind
+
+No partial log is available.
