@@ -1,15 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk+: 3.22.28 -> 3.22.29
-Date: Tue, 20 Mar 2018 07:27:16 +0000
-Message-ID: <37382.c374500577@nixpkgs.nixlore.dev>
-In-Reply-To: <37382@nixpkgs.nixlore.dev>
-References: <37382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `gcompris` educational package
+Date: Tue, 20 Mar 2018 07:28:37 +0000
+Message-ID: <37377.rc175672861@nixpkgs.nixlore.dev>
+In-Reply-To: <37377.patch.74de977fddc6@nixpkgs.nixlore.dev>
+References: <37377@nixpkgs.nixlore.dev> <37377.patch.74de977fddc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37382#issuecomment-374500577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#discussion_r175672861
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/pull/36893, though we might want to fix it sooner. Either way this should target staging.
+> diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  cmakeFlags = "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.0";
+> +
+> +  nativeBuildInputs = [ cmake makeWrapper ];
+
+Please add ninja when using cmake.
