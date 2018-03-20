@@ -1,33 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Tue, 20 Mar 2018 14:50:21 +0000
-Message-ID: <37369.c374626036@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jags: 4.1.0 -> 4.3.0
+Date: Tue, 20 Mar 2018 14:52:58 +0000
+Message-ID: <37454.c374627034@nixpkgs.nixlore.dev>
+In-Reply-To: <37454@nixpkgs.nixlore.dev>
+References: <37454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-374626036
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37454#issuecomment-374627034
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> host distribution can run any given version of a driver
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37454&attempt_id=b2a1d9a5-d941-402f-bf7c-87c628312cd6)
 
-True, but it's fairly easy to have several checkouts of nixpkgs tree.
+Attempted: jags
 
-> I only have Intel and modern Nvidia machines. You'd want to check `amdgpu-pro`, `ati_unfree` (not sure it works in NixOS) and a very old `legacy_173` nvidia driver -- the rest of NVIDIA should be covered by the generic builder (not immune of course).
-
-I can check `ati_unfree` (it works if you patch NixOS `xserver` module a bit) and, possibly, `nvidiaLegacy173`. I don't have anything that runs `amdgpu-pro`.
-
-> we can show warnings if something in `meta` exists, like `glUsed = true;` (and this `config` value is not set)
-
-Nice. Actually, we can add that warning to `libGL` itself so that it would print it only when you install an app that uses it.
-
-> Agreed but combined with warnings it could be better than just warnings -- people still know it can be problematic but sometimes it just works.
-
-Okay, I see your point.
-
-> Good idea actually --right now it'd be much more difficult to set all necessary paths for `nixGL`. Maybe I'll look into this (not in the near future though).
-
-Do you mean this patchset will also break `nixGL` (not just -style, the original thing)? That would be unfortunate too.
+Partial log (click to expand)
+```
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-JAGS-4.3.0.drv-0/JAGS-4.3.0'
+make[1]: Leaving directory '/private/tmp/nix-build-JAGS-4.3.0.drv-0/JAGS-4.3.0'
+post-installation fixup
+gzipping man pages under /nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0/share/man/
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0/lib  /nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0/libexec  /nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0/bin
+patching script interpreter paths in /nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0
+/nix/store/aw897502z5bcn6dw6rp7jca90flfrjab-JAGS-4.3.0/bin/jags: interpreter directive changed from "/bin/sh" to "/nix/store/8hdxjv3m14jgdnawi5l0mz2h59qkk2g9-bash-4.4-p19/bin/sh"
+```
