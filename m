@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Tue, 20 Mar 2018 18:46:29 +0000
-Message-ID: <37196.c374713588@nixpkgs.nixlore.dev>
-In-Reply-To: <37196@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] [WIP] mingw-w64 for haskell cross compilation with ghc.
+Date: Tue, 20 Mar 2018 18:46:46 +0000
+Message-ID: <37254.rc175882798@nixpkgs.nixlore.dev>
+In-Reply-To: <37254.patch.ca6cf4a6375d@nixpkgs.nixlore.dev>
+References: <37254@nixpkgs.nixlore.dev> <37254.patch.ca6cf4a6375d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374713588
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37254#discussion_r175882798
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=ec29f2f4-a867-4053-93dc-591e1117ea3b)
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -15,16 +15,26 @@
+> [...]
+> +
+> +, # Whetherto build terminfo.
+> +  enableTerminfo ? !targetPlatform.isWindows
+>  
+>  , version ? "8.5.20180118"
+> +, ghcRevision ? "e1d4140be4d2a1508015093b69e1ef53516e1eb6"
+> +, ghcSha256 ? "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58"
+> +, ghcFlavour ? ""
 
-Attempted: arrow-cpp, gflags, rapidjson
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0/include/arrow/python/pyarrow.h
--- Installing: /nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0/include/arrow/python/type_traits.h
--- Installing: /nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0/lib/pkgconfig/arrow-python.pc
-post-installation fixup
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0/lib
-patching script interpreter paths in /nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0
-/nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0
-/nix/store/vdjsajrwyzyijdi2a1i7hirigjaqjzbj-gflags-2.2.1
-/nix/store/dc0wid0y5k0rm9y2csx5azqq5qvdw5mf-rapidjson-1.1.0
-```
+Better to do `ghcFlavour ? if targetPlatform != hostPlatform then "perf-cros" else ""`
