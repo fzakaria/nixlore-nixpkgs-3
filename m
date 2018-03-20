@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libxshmfence: 1.2 -> 1.3
-Date: Tue, 20 Mar 2018 21:31:58 +0000
-Message-ID: <37489.c374764046@nixpkgs.nixlore.dev>
-In-Reply-To: <37489@nixpkgs.nixlore.dev>
-References: <37489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] simp_le: 0.6.1 -> 0.8.0
+Date: Tue, 20 Mar 2018 21:32:44 +0000
+Message-ID: <37493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37489#issuecomment-374764046
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37489&attempt_id=35bd832e-ef2f-449b-8afa-fc57946f57e2)
+###### Motivation for this change
 
-Attempted: xorg.libxshmfence
+according to the changelog, the release 0.6.2 of simp_le will be future-proof by not hard-coding the TOS checksum.
+To update simp_le, the latest version is required which is bumped by this PR. Additionally josepy is added which is required for simp_le and certbot.
+related: #31944
 
-Partial log (click to expand)
-```
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/njnzjdfcgaw0nv1as7k10k0laz5y91cj-libxshmfence-1.3/lib
-patching script interpreter paths in /nix/store/njnzjdfcgaw0nv1as7k10k0laz5y91cj-libxshmfence-1.3
-checking for references to /build in /nix/store/njnzjdfcgaw0nv1as7k10k0laz5y91cj-libxshmfence-1.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/j839mrgiyxszpgffip5rrx6d74ypnbf9-libxshmfence-1.3-dev
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j839mrgiyxszpgffip5rrx6d74ypnbf9-libxshmfence-1.3-dev/lib
-patching script interpreter paths in /nix/store/j839mrgiyxszpgffip5rrx6d74ypnbf9-libxshmfence-1.3-dev
-checking for references to /build in /nix/store/j839mrgiyxszpgffip5rrx6d74ypnbf9-libxshmfence-1.3-dev...
-/nix/store/njnzjdfcgaw0nv1as7k10k0laz5y91cj-libxshmfence-1.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37493
+base-commit: dae9011656bf779d1bdc3d53df5f8dc6c2bc8a42
