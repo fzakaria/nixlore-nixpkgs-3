@@ -1,31 +1,17 @@
-From: "Patrick Hilhorst" <philhorst@science.ru.nl>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fixed license
-Date: Tue, 20 Mar 2018 22:01:16 +0000
-Message-ID: <37495.patch.7162e19143a2@nixpkgs.nixlore.dev>
-In-Reply-To: <37495@nixpkgs.nixlore.dev>
-References: <37495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml: init at 0.9.4
+Date: Tue, 20 Mar 2018 22:04:12 +0000
+Message-ID: <37469.c374772887@nixpkgs.nixlore.dev>
+In-Reply-To: <37469@nixpkgs.nixlore.dev>
+References: <37469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37495/commits/7162e19143a29938d1742fc99f0467a3899d9681
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37469#issuecomment-374772887
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mdv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks!
 
-diff --git a/pkgs/development/python-modules/mdv/default.nix b/pkgs/development/python-modules/mdv/default.nix
-index 1d2273ab12a5..e0cee4298c3e 100644
---- a/pkgs/development/python-modules/mdv/default.nix
-+++ b/pkgs/development/python-modules/mdv/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   meta = with stdenv.lib; {
-     homepage = https://github.com/axiros/terminal_markdown_viewer;
-     description = "Terminal Markdown Viewer";
--    license = licenses.bsd;
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ synthetica ];
-   };
- }
+There is a test suite but it's not very Nix-friendly.  I've disabled it for the time being.  Maybe we could add separate packages for `tox` and `toml-test` and make a tester that runs it that way.
