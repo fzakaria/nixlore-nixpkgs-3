@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.1.1 -> 0.2.0
-Date: Tue, 20 Mar 2018 17:25:39 +0000
-Message-ID: <37352.c374685153@nixpkgs.nixlore.dev>
-In-Reply-To: <37352@nixpkgs.nixlore.dev>
-References: <37352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] journalbeat: 5.6.0 -> 5.6.8
+Date: Tue, 20 Mar 2018 17:29:39 +0000
+Message-ID: <37471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37352#issuecomment-374685153
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37471
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update!
+###### Motivation for this change
 
-Building this locally failed due to missing dep on libxml2, consider fixing along the lines of commit here:
+###### Things done
 
-https://github.com/dtzWill/nixpkgs/commits/andrewrk-zig-0.2.0
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Which at least fixes the build for me.
+---
 
-Unfortunately staging is, well, a staging area and often doesn't have everything prebuilt.  You're right that's unrelated to zig entirely :).
-
--------
-
-Tried this with  the tetris OpenGL example, and once I entered an appropriate nix-shell (`nix-shell -p epoxy -p glfw -p libpng`) it compiled and runs! :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37471
+base-commit: 7db841512abf6484155448504f1c2f3586db8d9a
