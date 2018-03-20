@@ -1,15 +1,24 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Tue, 20 Mar 2018 15:14:09 +0000
-Message-ID: <36893.c374635176@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
+Date: Tue, 20 Mar 2018 15:18:57 +0000
+Message-ID: <36902.rc175806633@nixpkgs.nixlore.dev>
+In-Reply-To: <36902.patch.9031300f5e05@nixpkgs.nixlore.dev>
+References: <36902@nixpkgs.nixlore.dev> <36902.patch.9031300f5e05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-374635176
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r175806633
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding `webkitgtk`. Just double checked, and epiphany does run properly, so I guess it can work as a stop gap until we find a better solution.
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation {
+>    readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql mysql.connector-c blas ]
+>      ++ (with python2Packages; [ python dateutil wxPython30 numpy ]);
+>  
+> +  # On Darwin the installer tries to symlink the help files into a system
+> +  # directory
+> +  patches = [ ./noLn.patch ];
+
+make this optional for darwin?
