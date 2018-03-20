@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] idrisPackages: add packages
-Date: Tue, 20 Mar 2018 06:32:28 +0000
-Message-ID: <37358.c374490763@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 06:32:42 +0000
+Message-ID: <37358.c374490804@nixpkgs.nixlore.dev>
 In-Reply-To: <37358@nixpkgs.nixlore.dev>
 References: <37358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37358#issuecomment-374490763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37358#issuecomment-374490804
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build idrisPackages.protobuf
+Protobuf also actually worked for me.
