@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: 2.10 -> 2.11.1
-Date: Tue, 20 Mar 2018 11:45:14 +0000
-Message-ID: <37434.c374568356@nixpkgs.nixlore.dev>
-In-Reply-To: <37434@nixpkgs.nixlore.dev>
-References: <37434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-validate: 1.12.3 -> 1.12.4
+Date: Tue, 20 Mar 2018 11:53:32 +0000
+Message-ID: <37436.c374570461@nixpkgs.nixlore.dev>
+In-Reply-To: <37436@nixpkgs.nixlore.dev>
+References: <37436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37434#issuecomment-374568356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37436#issuecomment-374570461
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37434&attempt_id=4d415c47-d944-44cf-9494-dc38b13edfe2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37436&attempt_id=6f3fba72-bbeb-4f01-ba61-1a78301fe27a)
 
-Attempted: gqrx
+Attempted: gst_all_1.gst-validate
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12/lib/python2.7/site-packages/dbus/mainloop/qt.so
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12/lib  /nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12/bin
-patching script interpreter paths in /nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12
-/nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12/bin/.pyuic4-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/ssp3s6zmkyx83kqri9wzb94f7h433ggv-python2.7-PyQt-x11-gpl-4.12...
-cannot build derivation '/nix/store/izfrg7qxphlhbkcka6sqsh48c94k2vyi-gnuradio-3.7.11.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/macz8h98vs9z9rklm5n4hwv4lls94w07-gnuradio-osmosdr-0.1.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wwbh0743w56x7mcimd7jh1rcv3xznibi-gqrx-2.11.1.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/wwbh0743w56x7mcimd7jh1rcv3xznibi-gqrx-2.11.1.drv' failed
+rmdir: failed to remove '/nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4/share': Directory not empty
+Removing /nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4/share/gtk-doc
+rmdir: failed to remove '/nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4/share': Directory not empty
+Patching '/nix/store/8pl3a6fyfmw8zl5jah58akijk109dz23-gst-validate-1.12.4-dev/lib/pkgconfig/gst-validate-1.0.pc' includedir to output /nix/store/8pl3a6fyfmw8zl5jah58akijk109dz23-gst-validate-1.12.4-dev
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4/lib  /nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4/bin
+patching script interpreter paths in /nix/store/4z8j17mi91jsnm4ysj62gxw51lf53187-gst-validate-1.12.4
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8pl3a6fyfmw8zl5jah58akijk109dz23-gst-validate-1.12.4-dev/lib
+patching script interpreter paths in /nix/store/8pl3a6fyfmw8zl5jah58akijk109dz23-gst-validate-1.12.4-dev
 ```
