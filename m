@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: only use glibcLocales when using glibc
-Date: Tue, 20 Mar 2018 19:43:02 +0000
-Message-ID: <37486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: only use glibcLocales when using glibc
+Date: Tue, 20 Mar 2018 19:43:03 +0000
+Message-ID: <37486.patch.8727284a4b21@nixpkgs.nixlore.dev>
+In-Reply-To: <37486@nixpkgs.nixlore.dev>
+References: <37486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37486/commits/8727284a4b211556f59d700c41fa40ec33a78cd2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,27 @@ Fixes eval w/musl.
 
 Possible alternative would be using glibcLocales
 when it is non-null, to avoid duplicating the logic.
-
-No reason to have an evaluation failure :).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This should not impact anything other than musl users,
-or possibly glibc users on non-Linux (??) -- which this
-should "fix" re:glibcLocales in GHC.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37486
-base-commit: ba96a902adad083b11af927fef390f59b15bd2c1
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 1a788ae642ea..0f948f42f256 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -386,7 +386,7 @@ stdenv.mkDerivation ({
+       buildInputs = systemBuildInputs;
+       nativeBuildInputs = [ ghcEnv ] ++ nativeBuildInputs;
+       LANG = "en_US.UTF-8";
+-      LOCALE_ARCHIVE = optionalString stdenv.isLinux "${glibcLocales}/lib/locale/locale-archive";
++      LOCALE_ARCHIVE = optionalString (stdenv.hostPlatform.libc == "glibc") "${glibcLocales}/lib/locale/locale-archive";
+       shellHook = ''
+         export NIX_${ghcCommandCaps}="${ghcEnv}/bin/${ghcCommand}"
+         export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
+@@ -430,5 +430,5 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postFixup != "")      { inherit postFixup; }
+ // optionalAttrs (dontStrip)            { inherit dontStrip; }
+ // optionalAttrs (hardeningDisable != []) { inherit hardeningDisable; }
+-// optionalAttrs (buildPlatform.isLinux){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
++// optionalAttrs (buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ )
