@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.43 -> 5.44
-Date: Tue, 20 Mar 2018 13:26:33 +0000
-Message-ID: <36868.merged.1521552393@nixpkgs.nixlore.dev>
-In-Reply-To: <36868@nixpkgs.nixlore.dev>
-References: <36868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] SELinux libs and tools: 2.4 -> 2.7
+Date: Tue, 20 Mar 2018 13:58:36 +0000
+Message-ID: <36978.c374607431@nixpkgs.nixlore.dev>
+In-Reply-To: <36978@nixpkgs.nixlore.dev>
+References: <36978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36868
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-374607431
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 459030941974506478d609413fc11fe06819a554.
+@grahamcofborg build selinux-python
