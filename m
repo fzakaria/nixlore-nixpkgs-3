@@ -1,24 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
-Date: Tue, 20 Mar 2018 15:22:46 +0000
-Message-ID: <36902.rc175808457@nixpkgs.nixlore.dev>
-In-Reply-To: <36902.rc175806633@nixpkgs.nixlore.dev>
-References: <36902@nixpkgs.nixlore.dev> <36902.rc175806633@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 15:26:13 +0000
+Message-ID: <36902.r105396996@nixpkgs.nixlore.dev>
+In-Reply-To: <36902@nixpkgs.nixlore.dev>
+References: <36902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r175808457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#pullrequestreview-105396996
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation {
->    readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql mysql.connector-c blas ]
->      ++ (with python2Packages; [ python dateutil wxPython30 numpy ]);
->  
-> +  # On Darwin the installer tries to symlink the help files into a system
-> +  # directory
-> +  patches = [ ./noLn.patch ];
+Changes requested.
 
-Also, two lowercase letters followed by an uppercase letter and again a lowercase letter? I'm sure that's not necessary. Maybe `no_symbolic_links.patch`?
+I'm fine with the changes in general, but I'm no Darwin user. Therefore, I suggest @mpickering finds Darwin maintainers to review and merge this.
