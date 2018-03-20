@@ -1,89 +1,73 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] pythonPackages.{reviewboard,djblets}: uninit
-Date: Tue, 20 Mar 2018 12:08:14 +0000
-Message-ID: <37439.patch.fbff08f2f213@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] pythonPackages.stem: move expression
+Date: Tue, 20 Mar 2018 12:08:15 +0000
+Message-ID: <37439.patch.061e79806e35@nixpkgs.nixlore.dev>
 In-Reply-To: <37439@nixpkgs.nixlore.dev>
 References: <37439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/fbff08f2f213c8cb09f845f8c4d8bfd40eff2699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37439/commits/061e79806e35b6477d67a9c9ba6b3ed997b4572b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Djblets is unmaintained: has not been updated since 2015, but had many releases.
-Dependency django_pipeline_1_3 is broken and should anyway be removed from pythonPackages because we want to have a consistent package set.
-Because the reviewboard package also hasn't been updated since 2015 and depends on djblets, it is removed as well.
 ---
- pkgs/top-level/python-packages.nix | 50 ------------------------------
- 1 file changed, 50 deletions(-)
+ .../python-modules/stem/default.nix            | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             | 18 +-----------------
+ 2 files changed, 19 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/stem/default.nix
 
+diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
+new file mode 100644
+index 000000000000..68ad178bd4b0
+--- /dev/null
++++ b/pkgs/development/python-modules/stem/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "stem";
++  version = "1.6.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1va9p3ij7lxg6ixfsvaql06dn11l3fgpxmss1dhlvafm7sqizznp";
++  };
++
++  meta = with lib; {
++    description = "Controller library that allows applications to interact with Tor";
++    homepage = https://stem.torproject.org/;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ phreedom ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96d3cd2f75ef..5a5012f10d11 100644
+index 5a5012f10d11..431ae02c9fdf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6885,35 +6885,6 @@ in {
+@@ -6324,23 +6324,7 @@ in {
  
-   django_pipeline = callPackage ../development/python-modules/django-pipeline { };
+   schema = callPackage ../development/python-modules/schema {};
  
--  django_pipeline_1_3 = self.django_pipeline.overrideDerivation (super: rec {
--    name = "django-pipeline-1.3.27";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-pipeline/${name}.tar.gz";
--      sha256 = "0iva3cmnh5jw54c7w83nx9nqv523hjvkbjchzd2pb6vzilxf557k";
--    };
--  });
--
--
--  djblets = if (versionOlder self.django.version "1.6.11") ||
--               (versionAtLeast self.django.version "1.9")
--            then throw "djblets only suported for Django<1.8.999,>=1.6.11"
--            else buildPythonPackage rec {
--    name = "Djblets-0.9";
+-  stem = buildPythonPackage rec {
+-    name = "stem-${version}";
+-    version = "1.6.0";
 -
 -    src = pkgs.fetchurl {
--      url = "http://downloads.reviewboard.org/releases/Djblets/0.9/${name}.tar.gz";
--      sha256 = "1rr5vjwiiw3kih4k9nawislf701l838dbk5xgizadvwp6lpbpdpl";
+-      url = "mirror://pypi/s/stem/${name}.tar.gz";
+-      sha256 = "1va9p3ij7lxg6ixfsvaql06dn11l3fgpxmss1dhlvafm7sqizznp";
 -    };
--
--    propagatedBuildInputs = with self; [
--      django feedparser django_pipeline_1_3 pillowfight pytz ];
 -
 -    meta = {
--      description = "A collection of useful extensions for Django";
--      homepage = https://github.com/djblets/djblets;
--    };
--  };
--
-   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
- 
-   djmail = callPackage ../development/python-modules/djmail { };
-@@ -14404,27 +14375,6 @@ in {
- 
-   django-multiselectfield = callPackage ../development/python-modules/django-multiselectfield { };
- 
--  reviewboard = buildPythonPackage rec {
--    name = "ReviewBoard-2.5.1.1";
--
--    src = pkgs.fetchurl {
--      url = "http://downloads.reviewboard.org/releases/ReviewBoard/2.5/${name}.tar.gz";
--      sha256 = "14m8yy2aqxnnzi822b797wc9nmkfkp2fqmq24asdnm66bxhyzjwn";
+-      description = "Controller library that allows applications to interact with Tor (https://www.torproject.org/";
+-      homepage = https://stem.torproject.org/;
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ phreedom ];
 -    };
 -
--    patchPhase = ''
--      sed -i 's/mimeparse/python-mimeparse/' setup.py
--      sed -i 's/markdown>=2.4.0,<2.4.999/markdown/' setup.py
--    '';
--
--    propagatedBuildInputs = with self;
--      [ django recaptcha_client pytz memcached dateutil_1_5 paramiko flup
--        pygments djblets django_evolution pycrypto pysvn pillow
--        psycopg2 django-haystack python_mimeparse markdown django-multiselectfield
--      ];
 -  };
--
--
-   rdflib = callPackage ../development/python-modules/rdflib { };
++  stem = callPackage ../development/python-modules/stem { };
  
-   isodate = buildPythonPackage rec {
+   svg-path = buildPythonPackage rec {
+     name = "svg.path-${version}";
