@@ -1,15 +1,19 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.16.0.4 -> 8.17.0.2
-Date: Mon, 19 Mar 2018 22:53:07 +0000
-Message-ID: <36446.c374412291@nixpkgs.nixlore.dev>
-In-Reply-To: <36446@nixpkgs.nixlore.dev>
-References: <36446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mycroft: init at 0.9.19 [WIP]
+Date: Tue, 20 Mar 2018 00:28:47 +0000
+Message-ID: <36248.c374431365@nixpkgs.nixlore.dev>
+In-Reply-To: <36248@nixpkgs.nixlore.dev>
+References: <36248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36446#issuecomment-374412291
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248#issuecomment-374431365
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svsdep: Seems fine to me so long as tested to be working.
+Thanks for trying things out. I had hoped to have it ready for 18.03 but I need to throw some time at it this weekend.
+
+> I pushed another change of the HOME variable thing in 20a7100
+
+The escaping is wrong. Should be ```''$```. Anyway, I'll fix that.
