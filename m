@@ -1,10 +1,12 @@
-From: "asppsa" <asppsa@users.noreply.github.com>
+From: "Alastair Pharo" <asppsa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emscripten: use matching binaryen version
-Date: Tue, 20 Mar 2018 09:55:29 +0000
-Message-ID: <37427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emscripten: use matching binaryen version
+Date: Tue, 20 Mar 2018 09:55:30 +0000
+Message-ID: <37427.patch.adb802080243@nixpkgs.nixlore.dev>
+In-Reply-To: <37427@nixpkgs.nixlore.dev>
+References: <37427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37427/commits/adb802080243a816ec11c3105abf827643ba0c2e
 X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,69 @@ future updates of emscripten to also update binaryen.
 Binaryen can also be installed as a stand-alone package, so there's some
 logic added to the binaryen package to allow building in both ways, and
 distinguishing between them.
-
-###### Motivation for this change
-
-The reason for this change is that the emscripten-binaryen relationship seems quite brittle -- using the wrong version of binaryen seems to make emscripten unreliable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../compilers/binaryen/default.nix            | 25 ++++++++++++++++---
+ .../compilers/emscripten/default.nix          |  3 ++-
+ 2 files changed, 23 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37427
-base-commit: b41c299efcd8aba74c58a77b00b83282039c1418
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index 2b3919160e47..2c2869f76e72 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -1,14 +1,31 @@
+-{ stdenv, cmake, fetchFromGitHub }:
++{ stdenv, cmake, fetchFromGitHub, emscriptenRev ? null }:
++
++let
++  defaultVersion = "44";
++
++  # Map from git revs to SHA256 hashes
++  sha256s = {
++    "version_44" = "0zsqppc05fm62807w6vyccxkk2y2gar7kxbxxixq8zz3xsp6w84p";
++    "1.37.36" = "1wgzfzjjzkiaz0rf2lnwrcvlcsjvjhyvbyh58jxhqq43vi34zyjc";
++  };
++in
+ 
+ stdenv.mkDerivation rec {
+-  version = "44";
+-  rev = "version_${version}";
++  version = if emscriptenRev == null
++            then defaultVersion
++            else "emscripten-${emscriptenRev}";
++  rev = if emscriptenRev == null
++        then "version_${version}"
++        else emscriptenRev;
+   name = "binaryen-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "WebAssembly";
+     repo = "binaryen";
+-    sha256 = "0zsqppc05fm62807w6vyccxkk2y2gar7kxbxxixq8zz3xsp6w84p";
++    sha256 =
++      if builtins.hasAttr rev sha256s
++      then builtins.getAttr rev sha256s
++      else null;
+     inherit rev;
+   };
+ 
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index ac972c99a959..8e268aa7eb74 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -5,6 +5,7 @@
+ let
+   rev = emscriptenVersion;
+   appdir = "share/emscripten";
++  binaryenVersioned = binaryen.override { emscriptenRev = rev; };
+ in
+ 
+ stdenv.mkDerivation {
+@@ -44,7 +45,7 @@ stdenv.mkDerivation {
+     echo "SPIDERMONKEY_ENGINE = []" >> $out/${appdir}/config
+   ''
+   + stdenv.lib.optionalString enableWasm ''
+-    echo "BINARYEN_ROOT = '${binaryen}'" >> $out/share/emscripten/config
++    echo "BINARYEN_ROOT = '${binaryenVersioned}'" >> $out/share/emscripten/config
+   ''
+   +
+   ''
