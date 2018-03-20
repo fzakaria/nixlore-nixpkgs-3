@@ -1,15 +1,31 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spl/zfs: 0.7.6 -> 0.7.7
-Date: Tue, 20 Mar 2018 10:15:25 +0000
-Message-ID: <37424.c374543953@nixpkgs.nixlore.dev>
-In-Reply-To: <37424@nixpkgs.nixlore.dev>
-References: <37424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-authenticator: 1.03 -> 1.05
+Date: Tue, 20 Mar 2018 10:25:46 +0000
+Message-ID: <37429.c374546966@nixpkgs.nixlore.dev>
+In-Reply-To: <37429@nixpkgs.nixlore.dev>
+References: <37429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37424#issuecomment-374543953
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37429#issuecomment-374546966
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping unstable isn't enough as there is also the legacyCrypto branch which can't be bumped. Instead of forking the const.patch into two, I decided to drop it, as it's a fix for a grsecurity enabled kernel that's older than 3.8.0 (merged around 15.09). I would safely <3.8.0+grsecurity is an unsupported configuration in 18.09.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37429&attempt_id=a6386cf0-e959-49d5-8f2f-76e819050ffc)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: google-authenticator
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
