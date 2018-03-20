@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 3.3.3 -> 4.0.0
-Date: Tue, 20 Mar 2018 16:44:58 +0000
-Message-ID: <37461.c374670269@nixpkgs.nixlore.dev>
-In-Reply-To: <37461@nixpkgs.nixlore.dev>
-References: <37461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workcraft: init at 3.1.9
+Date: Tue, 20 Mar 2018 16:46:24 +0000
+Message-ID: <37465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37461#issuecomment-374670269
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37465
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37461&attempt_id=3e617439-6ae2-45e2-9bf1-201720a7e95f)
+###### Motivation for this change
+Provide Workcraft Application
 
-Attempted: krita
+###### Things done
 
-Partial log (click to expand)
-```
-make[3]: *** [Makefile:751: test-suite.log] Error 1
-make[3]: Leaving directory '/build/gsl-2.4/linalg'
-make[2]: *** [Makefile:859: check-TESTS] Error 2
-make[2]: Leaving directory '/build/gsl-2.4/linalg'
-make[1]: *** [Makefile:930: check-am] Error 2
-make[1]: Leaving directory '/build/gsl-2.4/linalg'
-make: *** [Makefile:961: check-recursive] Error 1
-builder for '/nix/store/p65sz85d0d9aikhiy7fkbk7jrqj0592i-gsl-2.4.drv' failed with exit code 2
-cannot build derivation '/nix/store/qxfdx8b94qvn0qy3nim55fhw3cxaikvg-krita-4.0.0.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/qxfdx8b94qvn0qy3nim55fhw3cxaikvg-krita-4.0.0.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37465
+base-commit: 3583cf8f4b3e7d7691d3463797f5d98d505ba811
