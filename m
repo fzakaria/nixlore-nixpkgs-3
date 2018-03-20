@@ -1,35 +1,74 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] simp_le: 0.6.1 -> 0.8.0
-Date: Tue, 20 Mar 2018 21:32:44 +0000
-Message-ID: <37493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] josepy: init at 1.0.1
+Date: Tue, 20 Mar 2018 21:32:45 +0000
+Message-ID: <37493.patch.7a0027804cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <37493@nixpkgs.nixlore.dev>
+References: <37493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493/commits/7a0027804cf04b6907a1a0cc9186649c2a24011a
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-according to the changelog, the release 0.6.2 of simp_le will be future-proof by not hard-coding the TOS checksum.
-To update simp_le, the latest version is required which is bumped by this PR. Additionally josepy is added which is required for simp_le and certbot.
-related: #31944
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/josepy/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/josepy/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37493
-base-commit: dae9011656bf779d1bdc3d53df5f8dc6c2bc8a42
+diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
+new file mode 100644
+index 000000000000..541455642ef5
+--- /dev/null
++++ b/pkgs/development/python-modules/josepy/default.nix
+@@ -0,0 +1,35 @@
++{ lib, fetchPypi, buildPythonPackage
++# buildInputs
++, six
++, setuptools
++, pyopenssl
++, cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "josepy";
++  version = "1.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1k0ahzzaq2rrjiifwbhbp7vm8z4zk0ipgiqwicil80kzlf6bhj4z";
++  };
++
++  propagatedBuildInputs = [
++    pyopenssl
++    cryptography
++    six
++    setuptools
++  ];
++
++  # too many unpackaged check requirements
++  doCheck = false;
++
++  meta = with lib; {
++    description = "JOSE protocol implementation in Python";
++    homepage = https://github.com/jezdez/josepy;
++    license = licenses.asl20;
++    maintainers = with maintainers; [  ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b513288da69c..1d3aa948877f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5219,6 +5219,8 @@ in {
+ 
+   JPype1 = callPackage ../development/python-modules/JPype1 {};
+ 
++  josepy = callPackage ../development/python-modules/josepy {};
++
+   jsbeautifier = callPackage ../development/python-modules/jsbeautifier {};
+ 
+   jug = callPackage ../development/python-modules/jug {};
