@@ -1,31 +1,46 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra: 5-0-382-0 -> 5-0-444-0
-Date: Tue, 20 Mar 2018 12:03:18 +0000
-Message-ID: <37438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra: 5-0-382-0 -> 5-0-444-0
+Date: Tue, 20 Mar 2018 12:03:19 +0000
+Message-ID: <37438.patch.d71641ec8a82@nixpkgs.nixlore.dev>
+In-Reply-To: <37438@nixpkgs.nixlore.dev>
+References: <37438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37438/commits/d71641ec8a8232e8f147f16a871164c1d9d82c91
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Old version was removed from the website and the archive.org link does not seem to work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/geogebra/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37438
-base-commit: b41c299efcd8aba74c58a77b00b83282039c1418
+diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
+index ef6b266eaaf2..b486d01a4099 100644
+--- a/pkgs/applications/science/math/geogebra/default.nix
++++ b/pkgs/applications/science/math/geogebra/default.nix
+@@ -2,20 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "geogebra-${version}";
+-  version = "5-0-382-0";
++  version = "5-0-444-0";
+ 
+   preferLocalBuild = true;
+ 
+   src = fetchurl {
+-    urls = [
+-      "http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
+-
+-      # Fallback for 5-0-382-0
+-      # To avoid breaks when latest geogebra version is
+-      # removed from `download.geogebra.org`
+-      "http://web.archive.org/web/20170818191250/http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-5-0-382-0.tar.bz2"
+-    ];
+-    sha256 = "0xqln1ssm35q8ry4a0ly8rkgw41brmrhn26l6q6r0qqrnw85cnyv";
++    urls = "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2";
++    sha256 = "1x2h40m62zbhmy42hln5gjj3fwk4b6803v3k9agpv5c6j468sq0p";
+   };
+ 
+   srcIcon = fetchurl {
