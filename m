@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: 1.8.2 -> 1.8.4
-Date: Tue, 20 Mar 2018 08:35:46 +0000
-Message-ID: <37418.c374515508@nixpkgs.nixlore.dev>
-In-Reply-To: <37418@nixpkgs.nixlore.dev>
-References: <37418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumeric: 1.12.38 -> 1.12.39; goffice: 0.10.38 -> 0.10.39
+Date: Tue, 20 Mar 2018 08:39:03 +0000
+Message-ID: <37420.c374516334@nixpkgs.nixlore.dev>
+In-Reply-To: <37420@nixpkgs.nixlore.dev>
+References: <37420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37418#issuecomment-374515508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37420#issuecomment-374516334
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37418&attempt_id=66f9a9c1-58ca-4e07-a899-52ab79d9b09f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37420&attempt_id=72e2993f-b896-4803-a0e0-aaee0ac16d3f)
 
-Attempted: electron
+Attempted: gnumeric
 
 Partial log (click to expand)
 ```
-moduleSpec configdir='' certPrefix='' keyPrefix='' secmod='' flags=noCertDB, noModDB
-Generate a DSA key pair ...
-Moving /nix/store/mmgifbk2rv7w97srr1jxnly9ivny4fsf-nss-3.35/bin to /nix/store/h1dy7973khal2an0khfsv1vz0rqj7ndi-nss-3.35-tools/bin
-rmdir: failed to remove '/nix/store/mmgifbk2rv7w97srr1jxnly9ivny4fsf-nss-3.35': Directory not empty
-Moving /nix/store/h1dy7973khal2an0khfsv1vz0rqj7ndi-nss-3.35-tools/bin/nss-config to /nix/store/s8mii9wxy2s8zbacwjj7dg6y0agkx39p-nss-3.35-dev/bin/nss-config
-rmdir: failed to remove '/nix/store/h1dy7973khal2an0khfsv1vz0rqj7ndi-nss-3.35-tools/bin': Directory not empty
-Moving /nix/store/mmgifbk2rv7w97srr1jxnly9ivny4fsf-nss-3.35/lib/libcrmf.a to /nix/store/s8mii9wxy2s8zbacwjj7dg6y0agkx39p-nss-3.35-dev/lib/libcrmf.a
-rmdir: failed to remove '/nix/store/mmgifbk2rv7w97srr1jxnly9ivny4fsf-nss-3.35/lib': Directory not empty
-cannot build derivation '/nix/store/0b1vaixlc436jk8hr1qc9r76izf7mvfx-electron-1.8.4.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/0b1vaixlc436jk8hr1qc9r76izf7mvfx-electron-1.8.4.drv' failed
+shrinking /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib/gnumeric/1.12.39/plugins/excelplugins/plugin.so
+shrinking /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib/gnumeric/1.12.39/plugins/excelplugins/xlcall32.so
+shrinking /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib/gnumeric/1.12.39/plugins/plan_perfect/plan_perfect.so
+shrinking /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib/libspreadsheet-1.12.39.so
+gzipping man pages under /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib  /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/bin 
+patching script interpreter paths in /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39
+/nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39/lib/gnumeric/1.12.39/plugins/perl-func/perl_func.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/ggb7k5x9855j10dz99467djx4rplg32b-perl-5.24.3/bin/perl"
+checking for references to /tmp/nix-build-gnumeric-1.12.39.drv-0 in /nix/store/nmjqyd3f13f7x6cld9dl7bl745anf3sh-gnumeric-1.12.39...
 ```
