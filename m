@@ -1,19 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] krita: 3.3.3 -> 4.0.0
-Date: Tue, 20 Mar 2018 16:44:46 +0000
-Message-ID: <37461.c374670208@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 16:44:58 +0000
+Message-ID: <37461.c374670269@nixpkgs.nixlore.dev>
 In-Reply-To: <37461@nixpkgs.nixlore.dev>
 References: <37461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37461#issuecomment-374670208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37461#issuecomment-374670269
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37461&attempt_id=3e617439-6ae2-45e2-9bf1-201720a7e95f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: krita
+Attempted: krita
 
-No partial log is available.
+Partial log (click to expand)
+```
+make[3]: *** [Makefile:751: test-suite.log] Error 1
+make[3]: Leaving directory '/build/gsl-2.4/linalg'
+make[2]: *** [Makefile:859: check-TESTS] Error 2
+make[2]: Leaving directory '/build/gsl-2.4/linalg'
+make[1]: *** [Makefile:930: check-am] Error 2
+make[1]: Leaving directory '/build/gsl-2.4/linalg'
+make: *** [Makefile:961: check-recursive] Error 1
+builder for '/nix/store/p65sz85d0d9aikhiy7fkbk7jrqj0592i-gsl-2.4.drv' failed with exit code 2
+cannot build derivation '/nix/store/qxfdx8b94qvn0qy3nim55fhw3cxaikvg-krita-4.0.0.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/qxfdx8b94qvn0qy3nim55fhw3cxaikvg-krita-4.0.0.drv' failed
+```
