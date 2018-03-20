@@ -1,17 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.1.1 -> 0.2.0
-Date: Tue, 20 Mar 2018 15:40:06 +0000
-Message-ID: <37352.c374645000@nixpkgs.nixlore.dev>
-In-Reply-To: <37352@nixpkgs.nixlore.dev>
-References: <37352@nixpkgs.nixlore.dev>
+Subject: Re: Bot comments are distracting
+Date: Tue, 20 Mar 2018 15:44:36 +0000
+Message-ID: <37181.c374646822@nixpkgs.nixlore.dev>
+In-Reply-To: <37181@nixpkgs.nixlore.dev>
+References: <37181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37352#issuecomment-374645000
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37181#issuecomment-374646822
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated this pull request to the recommended way of version locking.
-
-The build failure above seems to have timed out building GCC. I do not understand why that would be a unique requirement to building this package.
+I completely agree. Because we don't control the GH UI, and OfBorg is still a work-in-progress I'm inclined to closing this issue though..
