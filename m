@@ -1,62 +1,31 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: 2.0.11 -> 2.0.13
-Date: Tue, 20 Mar 2018 23:33:10 +0000
-Message-ID: <37503.patch.b0bb3a4e1422@nixpkgs.nixlore.dev>
-In-Reply-To: <37503@nixpkgs.nixlore.dev>
-References: <37503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua52Packages.luacheck: 0.20.0 -> 0.21.2
+Date: Tue, 20 Mar 2018 23:33:21 +0000
+Message-ID: <37502.c374792917@nixpkgs.nixlore.dev>
+In-Reply-To: <37502@nixpkgs.nixlore.dev>
+References: <37502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37503/commits/b0bb3a4e1422aeda0402a140d91daee46a94c085
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37502#issuecomment-374792917
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82f2c19d9812bab4e6af3969560d9125ef883630)
----
- pkgs/tools/security/browserpass/default.nix | 4 ++--
- pkgs/tools/security/browserpass/deps.nix    | 9 +++++++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37502&attempt_id=11b12f13-0d6c-42b4-a115-078e04177c5c)
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index 7230d30c7955..c6d4a78e6b4b 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -3,7 +3,7 @@
- 
- buildGoPackage rec {
-   name = "browserpass-${version}";
--  version = "2.0.7";
-+  version = "2.0.13";
- 
-   goPackagePath = "github.com/dannyvankooten/browserpass";
- 
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     repo = "browserpass";
-     owner = "dannyvankooten";
-     rev = version;
--    sha256 = "1dbp5za5qh6xmgh3w2cx5fbw13mh1szgj2y7ilmq0jh2ik09fbnd";
-+    sha256 = "0pch0jddphgaaw208ddqjhnkiy5916n0kjxfza1cpc78fa8zw82l";
-   };
- 
-   postInstall = ''
-diff --git a/pkgs/tools/security/browserpass/deps.nix b/pkgs/tools/security/browserpass/deps.nix
-index 4a86966a9fc0..8b65777f9434 100644
---- a/pkgs/tools/security/browserpass/deps.nix
-+++ b/pkgs/tools/security/browserpass/deps.nix
-@@ -18,6 +18,15 @@
-       sha256 = "1qc502an4q3wgvrd9zw6zprgm28d90d2f98bdamdf4js03jj22xn";
-     };
-   }
-+  {
-+    goPackagePath = "github.com/sahilm/fuzzy";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/sahilm/fuzzy";
-+      rev = "a154b19bb758dcdd6ede58dc11ea53c2950527b2";
-+      sha256 = "0jkw6474d5ik2fq2zznqxj4y3p42z47r7mbg856ln5wyara2sg0l";
-+    };
-+  }
-   {
-     goPackagePath = "rsc.io/qr";
-     fetch = {
+Attempted: lua52Packages.luacheck
+
+Partial log (click to expand)
+```
+
+Installed luacheck 0.21.2 into /nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2.
+Please ensure that /nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2/bin is in PATH.
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2/bin
+patching script interpreter paths in /nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2
+/nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2/bin/luacheck: interpreter directive changed from "/bin/sh" to "/nix/store/8hdxjv3m14jgdnawi5l0mz2h59qkk2g9-bash-4.4-p19/bin/sh"
+/nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2/bin/luacheck.lua: interpreter directive changed from "/usr/bin/env lua" to "/nix/store/x07asxaa1m2giq1dlwqk5a5rmvqjm0mm-lua-5.2.3/bin/lua"
+/nix/store/p5ygnvvnyyfc2adhkz7vskhka0q6ajhz-lua5.2-luacheck-0.21.2
+```
