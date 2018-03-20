@@ -1,49 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell-generic-builder: Default to window + unix platforms,
-Date: Tue, 20 Mar 2018 16:14:32 +0000
-Message-ID: <37460.patch.65e24f22e69e@nixpkgs.nixlore.dev>
-In-Reply-To: <37460@nixpkgs.nixlore.dev>
-References: <37460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve: patch for nix 2.0
+Date: Tue, 20 Mar 2018 16:17:46 +0000
+Message-ID: <37459.c374659759@nixpkgs.nixlore.dev>
+In-Reply-To: <37459@nixpkgs.nixlore.dev>
+References: <37459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37460/commits/65e24f22e69ea18b5ec638f89a87e070d4e2154a
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37459#issuecomment-374659759
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since GHC is a cross compiler, it's perfectly possible to make haskell
-binaries on platforms without GHCs. `windows ++ unix` seems good enough
-for now.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37459&attempt_id=f37ed53f-ceeb-4c00-84be-ec3e0d7221de)
 
-Also don't default `hydraPlatforms` to `platforms`. The former must be a
-list of systems (strings), but the latter is a list of systems or
-patterns.
----
- pkgs/development/haskell-modules/generic-builder.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Attempted: nix-serve
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 1a788ae642ea..3cdf2e2252b2 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -34,8 +34,8 @@ in
- , enableStaticLibraries ? true
- , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
- , homepage ? "http://hackage.haskell.org/package/${pname}"
--, platforms ? ghc.meta.platforms
--, hydraPlatforms ? platforms
-+, platforms ? with stdenv.lib.platforms; unix ++ windows # GHC can cross-compile
-+, hydraPlatforms ? null
- , hyperlinkSource ? true
- , isExecutable ? false, isLibrary ? !isExecutable
- , jailbreak ? false
-@@ -404,7 +404,7 @@ stdenv.mkDerivation ({
-          // optionalAttrs broken               { inherit broken; }
-          // optionalAttrs (description != "")  { inherit description; }
-          // optionalAttrs (maintainers != [])  { inherit maintainers; }
--         // optionalAttrs (hydraPlatforms != platforms) { inherit hydraPlatforms; }
-+         // optionalAttrs (hydraPlatforms != null) { inherit hydraPlatforms; }
-          ;
- 
- }
+Partial log (click to expand)
+```
+  INST   /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0/lib/perl5/site_perl/5.24.3/darwin-2level/Nix/Config.pm
+  INST   /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0/lib/perl5/site_perl/5.24.3/darwin-2level/Nix/Utils.pm
+  MKDIR  /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0/lib/perl5/site_perl/5.24.3/darwin-2level/auto/Nix/Store/
+  LD     /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0/lib/perl5/site_perl/5.24.3/darwin-2level/auto/Nix/Store/Store.dylib
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0/lib
+patching script interpreter paths in /nix/store/52d49fb0iy1bk8n8rz546797wc3kgks8-nix-perl-2.0
+cannot build derivation '/nix/store/h0zs7ga7rjdd01ay3ighkp33s70dsadg-nix-serve-0.2-7e09caa.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/h0zs7ga7rjdd01ay3ighkp33s70dsadg-nix-serve-0.2-7e09caa.drv' failed
+```
