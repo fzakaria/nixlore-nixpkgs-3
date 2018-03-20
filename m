@@ -1,15 +1,35 @@
-From: "joelthompson" <joelthompson@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hologram: 20170130 -> 20180319
-Date: Tue, 20 Mar 2018 02:24:03 +0000
-Message-ID: <37393.c374450540@nixpkgs.nixlore.dev>
-In-Reply-To: <37393@nixpkgs.nixlore.dev>
-References: <37393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Messed up `or` operator precedence
+Date: Tue, 20 Mar 2018 02:28:15 +0000
+Message-ID: <37399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37393#issuecomment-374450540
-X-GitHub-Login: joelthompson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37399
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have now tested the build and service on NixOS and validated it works as expected.
+###### Motivation for this change
+
+Github broke oddly on my previous PR, so I tested and merged by hand. Otherwise ofborg would have caught this.
+
+Sorry!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37399
+base-commit: 5bb50fb9f6b8c303a8a5e11656e6d2be76c45b33
