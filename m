@@ -1,67 +1,50 @@
 From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spl: 0.7.6 -> 0.7.7
-Date: Tue, 20 Mar 2018 09:17:10 +0000
-Message-ID: <37424.patch.927aaa3e5f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zfs: 0.7.6 -> 0.7.7
+Date: Tue, 20 Mar 2018 09:17:11 +0000
+Message-ID: <37424.patch.680744a36aa1@nixpkgs.nixlore.dev>
 In-Reply-To: <37424@nixpkgs.nixlore.dev>
 References: <37424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37424/commits/927aaa3e5f2bc6ac243b372cb11df279094c0337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37424/commits/680744a36aa12aaa2ddb1c05f0c481e2f2329c41
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove const.patch which takes care of kernels older than
-linux-3.8.0 when used with grsecurity, as I would argue linux-3.8.0 is
-no longer supported post-18.03. See
-https://github.com/NixOS/nixpkgs/commit/1c2aacb5d89a1da7bacbc0979d6a7754dfa2aea1#diff-e5a7dee2463f18e737832bc30d4029a3
 ---
- pkgs/os-specific/linux/spl/const.patch | 13 -------------
- pkgs/os-specific/linux/spl/default.nix |  6 +++---
- 2 files changed, 3 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/spl/const.patch
+ pkgs/os-specific/linux/zfs/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/spl/const.patch b/pkgs/os-specific/linux/spl/const.patch
-deleted file mode 100644
-index 932e8a9eb1c4..000000000000
---- a/pkgs/os-specific/linux/spl/const.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/module/spl/spl-proc.c b/module/spl/spl-proc.c
--index eb00505..6f38cef 100644
----- a/module/spl/spl-proc.c
--+++ b/module/spl/spl-proc.c
--@@ -36,7 +36,7 @@
-- #include <linux/uaccess.h>
-- #include <linux/version.h>
-- 
---#if defined(CONSTIFY_PLUGIN) && LINUX_VERSION_CODE >= KERNEL_VERSION(3,8,0)
--+#if defined(CONSTIFY_PLUGIN)
-- typedef struct ctl_table __no_const spl_ctl_table;
-- #else
-- typedef struct ctl_table spl_ctl_table;
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 57698b5ad455..9460ee46c0f0 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -20,7 +20,7 @@ let
-         inherit rev sha256;
-       };
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 868e354c7b55..4a120a20624c 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, utillinux, nukeReferences, coreutils, fetchpatch
++{ stdenv, fetchFromGitHub, autoreconfHook, utillinux, nukeReferences, coreutils, fetchpatch, perl
+ , configFile ? "all"
  
--      patches = [ ./const.patch ./install_prefix.patch ];
-+      patches = [ ./install_prefix.patch ];
+ # Userspace dependencies
+@@ -71,6 +71,9 @@ let
+           substituteInPlace "$f" --replace "/lib/udev/vdev_id" "$out/lib/udev/vdev_id"
+         done
  
-       nativeBuildInputs = [ autoreconfHook ] ++ kernel.moduleBuildDependencies;
++        # ./scripts/enum-extract.pl does not exist in older branches such as legacy crypto
++        substituteInPlace ./scripts/enum-extract.pl   --replace "/usr/bin/perl"           "${perl}/bin/perl" || true
++
+         ./autogen.sh
+       '';
  
-@@ -61,8 +61,8 @@ in
-   assert kernel != null;
- {
-     splStable = common {
--      version = "0.7.6";
--      sha256 = "1l641d89k48ngmarx9mxh8gw2zzrf7fw7n8zmslhz4h1152plddb";
-+      version = "0.7.7";
-+      sha256 = "0mq7827x4173wdbpj361gvxvk8j9r96363gka75smzsc31i2wa5x";
-     };
+@@ -142,9 +145,9 @@ in {
+     incompatibleKernelVersion = null;
  
-     splUnstable = common {
+     # this package should point to the latest release.
+-    version = "0.7.6";
++    version = "0.7.7";
+ 
+-    sha256 = "1k3a69zfdk4ia4z2l69lbz0mj26bwdanxd2wynkdpm2kl3zjj18h";
++    sha256 = "0lrzy27sh1cinkf04ki2vfjrgpgbiza2s59i2by45qdd8kmkcc5r";
+ 
+     extraPatches = [
+       (fetchpatch {
