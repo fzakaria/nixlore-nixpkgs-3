@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Sun, 18 Mar 2018 07:40:20 +0000
-Message-ID: <30429.r104788422@nixpkgs.nixlore.dev>
-In-Reply-To: <30429@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 16:29:01 +0000
+Message-ID: <30429.rc175834353@nixpkgs.nixlore.dev>
+In-Reply-To: <30429.rc175280113@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev> <30429.rc175280113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#pullrequestreview-104788422
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r175834353
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+> @@ -18,11 +26,21 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ lib.optional (qtbase != null) qtbase;
+>  
+> -  nativeBuildInputs = [ pkgconfig gnupg ];
+> +  nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo5 ]
+> +  ++ lib.optionals withPython [ python swig2 which ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.sh
+
+not anymore indeed.
