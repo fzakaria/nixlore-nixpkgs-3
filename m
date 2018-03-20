@@ -1,44 +1,34 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gsmartcontrol 0.8.7 -> 1.1.3 version bump needed, current package broken.
-Date: Tue, 20 Mar 2018 12:54:47 +0000
-Message-ID: <37444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.1.7 -> 5.1.8
+Date: Tue, 20 Mar 2018 12:57:34 +0000
+Message-ID: <37443.c374587634@nixpkgs.nixlore.dev>
+In-Reply-To: <37443@nixpkgs.nixlore.dev>
+References: <37443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37444
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37443#issuecomment-374587634
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-True issue: gsmartcontrol package needs version bump. Current version in 18.03 is from 2012 and does not support policykit/pkexec, hence failing to launch if none of the old gui "sudo" methods are installed.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37443&attempt_id=f1fd0089-cf5d-4754-92e5-c6aa12c1ba05)
 
--- -- -- --
-**Original header for the record**: "Gsmartcontrol must implement pkexec method instead, currently requires legacy packages."
+Attempted: homebank
 
-**Original issue for the record**:  
-Currently gsmartcontrol is installed with a desktop file,  that launches it with user priviledges.
-However root access for smartcontrol (smartmontools) to access hardware readouts like SMART table.
+Partial log (click to expand)
+```
+:-- --:
+--:--
+--:--:-
+-     0
 
-The desktop file in (/run/current-system/sw/share/applications/gsmartcontrol.desktop) calls the "/nix/store/0bk3hs34mwa8ss1q8w31cn2a6q5zj999-gsmartcontrol-0.8.7/bin/gsmartcontrol-root", which is a script that tries to guess the graphical "sudo" method.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
 
-However, the correct way is to invoke "pkexec" as its present by default and is current preferred way(?). Thus this application will need [policykit custom action](https://unix.stackexchange.com/questions/203136/how-do-i-run-gui-applications-as-root-by-using-pkexec)  and either gsmartcontrol-root should be modified with additional pkexec method (i think its a more flexible way), or completely replaced with pkexec method.
+ 29 1678k   29  492k    0     0   492k      0  0:00:03  0:00:01  0:00:02  340k
 
-There is third way - to add requirement for gui-based sudo as dependency.
+100 1678k  100 1678k    0     0   839k      0  0:00:02  0:00:02
+--:--:--  819k
 
-### Steps to reproduce
-$ nix-env -i gsmartcontrol
-launch gsmartcontrol from gui menu.
-
-
-## Technical details
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.27, NixOS, 18.03pre131327.0e7c9b32817 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03pre131327.0e7c9b32817, nixos17.09-17.09.3159.c665fcca9e7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37444
+/nix/store/bw0i5a1j6ns2glaznqhgna1wz25aglq8-homebank-5.1.8
+```
