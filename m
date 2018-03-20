@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.22.1 -> 0.22.2
-Date: Tue, 20 Mar 2018 09:06:14 +0000
-Message-ID: <37367.c374523749@nixpkgs.nixlore.dev>
-In-Reply-To: <37367@nixpkgs.nixlore.dev>
-References: <37367@nixpkgs.nixlore.dev>
+Subject: Re: swap not taken into account during a nixos-rebuild switch
+Date: Tue, 20 Mar 2018 09:15:36 +0000
+Message-ID: <37417.c374526345@nixpkgs.nixlore.dev>
+In-Reply-To: <37417@nixpkgs.nixlore.dev>
+References: <37417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37367#issuecomment-374523749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37417#issuecomment-374526345
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo can you test how this affect enlightenment?
+The reason for failure as I noticed was that /dev was full. Changing boot.devSize manually fixed it.
