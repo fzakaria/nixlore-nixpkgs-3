@@ -1,23 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simp_le: 0.6.1 -> 0.8.0
-Date: Tue, 20 Mar 2018 22:11:13 +0000
-Message-ID: <37493.c374774608@nixpkgs.nixlore.dev>
-In-Reply-To: <37493@nixpkgs.nixlore.dev>
-References: <37493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli: 1.14.47 -> 1.14.50
+Date: Tue, 20 Mar 2018 22:17:48 +0000
+Message-ID: <37496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493#issuecomment-374774608
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37496
+X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37493&attempt_id=dc4b19c1-46a7-41d1-9606-6c05ee5d647c)
+###### Motivation for this change
 
-Attempted: certbot, simp_le
+Fixes a broken build introduced when botocore was updated in ce34a9a3.  1.14.50 isn't the latest version but it is the version that was released with botocore 1.9.3.
 
-Partial log (click to expand)
-```
-/nix/store/mzbqw35qyn09ar2jpckvhcn75r0lficp-certbot-0.22.2
-/nix/store/vjrj643401n3b0iqs7q1cz3jkxri9m41-simp_le-client-0.8.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37496
+base-commit: 1c810f5f834e5356be5dea9ae032348dc56fe196
