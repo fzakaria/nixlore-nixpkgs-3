@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.neovim: 0.2.1 -> 0.2.4
-Date: Tue, 20 Mar 2018 04:50:06 +0000
-Message-ID: <37404.c374475071@nixpkgs.nixlore.dev>
-In-Reply-To: <37404@nixpkgs.nixlore.dev>
-References: <37404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [17.09] firefox updates (59.0 -> 59.0.1, firefox-esr: 52.7.1esr -> 52.7.2esr)
+Date: Tue, 20 Mar 2018 05:05:29 +0000
+Message-ID: <37313.merged.1521522329@nixpkgs.nixlore.dev>
+In-Reply-To: <37313@nixpkgs.nixlore.dev>
+References: <37313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37404#issuecomment-374475071
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37313
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we got the same warning :) https://github.com/NixOS/nixpkgs/pull/37400
+Merged into release-17.09 as 721839aac624460c5d0fab6eff03e31120711676.
