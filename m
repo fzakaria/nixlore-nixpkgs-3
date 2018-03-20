@@ -1,24 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Build QGIS and dependencies on darwin
-Date: Tue, 20 Mar 2018 22:19:57 +0000
-Message-ID: <36902.rc175940898@nixpkgs.nixlore.dev>
-In-Reply-To: <36902.rc175925164@nixpkgs.nixlore.dev>
-References: <36902@nixpkgs.nixlore.dev> <36902.rc175925164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.buildTools: 26.0.1 -> 26.0.2
+Date: Tue, 20 Mar 2018 22:26:50 +0000
+Message-ID: <36911.c374778483@nixpkgs.nixlore.dev>
+In-Reply-To: <36911@nixpkgs.nixlore.dev>
+References: <36911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36902#discussion_r175940898
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36911#issuecomment-374778483
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation {
->    readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql mysql.connector-c blas ]
->      ++ (with python2Packages; [ python dateutil wxPython30 numpy ]);
->  
-> +  # On Darwin the installer tries to symlink the help files into a system
-> +  # directory
-> +  patches = [] ++ lib.optional stdenv.isDarwin [ ./no_symbolic_links.patch ];
-
-I don't have any other comments.
+(Trigger build for darwin)
+@GrahamcOfBorg build androidenv.buildTools
