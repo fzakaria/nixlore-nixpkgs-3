@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Tue, 20 Mar 2018 15:28:54 +0000
-Message-ID: <37196.rc175810972@nixpkgs.nixlore.dev>
-In-Reply-To: <37196.patch.cdf612bc0d86@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev> <37196.patch.cdf612bc0d86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Emscripten 1.37.16 to 1.37.36
+Date: Tue, 20 Mar 2018 15:29:13 +0000
+Message-ID: <37291.c374640634@nixpkgs.nixlore.dev>
+In-Reply-To: <37291@nixpkgs.nixlore.dev>
+References: <37291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#discussion_r175810972
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37291#issuecomment-374640634
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv, symlinkJoin, fetchurl, boost, brotli, cmake, flatbuffers, gtest, gflags, lz4, python, pythonPackages, rapidjson, snappy, zlib, zstd }:
-
-either python or pythonPackages
+@qknight in particular https://github.com/WebGHC/nixpkgs has yet to be merged back. That may be what you are looking for.
