@@ -1,42 +1,31 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: fix paths in post{Install,Fixup}
-Date: Tue, 20 Mar 2018 15:19:16 +0000
-Message-ID: <37457.patch.943389448b37@nixpkgs.nixlore.dev>
-In-Reply-To: <37457@nixpkgs.nixlore.dev>
-References: <37457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kdb: 3.0.2 -> 3.1.0
+Date: Tue, 20 Mar 2018 15:19:25 +0000
+Message-ID: <37456.c374637037@nixpkgs.nixlore.dev>
+In-Reply-To: <37456@nixpkgs.nixlore.dev>
+References: <37456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37457/commits/943389448b372c9225c51b40e5ba466890241b73
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37456#issuecomment-374637037
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37456&attempt_id=1c14cb56-cb1e-439d-ae10-ea470b1dd531)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index ef33ec2dda16..a042480bc257 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -208,7 +208,7 @@ stdenv.mkDerivation (rec {
- 
-   postInstall = ''
-     # For grsecurity kernels
--    paxmark m $out/lib/firefox-[0-9]*/{firefox,firefox-bin,plugin-container}
-+    paxmark m $out/lib/firefox*/{firefox,firefox-bin,plugin-container}
- 
-     # Remove SDK cruft. FIXME: move to a separate output?
-     rm -rf $out/share/idl $out/include $out/lib/firefox-devel-*
-@@ -220,8 +220,8 @@ stdenv.mkDerivation (rec {
-   postFixup = ''
-     # Fix notifications. LibXUL uses dlopen for this, unfortunately; see #18712.
-     patchelf --set-rpath "${lib.getLib libnotify
--      }/lib:$(patchelf --print-rpath "$out"/lib/firefox-*/libxul.so)" \
--        "$out"/lib/firefox-*/libxul.so
-+      }/lib:$(patchelf --print-rpath "$out"/lib/firefox*/libxul.so)" \
-+        "$out"/lib/firefox*/libxul.so
-   '';
- 
-   doInstallCheck = true;
+Attempted: libsForQt5.kdb
+
+Partial log (click to expand)
+```
+shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_postgresqldriver.so
+shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_mysqldriver.so
+shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/sqlite3/kdb_sqlite_icu.so
+shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/qt-5.10/plugins/kdb3/kdb_sqlitedriver.so
+shrinking /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib/libKDb3.so.4.1.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/lib  /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0/bin
+patching script interpreter paths in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0
+checking for references to /build in /nix/store/vajrpdha31n1hcrpw5bj22rmwb5k53fq-kdb-3.1.0...
+postPatchMkspecs
+```
