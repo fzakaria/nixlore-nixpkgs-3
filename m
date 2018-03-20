@@ -1,39 +1,22 @@
-From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 5.6.30 -> 5.6.36
-Date: Tue, 20 Mar 2018 03:09:21 +0000
-Message-ID: <37402.patch.9553628c229a@nixpkgs.nixlore.dev>
-In-Reply-To: <37402@nixpkgs.nixlore.dev>
-References: <37402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
+Date: Tue, 20 Mar 2018 03:14:34 +0000
+Message-ID: <37401.rc175645470@nixpkgs.nixlore.dev>
+In-Reply-To: <37401.patch.ba52ae50488d@nixpkgs.nixlore.dev>
+References: <37401@nixpkgs.nixlore.dev> <37401.patch.ba52ae50488d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37402/commits/9553628c229a92f128edcb3f2b830e40d3f3c0e5
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#discussion_r175645470
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release Notes](https://community.ubnt.com/t5/UniFi-Updates-Blog/UniFi-5-6-36-LTS-Stable-has-been-released/ba-p/2277323)
+> diff --git a/lib/systems/for-meta.nix b/lib/systems/for-meta.nix
+> @@ -7,7 +7,7 @@ in rec {
+>    inherit (lib.systems.doubles) all mesaPlatforms;
+>    none = [];
+>  
+> -  arm     = [ patterns.isArm ];
 
-(cherry picked from commit 754911847e2a5ab3bebb252facd222ae4f87c3c9)
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 040a2ece303f..e9d2fd07dc56 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifi-controller-${version}";
--  version = "5.6.30";
-+  version = "5.6.36";
- 
-   src = fetchurl {
-     url = "https://dl.ubnt.com/unifi/${version}/unifi_sysvinit_all.deb";
--    sha256 = "083bh29i7dpn0ajc6h584vhkybiavnln3xndpb670chfrbywxyj4";
-+    sha256 = "075q7vm56fdsjwh72y2cb1pirl2pxdkvqnhvd3bf1c2n64mvp6bi";
-   };
- 
-   buildInputs = [ dpkg ];
+I'll get this next if this goes through.
