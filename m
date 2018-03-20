@@ -1,15 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Apple SDK: bump to 10.12
-Date: Tue, 20 Mar 2018 03:31:07 +0000
-Message-ID: <37403.c374461621@nixpkgs.nixlore.dev>
-In-Reply-To: <37403@nixpkgs.nixlore.dev>
-References: <37403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.neovim: 0.2.1 -> 0.2.4
+Date: Tue, 20 Mar 2018 03:54:50 +0000
+Message-ID: <37404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37403#issuecomment-374461621
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37404
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops looks like we'll need to bump apple-source-releases as well.
+###### Motivation for this change
+Recent versions of the deoplete plugin require python-neovim >= 0.2.4.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37404
+base-commit: 543210751f46a4787fd0a5ef4c3bfa9a4b789e3c
