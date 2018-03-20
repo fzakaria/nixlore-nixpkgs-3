@@ -1,60 +1,59 @@
 From: "James Kay" <james@hadean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.progressbar33: init at 2.4
-Date: Tue, 20 Mar 2018 16:41:20 +0000
-Message-ID: <37462.patch.10863b0aa35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.bitmath: init at 1.3.1.2
+Date: Tue, 20 Mar 2018 16:41:21 +0000
+Message-ID: <37462.patch.0b919d47657a@nixpkgs.nixlore.dev>
 In-Reply-To: <37462@nixpkgs.nixlore.dev>
 References: <37462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462/commits/10863b0aa35da98cb217285b4805ec2c38e59894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462/commits/0b919d47657af0f0cfe60cdd1c2a1c379242c4cd
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/progressbar33/default.nix  | 21 +++++++++++++++++++
+ .../python-modules/bitmath/default.nix        | 20 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/progressbar33/default.nix
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitmath/default.nix
 
-diff --git a/pkgs/development/python-modules/progressbar33/default.nix b/pkgs/development/python-modules/progressbar33/default.nix
+diff --git a/pkgs/development/python-modules/bitmath/default.nix b/pkgs/development/python-modules/bitmath/default.nix
 new file mode 100644
-index 000000000000..f3b94436d452
+index 000000000000..bb2e60468861
 --- /dev/null
-+++ b/pkgs/development/python-modules/progressbar33/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/bitmath/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, progressbar231, progressbar33, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "progressbar33";
-+  version = "2.4";
++  pname = "bitmath";
++  version = "1.3.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1zvf6zs5hzrc03p9nfs4p16vhilqikycvv1yk0pxn8s07fdhvzji";
++    sha256 = "1k8d1wmxqjc8cqzaixpxf45k6dl1kqhblr0g4wyjl0qa18q8wasd";
 +  };
 +
-+  # no tests implemented
-+  doCheck = false;
++  checkInputs = [ (if isPy3k then progressbar33 else progressbar231) mock ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/progressbar33;
-+    description = "Text progressbar library for python";
-+    license = licenses.lgpl3Plus;
++    description = "Module for representing and manipulating file sizes with different prefix";
++    homepage = https://github.com/tbielawa/bitmath;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ twey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6096497a6f77..2ff548d561b8 100644
+index 2ff548d561b8..062729f12b72 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11482,6 +11482,8 @@ in {
+@@ -1003,6 +1003,8 @@ in {
+   binwalk = self.binwalk_fun { };
+   binwalk-full = self.binwalk_fun { visualizationSupport = true; pyqtgraph = self.pyqtgraph; };
  
-   progressbar231 = callPackage ../development/python-modules/progressbar231 { };
- 
-+  progressbar33 = callPackage ../development/python-modules/progressbar33 { };
++  bitmath = callPackage ../development/python-modules/bitmath { };
 +
-   ldap = callPackage ../development/python-modules/ldap {
-     inherit (pkgs) openldap cyrus_sasl;
-   };
+   caldavclientlibrary-asynk = buildPythonPackage rec {
+     version = "asynkdev";
+     name = "caldavclientlibrary-asynk-${version}";
