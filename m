@@ -1,27 +1,31 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `gcompris` educational package
-Date: Tue, 20 Mar 2018 08:32:46 +0000
-Message-ID: <37377.rc175684925@nixpkgs.nixlore.dev>
-In-Reply-To: <37377.rc175672897@nixpkgs.nixlore.dev>
-References: <37377@nixpkgs.nixlore.dev> <37377.rc175672897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 3.1.2 -> 3.1.6
+Date: Tue, 20 Mar 2018 08:33:07 +0000
+Message-ID: <37419.c374514872@nixpkgs.nixlore.dev>
+In-Reply-To: <37419@nixpkgs.nixlore.dev>
+References: <37419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#discussion_r175684925
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37419#issuecomment-374514872
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  name = "gcompris-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
-> +    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
-> +  };
-> +
-> +  enableParallelBuilding = true;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37419&attempt_id=7665ec5f-625b-480d-a4f6-cc45447bc658)
 
-Explicit is better than implicit no? Do you really want me to remove it?
+Attempted: electron-cash
+
+Partial log (click to expand)
+```
+Installing collected packages: Electron-Cash
+Successfully installed Electron-Cash-3.1.6
+/tmp/nix-build-electron-cash-3.1.6.drv-0/Electron Cash-3.1.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6/lib  /nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6/bin
+patching script interpreter paths in /nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6
+checking for references to /tmp/nix-build-electron-cash-3.1.6.drv-0 in /nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6...
+wrapping `/nix/store/295wzbxx37f48rnv1cjq7nsfs5ffnpxv-electron-cash-3.1.6/bin/electron-cash'...
+```
