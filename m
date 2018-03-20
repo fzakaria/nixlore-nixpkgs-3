@@ -1,95 +1,55 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] certbot: 0.19.0 -> 0.22.2
-Date: Tue, 20 Mar 2018 21:32:46 +0000
-Message-ID: <37493.patch.e9f176a09a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] simp_le: 0.6.2 -> 0.8.0
+Date: Tue, 20 Mar 2018 21:32:47 +0000
+Message-ID: <37493.patch.e144fa07b9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <37493@nixpkgs.nixlore.dev>
 References: <37493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493/commits/e9f176a09a6a21119f6ba4a0ac7b3b0d1db330d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493/commits/e144fa07b9f635ebef591b4c029a66fedaa7b7db
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/acme/default.nix           | 20 +++++++++++++++----
- pkgs/tools/admin/certbot/default.nix          | 12 +++++------
- 2 files changed, 22 insertions(+), 10 deletions(-)
+ pkgs/tools/admin/simp_le/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
-index 71357e5bef23..ccf56c208f23 100644
---- a/pkgs/development/python-modules/acme/default.nix
-+++ b/pkgs/development/python-modules/acme/default.nix
-@@ -1,6 +1,18 @@
- { stdenv, buildPythonPackage, fetchPypi
--, certbot, nose, cryptography, pyasn1, pyopenssl, pyRFC3339
--, pytz, requests, six, werkzeug, mock, ndg-httpsclient }:
-+, certbot
-+, nose
-+, cryptography
-+, pyasn1
-+, pyopenssl
-+, pyRFC3339
-+, josepy
-+, pytz
-+, requests
-+, six
-+, werkzeug
-+, mock
-+, ndg-httpsclient
-+}:
+diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
+index ce416e7cd250..91656eb0c554 100644
+--- a/pkgs/tools/admin/simp_le/default.nix
++++ b/pkgs/tools/admin/simp_le/default.nix
+@@ -1,26 +1,26 @@
+ { stdenv, fetchFromGitHub, fetchpatch, pythonPackages }:
+-
++ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "simp_le-client";
+-  version = "0.6.1";
+-  name = "${pname}-${version}";
++  version = "0.8.0";
  
- buildPythonPackage rec {
-   inherit (certbot) src version;
-@@ -10,10 +22,10 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
--    ndg-httpsclient
-+    ndg-httpsclient josepy
-   ];
- 
--  buildInputs = [ nose ];
-+  checkInputs = [ nose ];
- 
-   postUnpack = "sourceRoot=\${sourceRoot}/acme";
- }
-diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
-index 78a38e07cc29..bf2b4ac6799d 100644
---- a/pkgs/tools/admin/certbot/default.nix
-+++ b/pkgs/tools/admin/certbot/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, python2Packages, fetchFromGitHub, dialog }:
-+{ stdenv, pythonPackages, fetchFromGitHub, dialog }:
- 
- # Latest version of certbot supports python3 and python3 version of pythondialog
- 
--python2Packages.buildPythonApplication rec {
-+pythonPackages.buildPythonApplication rec {
-   name = "certbot-${version}";
--  version = "0.19.0";
-+  version = "0.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     rev = "v${version}";
--    sha256 = "14i3q59v7j0q2pa1dri420fhil4h0vgl4vb471hp81f4y14gq6h7";
-+    sha256 = "08x80x9d71j84mwjm5wzd0x5gcw6gwyvkvadi2js39js6hfnc6jg";
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0x4fky9jizs3xi55cdy217cvm3ikpghiabysan71b07ackkdfj6k";
++    sha256 = "0nv9mm99rm8i9flgfgwvmajbsxb5rm162nfxlq3wk66bbbyr6y1i";
    };
  
--  propagatedBuildInputs = with python2Packages; [
-+  propagatedBuildInputs = with pythonPackages; [
-     ConfigArgParse
-     acme
-     configobj
-@@ -28,7 +28,7 @@ python2Packages.buildPythonApplication rec {
-     zope_component
-     zope_interface
-   ];
--  buildInputs = [ dialog ] ++ (with python2Packages; [ nose mock gnureadline ]);
-+  buildInputs = [ dialog ] ++ (with pythonPackages; [ nose mock gnureadline ]);
+   checkPhase = ''
+     $out/bin/simp_le --test
+   '';
  
-   patchPhase = ''
-     substituteInPlace certbot/notify.py --replace "/usr/sbin/sendmail" "/run/wrappers/bin/sendmail"
+-  propagatedBuildInputs = with pythonPackages; [ acme setuptools_scm ];
++  propagatedBuildInputs = with pythonPackages; [ acme setuptools_scm josepy ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/zenhack/simp_le;
+     description = "Simple Let's Encrypt client";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ gebner ];
++    maintainers = with maintainers; [ gebner makefu ];
+     platforms = platforms.all;
+   };
+ }
++
