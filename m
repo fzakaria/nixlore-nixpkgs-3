@@ -1,17 +1,19 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eventstore: 4.0.3 -> 4.1.0
-Date: Tue, 20 Mar 2018 08:56:31 +0000
-Message-ID: <37422.r105259004@nixpkgs.nixlore.dev>
+Date: Tue, 20 Mar 2018 09:01:46 +0000
+Message-ID: <37422.c374522507@nixpkgs.nixlore.dev>
 In-Reply-To: <37422@nixpkgs.nixlore.dev>
 References: <37422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37422#pullrequestreview-105259004
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37422#issuecomment-374522507
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on x86_64-darwin
 
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+The following builds were skipped because they don't evaluate on x86_64-darwin: eventstore
+
+No partial log is available.
