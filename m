@@ -1,34 +1,40 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libopenshot: 0.1.7 -> 0.1.9
-Date: Wed, 21 Mar 2018 16:42:31 +0000
-Message-ID: <37583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopenshot: 0.1.7 -> 0.1.9
+Date: Wed, 21 Mar 2018 16:42:32 +0000
+Message-ID: <37583.patch.c72cced169f9@nixpkgs.nixlore.dev>
+In-Reply-To: <37583@nixpkgs.nixlore.dev>
+References: <37583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37583/commits/c72cced169f96b0389dc7c595649d67152a28745
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The current version of `openshot-qt` fails to start due to the outdated
 dependency.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/openshot-qt/libopenshot.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37583
-base-commit: bacb2e216e353192294296f6bb5daa09d0a13bd0
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+index 02a19c935e73..f84e2e83761a 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
+@@ -8,13 +8,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libopenshot-${version}";
+-  version = "0.1.7";
++  version = "0.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "libopenshot";
+     rev = "v${version}";
+-    sha256 = "1dk40qild8d3s99p2kkm0mjvxfxrz2wns7ij1brzqmcdnaxqdhlp";
++    sha256 = "0c7q5cfnp481ysyvgzznvix7j4licq9knwrb83g3xqs4cx573xr3";
+   };
+ 
+   patchPhase = ''
