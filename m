@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] simp_le: 0.6.1 -> 0.8.0
-Date: Wed, 21 Mar 2018 09:27:11 +0000
-Message-ID: <37493.c374876839@nixpkgs.nixlore.dev>
+Date: Wed, 21 Mar 2018 09:28:17 +0000
+Message-ID: <37493.c374877140@nixpkgs.nixlore.dev>
 In-Reply-To: <37493@nixpkgs.nixlore.dev>
 References: <37493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493#issuecomment-374876839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493#issuecomment-374877140
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37493&attempt_id=275d3537-5367-488b-815b-50efe8cb4ec6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37493&attempt_id=5b0aa18a-9041-4018-8b0c-5d5d654c9afd)
 
 Attempted: certbot, simp_le
 
@@ -26,6 +26,6 @@ IMPORTANT NOTES:
    Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
    Donating to EFF:                    https://eff.org/donate-le
 
-/nix/store/ml590087glxdncjcgajnyrd8as3jj5sm-certbot-0.22.2
-/nix/store/di9lpv6750sv3f48fh2gw883g7afvbz8-simp_le-client-0.8.0
+/nix/store/mzbqw35qyn09ar2jpckvhcn75r0lficp-certbot-0.22.2
+/nix/store/92vfwxa4pkl2gk9wax431awsl3jhmplw-simp_le-client-0.8.0
 ```
