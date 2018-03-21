@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.face_recognition: init at 1.2.1
-Date: Wed, 21 Mar 2018 20:49:24 +0000
-Message-ID: <37566.c375090736@nixpkgs.nixlore.dev>
-In-Reply-To: <37566@nixpkgs.nixlore.dev>
-References: <37566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ceph: Add makeWrapper to dependencies and nativeBuildInputs
+Date: Wed, 21 Mar 2018 20:55:13 +0000
+Message-ID: <37597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37566#issuecomment-375090736
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37597
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37566&attempt_id=424f21dd-fc3c-4e70-8865-30c0d68bfe91)
+###### Motivation for this change
 
-Attempted: python2.pkgs.face_recognition, python3.pkgs.face_recognition
+The ceph-mgr daemon needs to know the location of cephs own-made python modules for some of the modules that you can enable for it.
+With wrapProgram, a wrapper is added that sets the proper pythonpath environment variable for the ceph-mgr daemon so its modules can find the ceph python modules.
 
-Partial log (click to expand)
-```
-test_raw_face_landmarks (tests.test_face_recognition.Test_face_recognition) ... ok
-test_raw_face_locations (tests.test_face_recognition.Test_face_recognition) ... ok
-test_raw_face_locations_32bit_image (tests.test_face_recognition.Test_face_recognition) ... ok
-test_raw_face_locations_batched (tests.test_face_recognition.Test_face_recognition) ... ok
+It also adds cherrypy to the python env used by the python scripts, as its needed for the dashboard module for ceph-mgr.
 
-----------------------------------------------------------------------
-Ran 22 tests in 285.080s
+###### Things done
 
-OK
-error: build of '/nix/store/9bq6i0afkjj520z8820ln4sjgllh2v66-python3.6-face_recognition-1.2.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37597
+base-commit: 38323015e2011ee2ed9af0a516b5f2c804627d5f
