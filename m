@@ -1,19 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rprospero" <rprospero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: fix build on darwin
-Date: Wed, 21 Mar 2018 13:47:22 +0000
-Message-ID: <36992.r105725703@nixpkgs.nixlore.dev>
-In-Reply-To: <36992@nixpkgs.nixlore.dev>
-References: <36992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] sasview: init at 4.1.2
+Date: Wed, 21 Mar 2018 13:50:26 +0000
+Message-ID: <36852.c374943172@nixpkgs.nixlore.dev>
+In-Reply-To: <36852@nixpkgs.nixlore.dev>
+References: <36852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36992#pullrequestreview-105725703
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852#issuecomment-374943172
+X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm now using html5lib from python-packages and merely overriding the version.  This has also allowed me to move xhtml2pdf into the python-packages.nix, instead of making it part of sasview.
 
-Otherwise looks fine
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+I've also done just a bit of cleanup as I was manually importing licenses into a couple of the packages for no good reason.
