@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xeyes: 1.1.1 -> 1.1.2
-Date: Wed, 21 Mar 2018 13:59:57 +0000
-Message-ID: <37565.c374946269@nixpkgs.nixlore.dev>
-In-Reply-To: <37565@nixpkgs.nixlore.dev>
-References: <37565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86_input_wacom: 0.35.0 -> 0.36.0
+Date: Wed, 21 Mar 2018 14:07:57 +0000
+Message-ID: <37567.c374949061@nixpkgs.nixlore.dev>
+In-Reply-To: <37567@nixpkgs.nixlore.dev>
+References: <37567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37565#issuecomment-374946269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37567#issuecomment-374949061
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37565&attempt_id=3a055d46-ebca-429f-996a-292635705b50)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37567&attempt_id=8c744717-b2c3-43a1-a98c-9953fe026779)
 
-Attempted: xorg.xeyes
+Attempted: xf86_input_wacom
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-xeyes-1.1.2.drv-0/xeyes-1.1.2'
-make[1]: Leaving directory '/private/tmp/nix-build-xeyes-1.1.2.drv-0/xeyes-1.1.2'
-propagating requisites
-post-installation fixup
-gzipping man pages under /nix/store/wmvpyv6sxh54xcg82cyj154zbjrb0wyi-xeyes-1.1.2/share/man/
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wmvpyv6sxh54xcg82cyj154zbjrb0wyi-xeyes-1.1.2/bin
-patching script interpreter paths in /nix/store/wmvpyv6sxh54xcg82cyj154zbjrb0wyi-xeyes-1.1.2
-/nix/store/wmvpyv6sxh54xcg82cyj154zbjrb0wyi-xeyes-1.1.2
+shrinking RPATHs of ELF executables and libraries in /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0
+shrinking /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/bin/isdv4-serial-inputattach
+shrinking /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/bin/xsetwacom
+shrinking /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/bin/isdv4-serial-debugger
+shrinking /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/lib/xorg/modules/input/wacom_drv.so
+gzipping man pages under /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/lib  /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0/bin
+patching script interpreter paths in /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0
+checking for references to /tmp/nix-build-xf86-input-wacom-0.36.0.drv-0 in /nix/store/ipx3qfwcd0g7wnmnqxq008fws2n8ldg4-xf86-input-wacom-0.36.0...
 ```
