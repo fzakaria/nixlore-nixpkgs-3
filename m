@@ -1,31 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86_input_wacom: 0.35.0 -> 0.36.0
-Date: Wed, 21 Mar 2018 23:39:10 +0000
-Message-ID: <37567.c375130964@nixpkgs.nixlore.dev>
-In-Reply-To: <37567@nixpkgs.nixlore.dev>
-References: <37567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] nixos: support MOTDs with dynamic update
+Date: Wed, 21 Mar 2018 23:42:28 +0000
+Message-ID: <37602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37567#issuecomment-375130964
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37602
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37567&attempt_id=256a3865-4a82-4cf1-8444-785a2ff71e15)
+**NOTE**: Current WIP, and needs real testing. This is just to get review input/make sure it doesn't get lost.
 
-Attempted: xf86_input_wacom
+Modifying `pam` causes a chain that implies a heavy rebuild for `nixos-rebuild`, so punting this to `staging`.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/vkax8jcq5j0cxpry9gfrjirrzkyy2kfs-dbus-1.10.24.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/55q0hd7iis8rcdny26jx8bvwk94ds8z9-libXmu-1.1.2.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/3m7w7wkcb7h0cqawaqfl23n51k7mmnr2-libXpm-3.5.12.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/w0nvvwksl6phcf0x2g3g72xf2kjw9hgw-libXaw-1.0.13.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/rpnz45in5lkdjp5r2glvllx9b0b203ip-llvm-5.0.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/lrqnnjzy4f73apgc37zdv0lixyvwia4h-mesa-noglu-17.3.6.drv': 33 dependencies couldn't be built
-cannot build derivation '/nix/store/fhvxi8qd64n57dz3l1livzs6vy4m12xg-epoxy-1.5.0.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/f4916ylsd1kymj6kkf347j8g9li089f9-xorg-server-1.19.6.drv': 59 dependencies couldn't be built
-cannot build derivation '/nix/store/2hq2ci9ri80vilmg8ga0nqn5r2i1dj0l-xf86-input-wacom-0.36.0.drv': 17 dependencies couldn't be built
-error: build of '/nix/store/2hq2ci9ri80vilmg8ga0nqn5r2i1dj0l-xf86-input-wacom-0.36.0.drv' failed
-```
+###### Motivation for this change
+
+I would like to start headless machines services such as Nginx that can direct logged in users to access them through their IP address or domain name.
+
+In order to do this, I need to run a script dynamically, and I would like PAM to output this as part of the MOTD upon running `login` or the user SSH'ing in -- e.g. by running `ifconfig` or `ip`. But in order to do this, I must dynamically run a script which will perform some action (for example, cat a file, run `ifconfig`, or even wait for a systemd service to start and check something).
+
+This patchset adds support to the `pam` package and `pam` NixOS module to allow the `config.users.motd` option to represent a dynamic script to be run.
+
+The original patchset is heavily based on the original patchset adding this feature, which _is not available upstream_, courtesy of the Debian/Ubuntu maintainers (I took this from the Ubuntu Launchpad package). This patchset executes a single script named `/etc/update-motd`, which outputs to `/run/motd.dynamic`, which is then read by the module after execution.
+
+This patchset is not exactly the same as the original patchset. In particular, the original one runs a set of scripts using `run-parts`. However, this is based on LSB-style ordering which doesn't easily apply here; furthermore it's expected dynamic MOTDs are 'globally managed' and ordered, but this doesn't feel right with NixOS modules (e.g. if I `import` a module, does its dynamic script run first or second?) Second, MOTDs are something best set by the *user* anyway, so it's probably best to just have a single option for the whole machine.
+
+An alternative to this is to just turn off `pam_motd` and execute the script as part of `/etc/profile` or something (which is what happens on Fedora I believe) and have it executed on every shell but this feels hackier and I'm not sure the semantics are precisely the same.
+
+Some things to note:
+
+  - [ ] This currently overloads `config.users.motd` to be either plain text *or a script*, but that doesn't feel right. Should this change to another option (`config.users.motd.script`?) with some `assert`s concerning usage?
+  - [ ] The documentation needs to be fixed.
+  - [ ] The man page patch should be changed to point to the NixOS manual, perhaps? Or a new man page. With a small blurb about the semantics of this (see `update-motd(5)` in Ubuntu)
+  - [ ] This is untested but I wanted to get it online for review.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] ~macOS~
+   - [ ] other Linux distributions (Fedora 25 with sandboxing)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37602
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
