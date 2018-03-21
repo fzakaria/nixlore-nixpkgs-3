@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkill: 1.0.4 -> 1.0.5
-Date: Wed, 21 Mar 2018 22:12:14 +0000
-Message-ID: <37579.c375113075@nixpkgs.nixlore.dev>
-In-Reply-To: <37579@nixpkgs.nixlore.dev>
-References: <37579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.face_recognition: init at 1.2.1
+Date: Wed, 21 Mar 2018 22:23:48 +0000
+Message-ID: <37566.c375115633@nixpkgs.nixlore.dev>
+In-Reply-To: <37566@nixpkgs.nixlore.dev>
+References: <37566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37579#issuecomment-375113075
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37566#issuecomment-375115633
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clearly since only one of the hashes changes, it must be the latter…
+@dotlambda on python3 it was needed to set `LC_ALL` properly, tests passing locally now %)
