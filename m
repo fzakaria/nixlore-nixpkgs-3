@@ -1,34 +1,30 @@
-From: "not-fl3" <not-fl3@users.noreply.github.com>
+From: "Fedor Logachev" <not.fl3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: fixed GLib-GIO-ERROR
-Date: Wed, 21 Mar 2018 17:16:46 +0000
-Message-ID: <37587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: fixed GLib-GIO-ERROR
+Date: Wed, 21 Mar 2018 17:16:47 +0000
+Message-ID: <37587.patch.654ebf823290@nixpkgs.nixlore.dev>
+In-Reply-To: <37587@nixpkgs.nixlore.dev>
+References: <37587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37587/commits/654ebf823290b8374b68780497e7a563d0287ceb
 X-GitHub-Login: not-fl3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes telegram-desktop crash with ```GLib-GIO-ERROR **: No GSettings schemas are installed on the system``` on choose-files dialogue.
-Fix taken here: https://github.com/NixOS/nixpkgs/pull/21700.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/telegram/tdesktop/generic.nix  | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37587
-base-commit: 7577356119115d69d91d6fd569a73acbb430a684
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+index a165e90c3bdc..f489179a0995 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+@@ -125,6 +125,7 @@ mkDerivation rec {
+     # This is necessary to run Telegram in a pure environment.
+     wrapProgram $out/bin/telegram-desktop \
+       --prefix QT_PLUGIN_PATH : "${qtbase}/${qtbase.qtPluginPrefix}" \
++      --suffix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+       --set XDG_RUNTIME_DIR "XDG-RUNTIME-DIR"
+     sed -i $out/bin/telegram-desktop \
+       -e "s,'XDG-RUNTIME-DIR',\"\''${XDG_RUNTIME_DIR:-/run/user/\$(id --user)}\","
