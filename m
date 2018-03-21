@@ -1,40 +1,31 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenshot: 0.1.7 -> 0.1.9
-Date: Wed, 21 Mar 2018 16:42:32 +0000
-Message-ID: <37583.patch.c72cced169f9@nixpkgs.nixlore.dev>
-In-Reply-To: <37583@nixpkgs.nixlore.dev>
-References: <37583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xmessage: 1.0.4 -> 1.0.5
+Date: Wed, 21 Mar 2018 16:50:14 +0000
+Message-ID: <37582.c375014168@nixpkgs.nixlore.dev>
+In-Reply-To: <37582@nixpkgs.nixlore.dev>
+References: <37582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37583/commits/c72cced169f96b0389dc7c595649d67152a28745
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37582#issuecomment-375014168
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version of `openshot-qt` fails to start due to the outdated
-dependency.
----
- pkgs/applications/video/openshot-qt/libopenshot.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37582&attempt_id=0c6dd156-fa29-42a4-8cf4-17e18eb471a0)
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
-index 02a19c935e73..f84e2e83761a 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
-@@ -8,13 +8,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "libopenshot-${version}";
--  version = "0.1.7";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "libopenshot";
-     rev = "v${version}";
--    sha256 = "1dk40qild8d3s99p2kkm0mjvxfxrz2wns7ij1brzqmcdnaxqdhlp";
-+    sha256 = "0c7q5cfnp481ysyvgzznvix7j4licq9knwrb83g3xqs4cx573xr3";
-   };
- 
-   patchPhase = ''
+Attempted: xorg.xmessage
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-xmessage-1.0.5.drv-0/xmessage-1.0.5'
+propagating requisites 
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5
+shrinking /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5/bin/xmessage
+gzipping man pages under /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5/bin
+patching script interpreter paths in /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5
+checking for references to /tmp/nix-build-xmessage-1.0.5.drv-0 in /nix/store/yijg29nk2khijn4wanxxhq84x4lyf9qd-xmessage-1.0.5...
+```
