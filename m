@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Wed, 21 Mar 2018 01:55:49 +0000
-Message-ID: <37196.c374814364@nixpkgs.nixlore.dev>
-In-Reply-To: <37196@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich2: 3.2.1 -> 3.3b1
+Date: Wed, 21 Mar 2018 01:57:24 +0000
+Message-ID: <37516.c374814542@nixpkgs.nixlore.dev>
+In-Reply-To: <37516@nixpkgs.nixlore.dev>
+References: <37516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374814364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37516#issuecomment-374814542
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=f6b35cd4-f85d-4df0-b69a-ec9042ade990)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37516&attempt_id=3b7dbda9-d085-46d9-aaa1-a6e9428f3d92)
 
-Attempted: python2Packages.pyarrow
+Attempted: mpich2
 
 Partial log (click to expand)
 ```
-Test failed: <unittest.runner.TextTestResult run=100 errors=3 failures=0>
--- Finished cmake --build for pyarrow
-Bundling includes: release/include
-('Moving built C-extension', 'release/lib.so', 'to build path', '/build/apache-arrow-0.8.0/python/pyarrow/lib.so')
-('Moving built C-extension', 'release/_parquet.so', 'to build path', '/build/apache-arrow-0.8.0/python/pyarrow/_parquet.so')
-release/plasma.so
-Cython module plasma failure permitted
-error: Test failed: <unittest.runner.TextTestResult run=100 errors=3 failures=0>
-builder for '/nix/store/zngl15nnb7399bka9xrh51mqwm352120-python2.7-pyarrow-0.8.0.drv' failed with exit code 1
-error: build of '/nix/store/zngl15nnb7399bka9xrh51mqwm352120-python2.7-pyarrow-0.8.0.drv' failed
+shrinking /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/bin/hydra_nameserver
+shrinking /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/bin/hydra_persist
+shrinking /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/lib/libmpifort.so.0.0.0
+shrinking /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/lib/libmpicxx.so.0.0.0
+shrinking /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/lib/libmpi.so.0.0.0
+gzipping man pages under /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/lib  /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1/bin
+patching script interpreter paths in /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1
+checking for references to /tmp/nix-build-mpich-3.3b1.drv-0 in /nix/store/xmp1026d9gjmisf4z5fcwiw0iis1c49w-mpich-3.3b1...
 ```
