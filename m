@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easystroke: init at 0.6.0-9-gf7c1614
-Date: Wed, 21 Mar 2018 05:52:33 +0000
-Message-ID: <37353.c374839808@nixpkgs.nixlore.dev>
-In-Reply-To: <37353@nixpkgs.nixlore.dev>
-References: <37353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniguruma: 6.6.1 -> 6.7.1
+Date: Wed, 21 Mar 2018 05:56:24 +0000
+Message-ID: <37534.c374840222@nixpkgs.nixlore.dev>
+In-Reply-To: <37534@nixpkgs.nixlore.dev>
+References: <37534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37353#issuecomment-374839808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37534#issuecomment-374840222
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37353&attempt_id=a3c8cc61-49d3-466d-9fcf-40388a6ddec8)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37534&attempt_id=341492fb-7ea5-4013-94db-dd3e00092cbc)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: easystroke
+Attempted: oniguruma
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+-- Installing: /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/share/onig/AUTHORS
+-- Installing: /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/share/onig/COPYING
+-- Installing: /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/share/onig/HISTORY
+-- Installing: /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/share/onig/README.md
+-- Installing: /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/lib/pkgconfig/oniguruma.pc
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1/lib
+patching script interpreter paths in /nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1
+/nix/store/n76zyymrhagcbsrkr937pp0yv69398g6-onig-6.7.1
 ```
