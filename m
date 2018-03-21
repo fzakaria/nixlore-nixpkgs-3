@@ -1,54 +1,302 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] nixos: support MOTDs with dynamic update
-Date: Wed, 21 Mar 2018 23:42:28 +0000
-Message-ID: <37602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: support MOTDs with dynamic update
+Date: Wed, 21 Mar 2018 23:42:29 +0000
+Message-ID: <37602.patch.d1e53fd8ebb1@nixpkgs.nixlore.dev>
+In-Reply-To: <37602@nixpkgs.nixlore.dev>
+References: <37602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37602/commits/d1e53fd8ebb177d891718dd94cdbf4648d19c372
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**NOTE**: Current WIP, and needs real testing. This is just to get review input/make sure it doesn't get lost.
-
-Modifying `pam` causes a chain that implies a heavy rebuild for `nixos-rebuild`, so punting this to `staging`.
-
-###### Motivation for this change
-
-I would like to start headless machines services such as Nginx that can direct logged in users to access them through their IP address or domain name.
-
-In order to do this, I need to run a script dynamically, and I would like PAM to output this as part of the MOTD upon running `login` or the user SSH'ing in -- e.g. by running `ifconfig` or `ip`. But in order to do this, I must dynamically run a script which will perform some action (for example, cat a file, run `ifconfig`, or even wait for a systemd service to start and check something).
-
-This patchset adds support to the `pam` package and `pam` NixOS module to allow the `config.users.motd` option to represent a dynamic script to be run.
-
-The original patchset is heavily based on the original patchset adding this feature, which _is not available upstream_, courtesy of the Debian/Ubuntu maintainers (I took this from the Ubuntu Launchpad package). This patchset executes a single script named `/etc/update-motd`, which outputs to `/run/motd.dynamic`, which is then read by the module after execution.
-
-This patchset is not exactly the same as the original patchset. In particular, the original one runs a set of scripts using `run-parts`. However, this is based on LSB-style ordering which doesn't easily apply here; furthermore it's expected dynamic MOTDs are 'globally managed' and ordered, but this doesn't feel right with NixOS modules (e.g. if I `import` a module, does its dynamic script run first or second?) Second, MOTDs are something best set by the *user* anyway, so it's probably best to just have a single option for the whole machine.
-
-An alternative to this is to just turn off `pam_motd` and execute the script as part of `/etc/profile` or something (which is what happens on Fedora I believe) and have it executed on every shell but this feels hackier and I'm not sure the semantics are precisely the same.
-
-Some things to note:
-
-  - [ ] This currently overloads `config.users.motd` to be either plain text *or a script*, but that doesn't feel right. Should this change to another option (`config.users.motd.script`?) with some `assert`s concerning usage?
-  - [ ] The documentation needs to be fixed.
-  - [ ] The man page patch should be changed to point to the NixOS manual, perhaps? Or a new man page. With a small blurb about the semantics of this (see `update-motd(5)` in Ubuntu)
-  - [ ] This is untested but I wanted to get it online for review.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] ~macOS~
-   - [ ] other Linux distributions (Fedora 25 with sandboxing)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ nixos/modules/security/pam.nix                |  24 ++-
+ pkgs/os-specific/linux/pam/default.nix        |  12 +-
+ .../linux/pam/update-motd-manpage-ref.patch   |  28 +++
+ pkgs/os-specific/linux/pam/update-motd.patch  | 159 ++++++++++++++++++
+ 4 files changed, 217 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/pam/update-motd-manpage-ref.patch
+ create mode 100644 pkgs/os-specific/linux/pam/update-motd.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37602
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index e1cad03e66e2..ea1fd9ed1e94 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -405,7 +405,19 @@ let
+          "${domain} ${type} ${item} ${toString value}\n")
+          limits);
+ 
+-  motd = pkgs.writeText "motd" config.users.motd;
++  motd = if config.users.dynamicMotd
++    then "/run/motd.dynamic" # generated by pam_motd.so
++    else (pkgs.writeText "motd" config.users.motd);
++
++  motdScript = optionals config.users.dynamicMotd
++     [ { source = pkgs.writeText "update-motd" ''
++           #!${pkgs.bash}/bin/bash
++           ${config.users.motd};
++         '';
++         target = "update-motd";
++         executable = true;
++       }
++     ];
+ 
+   makePAMService = pamService:
+     { source = pkgs.writeText "${pamService.name}.pam" pamService.text;
+@@ -500,13 +512,18 @@ in
+       '';
+     };
+ 
++    users.dynamicMotd = mkOption {
++      default = false;
++      type = types.bool;
++      description = "Enable dynamic message of the day updates.";
++    };
++
+     users.motd = mkOption {
+       default = null;
+       example = "Today is Sweetmorn, the 4th day of The Aftermath in the YOLD 3178.";
+       type = types.nullOr types.lines;
+       description = "Message of the day shown to users when they log in.";
+     };
+-
+   };
+ 
+ 
+@@ -535,7 +552,8 @@ in
+     };
+ 
+     environment.etc =
+-      mapAttrsToList (n: v: makePAMService v) config.security.pam.services;
++         mapAttrsToList (n: v: makePAMService v) config.security.pam.services
++      ++ motdScript;
+ 
+     security.pam.services =
+       { other.text =
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 5f92dfcc8390..3dc0e5d3faba 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1fyi04d5nsh8ivd0rn2y0z83ylgc0licz7kifbb6xxi2ylgfs6i4";
+   };
+ 
+-  patches = stdenv.lib.optionals (hostPlatform.libc == "musl") [
++  patches = [
++    # Taken from the Debian/Ubuntu patchsets, available at:
++    # https://bazaar.launchpad.net/~ubuntu-core-dev/pam/ubuntu/files/head:/debian/patches-applied/
++    # Revision 907
++    ./update-motd.patch
++    ./update-motd-manpage-ref.patch
++  ] ++ stdenv.lib.optionals (hostPlatform.libc == "musl") [
+     (fetchpatch {
+-      url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/fix-compat.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
+-      sha256 = "1h5yp5h2mqp1fcwiwwklyfpa69a3i03ya32pivs60fd7g5bqa7sf";
++        url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/fix-compat.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
++        sha256 = "1h5yp5h2mqp1fcwiwwklyfpa69a3i03ya32pivs60fd7g5bqa7sf";
+     })
+     (fetchpatch {
+       url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/libpam-fix-build-with-eglibc-2.16.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
+diff --git a/pkgs/os-specific/linux/pam/update-motd-manpage-ref.patch b/pkgs/os-specific/linux/pam/update-motd-manpage-ref.patch
+new file mode 100644
+index 000000000000..8bda18b3328f
+--- /dev/null
++++ b/pkgs/os-specific/linux/pam/update-motd-manpage-ref.patch
+@@ -0,0 +1,28 @@
++diff --git a/modules/pam_motd/pam_motd.8 b/modules/pam_motd/pam_motd.8
++index d63f54f..74c6023 100644
++--- a/modules/pam_motd/pam_motd.8
+++++ b/modules/pam_motd/pam_motd.8
++@@ -78,7 +78,8 @@ session  optional  pam_motd\&.so  motd=/etc/motd
++ \fBmotd\fR(5),
++ \fBpam.conf\fR(5),
++ \fBpam.d\fR(5),
++-\fBpam\fR(8)
+++\fBpam\fR(8),
+++\fBupdate-motd\fR(5)
++ .SH "AUTHOR"
++ .PP
++ pam_motd was written by Ben Collins <bcollins@debian\&.org>\&.
++diff --git a/modules/pam_motd/pam_motd.8.xml b/modules/pam_motd/pam_motd.8.xml
++index ff92154..9506e35 100644
++--- a/modules/pam_motd/pam_motd.8.xml
+++++ b/modules/pam_motd/pam_motd.8.xml
++@@ -101,6 +101,9 @@ session  optional  pam_motd.so  motd=/etc/motd
++       <citerefentry>
++ 	<refentrytitle>pam</refentrytitle><manvolnum>8</manvolnum>
++       </citerefentry>
+++      <citerefentry>
+++	<refentrytitle>update-motd</refentrytitle><manvolnum>5</manvolnum>
+++      </citerefentry>
++     </para>
++   </refsect1>
++ 
+diff --git a/pkgs/os-specific/linux/pam/update-motd.patch b/pkgs/os-specific/linux/pam/update-motd.patch
+new file mode 100644
+index 000000000000..5cae3f892192
+--- /dev/null
++++ b/pkgs/os-specific/linux/pam/update-motd.patch
+@@ -0,0 +1,159 @@
++diff --git a/modules/pam_motd/README b/modules/pam_motd/README
++index 12a8fcc..5431422 100644
++--- a/modules/pam_motd/README
+++++ b/modules/pam_motd/README
++@@ -14,6 +14,10 @@ motd=/path/filename
++ 
++     The /path/filename file is displayed as message of the day.
++ 
+++noupdate
+++
+++    Don't run the scripts in /etc/update-motd.d to refresh the motd file.
+++
++ EXAMPLES
++ 
++ The suggested usage for /etc/pam.d/login is:
++diff --git a/modules/pam_motd/pam_motd.8 b/modules/pam_motd/pam_motd.8
++index d63f54f..39f9128 100644
++--- a/modules/pam_motd/pam_motd.8
+++++ b/modules/pam_motd/pam_motd.8
++@@ -45,6 +45,13 @@ The
++ /path/filename
++ file is displayed as message of the day\&.
++ .RE
+++.PP
+++\fBnoupdate\fR
+++.RS 4
+++Don\*(Aqt run the scripts in
+++/etc/update\-motd\&.d
+++to refresh the motd file\&.
+++.RE
++ .SH "MODULE TYPES PROVIDED"
++ .PP
++ Only the
++diff --git a/modules/pam_motd/pam_motd.8.xml b/modules/pam_motd/pam_motd.8.xml
++index ff92154..93ee7d6 100644
++--- a/modules/pam_motd/pam_motd.8.xml
+++++ b/modules/pam_motd/pam_motd.8.xml
++@@ -52,6 +52,17 @@
++           </para>
++         </listitem>
++       </varlistentry>
+++      <varlistentry>
+++        <term>
+++          <option>noupdate</option>
+++        </term>
+++        <listitem>
+++          <para>
+++            Don't run the scripts in <filename>/etc/update-motd.d</filename>
+++            to refresh the motd file.
+++          </para>
+++        </listitem>
+++      </varlistentry>
++     </variablelist>
++   </refsect1>
++ 
++diff --git a/modules/pam_motd/pam_motd.c b/modules/pam_motd/pam_motd.c
++index 11c7b56..c18a8e9 100644
++--- a/modules/pam_motd/pam_motd.c
+++++ b/modules/pam_motd/pam_motd.c
++@@ -48,13 +48,39 @@ pam_sm_close_session (pam_handle_t *pamh UNUSED, int flags UNUSED,
++ 
++ static char default_motd[] = DEFAULT_MOTD;
++ 
+++static void display_file(pam_handle_t *pamh, const char *motd_path)
+++{
+++    int fd;
+++    char *mtmp = NULL;
+++    while ((fd = open(motd_path, O_RDONLY, 0)) >= 0) {
+++        struct stat st;
+++        /* fill in message buffer with contents of motd */
+++        if ((fstat(fd, &st) < 0) || !st.st_size || st.st_size > 0x10000)
+++            break;
+++        if (!(mtmp = malloc(st.st_size+1)))
+++            break;
+++        if (pam_modutil_read(fd, mtmp, st.st_size) != st.st_size)
+++            break;
+++        if (mtmp[st.st_size-1] == '\n')
+++            mtmp[st.st_size-1] = '\0';
+++        else
+++            mtmp[st.st_size] = '\0';
+++        pam_info (pamh, "%s", mtmp);
+++        break;
+++     }
+++    _pam_drop (mtmp);
+++    if (fd >= 0)
+++	close(fd);
+++}
+++
++ int pam_sm_open_session(pam_handle_t *pamh, int flags,
++ 			int argc, const char **argv)
++ {
++     int retval = PAM_IGNORE;
++-    int fd;
+++    int do_update = 1;
++     const char *motd_path = NULL;
++     char *mtmp = NULL;
+++    struct stat st;
++ 
++     if (flags & PAM_SILENT) {
++ 	return retval;
++@@ -72,6 +98,9 @@ int pam_sm_open_session(pam_handle_t *pamh, int flags,
++ 			   "motd= specification missing argument - ignored");
++ 	    }
++ 	}
+++	else if (!strcmp(*argv,"noupdate")) {
+++		do_update = 0;
+++	}
++ 	else
++ 	    pam_syslog(pamh, LOG_ERR, "unknown option: %s", *argv);
++     }
++@@ -79,34 +108,23 @@ int pam_sm_open_session(pam_handle_t *pamh, int flags,
++     if (motd_path == NULL)
++ 	motd_path = default_motd;
++ 
++-    while ((fd = open(motd_path, O_RDONLY, 0)) >= 0) {
++-	struct stat st;
++-
++-	/* fill in message buffer with contents of motd */
++-	if ((fstat(fd, &st) < 0) || !st.st_size || st.st_size > 0x10000)
++-	    break;
++-
++-	if (!(mtmp = malloc(st.st_size+1)))
++-	    break;
++-
++-	if (pam_modutil_read(fd, mtmp, st.st_size) != st.st_size)
++-	    break;
++-
++-	if (mtmp[st.st_size-1] == '\n')
++-	    mtmp[st.st_size-1] = '\0';
++-	else
++-	    mtmp[st.st_size] = '\0';
++-
++-	pam_info (pamh, "%s", mtmp);
++-	break;
+++    /* Run the update-motd dynamic motd scripts, outputting to /run/motd.dynamic.
+++       This will be displayed only when calling pam_motd with
+++       motd=/run/motd.dynamic; current /etc/pam.d/login and /etc/pam.d/sshd
+++       display both this file and /etc/motd. */
+++    if (do_update && (stat("/etc/update-motd.d", &st) == 0)
+++        && S_ISDIR(st.st_mode))
+++    {
+++	mode_t old_mask = umask(0022);
+++	if (!system("/usr/bin/env -i PATH=/run/current-system/sw/bin /etc/update-motd > /run/motd.dynamic.new"))
+++	    rename("/run/motd.dynamic.new", "/run/motd.dynamic");
+++	umask(old_mask);
++     }
++ 
++-    _pam_drop (mtmp);
++-
++-    if (fd >= 0)
++-	close(fd);
+++    /* Display the updated motd */
+++    display_file(pamh, motd_path);
++ 
++-     return retval;
+++    return retval;
++ }
++ 
++ /* end of module definition */
