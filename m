@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openisns: 0.97 -> 0.98
-Date: Wed, 21 Mar 2018 06:15:45 +0000
-Message-ID: <37535.c374842350@nixpkgs.nixlore.dev>
-In-Reply-To: <37535@nixpkgs.nixlore.dev>
-References: <37535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tortoisehg: 4.5 -> 4.5.2
+Date: Wed, 21 Mar 2018 06:24:51 +0000
+Message-ID: <37129.c374843538@nixpkgs.nixlore.dev>
+In-Reply-To: <37129@nixpkgs.nixlore.dev>
+References: <37129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37535#issuecomment-374842350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37129#issuecomment-374843538
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37535&attempt_id=a5f9d9c3-e5a0-432a-8b9b-bb00306e6970)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37129&attempt_id=30fe8a04-5ba2-4a7f-9201-5b027af6a69a)
 
-Attempted: openisns
+Attempted: tortoisehg
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/88jx6wnyqsqiqff67z5q5gqjp9ic9lgx-open-isns-0.98
-checking for references to /build in /nix/store/88jx6wnyqsqiqff67z5q5gqjp9ic9lgx-open-isns-0.98...
-moving /nix/store/88jx6wnyqsqiqff67z5q5gqjp9ic9lgx-open-isns-0.98/sbin/* to /nix/store/88jx6wnyqsqiqff67z5q5gqjp9ic9lgx-open-isns-0.98/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/s2y5k1c75wlbkqv87rjy62f79sd8lczc-open-isns-0.98-lib
-shrinking /nix/store/s2y5k1c75wlbkqv87rjy62f79sd8lczc-open-isns-0.98-lib/lib/libisns.so.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s2y5k1c75wlbkqv87rjy62f79sd8lczc-open-isns-0.98-lib/lib
-patching script interpreter paths in /nix/store/s2y5k1c75wlbkqv87rjy62f79sd8lczc-open-isns-0.98-lib
-checking for references to /build in /nix/store/s2y5k1c75wlbkqv87rjy62f79sd8lczc-open-isns-0.98-lib...
-/nix/store/88jx6wnyqsqiqff67z5q5gqjp9ic9lgx-open-isns-0.98
+make[3]: Leaving directory '/build/qt-everywhere-opensource-src-4.8.7/tools/qttracereplay'
+/build/qt-everywhere-opensource-src-4.8.7/bin/moc -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_SHARED -I../../mkspecs/linux-g++ -I. -I../../include/QtCore -I../../include/QtGui -I../../include -I. -I../../src/3rdparty/harfbuzz/src -I.moc/release-shared main.cpp -o .moc/release-shared/main.moc
+g++ -c -pipe -O2 -Wall -W -D_REENTRANT -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_SHARED -I../../mkspecs/linux-g++ -I. -I../../include/QtCore -I../../include/QtGui -I../../include -I. -I../../src/3rdparty/harfbuzz/src -I.moc/release-shared -o .obj/release-shared/main.o main.cpp
+building of '/nix/store/3zk0pp1pfk1na4qfar9vwbhg3133db1z-qt-4.8.7.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/r2sqi73969pl9310wypqfrmj6gdrhx1v-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/f3cgqb7a8lf16kag5f7611ihv7iafm1n-python2.7-PyQt-x11-gpl-4.12.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5rrzmr58qx6lrxq394q7r7738spg44xd-qscintilla-qt4-2.9.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8dfb81n9ry9g8ixqxm6zij8skwrd76if-python2.7-qscintilla-2.9.4.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/mfiibnsx458f2gg60mkf69aqb9ic97m7-tortoisehg-4.5.2.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/mfiibnsx458f2gg60mkf69aqb9ic97m7-tortoisehg-4.5.2.drv' failed
 ```
