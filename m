@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua51Packages.luaevent: 0.4.3 -> 0.4.4
-Date: Wed, 21 Mar 2018 01:25:46 +0000
-Message-ID: <37498.c374810720@nixpkgs.nixlore.dev>
-In-Reply-To: <37498@nixpkgs.nixlore.dev>
-References: <37498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua52Packages.luafilesystem: 1.6.3 -> 1.7.0.2
+Date: Wed, 21 Mar 2018 01:25:56 +0000
+Message-ID: <37500.c374810743@nixpkgs.nixlore.dev>
+In-Reply-To: <37500@nixpkgs.nixlore.dev>
+References: <37500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37498#issuecomment-374810720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37500#issuecomment-374810743
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37498&attempt_id=ad40cdc0-de0b-4797-af33-d35591d3f252)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37500&attempt_id=13e834d4-1a2d-4529-9faf-db4c880e0ddb)
 
-Attempted: lua51Packages.luaevent
+Attempted: lua52Packages.luafilesystem
 
 Partial log (click to expand)
 ```
-mkdir -p /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4/lib/lua/5.1/luaevent/
-install core.so /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4/lib/lua/5.1/luaevent/core.so
+mkdir -p /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2
+cp src/lfs.so /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4
-shrinking /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4/lib/lua/5.1/luaevent/core.so
+shrinking RPATHs of ELF executables and libraries in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
+shrinking /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2/lfs.so
 strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4/lib
-patching script interpreter paths in /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4
-checking for references to /build in /nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4...
-/nix/store/p0130dpjhicsqkx4dxhi707893lgq8bi-lua5.1-luaevent-0.4.4
+stripping (with command strip and flags -S) in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib
+patching script interpreter paths in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
+checking for references to /build in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2...
+/nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
 ```
