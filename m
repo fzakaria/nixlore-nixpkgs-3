@@ -1,31 +1,15 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ceph: Change hardcoded site-packages path to utilizing the python2Packages.python.sitePackages attribute instead
-Date: Wed, 21 Mar 2018 20:55:15 +0000
-Message-ID: <37597.patch.d74bcbc8ad0d@nixpkgs.nixlore.dev>
-In-Reply-To: <37597@nixpkgs.nixlore.dev>
-References: <37597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngx_brotli: update for fixes, zero copy.
+Date: Wed, 21 Mar 2018 20:56:08 +0000
+Message-ID: <37593.merged.1521665768@nixpkgs.nixlore.dev>
+In-Reply-To: <37593@nixpkgs.nixlore.dev>
+References: <37593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37597/commits/d74bcbc8ad0d683a368fde8ec5ad5ae168989199
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37593
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/filesystems/ceph/generic.nix b/pkgs/tools/filesystems/ceph/generic.nix
-index a637d3891ec0..764f082aa899 100644
---- a/pkgs/tools/filesystems/ceph/generic.nix
-+++ b/pkgs/tools/filesystems/ceph/generic.nix
-@@ -160,7 +160,7 @@ stdenv.mkDerivation {
- 
-   postFixup = ''
-     wrapPythonPrograms
--    wrapProgram $out/bin/ceph-mgr --set PYTHONPATH $out/lib/python2.7/site-packages
-+    wrapProgram $out/bin/ceph-mgr --set PYTHONPATH $out/${python2Packages.python.sitePackages}
-   '';
- 
-   enableParallelBuilding = true;
+Merged into master as 3e1b446765f56acd4d89d492788653a57d7c345d.
