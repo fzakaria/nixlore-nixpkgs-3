@@ -1,44 +1,33 @@
-From: "giraffito" <37449399+giraffito@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.md: fix grammar around bdist_wheel FAQ
-Date: Wed, 21 Mar 2018 19:58:13 +0000
-Message-ID: <37592.patch.319866ae11ed@nixpkgs.nixlore.dev>
-In-Reply-To: <37592@nixpkgs.nixlore.dev>
-References: <37592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Wed, 21 Mar 2018 19:58:26 +0000
+Message-ID: <37589.c375075907@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37592/commits/319866ae11eddac6fa872429a739e9aec304bb0e
-X-GitHub-Login: giraffito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375075907
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.md | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37589&attempt_id=3140928b-375e-4162-a63b-224dae558f93)
 
-diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-index 039ca8545e9f..0f871395854c 100644
---- a/doc/languages-frameworks/python.md
-+++ b/doc/languages-frameworks/python.md
-@@ -871,8 +871,10 @@ Executing `python setup.py bdist_wheel` in a `nix-shell `fails with
- ```
- ValueError: ZIP does not support timestamps before 1980
- ```
--This is because files are included that depend on items in the Nix store which have a timestamp of, that is, it corresponds to January the 1st, 1970 at 00:00:00. And as the error informs you, ZIP does not support that.
--The command `bdist_wheel` takes into account `SOURCE_DATE_EPOCH`, and `nix-shell` sets this to 1. By setting it to a value corresponding to 1980 or later, or by unsetting it, it is possible to build wheels.
-+
-+This is because files from the Nix store (which have a timestamp of the UNIX epoch of January 1, 1970) are included in the .ZIP, but .ZIP archives follow the DOS convention of counting timestamps from 1980.
-+
-+The command `bdist_wheel` reads the `SOURCE_DATE_EPOCH` environment variable, which `nix-shell` sets to 1. Unsetting this variable or giving it a value corresponding to 1980 or later enables building wheels.
- 
- Use 1980 as timestamp:
- ```shell
-@@ -882,7 +884,7 @@ or the current time:
- ```shell
- nix-shell --run "SOURCE_DATE_EPOCH=$(date +%s) python3 setup.py bdist_wheel"
- ```
--or unset:
-+or unset `SOURCE_DATE_EPOCH`:
- ```shell
- nix-shell --run "unset SOURCE_DATE_EPOCH; python3 setup.py bdist_wheel"
- ```
+Attempted: guile_2_2, guile_2_0, guile_1_8
+
+The following builds were skipped because they don't evaluate on aarch64-linux: lilypong
+
+Partial log (click to expand)
+```
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/mkdir -p '/nix/store/piw9xh8n5qmcjw361cqzs1l9k9dq7ln8-guile-2.0.13/include/guile/2.0'
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -c -m 644 libguile.h '/nix/store/piw9xh8n5qmcjw361cqzs1l9k9dq7ln8-guile-2.0.13/include/guile/2.0'
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/mkdir -p '/nix/store/piw9xh8n5qmcjw361cqzs1l9k9dq7ln8-guile-2.0.13/share/guile/2.0'
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -c -m 644 libguile/guile-procedures.txt '/nix/store/piw9xh8n5qmcjw361cqzs1l9k9dq7ln8-guile-2.0.13/share/guile/2.0'
+make[3]: Leaving directory '/build/guile-2.0.13'
+make[2]: Leaving directory '/build/guile-2.0.13'
+make[1]: Leaving directory '/build/guile-2.0.13'
+sed: can't read /nix/store/piw9xh8n5qmcjw361cqzs1l9k9dq7ln8-guile-2.0.13/lib/pkgconfig/guile-*.pc: No such file or directory
+builder for '/nix/store/in3ggjvxcbqfms67wg99dp1fm4nf8sx3-guile-2.0.13.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/bihipxw1l44rwc1ipypb9d4a54ppxp33-guile-1.8.8.drv', '/nix/store/in3ggjvxcbqfms67wg99dp1fm4nf8sx3-guile-2.0.13.drv', '/nix/store/p05xvdj18z5vcl19k2g942pl6yqxi9mn-guile-2.2.3.drv' failed
+```
