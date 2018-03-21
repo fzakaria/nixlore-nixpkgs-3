@@ -1,15 +1,36 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pan: update 0.139 -> 0.144, fix crash on startup, dep and feature wrangling.
-Date: Wed, 21 Mar 2018 15:24:45 +0000
-Message-ID: <37561.c374977769@nixpkgs.nixlore.dev>
-In-Reply-To: <37561@nixpkgs.nixlore.dev>
-References: <37561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtkspell3: add missing isocodes dep
+Date: Wed, 21 Mar 2018 15:28:10 +0000
+Message-ID: <37576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37561#issuecomment-374977769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37576
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look okay @edolstra ? (maintainer)
+Otherwise (as-is) gtkspell3 tries to find isocodes
+at runtime by looking in `/usr`.
+
+(configure phase nicely reports this search path
+ for easy comparison before/after)
+
+Fixes problems at runtime when they can't be found:
+warnings and presumably functionality loss.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37576
+base-commit: 479ec3d888849a0b9c3ad471231135c9704fc550
