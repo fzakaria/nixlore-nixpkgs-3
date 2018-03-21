@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mysql_jdbc: 5.1.45 -> 5.1.46
-Date: Wed, 21 Mar 2018 02:04:09 +0000
-Message-ID: <37517.c374815360@nixpkgs.nixlore.dev>
+Date: Wed, 21 Mar 2018 02:07:26 +0000
+Message-ID: <37517.c374815743@nixpkgs.nixlore.dev>
 In-Reply-To: <37517@nixpkgs.nixlore.dev>
 References: <37517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37517#issuecomment-374815360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37517#issuecomment-374815743
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37517&attempt_id=1f5c1c92-c6ea-43cc-a2c6-2e25f91779c4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37517&attempt_id=3d7fbe2e-bf9e-47a8-8379-7f983039df8a)
 
 Attempted: mysql_jdbc
 
