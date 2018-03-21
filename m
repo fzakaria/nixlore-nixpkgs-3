@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkill: 1.0.4 -> 1.0.5
-Date: Wed, 21 Mar 2018 16:19:05 +0000
-Message-ID: <37579.c375002532@nixpkgs.nixlore.dev>
-In-Reply-To: <37579@nixpkgs.nixlore.dev>
-References: <37579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang R18-20: updates
+Date: Wed, 21 Mar 2018 16:24:06 +0000
+Message-ID: <37580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37579#issuecomment-375002532
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37580
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37579&attempt_id=9f3fa5a9-7016-4261-8a71-ce8c4d543968)
+Noticed various updates available, thought I'd submit bumps :).
 
-Attempted: xorg.xkill
+Also forces rebuild which may be significant re:testing
+and hopefully fixing #https://github.com/NixOS/nixpkgs/issues/36853.
 
-Partial log (click to expand)
-```
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-xkill-1.0.5.drv-0/xkill-1.0.5'
-make[1]: Leaving directory '/private/tmp/nix-build-xkill-1.0.5.drv-0/xkill-1.0.5'
-propagating requisites
-post-installation fixup
-gzipping man pages under /nix/store/yg5qk699b8acf90ji1mj9n2ivagg2k7y-xkill-1.0.5/share/man/
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yg5qk699b8acf90ji1mj9n2ivagg2k7y-xkill-1.0.5/bin
-patching script interpreter paths in /nix/store/yg5qk699b8acf90ji1mj9n2ivagg2k7y-xkill-1.0.5
-/nix/store/yg5qk699b8acf90ji1mj9n2ivagg2k7y-xkill-1.0.5
-```
+Not sure how folks generally test erlang, I defer to your wisdom!
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37580
+base-commit: bacb2e216e353192294296f6bb5daa09d0a13bd0
