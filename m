@@ -1,30 +1,15 @@
-From: "cpakkala" <cpakkala@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: extraGroups not working
-Date: Wed, 21 Mar 2018 19:04:36 +0000
-Message-ID: <37590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Wed, 21 Mar 2018 19:04:50 +0000
+Message-ID: <37589.c375060646@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37590
-X-GitHub-Login: cpakkala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375060646
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Any changes to users' extraGroups does not appear in /etc/group.  It used to work for me; I'm not sure what changed since adding my last group.  nixos-rebuild does not report any issues.
-
-### Steps to reproduce
-Add any new group to users.users.myuser.extraGroups and do a nixos-rebuild switch.
-
-## Technical details                                                                                                               
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3189.fd016e362da (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.3189.fd016e362da"`
- - channels(kyndig): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37590
+Darwin failure: `poppler` fails on Darwin because `nullptr` is not defined (doesn't matter for this PR)
