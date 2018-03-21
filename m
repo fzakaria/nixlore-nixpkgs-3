@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua52Packages.luafilesystem: 1.6.3 -> 1.7.0.2
-Date: Wed, 21 Mar 2018 01:25:56 +0000
-Message-ID: <37500.c374810743@nixpkgs.nixlore.dev>
-In-Reply-To: <37500@nixpkgs.nixlore.dev>
-References: <37500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Wed, 21 Mar 2018 01:26:04 +0000
+Message-ID: <37196.c374810756@nixpkgs.nixlore.dev>
+In-Reply-To: <37196@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37500#issuecomment-374810743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374810756
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37500&attempt_id=13e834d4-1a2d-4529-9faf-db4c880e0ddb)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=6d6bd244-7495-43e3-a042-13233d76500b)
 
-Attempted: lua52Packages.luafilesystem
+Attempted: arrow-cpp, gflags, parquet-cpp, rapidjson
 
 Partial log (click to expand)
 ```
-mkdir -p /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2
-cp src/lfs.so /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2
+-- Installing: /nix/store/4603ha0m1c8znyqxbslma1vga47n0w3g-parquet-cpp-1.4.0/include/parquet/util/stopwatch.h
+-- Installing: /nix/store/4603ha0m1c8znyqxbslma1vga47n0w3g-parquet-cpp-1.4.0/include/parquet/util/visibility.h
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
-shrinking /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib/lua/5.2/lfs.so
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2/lib
-patching script interpreter paths in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
-checking for references to /build in /nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2...
-/nix/store/y795b0fcyxz88a7i6kka9jsj0kk2b5jq-lua5.2-filesystem-1.7.0.2
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4603ha0m1c8znyqxbslma1vga47n0w3g-parquet-cpp-1.4.0/lib
+patching script interpreter paths in /nix/store/4603ha0m1c8znyqxbslma1vga47n0w3g-parquet-cpp-1.4.0
+/nix/store/cijnqbdy46fc1055ldbrn4gybi3lqi5f-arrow-cpp-0.8.0
+/nix/store/vdjsajrwyzyijdi2a1i7hirigjaqjzbj-gflags-2.2.1
+/nix/store/4603ha0m1c8znyqxbslma1vga47n0w3g-parquet-cpp-1.4.0
+/nix/store/dc0wid0y5k0rm9y2csx5azqq5qvdw5mf-rapidjson-1.1.0
 ```
