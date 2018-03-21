@@ -1,15 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkspell3: add missing isocodes dep
-Date: Wed, 21 Mar 2018 17:57:04 +0000
-Message-ID: <37576.merged.1521655024@nixpkgs.nixlore.dev>
-In-Reply-To: <37576@nixpkgs.nixlore.dev>
-References: <37576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Wed, 21 Mar 2018 18:22:55 +0000
+Message-ID: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37576
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c945978f5e7a4384739239bf9b57effc5ab539cb.
+###### Motivation for this change
+
+Fixes #37548
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37589
+base-commit: c90c6bb2de6d05c2f7ca26e0f985d022df47f7d9
