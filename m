@@ -1,36 +1,31 @@
-From: "Thomas Karolski" <JimmyPaterson@gmx.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix spark scripts that use dirname
-Date: Wed, 21 Mar 2018 00:59:17 +0000
-Message-ID: <37512.patch.006332d8acf0@nixpkgs.nixlore.dev>
-In-Reply-To: <37512@nixpkgs.nixlore.dev>
-References: <37512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Wed, 21 Mar 2018 01:01:09 +0000
+Message-ID: <37196.c374807406@nixpkgs.nixlore.dev>
+In-Reply-To: <37196@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37512/commits/006332d8acf011bb119448f3b58db24e00366f63
-X-GitHub-Login: MHOOO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-374807406
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/spark/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=73afe380-e0ed-4dab-a3d4-e42ef1b01975)
 
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index 99b7566fc713..2b36d7c5647a 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, makeWrapper, jre, pythonPackages
-+{ stdenv, fetchzip, makeWrapper, jre, pythonPackages, coreutils
- , RSupport? true, R
- , mesosSupport ? true, mesos
- , version
-@@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
- 
-     for n in $(find $out/lib/${untarDir}/bin -type f ! -name "*.*"); do
-       makeWrapper "$n" "$out/bin/$(basename $n)"
-+      substituteInPlace "$n" --replace dirname ${coreutils.out}/bin/dirname
-     done
-     ln -s $out/lib/${untarDir}/lib/spark-assembly-*.jar $out/share/java
-   '';
+Attempted: python2Packages.pyarrow
+
+Partial log (click to expand)
+```
+Reading https://pypi.python.org/simple/pytest/
+Download error on https://pypi.python.org/simple/pytest/: [Errno -2] Name or service not known -- Some packages may not be found!
+Couldn't find index page for 'pytest' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+Reading https://pypi.python.org/simple/
+Download error on https://pypi.python.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
+No local packages or working download links found for pytest
+error: Could not find suitable distribution for Requirement.parse('pytest')
+builder for '/nix/store/a0pp5dw4a5r4ill0alxf7ld97ahf6pwr-python2.7-pyarrow-0.8.0.drv' failed with exit code 1
+error: build of '/nix/store/a0pp5dw4a5r4ill0alxf7ld97ahf6pwr-python2.7-pyarrow-0.8.0.drv' failed
+```
