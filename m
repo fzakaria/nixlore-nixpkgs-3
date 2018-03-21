@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pan: update 0.139 -> 0.144, fix crash on startup, dep and feature wrangling.
-Date: Wed, 21 Mar 2018 13:20:23 +0000
-Message-ID: <37561.c374933579@nixpkgs.nixlore.dev>
-In-Reply-To: <37561@nixpkgs.nixlore.dev>
-References: <37561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xdriinfo: 1.0.5 -> 1.0.6
+Date: Wed, 21 Mar 2018 13:21:36 +0000
+Message-ID: <37563.c374933907@nixpkgs.nixlore.dev>
+In-Reply-To: <37563@nixpkgs.nixlore.dev>
+References: <37563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37561#issuecomment-374933579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37563#issuecomment-374933907
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37561&attempt_id=be35ad8b-9fe1-4b24-95cd-f2f22da13157)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37563&attempt_id=45bd10e9-4b71-4bed-9bc3-980ffb437b59)
 
-Attempted: pan
+Attempted: xorg.xdriinfo
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+propagating requisites
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144
-shrinking /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144/bin/.pan-wrapped
-gzipping man pages under /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144/share/man/
+shrinking RPATHs of ELF executables and libraries in /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6
+shrinking /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6/bin/xdriinfo
+gzipping man pages under /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6/share/man/
 strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144/bin
-patching script interpreter paths in /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144
-checking for references to /build in /nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144...
-/nix/store/bsi14g1i1kand78c09975rscv161g51s-pan-0.144
+stripping (with command strip and flags -S) in /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6/bin
+patching script interpreter paths in /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6
+checking for references to /tmp/nix-build-xdriinfo-1.0.6.drv-0 in /nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6...
+/nix/store/636z2zqdl8gkyvczw6833aqcab1h3v50-xdriinfo-1.0.6
 ```
