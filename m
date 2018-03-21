@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mdv: init at 1.6.3
-Date: Wed, 21 Mar 2018 15:30:04 +0000
-Message-ID: <37495.c374979852@nixpkgs.nixlore.dev>
-In-Reply-To: <37495@nixpkgs.nixlore.dev>
-References: <37495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 17 -> 17.1
+Date: Wed, 21 Mar 2018 15:36:36 +0000
+Message-ID: <37545.c374982277@nixpkgs.nixlore.dev>
+In-Reply-To: <37545@nixpkgs.nixlore.dev>
+References: <37545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37495#issuecomment-374979852
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37545#issuecomment-374982277
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ran 0 tests in 0.000s
-
-Please provide the correct `checkPhase`.
-
-Also, note https://github.com/axiros/terminal_markdown_viewer#manual-install-requirements (`disabled = isPy3k`).
+looks good
