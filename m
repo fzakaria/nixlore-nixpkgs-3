@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xorg.xcbproto: 1.12 -> 1.13
-Date: Wed, 21 Mar 2018 12:33:42 +0000
-Message-ID: <37557.c374921431@nixpkgs.nixlore.dev>
+Date: Wed, 21 Mar 2018 12:33:43 +0000
+Message-ID: <37557.c374921433@nixpkgs.nixlore.dev>
 In-Reply-To: <37557@nixpkgs.nixlore.dev>
 References: <37557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37557#issuecomment-374921431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37557#issuecomment-374921433
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37557&attempt_id=c07ac2f2-34f6-4fae-8ba9-3b0142885edc)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37557&attempt_id=4751792e-4975-4b4b-a568-860880c7f014)
 
 Attempted: xorg.xcbproto
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/tmp/nix-build-xcb-proto-1.13.drv-0/xcb-proto-1.13'
-make[1]: Leaving directory '/tmp/nix-build-xcb-proto-1.13.drv-0/xcb-proto-1.13'
-propagating requisites 
+make[2]: Leaving directory '/build/xcb-proto-1.13'
+make[1]: Leaving directory '/build/xcb-proto-1.13'
+propagating requisites
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9vps2vdxhi67d3b9l9r9pnzmxipkr0vy-xcb-proto-1.13
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9vps2vdxhi67d3b9l9r9pnzmxipkr0vy-xcb-proto-1.13/lib
-patching script interpreter paths in /nix/store/9vps2vdxhi67d3b9l9r9pnzmxipkr0vy-xcb-proto-1.13
-checking for references to /tmp/nix-build-xcb-proto-1.13.drv-0 in /nix/store/9vps2vdxhi67d3b9l9r9pnzmxipkr0vy-xcb-proto-1.13...
-/nix/store/9vps2vdxhi67d3b9l9r9pnzmxipkr0vy-xcb-proto-1.13
+shrinking RPATHs of ELF executables and libraries in /nix/store/d7q3sb96wh1c6hpw4h1j0ms8w4jkjscm-xcb-proto-1.13
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d7q3sb96wh1c6hpw4h1j0ms8w4jkjscm-xcb-proto-1.13/lib
+patching script interpreter paths in /nix/store/d7q3sb96wh1c6hpw4h1j0ms8w4jkjscm-xcb-proto-1.13
+checking for references to /build in /nix/store/d7q3sb96wh1c6hpw4h1j0ms8w4jkjscm-xcb-proto-1.13...
+/nix/store/d7q3sb96wh1c6hpw4h1j0ms8w4jkjscm-xcb-proto-1.13
 ```
