@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: fix build (tests)
-Date: Wed, 21 Mar 2018 10:18:35 +0000
-Message-ID: <37546.c374889788@nixpkgs.nixlore.dev>
-In-Reply-To: <37546@nixpkgs.nixlore.dev>
-References: <37546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.1.1 -> 0.1.2
+Date: Wed, 21 Mar 2018 10:19:13 +0000
+Message-ID: <37537.c374889952@nixpkgs.nixlore.dev>
+In-Reply-To: <37537@nixpkgs.nixlore.dev>
+References: <37537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37546#issuecomment-374889788
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37537#issuecomment-374889952
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37546&attempt_id=60710c52-4436-4f1f-ac2f-6f89282dbfde)
+Thanks for your PR!
 
-Attempted: libhttpseverywhere
+OpenRCT2 also depends on the  [title-sequences](https://github.com/OpenRCT2/title-sequences/)-code which was fetched as `title-sequences-src`. However, this repository also bumped to a new version which was specified in OpenRCT2's [new version](https://github.com/OpenRCT2/OpenRCT2/commit/9e95488d6329eb2f9dc5944e5f5b5b77a47cfa29).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/2dlc3iix39080sqd43zyz43lc0cyz600-libhttpseverywhere-0.8.0/lib/libhttpseverywhere-0.8.so.0.8.0
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2dlc3iix39080sqd43zyz43lc0cyz600-libhttpseverywhere-0.8.0/lib
-patching script interpreter paths in /nix/store/2dlc3iix39080sqd43zyz43lc0cyz600-libhttpseverywhere-0.8.0
-checking for references to /build in /nix/store/2dlc3iix39080sqd43zyz43lc0cyz600-libhttpseverywhere-0.8.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hbwbxf3mxbrw2mb980p1xsw0kqlc49dk-libhttpseverywhere-0.8.0-devdoc
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/hbwbxf3mxbrw2mb980p1xsw0kqlc49dk-libhttpseverywhere-0.8.0-devdoc
-checking for references to /build in /nix/store/hbwbxf3mxbrw2mb980p1xsw0kqlc49dk-libhttpseverywhere-0.8.0-devdoc...
-/nix/store/2dlc3iix39080sqd43zyz43lc0cyz600-libhttpseverywhere-0.8.0
+I'm going to paste the necessary diff in this comment because there is no option to push code to your branch for me.
+
+```diff
+diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+index 9657bce958e..e34f29300ab 100644
+--- a/pkgs/games/openrct2/default.nix
++++ b/pkgs/games/openrct2/default.nix
+@@ -17,8 +17,8 @@ let
+   title-sequences-src = fetchFromGitHub {
+     owner = "OpenRCT2";
+     repo = "title-sequences";
+-    rev = "v0.1.0";
+-    sha256 = "17c926lhby90ilvyyl6jsiy0df8dw5jws97xigp3x8hddhvv7c16";
++    rev = "v0.1.2";
++    sha256 = "1yb1ynkfmiankii3fngr9km5wbc07rp30nh0apkj6wryrhy7imgm";
+   };
+ in
+ stdenv.mkDerivation rec {
 ```
