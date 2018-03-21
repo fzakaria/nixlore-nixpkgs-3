@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services.xserver: fix defaults of X11
-Date: Sat, 17 Mar 2018 21:13:41 +0000
-Message-ID: <31268.c373953065@nixpkgs.nixlore.dev>
-In-Reply-To: <31268@nixpkgs.nixlore.dev>
-References: <31268@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.streaming-cassava needs cassava == 0.5.*
+Date: Wed, 21 Mar 2018 22:24:27 +0000
+Message-ID: <31467.c375115774@nixpkgs.nixlore.dev>
+In-Reply-To: <31467@nixpkgs.nixlore.dev>
+References: <31467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31268#issuecomment-373953065
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31467#issuecomment-375115774
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #37276, in the end my change was a mistake, sorry about that...
+Commands succeed for me.
