@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easystroke: init at 0.6.0-9-gf7c1614
-Date: Wed, 21 Mar 2018 06:54:14 +0000
-Message-ID: <37353.c374847334@nixpkgs.nixlore.dev>
-In-Reply-To: <37353@nixpkgs.nixlore.dev>
-References: <37353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.1.1 -> 0.1.2
+Date: Wed, 21 Mar 2018 06:54:29 +0000
+Message-ID: <37537.c374847355@nixpkgs.nixlore.dev>
+In-Reply-To: <37537@nixpkgs.nixlore.dev>
+References: <37537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37353#issuecomment-374847334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37537#issuecomment-374847355
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37353&attempt_id=33eabc83-f912-4131-9ea2-bb7899d7dcb3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37537&attempt_id=5e33da2c-1f89-4ff2-8678-3d95fb6f9c9d)
 
-Attempted: easystroke
+Attempted: openrct2
 
 Partial log (click to expand)
 ```
-   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_save_analysis)
-   Compiling rustc_plugin v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_plugin)
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/wsycxxpy4fin6rmfmx67n1b5pdzjww20-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/byqkqqkjq1m38ikbxxrirk81d0wr4qns-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/azb669rka042skzps2bpc7m7bs1r5afm-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9m843nlahfvzxpcqhxqy1qb5cz6jwa5a-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wsgyalfxylcxbs6nlf4kd7p9cvxc1f1b-adwaita-icon-theme-3.26.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/b8si13r2gnai8zmr64bilk094xfzgrjx-easystroke-0.6.0-9-gf7c1614.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/b8si13r2gnai8zmr64bilk094xfzgrjx-easystroke-0.6.0-9-gf7c1614.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2
+shrinking /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2/bin/openrct2
+shrinking /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2/bin/openrct2-cli
+gzipping man pages under /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2/lib  /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2/bin
+patching script interpreter paths in /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2
+checking for references to /build in /nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2...
+/nix/store/qza712wxad8v4scd06gb2jisl0cl9vf6-openrct2-0.1.2
 ```
