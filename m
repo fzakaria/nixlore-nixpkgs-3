@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "D4N" <D4N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Wed, 21 Mar 2018 07:05:23 +0000
-Message-ID: <33903.c374848875@nixpkgs.nixlore.dev>
-In-Reply-To: <33903@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 33 (master)
+Date: Wed, 21 Mar 2018 09:06:41 +0000
+Message-ID: <34054.c374872037@nixpkgs.nixlore.dev>
+In-Reply-To: <34054@nixpkgs.nixlore.dev>
+References: <34054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#issuecomment-374848875
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34054#issuecomment-374872037
+X-GitHub-Login: D4N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think I fixed almost all packages, I can't compile some of the xen packages but it's not related to my changes. I am thinking of rebasing then cleaning up. nixos-unstable is > 15 days so I am enclined to rebase on master but I am afraid I'll need to compile even more packages. How should I structure the commits ? per package-change ? or should I squash everything ?
+FYI: fixes for both CVEs are now in the master branch of Exiv2. The pull requests that fix both issues are: https://github.com/Exiv2/exiv2/pull/207 and https://github.com/Exiv2/exiv2/pull/199 for CVE-2018-4868 and CVE-2017-18005 respectively.
