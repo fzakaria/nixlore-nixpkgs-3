@@ -1,15 +1,15 @@
-From: "hschaeidt" <hschaeidt@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: fix build on darwin
-Date: Wed, 21 Mar 2018 14:16:47 +0000
-Message-ID: <36992.c374952077@nixpkgs.nixlore.dev>
-In-Reply-To: <36992@nixpkgs.nixlore.dev>
-References: <36992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.buildTools: 26.0.1 -> 26.0.2
+Date: Wed, 21 Mar 2018 14:36:17 +0000
+Message-ID: <36911.c374959160@nixpkgs.nixlore.dev>
+In-Reply-To: <36911@nixpkgs.nixlore.dev>
+References: <36911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36992#issuecomment-374952077
-X-GitHub-Login: hschaeidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36911#issuecomment-374959160
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i did the changes. additionally activated the check phase, as the package has a test suite
+Anyone willing to merge the patch?
