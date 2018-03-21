@@ -1,23 +1,20 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "hussein-aitlahcen" <hussein-aitlahcen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: fix build (tests)
-Date: Wed, 21 Mar 2018 10:44:15 +0000
-Message-ID: <37546.rc176039528@nixpkgs.nixlore.dev>
-In-Reply-To: <37546.patch.7f0972e0459f@nixpkgs.nixlore.dev>
-References: <37546@nixpkgs.nixlore.dev> <37546.patch.7f0972e0459f@nixpkgs.nixlore.dev>
+Subject: Re: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
+Date: Wed, 21 Mar 2018 10:47:56 +0000
+Message-ID: <37314.c374897324@nixpkgs.nixlore.dev>
+In-Reply-To: <37314@nixpkgs.nixlore.dev>
+References: <37314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37546#discussion_r176039528
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314#issuecomment-374897324
+X-GitHub-Login: hussein-aitlahcen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-> @@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> -  checkPhase = "./httpseverywhere_test";
-> +  checkPhase = "cd test && ./httpseverywhere_test && cd ..";
-
-I think more typical is `(cd test && ./httpseverywhere_test)` so you don't need to `cd` back.
+I confirm aswell, experiencing the same issue.
+I updated my nixpkgs channel to 18.03 and installed the last chromium to fix it.
+```
+nix-channel --add https://nixos.org/channels/nixpkgs-18.03-darwin nixpkgs
+nix-env -iA nixpkgs.chromium
+```
