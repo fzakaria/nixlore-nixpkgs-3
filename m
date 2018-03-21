@@ -1,15 +1,17 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dd-agent: Excluding tracefs from disk checks
-Date: Wed, 21 Mar 2018 02:11:28 +0000
-Message-ID: <36335.c374816154@nixpkgs.nixlore.dev>
-In-Reply-To: <36335@nixpkgs.nixlore.dev>
-References: <36335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update fontconfig and freetype
+Date: Wed, 21 Mar 2018 08:00:17 +0000
+Message-ID: <36371.c374858291@nixpkgs.nixlore.dev>
+In-Reply-To: <36371@nixpkgs.nixlore.dev>
+References: <36371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36335#issuecomment-374816154
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36371#issuecomment-374858291
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think the `excluded_filesystems` should be a config option, i'm getting similar errors for an FS i mounted under my $HOME, which isnt readable by datadog
+Bumping versions in this files will not ever lead to any desirable consequences (the makefile references exact tarball names, for example).
+
+Switching to `--with-system-freetype` (maybe also for `fontconfig`) might be or not be a good idea, needs testing.
