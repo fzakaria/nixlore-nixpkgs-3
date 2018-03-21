@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easystroke: init at 0.6.0-9-gf7c1614
-Date: Wed, 21 Mar 2018 06:27:12 +0000
-Message-ID: <37353.c374843803@nixpkgs.nixlore.dev>
-In-Reply-To: <37353@nixpkgs.nixlore.dev>
-References: <37353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exrdisplay: 2.2.0 -> 2.2.1
+Date: Wed, 21 Mar 2018 06:28:38 +0000
+Message-ID: <37536.c374844012@nixpkgs.nixlore.dev>
+In-Reply-To: <37536@nixpkgs.nixlore.dev>
+References: <37536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37353#issuecomment-374843803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37536#issuecomment-374844012
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37353&attempt_id=a55ceb96-77cb-4823-a208-10e382de2364)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37536&attempt_id=5cf30f78-5be1-4ab3-9a55-ba95aaec1a6c)
 
-Attempted: easystroke
+Attempted: exrdisplay
 
 Partial log (click to expand)
 ```
-hicolorPreFixupPhase
+make[2]: Leaving directory '/build/openexr_viewers-2.2.1'
+make[1]: Leaving directory '/build/openexr_viewers-2.2.1'
 post-installation fixup
-Wrapping program /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614/bin/easystroke
-shrinking RPATHs of ELF executables and libraries in /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614
-shrinking /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614/bin/.easystroke-wrapped
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614/bin
-patching script interpreter paths in /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614
-checking for references to /tmp/nix-build-easystroke-0.6.0-9-gf7c1614.drv-0 in /nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614...
-/nix/store/2b1xacc9n6b4s11fmdx5bg51khv03xch-easystroke-0.6.0-9-gf7c1614
+shrinking RPATHs of ELF executables and libraries in /nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1
+shrinking /nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1/bin/exrdisplay
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1/bin
+patching script interpreter paths in /nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1
+checking for references to /build in /nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1...
+/nix/store/0m7zzyxg5a6r8djs5k87zhqgsmrnf7gn-openexr_viewers-2.2.1
 ```
