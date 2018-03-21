@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: init at 8.8+beta1
-Date: Wed, 21 Mar 2018 20:43:01 +0000
-Message-ID: <37591.c375088861@nixpkgs.nixlore.dev>
-In-Reply-To: <37591@nixpkgs.nixlore.dev>
-References: <37591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.face_recognition: init at 1.2.1
+Date: Wed, 21 Mar 2018 20:43:34 +0000
+Message-ID: <37566.rc176231493@nixpkgs.nixlore.dev>
+In-Reply-To: <37566.patch.c26864122d7c@nixpkgs.nixlore.dev>
+References: <37566@nixpkgs.nixlore.dev> <37566.patch.c26864122d7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37591#issuecomment-375088861
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37566#discussion_r176231493
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37591&attempt_id=1d69c71b-e250-466a-82a8-d9e2135736b1)
+> diff --git a/pkgs/development/python-modules/face_recognition/default.nix b/pkgs/development/python-modules/face_recognition/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, face_recognition_models, scipy, stdenv, flake8, tox
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "face_recognition";
+> +  version = "1.2.1";
+> +
+> +  src = fetchFromGitHub {
 
-Attempted: coq
-
-Partial log (click to expand)
-```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/x3wnn3wm9fzl81gx4221cv7mlgd4prvf-coq-8.7.2
-```
+You could add a comment why you're fetching from GitHub, and maybe open an upstream issue about missing tags.
