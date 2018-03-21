@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Wed, 21 Mar 2018 11:52:07 +0000
-Message-ID: <33903.rc176055611@nixpkgs.nixlore.dev>
-In-Reply-To: <33903.patch.9018446909cb@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev> <33903.patch.9018446909cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq module: test config on system build
+Date: Wed, 21 Mar 2018 13:51:07 +0000
+Message-ID: <34019.rc176087258@nixpkgs.nixlore.dev>
+In-Reply-To: <34019.rc162438830@nixpkgs.nixlore.dev>
+References: <34019@nixpkgs.nixlore.dev> <34019.rc162438830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r176055611
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019#discussion_r176087258
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-generated-packages.nix b/pkgs/top-level/lua-generated-packages.nix
-> @@ -0,0 +1,603 @@
+> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
+> @@ -19,6 +19,22 @@ let
 > [...]
-> +    homepage = "https://github.com/neovim/lua-client/archive/0.0.1-26.tar.gz";
-> +    description="Lua client to Nvim";
-> +    license = {
-> +      fullName = "Apache";
-> +    };
-> +  };
-> +};
-> +lpeg = buildLuaPackage rec {
+> +    contain the string /etc/, but it's better than falsely rejecting a valid
+> +    config file.
+> +  */
+> +  configChecked = pkgs.runCommand "dnsmasq-config-checked" {} ''
+> +    sed '/\/etc\//d' ${dnsmasqConf} > dnsmasq.conf
+> +
+> +    ${dnsmasq}/bin/dnsmasq --test -C dnsmasq.conf && touch $out
+> +    echo "dnsmasq config file: ${dnsmasqConf}"
 
-The generated code here now looks cleaner then before.
+Even that wouldn't be enough, breaking for instance any references to `/etc` that aren't valid in the current system but are in the system we're building. Best to just leave the testing for activation time.
