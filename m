@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mdv: init at 1.6.3
-Date: Wed, 21 Mar 2018 09:07:02 +0000
-Message-ID: <37495.rc176015352@nixpkgs.nixlore.dev>
+Date: Wed, 21 Mar 2018 09:07:13 +0000
+Message-ID: <37495.rc176015385@nixpkgs.nixlore.dev>
 In-Reply-To: <37495.patch.b4010ba76b58@nixpkgs.nixlore.dev>
 References: <37495@nixpkgs.nixlore.dev> <37495.patch.b4010ba76b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37495#discussion_r176015352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37495#discussion_r176015385
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,7 @@ Content-Transfer-Encoding: 8bit
 >    pypandoc = callPackage ../development/python-modules/pypandoc { };
 >  
 > +  mdv = buildPythonPackage rec {
+> +    pname = "mdv";
+> +    name = "${pname}-${version}";
 
-Please use `callPackage`.
+Leave this line out.
