@@ -1,13 +1,13 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZSH getent
-Date: Fri, 23 Feb 2018 19:28:45 +0000
-Message-ID: <20138.closed.1519414125@nixpkgs.nixlore.dev>
-In-Reply-To: <20138@nixpkgs.nixlore.dev>
-References: <20138@nixpkgs.nixlore.dev>
+Subject: Re: broken package: Pitivi
+Date: Wed, 21 Mar 2018 23:19:46 +0000
+Message-ID: <20449.closed.1521674386@nixpkgs.nixlore.dev>
+In-Reply-To: <20449@nixpkgs.nixlore.dev>
+References: <20449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20138
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20449
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
