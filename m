@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mir-qualia: 1.0.0 -> 2.0.0
-Date: Wed, 21 Mar 2018 19:28:43 +0000
-Message-ID: <37513.merged.1521660523@nixpkgs.nixlore.dev>
-In-Reply-To: <37513@nixpkgs.nixlore.dev>
-References: <37513@nixpkgs.nixlore.dev>
+Subject: Re: lilypond: broken build
+Date: Wed, 21 Mar 2018 19:29:35 +0000
+Message-ID: <37548.c375067678@nixpkgs.nixlore.dev>
+In-Reply-To: <37548@nixpkgs.nixlore.dev>
+References: <37548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37513
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37548#issuecomment-375067678
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d32ce054a2667c69993784e8e23a93b3759dbb76.
+Oh I see how I screwed this up. Changing the PR to make all the fixes happen in each.
