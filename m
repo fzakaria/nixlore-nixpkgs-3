@@ -1,15 +1,19 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos:release-18.03: build failure of nixpkgs.qt5.qtwebengine.x86_64-linux
-Date: Wed, 21 Mar 2018 08:09:24 +0000
-Message-ID: <37311.c374859857@nixpkgs.nixlore.dev>
-In-Reply-To: <37311@nixpkgs.nixlore.dev>
-References: <37311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec_platform: 2.0.1 -> 2.1.0.1
+Date: Wed, 21 Mar 2018 08:14:27 +0000
+Message-ID: <37539.c374860699@nixpkgs.nixlore.dev>
+In-Reply-To: <37539@nixpkgs.nixlore.dev>
+References: <37539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37311#issuecomment-374859857
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37539#issuecomment-374860699
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some way of triggering a rebuild on Hydra?
+No attempt on x86_64-darwin
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: libcec_platform
+
+No partial log is available.
