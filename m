@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_krb5: 4.7 -> 4.8
-Date: Wed, 21 Mar 2018 08:29:04 +0000
-Message-ID: <37541.c374863626@nixpkgs.nixlore.dev>
-In-Reply-To: <37541@nixpkgs.nixlore.dev>
-References: <37541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simp_le: 0.6.1 -> 0.8.0
+Date: Wed, 21 Mar 2018 08:33:29 +0000
+Message-ID: <37493.c374864503@nixpkgs.nixlore.dev>
+In-Reply-To: <37493@nixpkgs.nixlore.dev>
+References: <37493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37541#issuecomment-374863626
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37493#issuecomment-374864503
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37541&attempt_id=b019dfff-6810-4ce5-a4f2-88a5489209bf)
-
-Attempted: pam_krb5
-
-Partial log (click to expand)
+simp_le-client fails on darwitn with
 ```
-make[1]: Leaving directory '/build/pam-krb5-4.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8
-shrinking /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8/lib/security/pam_krb5.so
-gzipping man pages under /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8/lib
-patching script interpreter paths in /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8
-checking for references to /build in /nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8...
-/nix/store/wkqpdksylcv8vjk6473lb2p5mmj5i3cq-pam-krb5-4.8
+ERROR: test_no_persisted_empty (simp_le.ExternalIOPluginTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/nix/store/5myi8sjqdhii0wsrcrjaw1pkzc14hmnj-simp_le-client-0.8.0/lib/python2.7/site-packages/simp_le.py", line 886, in test_no_persisted_empty
+    self.assertEqual(IOPlugin.EMPTY_DATA, self.plugin.load())
+  File "/nix/store/5myi8sjqdhii0wsrcrjaw1pkzc14hmnj-simp_le-client-0.8.0/lib/python2.7/site-packages/simp_le.py", line 654, in load
+    pems = list(self.split_pems(self.get_output_or_fail('load')))
+  File "/nix/store/5myi8sjqdhii0wsrcrjaw1pkzc14hmnj-simp_le-client-0.8.0/lib/python2.7/site-packages/simp_le.py", line 629, in get_output_or_fail
+    raise Error('Failed to execute external script: {0}'.format(error))
+Error: Failed to execute external script: [Errno 8] Exec format error
 ```
+not sure how to fix it. should i disable this test for darwin? everything else looks fine
