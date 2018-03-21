@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: fix build (tests)
-Date: Wed, 21 Mar 2018 21:25:24 +0000
-Message-ID: <37546.c375101092@nixpkgs.nixlore.dev>
-In-Reply-To: <37546@nixpkgs.nixlore.dev>
-References: <37546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: fix static libs on darwin
+Date: Wed, 21 Mar 2018 21:32:29 +0000
+Message-ID: <37509.r105915818@nixpkgs.nixlore.dev>
+In-Reply-To: <37509@nixpkgs.nixlore.dev>
+References: <37509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37546#issuecomment-375101092
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37509#pullrequestreview-105915818
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to 18.03 in 5995e9c21712a61e6e4a11dae8d79d123f62ac6a, thanks.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
