@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.sqlite for darwin
-Date: Wed, 21 Mar 2018 23:41:54 +0000
-Message-ID: <11406.closed.1521675714@nixpkgs.nixlore.dev>
-In-Reply-To: <11406@nixpkgs.nixlore.dev>
-References: <11406@nixpkgs.nixlore.dev>
+Subject: Re: glibcLocales equivalent on OSX
+Date: Thu, 22 Mar 2018 02:10:32 +0000
+Message-ID: <11125.closed.1521684632@nixpkgs.nixlore.dev>
+In-Reply-To: <11125@nixpkgs.nixlore.dev>
+References: <11125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11125
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
