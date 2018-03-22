@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "danbornside" <danbornside@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.6.1 -> 1.7.0
-Date: Thu, 22 Mar 2018 23:33:38 +0000
-Message-ID: <37668.c375491631@nixpkgs.nixlore.dev>
-In-Reply-To: <37668@nixpkgs.nixlore.dev>
-References: <37668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] syslog-ng: enable SMTP destination
+Date: Thu, 22 Mar 2018 23:33:57 +0000
+Message-ID: <37674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37668#issuecomment-375491631
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37674
+X-GitHub-Login: danbornside
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37668&attempt_id=b5d344c6-4dc3-4c2d-9075-a51225a0d61e)
+###### Motivation for this change
 
-Attempted: libvpx
+Enable the SMTP Destination
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/y6dr12i6nnma63anrl6mni0754apfg8s-libvpx-1.7.0-dev/lib
-patching script interpreter paths in /nix/store/y6dr12i6nnma63anrl6mni0754apfg8s-libvpx-1.7.0-dev
-checking for references to /build in /nix/store/y6dr12i6nnma63anrl6mni0754apfg8s-libvpx-1.7.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/94n8vzd1i3cgpx2lqb43m6570w3pskyq-libvpx-1.7.0
-shrinking /nix/store/94n8vzd1i3cgpx2lqb43m6570w3pskyq-libvpx-1.7.0/lib/libvpx.so.5.0.0
-strip is /nix/store/fzawmqln44kzgaf4x36h1wycfsamgnnl-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/94n8vzd1i3cgpx2lqb43m6570w3pskyq-libvpx-1.7.0/lib
-patching script interpreter paths in /nix/store/94n8vzd1i3cgpx2lqb43m6570w3pskyq-libvpx-1.7.0
-checking for references to /build in /nix/store/94n8vzd1i3cgpx2lqb43m6570w3pskyq-libvpx-1.7.0...
-/nix/store/gkhw0qcq56rsbh9bq08mlnj54qmxr563-libvpx-1.7.0-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37674
+base-commit: 60604acab0617ab5d5a45ff7373f992bbd6d6900
