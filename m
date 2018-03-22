@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc - statically linked closure-size
-Date: Thu, 22 Mar 2018 16:44:52 +0000
-Message-ID: <34376.c375375400@nixpkgs.nixlore.dev>
-In-Reply-To: <34376@nixpkgs.nixlore.dev>
-References: <34376@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs master breaks nixops
+Date: Thu, 22 Mar 2018 22:08:06 +0000
+Message-ID: <34253.c375473507@nixpkgs.nixlore.dev>
+In-Reply-To: <34253@nixpkgs.nixlore.dev>
+References: <34253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34376#issuecomment-375375400
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34253#issuecomment-375473507
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti it is not ghc, but generated haskell modules and some code in the executable is using this in pandoc.
+This is a major release blocker. We need to have a working nixops version in 18.03 beta so people can test before the final.
+
+@rbvermaa @domenkozar Could one of you please change the config of [nixops:master jobset](https://hydra.nixos.org/jobset/nixops/master#tabs-configuration) and bump the nixpkgs branch to `release-18.03`? I've verified that this fixes the problem [on another Hydra](https://hydra.mayflower.de/jobset/nixops/master#tabs-configuration) because I lack the privileges to modify the jobset on hydra.nixos.org.
