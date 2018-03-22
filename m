@@ -1,31 +1,57 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parity: new release 1.10.0
-Date: Thu, 22 Mar 2018 13:14:15 +0000
-Message-ID: <37618.c375301247@nixpkgs.nixlore.dev>
-In-Reply-To: <37618@nixpkgs.nixlore.dev>
-References: <37618@nixpkgs.nixlore.dev>
+Subject: godot installation fails
+Date: Thu, 22 Mar 2018 13:17:16 +0000
+Message-ID: <37623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37618#issuecomment-375301247
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37623
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37618&attempt_id=ea6b32ef-f60e-4fa7-9eb1-480f94687577)
+## Issue description
 
-Attempted: parity, parity-beta
+Can't install godot.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+`nix-env -i godot`:
+
 ```
-cannot build derivation '/nix/store/3fzzzsfisg2h86rxs2avj2fyf752zn8b-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
-cannot build derivation '/nix/store/217qvb799rrwclpbgf5kbjym914c906x-rust_git2-curl-0.7.0.drv': 20 dependencies couldn't be built
-cannot build derivation '/nix/store/1qal8y5zj5iaivi1aqrn9zkvfyxnibvx-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
-cannot build derivation '/nix/store/lwd9jv86adn9v3h9gbagsvxynbcqj7w2-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
-cannot build derivation '/nix/store/vklbv0ccqvi61wiwdfkzj8l1ww41ik86-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
-cannot build derivation '/nix/store/nqwlf2h6ysl4j4j86mifzpv4z3kpp4vi-parity-1.10.0-vendor.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/91xxcx1xg8d2k4r32hn58wc9v0w7nd02-parity-1.9.5-vendor.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1jbvnhwxfwi6m3hzbdlbim8yzb9ihqjh-parity-1.10.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/06yaqkidzy5l9mly059gc5g7sgq3nhw5-parity-1.9.5.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/06yaqkidzy5l9mly059gc5g7sgq3nhw5-parity-1.9.5.drv', '/nix/store/1jbvnhwxfwi6m3hzbdlbim8yzb9ihqjh-parity-1.10.0.drv' failed
+installing 'godot-2.1.4'
+these derivations will be built:
+  /nix/store/j514j16fciihqg445y90hmy2fk4fs1sk-godot-2.1.4.drv
+building '/nix/store/j514j16fciihqg445y90hmy2fk4fs1sk-godot-2.1.4.drv'...
+unpacking sources
+unpacking source archive /nix/store/6rn606wkcqmgs5qg1gclaqrh43hspzja-source
+source root is source
+patching sources
+applying patch /nix/store/nc25ig7r9i0klxhxbjqmr8xsc0ib0qp5-pkg_config_additions.patch
+patching file platform/x11/detect.py
+Hunk #1 succeeded at 143 (offset 4 lines).
+configuring
+no configure script, doing nothing
+building
+scons: Reading SConscript files ...
+Your configured compiler appears to be GCC 7, which triggers issues in release builds for this version of Godot (fixed in Godot 3.0+).
+You can use the Clang compiler instead with the `use_llvm=yes` option, or configure another compiler such as GCC 5 using the CC, CXX and LD flags.
+Aborting..
+builder for '/nix/store/j514j16fciihqg445y90hmy2fk4fs1sk-godot-2.1.4.drv' failed with exit code 255
+error: build of '/nix/store/j514j16fciihqg445y90hmy2fk4fs1sk-godot-2.1.4.drv' failed
 ```
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.10-1-MANJARO, Manjaro Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(trialism): `"nixpkgs-18.09pre132003.13e74a838db"`
+ - nixpkgs: `/home/trialism/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37623
