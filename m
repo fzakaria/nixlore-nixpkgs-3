@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple outputs for haskell ecosystem
-Date: Tue, 28 Nov 2017 15:00:16 +0000
-Message-ID: <4504.closed.1511881216@nixpkgs.nixlore.dev>
-In-Reply-To: <4504@nixpkgs.nixlore.dev>
-References: <4504@nixpkgs.nixlore.dev>
+Subject: Re: Document GTK3 app dependencies
+Date: Thu, 22 Mar 2018 17:16:16 +0000
+Message-ID: <4369.c375386703@nixpkgs.nixlore.dev>
+In-Reply-To: <4369@nixpkgs.nixlore.dev>
+References: <4369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4504
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4369#issuecomment-375386703
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favour of https://github.com/NixOS/nixpkgs/issues/16285
