@@ -1,31 +1,38 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpointerbarrier: 17.10 -> 17.11
-Date: Thu, 22 Mar 2018 19:44:24 +0000
-Message-ID: <37648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpointerbarrier: 17.10 -> 17.11
+Date: Thu, 22 Mar 2018 19:44:25 +0000
+Message-ID: <37648.patch.db0a0d3d3a45@nixpkgs.nixlore.dev>
+In-Reply-To: <37648@nixpkgs.nixlore.dev>
+References: <37648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37648/commits/db0a0d3d3a457d3e533bd3777449cfd49ce5b61f
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xpointerbarrier/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37648
-base-commit: c90c6bb2de6d05c2f7ca26e0f985d022df47f7d9
+diff --git a/pkgs/tools/X11/xpointerbarrier/default.nix b/pkgs/tools/X11/xpointerbarrier/default.nix
+index 93bbe1ce0bc5..50d0ac4f2b9a 100644
+--- a/pkgs/tools/X11/xpointerbarrier/default.nix
++++ b/pkgs/tools/X11/xpointerbarrier/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, xorg, fetchFromGitHub }:
+ stdenv.mkDerivation rec {
+   name = "xpointerbarrier-${version}";
+-  version = "17.10";
++  version = "17.11";
+ 
+   src = fetchFromGitHub {
+     owner = "vain";
+     repo = "xpointerbarrier";
+     rev = "v${version}";
+-    sha256 = "0p4qc7ggndf74d2xdf38659prx3r3lfi5jc8nmqx52c9fqdshcrk";
++    sha256 = "0s6bd58xjyc2nqzjq6aglx6z64x9xavda3i6p8vrmxqmcpik54nm";
+   };
+ 
+   buildInputs = [ xorg.libX11 xorg.libXfixes xorg.libXrandr ];
