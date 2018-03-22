@@ -1,98 +1,106 @@
 From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bazel: enable Darwin building
-Date: Thu, 22 Mar 2018 03:57:17 +0000
-Message-ID: <37608.patch.e398d60f7cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tensorflow: enable Darwin building
+Date: Thu, 22 Mar 2018 03:57:18 +0000
+Message-ID: <37608.patch.e215aef44365@nixpkgs.nixlore.dev>
 In-Reply-To: <37608@nixpkgs.nixlore.dev>
 References: <37608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608/commits/e398d60f7cb9e99de9ef73fbed1bc7ebfa843130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608/commits/e215aef443654a2871c3d340539c95a9e43922f4
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hacky method to solidify NIX_* env vars as Bazel does not pass these through when calling cc/cxx
+bazel cc/cxx hacks on darwin
 ---
- .../tools/build-managers/bazel/default.nix    | 25 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 23 insertions(+), 6 deletions(-)
+ .../python-modules/tensorflow/default.nix     | 29 +++++++++++++++++--
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index a43985727bf9..cc2519dbcc93 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -1,4 +1,6 @@
- { stdenv, lib, fetchurl, jdk, zip, unzip, bash, writeScriptBin, coreutils, makeWrapper, which, python
-+, CoreServices
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 85dd30118cc3..74c9eae7c107 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -11,6 +11,8 @@
+ , sse42Support ? false
+ , avx2Support ? false
+ , fmaSupport ? false
 +
- # Always assume all markers valid (don't redownload dependencies).
- # Also, don't clean up environment variables.
- , enableNixHacks ? false
-@@ -13,7 +15,7 @@ stdenv.mkDerivation rec {
-     description = "Build tool that builds code quickly and reliably";
++, Accelerate, IOKit, Security
+ }:
+ 
+ assert cudaSupport -> nvidia_x11 != null
+@@ -58,7 +60,8 @@ let
+     nativeBuildInputs = [ swig which ];
+ 
+     buildInputs = [ python jemalloc openmpi glibcLocales numpy ]
+-      ++ lib.optionals cudaSupport [ cudatoolkit cudnn nvidia_x11 ];
++      ++ lib.optionals cudaSupport [ cudatoolkit cudnn nvidia_x11 ]
++      ++ lib.optionals stdenv.isDarwin [ Accelerate IOKit Security ];
+ 
+     preConfigure = ''
+       patchShebangs configure
+@@ -88,7 +91,10 @@ let
+ 
+     hardeningDisable = [ "all" ];
+ 
++    # monolithic config generates a single tensorflow .so, which resolves linking issues on Darwin
++    # See https://github.com/tensorflow/tensorflow/blob/37aa430d84ced579342a4044c89c236664be7f68/configure.py#L1228
+     bazelFlags = [ "--config=opt" ]
++                 ++ lib.optional stdenv.isDarwin "--config=monolithic"
+                  ++ lib.optional sse42Support "--copt=-msse4.2"
+                  ++ lib.optional avx2Support "--copt=-mavx2"
+                  ++ lib.optional fmaSupport "--copt=-mfma"
+@@ -105,11 +111,30 @@ let
+     };
+ 
+     buildAttrs = {
++      # Here we use `declare` to solidify the environment (NIX_CFLAGS_COMPILE, etc) for when cc/cxx/ld is called
++      # It's gross but it works!
++      # We also set CC to `CC || CXX` since Bazel invokes CC for C++ files occasionally
+       preBuild = ''
+         patchShebangs .
+         find -type f -name CROSSTOOL\* -exec sed -i \
+           -e 's,/usr/bin/ar,${binutils.bintools}/bin/ar,g' \
+           {} \;
++      '' + lib.optionalString stdenv.isDarwin ''
++        export CC="$(pwd)/cc.sh"
++        export CXX="$(pwd)/cxx.sh"
++        export LD="$(pwd)/ld.sh"
++
++        echo "#!/usr/bin/env bash" >> test.sh
++        chmod +x test.sh
++        declare -px >> test.sh
++        cp test.sh cc.sh
++        cp test.sh cxx.sh
++        cp test.sh ld.sh
++
++        echo "(clang \"\$@\" ) || (clang++ \"\$@\" )" >> cc.sh
++        echo "export isCpp=1; export cppInclude=1" >> cxx.sh
++        echo "(clang++ \"\$@\") " >> cxx.sh
++        echo "(ld \"\$@\") " >> ld.sh
+       '';
+ 
+       installPhase = ''
+@@ -150,6 +175,6 @@ in buildPythonPackage rec {
      license = licenses.asl20;
-     maintainers = [ maintainers.philandstuff ];
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
+     maintainers = with maintainers; [ jyp abbradar ];
+     platforms = with platforms; if cudaSupport then linux else linux ++ darwin;
+-    broken = !(xlaSupport -> cudaSupport);
++    broken = !(xlaSupport -> cudaSupport) || (stdenv.isDarwin && cudaSupport);
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e11a541a2515..072d49b42368 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19781,6 +19781,8 @@ EOF
+     inherit (pkgs.linuxPackages) nvidia_x11;
+     cudatoolkit = pkgs.cudatoolkit9;
+     cudnn = pkgs.cudnn_cudatoolkit9;
++
++    inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate IOKit Security;
    };
  
-   name = "bazel-${version}";
-@@ -45,7 +47,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     jdk
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-   nativeBuildInputs = [
-     zip
-@@ -60,8 +62,21 @@ stdenv.mkDerivation rec {
-   # detector (see com.google.devtools.build.lib.skyframe.FileFunction).
-   # Change this to $(mktemp -d) as soon as we figure out why.
- 
--  buildPhase = ''
-+  # Darwin-only hacks to work around Bazel calling CC without NIX_* env vars, which provide framework paths
-+  buildPhase = (lib.optionalString stdenv.isDarwin ''
-+    echo "#!${customBash}/bin/bash" >> cc.sh
-+    chmod +x cc.sh
-+    export CC=$(pwd)/cc.sh
-+    export CXX=$(pwd)/cxx.sh
-+    declare -px >> cc.sh
-+    cp cc.sh cxx.sh
-+
-+    echo "clang \"\$@\" || clang++ \"\$@\" " >> cc.sh
-+    echo "export isCpp=1; export cppInclude=1" >> cxx.sh
-+    echo "clang++ \"\$@\"" >> cxx.sh
-+  '') + ''
-     export TMPDIR=/tmp
-+
-     ./compile.sh
-     ./output/bazel --output_user_root=/tmp/.bazel build //scripts:bash_completion \
-       --spawn_strategy=standalone \
-@@ -70,8 +85,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Build the CPP and Java examples to verify that Bazel works.
--
--  doCheck = true;
-+  # This is disabled on Darwin due to Bazel mangling calls to CC/LD
-+  doCheck = (!stdenv.isDarwin);
-   checkPhase = ''
-     export TEST_TMPDIR=$(pwd)
-     ./output/bazel test --test_output=errors \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c5bc5fd2804..bb4c3fae9713 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7462,7 +7462,9 @@ with pkgs;
-   bam = callPackage ../development/tools/build-managers/bam {};
- 
-   bazel_0_4 = callPackage ../development/tools/build-managers/bazel/0.4.nix { };
--  bazel = callPackage ../development/tools/build-managers/bazel { };
-+  bazel = callPackage ../development/tools/build-managers/bazel {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   buildBazelPackage = callPackage ../build-support/build-bazel-package { };
- 
+   tensorflowWithoutCuda = self.tensorflow.override {
