@@ -1,64 +1,70 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] yelp: clean up
-Date: Thu, 22 Mar 2018 23:57:33 +0000
-Message-ID: <37677.patch.087ca0ca24b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] gnome3.geary: clean up
+Date: Thu, 22 Mar 2018 23:57:34 +0000
+Message-ID: <37677.patch.efd53598f8d2@nixpkgs.nixlore.dev>
 In-Reply-To: <37677@nixpkgs.nixlore.dev>
 References: <37677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/087ca0ca24b633851ebf4fa6b6aa520fc2381d77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/efd53598f8d203271179ee1dfda836e48868426b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/yelp/default.nix | 27 ++++++++++-----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ pkgs/desktops/gnome-3/misc/geary/default.nix | 21 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/yelp/default.nix b/pkgs/desktops/gnome-3/core/yelp/default.nix
-index 60b91aaa04a3..691ec2fdb94a 100644
---- a/pkgs/desktops/gnome-3/core/yelp/default.nix
-+++ b/pkgs/desktops/gnome-3/core/yelp/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, intltool, fetchurl, webkitgtk, pkgconfig, gtk3, glib
--, file, librsvg, gnome3, gdk_pixbuf, sqlite, groff
--, bash, makeWrapper, itstool, libxml2, libxslt, icu, gst_all_1
-+, gnome3, sqlite
-+, itstool, libxml2, libxslt, gst_all_1
- , wrapGAppsHook }:
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index 5a95802b81a7..1994b587fbd3 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -5,18 +5,17 @@
+ , gnome3, librsvg, gnome-doc-utils, webkitgtk }:
  
+ let
+-  majorVersion = "0.12";
++  pname = "geary";
++  version = "0.12.1";
+ in
  stdenv.mkDerivation rec {
-@@ -12,21 +12,20 @@ stdenv.mkDerivation rec {
-     sha256 = "05qzczxnxk374cp4an166gv60nkbd0jq3pp2fwy7s9rnkm55jz6v";
-   };
+-  name = "geary-${majorVersion}.1";
++  name = "${pname}-${version}";
  
-+  nativeBuildInputs = [ pkgconfig intltool itstool wrapGAppsHook ];
-+  buildInputs = [
-+    gtk3 glib webkitgtk sqlite
-+    libxml2 libxslt gnome3.yelp-xsl
-+    gnome3.defaultIconTheme
-+    gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-+  ];
-+
-   passthru = {
--    updateScript = gnome3.updateScript { packageName = "yelp"; };
-+    updateScript = gnome3.updateScript {
-+      packageName = "yelp";
-+    };
+   src = fetchurl {
+-    url = "mirror://gnome/sources/geary/${majorVersion}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+     sha256 = "12hbpd5j3rb122nrsqmgsg31x82xl0ksm0nmsl614v1dd7crqnh6";
    };
  
 -  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
 -
--  preConfigure = "substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file";
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gtk3 glib webkitgtk intltool itstool sqlite
--                  libxml2 libxslt icu file makeWrapper gnome3.yelp-xsl
--                  librsvg gdk_pixbuf gnome3.defaultIconTheme groff
--                  gnome3.gsettings-desktop-schemas wrapGAppsHook
--                  gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];
--
+   nativeBuildInputs = [ vala_0_40 intltool pkgconfig wrapGAppsHook cmake ninja desktop-file-utils gnome-doc-utils gobjectIntrospection ];
+   buildInputs = [
+     gtk3 enchant webkitgtk libnotify libcanberra-gtk3 gnome3.libgee libsecret gmime sqlite
+@@ -28,15 +27,21 @@ stdenv.mkDerivation rec {
+     "-DISOCODES_DIRECTORY=${isocodes}/share/xml/iso-codes"
+   ];
+ 
+-  preConfigure = ''
+-    substituteInPlace src/CMakeLists.txt --replace '`''${PKG_CONFIG_EXECUTABLE} --variable=girdir gobject-introspection-1.0`' '${webkitgtk.dev}/share/gir-1.0'
+-  '';
++  # TODO: This is bad, upstream should fix their code.
++  PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "${webkitgtk.dev}/share/gir-1.0";
+ 
+   preFixup = ''
+     # Add geary to path for geary-attach
+     gappsWrapperArgs+=(--prefix PATH : "$out/bin")
+   '';
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
++    };
++  };
++
    meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Yelp;
-     description = "The help viewer in Gnome";
+     homepage = https://wiki.gnome.org/Apps/Geary;
+     description = "Mail client for GNOME 3";
