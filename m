@@ -1,32 +1,31 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "Alex Vorobiev" <alexander.vorobiev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpdf: Don't try to wrap xpdf binary on Darwin if it wasn't requested (enableGUI = false)
-Date: Thu, 22 Mar 2018 17:29:43 +0000
-Message-ID: <37637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update default.nix
+Date: Thu, 22 Mar 2018 17:29:44 +0000
+Message-ID: <37637.patch.8c7883c027c7@nixpkgs.nixlore.dev>
+In-Reply-To: <37637@nixpkgs.nixlore.dev>
+References: <37637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37637/commits/8c7883c027c7e4cecf3d2cf06283100ae6576c13
 X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The postInstall clause wants to wrap xpdf on Darwin even if it was't built (enableGUI = false)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xpdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37637
-base-commit: 8bef1a5cb87ef7a7aabae7b30fc3efd704a6b30a
+diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+index 3b05c9be451f..3cb416a5f7cb 100644
+--- a/pkgs/applications/misc/xpdf/default.nix
++++ b/pkgs/applications/misc/xpdf/default.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
++  postInstall = stdenv.lib.optionalString (stdenv.isDarwin && enableGUI) ''
+     wrapProgram $out/bin/xpdf \
+       --set QT_PLUGIN_PATH ${qtbase.bin}/${qtbase.qtPluginPrefix}:${qtsvg.bin}/${qtbase.qtPluginPrefix}
+   '';
