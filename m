@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5.systemsettings can't load: kcm_splashscreen, kcm_desktoptheme, kcm_lookandfeel
-Date: Tue, 20 Mar 2018 10:45:35 +0000
-Message-ID: <27050.c374552387@nixpkgs.nixlore.dev>
-In-Reply-To: <27050@nixpkgs.nixlore.dev>
-References: <27050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrome: fix fallout from #26512
+Date: Thu, 22 Mar 2018 16:46:01 +0000
+Message-ID: <26614.c375375810@nixpkgs.nixlore.dev>
+In-Reply-To: <26614@nixpkgs.nixlore.dev>
+References: <26614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27050#issuecomment-374552387
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26614#issuecomment-375375810
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cx405 In your NixOS 17.09 profile, is there anything in `/run/current-system/sw/lib/qt5`? It should be empty. If it is not empty, is there anything in `/run/current-system/sw/lib/qt-5.9`?
+There's a similar issue with telegram-desktop!
