@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: python: sphinx build fails for python 3.4
-Date: Wed, 21 Mar 2018 23:59:22 +0000
-Message-ID: <10770.closed.1521676762@nixpkgs.nixlore.dev>
-In-Reply-To: <10770@nixpkgs.nixlore.dev>
-References: <10770@nixpkgs.nixlore.dev>
+Subject: Re: nix-push fails on Darwin when build-use-chroot = true
+Date: Thu, 22 Mar 2018 02:13:40 +0000
+Message-ID: <10853.c375155855@nixpkgs.nixlore.dev>
+In-Reply-To: <10853@nixpkgs.nixlore.dev>
+References: <10853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10853#issuecomment-375155855
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+'nix-push' is no longer supported on Nix.
