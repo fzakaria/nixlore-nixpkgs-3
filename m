@@ -1,47 +1,56 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dbus-broker: clean up
-Date: Thu, 22 Mar 2018 08:40:38 +0000
-Message-ID: <37613.patch.d04ab628c515@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pipewire: clean up
+Date: Thu, 22 Mar 2018 08:40:39 +0000
+Message-ID: <37613.patch.0bf6fb76f5ec@nixpkgs.nixlore.dev>
 In-Reply-To: <37613@nixpkgs.nixlore.dev>
 References: <37613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37613/commits/d04ab628c515910c709c5bac03a7b53506bf0325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37613/commits/0bf6fb76f5ec8e218b5d93bbb3ef50ee22cb0827
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dbus-broker/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix     | 6 ++----
+ pkgs/development/libraries/pipewire/fix-paths.patch | 8 --------
+ 2 files changed, 2 insertions(+), 12 deletions(-)
+ delete mode 100644 pkgs/development/libraries/pipewire/fix-paths.patch
 
-diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
-index c97f1b54622a..5d0728b7e240 100644
---- a/pkgs/os-specific/linux/dbus-broker/default.nix
-+++ b/pkgs/os-specific/linux/dbus-broker/default.nix
-@@ -17,13 +17,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 90174bf749ad..57580de2401b 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -29,15 +29,13 @@ in stdenv.mkDerivation rec {
+     alsaLib ffmpeg libjack2 libudev libva xorg.libX11 sbc SDL2
+   ];
  
-   buildInputs = [ dbus glib linuxHeaders systemd ];
- 
--  enableParallelBuilding = true;
+-  patches = [
+-    ./fix-paths.patch
+-  ];
 -
--  prePatch = ''
--    substituteInPlace meson.build \
--      --replace "dep_systemd.get_pkgconfig_variable('systemdsystemunitdir')" "'$out/lib/systemd/system'" \
--      --replace "dep_systemd.get_pkgconfig_variable('systemduserunitdir')"   "'$out/lib/systemd/user'"
--  '';
-+  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
+   mesonFlags = [
+     "-Denable_docs=true"
+     "-Denable_gstreamer=true"
+   ];
+ 
 +  PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
++
+   FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
  
-   postInstall = ''
-     install -Dm644 ../README $out/share/doc/dbus-broker/README
-@@ -32,8 +27,6 @@ stdenv.mkDerivation rec {
-       -e 's,^ExecReload.*busctl,ExecReload=${systemd}/bin/busctl,'
-   '';
- 
--  checkPhase = "ninja test";
--
    doCheck = true;
- 
-   meta = with stdenv.lib; {
+diff --git a/pkgs/development/libraries/pipewire/fix-paths.patch b/pkgs/development/libraries/pipewire/fix-paths.patch
+deleted file mode 100644
+index 5a07c6271e14..000000000000
+--- a/pkgs/development/libraries/pipewire/fix-paths.patch
++++ /dev/null
+@@ -1,8 +0,0 @@
+---- a/src/daemon/systemd/user/meson.build
+-+++ b/src/daemon/systemd/user/meson.build
+-@@ -1,4 +1,4 @@
+--systemd_user_services_dir = systemd.get_pkgconfig_variable('systemduserunitdir')
+-+systemd_user_services_dir = join_paths(get_option('prefix'), 'etc', 'systemd', 'user')
+- 
+- install_data(sources : 'pipewire.socket', install_dir : systemd_user_services_dir)
+- 
