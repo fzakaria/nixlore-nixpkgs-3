@@ -1,31 +1,62 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parity: new release 1.10.0
-Date: Thu, 22 Mar 2018 17:30:47 +0000
-Message-ID: <37618.c375392122@nixpkgs.nixlore.dev>
-In-Reply-To: <37618@nixpkgs.nixlore.dev>
-References: <37618@nixpkgs.nixlore.dev>
+Subject: Rabbitmq is broken on release-18.03
+Date: Thu, 22 Mar 2018 17:36:28 +0000
+Message-ID: <37638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37618#issuecomment-375392122
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37638
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37618&attempt_id=9691e4e9-2de4-4514-8cb9-82762f93c50d)
-
-Attempted: parity, parity-beta
-
-Partial log (click to expand)
+## Issue description
+`rabbitmq_server` fails to build on release-18.03 (a614f9f4c1b) but it builds on master.
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5
-shrinking /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5/bin/librlp_derive.so
-shrinking /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5/bin/parity
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5/bin
-patching script interpreter paths in /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5
-checking for references to /build in /nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5...
-/nix/store/x9z3vg3w458skka82s7shb6q1j6q8kyw-parity-1.9.5
-/nix/store/apij4x8h58m5874b7vrb9a4xfrwws3jh-parity-1.10.0
+nix-build ./ -A rabbitmq_server 
+these derivations will be built:
+  /nix/store/ijvnmcf4zhc7jkv16k045s0pyrd0c1z2-rabbitmq-server-3.6.15.drv
+building '/nix/store/ijvnmcf4zhc7jkv16k045s0pyrd0c1z2-rabbitmq-server-3.6.15.drv'...
+...
+...
+...
+build flags: SHELL=/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash
+init terminating in do_boot ()
+
+Crash dump is being written to: erl_crash.dump...done
+make[1]: Entering directory '/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/rabbit_common'
+make[2]: Entering directory '/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/recon'
+ DEPEND recon.d
+{"init terminating in do_boot",{'cannot get bootfile','start_clean.boot'}}
+init terminating in do_boot ()
+
+Crash dump is being written to: erl_crash.dump...done
+make[2]: *** [/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/rabbit_common/erlang.mk:5092: recon.d] Error 1
+...
+...
 ```
+
+### Steps to reproduce
+```
+cd nixpkgs/
+git checkout a614f9f4c1ba72a9f0dedb3332aeec480c3c46c8
+nix-build ./ -A rabbitmq_server
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.9.80, NixOS, 17.09.3008.c831224528c (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.12pre5873_b76e282d`
+ - channels(lewo): `"contrail, contrail-testing"`
+ - channels(root): `"nixos-17.09.3008.c831224528c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37638
