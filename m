@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 22 Mar 2018 22:45:25 +0000
-Message-ID: <37012.c375481988@nixpkgs.nixlore.dev>
+Date: Thu, 22 Mar 2018 23:12:01 +0000
+Message-ID: <37012.c375487561@nixpkgs.nixlore.dev>
 In-Reply-To: <37012@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-375481988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-375487561
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=a22f0221-d9c5-4a04-828b-93200f9c1f29)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37012&attempt_id=57a1ae87-6dce-4f64-adec-ef54faf6d107)
 
-Attempted: darwin.libiconv, gettext, libiconv, streamripper
+Attempted: gettext, libiconv
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pcmciaUtils
+The following builds were skipped because they don't evaluate on x86_64-linux: darwin.libiconv
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/c97c5xylzxv2lq59n4kfv4rh2q6lgmji-CF-osx-10.10.5.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/smyycpha08phf6gfaxhsnxgsinwpx5b4-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/sjgwx8g6qafjwrns5f8zfx0wdd5xi83f-python-2.7.14.drv': 14 dependencies couldn't be built
-cannot build derivation '/nix/store/k3jvpbxrxnkiv85incn9biqwxa3i9md7-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/s526axh62chwj0rj3r0mfmln3mkpd023-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/8hky7n7x0qfq0md84mxs47bdxv46qncr-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/nab25qsimh9cyimn47n68np0dfpw3j40-python-2.7.14.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/h5aiada57ihi9dmr93v7lxl7vqp3hang-glib-2.56.0.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/gvsybch11ywyzchp31sa9irsdnin8z62-streamripper-1.64.6.drv': 7 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/3kacb294b8lk7rgwkdvk2qbbsw83kjqs-gettext-0.19.8.drv', '/nix/store/gm7cgjc3bgc74lc45rrnbz7df2ahkcib-libiconv-osx-10.11.6.drv', '/nix/store/gvsybch11ywyzchp31sa9irsdnin8z62-streamripper-1.64.6.drv' failed
+cannot build derivation '/nix/store/zxh38bfsq6jyprwqk3zn8ff62zsjfdxg-diffutils-3.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/6v02nc32h21wx7233dl3cllyb8dnlxxc-ed-1.14.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/axvn9sznzc41c9d4f8awrkr8jzsy0d0m-findutils-4.6.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/3d2ky6wgv4w1bdv5jh9jazgpbyxlx438-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/cdkn3dsl4zbxsrjihwfas6g9cjk24811-patch-2.7.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/k4zxkvj15dyfg1g6wnamzlr6afignmwk-stdenv-linux.drv': 23 dependencies couldn't be built
+cannot build derivation '/nix/store/mi12cpd5mszcfrkhrv14c29a4rz16iki-stdenv-linux.drv': 23 dependencies couldn't be built
+cannot build derivation '/nix/store/ncndrrm6bdpb5b5d59b47qpp1zpj1qk0-gettext-0.19.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/np6hvshyw02kkli964aghpd6hh8pw4g4-glibc-iconv-2.27.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/ncndrrm6bdpb5b5d59b47qpp1zpj1qk0-gettext-0.19.8.drv', '/nix/store/np6hvshyw02kkli964aghpd6hh8pw4g4-glibc-iconv-2.27.drv' failed
 ```
