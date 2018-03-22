@@ -1,40 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] sonata: remove gnome-themes-extra usage
-Date: Thu, 22 Mar 2018 23:57:21 +0000
-Message-ID: <37677.patch.e539a439889d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] spice-up: clean up
+Date: Thu, 22 Mar 2018 23:57:22 +0000
+Message-ID: <37677.patch.9de4363fb486@nixpkgs.nixlore.dev>
 In-Reply-To: <37677@nixpkgs.nixlore.dev>
 References: <37677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/e539a439889d96bdc41a3bfda75e266ad6486d24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/9de4363fb4869b8aff28e2b1c0a2c9d9fd00877d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sonata/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/office/spice-up/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-index 1afb36571bd9..55c3dfa92e30 100644
---- a/pkgs/applications/audio/sonata/default.nix
-+++ b/pkgs/applications/audio/sonata/default.nix
-@@ -19,7 +19,7 @@ in buildPythonApplication rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
-     intltool wrapGAppsHook
--    gnome3.gnome-themes-standard gnome3.defaultIconTheme
-+    gnome3.defaultIconTheme
-     gnome3.gsettings-desktop-schemas
-   ];
+diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
+index e26471de5761..520510698e3c 100644
+--- a/pkgs/applications/office/spice-up/default.nix
++++ b/pkgs/applications/office/spice-up/default.nix
+@@ -6,6 +6,7 @@
+ , gtk3
+ , granite
+ , gnome3
++, gobjectIntrospection
+ , json-glib
+ , cmake
+ , ninja
+@@ -26,11 +27,6 @@ stdenv.mkDerivation rec {
+   };
+   USER = "nix-build-user";
  
-@@ -28,8 +28,6 @@ in buildPythonApplication rec {
-     sed -i '/localmpd/d' sonata/consts.py
-   '';
- 
--  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
+-  XDG_DATA_DIRS = stdenv.lib.concatStringsSep ":" [
+-    "${granite}/share"
+-    "${gnome3.libgee}/share"
+-  ];
 -
-   propagatedBuildInputs = [
-     gobjectIntrospection gtk3 pygobject3
+   nativeBuildInputs = [
+     pkgconfig
+     wrapGAppsHook
+@@ -39,6 +35,7 @@ stdenv.mkDerivation rec {
+     ninja
+     gettext
+     libxml2
++    gobjectIntrospection # For setup hook
    ];
+   buildInputs = [
+     gtk3
+@@ -47,7 +44,6 @@ stdenv.mkDerivation rec {
+     json-glib
+     libgudev
+     libevdev
+-    gnome3.gnome-themes-standard
+   ];
+ 
+   meta = with stdenv.lib; {
