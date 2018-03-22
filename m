@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dlib: 19.9 -> 19.10
-Date: Thu, 22 Mar 2018 15:38:30 +0000
-Message-ID: <37627.merged.1521733110@nixpkgs.nixlore.dev>
-In-Reply-To: <37627@nixpkgs.nixlore.dev>
-References: <37627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: 2.2.2 -> 2.3.2
+Date: Thu, 22 Mar 2018 15:43:46 +0000
+Message-ID: <37628.c375353753@nixpkgs.nixlore.dev>
+In-Reply-To: <37628@nixpkgs.nixlore.dev>
+References: <37628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37627
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37628#issuecomment-375353753
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec4573f4c9e4ad5e05319b13adef1a804d52db0.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37628&attempt_id=6829ead7-3f86-4c60-9a86-7419e433c236)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: fflas-ffpack
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
