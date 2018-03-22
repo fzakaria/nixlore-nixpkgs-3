@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "TealG" <TealG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.21 -> 8.2.22
-Date: Thu, 22 Mar 2018 20:44:26 +0000
-Message-ID: <37652.c375451318@nixpkgs.nixlore.dev>
-In-Reply-To: <37652@nixpkgs.nixlore.dev>
-References: <37652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleearth: 7.1.4.1529 -> 7.1.8.3036-r0
+Date: Thu, 22 Mar 2018 20:47:14 +0000
+Message-ID: <37655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37652#issuecomment-375451318
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37655
+X-GitHub-Login: TealG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37652&attempt_id=65b78341-7a56-446f-b84c-aac593dc8cdb)
+###### Motivation for this change
 
-Attempted: ircdHybrid
+Fixes broken URL and broken start script (sha256 of the debs remains the same)
+Tested on NixOS 17.09, it builds, but the program hangs at the splash screen.
+Not sure if it's just my system or happens to others as well, testing/feedback welcome.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/lib/ircd-hybrid/modules/m_die.so
-shrinking /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/lib/ircd-hybrid/modules/m_bmask.so
-shrinking /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/bin/ircd
-shrinking /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/bin/mkpasswd
-gzipping man pages under /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/lib  /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22/bin
-patching script interpreter paths in /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22
-checking for references to /build in /nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22...
-/nix/store/n2r0nyc2csp35gyb3z3vb343hpgxlr30-ircd-hybrid-8.2.22
-```
+See also #30491
+cc @viric  @peterhoeg @chris-martin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37655
+base-commit: e718df678de341a37ef503ae10fb34c62bedfe0a
