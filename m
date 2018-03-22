@@ -1,15 +1,19 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycurl: fix darwin build
-Date: Thu, 22 Mar 2018 09:21:46 +0000
-Message-ID: <37347.c375230186@nixpkgs.nixlore.dev>
-In-Reply-To: <37347@nixpkgs.nixlore.dev>
-References: <37347@nixpkgs.nixlore.dev>
+Subject: Re: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
+Date: Thu, 22 Mar 2018 09:27:43 +0000
+Message-ID: <37314.c375231857@nixpkgs.nixlore.dev>
+In-Reply-To: <37314@nixpkgs.nixlore.dev>
+References: <37314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37347#issuecomment-375230186
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314#issuecomment-375231857
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp I found the tests to be flaky (in 7.19.5.1 and 7.43.0.1). https://github.com/NixOS/nixpkgs/pull/37614 marks them as flaky and doesn't cause a build failure.
+@7c6f434c thanks for the ping
+
+As far as I remember, all those patches were fixing gcc 7.3 issues. As I understand, only beta (or even dev) should be ready for gcc 7.3. We can either try to use older GCC or look for even more patches from bleeding edge of the master branch.
+
+Unfortunately I won't be able to work on this in coming several days, so if anyone is up for it, please go ahead and try this.
