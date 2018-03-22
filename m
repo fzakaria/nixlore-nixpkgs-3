@@ -1,36 +1,34 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
-Date: Thu, 22 Mar 2018 03:57:15 +0000
-Message-ID: <37608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bazel: add JAVA_HOME to wrapProgram
+Date: Thu, 22 Mar 2018 03:57:16 +0000
+Message-ID: <37608.patch.a52aaf8177c5@nixpkgs.nixlore.dev>
+In-Reply-To: <37608@nixpkgs.nixlore.dev>
+References: <37608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608/commits/a52aaf8177c5252ae06588a29e15cc9237d255b8
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tracking for WIP patches.
-
- * Need to break apart commits since some Bazel commits are mixed in with the tf commit
- * need to set LD to re-enable bazel tests on Darwin
- * also need to make the changes Darwin only since linux doesn't need these hacks. usually just lib.optionalString
-###### Things done
-With this PR tf is buildable for py27/py36, sidestepping the unicode mismatch when using a wheel for py27. This also enables tf c++ artifacts, but I haven't tested those yet.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+removes need to include jdk/jre in dependent packages
 ---
+ pkgs/development/tools/build-managers/bazel/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37608
-base-commit: 6e4a51fe54df3e2965d15d9317460aaed17b0dbf
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index 6e974b7e93d6..a43985727bf9 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -83,7 +83,9 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     mv output/bazel $out/bin
+-    wrapProgram "$out/bin/bazel" --prefix PATH : "${lib.makeBinPath [ stdenv.cc jdk ]}"
++    wrapProgram "$out/bin/bazel" \
++      --prefix PATH : "${lib.makeBinPath [ stdenv.cc jdk ]}" \
++      --set JAVA_HOME "${jdk}"
+     mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
+     mv output/bazel-complete.bash $out/share/bash-completion/completions/
+     cp scripts/zsh_completion/_bazel $out/share/zsh/site-functions/
