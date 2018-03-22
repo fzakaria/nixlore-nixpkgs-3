@@ -1,34 +1,15 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] parity: patch fixes
-Date: Thu, 22 Mar 2018 11:58:14 +0000
-Message-ID: <37618.patch.cac10651ea9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Merge branch 'master' of https://github.com/nixos/nixpkgs
+Date: Thu, 22 Mar 2018 11:58:15 +0000
+Message-ID: <37618.patch.b2bc1902b9f1@nixpkgs.nixlore.dev>
 In-Reply-To: <37618@nixpkgs.nixlore.dev>
 References: <37618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37618/commits/cac10651ea9e96c828d0f032f6ad462a9b088ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37618/commits/b2bc1902b9f1fea9dfb7be5da643fb1286750d06
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../altcoins/parity/patches/vendored-sources-1.9.patch        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
-index 31c12d83fafd..d91b103c6cef 100644
---- a/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
-+++ b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
-@@ -1,9 +1,9 @@
- diff --git a/.cargo/config b/.cargo/config
- new file mode 100644
- index 000000000..0efb69724
----- a/.cargo/config
-+--- /dev/null
- +++ b/.cargo/config
--@@ -0,0 +4,104 @@
-+@@ -0,0 +1,100 @@
- +
- +[source."https://github.com/alexcrichton/mio-named-pipes"]
- +git = "https://github.com/alexcrichton/mio-named-pipes"
+[nixlore: commit b2bc1902b9f1fea9dfb7be5da643fb1286750d06 is a merge and has no patch of its own.]
