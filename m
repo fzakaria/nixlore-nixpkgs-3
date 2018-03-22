@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: Setup default macOS flags
-Date: Thu, 22 Mar 2018 20:30:48 +0000
-Message-ID: <37015.c375447263@nixpkgs.nixlore.dev>
-In-Reply-To: <37015@nixpkgs.nixlore.dev>
-References: <37015@nixpkgs.nixlore.dev>
+Subject: Re: erlang: Build error caused by unrelated changes to `buildRubyGem`
+Date: Thu, 22 Mar 2018 21:28:02 +0000
+Message-ID: <36853.c375463442@nixpkgs.nixlore.dev>
+In-Reply-To: <36853@nixpkgs.nixlore.dev>
+References: <36853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37015#issuecomment-375447263
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36853#issuecomment-375463442
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be surprised if this causes any major issues, if everything looks ok we should probably backport this to 18.03. I've seen a number of build failures that look related to this.
+To see if this fixes things you need to do so on a builder that fails as-is.  Yours shouldn't, mine doesn't, etc.-- right now anything that convinces Nix to build (on your builder) is enough to fix it.
+
+Does your proposed change help a broken builder? If so that'd be great!
