@@ -1,71 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] gnome3.gedit: clean up
-Date: Thu, 22 Mar 2018 23:57:25 +0000
-Message-ID: <37677.patch.cb23f4dbeef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] gnome3.seahorse: clean up
+Date: Thu, 22 Mar 2018 23:57:26 +0000
+Message-ID: <37677.patch.556474aad99c@nixpkgs.nixlore.dev>
 In-Reply-To: <37677@nixpkgs.nixlore.dev>
 References: <37677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/cb23f4dbeef25b5205511772984a3e74fffe053e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/556474aad99c16417accf014fe6caeb7af96c439
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gedit/default.nix | 33 ++++++++++----------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+ .../gnome-3/apps/seahorse/default.nix         | 39 +++++++++----------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-index 864535794f87..7c90b16d86a1 100644
---- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, intltool, fetchurl, enchant, isocodes
-+{ stdenv, intltool, fetchurl
- , pkgconfig, gtk3, glib
--, bash, wrapGAppsHook, itstool, libsoup, libxml2
--, gnome3, librsvg, gdk_pixbuf, file, gspell }:
-+, wrapGAppsHook, itstool, libsoup, libxml2
-+, gnome3, gspell }:
+diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+index 1a8c2f55b1b0..60e8822135ce 100644
+--- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
++++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+@@ -4,37 +4,36 @@
+ , gnome3, librsvg, gdk_pixbuf, gpgme
+ , libsecret, avahi, p11-kit, openssh }:
  
- stdenv.mkDerivation rec {
-   name = "gedit-${version}";
-@@ -12,24 +12,23 @@ stdenv.mkDerivation rec {
-     sha256 = "0pyam0zi44xq776x20ycqnvmf86l98jns8ldv4m81gnp9wnhmycv";
+-stdenv.mkDerivation rec {
+-  name = "seahorse-${version}";
++let
++  pname = "seahorse";
+   version = "3.20.0";
++in stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/seahorse/${gnome3.versionBranch version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+     sha256 = "e2b07461ed54a8333e5628e9b8e517ec2b731068377bf376570aad998274c6df";
    };
  
 -  passthru = {
--    updateScript = gnome3.updateScript { packageName = "gedit"; attrPath = "gnome3.gedit"; };
+-    updateScript = gnome3.updateScript { packageName = "seahorse"; attrPath = "gnome3.seahorse"; };
 -  };
 -
--  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
-+  nativeBuildInputs = [ pkgconfig wrapGAppsHook intltool itstool libxml2 ];
+   doCheck = true;
  
--  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+-  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
 -
--  buildInputs = [ gtk3 glib intltool itstool enchant isocodes
--                  gdk_pixbuf gnome3.defaultIconTheme librsvg libsoup
--                  gnome3.libpeas gnome3.gtksourceview libxml2
--                  gnome3.gsettings-desktop-schemas gnome3.dconf file gspell ];
+   NIX_CFLAGS_COMPILE = "-I${gnome3.glib.dev}/include/gio-unix-2.0";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ gtk3 glib intltool itstool gnome3.gcr
+-                  gnome3.gsettings-desktop-schemas wrapGAppsHook gnupg
+-                  gdk_pixbuf gnome3.defaultIconTheme librsvg gpgme
+-                  libsecret avahi libsoup p11-kit vala
+-                  openssh ];
++  nativeBuildInputs = [ pkgconfig vala intltool itstool wrapGAppsHook ];
 +  buildInputs = [
-+    gtk3 glib
-+    gnome3.defaultIconTheme libsoup
-+    gnome3.libpeas gnome3.gtksourceview
-+    gnome3.gsettings-desktop-schemas gspell
++    gtk3 glib gnome3.gcr
++    gnome3.gsettings-desktop-schemas gnupg
++    gnome3.defaultIconTheme gpgme
++    libsecret avahi libsoup p11-kit
++    openssh
 +  ];
  
-   enableParallelBuilding = true;
- 
 -  preFixup = ''
--    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ gnome3.libpeas gnome3.gtksourceview ]}")
+-    gappsWrapperArgs+=(
+-      --prefix XDG_DATA_DIRS : "${gnome3.gnome-themes-standard}/share"
+-    )
 -  '';
 +  passthru = {
 +    updateScript = gnome3.updateScript {
-+      packageName = "gedit";
-+      attrPath = "gnome3.gedit";
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
 +    };
 +  };
  
    meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Gedit;
+     homepage = https://wiki.gnome.org/Apps/Seahorse;
