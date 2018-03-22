@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tensorflow (python 2.7) breaks at runtime if listed after protobuf in buildInputs
-Date: Thu, 22 Mar 2018 08:11:22 +0000
-Message-ID: <37609.c375212418@nixpkgs.nixlore.dev>
-In-Reply-To: <37609@nixpkgs.nixlore.dev>
-References: <37609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: init at 8.8+beta1
+Date: Thu, 22 Mar 2018 08:15:01 +0000
+Message-ID: <37591.c375213227@nixpkgs.nixlore.dev>
+In-Reply-To: <37591@nixpkgs.nixlore.dev>
+References: <37591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37609#issuecomment-375212418
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37591#issuecomment-375213227
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @abbradar @jyp
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37591&attempt_id=094cfe74-0740-4f4d-b63d-8ccd7703199c)
+
+Attempted: coq_8_8
+
+Partial log (click to expand)
+```
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+/nix/store/mc59m6gl51haasqhavk1hxdhjn56hi7k-coq-8.8+beta1
+```
