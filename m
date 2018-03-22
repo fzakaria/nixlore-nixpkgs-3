@@ -1,98 +1,31 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile: Fix and clean up `libtool` propagation fixes
-Date: Thu, 22 Mar 2018 20:15:50 +0000
-Message-ID: <37651.patch.72984210ab06@nixpkgs.nixlore.dev>
-In-Reply-To: <37651@nixpkgs.nixlore.dev>
-References: <37651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick7: 7.0.7-22 -> 7.0.7-27
+Date: Thu, 22 Mar 2018 20:19:43 +0000
+Message-ID: <37650.c375443739@nixpkgs.nixlore.dev>
+In-Reply-To: <37650@nixpkgs.nixlore.dev>
+References: <37650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37651/commits/72984210ab06dc3a56a1c2b666f3528ec5dcaadf
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37650#issuecomment-375443739
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #37548
----
- pkgs/development/interpreters/guile/2.0.nix     | 16 ++++++++++------
- pkgs/development/interpreters/guile/default.nix | 16 ++++++++++------
- 2 files changed, 20 insertions(+), 12 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37650&attempt_id=f0f179fd-e8d3-40dc-8935-bfd433263fe9)
 
-diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index afd90397e232..2c9aec5b6952 100644
---- a/pkgs/development/interpreters/guile/2.0.nix
-+++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -27,12 +27,15 @@
-   nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
-   buildInputs = [ readline libtool libunistring libffi ];
- 
--  propagatedBuildInputs = [ gmp boehmgc ]
--    # XXX: These ones aren't normally needed here, but since
--    # `libguile-2.0.la' reads `-lltdl -lunistring', adding them here will add
-+  propagatedBuildInputs = [
-+    gmp boehmgc
-+
-+    # XXX: These ones aren't normally needed here, but `libguile*.la' has '-l'
-+    # flags for them without corresponding '-L' flags. Adding them here will add
-     # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
-     # see below.
--    ++ [ libtool libunistring ];
-+    libtool libunistring
-+  ];
- 
-   enableParallelBuilding = true;
- 
-@@ -70,11 +73,12 @@
- 
-   postInstall = ''
-     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
--
-+  ''
-     # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
-     # why `--with-libunistring-prefix' and similar options coming from
-     # `AC_LIB_LINKFLAGS_BODY' don't work on NixOS/x86_64.
--    sed -i "$out/lib/pkgconfig/guile-2.0.pc"    \
-+  + ''
-+    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
-         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
-             s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
-             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
-diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
-index dc6e18ae1afd..3d5c51dc420b 100644
---- a/pkgs/development/interpreters/guile/default.nix
-+++ b/pkgs/development/interpreters/guile/default.nix
-@@ -28,12 +28,15 @@
-   nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
-   buildInputs = [ readline libtool libunistring libffi ];
- 
--  propagatedBuildInputs = [ gmp boehmgc ]
--    # XXX: These ones aren't normally needed here, but since
--    # `libguile-2.0.la' reads `-lltdl -lunistring', adding them here will add
-+  propagatedBuildInputs = [
-+    gmp boehmgc
-+
-+    # XXX: These ones aren't normally needed here, but `libguile*.la' has '-l'
-+    # flags for them without corresponding '-L' flags. Adding them here will add
-     # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
-     # see below.
--    ++ [ libtool libunistring ];
-+    libtool libunistring
-+  ];
- 
-   enableParallelBuilding = true;
- 
-@@ -66,11 +69,12 @@
- 
-   postInstall = ''
-     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
--
-+  ''
-     # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
-     # why `--with-libunistring-prefix' and similar options coming from
-     # `AC_LIB_LINKFLAGS_BODY' don't work on NixOS/x86_64.
--    sed -i "$out/lib/pkgconfig/guile-2.2.pc"    \
-+  + ''
-+    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
-         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
-             s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
-             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+Attempted: imagemagick7
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/66a9jr5izdrh0s47k5cbb2jp94hl2zgi-texlive-core-big.bin-2017.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/lsnnhyjx8b9n7mypchh9wfwfgdsah78r-texlive-combined-2017.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/jwf2sc9j5mdyqkbbr8dgjzb50ibfidlr-dblatex-0.3.10.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bp2mql463d9npd1y3zccjldfb6lx6ij0-gtk-doc-1.27.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gyi8v2wkmjg20bv7dd5fk6vv17qzq14a-gdk-pixbuf-2.36.11.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/m6sdv3rf8kywmb4yz9qhxzwlhcl6v1qh-libgsf-1.14.42.drv': 1 dependencies couldn't be built
+copying path '/nix/store/z202f15vfyvl20yy5j9084xvnkghg0ps-cargo-0.24.0' from 'https://cache.nixos.org'...
+cannot build derivation '/nix/store/1jmg2mghlrywnz4byf8i90vnydsbyiw7-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5ijpdiyfi1gmhrq232nk8ni5yk4fxjqb-imagemagick-7.0.7-27.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/5ijpdiyfi1gmhrq232nk8ni5yk4fxjqb-imagemagick-7.0.7-27.drv' failed
+```
