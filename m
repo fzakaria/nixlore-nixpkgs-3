@@ -1,47 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamripper: Don't use included libmad
-Date: Thu, 22 Mar 2018 18:16:16 +0000
-Message-ID: <37644.patch.e77071289e33@nixpkgs.nixlore.dev>
-In-Reply-To: <37644@nixpkgs.nixlore.dev>
-References: <37644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrgcc: 5.4.0 -> 7.3.0
+Date: Thu, 22 Mar 2018 18:20:47 +0000
+Message-ID: <37633.c375409177@nixpkgs.nixlore.dev>
+In-Reply-To: <37633@nixpkgs.nixlore.dev>
+References: <37633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37644/commits/e77071289e339f4a8512aa87fb72f388531ca263
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37633#issuecomment-375409177
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-streamripper ships its own version of libmad, which does not compile on
-clang, due to the usage of incompatible compiler flags. We can get the
-build working by using the already packaged libmad, which includes
-patches for clang.
----
- pkgs/applications/audio/streamripper/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37633&attempt_id=6c5ac018-d789-4b00-9093-9b7276b0c6a3)
 
-diff --git a/pkgs/applications/audio/streamripper/default.nix b/pkgs/applications/audio/streamripper/default.nix
-index 0fb1b77e7081..39d1c266a373 100644
---- a/pkgs/applications/audio/streamripper/default.nix
-+++ b/pkgs/applications/audio/streamripper/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl , glib, pkgconfig, libogg, libvorbis }:
-+{ stdenv, fetchurl , glib, pkgconfig, libogg, libvorbis, libmad }:
- 
- stdenv.mkDerivation rec {
-   name = "streamripper-${version}";
-@@ -10,13 +10,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib libogg libvorbis ];
-+  buildInputs = [ glib libogg libvorbis libmad ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://streamripper.sourceforge.net/;
-     description = "Application that lets you record streaming mp3 to your hard drive";
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ the-kenny ];
-   };
- }
+Attempted: microscheme, avrdudess, simavr, avrlibc
+
+Partial log (click to expand)
+```
+shrinking /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5/bin/simavr
+shrinking /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5/lib/libsimavr.so.1
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5/lib  /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5/bin
+patching script interpreter paths in /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5
+checking for references to /tmp/nix-build-simavr-1.5.drv-0 in /nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5...
+/nix/store/289lkfzlql1pp53g9a0vca7cr8l0iclj-microscheme-0.9.3
+/nix/store/9rr4m0fzw4dxis8mq36p5hjzrs79yfm3-avrdudess-2.2.20140102
+/nix/store/gprgv19yhqz6nrrzgjg1acsj7qa76piq-simavr-1.5
+/nix/store/bgqb7ssj1mgw6silk572hgx16wg58rlh-avr-libc-2.0.0
+```
