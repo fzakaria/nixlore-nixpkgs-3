@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamripper: Enable darwin build
-Date: Thu, 22 Mar 2018 20:36:23 +0000
-Message-ID: <37644.c375448917@nixpkgs.nixlore.dev>
-In-Reply-To: <37644@nixpkgs.nixlore.dev>
-References: <37644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Thu, 22 Mar 2018 20:36:56 +0000
+Message-ID: <37589.c375449072@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37644#issuecomment-375448917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375449072
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37644&attempt_id=0d29b8ce-bd33-4351-8fe3-144e5856452d)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37589&attempt_id=2b50d6af-6c36-476e-82ec-5d2f8c5baac6)
 
-Attempted: streamripper
+Attempted: lilypond, guile_1_8
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
-shrinking /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/bin/streamripper
-gzipping man pages under /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/bin
-patching script interpreter paths in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
-checking for references to /tmp/nix-build-streamripper-1.64.6.drv-0 in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6...
-/nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
+   Compiling backtrace v0.3.4
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/4yxdvprqnypfv2mrbqi5khk8jw3f4c16-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hki2ig6iy3nj553a7jd79hxqxy77pjpk-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/qzbh4xvkcdb9gms1rzv04hzkzafis9jd-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sw1cc6walrikhz1n7vma4kkv94i636w8-lilypond-2.18.2.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/sw1cc6walrikhz1n7vma4kkv94i636w8-lilypond-2.18.2.drv' failed
 ```
