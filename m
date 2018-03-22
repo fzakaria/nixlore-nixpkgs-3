@@ -1,82 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] epiphany: clean up
-Date: Thu, 22 Mar 2018 23:57:24 +0000
-Message-ID: <37677.patch.b4b00016a26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] gnome3.gedit: clean up
+Date: Thu, 22 Mar 2018 23:57:25 +0000
+Message-ID: <37677.patch.cb23f4dbeef2@nixpkgs.nixlore.dev>
 In-Reply-To: <37677@nixpkgs.nixlore.dev>
 References: <37677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/b4b00016a26dabe0a6f6a9a8012288eff4a61d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37677/commits/cb23f4dbeef25b5205511772984a3e74fffe053e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/epiphany/default.nix         | 36 ++++++++++---------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ pkgs/desktops/gnome-3/apps/gedit/default.nix | 33 ++++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-index 3bc32f99f3ef..6877b20df44d 100644
---- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, meson, ninja, gettext, fetchurl, pkgconfig, gtk, glib, icu
- , wrapGAppsHook, gnome3, libxml2, libxslt, itstool
- , webkitgtk, libsoup, glib-networking, libsecret, gnome-desktop, libnotify, p11-kit
--, sqlite, gcr, isocodes, desktop-file-utils, file
--, gdk_pixbuf, gnome-common, gst_all_1, json-glib }:
-+, sqlite, gcr, isocodes, desktop-file-utils
-+, gdk_pixbuf, gst_all_1, json-glib }:
+diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
+index 864535794f87..7c90b16d86a1 100644
+--- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, intltool, fetchurl, enchant, isocodes
++{ stdenv, intltool, fetchurl
+ , pkgconfig, gtk3, glib
+-, bash, wrapGAppsHook, itstool, libsoup, libxml2
+-, gnome3, librsvg, gdk_pixbuf, file, gspell }:
++, wrapGAppsHook, itstool, libsoup, libxml2
++, gnome3, gspell }:
  
  stdenv.mkDerivation rec {
-   name = "epiphany-${version}";
-@@ -13,31 +13,33 @@ stdenv.mkDerivation rec {
-     sha256 = "023q6xnwsafac38lavxwgph5lcd2igxpiwqb4kr72mv56xlb0m3i";
+   name = "gedit-${version}";
+@@ -12,24 +12,23 @@ stdenv.mkDerivation rec {
+     sha256 = "0pyam0zi44xq776x20ycqnvmf86l98jns8ldv4m81gnp9wnhmycv";
    };
  
 -  passthru = {
--    updateScript = gnome3.updateScript { packageName = "epiphany"; };
+-    updateScript = gnome3.updateScript { packageName = "gedit"; attrPath = "gnome3.gedit"; };
 -  };
 -
-   # Tests need an X display
-   mesonFlags = [ "-Dunit_tests=false" ];
- 
 -  propagatedUserEnvPkgs = [ gnome3.gnome-themes-standard ];
--
--  nativeBuildInputs = [ meson ninja libxslt pkgconfig itstool gettext file wrapGAppsHook desktop-file-utils ];
-+  nativeBuildInputs = [
-+    meson ninja libxslt pkgconfig itstool gettext wrapGAppsHook desktop-file-utils
-+  ];
++  nativeBuildInputs = [ pkgconfig wrapGAppsHook intltool itstool libxml2 ];
  
--  buildInputs = [ gtk glib webkitgtk libsoup libxml2 libsecret gnome-desktop libnotify
--                  sqlite isocodes p11-kit icu gnome3.yelp-tools
--                  gdk_pixbuf gnome3.defaultIconTheme gnome-common gcr
--                  glib-networking gst_all_1.gstreamer gst_all_1.gst-plugins-base
--                  gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly
--                  gst_all_1.gst-libav json-glib ];
+-  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
 -
--  enableParallelBuilding = true;
+-  buildInputs = [ gtk3 glib intltool itstool enchant isocodes
+-                  gdk_pixbuf gnome3.defaultIconTheme librsvg libsoup
+-                  gnome3.libpeas gnome3.gtksourceview libxml2
+-                  gnome3.gsettings-desktop-schemas gnome3.dconf file gspell ];
 +  buildInputs = [
-+    gtk glib webkitgtk libsoup libxml2 libsecret gnome-desktop libnotify
-+    sqlite isocodes p11-kit icu
-+    gdk_pixbuf gnome3.defaultIconTheme gcr
-+    glib-networking gst_all_1.gstreamer gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly
-+    gst_all_1.gst-libav json-glib
++    gtk3 glib
++    gnome3.defaultIconTheme libsoup
++    gnome3.libpeas gnome3.gtksourceview
++    gnome3.gsettings-desktop-schemas gspell
 +  ];
  
-   postPatch = ''
-     chmod +x post_install.py # patchShebangs requires executable file
-     patchShebangs post_install.py
-   '';
+   enableParallelBuilding = true;
  
+-  preFixup = ''
+-    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ gnome3.libpeas gnome3.gtksourceview ]}")
+-  '';
 +  passthru = {
 +    updateScript = gnome3.updateScript {
-+      packageName = "epiphany";
++      packageName = "gedit";
++      attrPath = "gnome3.gedit";
 +    };
 +  };
-+
+ 
    meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Epiphany;
-     description = "WebKit based web browser for GNOME";
+     homepage = https://wiki.gnome.org/Apps/Gedit;
