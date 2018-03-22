@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: include numpy in python environment
-Date: Thu, 22 Mar 2018 11:37:36 +0000
-Message-ID: <37595.c375274095@nixpkgs.nixlore.dev>
-In-Reply-To: <37595@nixpkgs.nixlore.dev>
-References: <37595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.GSSAPI: depend on krb5Full, fix misspelling
+Date: Thu, 22 Mar 2018 11:42:52 +0000
+Message-ID: <37604.merged.1521718972@nixpkgs.nixlore.dev>
+In-Reply-To: <37604@nixpkgs.nixlore.dev>
+References: <37604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37595#issuecomment-375274095
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37604
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Is this more like what you had in mind?
+Merged into master as b30595d10dd3cd840ffc75b250eb16c8c1610ae3.
