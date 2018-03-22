@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.10.1 -> 0.11.1
-Date: Thu, 22 Mar 2018 14:38:31 +0000
-Message-ID: <37624.c375329494@nixpkgs.nixlore.dev>
-In-Reply-To: <37624@nixpkgs.nixlore.dev>
-References: <37624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] accounts-qt: 1.13 -> 1.15
+Date: Thu, 22 Mar 2018 14:38:36 +0000
+Message-ID: <37625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37624#issuecomment-375329494
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37625
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37624&attempt_id=420d649e-9825-4f5f-8190-548c20dc852b)
+accounts-qt changed their tag naming scheme.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel
+- Built on NixOS
+- ran `/nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15/bin/accountstest --help` got 0 exit code
+- ran `/nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15/bin/accountstest --help` and found version 1.15
+- found 1.15 with grep in /nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15
+- directory tree listing: https://gist.github.com/5d6d729f133d93d11e63e456638fd32e
 
-Partial log (click to expand)
-```
+Also, I ran the accountstest suite on 1.13 and 1.15. Fewer tests fail on 1.15 than 1.13.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37625
+base-commit: 60a6c63155e9f809bc54d3330ffbcbb3c1082523
