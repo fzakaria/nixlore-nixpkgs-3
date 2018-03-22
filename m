@@ -1,33 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] avrdude: add darwin platform (including libftdi1 dependency)
-Date: Thu, 22 Mar 2018 16:08:23 +0000
-Message-ID: <37631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libftdi1: add darwin platform
+Date: Thu, 22 Mar 2018 16:08:24 +0000
+Message-ID: <37631.patch.753dcf07c97c@nixpkgs.nixlore.dev>
+In-Reply-To: <37631@nixpkgs.nixlore.dev>
+References: <37631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37631/commits/753dcf07c97ca7b109902800f87d1e422961f4f1
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Flash AVRs from macOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libftdi/1.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37631
-base-commit: abb357c23e1cf7cc9733600f2b5c22e6392a6478
+diff --git a/pkgs/development/libraries/libftdi/1.x.nix b/pkgs/development/libraries/libftdi/1.x.nix
+index 8b75f85852eb..d54b05b1c828 100644
+--- a/pkgs/development/libraries/libftdi/1.x.nix
++++ b/pkgs/development/libraries/libftdi/1.x.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     description = "A library to talk to FTDI chips using libusb";
+     homepage = https://www.intra2net.com/en/developer/libftdi/;
+     license = with licenses; [ lgpl2 gpl2 ];
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+     maintainers = [ maintainers.bjornfor ];
+   };
+ }
