@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsync: 2.0.1 -> 2.0.2
-Date: Thu, 22 Mar 2018 22:46:32 +0000
-Message-ID: <37667.c375482202@nixpkgs.nixlore.dev>
-In-Reply-To: <37667@nixpkgs.nixlore.dev>
-References: <37667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdvdread: 5.0.3 -> 6.0.0
+Date: Thu, 22 Mar 2018 22:48:32 +0000
+Message-ID: <37662.c375482582@nixpkgs.nixlore.dev>
+In-Reply-To: <37662@nixpkgs.nixlore.dev>
+References: <37662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37667#issuecomment-375482202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37662#issuecomment-375482582
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37667&attempt_id=af9b4a1c-d991-43c0-95b8-c19d9b7f556b)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37662&attempt_id=19c02c32-1484-4f16-b6c8-e4c5171192b9)
 
-Attempted: librsync
+Attempted: libdvdread
 
 Partial log (click to expand)
 ```
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 AUTHORS ChangeLog COPYING NEWS README TODO '/nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/share/doc/libdvdread'
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/lib/pkgconfig'
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 misc/dvdread.pc '/nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/lib/pkgconfig'
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/include/dvdread'
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 src/dvdread/bitreader.h src/dvdread/dvd_reader.h src/dvdread/dvd_udf.h src/dvdread/ifo_print.h src/dvdread/ifo_read.h src/dvdread/ifo_types.h src/dvdread/nav_print.h src/dvdread/nav_read.h src/dvdread/nav_types.h src/dvdread/version.h '/nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/include/dvdread'
+make[1]: Leaving directory '/private/tmp/nix-build-libdvdread-6.0.0.drv-0/libdvdread-6.0.0'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
-shrinking /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/bin/rdiff
-shrinking /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/lib/librsync.so.2.0.2
-gzipping man pages under /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/lib  /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/bin
-patching script interpreter paths in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
-checking for references to /build in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2...
-/nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0/lib
+patching script interpreter paths in /nix/store/g5mjwnb88srbl2b7zw0l7hbc1zmljcn9-libdvdread-6.0.0
 ```
