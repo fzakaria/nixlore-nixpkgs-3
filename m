@@ -1,15 +1,36 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-{5.2,5.3}: cross fixups, drop crossAttrs
-Date: Thu, 22 Mar 2018 11:56:01 +0000
-Message-ID: <37599.c375278655@nixpkgs.nixlore.dev>
-In-Reply-To: <37599@nixpkgs.nixlore.dev>
-References: <37599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] parity: new release 1.10.0
+Date: Thu, 22 Mar 2018 11:58:11 +0000
+Message-ID: <37618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37599#issuecomment-375278655
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37618
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve not touched or used lua in Nix at all.
+###### Motivation for this change
+
+Upgrades according to new releases of Parity:
+
+- https://github.com/paritytech/parity/releases/tag/v1.9.5
+- https://github.com/paritytech/parity/releases/tag/v1.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37618
+base-commit: ee28e35ba37ab285fc29e4a09f26235ffe4123e2
