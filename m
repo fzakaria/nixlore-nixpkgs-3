@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "TealG" <TealG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-2.*: Clean up `libtool` propagation fixes
-Date: Thu, 22 Mar 2018 21:04:29 +0000
-Message-ID: <37651.c375457052@nixpkgs.nixlore.dev>
-In-Reply-To: <37651@nixpkgs.nixlore.dev>
-References: <37651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googleearth: 7.1.4.1529 -> 7.1.8.3036-r0
+Date: Thu, 22 Mar 2018 21:06:46 +0000
+Message-ID: <37655.c375457628@nixpkgs.nixlore.dev>
+In-Reply-To: <37655@nixpkgs.nixlore.dev>
+References: <37655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37651#issuecomment-375457052
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37655#issuecomment-375457628
+X-GitHub-Login: TealG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37651&attempt_id=f48b8ee8-2c7f-4909-a293-1241e313ef29)
-
-Attempted: guile_2_2, guile_2_0
-
-Partial log (click to expand)
+hangs here:
 ```
-cannot find section .dynstr
-shrinking RPATHs of ELF executables and libraries in /nix/store/9x62q5cc3z6akvwv33iw8ld8q9p6z2f5-guile-2.2.3-dev
-strip is /nix/store/v4mdyzyvl3adg3wsr7v0z5l3sp192kin-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9x62q5cc3z6akvwv33iw8ld8q9p6z2f5-guile-2.2.3-dev/lib
-patching script interpreter paths in /nix/store/9x62q5cc3z6akvwv33iw8ld8q9p6z2f5-guile-2.2.3-dev
-checking for references to /tmp/nix-build-guile-2.2.3.drv-0 in /nix/store/9x62q5cc3z6akvwv33iw8ld8q9p6z2f5-guile-2.2.3-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7hyf6kd6gp1zzap1jq68qbapacsvq9q6-guile-2.2.3-info
-strip is /nix/store/v4mdyzyvl3adg3wsr7v0z5l3sp192kin-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7hyf6kd6gp1zzap1jq68qbapacsvq9q6-guile-2.2.3-info
-checking for references to /tmp/nix-build-guile-2.2.3.drv-0 in /nix/store/7hyf6kd6gp1zzap1jq68qbapacsvq9q6-guile-2.2.3-info...
+mmap2(NULL, 208896, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xdff67000                                                                      
+mmap2(NULL, 6295552, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xdf966000                                                                     
+mmap2(NULL, 6295552, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xdf365000                                                                     
+munmap(0xdf966000, 6295552)             = 0                                                                                                                   
+munmap(0xdff67000, 208896)              = 0                                                                                                                   
+mmap2(NULL, 262144, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xdff5a000                                                                      
+futex(0x8992e50, FUTEX_WAIT_PRIVATE, 2, NULL
+
+^C) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)                                                        
 ```
