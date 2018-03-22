@@ -1,31 +1,59 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kernel: enable CGROUP_NET_PRIO
-Date: Thu, 22 Mar 2018 19:22:06 +0000
-Message-ID: <37647.patch.e31c3f8b9f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] btrfs-progs: fix build with new e2fsprogs
+Date: Thu, 22 Mar 2018 19:22:07 +0000
+Message-ID: <37647.patch.26256ead321d@nixpkgs.nixlore.dev>
 In-Reply-To: <37647@nixpkgs.nixlore.dev>
 References: <37647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37647/commits/e31c3f8b9f6e4d550b39744be7d26ec532be7169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37647/commits/26256ead321df1efde762bbd47f37f1b1074d5b0
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's required by systemd 238 because of a bug, otherwise systemd aborts.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5fbd9955c2a3..4eaa7bcf666e 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -135,6 +135,7 @@ with stdenv.lib;
-   NETFILTER y
-   NETFILTER_ADVANCED y
-   CGROUP_BPF? y # Required by systemd per-cgroup firewalling
-+  CGROUP_NET_PRIO y # Required by systemd
-   IP_ROUTE_VERBOSE y
-   IP_MROUTE_MULTIPLE_TABLES y
-   IP_VS_PROTO_TCP y
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 09f004f28440..c49b0269cb0f 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -1,17 +1,24 @@
+-{ stdenv, fetchurl, pkgconfig, attr, acl, zlib, libuuid, e2fsprogs, lzo
++{ stdenv, fetchurl, fetchpatch, pkgconfig, attr, acl, zlib, libuuid, e2fsprogs, lzo
+ , asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, libxslt, zstd
+ }:
+ 
+-let version = "4.15.1"; in
+-
+ stdenv.mkDerivation rec {
+   name = "btrfs-progs-${version}";
++  version = "4.15.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+     sha256 = "15izak6jg6pqr6ha9447cdrdj9k6kfiarvwlrj53cpvrsv02l437";
+   };
+ 
++  patches = [
++    # Fix build with e2fsprogs 1.44.0
++    (fetchpatch {
++      url = "https://patchwork.kernel.org/patch/10281327/raw/";
++      sha256 = "016124hjms220809zjvvr7l1gq23j419d3piaijsaw8n7yd3kksf";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkgconfig asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt
+   ];
+@@ -20,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   # gcc bug with -O1 on ARM with gcc 4.8
+   # This should be fine on all platforms so apply universally
+-  patchPhase = "sed -i s/-O1/-O2/ configure";
++  postPatch = "sed -i s/-O1/-O2/ configure";
+ 
+   postInstall = ''
+     install -v -m 444 -D btrfs-completion $out/etc/bash_completion.d/btrfs
