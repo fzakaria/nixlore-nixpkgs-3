@@ -1,34 +1,31 @@
-From: "xeji" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmsxx: build with gcc6
-Date: Thu, 22 Mar 2018 20:35:54 +0000
-Message-ID: <37653.patch.c4b8966fd6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <37653@nixpkgs.nixlore.dev>
-References: <37653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamripper: Enable darwin build
+Date: Thu, 22 Mar 2018 20:36:23 +0000
+Message-ID: <37644.c375448917@nixpkgs.nixlore.dev>
+In-Reply-To: <37644@nixpkgs.nixlore.dev>
+References: <37644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37653/commits/c4b8966fd6e8fabef9daf9a7a84522ae2f3fd432
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37644#issuecomment-375448917
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc7 build fails with "internal compiler error"
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37644&attempt_id=0d29b8ce-bd33-4351-8fe3-144e5856452d)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a386cf8a1c3b..d839f1b92259 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13188,7 +13188,9 @@ with pkgs;
- 
-   kmscube = callPackage ../os-specific/linux/kmscube { };
- 
--  kmsxx = callPackage ../development/libraries/kmsxx { };
-+  kmsxx = callPackage ../development/libraries/kmsxx {
-+    stdenv = overrideCC stdenv gcc6;
-+  };
- 
-   latencytop = callPackage ../os-specific/linux/latencytop { };
- 
+Attempted: streamripper
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
+shrinking /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/bin/streamripper
+gzipping man pages under /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6/bin
+patching script interpreter paths in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
+checking for references to /tmp/nix-build-streamripper-1.64.6.drv-0 in /nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6...
+/nix/store/d4pqk6bzhaxl0zwwgbw0ad6bqa7wrdg0-streamripper-1.64.6
+```
