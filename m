@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Wed, 21 Mar 2018 16:10:56 +0000
-Message-ID: <32763.merged.1521648656@nixpkgs.nixlore.dev>
-In-Reply-To: <32763@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Prosody 0.10.0
+Date: Thu, 22 Mar 2018 02:47:36 +0000
+Message-ID: <32960.c375161484@nixpkgs.nixlore.dev>
+In-Reply-To: <32960@nixpkgs.nixlore.dev>
+References: <32960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960#issuecomment-375161484
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bacb2e216e353192294296f6bb5daa09d0a13bd0.
+@GrahamcOfBorg test prosody
