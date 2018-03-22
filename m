@@ -1,62 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rabbitmq is broken on release-18.03
-Date: Thu, 22 Mar 2018 17:36:28 +0000
-Message-ID: <37638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Plover 4.0.0.dev6
+Date: Thu, 22 Mar 2018 17:36:48 +0000
+Message-ID: <37639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37638
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37639
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`rabbitmq_server` fails to build on release-18.03 (a614f9f4c1b) but it builds on master.
-```
-nix-build ./ -A rabbitmq_server 
-these derivations will be built:
-  /nix/store/ijvnmcf4zhc7jkv16k045s0pyrd0c1z2-rabbitmq-server-3.6.15.drv
-building '/nix/store/ijvnmcf4zhc7jkv16k045s0pyrd0c1z2-rabbitmq-server-3.6.15.drv'...
-...
-...
-...
-build flags: SHELL=/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash
-init terminating in do_boot ()
+###### Motivation for this change
 
-Crash dump is being written to: erl_crash.dump...done
-make[1]: Entering directory '/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/rabbit_common'
-make[2]: Entering directory '/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/recon'
- DEPEND recon.d
-{"init terminating in do_boot",{'cannot get bootfile','start_clean.boot'}}
-init terminating in do_boot ()
+###### Things done
 
-Crash dump is being written to: erl_crash.dump...done
-make[2]: *** [/tmp/nix-build-rabbitmq-server-3.6.15.drv-1/rabbitmq-server-3.6.15/deps/rabbit_common/erlang.mk:5092: recon.d] Error 1
-...
-...
-```
-
-### Steps to reproduce
-```
-cd nixpkgs/
-git checkout a614f9f4c1ba72a9f0dedb3332aeec480c3c46c8
-nix-build ./ -A rabbitmq_server
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.80, NixOS, 17.09.3008.c831224528c (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.12pre5873_b76e282d`
- - channels(lewo): `"contrail, contrail-testing"`
- - channels(root): `"nixos-17.09.3008.c831224528c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37638
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37639
+base-commit: 8bef1a5cb87ef7a7aabae7b30fc3efd704a6b30a
