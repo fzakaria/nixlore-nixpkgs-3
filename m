@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: couchdb: build fails with erlang issue
-Date: Thu, 22 Mar 2018 16:09:28 +0000
-Message-ID: <36823.c375363049@nixpkgs.nixlore.dev>
-In-Reply-To: <36823@nixpkgs.nixlore.dev>
-References: <36823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: Setup default macOS flags
+Date: Thu, 22 Mar 2018 16:15:59 +0000
+Message-ID: <37015.c375365342@nixpkgs.nixlore.dev>
+In-Reply-To: <37015@nixpkgs.nixlore.dev>
+References: <37015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36823#issuecomment-375363049
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37015#issuecomment-375365342
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there's some progress in #36853 - I'm just now evaluating if my fix there is the "correct" one (@xeji's comment looks relevant there)
+Okay I'll just merge to staging and watch what happens. It shouldn't break anything that wasn't already broken.
