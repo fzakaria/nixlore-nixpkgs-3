@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-push fails on Darwin when build-use-chroot = true
-Date: Thu, 22 Mar 2018 02:13:41 +0000
-Message-ID: <10853.closed.1521684821@nixpkgs.nixlore.dev>
-In-Reply-To: <10853@nixpkgs.nixlore.dev>
-References: <10853@nixpkgs.nixlore.dev>
+Subject: Re: GTK theme not used when application is run from GNOME shell activites
+Date: Thu, 22 Mar 2018 17:09:30 +0000
+Message-ID: <10577.closed.1521738570@nixpkgs.nixlore.dev>
+In-Reply-To: <10577@nixpkgs.nixlore.dev>
+References: <10577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10853
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10577
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
