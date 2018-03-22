@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sasview: init at 4.1.2
-Date: Thu, 22 Mar 2018 06:37:24 +0000
-Message-ID: <36852.rc176319564@nixpkgs.nixlore.dev>
-In-Reply-To: <36852.rc176319207@nixpkgs.nixlore.dev>
-References: <36852@nixpkgs.nixlore.dev> <36852.rc176319207@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
+Date: Thu, 22 Mar 2018 06:50:00 +0000
+Message-ID: <36893.merged.1521701400@nixpkgs.nixlore.dev>
+In-Reply-To: <36893@nixpkgs.nixlore.dev>
+References: <36893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36852#discussion_r176319564
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-> @@ -0,0 +1,33 @@
-> +{lib, fetchPypi, buildPythonPackage, html5lib, httplib2, nose, pillow, pypdf2, reportlab}:
-> +
-> +let
-> +  #xhtml2pdf specifically requires version "1.0b10" of html5lib
-> +  html5 = html5lib.overrideAttrs( oldAttrs: rec{
-
-Considering sasview is the only consumer of this package, I suggest moving the expression there.
+Merged into master as f7397f21ab841955eb277919f19035cbc336e88b.
