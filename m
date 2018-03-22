@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] enlightenment.efl: 1.20.6 -> 1.20.7
-Date: Thu, 22 Mar 2018 18:49:03 +0000
-Message-ID: <37416.c375418033@nixpkgs.nixlore.dev>
+Date: Thu, 22 Mar 2018 19:36:48 +0000
+Message-ID: <37416.c375431699@nixpkgs.nixlore.dev>
 In-Reply-To: <37416@nixpkgs.nixlore.dev>
 References: <37416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37416#issuecomment-375418033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37416#issuecomment-375431699
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37416&attempt_id=1650aacb-a004-44a8-8c35-0e456c55faa4)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37416&attempt_id=ca1b0c58-7036-4fd0-a570-71a110de7622)
 
 Attempted: enlightenment.efl, enlightenment.enlightenment, enlightenment.terminology
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin/.tyalpha-wrapped
-shrinking /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin/.tyls-wrapped
-shrinking /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin/.tyq-wrapped
-shrinking /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin/.tybg-wrapped
-shrinking /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin/.tycat-wrapped
-gzipping man pages under /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1/bin
-patching script interpreter paths in /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1
-checking for references to /tmp/nix-build-terminology-1.1.1.drv-0 in /nix/store/48i8gn2jh4dhg9z1d7skg924sma0wdjn-terminology-1.1.1...
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/4yxdvprqnypfv2mrbqi5khk8jw3f4c16-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hki2ig6iy3nj553a7jd79hxqxy77pjpk-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hp315g8zfa5avy73g8b8ljbcclq8b766-efl-1.20.7.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hyzwfs7kb46rywn0f8jbzs761z0a3xkj-enlightenment-0.22.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ciyksbmz0lwpwhhhzyjs0kap99xw7a52-terminology-1.1.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/ciyksbmz0lwpwhhhzyjs0kap99xw7a52-terminology-1.1.1.drv', '/nix/store/hp315g8zfa5avy73g8b8ljbcclq8b766-efl-1.20.7.drv', '/nix/store/hyzwfs7kb46rywn0f8jbzs761z0a3xkj-enlightenment-0.22.2.drv' failed
 ```
