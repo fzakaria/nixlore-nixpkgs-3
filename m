@@ -1,45 +1,31 @@
-From: "Corey O'Connor" <coreyoconnor@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendylan: 2013.1 -> 2016.1pre
-Date: Thu, 22 Mar 2018 16:16:00 +0000
-Message-ID: <37634.patch.00823f016dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <37634@nixpkgs.nixlore.dev>
-References: <37634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-open: 1.3.1 -> 2.0.0
+Date: Thu, 22 Mar 2018 16:22:51 +0000
+Message-ID: <37632.c375367866@nixpkgs.nixlore.dev>
+In-Reply-To: <37632@nixpkgs.nixlore.dev>
+References: <37632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37634/commits/00823f016dbdcf0c813344d45ba0cb681321c5d3
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37632#issuecomment-375367866
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/opendylan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37632&attempt_id=f4e49c0f-f528-460b-86e7-7291cbfa7f95)
 
-diff --git a/pkgs/development/compilers/opendylan/default.nix b/pkgs/development/compilers/opendylan/default.nix
-index 773ab9f473f1..95f4dc5b215f 100644
---- a/pkgs/development/compilers/opendylan/default.nix
-+++ b/pkgs/development/compilers/opendylan/default.nix
-@@ -2,18 +2,18 @@
- {stdenv, fetchgit, boehmgc, mps, gnused, opendylan-bootstrap, autoconf, automake, perl, makeWrapper, gcc }:
- 
- stdenv.mkDerivation {
--  name = "opendylan-2013.2";
-+  name = "opendylan-2016.1pre";
- 
-   src = fetchgit {
-     url = https://github.com/dylan-lang/opendylan;
--    rev = "ce9b14dab6cb9ffedc69fae8c6df524c0c79abd3";
--    sha256 = "17jvhv0y63fj25ma05k70b7phcwgjyna5qkrirk48z3xapb8bknd";
-+    rev = "cd9a8395586d33cc43a8611c1dc0513e69ee82dd";
-+    sha256 = "00r1dm7mjy5p4hfm13vc4b6qryap40zinia3y15rhvalc3i2np4b";
-     fetchSubmodules = true;
-   };
- 
-   buildInputs = (if stdenv.system == "i686-linux" then [ mps ] else [ boehmgc ]) ++ [
-     opendylan-bootstrap boehmgc gnused autoconf automake perl makeWrapper
--  ] ;
-+  ];
- 
-   preConfigure = if stdenv.system == "i686-linux" then ''
-     mkdir -p $TMPDIR/mps
+Attempted: gitAndTools.git-open
+
+Partial log (click to expand)
+```
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0/bin
+patching script interpreter paths in /nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0
+/nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0/bin/.git-open-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0...
+/nix/store/v7bs034px4fn7rc080vz28kcps2sy2jd-git-open-2.0.0
+```
