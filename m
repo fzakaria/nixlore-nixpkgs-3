@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrgcc: 5.4.0 -> 7.3.0
-Date: Thu, 22 Mar 2018 18:31:20 +0000
-Message-ID: <37633.c375412638@nixpkgs.nixlore.dev>
-In-Reply-To: <37633@nixpkgs.nixlore.dev>
-References: <37633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Thu, 22 Mar 2018 18:36:45 +0000
+Message-ID: <37589.c375414280@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37633#issuecomment-375412638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375414280
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37633&attempt_id=d159536a-0b8d-4847-9568-0c945d6e145e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37589&attempt_id=a0435ff5-b3bd-4a22-83a5-cf2c8118736d)
 
-Attempted: microscheme, simavr, avrlibc
+Attempted: guile_2_2, guile_2_0
 
-The following builds were skipped because they don't evaluate on aarch64-linux: avrdudess
+The following builds were skipped because they don't evaluate on aarch64-linux: lilypond, guile_1_8
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5
-shrinking /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5/bin/simavr
-shrinking /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5/lib/libsimavr.so.1
 strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5/lib  /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5/bin
-patching script interpreter paths in /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5
-checking for references to /build in /nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5...
-/nix/store/z7hvhld3aqdbiz8z0nzvn47z726aq1l9-microscheme-0.9.3
-/nix/store/yyxkrjd14c1092agahcrpkd4505c1cap-simavr-1.5
-/nix/store/vdjj9i7r3jccb0jq2bm2hhilv5nff1x1-avr-libc-2.0.0
+stripping (with command strip and flags -S) in /nix/store/4kxydkal37n5wnk5z7v45br337mdrnkl-guile-2.0.13-dev/lib
+patching script interpreter paths in /nix/store/4kxydkal37n5wnk5z7v45br337mdrnkl-guile-2.0.13-dev
+checking for references to /build in /nix/store/4kxydkal37n5wnk5z7v45br337mdrnkl-guile-2.0.13-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/2lrikyrahy7jvycxsr95ngp4mj7r8yk0-guile-2.0.13-info
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/2lrikyrahy7jvycxsr95ngp4mj7r8yk0-guile-2.0.13-info
+checking for references to /build in /nix/store/2lrikyrahy7jvycxsr95ngp4mj7r8yk0-guile-2.0.13-info...
+/nix/store/vy4n5mzr9wccbgd413x9cck65xhmmgkv-guile-2.2.3
+/nix/store/ir9w1jmgka31v0b38n5jxirbiqd8iwg3-guile-2.0.13
 ```
