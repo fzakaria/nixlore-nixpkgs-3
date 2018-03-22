@@ -1,35 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmsxx: build with gcc6
-Date: Thu, 22 Mar 2018 20:35:53 +0000
-Message-ID: <37653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmsxx: build with gcc6
+Date: Thu, 22 Mar 2018 20:35:54 +0000
+Message-ID: <37653.patch.c4b8966fd6e8@nixpkgs.nixlore.dev>
+In-Reply-To: <37653@nixpkgs.nixlore.dev>
+References: <37653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37653/commits/c4b8966fd6e8fabef9daf9a7a84522ae2f3fd432
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gcc7 build fails with "internal compiler error", use gcc6 instead.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+gcc7 build fails with "internal compiler error"
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37653
-base-commit: e718df678de341a37ef503ae10fb34c62bedfe0a
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a386cf8a1c3b..d839f1b92259 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13188,7 +13188,9 @@ with pkgs;
+ 
+   kmscube = callPackage ../os-specific/linux/kmscube { };
+ 
+-  kmsxx = callPackage ../development/libraries/kmsxx { };
++  kmsxx = callPackage ../development/libraries/kmsxx {
++    stdenv = overrideCC stdenv gcc6;
++  };
+ 
+   latencytop = callPackage ../os-specific/linux/latencytop { };
+ 
