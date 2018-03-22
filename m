@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.26_=E2=86=92_3.28?=
-Date: Wed, 21 Mar 2018 21:03:38 +0000
-Message-ID: <36893.c375094848@nixpkgs.nixlore.dev>
-In-Reply-To: <36893@nixpkgs.nixlore.dev>
-References: <36893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: add a binary wheel release for Darwin
+Date: Thu, 22 Mar 2018 00:23:36 +0000
+Message-ID: <37044.c375138631@nixpkgs.nixlore.dev>
+In-Reply-To: <37044@nixpkgs.nixlore.dev>
+References: <37044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36893#issuecomment-375094848
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37044#issuecomment-375138631
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix GDM. I tested all GNOME applications and they seem to be working (except for Orca since liblouis dependency does not build).
+@abbradar
+https://user-images.githubusercontent.com/3508077/37744470-56f1a090-2d3d-11e8-8b2d-b7305505c63a.png
+:)
 
-Calling for testers so we can merge this ASAP.
+[Changes are in this branch.](https://github.com/lukeadams/nixpkgs/commits/tf-darwin) I'm working on cleanup/rebasing – should be ready in a few days!
+
+Now open: #37608
