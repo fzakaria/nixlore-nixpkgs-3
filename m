@@ -1,33 +1,48 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pycurl: 7.19.5.1 -> 7.43.0.1
-Date: Thu, 22 Mar 2018 09:18:52 +0000
-Message-ID: <37614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pycurl: 7.19.5.1 -> 7.43.0.1
+Date: Thu, 22 Mar 2018 09:18:53 +0000
+Message-ID: <37614.patch.72314d37e8a8@nixpkgs.nixlore.dev>
+In-Reply-To: <37614@nixpkgs.nixlore.dev>
+References: <37614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37614/commits/72314d37e8a84061cd3684b4fa45aeb5b61323f7
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This unbreaks the release-18.03 for me, as otherwise pycurl is broken and doesn't compile.
-
-###### Things done
-nixos-rebuild
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 99131b4fc20f1256bdfc4c5237392434c157d234)
 ---
+ pkgs/top-level/python-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37614
-base-commit: 0e735393c7faeee741a768e2d17e08d6fc8402c3
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ac06654afa59..59be99c3bcaa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12645,17 +12645,19 @@ in {
+   pycups = callPackage ../development/python-modules/pycups { };
+ 
+   pycurl = buildPythonPackage (rec {
+-    name = "pycurl-7.19.5.1";
++    pname = "pycurl";
++    version = "7.43.0.1";
+     disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
+ 
+-    src = pkgs.fetchurl {
+-      url = "http://pycurl.sourceforge.net/download/${name}.tar.gz";
+-      sha256 = "0v5w66ir3siimfzg3kc8hfrrilwwnbxq5bvipmrpyxar0kw715vf";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "1ali1gjs9iliwjra7w0y5hwg79a2fd0f4ydvv6k27sgxpbr1n8s3";
+     };
+ 
+     buildInputs = with self; [ pkgs.curl pkgs.openssl.out ];
+ 
+-    checkInputs = with self; [ bottle pytest nose ];
++    checkInputs = with self; [ bottle pytest nose flaky ];
++
+     checkPhase = ''
+       py.test -k "not ssh_key_cb_test \
+                   and not test_libcurl_ssl_gnutls \
