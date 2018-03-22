@@ -1,40 +1,31 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapFirefox: update icon location
-Date: Thu, 22 Mar 2018 16:59:19 +0000
-Message-ID: <37636.patch.01f37880f36e@nixpkgs.nixlore.dev>
-In-Reply-To: <37636@nixpkgs.nixlore.dev>
-References: <37636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 2.2.3 -> 2.2.4
+Date: Thu, 22 Mar 2018 17:07:08 +0000
+Message-ID: <37630.c375383447@nixpkgs.nixlore.dev>
+In-Reply-To: <37630@nixpkgs.nixlore.dev>
+References: <37630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37636/commits/01f37880f36e3f0b2f264375ad575062545d0b45
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37630#issuecomment-375383447
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The icons for Firefox are in a new location in the unwrapped package; the
-wrapper is updated to reflect that. This should have no effect on other browers
-that provide their own icons in the default XDG location.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37630&attempt_id=136d2d3d-6919-4abe-b88b-839db2102cf8)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 8d08eceb1692..cf5405a4a071 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -130,9 +130,11 @@ let
-             mkdir -p "$out/share"
-             ln -s "${browser}/share/icons" "$out/share/icons"
-         else
--            mkdir -p "$out/share/icons/hicolor/128x128/apps"
--            ln -s "${browser}/lib/${browserName}-"*"/browser/icons/mozicon128.png" \
--                "$out/share/icons/hicolor/128x128/apps/${browserName}.png"
-+            for res in 16 32 48 64 128; do
-+            mkdir -p "$out/share/icons/hicolor/''${res}x''${res}/apps"
-+            ln -s "${browser}/lib/${browserName}/browser/chrome/icons/default/default''${res}.png" \
-+                "$out/share/icons/hicolor/''${res}x''${res}/apps/${browserName}.png"
-+            done
-         fi
- 
-         install -D -t $out/share/applications $desktopItem/share/applications/*
+Attempted: gdal
+
+Partial log (click to expand)
+```
+ int
+/build/hdf-4.2.12/hdf/src/hfile.h:322:7: error: unknown type name 'intn'
+       intn        special;      /* special element ? */
+       ^~~~
+/build/hdf-4.2.12/hdf/src/tbbt.h:290:56: error: unknown type name 'VOID'
+                 (TBBT_NODE ** root, VOID(*fd) (VOIDP), VOID(*fk) (VOIDP));
+                                                        ^~~~
+building of '/nix/store/3scmdqgk832hw5qgjkybwjp9ghvn8hi9-hdf-4.2.12.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/8gz3icbiwb32l87l5x0ih76jjwhcgfy9-gdal-2.2.4.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/8gz3icbiwb32l87l5x0ih76jjwhcgfy9-gdal-2.2.4.drv' failed
+```
