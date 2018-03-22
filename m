@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.anthy: 1.5.9 -> 1.5.10
-Date: Thu, 22 Mar 2018 21:37:00 +0000
-Message-ID: <37649.c375465844@nixpkgs.nixlore.dev>
-In-Reply-To: <37649@nixpkgs.nixlore.dev>
-References: <37649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnumake3: remove
+Date: Thu, 22 Mar 2018 21:38:16 +0000
+Message-ID: <37658.c375466172@nixpkgs.nixlore.dev>
+In-Reply-To: <37658@nixpkgs.nixlore.dev>
+References: <37658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37649#issuecomment-375465844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37658#issuecomment-375466172
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37649&attempt_id=e8bf6722-3eb2-4861-92bb-4c4f4384f646)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37658&attempt_id=a34ac6cb-b326-40fa-af42-39bb72ffc27e)
 
-Attempted: ibus-engines.anthy
+Attempted: coq2html, coq_8_3, lensfun, ngrep
 
 Partial log (click to expand)
 ```
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/4yxdvprqnypfv2mrbqi5khk8jw3f4c16-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/hki2ig6iy3nj553a7jd79hxqxy77pjpk-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/c39q7fs6n4011ih6isfchy393379wd4y-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nph7w7w51xwb5c6i6pim7img7i494yq3-ibus-1.5.17.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/506x8yr4ibmwpz323m4adphnrq2xh78z-ibus-anthy-1.5.10.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/506x8yr4ibmwpz323m4adphnrq2xh78z-ibus-anthy-1.5.10.drv' failed
+gzipping man pages under /nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4/lib  /nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4/bin
+patching script interpreter paths in /nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4
+checking for references to /build in /nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4...
+wrong ELF type
+/nix/store/mjwwg22x24sg02f44gly9xfclb8llk0v-coq2html-20170720
+/nix/store/ghv2p4lx1xq9hdmbmdxycv9ckbl57bkd-coq-8.3pl4
+/nix/store/l9m5p9gkai4205l0sgix2fyq68sf8sdi-lensfun-0.3.2
+/nix/store/a0w6ik8f9lj6hj9zi66lzilzcqc8kgvx-ngrep-1.47
 ```
