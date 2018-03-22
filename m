@@ -1,23 +1,31 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spideroak-7.0.1 no longer builds
-Date: Thu, 22 Mar 2018 22:44:51 +0000
-Message-ID: <37629.c375481872@nixpkgs.nixlore.dev>
-In-Reply-To: <37629@nixpkgs.nixlore.dev>
-References: <37629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsync: 2.0.1 -> 2.0.2
+Date: Thu, 22 Mar 2018 22:46:32 +0000
+Message-ID: <37667.c375482202@nixpkgs.nixlore.dev>
+In-Reply-To: <37667@nixpkgs.nixlore.dev>
+References: <37667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37629#issuecomment-375481872
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37667#issuecomment-375482202
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did notice this:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37667&attempt_id=af9b4a1c-d991-43c0-95b8-c19d9b7f556b)
 
-```
-$ wget -S --spider https://spideroak.com/release/spideroak/slack_tar_x64
-...
-  Content-Disposition: attachment; filename=SpiderOakONE-7.1.0-slack_tar_x64.tgz
-```
+Attempted: librsync
 
-So at least it's possible to figure out what version is being returned. It's also possible to supply GET parameters at the end of the URL that are ignored, so it's possible to have unique URLs for different versions. However, it's not possible to stop the content of those URLs from changing their hashes, and it's not possible to retrieve previous versions once a new one has been released.
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
+shrinking /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/bin/rdiff
+shrinking /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/lib/librsync.so.2.0.2
+gzipping man pages under /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/lib  /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2/bin
+patching script interpreter paths in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
+checking for references to /build in /nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2...
+/nix/store/zsamlrfyfqkyklk62kvl96am5ybawqk6-librsync-2.0.2
+```
