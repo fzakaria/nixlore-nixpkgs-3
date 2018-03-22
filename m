@@ -1,20 +1,15 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libreoffice: broken build
-Date: Thu, 22 Mar 2018 12:16:48 +0000
-Message-ID: <37619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Thu, 22 Mar 2018 12:22:03 +0000
+Message-ID: <37589.c375285006@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37619
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375285006
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Build broken in hydra: https://hydra.nixos.org/build/71636765
-
-I'm afraid I don't have the horsepower available to do a bisection.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37619
+@Ericson2314 I support the plan that @mdorman force-pushes whatever allows `lilypond guile guile_1_8 guile_2_2 guile_2_0` builds to succeed and I merge it.
