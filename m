@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jfbview: 0.5.4 -> 0.5.5
-Date: Thu, 22 Mar 2018 21:20:21 +0000
-Message-ID: <37654.c375461256@nixpkgs.nixlore.dev>
-In-Reply-To: <37654@nixpkgs.nixlore.dev>
-References: <37654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kid3: 3.5.1 -> 3.6.0
+Date: Thu, 22 Mar 2018 21:23:14 +0000
+Message-ID: <37660.c375462013@nixpkgs.nixlore.dev>
+In-Reply-To: <37660@nixpkgs.nixlore.dev>
+References: <37660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37654#issuecomment-375461256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37660#issuecomment-375462013
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37654&attempt_id=11a1d5d9-52c4-4237-b3c6-4fa64e644e6f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37660&attempt_id=f6e96aec-df2d-4f0a-b724-f62ffd68a115)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: jfbview
+The following builds were skipped because they don't evaluate on x86_64-darwin: kid3
 
 Partial log (click to expand)
 ```
