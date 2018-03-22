@@ -1,42 +1,31 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] accounts-qt: 1.13 -> 1.15
-Date: Thu, 22 Mar 2018 14:38:37 +0000
-Message-ID: <37625.patch.54b538d154cb@nixpkgs.nixlore.dev>
-In-Reply-To: <37625@nixpkgs.nixlore.dev>
-References: <37625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.10.1 -> 0.11.1
+Date: Thu, 22 Mar 2018 14:39:29 +0000
+Message-ID: <37624.c375329819@nixpkgs.nixlore.dev>
+In-Reply-To: <37624@nixpkgs.nixlore.dev>
+References: <37624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37625/commits/54b538d154cba656405cba6edc7be3edec046273
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37624#issuecomment-375329819
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on NixOS
-- ran `/nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15/bin/accountstest --help` got 0 exit code
-- ran `/nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15/bin/accountstest --help` and found version 1.15
-- found 1.15 with grep in /nix/store/790jpjbv7n4ccfwbnp2hpxi6xnh0rp4m-accounts-qt-1.15
-- directory tree listing: https://gist.github.com/5d6d729f133d93d11e63e456638fd32e
----
- pkgs/development/libraries/accounts-qt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37624&attempt_id=7eb94af9-f303-4087-9b82-94b8a4437c56)
 
-diff --git a/pkgs/development/libraries/accounts-qt/default.nix b/pkgs/development/libraries/accounts-qt/default.nix
-index e7a90e405489..a50c92924e9a 100644
---- a/pkgs/development/libraries/accounts-qt/default.nix
-+++ b/pkgs/development/libraries/accounts-qt/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "accounts-qt-${version}";
--  version = "1.13";
-+  version = "1.15";
- 
-   src = fetchFromGitLab {
--    sha256 = "1gpkgw05dwsf2wk5cy3skgss3kw6mqh7iv3fadrxqxfc1za1xmyl";
--    rev = version;
-+    sha256 = "0cnra7g2mcgzh8ykrj1dpb4khkx676pzdr4ia1bvsp0cli48691w";
-+    rev = "VERSION_${version}";
-     repo = "libaccounts-qt";
-     owner = "accounts-sso";
-   };
+The following builds were skipped because they don't evaluate on x86_64-darwin: bazel
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
