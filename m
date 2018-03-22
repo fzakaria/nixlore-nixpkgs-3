@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 22 Mar 2018 18:58:14 +0000
-Message-ID: <37012.c375420805@nixpkgs.nixlore.dev>
-In-Reply-To: <37012@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev>
+Subject: Re: erlang: Build error caused by unrelated changes to `buildRubyGem`
+Date: Thu, 22 Mar 2018 20:04:47 +0000
+Message-ID: <36853.c375439645@nixpkgs.nixlore.dev>
+In-Reply-To: <36853@nixpkgs.nixlore.dev>
+References: <36853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#issuecomment-375420805
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36853#issuecomment-375439645
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer btw I'm ready for this when you are :). Don't wait for extra approval from me!
+Note the above patch also fixes https://github.com/NixOS/nixpkgs/issues/37638.
