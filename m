@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: don't add -lintl on musl, either
-Date: Fri, 23 Mar 2018 09:23:03 +0000
-Message-ID: <37688.c375591281@nixpkgs.nixlore.dev>
-In-Reply-To: <37688@nixpkgs.nixlore.dev>
-References: <37688@nixpkgs.nixlore.dev>
+Subject: [Cross Compiling Haskell Packages] Split `Setup` into a separate derivation.
+Date: Fri, 23 Mar 2018 09:25:36 +0000
+Message-ID: <37691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37688#issuecomment-375591281
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37691
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37688&attempt_id=0342dfa3-1971-4292-8b93-985cc39abb93)
+When building haskell packges, we build the `Setup` binary, and in turn use it to build the package. And alternative would be to use `cabal-install`, which would in turn take care of running `Setup` or run the default for `build-type: Simple`.
 
-Attempted: gettext
+This all is moot as long as we don't cross compile, as in that case it doesn't really make much of a difference.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/d8sm970qhvc7bccpskassxljhc8mjv6l-lzip-1.20.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/b0i9v7h77af3jsh8bc0l7ldy4xkmmqxj-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/zxh38bfsq6jyprwqk3zn8ff62zsjfdxg-diffutils-3.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/6v02nc32h21wx7233dl3cllyb8dnlxxc-ed-1.14.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/axvn9sznzc41c9d4f8awrkr8jzsy0d0m-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/3d2ky6wgv4w1bdv5jh9jazgpbyxlx438-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/cdkn3dsl4zbxsrjihwfas6g9cjk24811-patch-2.7.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/mi12cpd5mszcfrkhrv14c29a4rz16iki-stdenv-linux.drv': 23 dependencies couldn't be built
-cannot build derivation '/nix/store/ncndrrm6bdpb5b5d59b47qpp1zpj1qk0-gettext-0.19.8.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/ncndrrm6bdpb5b5d59b47qpp1zpj1qk0-gettext-0.19.8.drv' failed
-```
+Enter cross compiling: the `Setup` (or `cabal-install`) need to run (and be compiled for) the build machine. While the end product of the derivation is to run on the target of the ghc used.
+
+What we now end up trying to do is, build the `Setup` in the derivation for the target, by swapping out the GHC and instead use the GHC that targets the build machine. As such the derivations environment ends up being some strange mixture of the build and target, and in some cases just falls apart.
+
+To untangle this mess, I would like to propose to extract the building of the `Setup` into a separate derivation. This of course should be fully automated, as we do not want to have to create those for each haskell package.
+
+Let us assume we have haskell package `x`. We split this into `x` and `x-Setup`. Now we build `x-Setup` with the `buildPackages` (this should hopefully; unless I'm mistaken) even automatically solve the issue of `setupBuildDepends` to come from the `buildPackages`.
+
+Building the actual package then will end up just calling the `${buildPackages.x-Setup}/bin/Setup` from `x`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37691
