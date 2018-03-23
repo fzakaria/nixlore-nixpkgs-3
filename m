@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiften: 3.0beta2 -> 4.0
-Date: Fri, 23 Mar 2018 05:48:15 +0000
-Message-ID: <37686.c375552125@nixpkgs.nixlore.dev>
-In-Reply-To: <37686@nixpkgs.nixlore.dev>
-References: <37686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 18.2.2 -> 18.3.0
+Date: Fri, 23 Mar 2018 05:51:05 +0000
+Message-ID: <37683.c375552530@nixpkgs.nixlore.dev>
+In-Reply-To: <37683@nixpkgs.nixlore.dev>
+References: <37683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37686#issuecomment-375552125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37683#issuecomment-375552530
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37686&attempt_id=92936cef-7e26-448a-b634-777af2bb8b62)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37683&attempt_id=c8d1937b-d156-42f0-92e1-d0469c3fbfb9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: swiften
+Attempted: smplayer
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+g++ -c -include .pch/Qt5InputSupport -pipe -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_INPUT_SUPPORT_LIB -DQT_BUILDING_QT -DQT_NO_CAST_TO_ASCII -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_DEVICEDISCOVERY_SUPPORT_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Ishared -Ishared -I../../../include -I../../../include/QtInputSupport -I../../../include/QtInputSupport/5.10.1 -I../../../include/QtInputSupport/5.10.1/QtInputSupport -I../../../include/QtGui/5.10.1 -I../../../include/QtGui/5.10.1/QtGui -I../../../include/QtDeviceDiscoverySupport -I../../../include/QtDeviceDiscoverySupport/5.10.1 -I../../../include/QtDeviceDiscoverySupport/5.10.1/QtDeviceDiscoverySupport -I../../../include/QtCore/5.10.1 -I../../../include/QtCore/5.10.1/QtCore -I../../../include/QtGui -I../../../include/QtCore -I.moc -isystem /nix/store/2ln1fgcbf4zhm0glyc1j4kh2xvs9nls1-mesa-noglu-17.3.6-dev/include -isystem /nix/store/1l52wqvm4m20cl0j7nzdzil02yjnscqj-systemd-237-dev/include -isystem /nix/store/dwpr0zavyhgl39lnmp8r4dga8xy8hqk5-libinput-1.10.0-dev/include -isystem /nix/store/bvv46m9sm1pb6j19008wgbx032ay4c74-libxkbcommon-0.8.0-dev/include -I../../../mkspecs/linux-g++ -o .obj/qlibinputkeyboard.o libinput/qlibinputkeyboard.cpp
+g++ -c -include .pch/Qt5InputSupport -pipe -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_INPUT_SUPPORT_LIB -DQT_BUILDING_QT -DQT_NO_CAST_TO_ASCII -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_DEVICEDISCOVERY_SUPPORT_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Ishared -Ishared -I../../../include -I../../../include/QtInputSupport -I../../../include/QtInputSupport/5.10.1 -I../../../include/QtInputSupport/5.10.1/QtInputSupport -I../../../include/QtGui/5.10.1 -I../../../include/QtGui/5.10.1/QtGui -I../../../include/QtDeviceDiscoverySupport -I../../../include/QtDeviceDiscoverySupport/5.10.1 -I../../../include/QtDeviceDiscoverySupport/5.10.1/QtDeviceDiscoverySupport -I../../../include/QtCore/5.10.1 -I../../../include/QtCore/5.10.1/QtCore -I../../../include/QtGui -I../../../include/QtCore -I.moc -isystem /nix/store/2ln1fgcbf4zhm0glyc1j4kh2xvs9nls1-mesa-noglu-17.3.6-dev/include -isystem /nix/store/1l52wqvm4m20cl0j7nzdzil02yjnscqj-systemd-237-dev/include -isystem /nix/store/dwpr0zavyhgl39lnmp8r4dga8xy8hqk5-libinput-1.10.0-dev/include -isystem /nix/store/bvv46m9sm1pb6j19008wgbx032ay4c74-libxkbcommon-0.8.0-dev/include -I../../../mkspecs/linux-g++ -o .obj/qlibinputtouch.o libinput/qlibinputtouch.cpp
+g++ -c -include .pch/Qt5InputSupport -pipe -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_INPUT_SUPPORT_LIB -DQT_BUILDING_QT -DQT_NO_CAST_TO_ASCII -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_DEVICEDISCOVERY_SUPPORT_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Ishared -Ishared -I../../../include -I../../../include/QtInputSupport -I../../../include/QtInputSupport/5.10.1 -I../../../include/QtInputSupport/5.10.1/QtInputSupport -I../../../include/QtGui/5.10.1 -I../../../include/QtGui/5.10.1/QtGui -I../../../include/QtDeviceDiscoverySupport -I../../../include/QtDeviceDiscoverySupport/5.10.1 -I../../../include/QtDeviceDiscoverySupport/5.10.1/QtDeviceDiscoverySupport -I../../../include/QtCore/5.10.1 -I../../../include/QtCore/5.10.1/QtCore -I../../../include/QtGui -I../../../include/QtCore -I.moc -isystem /nix/store/2ln1fgcbf4zhm0glyc1j4kh2xvs9nls1-mesa-noglu-17.3.6-dev/include -isystem /nix/store/1l52wqvm4m20cl0j7nzdzil02yjnscqj-systemd-237-dev/include -isystem /nix/store/dwpr0zavyhgl39lnmp8r4dga8xy8hqk5-libinput-1.10.0-dev/include -isystem /nix/store/bvv46m9sm1pb6j19008wgbx032ay4c74-libxkbcommon-0.8.0-dev/include -I../../../mkspecs/linux-g++ -o .obj/qtouchoutputmapping.o shared/qtouchoutputmapping.cpp
+g++ -pipe -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -dM -E -o .moc/moc_predefs.h ../../../mkspecs/features/data/dummy.cpp
+building of '/nix/store/qk4vc17w2p4cmk73yhzj7d1y4l9lllq9-qtbase-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/4wkqgpak7r6fkkmj5vgfc1dx2nfwk100-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9yqs466hhkkp5pqlrjdkf4ipa37imla9-qttools-5.10.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/4vin1a43zj4scj9ndmr9likg0sg5f0xz-qtscript-5.10.1.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/hyj0jg0cd88wskwdvzr58mibbjh87plv-smplayer-18.3.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/hyj0jg0cd88wskwdvzr58mibbjh87plv-smplayer-18.3.0.drv' failed
 ```
