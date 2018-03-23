@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.2 -> 2.16.3
-Date: Fri, 23 Mar 2018 19:47:22 +0000
-Message-ID: <37672.c375778957@nixpkgs.nixlore.dev>
-In-Reply-To: <37672@nixpkgs.nixlore.dev>
-References: <37672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdvdread: 5.0.3 -> 6.0.0
+Date: Fri, 23 Mar 2018 19:49:30 +0000
+Message-ID: <37662.c375779456@nixpkgs.nixlore.dev>
+In-Reply-To: <37662@nixpkgs.nixlore.dev>
+References: <37662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37672#issuecomment-375778957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37662#issuecomment-375779456
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37672&attempt_id=5f36eb4a-134f-44cd-bb06-2979543b3c0a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37662&attempt_id=6f3c8b8e-a4fa-4700-b373-d53371f61156)
 
-Attempted: git, gitMinimal, gitFull
+Attempted: handbrake, dvdbackup, gnome_mplayer
 
 Partial log (click to expand)
 ```
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/share/git/contrib/buildsystems/generate: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/0nd3kipnqzmlwlgdw23vzlqqydny7hc0-perl-5.24.3/bin/perl -w"
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/share/git/contrib/buildsystems/engine.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/0nd3kipnqzmlwlgdw23vzlqqydny7hc0-perl-5.24.3/bin/perl -w"
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/share/git-core/templates/hooks/fsmonitor-watchman.sample: interpreter directive changed from "/usr/bin/perl" to "/nix/store/0nd3kipnqzmlwlgdw23vzlqqydny7hc0-perl-5.24.3/bin/perl"
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/libexec/git-core/git-gui--askpass: interpreter directive changed from "/bin/sh" to "/nix/store/raky49nkpdkqyxd02s7qv5wbffnhk1ml-bash-4.4-p19/bin/sh"
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/libexec/git-core/git-subtree: interpreter directive changed from "/bin/sh" to "/nix/store/raky49nkpdkqyxd02s7qv5wbffnhk1ml-bash-4.4-p19/bin/sh"
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3/bin/gitk: interpreter directive changed from "/bin/sh" to "/nix/store/raky49nkpdkqyxd02s7qv5wbffnhk1ml-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3...
-/nix/store/sshdw34bcfg1sns4cwyhdqfbqq8j5hm4-git-2.16.3
-/nix/store/av8adygkbly1hqxcmgrfdx11jjw7n4h1-git-2.16.3
-/nix/store/cd02b1wr628jvxvcyj0xc7rjc9g10nkx-git-2.16.3
+bPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9/bin/gnome-mplayer
+shrinking RPATHs of ELF executables and libraries in /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9
+shrinking /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9/bin/.gnome-mplayer-wrapped
+gzipping man pages under /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9/bin 
+patching script interpreter paths in /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9
+checking for references to /tmp/nix-build-gnome-mplayer-1.0.9.drv-0 in /nix/store/7bdl8nh8in4camkn20j99siwxzkrsq7k-gnome-mplayer-1.0.9...
 ```
