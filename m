@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdnav: 5.0.3 -> 6.0.0
-Date: Fri, 23 Mar 2018 09:27:47 +0000
-Message-ID: <37661.closed.1521797267@nixpkgs.nixlore.dev>
-In-Reply-To: <37661@nixpkgs.nixlore.dev>
-References: <37661@nixpkgs.nixlore.dev>
+Subject: Re: [Cross Compiling Haskell Packages] Split `Setup` into a separate derivation.
+Date: Fri, 23 Mar 2018 09:36:36 +0000
+Message-ID: <37691.c375594759@nixpkgs.nixlore.dev>
+In-Reply-To: <37691@nixpkgs.nixlore.dev>
+References: <37691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37661
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37691#issuecomment-375594759
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think a workable approach would be to give the `haskell-modules/generic-builder.nix` a mode. Say we have two modes: Setup, Package. By default the mode is `Package`, but to run the `Setup` we depend on the expression with mode set to `Setup`. I'll try to experiment with this.
