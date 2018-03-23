@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spice-gtk: fix symlink errors, add withPolkit option
-Date: Fri, 23 Mar 2018 14:56:42 +0000
-Message-ID: <37184.c375691919@nixpkgs.nixlore.dev>
+Date: Fri, 23 Mar 2018 14:57:03 +0000
+Message-ID: <37184.c375692052@nixpkgs.nixlore.dev>
 In-Reply-To: <37184@nixpkgs.nixlore.dev>
 References: <37184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37184#issuecomment-375691919
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37184#issuecomment-375692052
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build spice-gtk
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37184&attempt_id=656aeda6-940d-4602-93fe-7e53e5c7b5a4)
+
+Attempted: spice-gtk
+
+Partial log (click to expand)
+```
+/nix/store/sq2684avgnmi9yjdavaxbq8kc91ss3za-spice-gtk-0.34
+```
