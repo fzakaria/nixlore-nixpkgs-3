@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Cross Compiling Haskell Packages] Split `Setup` into a separate derivation.
-Date: Fri, 23 Mar 2018 13:36:38 +0000
-Message-ID: <37691.c375666894@nixpkgs.nixlore.dev>
-In-Reply-To: <37691@nixpkgs.nixlore.dev>
-References: <37691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.anthy: 1.5.9 -> 1.5.10
+Date: Fri, 23 Mar 2018 13:47:10 +0000
+Message-ID: <37649.merged.1521812830@nixpkgs.nixlore.dev>
+In-Reply-To: <37649@nixpkgs.nixlore.dev>
+References: <37649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37691#issuecomment-375666894
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37649
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes!!! This is much better than the duplication I suggested to you as a stop gap. It also moves us closer to derivation-per-component, which we really ought to do.
+Merged into master as 9a7c9738e57d75ddd28751cf76cf982e74f39a3f.
