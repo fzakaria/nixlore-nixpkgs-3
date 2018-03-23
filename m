@@ -1,39 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "sympow: don't use placeholder"
-Date: Fri, 23 Mar 2018 10:08:51 +0000
-Message-ID: <37693.patch.c1e53166ade2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Revert "qpdfview: remove placeholder usage"
+Date: Fri, 23 Mar 2018 10:08:52 +0000
+Message-ID: <37693.patch.0d90e014d63d@nixpkgs.nixlore.dev>
 In-Reply-To: <37693@nixpkgs.nixlore.dev>
 References: <37693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37693/commits/c1e53166ade2f84649e48366e3a21922a5291960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37693/commits/0d90e014d63dc875fcdd855bd25de6ccc2b8f043
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bae15c811f182132c77f3c20b6785c9297e8498f.
+This reverts commit 9e503e039b6adce89bc0b99cbf6e5b24d3b75118.
 ---
- pkgs/development/libraries/science/math/sympow/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/qpdfview/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
-index c34701e3f913..f421755b6182 100644
---- a/pkgs/development/libraries/science/math/sympow/default.nix
-+++ b/pkgs/development/libraries/science/math/sympow/default.nix
-@@ -34,13 +34,11 @@ stdenv.mkDerivation rec {
-     makeWrapper "$out/share/sympow/sympow" "$out/bin/sympow" \
-       --run 'export SYMPOW_LOCAL="$HOME/.local/share/sympow"' \
-       --run 'if [ ! -d "$SYMPOW_LOCAL" ]; then
--        mkdir -p "$SYMPOW_LOCAL"
--        cp -r @out@/share/sympow/* "$SYMPOW_LOCAL"
-+        mkdir -p "$SYMPOW_LOCAL" 
-+        cp -r ${placeholder "out"}/share/sympow/* "$SYMPOW_LOCAL"
-         chmod -R +xw "$SYMPOW_LOCAL"
-     fi' \
-       --run 'cd "$SYMPOW_LOCAL"'
--    substituteInPlace $out/bin/sympow --subst-var out
+diff --git a/pkgs/applications/misc/qpdfview/default.nix b/pkgs/applications/misc/qpdfview/default.nix
+index dfaa90d43adf..263bc37660c9 100644
+--- a/pkgs/applications/misc/qpdfview/default.nix
++++ b/pkgs/applications/misc/qpdfview/default.nix
+@@ -21,11 +21,16 @@ stdenv.mkDerivation {
+   src = fetchurl {
+     inherit (s) url sha256;
+   };
 -
-     runHook postInstall
-   '';
+-  # TODO: revert this once placeholder is supported
+-  preConfigure = ''
+-    qmakeFlags="$qmakeFlags *.pro TARGET_INSTALL_PATH=$out/bin PLUGIN_INSTALL_PATH=$out/lib/qpdfview DATA_INSTALL_PATH=$out/share/qpdfview MANUAL_INSTALL_PATH=$out/share/man/man1 ICON_INSTALL_PATH=$out/share/icons/hicolor/scalable/apps LAUNCHER_INSTALL_PATH=$out/share/applications APPDATA_INSTALL_PATH=$out/share/appdata"
+-  '';
++  qmakeFlags = [
++    "*.pro"
++    "TARGET_INSTALL_PATH=${placeholder "out"}/bin"
++    "PLUGIN_INSTALL_PATH=${placeholder "out"}/lib/qpdfview"
++    "DATA_INSTALL_PATH=${placeholder "out"}/share/qpdfview"
++    "MANUAL_INSTALL_PATH=${placeholder "out"}/share/man/man1"
++    "ICON_INSTALL_PATH=${placeholder "out"}/share/icons/hicolor/scalable/apps"
++    "LAUNCHER_INSTALL_PATH=${placeholder "out"}/share/applications"
++    "APPDATA_INSTALL_PATH=${placeholder "out"}/share/appdata"
++  ];
  
+   meta = {
+     inherit (s) version;
