@@ -1,26 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Fri, 23 Mar 2018 16:20:37 +0000
-Message-ID: <37012.rc176788581@nixpkgs.nixlore.dev>
-In-Reply-To: <37012.rc174660554@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev> <37012.rc174660554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
+Date: Fri, 23 Mar 2018 19:40:04 +0000
+Message-ID: <36834.merged.1521834004@nixpkgs.nixlore.dev>
+In-Reply-To: <36834@nixpkgs.nixlore.dev>
+References: <36834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r176788581
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-> @@ -5,3 +5,13 @@ gettextDataDirsHook() {
->  }
->  
->  addEnvHooks "$hostOffset" gettextDataDirsHook
-> +
-> +# libintl must be listed in load flags on non-Glibc
-> +# it doesn't hurt to have it in Glibc either though
-> +gettextLdflags() {
-> +    export NIX_LDFLAGS="$NIX_LDFLAGS -lintl"
-
-https://github.com/NixOS/nixpkgs/pull/37707
+Merged into master as a9a715593c29ff6cf46d12edb5dbd89dd786d471.
