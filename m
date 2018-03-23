@@ -1,19 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.03 Zero Hydra Failures - Darwin edition
-Date: Thu, 22 Mar 2018 18:44:28 +0000
-Message-ID: <36454.c375416627@nixpkgs.nixlore.dev>
-In-Reply-To: <36454@nixpkgs.nixlore.dev>
-References: <36454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi: 3.23.15 -> 4.0.16
+Date: Fri, 23 Mar 2018 01:25:18 +0000
+Message-ID: <36517.merged.1521768318@nixpkgs.nixlore.dev>
+In-Reply-To: <36517@nixpkgs.nixlore.dev>
+References: <36517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36454#issuecomment-375416627
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36517
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We still got a few evaluation errors left:
-Here's the list ordered by how many packages are affected by the respective package not evaluating:
-```
-nix-shell --pure -p curl go-pup --run "curl -k -s https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-18.03-darwin#tabs-errors | pup pre | grep 'not supported' | sort | uniq -c | sort -h"
-```
+Merged into master as 30a02762fdb768139b797fb5a2f6b6ee9753cab0.
