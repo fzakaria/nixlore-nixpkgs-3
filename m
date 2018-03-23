@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spice-gtk: fix symlink errors, add withPolkit option
-Date: Fri, 23 Mar 2018 14:57:03 +0000
-Message-ID: <37184.c375692052@nixpkgs.nixlore.dev>
+Date: Fri, 23 Mar 2018 16:01:27 +0000
+Message-ID: <37184.c375714232@nixpkgs.nixlore.dev>
 In-Reply-To: <37184@nixpkgs.nixlore.dev>
 References: <37184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37184#issuecomment-375692052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37184#issuecomment-375714232
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37184&attempt_id=656aeda6-940d-4602-93fe-7e53e5c7b5a4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37184&attempt_id=6c8b3be3-fa4f-415d-9316-a992cdccf1e9)
 
 Attempted: spice-gtk
 
 Partial log (click to expand)
 ```
-/nix/store/sq2684avgnmi9yjdavaxbq8kc91ss3za-spice-gtk-0.34
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n08548vi5qs8kvidd05aw2rc1fwcbkhp-spice-gtk-0.34/lib  /nix/store/n08548vi5qs8kvidd05aw2rc1fwcbkhp-spice-gtk-0.34/bin
+patching script interpreter paths in /nix/store/n08548vi5qs8kvidd05aw2rc1fwcbkhp-spice-gtk-0.34
+checking for references to /build in /nix/store/n08548vi5qs8kvidd05aw2rc1fwcbkhp-spice-gtk-0.34...
+shrinking RPATHs of ELF executables and libraries in /nix/store/lkx1yflm6g4lpqvdck07ppba0xag64a2-spice-gtk-0.34-dev
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lkx1yflm6g4lpqvdck07ppba0xag64a2-spice-gtk-0.34-dev/lib
+patching script interpreter paths in /nix/store/lkx1yflm6g4lpqvdck07ppba0xag64a2-spice-gtk-0.34-dev
+checking for references to /build in /nix/store/lkx1yflm6g4lpqvdck07ppba0xag64a2-spice-gtk-0.34-dev...
+/nix/store/n08548vi5qs8kvidd05aw2rc1fwcbkhp-spice-gtk-0.34
 ```
