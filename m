@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snd: 18.1 -> 18.2
-Date: Fri, 23 Mar 2018 04:54:40 +0000
-Message-ID: <37685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snd: 18.1 -> 18.2
+Date: Fri, 23 Mar 2018 04:54:41 +0000
+Message-ID: <37685.patch.7681bf4e9145@nixpkgs.nixlore.dev>
+In-Reply-To: <37685@nixpkgs.nixlore.dev>
+References: <37685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37685/commits/7681bf4e914588e741ddeaea42b6ac9a934e670e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,25 @@ These checks were done:
 - ran `/nix/store/caxkfgbcv6kplihpx8gbivz6l5sisnv5-snd-18.2/bin/snd --help` and found version 18.2
 - found 18.2 with grep in /nix/store/caxkfgbcv6kplihpx8gbivz6l5sisnv5-snd-18.2
 - directory tree listing: https://gist.github.com/549e1eef8a929e09d72499dc97a47aa2
-
-cc @fuuzetsu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37685
-base-commit: 12d79ca04bcaaf4130a891c02fc661961cbd4742
+ pkgs/applications/audio/snd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+index 3fe8ecfe5468..660f342dc9d9 100644
+--- a/pkgs/applications/audio/snd/default.nix
++++ b/pkgs/applications/audio/snd/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "snd-18.1";
++  name = "snd-18.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/snd/${name}.tar.gz";
+-    sha256 = "0wdifvpm54j5fxxp867jnrfdy3jb8iff2mxqvp08plp45zfjv6xh";
++    sha256 = "0b0ija3cf2c9sqh3cclk5a7i73vagfkyw211aykfd76w7ibirs3r";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
