@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.14.0 -> 1.14.92
-Date: Fri, 23 Mar 2018 16:05:50 +0000
-Message-ID: <37687.c375715574@nixpkgs.nixlore.dev>
-In-Reply-To: <37687@nixpkgs.nixlore.dev>
-References: <37687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yate: 5.4.2 -> 6.0.0
+Date: Fri, 23 Mar 2018 16:07:15 +0000
+Message-ID: <37705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37687#issuecomment-375715574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37705
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37687&attempt_id=5eb2f3db-15e0-4a27-87e7-7cd443f84503)
+- built on NixOS
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate -h` got 0 exit code
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate --help` got 0 exit code
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate -V` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate --version` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate -h` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate --help` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 -h` got 0 exit code
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 --help` got 0 exit code
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 -V` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 --version` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 -h` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-qt4 --help` and found version 6.0.0
+- ran `/nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1/bin/yate-config --version` and found version 6.0.0
+- found 6.0.0 with grep in /nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1
+- found 6.0.0 in filename of file in /nix/store/prjhgn0ps0ywpjfpb64dy0j332dci2xd-yate-6.0.0-1
+- directory tree listing: https://gist.github.com/b8b0469c23ed9c02dd5173ba822bdf57
 
-Attempted: wayland
+cc @MarcWeber  as maintainer for review
 
-Partial log (click to expand)
-```
-shrinking /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/bin/wayland-scanner
-shrinking /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/lib/libwayland-client.so.0.3.0
-shrinking /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/lib/libwayland-cursor.so.0.0.0
-shrinking /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/lib/libwayland-server.so.0.1.0
-shrinking /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/lib/libwayland-egl.so.1.0.0
-strip is /nix/store/l20225r3lsnpjxlxrsbpabbz150yc4s0-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/lib  /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92/bin
-patching script interpreter paths in /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92
-checking for references to /build in /nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92...
-/nix/store/p671x3rnamiqrkx5nhvj0f1w5migk3aw-wayland-1.14.92
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37705
+base-commit: d7af68589692d59ea6e0dab25faeb0e6180c42d3
