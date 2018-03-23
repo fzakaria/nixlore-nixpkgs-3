@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simp_le is broken on nixos-unstable-small
-Date: Fri, 23 Mar 2018 08:54:32 +0000
-Message-ID: <37689.c375584308@nixpkgs.nixlore.dev>
-In-Reply-To: <37689@nixpkgs.nixlore.dev>
-References: <37689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.face_recognition: init at 1.2.1
+Date: Fri, 23 Mar 2018 08:55:04 +0000
+Message-ID: <37566.merged.1521795304@nixpkgs.nixlore.dev>
+In-Reply-To: <37566@nixpkgs.nixlore.dev>
+References: <37566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37689#issuecomment-375584308
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37566
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this output from a test or from your application? See also https://github.com/NixOS/nixpkgs/pull/37493#issuecomment-375315734
+Merged into master as 1aedde9e343391f4a58f94cc40ff8584d7ba025c.
