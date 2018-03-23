@@ -1,26 +1,17 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Two users with shared home dir should not be allowed
-Date: Fri, 23 Mar 2018 11:19:22 +0000
-Message-ID: <37695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add Profpatsch to /lib/generators.nix
+Date: Fri, 23 Mar 2018 11:28:12 +0000
+Message-ID: <37694.r106458273@nixpkgs.nixlore.dev>
+In-Reply-To: <37694@nixpkgs.nixlore.dev>
+References: <37694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37695
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37694#pullrequestreview-106458273
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
+Changes requested.
 
-Take an existing user, copy it, change the name, but leave the home directory to be the same with a non mutable users. 
-
-This results in an update of the ownership of the file of the original user, which is an inconsistent state (the specification tells that both users should have the same home directory, which cannot be true, unless the file system would be such that shared ownership of files would be configured). Allowing two users to have the same home directory is very non-standard and if that would ever become a supported feature, it should require a flag. 
-
-The current situation is just unsafe. Is this going to wipe out all my files if I now undo this mistake by changing the home directory of the most recently created user to `/home/nonexistingdir`? 
-
-EDIT: It didn't delete all my files, but I also changed the ownership manually before running an update. 
-
-Related: https://github.com/NixOS/nixpkgs/issues/24010
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37695
+I am against this change. The CODEOWNERS file has one clear purpose: to describe who owns what. We should not misuse it just to receive notifications. If one wants notifications, we can look into another mechanism (like running our own instance of the mention-bot).
