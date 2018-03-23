@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
-Date: Fri, 23 Mar 2018 09:59:09 +0000
-Message-ID: <37326.c375600815@nixpkgs.nixlore.dev>
+Date: Fri, 23 Mar 2018 10:14:10 +0000
+Message-ID: <37326.c375606050@nixpkgs.nixlore.dev>
 In-Reply-To: <37326@nixpkgs.nixlore.dev>
 References: <37326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#issuecomment-375600815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#issuecomment-375606050
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37326&attempt_id=80e29929-81ff-4239-b8ea-b9a3e8ad2065)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37326&attempt_id=1efb25e1-54e2-4047-a0fe-9ebd2cd0abde)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: openorienteering-mapper
+Attempted: openorienteering-mapper
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+--
+-- fixup_bundle: done
+-- Installing: /nix/store/7saa602795g6qxs8a57nblx6snbqyf11-OpenOrienteering-Mapper-0.8.1/Mapper.app/Contents/Resources/doc/3rd-party/qtsingleapplication.txt
+-- Installing: /nix/store/7saa602795g6qxs8a57nblx6snbqyf11-OpenOrienteering-Mapper-0.8.1/Mapper.app/Contents/Resources/doc/common-licenses/GPL-3.txt
+-- Installing: /nix/store/7saa602795g6qxs8a57nblx6snbqyf11-OpenOrienteering-Mapper-0.8.1/Mapper.app/Contents/Resources/doc/licensing.html
+post-installation fixup
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7saa602795g6qxs8a57nblx6snbqyf11-OpenOrienteering-Mapper-0.8.1/bin
+patching script interpreter paths in /nix/store/7saa602795g6qxs8a57nblx6snbqyf11-OpenOrienteering-Mapper-0.8.1
+postPatchMkspecs
 ```
