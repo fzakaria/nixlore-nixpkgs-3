@@ -1,15 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 0.8.6 -> 0.9.0
-Date: Fri, 23 Mar 2018 19:56:17 +0000
-Message-ID: <37104.merged.1521834977@nixpkgs.nixlore.dev>
-In-Reply-To: <37104@nixpkgs.nixlore.dev>
-References: <37104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rednotebook: 2.3 -> 2.4
+Date: Fri, 23 Mar 2018 19:57:24 +0000
+Message-ID: <37090.c375781450@nixpkgs.nixlore.dev>
+In-Reply-To: <37090@nixpkgs.nixlore.dev>
+References: <37090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37090#issuecomment-375781450
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b81ebed3a3fdc8d1f01ceb1bac23dc969e5215.
+Looks like a darwin patch needs to be updated (maybe it's not needed anymore?).
+
+/cc @tstrobel
