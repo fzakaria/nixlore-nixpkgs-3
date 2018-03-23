@@ -1,40 +1,31 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: use stable tree
-Date: Fri, 23 Mar 2018 09:49:32 +0000
-Message-ID: <37692.patch.6b9771e4a788@nixpkgs.nixlore.dev>
-In-Reply-To: <37692@nixpkgs.nixlore.dev>
-References: <37692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx: 1.6.1 -> 1.7.0
+Date: Fri, 23 Mar 2018 09:50:18 +0000
+Message-ID: <37668.c375598556@nixpkgs.nixlore.dev>
+In-Reply-To: <37668@nixpkgs.nixlore.dev>
+References: <37668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37692/commits/6b9771e4a78808c82cc800e61232ce20d58a1bef
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37668#issuecomment-375598556
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a bug with changed qemu network interface names and also generally
-should be preferred to using a release tag.
----
- pkgs/os-specific/linux/systemd/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37668&attempt_id=174e1725-20cb-4770-864a-2969c87a04a3)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5fea5241d133..0bb9f509b38a 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -21,11 +21,13 @@ in stdenv.mkDerivation rec {
-   version = "238";
-   name = "systemd-${version}";
- 
-+  # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
-+  # Also fresh patches should be cherry-picked from that tree to our current one.
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "systemd";
--    rev = "243d65d38f2df82d4a39f6a9970337803dff65a1";
--    sha256 = "098hxlkh6q17rxa178adylksxnnd4x9rxb8amjnlbiydcc6kaa5n";
-+    rev = "3a439bcdb5706dbb44215ef4e70f07b09aaac040";
-+    sha256 = "0qkk5891068pkxmxqvm07bwl597i8lfp89c23yxp11m21cjq0f4b";
-   };
- 
-   outputs = [ "out" "lib" "man" "dev" ];
+Attempted: ffmpeg
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/x2h0plda739v9jsiiqs7li0y89hk8z44-audiofile-0.3.6.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/j6yb69lqr070h5265xx56gijmxbkm1dm-harfbuzz-1.7.5.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/1c4gyyxbsziq22lqv3wlb2hvjn2sd99a-mesa-8.0.5.drv': 27 dependencies couldn't be built
+cannot build derivation '/nix/store/inp3qr6r8aig3ayb5xyfdv2z4065i48y-apple-framework-AppKit.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/jkv24r0p6qn4ijxm907aq76k7bn4xr4j-apple-framework-CoreMedia.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/1f73674a0sczxygn434c38x20zdi109x-libass-0.14.0.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/3jkyml5bbm64v9bqgd2nlphymc72mlgd-apple-framework-Cocoa.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/m1qqvma722rsa9qw8nmlvxxfwc5pmdnz-SDL2-2.0.8.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/jj1my8yl71d2z6224qh3rds9klzwwlad-ffmpeg-3.4.2.drv': 27 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/jj1my8yl71d2z6224qh3rds9klzwwlad-ffmpeg-3.4.2.drv' failed
+```
