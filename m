@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiften: 3.0beta2 -> 4.0
-Date: Fri, 23 Mar 2018 05:36:27 +0000
-Message-ID: <37686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiften: 3.0beta2 -> 4.0
+Date: Fri, 23 Mar 2018 05:36:28 +0000
+Message-ID: <37686.patch.a252f83fdbc5@nixpkgs.nixlore.dev>
+In-Reply-To: <37686@nixpkgs.nixlore.dev>
+References: <37686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37686/commits/a252f83fdbc548fe2dfe67e258ea2ea0cb58af07
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,28 @@ These checks were done:
 - ran `/nix/store/pfiq18ki0dzdd0zsbvv04sppr4f28fl5-swiften-4.0/bin/swiften-config --version` and found version 4.0
 - found 4.0 with grep in /nix/store/pfiq18ki0dzdd0zsbvv04sppr4f28fl5-swiften-4.0
 - directory tree listing: https://gist.github.com/bf18dc85d27b684315737f90db4a6b64
-
-cc @twey for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37686
-base-commit: 4366659e77a486c3a47a463019e6a12b2ec6aa1f
+ pkgs/development/libraries/swiften/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/swiften/default.nix b/pkgs/development/libraries/swiften/default.nix
+index e6fb5a2b6853..272967fcb996 100644
+--- a/pkgs/development/libraries/swiften/default.nix
++++ b/pkgs/development/libraries/swiften/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, python, fetchurl, openssl, boost }:
+ stdenv.mkDerivation rec {
+   name    = "swiften-${version}";
+-  version = "3.0beta2";
++  version = "4.0";
+ 
+   buildInputs           = [ python ];
+   propagatedBuildInputs = [ openssl boost ];
+ 
+   src = fetchurl {
+     url    = "http://swift.im/downloads/releases/swift-${version}/swift-${version}.tar.gz";
+-    sha256 = "0i6ks122rry9wvg6qahk3yiggi7nlkpgws1z0r41vi4i1siq0ls0";
++    sha256 = "06bk45hxqmny8z7x78ycrfrazq6xdzv5c28i8x0lgc85j03b5dsh";
+   };
+   
+   buildPhase = ''
