@@ -1,37 +1,31 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libreoffice constant high cpu usage.
-Date: Fri, 23 Mar 2018 16:03:04 +0000
-Message-ID: <37703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.14.0 -> 1.14.92
+Date: Fri, 23 Mar 2018 16:05:13 +0000
+Message-ID: <37687.c375715389@nixpkgs.nixlore.dev>
+In-Reply-To: <37687@nixpkgs.nixlore.dev>
+References: <37687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37687#issuecomment-375715389
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-libreoffices cpu usage is constantly on 100% (one core).
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37687&attempt_id=1d31ccb8-7008-40e5-a411-6330397f38cd)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: wayland
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
 
-### Steps to reproduce
-$ libreoffice
-javaldx: Could not find a Java Runtime Environment!
-Warning: failed to read path from javaldx
-
-look with a taskmanager at libreoffices cpu usage.
-
-## Technical details
-libreoffice-5.4.5.1
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.27, NixOS, 18.03pre131327.0e7c9b32817 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(mcd): `""`
- - channels(root): `"nixos-18.03pre131327.0e7c9b32817, nixos-1709-17.09.3194.edf1079d43f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37703
+```
