@@ -1,60 +1,51 @@
 From: "Felipe Espinoza" <fdns02@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cddl: init at 0.8.5
-Date: Fri, 23 Mar 2018 01:18:30 +0000
-Message-ID: <37680.patch.88e83b0712a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cbor-diag: init at 0.5.2
+Date: Fri, 23 Mar 2018 01:18:31 +0000
+Message-ID: <37680.patch.5bebf6be9cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <37680@nixpkgs.nixlore.dev>
 References: <37680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37680/commits/88e83b0712a5d21c07ba0e9c18f8356e96d6e426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37680/commits/5bebf6be9cf2ac1863365d6eb294d82e3546acc4
 X-GitHub-Login: fdns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/cddl/Gemfile      |  2 +
- pkgs/development/tools/cddl/Gemfile.lock | 28 ++++++++++
- pkgs/development/tools/cddl/default.nix  | 17 ++++++
- pkgs/development/tools/cddl/gemset.nix   | 69 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 5 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/tools/cddl/Gemfile
- create mode 100644 pkgs/development/tools/cddl/Gemfile.lock
- create mode 100644 pkgs/development/tools/cddl/default.nix
- create mode 100644 pkgs/development/tools/cddl/gemset.nix
+ pkgs/development/tools/cbor-diag/Gemfile      |  2 ++
+ pkgs/development/tools/cbor-diag/Gemfile.lock | 19 ++++++++++
+ pkgs/development/tools/cbor-diag/default.nix  | 30 ++++++++++++++++
+ pkgs/development/tools/cbor-diag/gemset.nix   | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 5 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/tools/cbor-diag/Gemfile
+ create mode 100644 pkgs/development/tools/cbor-diag/Gemfile.lock
+ create mode 100644 pkgs/development/tools/cbor-diag/default.nix
+ create mode 100644 pkgs/development/tools/cbor-diag/gemset.nix
 
-diff --git a/pkgs/development/tools/cddl/Gemfile b/pkgs/development/tools/cddl/Gemfile
+diff --git a/pkgs/development/tools/cbor-diag/Gemfile b/pkgs/development/tools/cbor-diag/Gemfile
 new file mode 100644
-index 000000000000..2ba729084f1a
+index 000000000000..798e507460eb
 --- /dev/null
-+++ b/pkgs/development/tools/cddl/Gemfile
++++ b/pkgs/development/tools/cbor-diag/Gemfile
 @@ -0,0 +1,2 @@
 +source 'https://rubygems.org'
-+gem 'cddl'
-diff --git a/pkgs/development/tools/cddl/Gemfile.lock b/pkgs/development/tools/cddl/Gemfile.lock
++gem 'cbor-diag'
+diff --git a/pkgs/development/tools/cbor-diag/Gemfile.lock b/pkgs/development/tools/cbor-diag/Gemfile.lock
 new file mode 100644
-index 000000000000..65701dd45bf8
+index 000000000000..0d129765aa4a
 --- /dev/null
-+++ b/pkgs/development/tools/cddl/Gemfile.lock
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/tools/cbor-diag/Gemfile.lock
+@@ -0,0 +1,19 @@
 +GEM
 +  remote: https://rubygems.org/
 +  specs:
-+    abnc (0.1.0)
 +    cbor-diag (0.5.2)
 +      json
 +      treetop (~> 1)
-+    cddl (0.8.5)
-+      abnc
-+      cbor-diag
-+      colorize
-+      json
-+      regexp-examples
-+    colorize (0.8.1)
 +    json (2.1.0)
 +    polyglot (0.3.5)
-+    regexp-examples (1.4.2)
 +    treetop (1.6.10)
 +      polyglot (~> 0.3)
 +
@@ -62,48 +53,53 @@ index 000000000000..65701dd45bf8
 +  ruby
 +
 +DEPENDENCIES
-+  cddl
++  cbor-diag
 +
 +BUNDLED WITH
 +   1.14.6
-diff --git a/pkgs/development/tools/cddl/default.nix b/pkgs/development/tools/cddl/default.nix
+diff --git a/pkgs/development/tools/cbor-diag/default.nix b/pkgs/development/tools/cbor-diag/default.nix
 new file mode 100644
-index 000000000000..37ad593d7964
+index 000000000000..049d9f38c0c1
 --- /dev/null
-+++ b/pkgs/development/tools/cddl/default.nix
-@@ -0,0 +1,17 @@
++++ b/pkgs/development/tools/cbor-diag/default.nix
+@@ -0,0 +1,30 @@
 +{ lib, bundlerApp, ruby }:
 +
 +bundlerApp {
-+  pname = "cddl";
++  pname = "cbor-diag";
 +
 +  inherit ruby;
 +  gemdir = ./.;
-+  exes = [ "cddl" ];
++
++  exes = [
++    "cbor2diag.rb"
++    "cbor2json.rb"
++    "cbor2pretty.rb"
++    "cbor2yaml.rb"
++    "diag2cbor.rb"
++    "diag2pretty.rb"
++    "json2cbor.rb"
++    "json2pretty.rb"
++    "pretty2cbor.rb"
++    "pretty2diag.rb"
++    "yaml2cbor.rb"
++  ];
 +
 +  meta = with lib; {
-+    description = "A parser, generator, and validator for CDDL";
-+    homepage    = https://rubygems.org/gems/cddl;
-+    license     = with licenses; mit;
++    description = "CBOR diagnostic utilities";
++    homepage    = https://github.com/cabo/cbor-diag;
++    license     = with licenses; asl20;
 +    maintainers = with maintainers; [ fdns ];
 +    platforms   = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/tools/cddl/gemset.nix b/pkgs/development/tools/cddl/gemset.nix
+diff --git a/pkgs/development/tools/cbor-diag/gemset.nix b/pkgs/development/tools/cbor-diag/gemset.nix
 new file mode 100644
-index 000000000000..92aa41995051
+index 000000000000..2de0e9a647a7
 --- /dev/null
-+++ b/pkgs/development/tools/cddl/gemset.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/tools/cbor-diag/gemset.nix
+@@ -0,0 +1,36 @@
 +{
-+  abnc = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "13nvzrk72nj130fs8bq8q3cfm48939rdzh7l31ncj5c4969hrbig";
-+      type = "gem";
-+    };
-+    version = "0.1.0";
-+  };
 +  cbor-diag = {
 +    dependencies = ["json" "treetop"];
 +    source = {
@@ -112,23 +108,6 @@ index 000000000000..92aa41995051
 +      type = "gem";
 +    };
 +    version = "0.5.2";
-+  };
-+  cddl = {
-+    dependencies = ["abnc" "cbor-diag" "colorize" "json" "regexp-examples"];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1pg91wrby0qgrdnf089ddy5yy2jalxd3bb9dljj16cpwv4gjx047";
-+      type = "gem";
-+    };
-+    version = "0.8.5";
-+  };
-+  colorize = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "133rqj85n400qk6g3dhf2bmfws34mak1wqihvh3bgy9jhajw580b";
-+      type = "gem";
-+    };
-+    version = "0.8.1";
 +  };
 +  json = {
 +    source = {
@@ -146,14 +125,6 @@ index 000000000000..92aa41995051
 +    };
 +    version = "0.3.5";
 +  };
-+  regexp-examples = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "104f0j0h2x5ijly7kyaj7zz0md65r2c03cpbi5cngm0hs2sr1qkz";
-+      type = "gem";
-+    };
-+    version = "1.4.2";
-+  };
 +  treetop = {
 +    dependencies = ["polyglot"];
 +    source = {
@@ -166,15 +137,15 @@ index 000000000000..92aa41995051
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7f11de15d98..a1f9e3bdb1a8 100644
+index a1f9e3bdb1a8..4d38c6481662 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -979,6 +979,8 @@ with pkgs;
+@@ -977,6 +977,8 @@ with pkgs;
  
+   image-analyzer = callPackage ../misc/emulators/cdemu/analyzer.nix { };
+ 
++  cbor-diag = callPackage ../development/tools/cbor-diag { };
++
    ccnet = callPackage ../tools/networking/ccnet { };
  
-+  cddl = callPackage ../development/tools/cddl { };
-+
-   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
- 
-   ckbcomp = callPackage ../tools/X11/ckbcomp { };
+   cddl = callPackage ../development/tools/cddl { };
