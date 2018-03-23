@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
-Date: Fri, 23 Mar 2018 12:49:46 +0000
-Message-ID: <37316.c375654765@nixpkgs.nixlore.dev>
+Date: Fri, 23 Mar 2018 13:03:14 +0000
+Message-ID: <37316.c375658137@nixpkgs.nixlore.dev>
 In-Reply-To: <37316@nixpkgs.nixlore.dev>
 References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-375654765
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-375658137
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I have split the changes: if you are not sure about the patch at least the python scripts can be fixed by cherry-picking the first commit.
+I think the patch is fine to include into nixpkgs but a PR should be opened upstream and a comment linking to the PR should be added next to the patch. This will make work for maintainers easier in the future.
