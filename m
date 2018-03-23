@@ -1,86 +1,34 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neopg: Init at 0.0.4
-Date: Fri, 23 Mar 2018 15:13:13 +0000
-Message-ID: <37700.patch.ebe1cc211e92@nixpkgs.nixlore.dev>
-In-Reply-To: <37700@nixpkgs.nixlore.dev>
-References: <37700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages_8_x.re-natal: init at 0.8.2
+Date: Fri, 23 Mar 2018 15:18:41 +0000
+Message-ID: <37701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37700/commits/ebe1cc211e9269a98ab09bbde3800fa8438e1684
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37701
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/neopg/default.nix | 47 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/security/neopg/default.nix
+nodePackages_8_x.re-natal: init at 0.8.2
+nodePackages_8_x.react-native-cli: init at 2.0.1
 
-diff --git a/pkgs/tools/security/neopg/default.nix b/pkgs/tools/security/neopg/default.nix
-new file mode 100644
-index 000000000000..10efe0e7f21d
---- /dev/null
-+++ b/pkgs/tools/security/neopg/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, fetchgit
-+, cmake
-+, sqlite
-+, botan2
-+, boost164
-+, curl
-+, gettext
-+, pkgconfig
-+, libusb
-+, gnutls }:
-+
-+stdenv.mkDerivation rec {
-+  name = "neopg";
-+  version = "0.0.4";
-+
-+  # no fetchFromGitHub, as repo contains submodules
-+  src = fetchgit {
-+    url = "https://github.com/das-labor/neopg.git";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "0hhkl326ff6f76k8pwggpzmivbm13fz497nlyy6ybn5bmi9xfblm";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  buildInputs = [ cmake sqlite botan2 boost164 curl gettext libusb gnutls ]; 
-+
-+  doCheck = true;
-+  checkTarget = "test";
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    cp src/neopg $out/bin/neopg
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://neopg.io/;
-+    description = "Modern replacement for GnuPG 2";
-+    license = licenses.gpl3;
-+    longDescription = ''
-+      NeoPG starts as an opiniated fork of GnuPG 2 to clean up the code and make it easier to develop.
-+      It is written in C++11.
-+    '';
-+    maintainers = with maintainers; [ erictapen ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85fbb8894ecc..82a07443f798 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3812,6 +3812,8 @@ with pkgs;
- 
-   ndisc6 = callPackage ../tools/networking/ndisc6 { };
- 
-+  neopg = callPackage ../tools/security/neopg { };
-+
-   netboot = callPackage ../tools/networking/netboot {};
- 
-   netcat = netcat-openbsd;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37701
+base-commit: ead2ba88097c58f60cdd0ae5475c64192c7c21d3
