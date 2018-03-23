@@ -1,15 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: don't add -lintl on musl, either
-Date: Fri, 23 Mar 2018 08:18:23 +0000
-Message-ID: <37688.c375576443@nixpkgs.nixlore.dev>
-In-Reply-To: <37688@nixpkgs.nixlore.dev>
-References: <37688@nixpkgs.nixlore.dev>
+Subject: simp_le is broken on nixos-unstable-small
+Date: Fri, 23 Mar 2018 08:24:49 +0000
+Message-ID: <37689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37688#issuecomment-375576443
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37689
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc #37012
+## Issue description
+
+`simp_le: error: unrecognized arguments: --tos_sha256 <hash>`
+
+### Steps to reproduce
+```nix
+  services.nginx = {
+    enable = true;
+    virtualHosts.${host}.enableACME = true;
+  };
+```
+Works at `cc4677c36ee8d880e881459ad114fd2224b3ac1c` (nixos-unstable)
+Broken at `f83cbf20292cfde64e2df49bf0bd84338749c49e` (nixos-unstable-small)
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37689
