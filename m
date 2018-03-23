@@ -1,91 +1,31 @@
-From: "Felipe Espinoza" <fdns02@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] compactor: init at 0.11.0
-Date: Fri, 23 Mar 2018 01:18:32 +0000
-Message-ID: <37680.patch.f784c6be188d@nixpkgs.nixlore.dev>
-In-Reply-To: <37680@nixpkgs.nixlore.dev>
-References: <37680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.1.1 -> 3.1.2
+Date: Fri, 23 Mar 2018 01:22:47 +0000
+Message-ID: <37679.c375509208@nixpkgs.nixlore.dev>
+In-Reply-To: <37679@nixpkgs.nixlore.dev>
+References: <37679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37680/commits/f784c6be188dc0c74e892df6dee7baefb7436da2
-X-GitHub-Login: fdns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37679#issuecomment-375509208
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/compactor/default.nix          | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/networking/compactor/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37679&attempt_id=742420d5-0a63-43f0-9df0-ac1ce60c66c4)
 
-diff --git a/pkgs/applications/networking/compactor/default.nix b/pkgs/applications/networking/compactor/default.nix
-new file mode 100644
-index 000000000000..749b94f7b7ec
---- /dev/null
-+++ b/pkgs/applications/networking/compactor/default.nix
-@@ -0,0 +1,52 @@
-+{ autoconf, automake, boost, cbor-diag, cddl, fetchFromGitHub, file, gcc, libpcap, libtins, libtool, lzma, openssl, pkgconfig, stdenv, tcpdump, wireshark-cli }:
-+
-+stdenv.mkDerivation rec {
-+  name = "compactor-${version}";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dns-stats";
-+    repo = "compactor";
-+    rev = "${version}";
-+    sha256 = "1zn6w99xqq5igaz0n89429i78a5pj4nnfn1mm5yv1yfbn1lm0y3l";
-+  };
-+
-+  # cbor-diag, cddl and wireshark-cli are only used for tests.
-+  nativeBuildInputs = [ autoconf automake libtool pkgconfig cbor-diag cddl wireshark-cli ];
-+  buildInputs = [
-+    boost
-+    libpcap
-+    openssl
-+    libtins
-+    lzma
-+  ];
-+
-+  patchPhase = ''
-+    patchShebangs test-scripts/
-+  '';
-+
-+  preConfigure = ''
-+    sh autogen.sh
-+    substituteInPlace configure \
-+      --replace "/usr/bin/file" "${file}/bin/file"
-+  '';
-+  CXXFLAGS = "-std=c++11";
-+  configureFlags = [
-+    "--with-boost-libdir=${boost.out}/lib"
-+    "--with-boost=${boost.dev}"
-+  ];
-+
-+  doCheck = true;
-+  preCheck = ''
-+    substituteInPlace test-scripts/check-live-pcap.sh \
-+      --replace "/usr/sbin/tcpdump" "${tcpdump}/bin/tcpdump"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Tools to capture DNS traffic and record it in C-DNS files";
-+    homepage    = http://dns-stats.org/;
-+    license     = [ licenses.boost licenses.mpl20 licenses.openssl ];
-+    maintainers = with maintainers; [ fdns ];
-+    platforms   = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d38c6481662..3513b266bb8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1009,6 +1009,8 @@ with pkgs;
- 
-   colpack = callPackage ../applications/science/math/colpack { };
- 
-+  compactor = callPackage ../applications/networking/compactor { };
-+
-   consul = callPackage ../servers/consul { };
- 
-   consul-ui = callPackage ../servers/consul/ui.nix { };
+Attempted: nlohmann_json
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake
+-- Installing: /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonConfigVersion.cmake
+-- Installing: /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonTargets.cmake
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2/lib
+patching script interpreter paths in /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2
+checking for references to /build in /nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2...
+/nix/store/088ryn5rpcznzyp4d6qr708blv7fm8zq-nlohmann_json-3.1.2
+```
