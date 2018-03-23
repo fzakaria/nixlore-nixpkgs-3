@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gettext: don't add -lintl on musl, either
-Date: Fri, 23 Mar 2018 08:11:36 +0000
-Message-ID: <37688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gettext: don't add -lintl on musl, either
+Date: Fri, 23 Mar 2018 08:11:37 +0000
+Message-ID: <37688.patch.b59fd7021093@nixpkgs.nixlore.dev>
+In-Reply-To: <37688@nixpkgs.nixlore.dev>
+References: <37688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37688/commits/b59fd7021093d73bcc0927f9f0d65f0e5d9c7542
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,24 +28,20 @@ adding -lintl on musl since there is no libintl.
 [1] https://github.com/pullmoll/void-packages/commit/c739240fd25e8378fe0467cd51ab483427337410
 [2] https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-libs/libintl/libintl-0.19.8.1.ebuild?id=332e48712b6521697f992f923c9c985482dd1c36#n41
 [3] https://github.com/dtzWill/nixpkgs/commit/729302f29aea8d380196d114e7d2f904add40711
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gettext/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Sorry for not catching this earlier during review!
-
-This unbreaks musl builds, and should be "safe" in that it preserves
-prior behavior (rather than wrangling with the problem just yet).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37688
-base-commit: 0668872d940ae6f97e91e74cc4329065a3af4749
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index c3a74f73663a..6dec7747c7e8 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+   buildInputs = stdenv.lib.optional (!stdenv.isLinux && !hostPlatform.isCygwin) libiconv;
+ 
+   setupHook = ./gettext-setup-hook.sh;
+-  gettextNeedsLdflags = hostPlatform.libc != "glibc";
++  gettextNeedsLdflags = hostPlatform.libc != "glibc" && !hostPlatform.isMusl;
+ 
+   enableParallelBuilding = true;
+ 
