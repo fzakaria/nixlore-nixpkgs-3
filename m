@@ -1,15 +1,31 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.table-others: 1.3.7 -> 1.3.9
-Date: Fri, 23 Mar 2018 09:58:54 +0000
-Message-ID: <37448.c375600747@nixpkgs.nixlore.dev>
-In-Reply-To: <37448@nixpkgs.nixlore.dev>
-References: <37448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
+Date: Fri, 23 Mar 2018 09:58:58 +0000
+Message-ID: <37326.c375600769@nixpkgs.nixlore.dev>
+In-Reply-To: <37326@nixpkgs.nixlore.dev>
+References: <37326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37448#issuecomment-375600747
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326#issuecomment-375600769
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be working.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37326&attempt_id=0e91c6b7-1ab4-4cb3-975f-b420312d69ff)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: openorienteering-mapper
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
