@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepathy-gabble: fix source URL
-Date: Fri, 23 Mar 2018 15:49:38 +0000
-Message-ID: <37702.c375710417@nixpkgs.nixlore.dev>
-In-Reply-To: <37702@nixpkgs.nixlore.dev>
-References: <37702@nixpkgs.nixlore.dev>
+Subject: libreoffice constant high cpu usage.
+Date: Fri, 23 Mar 2018 16:03:04 +0000
+Message-ID: <37703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37702#issuecomment-375710417
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37702&attempt_id=3fff56d2-6b6b-4015-ad49-99bcc87e1c15)
+## Issue description
+libreoffices cpu usage is constantly on 100% (one core).
 
-Attempted: telepathy-gabble
 
-Partial log (click to expand)
-```
-shrinking /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/lib/telepathy/gabble-0/plugins/libconsole.so
-shrinking /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/lib/telepathy/gabble-0/plugins/libgateways.so
-shrinking /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/libexec/telepathy-gabble
-gzipping man pages under /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/lib  /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/libexec  /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/bin
-patching script interpreter paths in /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3
-/nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3/bin/telepathy-gabble-xmpp-console: interpreter directive changed from "/usr/bin/env python" to "/nix/store/mqwnygh4nb8hdvj3sr9vr092kn39xhpm-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3...
-/nix/store/lrz9l14p3la16xffc8c3r283b9wfkljf-telepathy-gabble-0.18.3
-```
+### Steps to reproduce
+$ libreoffice
+javaldx: Could not find a Java Runtime Environment!
+Warning: failed to read path from javaldx
+
+look with a taskmanager at libreoffices cpu usage.
+
+## Technical details
+libreoffice-5.4.5.1
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.27, NixOS, 18.03pre131327.0e7c9b32817 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(mcd): `""`
+ - channels(root): `"nixos-18.03pre131327.0e7c9b32817, nixos-1709-17.09.3194.edf1079d43f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37703
