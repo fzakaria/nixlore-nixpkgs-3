@@ -1,33 +1,40 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Enable desktop notifications for keybase-gui
-Date: Fri, 23 Mar 2018 20:08:35 +0000
-Message-ID: <37711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Enable desktop notifications for keybase-gui
+Date: Fri, 23 Mar 2018 20:08:36 +0000
+Message-ID: <37711.patch.bc7c1fbbf3db@nixpkgs.nixlore.dev>
+In-Reply-To: <37711@nixpkgs.nixlore.dev>
+References: <37711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37711/commits/bc7c1fbbf3db0d2c388250affe6127da7a0aa54d
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Add `libnotify` as a build input to make message notifications work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase-gui/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37711
-base-commit: f0e597252660e9550606be319b14a21ac64fa930
+diff --git a/pkgs/tools/security/keybase-gui/default.nix b/pkgs/tools/security/keybase-gui/default.nix
+index 53b871306d7e..1d50f5498c83 100644
+--- a/pkgs/tools/security/keybase-gui/default.nix
++++ b/pkgs/tools/security/keybase-gui/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, buildFHSUserEnv, writeTextFile, alsaLib, atk, cairo, cups
+-, dbus, expat, fontconfig, freetype, gcc, gdk_pixbuf, glib, gnome2, gtk2, nspr
+-, nss, pango, systemd, xorg, utillinuxMinimal }:
++, dbus, expat, fontconfig, freetype, gcc, gdk_pixbuf, glib, gnome2, gtk2
++, libnotify, nspr, nss, pango, systemd, xorg, utillinuxMinimal }:
+ 
+ let
+   libPath = stdenv.lib.makeLibraryPath [
+@@ -17,6 +17,7 @@ let
+     glib
+     gnome2.GConf
+     gtk2
++    libnotify
+     nspr
+     nss
+     pango
