@@ -1,30 +1,30 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gettext: Make setup hook work for cross
-Date: Fri, 23 Mar 2018 16:09:20 +0000
-Message-ID: <37707.patch.1482c3c8d825@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libiconv: Make setup hook work for cross
+Date: Fri, 23 Mar 2018 16:09:21 +0000
+Message-ID: <37707.patch.045de0af81f8@nixpkgs.nixlore.dev>
 In-Reply-To: <37707@nixpkgs.nixlore.dev>
 References: <37707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37707/commits/1482c3c8d8257d5b33e978c8e1888d69c706130a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37707/commits/045de0af81f8505e666c501ba29e23f4eed5aa10
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gettext/gettext-setup-hook.sh         | 13 ++++++++++++-
+ pkgs/development/libraries/libiconv/setup-hook.sh | 13 ++++++++++++-
  1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-index dabd1e0af936..074d313e48aa 100644
---- a/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-+++ b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-@@ -9,7 +9,18 @@ addEnvHooks "$hostOffset" gettextDataDirsHook
- # libintl must be listed in load flags on non-Glibc
+diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
+index 80843e19809b..78222dddbf1d 100644
+--- a/pkgs/development/libraries/libiconv/setup-hook.sh
++++ b/pkgs/development/libraries/libiconv/setup-hook.sh
+@@ -1,7 +1,18 @@
+ # libiconv must be listed in load flags on non-Glibc
  # it doesn't hurt to have it in Glibc either though
- gettextLdflags() {
--    export NIX_LDFLAGS="$NIX_LDFLAGS -lintl"
+ iconvLdflags() {
+-    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
 +    # The `depHostOffset` describes how the host platform of the dependencies
 +    # are slid relative to the depending package. It is brought into scope of
 +    # the environment hook defined as the role of the dependency being applied.
@@ -36,7 +36,7 @@ index dabd1e0af936..074d313e48aa 100644
 +            return 1 ;;
 +    esac
 +
-+    export NIX_${role}LDFLAGS+=" -lintl"
++    export NIX_${role}LDFLAGS+=" -liconv"
  }
  
- if [ ! -z "@gettextNeedsLdflags@" ]; then
+ addEnvHooks "$hostOffset" iconvLdflags
