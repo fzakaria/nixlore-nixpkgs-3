@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Fri, 23 Mar 2018 15:43:02 +0000
-Message-ID: <37012.rc176776738@nixpkgs.nixlore.dev>
+Date: Fri, 23 Mar 2018 15:46:38 +0000
+Message-ID: <37012.rc176777960@nixpkgs.nixlore.dev>
 In-Reply-To: <37012.rc174660554@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev> <37012.rc174660554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r176776738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r176777960
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +gettextLdflags() {
 > +    export NIX_LDFLAGS="$NIX_LDFLAGS -lintl"
 
-Oh bummer I totally forgot about this. Yes this should be fixed.
+I'll go do this.
