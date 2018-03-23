@@ -1,45 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Revert "qpdfview: remove placeholder usage"
-Date: Fri, 23 Mar 2018 10:08:52 +0000
-Message-ID: <37693.patch.0d90e014d63d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gmic: simplify the expression with placeholder
+Date: Fri, 23 Mar 2018 10:08:53 +0000
+Message-ID: <37693.patch.3ddead70852a@nixpkgs.nixlore.dev>
 In-Reply-To: <37693@nixpkgs.nixlore.dev>
 References: <37693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37693/commits/0d90e014d63dc875fcdd855bd25de6ccc2b8f043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37693/commits/3ddead70852a5d484b063fec52973c56bad22601
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9e503e039b6adce89bc0b99cbf6e5b24d3b75118.
 ---
- pkgs/applications/misc/qpdfview/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/tools/graphics/gmic/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/qpdfview/default.nix b/pkgs/applications/misc/qpdfview/default.nix
-index dfaa90d43adf..263bc37660c9 100644
---- a/pkgs/applications/misc/qpdfview/default.nix
-+++ b/pkgs/applications/misc/qpdfview/default.nix
-@@ -21,11 +21,16 @@ stdenv.mkDerivation {
-   src = fetchurl {
-     inherit (s) url sha256;
-   };
--
--  # TODO: revert this once placeholder is supported
--  preConfigure = ''
--    qmakeFlags="$qmakeFlags *.pro TARGET_INSTALL_PATH=$out/bin PLUGIN_INSTALL_PATH=$out/lib/qpdfview DATA_INSTALL_PATH=$out/share/qpdfview MANUAL_INSTALL_PATH=$out/share/man/man1 ICON_INSTALL_PATH=$out/share/icons/hicolor/scalable/apps LAUNCHER_INSTALL_PATH=$out/share/applications APPDATA_INSTALL_PATH=$out/share/appdata"
--  '';
-+  qmakeFlags = [
-+    "*.pro"
-+    "TARGET_INSTALL_PATH=${placeholder "out"}/bin"
-+    "PLUGIN_INSTALL_PATH=${placeholder "out"}/lib/qpdfview"
-+    "DATA_INSTALL_PATH=${placeholder "out"}/share/qpdfview"
-+    "MANUAL_INSTALL_PATH=${placeholder "out"}/share/man/man1"
-+    "ICON_INSTALL_PATH=${placeholder "out"}/share/icons/hicolor/scalable/apps"
-+    "LAUNCHER_INSTALL_PATH=${placeholder "out"}/share/applications"
-+    "APPDATA_INSTALL_PATH=${placeholder "out"}/share/appdata"
-+  ];
+diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+index c267695dd784..51212a3ea946 100644
+--- a/pkgs/tools/graphics/gmic/default.nix
++++ b/pkgs/tools/graphics/gmic/default.nix
+@@ -32,16 +32,12 @@ in stdenv.mkDerivation rec {
+     "-DBUILD_LIB_STATIC=OFF"
+     "-DBUILD_PLUGIN=${if withGimpPlugin then "ON" else "OFF"}"
+     "-DENABLE_DYNAMIC_LINKING=ON"
+-  ];
++  ] ++ stdenv.lib.optional withGimpPlugin "-DPLUGIN_INSTALL_PREFIX=${placeholder "gimpPlugin"}/${gimp.targetPluginDir}";
  
-   meta = {
-     inherit (s) version;
+   postPatch = ''
+     cp ${CMakeLists} CMakeLists.txt
+   '';
+ 
+-  preConfigure = stdenv.lib.optionalString withGimpPlugin ''
+-    cmakeFlags="$cmakeFlags -DPLUGIN_INSTALL_PREFIX=$gimpPlugin/${gimp.targetPluginDir}"
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "G'MIC is an open and full-featured framework for image processing";
+     homepage = http://gmic.eu/;
