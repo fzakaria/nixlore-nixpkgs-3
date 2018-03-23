@@ -1,15 +1,15 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Cross Compiling Haskell Packages] Split `Setup` into a separate derivation.
-Date: Fri, 23 Mar 2018 09:36:36 +0000
-Message-ID: <37691.c375594759@nixpkgs.nixlore.dev>
-In-Reply-To: <37691@nixpkgs.nixlore.dev>
-References: <37691@nixpkgs.nixlore.dev>
+Subject: Re: Rabbitmq is broken on release-18.03
+Date: Fri, 23 Mar 2018 09:44:18 +0000
+Message-ID: <37638.c375596944@nixpkgs.nixlore.dev>
+In-Reply-To: <37638@nixpkgs.nixlore.dev>
+References: <37638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37691#issuecomment-375594759
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37638#issuecomment-375596944
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a workable approach would be to give the `haskell-modules/generic-builder.nix` a mode. Say we have two modes: Setup, Package. By default the mode is `Package`, but to run the `Setup` we depend on the expression with mode set to `Setup`. I'll try to experiment with this.
+Note that I just pushed 3e61f3b911c to master. Please try cherry-picking it to your clone of `release-18.03` and report if it fixes the issue. If so, we can push it to `release-18.03` too :)
