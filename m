@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.back: 0.25.0 -> 0.26.2
-Date: Fri, 23 Mar 2018 05:10:54 +0000
-Message-ID: <37425.merged.1521781854@nixpkgs.nixlore.dev>
-In-Reply-To: <37425@nixpkgs.nixlore.dev>
-References: <37425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.base: 1.24.9 -> 1.25.1
+Date: Fri, 23 Mar 2018 05:11:09 +0000
+Message-ID: <37428.merged.1521781869@nixpkgs.nixlore.dev>
+In-Reply-To: <37428@nixpkgs.nixlore.dev>
+References: <37428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37428
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d2a1675f27e5ca14b16f0fc93d65622e54ccf19.
+Merged into master as 92c2242259de1ec234c88bb80780e6c679cfc2d8.
