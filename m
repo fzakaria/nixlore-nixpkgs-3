@@ -1,35 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telepathy-gabble: fix source URL
-Date: Fri, 23 Mar 2018 15:33:00 +0000
-Message-ID: <37702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telepathy-gabble: fix source URL
+Date: Fri, 23 Mar 2018 15:33:01 +0000
+Message-ID: <37702.patch.abc0bf28bed3@nixpkgs.nixlore.dev>
+In-Reply-To: <37702@nixpkgs.nixlore.dev>
+References: <37702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37702/commits/abc0bf28bed3902fca9447586a86353fad19c7d3
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build after upstream changed the source URL.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+upstream changed it
 ---
+ .../networking/instant-messengers/telepathy/gabble/default.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37702
-base-commit: ead2ba88097c58f60cdd0ae5475c64192c7c21d3
+diff --git a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+index 1b9ccb98d0fa..40de405e0d2e 100644
+--- a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   name = "telepathy-gabble-0.18.3";
+ 
+   src = fetchurl {
+-    url = "${meta.homepage}/releases/telepathy-gabble/${name}.tar.gz";
++    url = "http://telepathy.freedesktop.org/releases/telepathy-gabble/${name}.tar.gz";
+     sha256 = "1hl9k6jwn2afwwv7br16wfw5szdhwxqziba47xd8vjwvgrh19iwf";
+   };
+ 
