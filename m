@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appres: 1.0.4 -> 1.0.5
-Date: Sat, 24 Mar 2018 21:16:07 +0000
-Message-ID: <37265.closed.1521926167@nixpkgs.nixlore.dev>
-In-Reply-To: <37265@nixpkgs.nixlore.dev>
-References: <37265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminus: init at 1.0.0-alpha.42
+Date: Sat, 24 Mar 2018 21:36:15 +0000
+Message-ID: <37341.c375926587@nixpkgs.nixlore.dev>
+In-Reply-To: <37341@nixpkgs.nixlore.dev>
+References: <37341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37265
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37341#issuecomment-375926587
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ok, done.
+I also updated the package to 1.0.0-alpha.42
