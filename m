@@ -1,31 +1,15 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: fix incorrect sha256
-Date: Sat, 24 Mar 2018 09:36:42 +0000
-Message-ID: <37728.patch.8f0c697adf25@nixpkgs.nixlore.dev>
-In-Reply-To: <37728@nixpkgs.nixlore.dev>
-References: <37728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: Fix and clean up `libtool` propagation fixes
+Date: Sat, 24 Mar 2018 09:37:02 +0000
+Message-ID: <37589.c375860730@nixpkgs.nixlore.dev>
+In-Reply-To: <37589@nixpkgs.nixlore.dev>
+References: <37589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37728/commits/8f0c697adf250a26c572710f0c6bf24f350b6aef
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37589#issuecomment-375860730
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index f74ad3c877ca..6eaa4727e811 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -13,7 +13,7 @@ mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
--    sha256 = "14sm67vkpxzpnh4c2mzvr0rpk8a3i8kzxx6fi3lpczrcc1g7di09";
-+    sha256 = "0dh3bm90mxrbyvdp7x7hcf5li48j7ppkb44lls65lpn6c59r5waz";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+@Ericson2314: I don't immediately see what to do about this and 18.03.  Lilypond does build, and the guile expression has seen more changes since the fork than this PR.
