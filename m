@@ -1,34 +1,61 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcdio-paranoia: fix darwin build
-Date: Sat, 24 Mar 2018 17:19:19 +0000
-Message-ID: <37735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcdio-paranoia: fix darwin build
+Date: Sat, 24 Mar 2018 17:19:20 +0000
+Message-ID: <37735.patch.285ef9be090d@nixpkgs.nixlore.dev>
+In-Reply-To: <37735@nixpkgs.nixlore.dev>
+References: <37735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37735/commits/285ef9be090dbe5779e0439d2dfa949a5a829acf
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
-I also ran `result/bin/cd-paranoia -A` with a CD inserted, and it worked fine.
-I put `DiskArbitration` in the `propagatedBuildInputs` to fix the `cmus` build. Now cmus should also build fine. I haven't however figured out how to play a CD using cmus.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libcdio-paranoia/default.nix           | 12 ++++++++++--
+ pkgs/top-level/all-packages.nix                      |  4 +++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37735
-base-commit: ea145b68a019f6fff89e772e9a6c5f0584acc02c
+diff --git a/pkgs/development/libraries/libcdio-paranoia/default.nix b/pkgs/development/libraries/libcdio-paranoia/default.nix
+index b3aa2b199060..48e632ba52d8 100644
+--- a/pkgs/development/libraries/libcdio-paranoia/default.nix
++++ b/pkgs/development/libraries/libcdio-paranoia/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, libcdio, pkgconfig }:
++{ stdenv, fetchFromGitHub, autoreconfHook, libcdio, pkgconfig,
++  libiconv, IOKit, DiskArbitration}:
+ 
+ stdenv.mkDerivation {
+   name = "libcdio-paranoia-0.94+2";
+@@ -11,7 +12,14 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ libcdio ];
++  buildInputs = [ libcdio ] ++
++    stdenv.lib.optionals stdenv.isDarwin [ libiconv IOKit DiskArbitration ];
++
++  propagatedBuildInputs = stdenv.lib.optional stdenv.isDarwin DiskArbitration;
++
++  configureFlags = stdenv.lib.optionals stdenv.isDarwin [
++    "--disable-ld-version-script"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "CD paranoia on top of libcdio";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a515c543a91d..6d31e7b2fc7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9601,7 +9601,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Carbon IOKit;
+   };
+ 
+-  libcdio-paranoia = callPackage ../development/libraries/libcdio-paranoia { };
++  libcdio-paranoia = callPackage ../development/libraries/libcdio-paranoia {
++    inherit (darwin.apple_sdk.frameworks) DiskArbitration IOKit;
++  };
+ 
+   libcdr = callPackage ../development/libraries/libcdr { lcms = lcms2; };
+ 
