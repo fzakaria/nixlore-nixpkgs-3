@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.5.6 -> 1.5.7
-Date: Sat, 24 Mar 2018 09:24:28 +0000
-Message-ID: <37726.c375859308@nixpkgs.nixlore.dev>
-In-Reply-To: <37726@nixpkgs.nixlore.dev>
-References: <37726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: fix incorrect sha256
+Date: Sat, 24 Mar 2018 09:36:41 +0000
+Message-ID: <37728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37726#issuecomment-375859308
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37728
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37726&attempt_id=c352ec9f-6cdf-488e-8114-f1127bdefa05)
+###### Motivation for this change
 
-Attempted: yoshimi
+SHA256 for Krita 4.0.0 seems to be incorrect.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7
-shrinking /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7/lib/lv2/yoshimi.lv2/yoshimi_lv2.so
-shrinking /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7/bin/yoshimi
-gzipping man pages under /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7/lib  /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7/bin
-patching script interpreter paths in /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7
-checking for references to /build in /nix/store/k1kcvvngf0kksk4bsmqdxx367yczq0g3-yoshimi-1.5.7...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37728
+base-commit: 2e6aacb056207879630d1b8bb2fb333d28bcf202
