@@ -1,15 +1,24 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "texlive-bin" fails to build in recent evaluation on Darwin
-Date: Sat, 24 Mar 2018 22:51:11 +0000
-Message-ID: <37719.c375930681@nixpkgs.nixlore.dev>
-In-Reply-To: <37719@nixpkgs.nixlore.dev>
-References: <37719@nixpkgs.nixlore.dev>
+Subject: nixpkgs.tomahawk.x86_64-linux broken with qtkeychain 0.8.0
+Date: Sat, 24 Mar 2018 22:54:37 +0000
+Message-ID: <37746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37719#issuecomment-375930681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37746
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lnl7 thanks! I'll try adding -std=c++11 to texlive. It probably should go in the pkgconfig for poppler though (upstream).
+## Issue description
+
+The update to qtkeychain appears to have broken tomahawk. Here is the log:
+
+https://hydra.nixos.org/build/71884942
+
+Tomahawk probably needs this commit applied as a patch:
+
+https://github.com/tomahawk-player/tomahawk/commit/00f602e10203b76fc28b4615868c567e6bd4ced4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37746
