@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-orienteering-mapper: init at 0.8.1
-Date: Sat, 24 Mar 2018 19:38:58 +0000
-Message-ID: <37326.merged.1521920338@nixpkgs.nixlore.dev>
-In-Reply-To: <37326@nixpkgs.nixlore.dev>
-References: <37326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminus: init at 1.0.0-alpha.42
+Date: Sat, 24 Mar 2018 19:57:10 +0000
+Message-ID: <37341.c375920527@nixpkgs.nixlore.dev>
+In-Reply-To: <37341@nixpkgs.nixlore.dev>
+References: <37341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37326
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37341#issuecomment-375920527
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0a60b738064b9bad6fc36e4d939fff8eb7033f.
+I think it is. A simple `makeWrapper` should do it.
