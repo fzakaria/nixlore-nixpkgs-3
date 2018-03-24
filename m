@@ -1,33 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: fix incorrect sha256
-Date: Sat, 24 Mar 2018 09:36:41 +0000
-Message-ID: <37728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: fix incorrect sha256
+Date: Sat, 24 Mar 2018 09:36:42 +0000
+Message-ID: <37728.patch.8f0c697adf25@nixpkgs.nixlore.dev>
+In-Reply-To: <37728@nixpkgs.nixlore.dev>
+References: <37728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37728/commits/8f0c697adf250a26c572710f0c6bf24f350b6aef
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-SHA256 for Krita 4.0.0 seems to be incorrect.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/krita/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37728
-base-commit: 2e6aacb056207879630d1b8bb2fb333d28bcf202
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index f74ad3c877ca..6eaa4727e811 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -13,7 +13,7 @@ mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
+-    sha256 = "14sm67vkpxzpnh4c2mzvr0rpk8a3i8kzxx6fi3lpczrcc1g7di09";
++    sha256 = "0dh3bm90mxrbyvdp7x7hcf5li48j7ppkb44lls65lpn6c59r5waz";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
