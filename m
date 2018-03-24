@@ -1,21 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant: broken due incorrect bundler version
-Date: Sat, 24 Mar 2018 19:54:35 +0000
-Message-ID: <36880.c375920348@nixpkgs.nixlore.dev>
-In-Reply-To: <36880@nixpkgs.nixlore.dev>
-References: <36880@nixpkgs.nixlore.dev>
+Subject: Re: systemd is out of date.
+Date: Sat, 24 Mar 2018 21:04:55 +0000
+Message-ID: <36918.c375924872@nixpkgs.nixlore.dev>
+In-Reply-To: <36918@nixpkgs.nixlore.dev>
+References: <36918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36880#issuecomment-375920348
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36918#issuecomment-375924872
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not had this issue when installing this vagrant plugin in a nix-shell some days ago:
+Well, this is a problem -- see #37744.
 
-```console
-$ nix-shell -p libxml2 libvirt zlib ruby.devEnv pkgconfig
-```
-
-I also think this could be a different issue independent from nixpkgs. Neither rubygems nor vagrant have the `ffi` gem installed at the moment. Are you in project with a `Gemfile`?
+I suspect any fix for the mouse problem won't make it into 18.03.
