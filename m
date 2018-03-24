@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.grpcio: 1.9.1 -> 1.10.0; fix build
-Date: Sat, 24 Mar 2018 18:40:50 +0000
-Message-ID: <37716.closed.1521916850@nixpkgs.nixlore.dev>
-In-Reply-To: <37716@nixpkgs.nixlore.dev>
-References: <37716@nixpkgs.nixlore.dev>
+Subject: Re: Unable to start kde
+Date: Sat, 24 Mar 2018 18:49:03 +0000
+Message-ID: <37720.c375915907@nixpkgs.nixlore.dev>
+In-Reply-To: <37720@nixpkgs.nixlore.dev>
+References: <37720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37716
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37720#issuecomment-375915907
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+My (superficial) experience is that Qt stuff is sometimes quite sensitive to mixing versions (various plugins searched on "global paths", and not graciously handling mismatches).  Unfortunately I don't have an advice here, except that generally it seems that problematic Qt packages tend to better be only installed via `systemPackages` (your case might be a bit different, though).
