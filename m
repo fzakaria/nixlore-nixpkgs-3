@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] procps-ng: updated project location
-Date: Sat, 24 Mar 2018 13:32:38 +0000
-Message-ID: <37731.c375889685@nixpkgs.nixlore.dev>
-In-Reply-To: <37731@nixpkgs.nixlore.dev>
-References: <37731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add Profpatsch to /lib/generators.nix
+Date: Sat, 24 Mar 2018 13:34:53 +0000
+Message-ID: <37694.r106699153@nixpkgs.nixlore.dev>
+In-Reply-To: <37694@nixpkgs.nixlore.dev>
+References: <37694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37731#issuecomment-375889685
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37694#pullrequestreview-106699153
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise I like the changes.  EDIT: but it will need to target the staging branch instead, due to rebuilding thousands of packages.
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
