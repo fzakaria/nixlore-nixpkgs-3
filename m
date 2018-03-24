@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
-Date: Sat, 24 Mar 2018 10:10:14 +0000
-Message-ID: <30333.c375864949@nixpkgs.nixlore.dev>
-In-Reply-To: <30333@nixpkgs.nixlore.dev>
-References: <30333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Sat, 24 Mar 2018 14:22:03 +0000
+Message-ID: <30429.c375892932@nixpkgs.nixlore.dev>
+In-Reply-To: <30429@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-375864949
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-375892932
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed now by #37647 and 361bd591ea4a...2d2ab94cd2c7 which upgraded systemd to 238.
+I hope the last patch fixed everything ?
