@@ -1,23 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
-Date: Sat, 24 Mar 2018 18:38:57 +0000
-Message-ID: <37608.rc176916694@nixpkgs.nixlore.dev>
-In-Reply-To: <37608.rc176305700@nixpkgs.nixlore.dev>
-References: <37608@nixpkgs.nixlore.dev> <37608.rc176305700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.grpcio: 1.9.1 -> 1.10.0; fix build
+Date: Sat, 24 Mar 2018 18:40:50 +0000
+Message-ID: <37716.c375915343@nixpkgs.nixlore.dev>
+In-Reply-To: <37716@nixpkgs.nixlore.dev>
+References: <37716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#discussion_r176916694
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37716#issuecomment-375915343
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -71,7 +92,7 @@ stdenv.mkDerivation rec {
->  
->    # Build the CPP and Java examples to verify that Bazel works.
->  
-> -  doCheck = true;
-> +  doCheck = false;
-
-I'll change this to `(!stdenv.isDarwin)` if I can't get tests working
+Fixed in https://github.com/NixOS/nixpkgs/commit/c71bcb2744c4a78dccf96716789602e3c41a0fac.
