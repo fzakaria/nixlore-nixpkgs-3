@@ -1,16 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simp_le is broken on nixos-unstable-small
-Date: Sat, 24 Mar 2018 04:23:15 +0000
-Message-ID: <37689.c375845745@nixpkgs.nixlore.dev>
-In-Reply-To: <37689@nixpkgs.nixlore.dev>
-References: <37689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 52.6.0 -> 52.7.0 [Security fixes]
+Date: Sat, 24 Mar 2018 04:28:00 +0000
+Message-ID: <37723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37689#issuecomment-375845745
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37723
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens Added info, thanks.
-@bachp Correct, thanks.
+###### Motivation for this change
+
+- Security fixes
+- Other bug fixes
+
+https://www.mozilla.org/en-US/thunderbird/52.7.0/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37723
+base-commit: 50d41bb624941dd151a6bf0fd4cb17f0b8d8a5e6
