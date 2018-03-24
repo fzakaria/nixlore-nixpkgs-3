@@ -1,33 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrade to 18.03 restarted display manager
-Date: Sat, 24 Mar 2018 19:19:06 +0000
-Message-ID: <37739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdio-paranoia: fix darwin build
+Date: Sat, 24 Mar 2018 19:20:05 +0000
+Message-ID: <37735.c375917989@nixpkgs.nixlore.dev>
+In-Reply-To: <37735@nixpkgs.nixlore.dev>
+References: <37735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37739
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37735#issuecomment-375917989
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-stopping the following units: ModemManager.service, alsa-store.service, audit.service, bbswitch.service, cpufreq.service, cron.service, docker.service, docker.socket, geoclue.service, kmod-static-nodes.service, localtime.service, network-local-commands.service, network-manager.service, network-setup.service, nix-daemon.service, nix-daemon.socket, nscd.service, ntpd.service, postgresql.service, rngd.service, rtkit-daemon.service, system.slice, systemd-journal-catalog-update.service, systemd-modules-load.service, systemd-sysctl.service, systemd-tmpfiles-clean.timer, systemd-tmpfiles-setup-dev.service, systemd-udev-settle.service, systemd-udev-trigger.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd.service, tarsnap-guava.timer, udisks2.service, update-locatedb.timer, upower.service, wpa_supplicant.service
-Job for system.slice canceled.
-NOT restarting the following changed units: display-manager.service, getty@tty1.service, systemd-backlight@backlight:intel_backlight.service, systemd-backlight@leds:dell::kbd_backlight.service, systemd-journal-flush.service, systemd-logind.service, systemd-random-seed.service, systemd-remount-fs.service, systemd-tmpfiles-setup.service, systemd-update-utmp.service, systemd-user-sessions.service, user@499.service
-activating the configuration...
-setting up /etc...
-restarting systemd...
-setting up tmpfiles
-reloading the following units: dbus.service, dev-hugepages.mount, dev-mqueue.mount, sys-fs-fuse-connections.mount, sys-kernel-debug.mount
-dev-hugepages.mount is not active, cannot reload.
-dev-mqueue.mount is not active, cannot reload.
-sys-fs-fuse-connections.mount is not active, cannot reload.
-sys-kernel-debug.mount is not active, cannot reload.
-restarting the following units: polkit.service, systemd-journald.service
-starting the following units: ModemManager.service, audit.service, bbswitch.service, cpufreq.service, cron.service, docker.socket, geoclue.service, kmod-static-nodes.service, localtime.service, network-local-commands.service, network-manager.service, network-setup.service, nix-daemon.socket, nscd.service, ntpd.service, postgresql.service, rngd.service, rtkit-daemon.service, systemd-journal-catalog-update.service, systemd-modules-load.service, systemd-sysctl.service, systemd-tmpfiles-clean.timer, systemd-tmpfiles-setup-dev.service, systemd-udev-settle.service, systemd-udev-trigger.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, tarsnap-guava.timer, udisks2.service, update-locatedb.timer, upower.service, wpa_supplicant.service
-the following new units were started: NetworkManager-dispatcher.service, systemd-hostnamed.service, systemd-update-done.service
-warning: error(s) occurred while switching to the new configuration
-```
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37735&attempt_id=1c2a43c9-b3ce-4ac4-8d0e-eaf543c112f1)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37739
+Attempted: cmus
+
+Partial log (click to expand)
+```
+INSTALL /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/share/man/man1/cmus-remote.1
+INSTALL /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/share/man/man7/cmus-tutorial.7
+INSTALL /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/share/doc/cmus/examples/cmus-status-display
+post-installation fixup
+gzipping man pages under /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/share/man/
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/lib  /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/bin
+patching script interpreter paths in /nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1
+/nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1/share/doc/cmus/examples/cmus-status-display: interpreter directive changed from "/bin/sh" to "/nix/store/8hdxjv3m14jgdnawi5l0mz2h59qkk2g9-bash-4.4-p19/bin/sh"
+/nix/store/r3vajz2lg0a9rv5sn3afiw809b64jas6-cmus-2.7.1
+```
