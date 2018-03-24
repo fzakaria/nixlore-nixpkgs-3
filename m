@@ -1,22 +1,15 @@
-From: "kiliankoe" <kiliankoe@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiften: 3.0beta2 -> 4.0
-Date: Sat, 24 Mar 2018 20:25:19 +0000
-Message-ID: <37686.rc176919247@nixpkgs.nixlore.dev>
-In-Reply-To: <37686.rc176917884@nixpkgs.nixlore.dev>
-References: <37686@nixpkgs.nixlore.dev> <37686.rc176917884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
+Date: Sat, 24 Mar 2018 20:40:12 +0000
+Message-ID: <37608.c375923338@nixpkgs.nixlore.dev>
+In-Reply-To: <37608@nixpkgs.nixlore.dev>
+References: <37608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37686#discussion_r176919247
-X-GitHub-Login: kiliankoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#issuecomment-375923338
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/swiften/default.nix b/pkgs/development/libraries/swiften/default.nix
-> @@ -1,14 +1,14 @@
->  { stdenv, python, fetchurl, openssl, boost }:
->  stdenv.mkDerivation rec {
->    name    = "swiften-${version}";
-> -  version = "3.0beta2";
-
-Probably a car, a bird, a musician or a banking network. @hoodie
+@GrahamcOfBorg build bazel
