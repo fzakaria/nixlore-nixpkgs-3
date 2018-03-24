@@ -1,15 +1,18 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.6.0 -> 52.7.0 [Security fixes]
-Date: Sat, 24 Mar 2018 10:01:43 +0000
-Message-ID: <37723.merged.1521885703@nixpkgs.nixlore.dev>
-In-Reply-To: <37723@nixpkgs.nixlore.dev>
-References: <37723@nixpkgs.nixlore.dev>
+Subject: Bump flow 0.66.0->0.68.0
+Date: Sat, 24 Mar 2018 10:31:54 +0000
+Message-ID: <37729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37723
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37729
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0489107c989528546e7d09adc6604d3a4e43104.
+## Issue description
+
+It's more of a feature request than a bug. I've bumped flow in the past a few times, I haven't been able to do it this time. It's like a rabbit hole, `lwt_ppx` is required but it's not in `nixpkgs` and it doesn't have a separate tarball either so I couldn't initialize it. And I don't even know what it does and why it was split.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37729
