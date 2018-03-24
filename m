@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add SOPINE / PINE A64-LTS bootloader
-Date: Sun, 18 Mar 2018 17:12:43 +0000
-Message-ID: <32553.closed.1521393163@nixpkgs.nixlore.dev>
-In-Reply-To: <32553@nixpkgs.nixlore.dev>
-References: <32553@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-initrd: key sharing for encryption services
+Date: Sat, 24 Mar 2018 10:16:00 +0000
+Message-ID: <32279.c375865748@nixpkgs.nixlore.dev>
+In-Reply-To: <32279@nixpkgs.nixlore.dev>
+References: <32279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32553
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32279#issuecomment-375865748
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be fixed now by #37647 and 361bd59...2d2ab94 which upgraded systemd to 238.
