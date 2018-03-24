@@ -1,15 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
-Date: Sat, 24 Mar 2018 20:40:12 +0000
-Message-ID: <37608.c375923338@nixpkgs.nixlore.dev>
+Date: Sat, 24 Mar 2018 20:40:32 +0000
+Message-ID: <37608.c375923359@nixpkgs.nixlore.dev>
 In-Reply-To: <37608@nixpkgs.nixlore.dev>
 References: <37608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#issuecomment-375923338
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#issuecomment-375923359
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37608&attempt_id=e6f56c92-293e-4b20-b4ce-34d0cbda4904)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
