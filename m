@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplescreenrecorder: 0.3.9 -> 0.3.10
-Date: Sat, 24 Mar 2018 02:07:52 +0000
-Message-ID: <37115.merged.1521857272@nixpkgs.nixlore.dev>
-In-Reply-To: <37115@nixpkgs.nixlore.dev>
-References: <37115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Apple SDK: bump to 10.12
+Date: Sat, 24 Mar 2018 03:10:25 +0000
+Message-ID: <37403.c375842379@nixpkgs.nixlore.dev>
+In-Reply-To: <37403@nixpkgs.nixlore.dev>
+References: <37403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37115
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37403#issuecomment-375842379
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 507f095f06fc47442ed083ce0a6e0daf0bd964f5.
+Sorry, hope it's not because I haven't been able to pay much attention to it. I've been quite busy! In principle I want this to happen but can't really think through the implications of doing the CF substitution you're proposing right now 😦
