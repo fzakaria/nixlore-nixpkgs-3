@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: 2.18 -> 2.20
-Date: Fri, 23 Mar 2018 22:29:50 +0000
-Message-ID: <37050.c375815057@nixpkgs.nixlore.dev>
-In-Reply-To: <37050@nixpkgs.nixlore.dev>
-References: <37050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-auth: remove
+Date: Sat, 24 Mar 2018 02:12:26 +0000
+Message-ID: <36938.merged.1521857546@nixpkgs.nixlore.dev>
+In-Reply-To: <36938@nixpkgs.nixlore.dev>
+References: <36938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37050#issuecomment-375815057
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36938
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this, @jtojnar!
-
-I've even got 2 commits sitting in my repo: one to add libgcrypt and one to restore 2.18 for Darwin, but I got completely distracted due to release week at work :-/
+Merged into master as 814225cf2221f5a5192dc67a9170e799eae47e1c.
