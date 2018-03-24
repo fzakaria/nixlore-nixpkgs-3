@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: fix incorrect sha256
-Date: Sat, 24 Mar 2018 11:48:40 +0000
-Message-ID: <37728.c375878321@nixpkgs.nixlore.dev>
-In-Reply-To: <37728@nixpkgs.nixlore.dev>
-References: <37728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a derefPath function that copies a path to the store
+Date: Sat, 24 Mar 2018 12:05:05 +0000
+Message-ID: <37730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37728#issuecomment-375878321
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37730
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37728&attempt_id=1f7c5538-87fe-4be0-b867-2bee92e7741c)
+This function will copy a path to the nix store. The difference with
+using `src = ./.` is how symbolic links are handled. Nix normally just copies those links as-is into the store.
+This function can be used to dereference all symbolic links.
 
-Attempted: krita
+## Example
+```nix
+{ stdenv, derefPath }:
+stdenv.mkDerivation rec {
+  name = "hello";
 
-Partial log (click to expand)
+  src = derefPath {
+    name = "${name}-src";
+    src = ./.;
+  };
+}
 ```
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_idle_watcher.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_psd_layer_style.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_layer_properties_icons.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/layerstyles/kis_multiple_projection.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/layerstyles/kis_layer_style_filter.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/layerstyles/kis_layer_style_filter_environment.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/layerstyles/kis_layer_style_filter_projection_plane.cpp.o
-[ 21%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/layerstyles/kis_layer_style_projection_plane.cpp.o
-building of '/nix/store/z8whkrhs8g00wqkqm1axxbzcnig4r6lf-krita-4.0.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/z8whkrhs8g00wqkqm1axxbzcnig4r6lf-krita-4.0.0.drv' failed
-```
+This is a quick and dirty fix for the following issues in `NixOS/nix`:
+* https://github.com/NixOS/nix/issues/1232
+* https://github.com/NixOS/nix/issues/897
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37730
+base-commit: 1b27260a0b9f7ef8ca8e75743ec5d6117f029e30
