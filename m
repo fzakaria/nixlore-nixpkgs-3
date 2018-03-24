@@ -1,8 +1,8 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdds: 1.2.2 -> 1.3.1
-Date: Sat, 24 Mar 2018 09:58:23 +0000
-Message-ID: <37675.closed.1521885503@nixpkgs.nixlore.dev>
+Date: Sat, 24 Mar 2018 10:01:38 +0000
+Message-ID: <37675.merged.1521885698@nixpkgs.nixlore.dev>
 In-Reply-To: <37675@nixpkgs.nixlore.dev>
 References: <37675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d85259178e4a3e2ef545de5bd9e4a32fa0cdde45.
