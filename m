@@ -1,32 +1,40 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glyr: enable darwin build
-Date: Sat, 24 Mar 2018 18:12:14 +0000
-Message-ID: <37738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glyr: enable darwin build
+Date: Sat, 24 Mar 2018 18:12:15 +0000
+Message-ID: <37738.patch.ad3eb5d8fc62@nixpkgs.nixlore.dev>
+In-Reply-To: <37738@nixpkgs.nixlore.dev>
+References: <37738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37738/commits/ad3eb5d8fc6233eb2e71440d6b0fa412890d5c7a
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/glyr/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37738
-base-commit: ea145b68a019f6fff89e772e9a6c5f0584acc02c
+diff --git a/pkgs/tools/audio/glyr/default.nix b/pkgs/tools/audio/glyr/default.nix
+index e98667b8c04a..23a33122c9fb 100644
+--- a/pkgs/tools/audio/glyr/default.nix
++++ b/pkgs/tools/audio/glyr/default.nix
+@@ -15,16 +15,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ sqlite glib curl ];
+ 
+-  configurePhase = ''
+-    cmake -DCMAKE_INSTALL_PREFIX=$out
+-  '';
+-
+   meta = with stdenv.lib; {
+     license = licenses.lgpl3;
+     description = "A music related metadata searchengine";
+     homepage = https://github.com/sahib/glyr;
+     maintainers = [ maintainers.sternenseemann ];
+-    platforms = platforms.linux; # TODO macOS would be possible
++    platforms = platforms.unix;
+   };
+ }
+ 
