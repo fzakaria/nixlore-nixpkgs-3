@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pkgs.nixos function
-Date: Sat, 24 Mar 2018 14:18:07 +0000
-Message-ID: <32422.c375892651@nixpkgs.nixlore.dev>
-In-Reply-To: <32422@nixpkgs.nixlore.dev>
-References: <32422@nixpkgs.nixlore.dev>
+Subject: Re: Support Bazel on macOS
+Date: Sat, 24 Mar 2018 19:11:13 +0000
+Message-ID: <32080.c375917406@nixpkgs.nixlore.dev>
+In-Reply-To: <32080@nixpkgs.nixlore.dev>
+References: <32080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422#issuecomment-375892651
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32080#issuecomment-375917406
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like I've pushed an outdated version on the 5th. I've noticed the weird naming in `all-packages.nix` and created an issue for it, #34881.
+Closing this issue in favor of #30590.
