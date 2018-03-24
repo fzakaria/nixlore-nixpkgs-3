@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages_8_x.swagger: init at 0.7.5
-Date: Sat, 24 Mar 2018 20:03:25 +0000
-Message-ID: <37727.c375920987@nixpkgs.nixlore.dev>
-In-Reply-To: <37727@nixpkgs.nixlore.dev>
-References: <37727@nixpkgs.nixlore.dev>
+Subject: Missing a lot of translation in plasma5-based system.
+Date: Sat, 24 Mar 2018 20:24:18 +0000
+Message-ID: <37741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37727#issuecomment-375920987
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37741
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37727&attempt_id=9a41cd50-2bab-4434-87c9-ac54a65493f0)
-
-Attempted: nodePackages_8_x.swagger
-
-Partial log (click to expand)
+## Issue description
+I have the following in configuration.nix:
 ```
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/esprima/bin/esparse.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/esprima/bin/esvalidate.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/mime/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/swagger-tools/node_modules/mime/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/uglify-js/bin/uglifyjs: interpreter directive changed from " /usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5/lib/node_modules/swagger/node_modules/z-schema/bin/z-schema: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w1in3cjcqlxkf35y6bd3wk7zw58dnlw8-nodejs-8.10.0/bin/node"
-/nix/store/5bkkrz4bg6i5h09bwxjyc0db8757609x-node-swagger-0.7.5
+environment.systemPackages = with pkgs; [
+...
+kdeFrameworks.ki18n
+qt5.qttranslations
+];
+...
+services.xserver.displayManager.sddm.enable = true;
+services.xserver.desktopManager.plasma5.enable = true;
+i18n.supportedLocales = [ "en_US.UTF-8/UTF-8" "ru_RU.UTF-8/UTF-8" "de_DE.UTF-8/UTF-8" ];
+i18n.defaultLocale = "ru_RU.UTF-8";
 ```
+
+sddm is not localized, the log out/suspend/reboot/shutdown window is also not localized.  
+Many plasma5 programs use mixed English+Russian elements, like strings in menu "File, Edit".  
+In systemsettings5, header "All settings, Help, Configure and field [Search]" are not translated, but all elements are.  
+In systemsettings5 -> Localization, only English is listed, but this configuration element is correctly localized.  
+
+I have a feeling that I miss some package or setting. 
+
+### Steps to reproduce
+
+## Technical details
+(updated)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.15, NixOS, 18.03.131807.489a14add9a (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.131807.489a14add9a, nixos-master-18.09pre133640.ea145b68a01"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37741
