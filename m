@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice constant high cpu usage.
-Date: Sat, 24 Mar 2018 08:07:06 +0000
-Message-ID: <37703.c375854993@nixpkgs.nixlore.dev>
-In-Reply-To: <37703@nixpkgs.nixlore.dev>
-References: <37703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoshimi: 1.5.6 -> 1.5.7
+Date: Sat, 24 Mar 2018 09:05:15 +0000
+Message-ID: <37726.c375857847@nixpkgs.nixlore.dev>
+In-Reply-To: <37726@nixpkgs.nixlore.dev>
+References: <37726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-375854993
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37726#issuecomment-375857847
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it time to create a LibreOffice wrapper then? `JAVA_HOME`, `SAL_USE_VCLPLUGIN`, starting DBus if not already running…
+@GrahamcOfBorg build yoshimi
