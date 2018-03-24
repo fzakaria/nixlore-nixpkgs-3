@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
-Date: Sat, 24 Mar 2018 20:58:16 +0000
-Message-ID: <37608.c375924461@nixpkgs.nixlore.dev>
-In-Reply-To: <37608@nixpkgs.nixlore.dev>
-References: <37608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] translate-shell: 0.9.6.6 -> 0.9.6.7, fix packaging
+Date: Sat, 24 Mar 2018 20:58:49 +0000
+Message-ID: <37742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#issuecomment-375924461
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37742
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37608&attempt_id=fa407d85-3925-45d7-8ba4-746e160d13bf)
+###### Motivation for this change
+The packaging of this was a mess before, I'm wondering why it got merged in the first place. I cleaned it up and removed unnecessary dependencies (including pandoc), which reduced the closure size from just below 1GB to just 40MB. Also fixed the license.
 
-Attempted: bazel
+#37549 should be closed in favor of this PR.
 
-Partial log (click to expand)
-```
-    [Sched] Linking external/com_google_protobuf/js_embed [for host]
-Target //src:bazel failed to build
-[32m[1,179 / 1,914][0m no action
-[32mINFO: [0mElapsed time: 622.827s, Critical Path: 173.37s
-[32m[1,179 / 1,914][0m no action
-[31m[1mFAILED:[0m Build did NOT complete successfully
-[0m
-ERROR: Could not build Bazel
-builder for '/nix/store/nwzhb2hkqacflb2jw23f61c4a51539r8-bazel-0.10.1.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/nwzhb2hkqacflb2jw23f61c4a51539r8-bazel-0.10.1.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37742
+base-commit: 1e0a60b738064b9bad6fc36e4d939fff8eb7033f
