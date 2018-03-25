@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: 5.48 -> 5.49
-Date: Sun, 25 Mar 2018 18:58:08 +0000
-Message-ID: <37783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.48 -> 5.49
+Date: Sun, 25 Mar 2018 18:58:09 +0000
+Message-ID: <37783.patch.a7ed4a879b61@nixpkgs.nixlore.dev>
+In-Reply-To: <37783@nixpkgs.nixlore.dev>
+References: <37783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37783/commits/a7ed4a879b617b1b900ce42ee68e87f0d8031851
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -52,7 +54,25 @@ These checks were done:
 - ran `/nix/store/ywpk6qhgzkbx5m3sxpm5samxlq92hb14-bluez-5.49/bin/btattach --version` and found version 5.49
 - found 5.49 with grep in /nix/store/ywpk6qhgzkbx5m3sxpm5samxlq92hb14-bluez-5.49
 - directory tree listing: https://gist.github.com/eba5e9e4d6cd70a738503991c93eff2c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37783
-base-commit: 8349d73c8f57606f95e2b2ffee65e8e9a060ea45
+ pkgs/os-specific/linux/bluez/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 62c3986569d0..a0c240dfd46c 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -5,11 +5,11 @@
+ assert stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+-  name = "bluez-5.48";
++  name = "bluez-5.49";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${name}.tar.xz";
+-    sha256 = "140fjyxa2q4y35d9n52vki649jzb094pf71hxkkvlrpgf8q75a5r";
++    sha256 = "15ffsaz7l3fgdg03l7g1xx9jw7xgs6pc548zxqsxawsca5x1sc1k";
+   };
+ 
+   pythonPath = with pythonPackages;
