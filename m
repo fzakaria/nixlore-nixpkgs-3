@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpx: 1.0.0 -> 1.1.0
-Date: Sun, 25 Mar 2018 22:57:26 +0000
-Message-ID: <37806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpx: 1.0.0 -> 1.1.0
+Date: Sun, 25 Mar 2018 22:57:27 +0000
+Message-ID: <37806.patch.3ac5c771c884@nixpkgs.nixlore.dev>
+In-Reply-To: <37806@nixpkgs.nixlore.dev>
+References: <37806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37806/commits/3ac5c771c884f2b1af444ae54b64c7cfd86ce312
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,27 @@ These checks were done:
 - found 1.1.0 with grep in /nix/store/xg48bc9gkcq2hyk51hxy5s7x8l0s70r9-hpx-1.1.0
 - found 1.1.0 in filename of file in /nix/store/xg48bc9gkcq2hyk51hxy5s7x8l0s70r9-hpx-1.1.0
 - directory tree listing: https://gist.github.com/377d8c673231332bb40acb55fed39e53
-
-cc @bobakker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37806
-base-commit: a0c525bd0a93fba70471392b8651882b52197788
+ pkgs/development/libraries/hpx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/hpx/default.nix b/pkgs/development/libraries/hpx/default.nix
+index 6b08a0fd86f7..edb1dc01aa80 100644
+--- a/pkgs/development/libraries/hpx/default.nix
++++ b/pkgs/development/libraries/hpx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hpx-${version}";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "STEllAR-GROUP";
+     repo = "hpx";
+     rev = "${version}";
+-    sha256 = "0k79gw4c0v4i7ps1hw6x4m7svxbfml5xm6ly7p00dvg7z9521zsk";
++    sha256 = "0xlhnycmpy2jgiqyzpwmkdrl6drf46ywdsl0qm4vksvjxqfgk9z3";
+   };
+ 
+   buildInputs = [ boost hwloc gperftools ];
