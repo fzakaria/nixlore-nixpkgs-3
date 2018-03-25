@@ -1,49 +1,36 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zsh: can't trap signal by name
-Date: Sun, 25 Mar 2018 21:30:33 +0000
-Message-ID: <37798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi, nixos/unifi: support LTS (5.6.36) and release (5.7.20)
+Date: Sun, 25 Mar 2018 21:31:16 +0000
+Message-ID: <37799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37798
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37799
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ trap 'echo FOO' INT
-trap: undefined signal: INT
-```
+###### Motivation for this change
+Ubiquiti has both a LTS and current version of their Unifi controller software.
 
-This is not the case on Non-NixOS systems. There it works as expected. (Tried the same version of zsh on Arch Linux.)
+The latter adds new features, but may drop support for some devices.
 
-The basic trap functionality is not affected, if you substitute `INT` with `2` it still traps the signal.
+This adds the capability to use either for the `unifi` module but defaults to the LTS version, which was the previous behavior.
 
-There appears to have been something going on regards to gcc-5 in zsh upstream, but that was a few years ago:
-https://github.com/zsh-users/zsh/commit/c7aa6443907ddd97b6b1e8729ce9c897de0d244c
-https://github.com/zsh-users/zsh/commit/9f9a16f43c5c66d3a764ef2abaacca6a3d91f89c
+###### Things done
 
-As I'm too new to NixOS I don't know how edit the package to force `-include signal.h` to test if that would help or how to force a certain gcc version.
-
-### Steps to reproduce
-See description.
-
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.03pre131527.ba2a04f656d (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03pre131527.ba2a04f656d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
-## Maintainer PING
-(saw this in a different ticket due to the volume of issues, sorry if this is considered bad behavior.)
-@chaoflow @pSub
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37798
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37799
+base-commit: d307ab5ca3bff5609db8c942a40961278371bea4
