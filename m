@@ -1,26 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell.lib.justStaticExecutables broken on Darwin
-Date: Sun, 25 Mar 2018 02:50:24 +0000
-Message-ID: <37750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
+Date: Sun, 25 Mar 2018 02:56:35 +0000
+Message-ID: <37608.rc176927239@nixpkgs.nixlore.dev>
+In-Reply-To: <37608.rc176354861@nixpkgs.nixlore.dev>
+References: <37608@nixpkgs.nixlore.dev> <37608.rc176354861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37750
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#discussion_r176927239
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the log file: https://hydra.nixos.org/build/71621798/nixlog/2
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -58,7 +61,8 @@ let
+>      nativeBuildInputs = [ swig which ];
+>  
+>      buildInputs = [ python jemalloc openmpi glibcLocales numpy ]
+> -      ++ lib.optionals cudaSupport [ cudatoolkit cudnn nvidia_x11 ];
+> +      ++ lib.optionals cudaSupport [ cudatoolkit cudnn nvidia_x11 ]
 
-The key line is:
-
-```
-ld: -r and -dead_strip cannot be used together
-```
-
-It might be caused by #37509. Once fixed, we should revert e746cbd904c255f81a73a4c1dcff2560fee137fd.
-
-/cc @lnl7 @pikajude @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37750
+Would it be a good idea to move the asserts at the top to meta.broken? (see https://github.com/NixOS/nixpkgs/issues/36229)
