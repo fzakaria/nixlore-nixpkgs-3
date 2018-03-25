@@ -1,73 +1,73 @@
 From: "Matan Shenhav" <matan@fluxcraft.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.marisa-trie: init at 0.7.4
-Date: Sun, 25 Mar 2018 18:58:48 +0000
-Message-ID: <37784.patch.8cd264f53f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.langcodes: init at 1.4.1
+Date: Sun, 25 Mar 2018 18:58:49 +0000
+Message-ID: <37784.patch.d59fafd896b8@nixpkgs.nixlore.dev>
 In-Reply-To: <37784@nixpkgs.nixlore.dev>
 References: <37784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/8cd264f53f17cef2245fd220a4c751370160aa39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/d59fafd896b897e83d145f549239ef203bf704bf
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marisa-trie/default.nix    | 34 +++++++++++++++++++
+ .../python-modules/langcodes/default.nix      | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/marisa-trie/default.nix
+ create mode 100644 pkgs/development/python-modules/langcodes/default.nix
 
-diff --git a/pkgs/development/python-modules/marisa-trie/default.nix b/pkgs/development/python-modules/marisa-trie/default.nix
+diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
 new file mode 100644
-index 000000000000..ad9f6d6f2457
+index 000000000000..d1d25f5407c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/marisa-trie/default.nix
++++ b/pkgs/development/python-modules/langcodes/default.nix
 @@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
++, marisa-trie
++, pythonOlder
 +, fetchPypi
-+, pytestrunner
-+, pytest
-+, hypothesis
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "marisa-trie";
-+  version = "0.7.4";
++  pname = "langcodes";
++  version = "1.4.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1n4pxnaranbh3x2fcqxwh8j1z2918vy7i4q1z4jn75m9rkm5h8ia";
++    sha256 = "1axdiva2qglsjmnx2ak7i6hm0yhp6kbc4lcsgn8ckwy0nq1z3kr2";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "hypothesis==" "hypothesis>="
++  propagatedBuildInputs = [ marisa-trie ];
++
++  disabled = pythonOlder "3.3";
++
++  checkInputs = [ nose ];
++
++  checkPhase = ''
++    nosetests
 +  '';
 +
-+  nativeBuildInputs = [ pytestrunner ];
-+
-+  checkInputs = [ pytest hypothesis ];
-+
 +  meta = with lib; {
-+    description = "Static memory-efficient Trie-like structures for Python (2.x and 3.x) based on marisa-trie C++ library";
-+    longDescription = "There are official SWIG-based Python bindings included in C++ library distribution; this package provides alternative Cython-based pip-installable Python bindings.";
-+    homepage =  https://github.com/kmike/marisa-trie;
++    description = "A toolkit for working with and comparing the standardized codes for languages, such as ‘en’ for English or ‘es’ for Spanish";
++    homepage =  http://github.com/LuminosoInsight/langcodes;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ ixxie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd5936460cea..1676f8bc56fa 100644
+index 1676f8bc56fa..1872f1e3bf5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9177,6 +9177,8 @@ in {
-     marisa = pkgs.marisa;
+@@ -10733,6 +10733,8 @@ in {
+     };
    };
  
-+  marisa-trie = callPackage ../development/python-modules/marisa-trie { };
++  langcodes = callPackage ../development/python-modules/langcodes { };
 +
-   markupsafe = buildPythonPackage rec {
-     name = "markupsafe-${version}";
-     version = "1.0";
+   livestreamer = buildPythonPackage rec {
+     version = "1.12.2";
+     name = "livestreamer-${version}";
