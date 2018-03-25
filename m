@@ -1,15 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mp3blaster: fix darwin build
-Date: Sun, 25 Mar 2018 15:19:54 +0000
-Message-ID: <37764.c375978220@nixpkgs.nixlore.dev>
-In-Reply-To: <37764@nixpkgs.nixlore.dev>
-References: <37764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiften: 3.0beta2 -> 4.0
+Date: Sun, 25 Mar 2018 15:20:16 +0000
+Message-ID: <37686.rc176943871@nixpkgs.nixlore.dev>
+In-Reply-To: <37686.rc176917884@nixpkgs.nixlore.dev>
+References: <37686@nixpkgs.nixlore.dev> <37686.rc176917884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37764#issuecomment-375978220
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37686#discussion_r176943871
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mp3blaster
+> diff --git a/pkgs/development/libraries/swiften/default.nix b/pkgs/development/libraries/swiften/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, python, fetchurl, openssl, boost }:
+>  stdenv.mkDerivation rec {
+>    name    = "swiften-${version}";
+> -  version = "3.0beta2";
+
+ Honestly, I forgot I ever wrote this package and was also confused.
