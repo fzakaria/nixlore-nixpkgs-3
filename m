@@ -1,35 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] udisks: extend "we know better than compiler" to more platforms (musl)
-Date: Sun, 25 Mar 2018 23:10:50 +0000
-Message-ID: <37810.patch.990d29282fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <37810@nixpkgs.nixlore.dev>
-References: <37810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpipeline: 1.4.1 -> 1.5.0
+Date: Sun, 25 Mar 2018 23:14:41 +0000
+Message-ID: <37807.c376011790@nixpkgs.nixlore.dev>
+In-Reply-To: <37807@nixpkgs.nixlore.dev>
+References: <37807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37810/commits/990d29282fbc992eb60fdd68262e39deb3085127
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37807#issuecomment-376011790
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/udisks/2-default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37807&attempt_id=ddf3747a-9cdd-4e1c-9bff-9c6f6fd34567)
 
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 99b91343a482..1c8e429c9455 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -27,7 +27,11 @@ stdenv.mkDerivation rec {
-         --replace "/bin/sh" "${stdenv.shell}" \
-         --replace "/sbin/mdadm" "${mdadm}/bin/mdadm" \
-         --replace " sed " " ${gnused}/bin/sed "
--    '';
-+  '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-+      substituteInPlace udisks/udisksclient.c \
-+        --replace 'defined( __GNUC_PREREQ)' 1 \
-+        --replace '__GNUC_PREREQ(4,6)' 1
-+  '';
- 
-   nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ];
- 
+Attempted: libpipeline
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/libpipeline-1.5.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0
+shrinking /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0/lib/libpipeline.so.1.5.0
+gzipping man pages under /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0/lib
+patching script interpreter paths in /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0
+checking for references to /build in /nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0...
+/nix/store/zyck5885f92s84sc9jvzl8qk1jy0x22y-libpipeline-1.5.0
+```
