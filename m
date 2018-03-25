@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fmit: 1.1.13 -> 1.1.14
-Date: Sun, 25 Mar 2018 20:26:38 +0000
-Message-ID: <37792.c376000685@nixpkgs.nixlore.dev>
+Date: Sun, 25 Mar 2018 20:29:04 +0000
+Message-ID: <37792.c376000872@nixpkgs.nixlore.dev>
 In-Reply-To: <37792@nixpkgs.nixlore.dev>
 References: <37792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37792#issuecomment-376000685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37792#issuecomment-376000872
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37792&attempt_id=26aff2fb-8d9d-4364-8918-5c5c399ca71b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37792&attempt_id=e0ee9935-4351-4764-b7e7-107e5c553fb7)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: fmit
+Attempted: fmit
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14
+shrinking /nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14/bin/fmit
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14/bin
+patching script interpreter paths in /nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14
+checking for references to /build in /nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/6cl275i8zxavj1vjx3ip31ph8a6a72wh-fmit-1.1.14
 ```
