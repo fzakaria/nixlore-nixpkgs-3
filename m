@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.03 Zero Hydra Failures (generic + x86_64-linux)
-Date: Sat, 24 Mar 2018 22:16:37 +0000
-Message-ID: <36453.c375928833@nixpkgs.nixlore.dev>
-In-Reply-To: <36453@nixpkgs.nixlore.dev>
-References: <36453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgmanage 10.1.1
+Date: Sun, 25 Mar 2018 13:21:15 +0000
+Message-ID: <36452.c375970080@nixpkgs.nixlore.dev>
+In-Reply-To: <36452@nixpkgs.nixlore.dev>
+References: <36452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36453#issuecomment-375928833
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36452#issuecomment-375970080
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix `nixos.tests.vault`, please pick 3aa3738bb2582f9142675c952f7e6e3621081c1e from master.
+@GrahamcOfBorg test pgmanage
