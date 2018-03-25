@@ -1,31 +1,58 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
-Date: Sun, 25 Mar 2018 15:09:21 +0000
-Message-ID: <37766.c375977500@nixpkgs.nixlore.dev>
-In-Reply-To: <37766@nixpkgs.nixlore.dev>
-References: <37766@nixpkgs.nixlore.dev>
+Subject: screenfetch: xfconf-query missing
+Date: Sun, 25 Mar 2018 15:16:09 +0000
+Message-ID: <37769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37766#issuecomment-375977500
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37769
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37766&attempt_id=6039de71-7b7d-486b-b01a-6ffbe3a4cdc7)
+## Issue description
 
-Attempted: haskellPackages.shell-conduit
+```
+[davidak@X230:~]$ screenfetch 
+/nix/store/07zammlvn1dm3zr2c4rx1spaqlrjhgfr-screenFetch-2016-10-11/bin/.screenfetch-wrapped: line 2093: xfconf-query: command not found
+/nix/store/07zammlvn1dm3zr2c4rx1spaqlrjhgfr-screenFetch-2016-10-11/bin/.screenfetch-wrapped: line 2093: xfconf-query: command not found
+          ::::.    ':::::     ::::'           davidak@X230
+          ':::::    ':::::.  ::::'            OS: NixOS 
+            :::::     '::::.:::::             Kernel: x86_64 Linux 4.9.86
+      .......:::::..... ::::::::              Uptime: 5d 14h 50m
+     ::::::::::::::::::. ::::::    ::::.      Packages: 7362
+    ::::::::::::::::::::: :::::.  .::::'      Shell: bash
+           .....           ::::' :::::'       Resolution: 2646x1024
+          :::::            '::' :::::'        DE: XFCE4
+ ........:::::               ' :::::::::::.   WM: Xfwm4
+:::::::::::::                 :::::::::::::   WM Theme: 
+ ::::::::::: ..              :::::            CPU: Intel Core i5-3320M @ 4x 3.3GHz [53.0°C]
+     .::::: .:::            :::::             RAM: 3143MiB / 7713MiB
+    .:::::  :::::          '''''    .....    
+    :::::   ':::::.  ......:::::::::::::'    
+     :::     ::::::. ':::::::::::::::::'     
+            .:::::::: '::::::::::            
+           .::::''::::.     '::::.           
+          .::::'   ::::.     '::::.          
+         .::::      ::::      '::::.         
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/d5a51sx8byck6xgb2vznrga3j1pwsnaa-shell-conduit-4.6.1/lib/ghc-8.2.2/x86_64-linux-ghc-8.2.2/libHSshell-conduit-4.6.1-HSSsESeFmbGLWwFG9VC6eh-ghc8.2.2.so
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d5a51sx8byck6xgb2vznrga3j1pwsnaa-shell-conduit-4.6.1/lib
-patching script interpreter paths in /nix/store/d5a51sx8byck6xgb2vznrga3j1pwsnaa-shell-conduit-4.6.1
-checking for references to /build in /nix/store/d5a51sx8byck6xgb2vznrga3j1pwsnaa-shell-conduit-4.6.1...
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/hjp4cwwydpnv5i87jw9jrwwm6jwfym3w-shell-conduit-4.6.1-doc
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/hjp4cwwydpnv5i87jw9jrwwm6jwfym3w-shell-conduit-4.6.1-doc
-checking for references to /build in /nix/store/hjp4cwwydpnv5i87jw9jrwwm6jwfym3w-shell-conduit-4.6.1-doc...
-```
+cc @relrod 
+
+### Steps to reproduce
+
+`nix run nixpkgs.screenfetch -c screenfetch`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3202.9a8344a7a72 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-17.09, unstable, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37769
