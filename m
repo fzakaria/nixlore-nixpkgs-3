@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: 2.79a -> 2.79b
-Date: Sun, 25 Mar 2018 18:43:05 +0000
-Message-ID: <37782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: 2.79a -> 2.79b
+Date: Sun, 25 Mar 2018 18:43:06 +0000
+Message-ID: <37782.patch.1c7e358e3f55@nixpkgs.nixlore.dev>
+In-Reply-To: <37782@nixpkgs.nixlore.dev>
+References: <37782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37782/commits/1c7e358e3f55874b624f83c90f42c74ee12ef298
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,25 @@ These checks were done:
 - ran `/nix/store/v357w3cwwln6lprqr3xss3jvgpp9gsm8-blender-2.79b/bin/blender-thumbnailer.py help` got 0 exit code
 - found 2.79b with grep in /nix/store/v357w3cwwln6lprqr3xss3jvgpp9gsm8-blender-2.79b
 - directory tree listing: https://gist.github.com/31e73f72bba2c0103ef5f038b4346d34
-
-cc @cillianderoiste for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37782
-base-commit: eb8127a1d25d8c058d7f48e57025988ff7de4196
+ pkgs/applications/misc/blender/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 8133bf1c7634..0ccca916a1eb 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -11,11 +11,11 @@
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "blender-2.79a";
++  name = "blender-2.79b";
+ 
+   src = fetchurl {
+     url = "http://download.blender.org/source/${name}.tar.gz";
+-    sha256 = "1mw45mvfk9f0fhn12vp3g2vwqzinrp3by0m3w01wj87h9ri5zkwc";
++    sha256 = "1g4kcdqmf67srzhi3hkdnr4z1ph4h9sza1pahz38mrj998q4r52c";
+   };
+ 
+   buildInputs =
