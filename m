@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greybird: 3.22.6 -> 3.22.7
-Date: Sun, 25 Mar 2018 21:46:53 +0000
-Message-ID: <37801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greybird: 3.22.6 -> 3.22.7
+Date: Sun, 25 Mar 2018 21:46:54 +0000
+Message-ID: <37801.patch.50c604e17073@nixpkgs.nixlore.dev>
+In-Reply-To: <37801@nixpkgs.nixlore.dev>
+References: <37801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37801/commits/50c604e1707387cef5285169bc5fd20c030900e9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/49f269acfed0477087452f5f821f1b20
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37801
-base-commit: a0c525bd0a93fba70471392b8651882b52197788
+ pkgs/misc/themes/greybird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/greybird/default.nix b/pkgs/misc/themes/greybird/default.nix
+index 26c371716427..1221c6606872 100644
+--- a/pkgs/misc/themes/greybird/default.nix
++++ b/pkgs/misc/themes/greybird/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "greybird";
+-  version = "3.22.6";
++  version = "3.22.7";
+ 
+   src = fetchFromGitHub {
+     owner = "shimmerproject";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "16rifkyy8l4v03rx85j7m6rfdal99l1xdmghysh95r6lx4y6r01i";
++    sha256 = "118k0bb780h54i2vn5my5r6vbkk134899xwp4aigw5a289xzryvb";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook sass glib libxml2 gdk_pixbuf librsvg ];
