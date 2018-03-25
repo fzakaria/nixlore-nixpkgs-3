@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnustep.gui: 0.25.0 -> 0.26.2
-Date: Sun, 25 Mar 2018 21:31:50 +0000
-Message-ID: <37800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnustep.gui: 0.25.0 -> 0.26.2
+Date: Sun, 25 Mar 2018 21:31:51 +0000
+Message-ID: <37800.patch.7d6b1a03f9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <37800@nixpkgs.nixlore.dev>
+References: <37800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37800/commits/7d6b1a03f9c45ac0a0f4184563190547a55bf7ae
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -46,9 +48,26 @@ These checks were done:
 - found 0.26.2 with grep in /nix/store/bma1fldnlpkx804zb7zxi9hqgkmv8ca5-gnustep-gui-0.26.2
 - found 0.26.2 in filename of file in /nix/store/bma1fldnlpkx804zb7zxi9hqgkmv8ca5-gnustep-gui-0.26.2
 - directory tree listing: https://gist.github.com/1f55420b15dcdd93eb98a06634b7fb25
-
-cc @ashalkhakov @matthewbauer for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37800
-base-commit: c948613a6532eb4fdce0329c3f0d5af1857ac0d6
+ pkgs/desktops/gnustep/gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnustep/gui/default.nix b/pkgs/desktops/gnustep/gui/default.nix
+index a28fef8f3d99..399bad2581f6 100644
+--- a/pkgs/desktops/gnustep/gui/default.nix
++++ b/pkgs/desktops/gnustep/gui/default.nix
+@@ -1,12 +1,12 @@
+ { gsmakeDerivation, fetchurl, base }:
+ let
+-  version = "0.25.0";
++  version = "0.26.2";
+ in
+ gsmakeDerivation {
+   name = "gnustep-gui-${version}";
+   src = fetchurl {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-gui-${version}.tar.gz";
+-    sha256 = "10jf3xir59qzbhhl0bvs9wdw40fsmvv6mdv5akdkia1rnck60xf5";
++    sha256 = "1dsbkifnjha3ghq8xx55bpsbbng0cjsni3yz71r7342ax2ixcvxc";
+   };
+   buildInputs = [ base ];
+   patches = [ ./fixup-all.patch ];
