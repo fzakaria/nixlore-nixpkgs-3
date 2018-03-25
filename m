@@ -1,54 +1,49 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Move validate to top-level so it doesn't rebuild the outputs every time
-Date: Sun, 25 Mar 2018 02:13:13 +0000
-Message-ID: <37749.patch.fce1fb7e7573@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Add 'make debug' to call xmloscopy
+Date: Sun, 25 Mar 2018 02:13:14 +0000
+Message-ID: <37749.patch.67f9d2425ded@nixpkgs.nixlore.dev>
 In-Reply-To: <37749@nixpkgs.nixlore.dev>
 References: <37749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37749/commits/fce1fb7e7573cacfd3edaa282cb4ebdcb58d6681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37749/commits/67f9d2425dedbea2c2611100a6fb5935de9a6123
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/Makefile | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ doc/Makefile         | 3 +++
+ doc/contributing.xml | 5 ++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/doc/Makefile b/doc/Makefile
-index 1ef668528add..f3a4d6b5aafd 100644
+index f3a4d6b5aafd..52d1f4630a8e 100644
 --- a/doc/Makefile
 +++ b/doc/Makefile
-@@ -1,17 +1,18 @@
- MD_TARGETS=$(addsuffix .xml, $(basename $(wildcard ./*.md ./**/*.md)))
- 
+@@ -3,6 +3,9 @@ MD_TARGETS=$(addsuffix .xml, $(basename $(wildcard ./*.md ./**/*.md)))
  .PHONY: all
--all: out/html/index.html out/epub/manual.epub
-+all: validate out/html/index.html out/epub/manual.epub
+ all: validate out/html/index.html out/epub/manual.epub
  
++.PHONY: debug
++debug:
++	nix-shell --run "xmloscopy --docbook5 ./manual.xml ./manual-full.xml"
  .PHONY: clean
  clean:
  	rm -f ${MD_TARGETS} .version manual-full.xml
- 	rm -rf ./out/
+diff --git a/doc/contributing.xml b/doc/contributing.xml
+index 8eed9c5416e8..7aa0df271ff4 100644
+--- a/doc/contributing.xml
++++ b/doc/contributing.xml
+@@ -16,9 +16,8 @@ subdirectory of the Nixpkgs repository.</para>
+   [nix-shell]$ make
+ </screen>
  
-+.PHONY: validate
- validate: manual-full.xml
- 	jing "$$RNG" manual-full.xml
+-<para>If you experience problems, run <command>xmloscopy --docbook5
+-./manual.xml ./manual-full.xml</command> inside the nix-shell to help
+-understand the docbook errors.</para>
++<para>If you experience problems, run <command>make debug</command>
++to help understand the docbook errors.</para>
  
--out/html/index.html: validate manual-full.xml style.css
-+out/html/index.html: manual-full.xml style.css
- 	mkdir -p out/html
- 	xsltproc $$xsltFlags \
- 		--nonet --xinclude \
-@@ -23,8 +24,9 @@ out/html/index.html: validate manual-full.xml style.css
- 
- 	mkdir -p out/html/images/callouts
- 	cp "$$XSL/docbook/images/callouts/"*.gif out/html/images/callouts/
-+	chmod u+w -R out/html/images/
- 
--out/epub/manual.epub: validate manual-full.xml
-+out/epub/manual.epub: manual-full.xml
- 	mkdir -p out/epub/scratch
- 	xsltproc $$xsltFlags --nonet \
- 		--output out/epub/scratch/ \
+ <para>After making modifications to the manual, it's important to
+ build it before committing. You can do that as follows:
