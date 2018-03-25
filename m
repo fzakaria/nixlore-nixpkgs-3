@@ -1,17 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: 1.6.5 -> 1.6.6
-Date: Sun, 25 Mar 2018 13:29:23 +0000
-Message-ID: <36596.c375970615@nixpkgs.nixlore.dev>
-In-Reply-To: <36596@nixpkgs.nixlore.dev>
-References: <36596@nixpkgs.nixlore.dev>
+Subject: Re: vagrant: broken due incorrect bundler version
+Date: Sun, 25 Mar 2018 13:31:40 +0000
+Message-ID: <36880.c375970763@nixpkgs.nixlore.dev>
+In-Reply-To: <36880@nixpkgs.nixlore.dev>
+References: <36880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36596#issuecomment-375970615
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36880#issuecomment-375970763
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bots are taking our jobs! #37146 
+vagrant is installed as a system package according to your overlay post.
 
-But the module update would still be needed. In addition I found out that parallel building can be enabled for znc (["if you are on a dedicated server and your CPU has more than one core, you can use make -jX where X is the number of CPU cores to speed up compilation"](https://wiki.znc.in/Installation#Source_Tarball)). Those things could be done in a single PR.
+And then it's straight up as a user: `vagrant plugin install libvirt`
+Running this in the above nix-shell doesn't change the error.
+
+Also it's not in a project, it's in $HOME without a `Gemfile`, `Vagrantfile` and I've run `rm -rf ~/{.vagrant*,.gem}` first for a clean profile.
+
+I am running 18.03 for other reasons, which may be the difference?
