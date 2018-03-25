@@ -1,67 +1,54 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Document shell.nix / xmloscopy / make for the nixpkgs docs
-Date: Sun, 25 Mar 2018 02:13:11 +0000
-Message-ID: <37749.patch.f67ea4a6d0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Validate when building outputs
+Date: Sun, 25 Mar 2018 02:13:12 +0000
+Message-ID: <37749.patch.30dd2d3feb6d@nixpkgs.nixlore.dev>
 In-Reply-To: <37749@nixpkgs.nixlore.dev>
 References: <37749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37749/commits/f67ea4a6d0b14a61af3ccd98ef1a37ce870162e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37749/commits/30dd2d3feb6d872372ee6f9ec86e58c3367589c7
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/contributing.xml | 24 ++++++++++++++++++++----
- doc/shell.nix        |  4 ++++
- 2 files changed, 24 insertions(+), 4 deletions(-)
- create mode 100644 doc/shell.nix
+ doc/Makefile    | 4 ++--
+ doc/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/contributing.xml b/doc/contributing.xml
-index a83059aa36e6..8eed9c5416e8 100644
---- a/doc/contributing.xml
-+++ b/doc/contributing.xml
-@@ -6,12 +6,28 @@
+diff --git a/doc/Makefile b/doc/Makefile
+index 366d971d7819..1ef668528add 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -11,7 +11,7 @@ clean:
+ validate: manual-full.xml
+ 	jing "$$RNG" manual-full.xml
  
- <para>The DocBook sources of the Nixpkgs manual are in the <filename
- xlink:href="https://github.com/NixOS/nixpkgs/tree/master/doc">doc</filename>
--subdirectory of the Nixpkgs repository. If you make modifications to
--the manual, it's important to build it before committing. You can do that as follows:
-+subdirectory of the Nixpkgs repository.</para>
-+
-+<para>You can quickly check your edits with <command>make</command>:</para>
-+
-+<screen>
-+  $ cd /path/to/nixpkgs/doc
-+  $ nix-shell
-+  [nix-shell]$ make
-+</screen>
-+
-+<para>If you experience problems, run <command>xmloscopy --docbook5
-+./manual.xml ./manual-full.xml</command> inside the nix-shell to help
-+understand the docbook errors.</para>
-+
-+<para>After making modifications to the manual, it's important to
-+build it before committing. You can do that as follows:
+-out/html/index.html: manual-full.xml style.css
++out/html/index.html: validate manual-full.xml style.css
+ 	mkdir -p out/html
+ 	xsltproc $$xsltFlags \
+ 		--nonet --xinclude \
+@@ -24,7 +24,7 @@ out/html/index.html: manual-full.xml style.css
+ 	mkdir -p out/html/images/callouts
+ 	cp "$$XSL/docbook/images/callouts/"*.gif out/html/images/callouts/
  
- <screen>
--$ cd /path/to/nixpkgs
--$ nix-build doc
-+  $ cd /path/to/nixpkgs/doc
-+  $ nix-shell
-+  [nix-shell]$ make clean
-+  [nix-shell]$ nix-build .
- </screen>
+-out/epub/manual.epub: manual-full.xml
++out/epub/manual.epub: validate manual-full.xml
+ 	mkdir -p out/epub/scratch
+ 	xsltproc $$xsltFlags --nonet \
+ 		--output out/epub/scratch/ \
+diff --git a/doc/default.nix b/doc/default.nix
+index b04c9c1b5566..5869920415c3 100644
+--- a/doc/default.nix
++++ b/doc/default.nix
+@@ -7,7 +7,7 @@ in
+ pkgs.stdenv.mkDerivation {
+   name = "nixpkgs-manual";
  
- If the build succeeds, the manual will be in
-diff --git a/doc/shell.nix b/doc/shell.nix
-new file mode 100644
-index 000000000000..22590142ee1a
---- /dev/null
-+++ b/doc/shell.nix
-@@ -0,0 +1,4 @@
-+{ pkgs ? import ../. {} }:
-+(import ./default.nix).overrideAttrs (x: {
-+  buildInputs = x.buildInputs ++ [ pkgs.xmloscopy ];
-+})
+-  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip ];
++  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip jing ];
+ 
+   src = ./.;
+ 
