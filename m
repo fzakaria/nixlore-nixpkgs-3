@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 10.5.0 -> 10.6.0
-Date: Sun, 25 Mar 2018 13:15:27 +0000
-Message-ID: <37761.c375969740@nixpkgs.nixlore.dev>
-In-Reply-To: <37761@nixpkgs.nixlore.dev>
-References: <37761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv3: don't download ippicv if not enabled
+Date: Sun, 25 Mar 2018 13:17:25 +0000
+Message-ID: <37765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37761#issuecomment-375969740
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37765
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37761&attempt_id=3fa3b4ae-3aa0-46f5-a82e-f2a43fb1a8ac)
+On aarch64 ipp is not available but the derivation still tries to download it
+leading to an error that the platform is not supported.
 
-Attempted: gitlab-runner
+There is already an option to enable ipp which is disabled by default.
+So the sensitive thing to do is to only download the ippicv package if
+the option is enabled.
 
-Partial log (click to expand)
-```
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/packaging/root/usr/share/gitlab-runner/clear-docker-cache: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/packaging/root/usr/share/gitlab-runner/post-install: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/packaging/root/usr/share/gitlab-runner/pre-remove: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/scripts/changelog2releasepost: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/scripts/check_race_conditions: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/scripts/codequality: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/tests/test_installation.sh: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0/share/go/src/gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/hack/generate-authors.sh: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/ais361h5c3ykqyzw10xj1wf9g4qrdmkx-gitlab-runner-10.6.0...
-/nix/store/nq792lvalpmm6y1adhqm7idgbayvx87n-gitlab-runner-10.6.0-bin
-```
+This should make opencv3 build on aarch64.
+
+###### Motivation for this change
+
+Use `python3Packages.opencv3` on raspberry pi.
+
+###### Things done
+
+I built `python3Packages.opencv3` and `opencv3` on my x86_64 machine. But I was unable to build opencv3 on my RaspberryPi 3. It always produces a compile segmentation fault, I assume due the lack of resources of the device.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37765
+base-commit: f66a3b333caf48cb2eab1cfd00af8c6743bebfa2
