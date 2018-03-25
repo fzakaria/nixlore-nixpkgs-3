@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mp3blaster: fix darwin build
-Date: Sun, 25 Mar 2018 15:20:18 +0000
-Message-ID: <37764.c375978246@nixpkgs.nixlore.dev>
+Date: Sun, 25 Mar 2018 15:21:22 +0000
+Message-ID: <37764.c375978313@nixpkgs.nixlore.dev>
 In-Reply-To: <37764@nixpkgs.nixlore.dev>
 References: <37764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37764#issuecomment-375978246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37764#issuecomment-375978313
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37764&attempt_id=df1d0ccc-826c-42a6-bb2e-c87c4bdba07e)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37764&attempt_id=24dc708d-9898-4714-9427-ba93f7e70958)
 
 Attempted: mp3blaster
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.14 MiB download, 0.70 MiB unpacked):
-  /nix/store/aqdvzjd9qzqhayb1jir1ywpx4rh39jss-mp3blaster-3.2.6
-copying path '/nix/store/aqdvzjd9qzqhayb1jir1ywpx4rh39jss-mp3blaster-3.2.6' from 'https://cache.nixos.org'...
-/nix/store/aqdvzjd9qzqhayb1jir1ywpx4rh39jss-mp3blaster-3.2.6
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/mkdir -p '/nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6/share/man/man1'
+ /nix/store/s28xb9v7xf6axvf4a3av2mnczws2hsdg-coreutils-8.29/bin/install -c -m 644 mp3blaster.1 nmixer.1 splay.1 '/nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6/share/man/man1'
+make[2]: Leaving directory '/private/tmp/nix-build-mp3blaster-3.2.6.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-mp3blaster-3.2.6.drv-0/source'
+post-installation fixup
+gzipping man pages under /nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6/share/man/
+strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6/bin
+patching script interpreter paths in /nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6
+/nix/store/wkssjy4dv6wsm66fhynm5y1x9iny6v63-mp3blaster-3.2.6
 ```
