@@ -1,31 +1,62 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] callHackage: Keep deriver, like callCabal2nix
-Date: Sun, 25 Mar 2018 07:13:09 +0000
-Message-ID: <37754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] callHackage: Keep deriver, like callCabal2nix
+Date: Sun, 25 Mar 2018 07:13:10 +0000
+Message-ID: <37754.patch.155dfe385eca@nixpkgs.nixlore.dev>
+In-Reply-To: <37754@nixpkgs.nixlore.dev>
+References: <37754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37754/commits/155dfe385eca240c31fd4deaa9e92fd77aa31225
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/make-package-set.nix      | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37754
-base-commit: 275cd497314464226343fa31cee271fb9d4c8025
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 9912d1bcde28..bde4f85f6784 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -136,13 +136,26 @@ let
+     src    = "${component}/${name}.cabal";
+   };
+ 
++  # Adds a nix file as an input to the haskell derivation it
++  # produces. This is useful for callHackage / callCabal2nix to
++  # prevent the generated default.nix from being garbage collected
++  # (requiring it to be frequently rebuilt), which can be an
++  # annoyance.
++  callPackageKeepDeriver = src: args:
++    overrideCabal (self.callPackage src args) (orig: {
++      preConfigure = ''
++        # Generated from ${src}
++        ${orig.preConfigure or ""}
++      '';
++    });
++
+ in package-set { inherit pkgs stdenv callPackage; } self // {
+ 
+     inherit mkDerivation callPackage haskellSrc2nix hackage2nix;
+ 
+     inherit (haskellLib) packageSourceOverrides;
+ 
+-    callHackage = name: version: self.callPackage (self.hackage2nix name version);
++    callHackage = name: version: callPackageKeepDeriver (self.hackage2nix name version);
+ 
+     # Creates a Haskell package from a source package by calling cabal2nix on the source.
+     callCabal2nix = name: src: args: let
+@@ -155,10 +168,8 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+                 then pkgs.lib.cleanSourceWith { inherit src filter; }
+               else src;
+       };
+-    in overrideCabal (self.callPackage expr args) (orig: {
++    in overrideCabal (callPackageKeepDeriver expr args) (orig: {
+          inherit src;
+-         preConfigure =
+-           "# Generated from ${expr}\n${orig.preConfigure or ""}";
+        });
+ 
+     # : { root : Path
