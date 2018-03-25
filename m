@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] compactor: init at 0.11.0
-Date: Sun, 25 Mar 2018 12:35:27 +0000
-Message-ID: <37680.c375967213@nixpkgs.nixlore.dev>
-In-Reply-To: <37680@nixpkgs.nixlore.dev>
-References: <37680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.hdbscan: init at 0.8.12
+Date: Sun, 25 Mar 2018 12:41:20 +0000
+Message-ID: <37762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37680#issuecomment-375967213
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37762
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37680&attempt_id=82462b9d-24f6-429c-a5e3-93a229589305)
+Initial packaging of the python HDBSCAN module and the related variant HDBSCAN with cosine distance.
 
-Attempted: compactor
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0
-shrinking /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0/bin/inspector
-shrinking /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0/bin/compactor
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0/bin
-patching script interpreter paths in /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0
-checking for references to /build in /nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0...
-/nix/store/pxapak96772vc2m5qmlfmzs2chz33fzm-compactor-0.11.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37762
+base-commit: 1f34893553398a9c83140958fbe6e656acd785db
