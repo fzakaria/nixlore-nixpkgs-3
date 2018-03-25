@@ -1,32 +1,30 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "Yannik Sander" <me@ysndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] (krunner-pass): init at 1.3.0 on 17.09
-Date: Sun, 25 Mar 2018 22:20:42 +0000
-Message-ID: <37804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] (misc) add myself to list of maintainers
+Date: Sun, 25 Mar 2018 22:20:43 +0000
+Message-ID: <37804.patch.7e61e7f9b51b@nixpkgs.nixlore.dev>
+In-Reply-To: <37804@nixpkgs.nixlore.dev>
+References: <37804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37804/commits/7e61e7f9b51bc5b865c725d5f072691510deb744
 X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-use krunner-pass on `17.09` after dding it to master (#374949)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37804
-base-commit: d16ffa1509008b53891412b095cea259dd73d869
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a9f6c051fcf2..d42d0bf692c8 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -658,6 +658,7 @@
+   ylwghst = "Burim Augustin Berisa <ylwghst@onionmail.info>";
+   yochai = "Yochai <yochai@titat.info>";
+   yorickvp = "Yorick van Pelt <yorickvanpelt@gmail.com>";
++  ysndr = "Yannik Sander <me@ysndr.de>";
+   yuriaisaka = "Yuri Aisaka <yuri.aisaka+nix@gmail.com>";
+   yurrriq = "Eric Bailey <eric@ericb.me>";
+   z77z = "Marco Maggesi <maggesi@math.unifi.it>";
