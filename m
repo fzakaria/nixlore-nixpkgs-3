@@ -1,47 +1,34 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dhall-nix install error: missing dependencies
-Date: Sun, 25 Mar 2018 06:15:31 +0000
-Message-ID: <37753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various cleanups of meson projects
+Date: Sun, 25 Mar 2018 06:17:58 +0000
+Message-ID: <37613.c375948362@nixpkgs.nixlore.dev>
+In-Reply-To: <37613@nixpkgs.nixlore.dev>
+References: <37613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37753
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37613#issuecomment-375948362
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Night Light stopped working.
 
-When installing `dhall-nix`, a Haskell dependency, `hnix`, errors out with the following:
+Looks like the same problem as last time: `/etc/dbus-1/system.conf` expects some files to be in `${colord}/etc/dbus-1/system.d`, which in reality is in `${colord}/share/system.d`.
+
+Instead of patching colord I tried a more general solution, adding `share/dbus-1/system.d` as a dbus include dir:
+```diff
+modified   pkgs/development/libraries/dbus/make-system-conf.xsl
+@@ -27,6 +27,7 @@
+       <xsl:for-each select="str:tokenize($serviceDirectories)">
+         <servicedir><xsl:value-of select="." />/share/dbus-1/system-services</servicedir>
+         <includedir><xsl:value-of select="." />/etc/dbus-1/system.d</includedir>
++        <includedir><xsl:value-of select="." />/share/dbus-1/system.d</includedir>
+       </xsl:for-each>
+     </busconfig>
+   </xsl:template>
 ```
-Configuring hnix-0.4.0...
-CallStack (from HasCallStack):
-  die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:948:20 in Cabal-2.0.1.0:Distribution.Simple.Configure
-  configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:470:12 in Cabal-2.0.1.0:Distribution.Simple.Configure
-  configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:570:20 in Cabal-2.0.1.0:Distribution.Simple
-  confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.0.1.0:Distribution.Simple.UserHooks
-  configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:174:19 in Cabal-2.0.1.0:Distribution.Simple
-  defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:119:27 in Cabal-2.0.1.0:Distribution.Simple
-  defaultMain, called at Setup.hs:2:8 in main:Main
-Setup: Encountered missing dependencies:
-deriving-compat ==0.3.*
-builder for ‘/nix/store/kk4518j7db7vrdg17h3idwr07lmr8clh-hnix-0.4.0.drv’ failed with exit code 1
-```
+This worked, and looking at the [dbus manual](https://dbus.freedesktop.org/doc/dbus-daemon.1.html) seems correct:
+> This is intended to allow extension of the system bus by particular packages. For example, if CUPS wants to be able to send out notification of printer queue changes, it could install a file to **/usr/share/dbus-1/system.d** or **/etc/dbus-1/system.d** that allowed all apps to receive this message and allowed the printer daemon user to send it.
 
-### Steps to reproduce
-
-1. `nix-env -i dhall-nix`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.7, NixOS, 18.03pre130558.7270f2139ae (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.09pre133621.56fb68dcef4"`
- - channels(bill): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37753
+Not sure if it's the best solution though, as it seems very uncommon to put these conf files in `share/...`.
