@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] renderdoc: 0.91 -> 1.0
-Date: Sun, 25 Mar 2018 12:13:39 +0000
-Message-ID: <36761.c375965826@nixpkgs.nixlore.dev>
+Date: Sun, 25 Mar 2018 12:13:57 +0000
+Message-ID: <36761.c375965846@nixpkgs.nixlore.dev>
 In-Reply-To: <36761@nixpkgs.nixlore.dev>
 References: <36761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36761#issuecomment-375965826
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36761#issuecomment-375965846
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36761&attempt_id=ddc80259-a8de-4fea-ad20-d29d7f5d27f1)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: renderdoc
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
