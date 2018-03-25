@@ -1,38 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpipeline: 1.4.1 -> 1.5.0
-Date: Sun, 25 Mar 2018 23:03:59 +0000
-Message-ID: <37807.patch.2e29f46cc480@nixpkgs.nixlore.dev>
-In-Reply-To: <37807@nixpkgs.nixlore.dev>
-References: <37807@nixpkgs.nixlore.dev>
+Subject: Re: simp_le is broken on nixos-unstable-small
+Date: Sun, 25 Mar 2018 23:05:30 +0000
+Message-ID: <37689.c376011269@nixpkgs.nixlore.dev>
+In-Reply-To: <37689@nixpkgs.nixlore.dev>
+References: <37689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37807/commits/2e29f46cc48054c1806c525159814649ea280bc1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37689#issuecomment-376011269
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpipeline/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@wmertens: There is a VM test for [`acme`](https://github.com/NixOS/nixpkgs/blob/a0c525bd0a93fba70471392b8651882b52197788/nixos/tests/acme.nix) which you can use to test this. The error described here was already caught with that test, but it still seems that it's not yet entirely fixed:
 
-diff --git a/pkgs/development/libraries/libpipeline/default.nix b/pkgs/development/libraries/libpipeline/default.nix
-index 4da6a0b3cbc7..e11527ca10c9 100644
---- a/pkgs/development/libraries/libpipeline/default.nix
-+++ b/pkgs/development/libraries/libpipeline/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
-- 
-+
- stdenv.mkDerivation rec {
--  name = "libpipeline-1.4.1";
--  
-+  name = "libpipeline-1.5.0";
-+
-   src = fetchurl {
-     url = "mirror://savannah/libpipeline/${name}.tar.gz";
--    sha256 = "1vmrs4nvdsmb550bk10cankrd42ffczlibpsnafxpak306rdfins";
-+    sha256 = "0avg525wvifcvjrwa6i1r6kvahmsswj0mpxrsxzzdzra9wpf2whd";
-   };
- 
-   patches = stdenv.lib.optionals stdenv.isDarwin [ ./fix-on-osx.patch ];
+```
+webserver# [   16.370413] acme-example.com-start[781]: 2018-03-25 20:07:33,461:DEBUG:simp_le:1546: ('-v', '-d', 'example.com', '--default_root', '/var/lib/acme/acme-challenge', '--valid_min', '2592000', '-f', 'fullchain.pem', '-f', 'full.pem', '-f', 'key.pem', '-f', 'account_key.json') parsed as Namespace(account_key_public_exponent=65537, account_key_size=4096, cert_key_size=4096, default_root='/var/lib/acme/acme-challenge', email=None, help=False, integration_test=False, ioplugins=['fullchain.pem', 'full.pem', 'key.pem', 'account_key.json'], reuse_key=False, revoke=False, server='https://acme-v01.api.letsencrypt.org/directory', test=False, user_agent='simp_le/0.8.0', valid_min=2592000, verbose=True, version=False, vhosts=[Vhost(name='example.com', root=None)])
+webserver# [   16.385653] acme-example.com-start[781]: 2018-03-25 20:07:33,470:DEBUG:simp_le:336: Loading fullchain.pem
+webserver# [   16.387494] acme-example.com-start[781]: Not enough PEM encoded messages were found in fullchain.pem; at least 2 were expected, found 1.
+webserver# [   16.390363] acme-example.com-start[781]: Debugging tips: -v improves output verbosity. Help is available under --help.
+```
