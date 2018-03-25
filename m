@@ -1,17 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Figure out why tests.gnome3-gdm are timing out
-Date: Sun, 25 Mar 2018 18:02:03 +0000
-Message-ID: <37642.c375990203@nixpkgs.nixlore.dev>
-In-Reply-To: <37642@nixpkgs.nixlore.dev>
-References: <37642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
+Date: Sun, 25 Mar 2018 18:04:44 +0000
+Message-ID: <37766.merged.1522001084@nixpkgs.nixlore.dev>
+In-Reply-To: <37766@nixpkgs.nixlore.dev>
+References: <37766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37642#issuecomment-375990203
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37766
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the test have been broken for a very long time: https://hydra.nixos.org/build/71887078
-
-Could it be a problem with unepexpected DISPLAY. GDM hangs around on `:0` spawning gnome-shell on a new X server on `:1`. Might explain the `machine# xwininfo: error: unable to open display ":0.0"`?
+Merged into master as 53ab595095c7bd4e1c00a642240a6c664e06d580.
