@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gegl_0_3: 0.3.28 -> 0.3.30
-Date: Sun, 25 Mar 2018 20:55:55 +0000
-Message-ID: <37795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gegl_0_3: 0.3.28 -> 0.3.30
+Date: Sun, 25 Mar 2018 20:55:56 +0000
+Message-ID: <37795.patch.7d45fff670c7@nixpkgs.nixlore.dev>
+In-Reply-To: <37795@nixpkgs.nixlore.dev>
+References: <37795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37795/commits/7d45fff670c7a7439788509eb39aa9eeaa22cc0f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/fn6gs9ss2l0qpxyg3w5y76bx4wlgr9q6-gegl-0.3.30/bin/gegl --help` and found version 0.3.30
 - found 0.3.30 with grep in /nix/store/fn6gs9ss2l0qpxyg3w5y76bx4wlgr9q6-gegl-0.3.30
 - directory tree listing: https://gist.github.com/d252f515654f002ddf4d8f3301559e56
-
-cc @jtojnar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37795
-base-commit: 4ba76fadeb1afc0f55c58781d6c626baf16c2c64
+ pkgs/development/libraries/gegl/3.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gegl/3.0.nix b/pkgs/development/libraries/gegl/3.0.nix
+index 03f6054791e4..e743b60573ca 100644
+--- a/pkgs/development/libraries/gegl/3.0.nix
++++ b/pkgs/development/libraries/gegl/3.0.nix
+@@ -3,11 +3,11 @@
+ , libwebp, gnome3 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gegl-0.3.28";
++  name = "gegl-0.3.30";
+ 
+   src = fetchurl {
+     url = "http://download.gimp.org/pub/gegl/0.3/${name}.tar.bz2";
+-    sha256 = "1zr3gmmzjhp2d3d3h51x80r5q7gs9rv67ywx69sif6as99h8fbqm";
++    sha256 = "0lg5j5kn24qvyb6fn7khxf3jadkacbpnb9nrqzy7w665s8xakd7q";
+   };
+ 
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
