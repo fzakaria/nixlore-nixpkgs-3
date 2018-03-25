@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geogebra: add archive.org link for 5-0-444-0
-Date: Sun, 25 Mar 2018 09:19:40 +0000
-Message-ID: <37757.c375956451@nixpkgs.nixlore.dev>
+Date: Sun, 25 Mar 2018 09:19:46 +0000
+Message-ID: <37757.c375956462@nixpkgs.nixlore.dev>
 In-Reply-To: <37757@nixpkgs.nixlore.dev>
 References: <37757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37757#issuecomment-375956451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37757#issuecomment-375956462
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37757&attempt_id=2e3db17b-ef7c-4395-8468-62aa398e0120)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37757&attempt_id=c4c01612-4788-45d2-afce-027323f237e3)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: geogebra
+The following builds were skipped because they don't evaluate on x86_64-darwin: geogebra
 
 Partial log (click to expand)
 ```
