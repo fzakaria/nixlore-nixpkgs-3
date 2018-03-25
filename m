@@ -1,34 +1,34 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debian-devscripts: add dpkg to PATH
-Date: Sun, 25 Mar 2018 07:16:25 +0000
-Message-ID: <37755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debian-devscripts: add dpkg in PATH
+Date: Sun, 25 Mar 2018 07:16:26 +0000
+Message-ID: <37755.patch.404c80791f0c@nixpkgs.nixlore.dev>
+In-Reply-To: <37755@nixpkgs.nixlore.dev>
+References: <37755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37755/commits/404c80791f0c7a7eaf21a8f0b6209008508071c3
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The script uscan was complaining about missing dpkg, therefore I have
 added it to the PATH.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/debian-devscripts/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37755
-base-commit: 275cd497314464226343fa31cee271fb9d4c8025
+diff --git a/pkgs/tools/misc/debian-devscripts/default.nix b/pkgs/tools/misc/debian-devscripts/default.nix
+index 810bf06527b0..a08f465d6cd7 100644
+--- a/pkgs/tools/misc/debian-devscripts/default.nix
++++ b/pkgs/tools/misc/debian-devscripts/default.nix
+@@ -54,7 +54,8 @@ in stdenv.mkDerivation rec {
+       wrapProgram "$i" \
+         --prefix PERL5LIB : "$PERL5LIB" \
+         --prefix PERL5LIB : "$out/share/devscripts" \
+-        --prefix PYTHONPATH : "$out/lib/python3.4/site-packages"
++        --prefix PYTHONPATH : "$out/lib/python3.4/site-packages" \
++        --prefix PATH : "${dpkg}/bin"
+     done
+   '';
+ 
