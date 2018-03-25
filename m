@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.48 -> 5.49
-Date: Sun, 25 Mar 2018 19:50:34 +0000
-Message-ID: <37783.c375998059@nixpkgs.nixlore.dev>
-In-Reply-To: <37783@nixpkgs.nixlore.dev>
-References: <37783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] keepassxc: fix darwin build
+Date: Sun, 25 Mar 2018 19:53:13 +0000
+Message-ID: <37790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37783#issuecomment-375998059
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37790
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37783&attempt_id=e94c4307-29ed-4082-afc4-97ec2e49d255)
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
 
-Attempted: bluez
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.test-network-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.example-advertisement-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.monitor-bluetooth-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.simple-player-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.test-adapter-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.test-nap-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.opp-client-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-/nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test/test/.test-discovery-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/2wz82cx7h9hvv78hk3jm5zmr46sii82y-python-2.7.14/bin/python"
-checking for references to /tmp/nix-build-bluez-5.49.drv-0 in /nix/store/c1lw7j3yl35kq49pcwfx9q0h89aimixf-bluez-5.49-test...
-/nix/store/gb06wr7dc6bim0vr74nkww4hgbvpqgka-bluez-5.49
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37790
+base-commit: 675dc1bfbfd87c02c8588d78ffc903fb6987f6e4
