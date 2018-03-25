@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpointerbarrier: 17.10 -> 17.11
-Date: Sun, 25 Mar 2018 06:42:30 +0000
-Message-ID: <37648.c375949249@nixpkgs.nixlore.dev>
-In-Reply-To: <37648@nixpkgs.nixlore.dev>
-References: <37648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] accounts-qt: 1.13 -> 1.15
+Date: Sun, 25 Mar 2018 06:42:34 +0000
+Message-ID: <37625.c375949254@nixpkgs.nixlore.dev>
+In-Reply-To: <37625@nixpkgs.nixlore.dev>
+References: <37625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37648#issuecomment-375949249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37625#issuecomment-375949254
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37648&attempt_id=632bb2b3-5fc4-4e60-b858-77d000c31c0e)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37625&attempt_id=6123de68-d101-4755-a141-3ade3f90d6b4)
 
-Attempted: xpointerbarrier
+The following builds were skipped because they don't evaluate on x86_64-darwin: accounts-qt
 
 Partial log (click to expand)
 ```
-install -m 644 man1/xpointerbarrier.1 /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11/share/man/man1/xpointerbarrier.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11
-shrinking /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11/bin/xpointerbarrier
-gzipping man pages under /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11/bin
-patching script interpreter paths in /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11
-checking for references to /tmp/nix-build-xpointerbarrier-17.11.drv-0 in /nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11...
-/nix/store/h2k0dhjpm5y52vvgbx5pbl16k2hlj6vp-xpointerbarrier-17.11
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
