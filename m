@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.evdi: 1.5.0 -> 1.5.0.2
-Date: Sun, 25 Mar 2018 19:55:44 +0000
-Message-ID: <37791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.evdi: 1.5.0 -> 1.5.0.2
+Date: Sun, 25 Mar 2018 19:55:45 +0000
+Message-ID: <37791.patch.36b381a0e323@nixpkgs.nixlore.dev>
+In-Reply-To: <37791@nixpkgs.nixlore.dev>
+References: <37791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37791/commits/36b381a0e3231801ddfe513952c602f51eef9e18
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.5.0.2 with grep in /nix/store/hngckzkz4hn1qx4v6j50kdxkd775nfhr-evdi-1.5.0.2
 - directory tree listing: https://gist.github.com/47526fd1bae00c70366d3fceb27b8b49
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37791
-base-commit: 675dc1bfbfd87c02c8588d78ffc903fb6987f6e4
+ pkgs/os-specific/linux/evdi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index 730df56a6429..79a943895740 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "evdi-${version}";
+-  version = "1.5.0";
++  version = "1.5.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "DisplayLink";
+     repo = "evdi";
+     rev = "v${version}";
+-    sha256 = "01z7bx5rgpb5lc4c6dxfiv52ni25564djxmvmgy3d7r1x1mqhxgs";
++    sha256 = "1wjk023lpjxnspfl34c6rzkrixahfdzdkmc3hnmrdw12s3i6ca5x";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
