@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird2: 2.0.1 -> 2.0.2
-Date: Sun, 25 Mar 2018 16:52:54 +0000
-Message-ID: <37774.c375985153@nixpkgs.nixlore.dev>
-In-Reply-To: <37774@nixpkgs.nixlore.dev>
-References: <37774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome2.gtksourceview: fix build on Darwin
+Date: Sun, 25 Mar 2018 16:54:53 +0000
+Message-ID: <37775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37774#issuecomment-375985153
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37775
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37774&attempt_id=0dc0485a-c258-4e25-a877-568e75707b44)
+###### Motivation for this change
 
-Attempted: bird2
+Build failure on darwin:
+```
+  CCLD     libgtksourceview-2.0.la
+Undefined symbols for architecture x86_64:
+  "_libintl_bind_textdomain_codeset", referenced from:
+      __gtksourceview_gettext in gtksourceview-i18n.o
+  "_libintl_bindtextdomain", referenced from:
+      __gtksourceview_gettext in gtksourceview-i18n.o
+  "_libintl_dgettext", referenced from:
+      __gtksourceview_dgettext in gtksourceview-i18n.o
+ld: symbol(s) not found for architecture x86_64
+```
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2
-shrinking /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/sbin/birdc
-shrinking /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/sbin/birdcl
-shrinking /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/sbin/bird
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/sbin
-patching script interpreter paths in /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2
-checking for references to /build in /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2...
-moving /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/sbin/* to /nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2/bin
-/nix/store/znwf17b126p39izbvfv7y8frxn4242ql-bird-2.0.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37775
+base-commit: e124e203e5dd416b75a7e367147ff2414a840991
