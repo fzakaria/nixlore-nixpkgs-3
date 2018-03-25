@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: weechat: ImportError: No module named _sysconfigdata_nd
-Date: Thu, 22 Mar 2018 13:01:47 +0000
-Message-ID: <11646.c375296622@nixpkgs.nixlore.dev>
-In-Reply-To: <11646@nixpkgs.nixlore.dev>
-References: <11646@nixpkgs.nixlore.dev>
+Subject: Re: wkhtmltopdf build failed on darwin
+Date: Sun, 25 Mar 2018 17:15:20 +0000
+Message-ID: <11861.c375986819@nixpkgs.nixlore.dev>
+In-Reply-To: <11861@nixpkgs.nixlore.dev>
+References: <11861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11646#issuecomment-375296622
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11861#issuecomment-375986819
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary to build without python support as a workaround: https://github.com/NixOS/nixpkgs/pull/37622
+**Still fails** on channel
+`nixpkgs-18.03-darwin` because of #37777 and on
+`nixpkgs-unstable` becuas eof #37779.
