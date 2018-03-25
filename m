@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] accounts-qt: 1.13 -> 1.15
-Date: Sun, 25 Mar 2018 06:50:35 +0000
-Message-ID: <37625.c375949601@nixpkgs.nixlore.dev>
-In-Reply-To: <37625@nixpkgs.nixlore.dev>
-References: <37625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] callHackage: Keep deriver, like callCabal2nix
+Date: Sun, 25 Mar 2018 07:13:09 +0000
+Message-ID: <37754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37625#issuecomment-375949601
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37754
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37625&attempt_id=131fd5de-06f5-4568-8f92-bf8cfea2dbc3)
+###### Motivation for this change
 
-Attempted: accounts-qt
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15
-shrinking /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15/bin/accountstest
-shrinking /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15/lib/libaccounts-qt5.so.1.3.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15/lib  /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15/bin
-patching script interpreter paths in /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15
-checking for references to /build in /nix/store/k4bdh7chs7xlkz0fyaw4hvs6aas4zwi7-accounts-qt-1.15...
-postPatchMkspecs
-postPatchMkspecs
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37754
+base-commit: 275cd497314464226343fa31cee271fb9d4c8025
