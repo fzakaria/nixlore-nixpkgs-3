@@ -1,37 +1,43 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptlib: fix build
-Date: Sun, 25 Mar 2018 16:02:47 +0000
-Message-ID: <37772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptlib: fix build
+Date: Sun, 25 Mar 2018 16:02:48 +0000
+Message-ID: <37772.patch.4308403c303f@nixpkgs.nixlore.dev>
+In-Reply-To: <37772@nixpkgs.nixlore.dev>
+References: <37772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37772/commits/4308403c303f45d47bd85643261e27cc74dd47cb
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Didn't build with unixODBC>=2.3.5 due to typedef clashes.
-Fix these and remove an obsolete patch.
-
-/cc ZHF #36453
-/cc maintainer @7c6f434c
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+patch typedef clashes with unixODBC>=2.3.5
 ---
+ pkgs/development/libraries/ptlib/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37772
-base-commit: d27f7942b7ab745c5a00a993e2316c46654117d1
+diff --git a/pkgs/development/libraries/ptlib/default.nix b/pkgs/development/libraries/ptlib/default.nix
+index f980a14aa41d..ae60a6f69d63 100644
+--- a/pkgs/development/libraries/ptlib/default.nix
++++ b/pkgs/development/libraries/ptlib/default.nix
+@@ -24,12 +24,16 @@ stdenv.mkDerivation rec {
+     (fetchpatch { url = http://sources.debian.net/data/main/p/ptlib/2.10.11~dfsg-2.1/debian/patches/no-sslv3;
+       sha256 = "172s1dnnrl54p9sf1nl7s475sm78rpw3p8jxi0pdx6izzl8hcdr0";
+     })
+-    (fetchpatch { url = http://sources.debian.net/data/main/p/ptlib/2.10.11~dfsg-2.1/debian/patches/gcc-5_support;
+-      sha256 = "0pf2yj0150r4cnc6nv65mclrm3dillqh1xjk7m6gsjnk9b96i5d4";
+-    })
+     ./ptlib-2.10.11-glibc-2.26.patch
+   ];
+ 
++  # fix typedef clashes with unixODBC>=2.3.5
++  postPatch = ''
++    substituteInPlace include/ptlib/unix/ptlib/contain.h \
++      --replace "typedef uintptr_t    UINT" "typedef unsigned int    UINT" \
++      --replace "typedef wchar_t                 WCHAR" "typedef unsigned short          WCHAR"
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Portable Tools from OPAL VoIP";
+     maintainers = [ maintainers.raskin ];
