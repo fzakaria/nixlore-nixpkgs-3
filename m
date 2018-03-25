@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ahoviewer: 1.4.9 -> 1.5.0; add useUnrar option
-Date: Sun, 25 Mar 2018 16:03:15 +0000
-Message-ID: <37657.c375981465@nixpkgs.nixlore.dev>
-In-Reply-To: <37657@nixpkgs.nixlore.dev>
-References: <37657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] accounts-qt: 1.13 -> 1.15
+Date: Sun, 25 Mar 2018 16:03:36 +0000
+Message-ID: <37625.merged.1521993816@nixpkgs.nixlore.dev>
+In-Reply-To: <37625@nixpkgs.nixlore.dev>
+References: <37625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37657#issuecomment-375981465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37625
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ahoviewer
+Merged into master as 6f463fa7d10cd4210341647e946cccab45500db9.
