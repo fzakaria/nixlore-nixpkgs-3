@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbitcoin-network: 3.4.0 -> 3.5.0
-Date: Sun, 25 Mar 2018 23:46:04 +0000
-Message-ID: <37817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbitcoin-network: 3.4.0 -> 3.5.0
+Date: Sun, 25 Mar 2018 23:46:05 +0000
+Message-ID: <37817.patch.ac19072d7b13@nixpkgs.nixlore.dev>
+In-Reply-To: <37817@nixpkgs.nixlore.dev>
+References: <37817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37817/commits/ac19072d7b134df0b56b25f721a09a1993063395
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.5.0 with grep in /nix/store/mmrl1lvrc1p8ypclg2gf36n26vhyai04-libbitcoin-network-3.5.0
 - directory tree listing: https://gist.github.com/05b992f0e86e04ef0e068c378b453f8b
-
-cc @asymmetric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37817
-base-commit: a0c525bd0a93fba70471392b8651882b52197788
+ pkgs/tools/misc/libbitcoin/libbitcoin-network.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
+index 11657c03615d..c17c99980a88 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
+@@ -3,7 +3,7 @@
+ 
+ let
+   pname = "libbitcoin-network";
+-  version = "3.4.0";
++  version = "3.5.0";
+ 
+ in stdenv.mkDerivation {
+   name = "${pname}-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "libbitcoin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zlhyh5z0fla1yc6kwkx65ycwgmrcrkvzj8119wbkxy3xhzpwxpv";
++    sha256 = "0vqg3i40kwmbys4lyp82xvg2nx3ik4qhc66gcm8k66a86wpj9ji6";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
