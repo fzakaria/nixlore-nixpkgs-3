@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang R18-20: updates
-Date: Sun, 25 Mar 2018 11:15:56 +0000
-Message-ID: <37580.c375962618@nixpkgs.nixlore.dev>
-In-Reply-To: <37580@nixpkgs.nixlore.dev>
-References: <37580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: Fix letsencrypt test nginx servernames
+Date: Sun, 25 Mar 2018 11:25:16 +0000
+Message-ID: <37759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37580#issuecomment-375962618
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37759
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37580&attempt_id=646628b5-c6f8-4ff3-be21-0d55b0373fd6)
+###### Motivation for this change
+NixOS test died with: `letsencrypt# [   37.455263] nginx-pre-start[910]: nginx: [emerg] could not build server_names_hash, you should increase server_names_hash_bucket_size: 32`
 
-Attempted: erlangR18, erlangR19, erlangR20
+Apparently, nginx defaults it based on the cpu advertised on the system.
 
-Partial log (click to expand)
-```
- ERLC   ../ebin/xmerl_xpath.beam
- ERLC   ../ebin/xmerl_xsd.beam
- ERLC   ../ebin/log_mf_h.beam
- ERLC   ../ebin/maps.beam
- ERLC   ../ebin/math.beam
- ERLC   ../ebin/ms_transform.beam
- ERLC   ../ebin/otp_internal.beam
-building of '/nix/store/fr1h0lsmj3cgffxs7kwi8gp7y688hd92-erlang-19.3.6.6.drv' timed out after 1800 seconds
-building of '/nix/store/ma5z4mzqsskdkjysxr6rfqgzjbsfc7yv-erlang-20.3.1.drv' timed out after 1800 seconds
-[31;1merror:[0m build of '/nix/store/0953ab75cy8480i5rdlc6510s8qkmw0d-erlang-18.3.4.8.drv', '/nix/store/fr1h0lsmj3cgffxs7kwi8gp7y688hd92-erlang-19.3.6.6.drv', '/nix/store/ma5z4mzqsskdkjysxr6rfqgzjbsfc7yv-erlang-20.3.1.drv' failed
-```
+###### Things done
+Increased `server_names_hash_bucket_size` to 64 on the letsencrypt host.
+
+I think this is sufficient to fix the issue on 18.03, but something else is also breaking the test on master. This change should be sensible either way.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37759
+base-commit: 4d29234b9a283f1c88c5e20c1a59e9c654b30a0c
