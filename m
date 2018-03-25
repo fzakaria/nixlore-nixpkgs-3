@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fmit: 1.1.13 -> 1.1.14
-Date: Sun, 25 Mar 2018 20:10:47 +0000
-Message-ID: <37792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmit: 1.1.13 -> 1.1.14
+Date: Sun, 25 Mar 2018 20:10:48 +0000
+Message-ID: <37792.patch.5c2df5336e24@nixpkgs.nixlore.dev>
+In-Reply-To: <37792@nixpkgs.nixlore.dev>
+References: <37792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37792/commits/5c2df5336e2443f42c149aa08e9b92154fb5895d
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.14 with grep in /nix/store/3n6m5ipvpy4wkxaagzq2gwx7w3zvk6m1-fmit-1.1.14
 - directory tree listing: https://gist.github.com/1f691b378929e55b2019578fa597a792
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37792
-base-commit: 675dc1bfbfd87c02c8588d78ffc903fb6987f6e4
+ pkgs/applications/audio/fmit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
+index e238f8831421..f1bdcd8c5242 100644
+--- a/pkgs/applications/audio/fmit/default.nix
++++ b/pkgs/applications/audio/fmit/default.nix
+@@ -11,10 +11,10 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "fmit-${version}";
+-  version = "1.1.13";
++  version = "1.1.14";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1p374gf7iksrlyvddm3w4qk3l0rxsiyymz5s8dmc447yvin8ykfq";
++    sha256 = "18gvl8smcnigzldy1acs5h8rscf287b39xi4y2cl5armqbj0y38x";
+     rev = "v${version}";
+     repo = "fmit";
+     owner = "gillesdegottex";
