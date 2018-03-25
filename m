@@ -1,47 +1,31 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Adds myself(bkchr) as maintainer of gst_rtsp_server
-Date: Sun, 25 Mar 2018 17:37:18 +0000
-Message-ID: <37780.patch.6596abea2057@nixpkgs.nixlore.dev>
-In-Reply-To: <37780@nixpkgs.nixlore.dev>
-References: <37780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gtksourceview: fix build on Darwin
+Date: Sun, 25 Mar 2018 17:38:56 +0000
+Message-ID: <37775.c375988605@nixpkgs.nixlore.dev>
+In-Reply-To: <37775@nixpkgs.nixlore.dev>
+References: <37775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37780/commits/6596abea20570e72f1ba1cd2cdb6ce9370adcaaa
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37775#issuecomment-375988605
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                              | 5 +++++
- pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 1 +
- 2 files changed, 6 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37775&attempt_id=442fe31c-7c89-4019-9208-9c113e09e673)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0524b26b8315..afb1e57a6a63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -591,6 +591,11 @@
-     github = "bjornfor";
-     name = "Bjørn Forsman";
-   };
-+  bkchr = {
-+    email = "nixos@kchr.de";
-+    github = "bkchr";
-+    name = "Bastian Köcher";
-+  };
-   bluescreen303 = {
-     email = "mathijs@bluescreen303.nl";
-     github = "bluescreen303";
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index 61ad279bfd36..813135f270d3 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
-     '';
-     license     = licenses.lgpl2Plus;
-     platforms   = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ bkchr ];
-   };
- 
-   src = fetchurl {
+Attempted: gnome2.gtksourceview
+
+Partial log (click to expand)
+```
+post-installation fixup
+Removing /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5/share/gtk-doc
+rmdir: failed to remove '/nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5/share': Directory not empty
+shrinking RPATHs of ELF executables and libraries in /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5
+shrinking /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5/lib/libgtksourceview-2.0.so.0.0.0
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5/lib
+patching script interpreter paths in /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5
+checking for references to /build in /nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5...
+/nix/store/bb3sqvw2sa70j2i9nnvidpp0ir1g3963-gtksourceview-2.10.5
+```
