@@ -1,73 +1,72 @@
-From: "Matan Shenhav" <matan@fluxcraft.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.langcodes: init at 1.4.1
-Date: Sun, 25 Mar 2018 18:58:49 +0000
-Message-ID: <37784.patch.d59fafd896b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.jieba: init at 0.39
+Date: Sun, 25 Mar 2018 18:58:50 +0000
+Message-ID: <37784.patch.ad5ff7bb9a28@nixpkgs.nixlore.dev>
 In-Reply-To: <37784@nixpkgs.nixlore.dev>
 References: <37784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/d59fafd896b897e83d145f549239ef203bf704bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/ad5ff7bb9a28c8163aac1ed207a98f0721c03bd4
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langcodes/default.nix      | 34 +++++++++++++++++++
+ .../python-modules/jieba/default.nix          | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/langcodes/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jieba/default.nix
 
-diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
+diff --git a/pkgs/development/python-modules/jieba/default.nix b/pkgs/development/python-modules/jieba/default.nix
 new file mode 100644
-index 000000000000..d1d25f5407c2
+index 000000000000..df21c0f41861
 --- /dev/null
-+++ b/pkgs/development/python-modules/langcodes/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, marisa-trie
-+, pythonOlder
-+, fetchPypi
-+, nose
-+}:
++++ b/pkgs/development/python-modules/jieba/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonPackage, fetchFromGitHub, glibcLocales, python, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "langcodes";
-+  version = "1.4.1";
++  pname = "jieba";
++  version = "0.39";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1axdiva2qglsjmnx2ak7i6hm0yhp6kbc4lcsgn8ckwy0nq1z3kr2";
++  # no tests in PyPI tarball
++  src = fetchFromGitHub {
++    owner = "fxsjy";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0hbq0l1jbgcvm58qg4p37im4jl5a9igvq3wlhlk22pmbkbvqqgzs";
 +  };
 +
-+  propagatedBuildInputs = [ marisa-trie ];
++  checkInputs = [ glibcLocales ];
 +
-+  disabled = pythonOlder "3.3";
++  # UnicodeEncodeError
++  doCheck = isPy3k;
 +
-+  checkInputs = [ nose ];
-+
++  # Citing https://github.com/fxsjy/jieba/issues/384: "testcases is in a mess"
++  # So just picking random ones that currently work
 +  checkPhase = ''
-+    nosetests
++    export LC_ALL=en_US.UTF-8
++    ${python.interpreter} test/test.py
++    ${python.interpreter} test/test_tokenize.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "A toolkit for working with and comparing the standardized codes for languages, such as ‘en’ for English or ‘es’ for Spanish";
-+    homepage =  http://github.com/LuminosoInsight/langcodes;
++    description = "Chinese Words Segementation Utilities";
++    homepage = https://github.com/fxsjy/jieba;
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ ixxie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1676f8bc56fa..1872f1e3bf5a 100644
+index 1872f1e3bf5a..35524287f724 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10733,6 +10733,8 @@ in {
-     };
-   };
+@@ -4988,6 +4988,8 @@ in {
  
-+  langcodes = callPackage ../development/python-modules/langcodes { };
+   jdcal = callPackage ../development/python-modules/jdcal { };
+ 
++  jieba = callPackage ../development/python-modules/jieba { };
 +
-   livestreamer = buildPythonPackage rec {
-     version = "1.12.2";
-     name = "livestreamer-${version}";
+   internetarchive = callPackage ../development/python-modules/internetarchive {};
+ 
+   JPype1 = callPackage ../development/python-modules/JPype1 {};
