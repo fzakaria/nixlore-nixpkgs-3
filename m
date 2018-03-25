@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeciv_gtk: 2.5.10 -> 2.5.11
-Date: Sun, 25 Mar 2018 20:40:53 +0000
-Message-ID: <37794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeciv_gtk: 2.5.10 -> 2.5.11
+Date: Sun, 25 Mar 2018 20:40:54 +0000
+Message-ID: <37794.patch.6cf31fb8694b@nixpkgs.nixlore.dev>
+In-Reply-To: <37794@nixpkgs.nixlore.dev>
+References: <37794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37794/commits/6cf31fb8694ba368539dddfb5dd431630af5fc0e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,9 +43,29 @@ These checks were done:
 - ran `/nix/store/h5yjw60axfcj1qiva25shmxdh0b4h6xy-freeciv-gtk-2.5.11/bin/freeciv-mp-gtk2 --version` and found version 2.5.11
 - found 2.5.11 with grep in /nix/store/h5yjw60axfcj1qiva25shmxdh0b4h6xy-freeciv-gtk-2.5.11
 - directory tree listing: https://gist.github.com/02a6a0c73fce1c016f7e3dc7111c76b3
-
-cc @nbp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37794
-base-commit: 675dc1bfbfd87c02c8588d78ffc903fb6987f6e4
+ pkgs/games/freeciv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+index 82d573e47a23..b0bead7bbf9e 100644
+--- a/pkgs/games/freeciv/default.nix
++++ b/pkgs/games/freeciv/default.nix
+@@ -12,7 +12,7 @@ let
+   gtkName = if gtkClient then "-gtk" else "";
+ 
+   name = "freeciv";
+-  version = "2.5.10";
++  version = "2.5.11";
+ in
+ stdenv.mkDerivation {
+   name = "${name}${sdlName}${gtkName}-${version}";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/freeciv/${name}-${version}.tar.bz2";
+-    sha256 = "00mkzhfcbc27d8m7hj644h8lyc9mb8nhqfcngc52zkidarb438f8";
++    sha256 = "1bcs4mj4kzkpyrr0yryydmn0dzcqazvwrf02nfs7r5zya9lm572c";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
