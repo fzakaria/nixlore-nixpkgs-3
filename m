@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecell-solver: 4.16.0 -> 4.18.0
-Date: Sun, 25 Mar 2018 20:25:51 +0000
-Message-ID: <37793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecell-solver: 4.16.0 -> 4.18.0
+Date: Sun, 25 Mar 2018 20:25:52 +0000
+Message-ID: <37793.patch.9cbe9bedec6f@nixpkgs.nixlore.dev>
+In-Reply-To: <37793@nixpkgs.nixlore.dev>
+References: <37793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37793/commits/9cbe9bedec6f786c02f6636c1c705387a02b845f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,9 +30,25 @@ These checks were done:
 - ran `/nix/store/k186rg37jwk63hvw2h1nmpmssa3cwrj4-freecell-solver-4.18.0/bin/fc_solve_find_index_s2ints.py help` got 0 exit code
 - found 4.18.0 with grep in /nix/store/k186rg37jwk63hvw2h1nmpmssa3cwrj4-freecell-solver-4.18.0
 - directory tree listing: https://gist.github.com/2c22e8a4355b2da3c90bfde6c8d92c13
-
-cc @AndersonTorres for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37793
-base-commit: 675dc1bfbfd87c02c8588d78ffc903fb6987f6e4
+ pkgs/games/freecell-solver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/freecell-solver/default.nix b/pkgs/games/freecell-solver/default.nix
+index 263bf5c29dfc..a096b17b71a5 100644
+--- a/pkgs/games/freecell-solver/default.nix
++++ b/pkgs/games/freecell-solver/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ stdenv.mkDerivation rec{
+ 
+   name = "freecell-solver-${version}";
+-  version = "4.16.0";
++  version = "4.18.0";
+ 
+   src = fetchurl {
+     url = "http://fc-solve.shlomifish.org/downloads/fc-solve/${name}.tar.xz";
+-    sha256 = "1ihrmxbsli7c1lm5gw9xgrakyn4nsmaj1zgk5gza2ywnfpgdb0ac";
++    sha256 = "1cmaib69pijmcpvgjvrdry8j4xys8l906l80b8z21vvyhdwrfdnn";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
