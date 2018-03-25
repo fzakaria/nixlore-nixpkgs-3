@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird2: 2.0.1 -> 2.0.2
-Date: Sun, 25 Mar 2018 16:40:34 +0000
-Message-ID: <37774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird2: 2.0.1 -> 2.0.2
+Date: Sun, 25 Mar 2018 16:40:35 +0000
+Message-ID: <37774.patch.f84eb11a8af8@nixpkgs.nixlore.dev>
+In-Reply-To: <37774@nixpkgs.nixlore.dev>
+References: <37774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37774/commits/f84eb11a8af81471c0f65b17c190b0fc7508f350
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,21 @@ These checks were done:
 - ran `/nix/store/b6040kgjb2ndh4sznwnd30inslcf0ngi-bird-2.0.2/bin/bird --version` and found version 2.0.2
 - found 2.0.2 with grep in /nix/store/b6040kgjb2ndh4sznwnd30inslcf0ngi-bird-2.0.2
 - directory tree listing: https://gist.github.com/b5a31c5299059545befb8209b15fef9d
-
-cc @viric @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37774
-base-commit: 387d7916637ae4b0e71d54fbcbd58b6c416f3709
+ pkgs/servers/bird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
+index ba29bfa433a9..94bd92abb4f8 100644
+--- a/pkgs/servers/bird/default.nix
++++ b/pkgs/servers/bird/default.nix
+@@ -48,7 +48,7 @@ in
+   };
+ 
+   bird2 = generic {
+-    version = "2.0.1";
+-    sha256 = "0qyh2cxj7hfz90x3fnczjdm3i9g7vr0nc4l4wjkj9qm0646vc52n";
++    version = "2.0.2";
++    sha256 = "03s8hcl761y3489j1krarm3r3iy5qid26508i91yvy38ypb92pq3";
+   };
+ }
