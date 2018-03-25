@@ -1,72 +1,87 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Matan Shenhav" <matan@fluxcraft.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.jieba: init at 0.39
-Date: Sun, 25 Mar 2018 18:58:50 +0000
-Message-ID: <37784.patch.ad5ff7bb9a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.wordfreq: init at 2.0
+Date: Sun, 25 Mar 2018 18:58:51 +0000
+Message-ID: <37784.patch.1f82712ee8fa@nixpkgs.nixlore.dev>
 In-Reply-To: <37784@nixpkgs.nixlore.dev>
 References: <37784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/ad5ff7bb9a28c8163aac1ed207a98f0721c03bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784/commits/1f82712ee8faf8fe5ca29fb4a6b70921bd779002
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jieba/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/jieba/default.nix
+ .../python-modules/wordfreq/default.nix       | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wordfreq/default.nix
 
-diff --git a/pkgs/development/python-modules/jieba/default.nix b/pkgs/development/python-modules/jieba/default.nix
+diff --git a/pkgs/development/python-modules/wordfreq/default.nix b/pkgs/development/python-modules/wordfreq/default.nix
 new file mode 100644
-index 000000000000..df21c0f41861
+index 000000000000..9de1fd5b3922
 --- /dev/null
-+++ b/pkgs/development/python-modules/jieba/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, glibcLocales, python, isPy3k }:
++++ b/pkgs/development/python-modules/wordfreq/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, regex
++, langcodes
++, ftfy
++, msgpack
++, mecab-python3
++, jieba
++, nose
++, pythonOlder
++, fetchFromGitHub
++}:
 +
 +buildPythonPackage rec {
-+  pname = "jieba";
-+  version = "0.39";
++  pname = "wordfreq";
++  version = "2.0";
 +
-+  # no tests in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "fxsjy";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0hbq0l1jbgcvm58qg4p37im4jl5a9igvq3wlhlk22pmbkbvqqgzs";
-+  };
++   src = fetchFromGitHub {
++    owner = "LuminosoInsight";
++    repo = "wordfreq";
++    rev = "e3a1b470d9f8e0d82e9f179ffc41abba434b823b";
++    sha256 = "1wjkhhj7nxfnrghwvmvwc672s30lp4b7yr98gxdxgqcq6wdshxwv";
++   };
 +
-+  checkInputs = [ glibcLocales ];
++  checkInputs = [ nose ];
 +
-+  # UnicodeEncodeError
-+  doCheck = isPy3k;
-+
-+  # Citing https://github.com/fxsjy/jieba/issues/384: "testcases is in a mess"
-+  # So just picking random ones that currently work
 +  checkPhase = ''
-+    export LC_ALL=en_US.UTF-8
-+    ${python.interpreter} test/test.py
-+    ${python.interpreter} test/test_tokenize.py
++    # These languages require additional dictionaries
++    nosetests -e test_japanese -e test_korean -e test_languages
 +  '';
++   
++  propagatedBuildInputs = [ regex langcodes ftfy msgpack mecab-python3 jieba ];
++  
++  # patch to relax version requirements for regex
++  # dependency to prevent break in upgrade
++  postPatch = ''
++    substituteInPlace setup.py --replace "regex ==" "regex >="
++  '';
++    
++  disabled = pythonOlder "3";
 +
 +  meta = with lib; {
-+    description = "Chinese Words Segementation Utilities";
-+    homepage = https://github.com/fxsjy/jieba;
++    description = "A library for looking up the frequencies of words in many languages, based on many sources of data";
++    homepage =  https://github.com/LuminosoInsight/wordfreq/;
 +    license = licenses.mit;
++    maintainers = with maintainers; [ ixxie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1872f1e3bf5a..35524287f724 100644
+index 35524287f724..86d1e40deb28 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4988,6 +4988,8 @@ in {
+@@ -17102,6 +17102,8 @@ EOF
  
-   jdcal = callPackage ../development/python-modules/jdcal { };
+   widgetsnbextension = callPackage ../development/python-modules/widgetsnbextension { };
  
-+  jieba = callPackage ../development/python-modules/jieba { };
++  wordfreq = callPackage ../development/python-modules/wordfreq { };
 +
-   internetarchive = callPackage ../development/python-modules/internetarchive {};
+   magic-wormhole = callPackage ../development/python-modules/magic-wormhole { };
  
-   JPype1 = callPackage ../development/python-modules/JPype1 {};
+   magic-wormhole-transit-relay = callPackage ../development/python-modules/magic-wormhole-transit-relay { };
