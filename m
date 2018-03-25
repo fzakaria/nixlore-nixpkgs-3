@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] renderdoc: 0.91 -> 1.0
-Date: Sun, 25 Mar 2018 12:13:57 +0000
-Message-ID: <36761.c375965846@nixpkgs.nixlore.dev>
+Date: Sun, 25 Mar 2018 12:13:58 +0000
+Message-ID: <36761.c375965848@nixpkgs.nixlore.dev>
 In-Reply-To: <36761@nixpkgs.nixlore.dev>
 References: <36761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36761#issuecomment-375965846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36761#issuecomment-375965848
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36761&attempt_id=ddc80259-a8de-4fea-ad20-d29d7f5d27f1)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36761&attempt_id=c8aa6160-a0a0-44f1-a739-657124704e8a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: renderdoc
+The following builds were skipped because they don't evaluate on x86_64-darwin: renderdoc
 
 Partial log (click to expand)
 ```
