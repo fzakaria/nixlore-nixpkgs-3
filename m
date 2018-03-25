@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glew: 2.0.0 -> 2.1.0
-Date: Sun, 25 Mar 2018 21:23:22 +0000
-Message-ID: <37796.c376004673@nixpkgs.nixlore.dev>
-In-Reply-To: <37796@nixpkgs.nixlore.dev>
-References: <37796@nixpkgs.nixlore.dev>
+Subject: zsh: can't trap signal by name
+Date: Sun, 25 Mar 2018 21:30:33 +0000
+Message-ID: <37798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37796#issuecomment-376004673
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37798
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37796&attempt_id=be857cd5-5889-4a8e-a239-64ae1904e996)
-
-Attempted: glew
-
-Partial log (click to expand)
+## Issue description
 ```
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z7gpx6qj3rpglx7c9yy7vnpd2vd3sacx-glew-2.1.0/lib
-patching script interpreter paths in /nix/store/z7gpx6qj3rpglx7c9yy7vnpd2vd3sacx-glew-2.1.0
-/nix/store/z7gpx6qj3rpglx7c9yy7vnpd2vd3sacx-glew-2.1.0/lib/libGLEW.2.1.0.dylib: fixing dylib
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x1n2k5d001k7xyp4nba4h75xgnx6nrzy-glew-2.1.0-dev/lib
-patching script interpreter paths in /nix/store/x1n2k5d001k7xyp4nba4h75xgnx6nrzy-glew-2.1.0-dev
-strip is /nix/store/vb6mgjqgd9h11nbv60fvrp1ls9nxck2y-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/bn2g28d8jm1f6s89f305q8gwc4hg7kpw-glew-2.1.0-doc
-/nix/store/1ddsgl8kma9s41l3rvy82wbaax06j73c-glew-2.1.0-bin
+$ trap 'echo FOO' INT
+trap: undefined signal: INT
 ```
+
+This is not the case on Non-NixOS systems. There it works as expected. (Tried the same version of zsh on Arch Linux.)
+
+The basic trap functionality is not affected, if you substitute `INT` with `2` it still traps the signal.
+
+There appears to have been something going on regards to gcc-5 in zsh upstream, but that was a few years ago:
+https://github.com/zsh-users/zsh/commit/c7aa6443907ddd97b6b1e8729ce9c897de0d244c
+https://github.com/zsh-users/zsh/commit/9f9a16f43c5c66d3a764ef2abaacca6a3d91f89c
+
+As I'm too new to NixOS I don't know how edit the package to force `-include signal.h` to test if that would help or how to force a certain gcc version.
+
+### Steps to reproduce
+See description.
+
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.29, NixOS, 18.03pre131527.ba2a04f656d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03pre131527.ba2a04f656d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+## Maintainer PING
+(saw this in a different ticket due to the volume of issues, sorry if this is considered bad behavior.)
+@chaoflow @pSub
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37798
