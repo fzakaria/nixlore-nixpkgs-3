@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra: add archive.org link for 5-0-444-0
-Date: Sun, 25 Mar 2018 08:09:38 +0000
-Message-ID: <37757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra: add archive.org link for 5-0-444-0
+Date: Sun, 25 Mar 2018 08:09:39 +0000
+Message-ID: <37757.patch.2379cfc4ed98@nixpkgs.nixlore.dev>
+In-Reply-To: <37757@nixpkgs.nixlore.dev>
+References: <37757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37757/commits/2379cfc4ed98a88ce2c2b394b6768c0429f05da9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The `geogebra` package is subject to break as upstream removes versioned
 packages from their download server when five new releases are comming.
@@ -22,21 +22,23 @@ now I guess that using `archive.org` seems to be a suitable solution for
 now.
 
 /cc @sternenseemann @matthewbauer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/geogebra/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37757
-base-commit: 275cd497314464226343fa31cee271fb9d4c8025
+diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
+index b486d01a4099..9e2c55d567cb 100644
+--- a/pkgs/applications/science/math/geogebra/default.nix
++++ b/pkgs/applications/science/math/geogebra/default.nix
+@@ -7,7 +7,10 @@ stdenv.mkDerivation rec {
+   preferLocalBuild = true;
+ 
+   src = fetchurl {
+-    urls = "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2";
++    urls = [
++      "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
++      "http://web.archive.org/web/20180325075100/http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
++    ];
+     sha256 = "1x2h40m62zbhmy42hln5gjj3fwk4b6803v3k9agpv5c6j468sq0p";
+   };
+ 
