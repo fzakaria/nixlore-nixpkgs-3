@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Add openal support
-Date: Mon, 26 Mar 2018 18:01:11 +0000
-Message-ID: <37745.merged.1522087271@nixpkgs.nixlore.dev>
-In-Reply-To: <37745@nixpkgs.nixlore.dev>
-References: <37745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://gi?= =?utf-8?q?thub.com/lxc/lxc/issue=E2=80=A6?=
+Date: Mon, 26 Mar 2018 18:02:48 +0000
+Message-ID: <37862.c376257564@nixpkgs.nixlore.dev>
+In-Reply-To: <37862@nixpkgs.nixlore.dev>
+References: <37862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37745
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862#issuecomment-376257564
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47205202e3e7b6699c2c085bbd9d11d73c598d68.
+@Mic92 systemd is usually <<what>>? i think the sentence lacks a word...
