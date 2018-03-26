@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbredir: -Wno-error
-Date: Mon, 26 Mar 2018 20:38:16 +0000
-Message-ID: <37891.c376303669@nixpkgs.nixlore.dev>
-In-Reply-To: <37891@nixpkgs.nixlore.dev>
-References: <37891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panopticon: init -> 0.16.0
+Date: Mon, 26 Mar 2018 20:40:21 +0000
+Message-ID: <37893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37891#issuecomment-376303669
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37893
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37891&attempt_id=ac30741b-59e2-4a62-b48f-0e468626ef24)
+###### Motivation for this change
 
-Attempted: usbredir
+New, useful cross platform disassembler for reverse engineering that can disassemble AMD64, x86, AVR and MOS 6502 instruction sets and open ELF files. 
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1/lib  /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1/sbin
-patching script interpreter paths in /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1
-checking for references to /build in /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1...
-moving /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1/sbin/* to /nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/xgl6z128yp17q7h4vsq6y4r2pa9vxjnb-usbredir-0.7.1-dev
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xgl6z128yp17q7h4vsq6y4r2pa9vxjnb-usbredir-0.7.1-dev/lib
-patching script interpreter paths in /nix/store/xgl6z128yp17q7h4vsq6y4r2pa9vxjnb-usbredir-0.7.1-dev
-checking for references to /build in /nix/store/xgl6z128yp17q7h4vsq6y4r2pa9vxjnb-usbredir-0.7.1-dev...
-/nix/store/y2p3fqsd4dnl23iq3z36yanysr871j4k-usbredir-0.7.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37893
+base-commit: 2456060458befca5f16b2a1dfd1efe895b83e004
