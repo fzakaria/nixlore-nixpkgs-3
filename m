@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pantheon-terminal: fixes "Using the 'memory' GSettings backend" issue
-Date: Mon, 26 Mar 2018 22:39:50 +0000
-Message-ID: <37896.c376334798@nixpkgs.nixlore.dev>
-In-Reply-To: <37896@nixpkgs.nixlore.dev>
-References: <37896@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 22:40:58 +0000
+Message-ID: <37896.rc177256973@nixpkgs.nixlore.dev>
+In-Reply-To: <37896.rc177256469@nixpkgs.nixlore.dev>
+References: <37896@nixpkgs.nixlore.dev> <37896.rc177256469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37896#issuecomment-376334798
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37896#discussion_r177256973
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the `preConfigure` attribute is not necessary, it points to a wrong path anyway.
+> diff --git a/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix b/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
+> @@ -16,7 +16,8 @@ stdenv.mkDerivation rec {
+>    preFixup = ''
+>      for f in $out/bin/*; do
+>        wrapProgram $f \
+> -        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$XDG_ICON_DIRS:$out/share"
+
+sure
