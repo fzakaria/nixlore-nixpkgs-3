@@ -1,63 +1,60 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pythonPackages.yahooweather: init at 0.10
-Date: Mon, 26 Mar 2018 07:05:04 +0000
-Message-ID: <37847.patch.c4e37974c370@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.deluge-client: init at 1.2.0
+Date: Mon, 26 Mar 2018 07:05:05 +0000
+Message-ID: <37847.patch.af9b83af22b3@nixpkgs.nixlore.dev>
 In-Reply-To: <37847@nixpkgs.nixlore.dev>
 References: <37847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/c4e37974c3700616183f1f9cbba8fb9eca68aa0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/af9b83af22b3714cb15ef30076429b262159a560
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4af9a88107bb7a593bb49c70670c8d917898201c)
+(cherry picked from commit 0bb55edb3ade61d1dcc96cf694e5f8a49fb79450)
 ---
- .../python-modules/yahooweather/default.nix   | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/yahooweather/default.nix
+ .../python-modules/deluge-client/default.nix  | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deluge-client/default.nix
 
-diff --git a/pkgs/development/python-modules/yahooweather/default.nix b/pkgs/development/python-modules/yahooweather/default.nix
+diff --git a/pkgs/development/python-modules/deluge-client/default.nix b/pkgs/development/python-modules/deluge-client/default.nix
 new file mode 100644
-index 000000000000..38c060aa8e84
+index 000000000000..838cc8463872
 --- /dev/null
-+++ b/pkgs/development/python-modules/yahooweather/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/development/python-modules/deluge-client/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "yahooweather";
-+  version = "0.10";
-+
-+  disabled = !isPy3k;
++  pname = "deluge-client";
++  version = "1.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0bsxmngkpzvqm50i2cnxjzhpbdhb8s10ly8h5q08696cjihqdkpa";
++    sha256 = "048zfidv08sr4hivdd3xxf1pywhqbnszj5qcn51h2f4y1588fhpf";
 +  };
 +
-+  # Tests require network access
++  # it will try to connect to a running instance
 +  doCheck = false;
 +
-+  meta = with lib; {
-+    description = "Provide an interface to the Yahoo! Weather RSS feed";
-+    homepage = https://github.com/pvizeli/yahooweather;
-+    license = licenses.bsd2;
++  meta = with stdenv.lib; {
++    description = "Lightweight pure-python rpc client for deluge";
++    homepage = https://github.com/JohnDoee/deluge-client;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ac56ecce82c..558609875afa 100644
+index 558609875afa..571dc31ca5b5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20472,6 +20472,8 @@ EOF
+@@ -642,6 +642,7 @@ in {
+     gui = false;
+   };
  
-   thinc = callPackage ../development/python-modules/thinc { };
++  deluge-client = callPackage ../development/python-modules/deluge-client { };
  
-+  yahooweather = callPackage ../development/python-modules/yahooweather { };
-+
-   spacy = callPackage ../development/python-modules/spacy { };
+   arrow = callPackage ../development/python-modules/arrow { };
  
-   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
