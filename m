@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netcat-openbsd: fix w/musl by providing b64_ntop
-Date: Mon, 26 Mar 2018 17:55:20 +0000
-Message-ID: <37819.c376255278@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 17:55:37 +0000
+Message-ID: <37819.c376255370@nixpkgs.nixlore.dev>
 In-Reply-To: <37819@nixpkgs.nixlore.dev>
 References: <37819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37819#issuecomment-376255278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37819#issuecomment-376255370
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37819&attempt_id=34bdc011-b1cd-445b-ad40-56e7be9a49fd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37819&attempt_id=ffa28a41-bccd-4212-bcc3-f556f7ef075f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: netcat-openbsd
+Attempted: netcat-openbsd
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187
+shrinking /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187/bin/nc
+gzipping man pages under /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187/bin
+patching script interpreter paths in /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187
+checking for references to /build in /nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187...
+/nix/store/amwmcqy4b6ndczd6qwhfwh6mgl8nxr4a-netcat-openbsd-1.187
 ```
