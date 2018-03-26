@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "awesomebytes" <awesomebytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wkhtmltopdf build failed on darwin
-Date: Sun, 25 Mar 2018 20:53:31 +0000
-Message-ID: <11861.c376002554@nixpkgs.nixlore.dev>
-In-Reply-To: <11861@nixpkgs.nixlore.dev>
-References: <11861@nixpkgs.nixlore.dev>
+Subject: Re: ROS packaging
+Date: Mon, 26 Mar 2018 11:44:24 +0000
+Message-ID: <11713.c376137743@nixpkgs.nixlore.dev>
+In-Reply-To: <11713@nixpkgs.nixlore.dev>
+References: <11713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11861#issuecomment-376002554
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-376137743
+X-GitHub-Login: awesomebytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the plus side, Chromium can now do everything that wkhtmltopdf can, and it does build. You can ask it from CLI to headlessly save to PDF, and there's a whole API that you can access with e.g. puppeteer.
+Hey guys, I'm interested in having ROS running (and specially, automatically compiled) by using nix. May I know what's your current status? (I'm new to nix)
