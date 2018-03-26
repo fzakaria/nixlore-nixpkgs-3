@@ -1,34 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virglrenderer: fix missing include
-Date: Mon, 26 Mar 2018 20:34:52 +0000
-Message-ID: <37892.patch.4037d68db4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <37892@nixpkgs.nixlore.dev>
-References: <37892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: -Wno-error
+Date: Mon, 26 Mar 2018 20:38:11 +0000
+Message-ID: <37891.c376303648@nixpkgs.nixlore.dev>
+In-Reply-To: <37891@nixpkgs.nixlore.dev>
+References: <37891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892/commits/4037d68db4c74bbc4000067ac8c3a30577604a28
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37891#issuecomment-376303648
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/virglrenderer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37891&attempt_id=dea6dc71-a83c-45b7-9d55-e0781d50ccc7)
 
-diff --git a/pkgs/development/libraries/virglrenderer/default.nix b/pkgs/development/libraries/virglrenderer/default.nix
-index 38b473673a54..2cd3b5a20c0c 100644
---- a/pkgs/development/libraries/virglrenderer/default.nix
-+++ b/pkgs/development/libraries/virglrenderer/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-+  # Fix use of fd_set without proper include
-+  prePatch = ''
-+    sed -e '1i#include <sys/select.h>' -i vtest/util.c
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A virtual 3D GPU library that allows a qemu guest to use the host GPU for accelerated 3D rendering";
-     homepage = https://virgil3d.github.io/;
+The following builds were skipped because they don't evaluate on x86_64-darwin: usbredir
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
