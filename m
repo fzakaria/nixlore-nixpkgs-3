@@ -1,23 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable gambit/gerbil on darwin
-Date: Mon, 26 Mar 2018 22:13:54 +0000
-Message-ID: <37895.c376329313@nixpkgs.nixlore.dev>
-In-Reply-To: <37895@nixpkgs.nixlore.dev>
-References: <37895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpdf: Don't try to wrap xpdf binary on Darwin if it wasn't requested (enableGUI = false)
+Date: Mon, 26 Mar 2018 22:13:55 +0000
+Message-ID: <37637.r107092505@nixpkgs.nixlore.dev>
+In-Reply-To: <37637@nixpkgs.nixlore.dev>
+References: <37637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37895#issuecomment-376329313
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37637#pullrequestreview-107092505
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37895&attempt_id=d1e4dcb2-df3f-4d2e-a4a8-0fd00f32ef31)
+Approved.
 
-Attempted: gambit, gerbil
-
-Partial log (click to expand)
-```
-/nix/store/w4z5ri3kp3hh6y2k92jbxnfb4cl11d1q-gambit-4.8.9
-/nix/store/q7bj0aryn8190ic0p0xdvymbk3jcagyk-gerbil-0.12-RELEASE
-```
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
