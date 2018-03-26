@@ -1,31 +1,57 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] krita: fix incorrect sha256
-Date: Mon, 26 Mar 2018 04:20:20 +0000
-Message-ID: <37840.patch.8f0c697adf25@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] jsduck: fix build
+Date: Mon, 26 Mar 2018 04:20:21 +0000
+Message-ID: <37840.patch.f59a544bf1db@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/8f0c697adf250a26c572710f0c6bf24f350b6aef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/f59a544bf1db7141c9686bc65edc201582388d37
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+json 1.8.3 is broken with ruby 2.4
 ---
- pkgs/applications/graphics/krita/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/jsduck/Gemfile.lock | 2 +-
+ pkgs/development/tools/jsduck/gemset.nix   | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index f74ad3c877ca..6eaa4727e811 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -13,7 +13,7 @@ mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
--    sha256 = "14sm67vkpxzpnh4c2mzvr0rpk8a3i8kzxx6fi3lpczrcc1g7di09";
-+    sha256 = "0dh3bm90mxrbyvdp7x7hcf5li48j7ppkb44lls65lpn6c59r5waz";
+diff --git a/pkgs/development/tools/jsduck/Gemfile.lock b/pkgs/development/tools/jsduck/Gemfile.lock
+index d3e1556a7b39..2a95d72c9465 100644
+--- a/pkgs/development/tools/jsduck/Gemfile.lock
++++ b/pkgs/development/tools/jsduck/Gemfile.lock
+@@ -8,7 +8,7 @@ GEM
+       parallel (~> 0.7.1)
+       rdiscount (~> 2.1.6)
+       rkelly-remix (~> 0.0.4)
+-    json (1.8.3)
++    json (1.8.6)
+     parallel (0.7.1)
+     rdiscount (2.1.8)
+     rkelly-remix (0.0.7)
+diff --git a/pkgs/development/tools/jsduck/gemset.nix b/pkgs/development/tools/jsduck/gemset.nix
+index d80bd70dd728..493cc42f4f4e 100644
+--- a/pkgs/development/tools/jsduck/gemset.nix
++++ b/pkgs/development/tools/jsduck/gemset.nix
+@@ -19,10 +19,10 @@
+   json = {
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1nsby6ry8l9xg3yw4adlhk2pnc7i0h0rznvcss4vk3v74qg0k8lc";
++      sha256 = "0qmj7fypgb9vag723w1a49qihxrcf5shzars106ynw2zk352gbv5";
+       type = "gem";
+     };
+-    version = "1.8.3";
++    version = "1.8.6";
    };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+   parallel = {
+     source = {
+@@ -48,4 +48,4 @@
+     };
+     version = "0.0.7";
+   };
+-}
+\ No newline at end of file
++}
