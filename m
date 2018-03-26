@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusb1: 1.0.21 -> 1.0.22
-Date: Mon, 26 Mar 2018 00:40:40 +0000
-Message-ID: <37824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusb1: 1.0.21 -> 1.0.22
+Date: Mon, 26 Mar 2018 00:40:41 +0000
+Message-ID: <37824.patch.7f71182cc1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <37824@nixpkgs.nixlore.dev>
+References: <37824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37824/commits/7f71182cc1f89340840d5784215e99ccf139d0a8
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.0.22 with grep in /nix/store/5wk75f6zd7ha7vhm4y3pd9p1qbc3vmgd-libusb-1.0.22
 - directory tree listing: https://gist.github.com/ceccc2a897849afc2956de19e751995f
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37824
-base-commit: ba18240b2692eb5885e14e07a24a018bfe788914
+ pkgs/development/libraries/libusb1/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 44638b4dfd59..69afd9d4c691 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libusb-1.0.21";
++  name = "libusb-1.0.22";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libusb/${name}.tar.bz2";
+-    sha256 = "0jw2n5kdnrqvp7zh792fd6mypzzfap6jp4gfcmq4n6c1kb79rkkx";
++    sha256 = "0mw1a5ss4alg37m6bd4k44v35xwrcwp5qm4s686q1nsgkbavkbkm";
+   };
+ 
+   outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
