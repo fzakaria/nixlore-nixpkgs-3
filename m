@@ -1,18 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.tarsum: Fix upstream import
-Date: Mon, 26 Mar 2018 16:57:20 +0000
-Message-ID: <37877.c376236597@nixpkgs.nixlore.dev>
-In-Reply-To: <37877@nixpkgs.nixlore.dev>
-References: <37877@nixpkgs.nixlore.dev>
+Subject: webkitgtk-2.20: build broken on hydra
+Date: Mon, 26 Mar 2018 16:59:38 +0000
+Message-ID: <37878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37877#issuecomment-376236597
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37878
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right, that won't work because:
-`Could not access KVM kernel module: Permission denied`
+https://hydra.nixos.org/build/71902079/nixlog/1
 
-Works locally.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37878
