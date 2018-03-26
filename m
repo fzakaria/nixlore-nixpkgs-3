@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable gambit/gerbil on darwin
-Date: Mon, 26 Mar 2018 22:14:04 +0000
-Message-ID: <37895.c376329344@nixpkgs.nixlore.dev>
-In-Reply-To: <37895@nixpkgs.nixlore.dev>
-References: <37895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon-terminal: fixes "Using the 'memory' GSettings backend" issue
+Date: Mon, 26 Mar 2018 22:34:43 +0000
+Message-ID: <37896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37895#issuecomment-376329344
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37896
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37895&attempt_id=c0d5a758-15a9-4452-95ed-d00aa559c514)
+###### Motivation for this change
 
-Attempted: gambit, gerbil
+fix annoying issue
 
-Partial log (click to expand)
-```
-  /nix/store/pjfjyyc2334yznd45xn5gikn586fln3m-leveldb-1.18
-  /nix/store/v2ma0k7sxpvf4fziw4w0fcylrcmcw6c5-gambit-4.8.9
-  /nix/store/xmh4fsa5rm3rljh179xn5nsm094hsb2b-gerbil-0.12-RELEASE
-copying path '/nix/store/v2ma0k7sxpvf4fziw4w0fcylrcmcw6c5-gambit-4.8.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/pjfjyyc2334yznd45xn5gikn586fln3m-leveldb-1.18' from 'https://cache.nixos.org'...
-copying path '/nix/store/46480yslyvh4fa0s4x1f2abid6fd2zc2-lmdb-0.9.21' from 'https://cache.nixos.org'...
-copying path '/nix/store/283ksvqz7n0klw8w7p4rvrkryygqp54w-lmdb-0.9.21-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/xmh4fsa5rm3rljh179xn5nsm094hsb2b-gerbil-0.12-RELEASE' from 'https://cache.nixos.org'...
-/nix/store/v2ma0k7sxpvf4fziw4w0fcylrcmcw6c5-gambit-4.8.9
-/nix/store/xmh4fsa5rm3rljh179xn5nsm094hsb2b-gerbil-0.12-RELEASE
-```
+/cc @jtojnar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37896
+base-commit: 7d45fff670c7a7439788509eb39aa9eeaa22cc0f
