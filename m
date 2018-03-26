@@ -1,15 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callHackage: Keep deriver, like callCabal2nix
-Date: Mon, 26 Mar 2018 10:07:51 +0000
-Message-ID: <37754.merged.1522058871@nixpkgs.nixlore.dev>
-In-Reply-To: <37754@nixpkgs.nixlore.dev>
-References: <37754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-provider-libvirt: init at 0.3
+Date: Mon, 26 Mar 2018 10:29:19 +0000
+Message-ID: <37852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37754
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37852
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 695897f799a236fbe11bebd9498eb12461b91ee4.
+###### Motivation for this change
+
+see file on how test this package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37852
+base-commit: e6f4614e8582e0ea11995a6756b7f25abbc391cc
