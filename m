@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Add openal support
-Date: Mon, 26 Mar 2018 16:29:29 +0000
-Message-ID: <37745.c376227812@nixpkgs.nixlore.dev>
-In-Reply-To: <37745@nixpkgs.nixlore.dev>
-References: <37745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.libais: 0.16 -> 0.17
+Date: Mon, 26 Mar 2018 16:32:07 +0000
+Message-ID: <37876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37745#issuecomment-376227812
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37876
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37745&attempt_id=09f136cf-2dda-4ac4-acd1-408d072be537)
+###### Motivation for this change
 
-Attempted: mpv
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2
-shrinking /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2/bin/.mpv-wrapped
-shrinking /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2/lib/libmpv.so.1.25.0
-gzipping man pages under /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2/lib  /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2/bin
-patching script interpreter paths in /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2
-checking for references to /build in /nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2...
-/nix/store/y08v6s8qs5ibpah8x8wyh8hgic0c2n8j-mpv-0.27.2
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37876
+base-commit: 2483a0d0c192cb301f6d0c816fa596c668b645e4
