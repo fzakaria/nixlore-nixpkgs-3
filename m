@@ -1,24 +1,24 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virglrenderer: fix missing include
-Date: Mon, 26 Mar 2018 21:02:06 +0000
-Message-ID: <37892.c376310494@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 21:02:07 +0000
+Message-ID: <37892.c376310499@nixpkgs.nixlore.dev>
 In-Reply-To: <37892@nixpkgs.nixlore.dev>
 References: <37892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376310494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376310499
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=0c4be663-62df-4bdc-909d-afd356db8c0e)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=34907afc-d293-495e-99b7-ccc022c6b856)
 
 Attempted: virglrenderer, qemu_test
 
 Partial log (click to expand)
 ```
-[481/1461] Compiling C object 'src/core/core@sta/execute.c.o'.
+[385/1461] Compiling C object 'src/core/core@sta/load-fragment.c.o'.
 ninja: build stopped: subcommand failed.
 builder for '/nix/store/nhsk0sjbx5cn02jprnbydc6ix5sxd1w0-systemd-238.drv' failed with exit code 1
 cannot build derivation '/nix/store/97hspnd4i71myx2mcdl0k84b42xzzshw-dbus-1.10.24.drv': 1 dependencies couldn't be built
