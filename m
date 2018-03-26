@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netcat-openbsd: fix w/musl by providing b64_ntop
-Date: Mon, 26 Mar 2018 16:22:49 +0000
-Message-ID: <37819.rc177152662@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 16:24:11 +0000
+Message-ID: <37819.rc177153098@nixpkgs.nixlore.dev>
 In-Reply-To: <37819.rc177011299@nixpkgs.nixlore.dev>
 References: <37819@nixpkgs.nixlore.dev> <37819.rc177011299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37819#discussion_r177152662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37819#discussion_r177153098
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
 > +    patch -p1 -i ${./musl.patch}
 
-Ok. Maybe we can assume we never need to touch `base64.c` because the implementation should not change except for includes.
+The bind link would be still a nice hint in case somebody needs to update it though.
