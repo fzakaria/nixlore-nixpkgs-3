@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virglrenderer: fix missing include
-Date: Mon, 26 Mar 2018 21:50:41 +0000
-Message-ID: <37892.c376323715@nixpkgs.nixlore.dev>
-In-Reply-To: <37892@nixpkgs.nixlore.dev>
-References: <37892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Enable gambit/gerbil on darwin
+Date: Mon, 26 Mar 2018 22:05:50 +0000
+Message-ID: <37895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376323715
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37895
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=77c96ee1-e101-4b1d-8f8e-5ce626c4652b)
+###### Motivation for this change
+Hi:
+Gambit and gerbil are supported on darwin.
 
-Attempted: virglrenderer, qemu_test
+###### Things done
 
-Partial log (click to expand)
-```
-  CC       nv50/nv84_video_bsp.lo
-  CC       nv50/nv84_video.lo
-building of '/nix/store/xg57f89b779j57s18rgzgyv2gdq81jj6-mesa-noglu-17.3.6.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/ra732k6y8cwvy931jqndqrcfs6y8v859-libGL-1.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/aq7lbl037fb8v1ribb5rff3lnzmjsfn5-SDL2-2.0.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5pya976gzznj74h0xf6awjnx6h9ff4yc-epoxy-1.5.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/z1mck7xclc5ka046b4dlhnay6z37arb6-glu-9.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4sr007r3j2dd6mgyh94zg8djrv55gvrk-virglrenderer-0.6.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/g02fcf0d7ni3nvyb41qaic99i65w44fg-qemu-host-cpu-only-for-vm-tests-2.11.1.drv': 5 dependencies couldn't be built
-error: build of '/nix/store/4sr007r3j2dd6mgyh94zg8djrv55gvrk-virglrenderer-0.6.0.drv', '/nix/store/g02fcf0d7ni3nvyb41qaic99i65w44fg-qemu-host-cpu-only-for-vm-tests-2.11.1.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37895
+base-commit: 2456060458befca5f16b2a1dfd1efe895b83e004
