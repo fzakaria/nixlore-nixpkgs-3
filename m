@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Mon, 26 Mar 2018 13:34:57 +0000
-Message-ID: <30429.c376167604@nixpkgs.nixlore.dev>
-In-Reply-To: <30429@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 18:35:36 +0000
+Message-ID: <30429.rc177192394@nixpkgs.nixlore.dev>
+In-Reply-To: <30429.patch.45e4dc0d5dc9@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev> <30429.patch.45e4dc0d5dc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-376167604
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r177192394
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to pass :D
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8173,7 +8173,7 @@ in {
+>  
+>    google_gax = callPackage ../development/python-modules/google_gax { };
+>  
+> -  gpg = toPythonModule (pkgs.gpgme.override { withPython=true; });
+> +  gpgme = toPythonModule (pkgs.gpgme.override { withPython=true; });
+
+@teto do you agree with this change?
