@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neo4j: 3.3.2 -> 3.3.4
-Date: Mon, 26 Mar 2018 01:30:42 +0000
-Message-ID: <37832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neo4j: 3.3.2 -> 3.3.4
+Date: Mon, 26 Mar 2018 01:30:43 +0000
+Message-ID: <37832.patch.0f5427195ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <37832@nixpkgs.nixlore.dev>
+References: <37832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37832/commits/0f5427195ffb4c99aa496af85f560f869a7e5622
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,9 +33,25 @@ These checks were done:
 - found 3.3.4 with grep in /nix/store/32bqjcjflqrpn65r5fw0si7hd5ps826s-neo4j-3.3.4
 - found 3.3.4 in filename of file in /nix/store/32bqjcjflqrpn65r5fw0si7hd5ps826s-neo4j-3.3.4
 - directory tree listing: https://gist.github.com/06dd1dc492c20ed7b979e977cbfed538
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37832
-base-commit: 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4
+ pkgs/servers/nosql/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 3b875576529f..bc67e7eaf430 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "neo4j-${version}";
+-  version = "3.3.2";
++  version = "3.3.4";
+ 
+   src = fetchurl {
+     url = "http://dist.neo4j.org/neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "0vjzc38sacnbcw781qzng9lqwwahndfc3wia5yvxji094zqp8ala";
++    sha256 = "072pk0x1iyg6kasjah8qpki2z462qp0rvgn93y6ngi6zvrpdlbyc";
+   };
+ 
+   buildInputs = [ makeWrapper jre8 which gawk ];
