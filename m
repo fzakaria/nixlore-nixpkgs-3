@@ -1,21 +1,21 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos: pptp in NetworkManager requires kernel module nf_conntrack_pptp, which is not present by default
-Date: Mon, 26 Mar 2018 12:39:53 +0000
-Message-ID: <30756.c376151501@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 18:45:24 +0000
+Message-ID: <30756.c376270920@nixpkgs.nixlore.dev>
 In-Reply-To: <30756@nixpkgs.nixlore.dev>
 References: <30756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30756#issuecomment-376151501
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30756#issuecomment-376270920
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli  I'm not sure whether it was deleted based only on this issue, but this one seems to be the exact same as https://github.com/NixOS/nixpkgs/issues/22947 , without the proposed (and working) solution. 
+Setting `networking.firewall.connectionTrackingModules` to contain `"pptp"` will result in the `nf_conntrack_pptp` module being loaded, similar to fixing the networkmanager's code modprobe`-ing said kernel module at runtime, as done in above patch ;-)
 
-As for security, I don't know nearly enough about VPNs to have an objective opinion on the topic, but as a layman I think it poses no security threat just by simply being in the repository, if it doesn't get used (and even usage of it is disabled without further tinkering as the networking.firewall.autoLoadConntrackHelpers setting defaults to false).
+You can get some details on the security of PPTP [here](https://www.ovpn.com/en/blog/pptp-has-become-obsolete/) (article from 2014), the [schneier article](https://www.schneier.com/academic/pptp/faq.html), and even a decryption tool at [crack.sh](https://crack.sh/pptp/). So it might be a good idea to not use PPTP anymore.
 
-Unfortunately I can't help with the maintainer and nixos test part..
+Simply having this networkmanager plugin inside nixpkgs of course doesn't pose a direct security threat to everyone, but higher chance of coderot, as there's neither automated testing nor somebody available to maintain this package, I thought it would be the best to just remove it.
 
-Obviously I am biased on the topic, as reverting your commit at each update works for me, but it doesn't seem to be the optimal solution :D And I need pptp as my university currently offers VPN only through this protocol..
+Maybe there are ways to operate PPTP in a secure fashion, @obadz, can you shed some light on that as a pppd maintainer?
