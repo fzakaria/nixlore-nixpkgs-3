@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] urlwatch: 2.8 -> 2.9
-Date: Mon, 26 Mar 2018 06:17:58 +0000
-Message-ID: <37846.c376057865@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 06:18:19 +0000
+Message-ID: <37846.c376057927@nixpkgs.nixlore.dev>
 In-Reply-To: <37846@nixpkgs.nixlore.dev>
 References: <37846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37846#issuecomment-376057865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37846#issuecomment-376057927
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37846&attempt_id=be07f2d3-8600-42cc-8820-054ddf9e24bd)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37846&attempt_id=a969e1d2-6b3b-47dd-998f-7ca62b0d5915)
 
 Attempted: urlwatch
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/sna8dwm4s4n0yjf90y2gv582lw960a81-urlwatch-2.9
+/nix/store/p088zjw4wzirjrqag705k9rxg1i2ki35-urlwatch-2.9
 ```
