@@ -1,53 +1,50 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] zulu: 9.0.4 -> 10
-Date: Mon, 26 Mar 2018 04:21:03 +0000
-Message-ID: <37840.patch.351688f53e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] minikube: 0.25.0 -> 0.25.2
+Date: Mon, 26 Mar 2018 04:21:04 +0000
+Message-ID: <37840.patch.040a9ab240fb@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/351688f53e5407f3c7cab9ef3769334858f4a50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/040a9ab240fba0b0dae5b48692fff7be50d3281c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/zulu/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix             | 3 +--
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/cluster/minikube/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index 040af83ece20..908aa29e178f 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
-@@ -4,11 +4,11 @@
- , swingSupport ? true }:
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index d27693823a61..d181335ee35f 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -15,15 +15,15 @@ let
+   # instead, we download localkube ourselves and shove it into the minikube binary. The versions URL that minikube uses is
+   # currently https://storage.googleapis.com/minikube/k8s_releases.json
  
- let
--  version = "9.0.0.15";
--  openjdk = "9.0.0";
-+  version = "10.1+11";
-+  openjdk = "10";
+-  localkube-version = "1.9.0";
++  localkube-version = "1.9.4";
+   localkube-binary = fetchurl {
+     url = "https://storage.googleapis.com/minikube/k8sReleases/v${localkube-version}/localkube-linux-amd64";
+-    sha256 = "1z5c061mx2flg6hq05d00bvkn722gxv8y9rfpjyk23nk697k31fh";
++    sha256 = "0c1n8p7q38hx864xvcsr01d028cizjfpsqbfpf1y24fnrpzacajw";
+   };
+ in buildGoPackage rec {
+   pname   = "minikube";
+   name    = "${pname}-${version}";
+-  version = "0.25.0";
++  version = "0.25.2";
  
--  sha256_linux = "0s9vr135yhdnxqds4hfafyrlh33j6g78v6l1v0ap2y6yqgabh9qi";
--  sha256_darwin = "104w1msrwijf8dv3n65hjinp7i47z6ygzjipdzqriqam2zljxn4b";
-+  sha256_linux = "0g51n2zc7inal29n5ly3mrrfj15c7vl87zb6b2r1q67n4mnbrgm8";
-+  sha256_darwin = "1c5ib136nv6gz7ij31mg15nhzrl6zr7kp8spm17zwm1ib82bc73y";
+   goPackagePath = "k8s.io/minikube";
  
-   platform = if stdenv.isDarwin then "macosx" else "linux";
-   hash = if stdenv.isDarwin then sha256_darwin else sha256_linux;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be80143d29d9..10d230a4e8df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6894,8 +6894,7 @@ with pkgs;
-   z88dk = callPackage ../development/compilers/z88dk { };
+@@ -31,7 +31,7 @@ in buildGoPackage rec {
+     owner  = "kubernetes";
+     repo   = "minikube";
+     rev    = "v${version}";
+-    sha256 = "0nsdi8mr8p69z696ksfb5ahzqqnvjn4a2z6cp0kyby8sakcjhsby";
++    sha256 = "1h8sxs6xxmli7xkb33kdl4nyn1sgq2b8b2d6aj5wim11ric3l7pb";
+   };
  
-   zulu8 = callPackage ../development/compilers/zulu/8.nix { };
--  zulu9 = callPackage ../development/compilers/zulu { };
--  zulu = zulu9;
-+  zulu = callPackage ../development/compilers/zulu { };
- 
-   ### DEVELOPMENT / INTERPRETERS
- 
+   patches = [
