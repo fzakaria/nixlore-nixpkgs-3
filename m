@@ -1,31 +1,22 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: Fix overriding all-cabal-hashes
-Date: Mon, 26 Mar 2018 00:40:42 +0000
-Message-ID: <37825.patch.25856e37e364@nixpkgs.nixlore.dev>
-In-Reply-To: <37825@nixpkgs.nixlore.dev>
-References: <37825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vde2: musl patch
+Date: Mon, 26 Mar 2018 00:42:51 +0000
+Message-ID: <37816.c376017428@nixpkgs.nixlore.dev>
+In-Reply-To: <37816@nixpkgs.nixlore.dev>
+References: <37816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37825/commits/25856e37e36400acaa13a4cb2f45baa602c0cec1
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37816#issuecomment-376017428
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37816&attempt_id=4e05b50e-33cc-4b05-870e-57a9782a91bb)
 
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index d528230b77cf..7b512e46da80 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -15,7 +15,7 @@ let
- 
-   haskellPackages = pkgs.callPackage makePackageSet {
-     package-set = initialPackages;
--    inherit stdenv haskellLib ghc buildHaskellPackages extensible-self;
-+    inherit stdenv haskellLib ghc buildHaskellPackages extensible-self all-cabal-hashes;
-   };
- 
-   commonConfiguration = configurationCommon { inherit pkgs haskellLib; };
+Attempted: vde2
+
+Partial log (click to expand)
+```
+/nix/store/m0kbz5y0vj4macc4c8gdflldlkyghwvf-vde2-2.3.2
+```
