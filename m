@@ -1,40 +1,40 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] browserpass: 2.0.13 -> 2.0.17
-Date: Mon, 26 Mar 2018 04:20:29 +0000
-Message-ID: <37840.patch.8df9cf585aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] openra: 20180218 -> 20180307
+Date: Mon, 26 Mar 2018 04:20:30 +0000
+Message-ID: <37840.patch.204a029101b0@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/8df9cf585aa48e408837102d072bac71b3acbee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/204a029101b028e479cdbd4e12fa4f74c1155ae5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/browserpass/default.nix | 4 ++--
+ pkgs/games/openra/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index c6d4a78e6b4b..1e6e9e788d78 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+index c6aedcd172e3..069ed900e8f0 100644
+--- a/pkgs/games/openra/default.nix
++++ b/pkgs/games/openra/default.nix
+@@ -5,7 +5,7 @@
  
- buildGoPackage rec {
-   name = "browserpass-${version}";
--  version = "2.0.13";
-+  version = "2.0.17";
+ stdenv.mkDerivation rec {
+   name = "openra-${version}";
+-  version = "20180218";
++  version = "20180307";
  
-   goPackagePath = "github.com/dannyvankooten/browserpass";
+   meta = with stdenv.lib; {
+     description = "Real Time Strategy game engine recreating the C&C titles";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "OpenRA";
+     repo = "OpenRA";
+     rev = "release-${version}";
+-    sha256 = "1853p2q88602s3zf22wg1h2qx2x661n20bcjjbfmj0h2d4p9dmaf";
++    sha256 = "05c6vrmlgzfxgfx1idqmp6czmr079px3n57q5ahnwzqvcl11a2jj";
  
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     repo = "browserpass";
-     owner = "dannyvankooten";
-     rev = version;
--    sha256 = "0pch0jddphgaaw208ddqjhnkiy5916n0kjxfza1cpc78fa8zw82l";
-+    sha256 = "1gbhpx75bcacj6z5p4av0011c4chhzqcjjs2bvmfxpi7826hn9kn";
-   };
- 
-   postInstall = ''
+     extraPostFetch = ''
+       sed -i 's,curl,curl --insecure,g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
