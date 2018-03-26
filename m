@@ -1,24 +1,24 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Mon, 26 Mar 2018 20:26:27 +0000
-Message-ID: <30429.c376300268@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 21:26:33 +0000
+Message-ID: <30429.c376317273@nixpkgs.nixlore.dev>
 In-Reply-To: <30429@nixpkgs.nixlore.dev>
 References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-376300268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-376317273
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.30429&attempt_id=680d2e40-c72d-4c9d-a43e-ab037e796211)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.30429&attempt_id=0cab4aa6-fcba-4475-a50b-0c654da1a8cf)
 
 Attempted: alot, gpgme
 
 Partial log (click to expand)
 ```
-   Compiling rustc_mir v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_mir)
+   Compiling backtrace v0.3.4
 building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
 cannot build derivation '/nix/store/68kg61kq3qlbfxdjan2s7hrd0fidyxri-cargo-0.24.0.drv': 1 dependencies couldn't be built
 cannot build derivation '/nix/store/2fvhpqf8jjcdzvifkpipb5r41pwvxl2d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
