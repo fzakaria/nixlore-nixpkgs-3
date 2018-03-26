@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Subsonic service requires manual db deletion
-Date: Sun, 25 Mar 2018 14:34:35 +0000
-Message-ID: <25503.c375975021@nixpkgs.nixlore.dev>
-In-Reply-To: <25503@nixpkgs.nixlore.dev>
-References: <25503@nixpkgs.nixlore.dev>
+Subject: Re: RFC: "meta" packages for util-linux, procps, and nettools
+Date: Mon, 26 Mar 2018 07:52:36 +0000
+Message-ID: <25188.c376077063@nixpkgs.nixlore.dev>
+In-Reply-To: <25188@nixpkgs.nixlore.dev>
+References: <25188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-375975021
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25188#issuecomment-376077063
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fresheyeball do you still have the problem? I am running a subsonic server for quite some time and never experienced this issue.
+As far as I understood `stdenv` is used to cover platform abstraction. Would be such meta-packages also fit into this scope?
