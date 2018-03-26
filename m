@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vde2: musl patch
-Date: Mon, 26 Mar 2018 00:05:57 +0000
-Message-ID: <37816.c376014804@nixpkgs.nixlore.dev>
-In-Reply-To: <37816@nixpkgs.nixlore.dev>
-References: <37816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libbsd: apply patches from upstream, fix w/musl
+Date: Mon, 26 Mar 2018 00:07:56 +0000
+Message-ID: <37820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37816#issuecomment-376014804
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37820
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37816&attempt_id=b8c27429-f1f6-4786-8d84-b31d2008dab6)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: vde2
+---
 
-Partial log (click to expand)
-```
-shrinking /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/lib/libvdesnmp.so.0.0.1
-shrinking /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/lib/libvdemgmt.so.0.0.1
-gzipping man pages under /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/lib  /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/libexec  /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/bin  /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/sbin
-patching script interpreter paths in /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2
-/nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/lib/python2.7/site-packages/VdePlug.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/xgnn5sg4d86d4ip7frpp3fp5gmh298wi-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2...
-moving /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/sbin/* to /nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2/bin
-/nix/store/0mb6rs6bhxl5k4m5s4qvcqbck6gz5v0g-vde2-2.3.2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37820
+base-commit: 8349d73c8f57606f95e2b2ffee65e8e9a060ea45
