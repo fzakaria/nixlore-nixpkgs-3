@@ -1,74 +1,32 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "ashgillman" <ashgillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tor: expose control socket
-Date: Mon, 26 Mar 2018 00:44:56 +0000
-Message-ID: <37827.patch.cb9c1c63c978@nixpkgs.nixlore.dev>
-In-Reply-To: <37827@nixpkgs.nixlore.dev>
-References: <37827@nixpkgs.nixlore.dev>
+Subject: Building Nix from scratch with release-17.09 fails
+Date: Mon, 26 Mar 2018 00:50:00 +0000
+Message-ID: <37828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37827/commits/cb9c1c63c978f6813cbe74182ca09c70e8888d7c
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37828
+X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/tor.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+## Issue description
+Building from scratch due to different Nix store directory
 
-diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-index fed91756e769..2c727de21027 100644
---- a/nixos/modules/services/security/tor.nix
-+++ b/nixos/modules/services/security/tor.nix
-@@ -5,6 +5,7 @@ with lib;
- let
-   cfg = config.services.tor;
-   torDirectory = "/var/lib/tor";
-+  torRunDirectory = "/run/tor";
- 
-   opt    = name: value: optionalString (value != null) "${name} ${value}";
-   optint = name: value: optionalString (value != null && value != 0)    "${name} ${toString value}";
-@@ -38,6 +39,7 @@ let
-     ''}
- 
-     ${optint "ControlPort" cfg.controlPort}
-+    ${optionalString cfg.controlSocket.enable "ControlSocket ${torRunDirectory}/control GroupWritable RelaxDirModeCheck"}
-   ''
-   # Client connection config
-   + optionalString cfg.client.enable ''
-@@ -140,6 +142,17 @@ in
-         '';
-       };
- 
-+      controlSocket = {
-+        enable = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = ''
-+            Wheter to enable Tor control socket. Control socket is created
-+            in <literal>${torRunDirectory}/control</literal>
-+          '';
-+        };
-+      };
-+
-       client = {
-         enable = mkOption {
-           type = types.bool;
-@@ -692,7 +705,7 @@ in
- 
-         # Translated from the upstream contrib/dist/tor.service.in
-         preStart = ''
--          install -o tor -g tor -d ${torDirectory}/onion
-+          install -o tor -g tor -d ${torDirectory}/onion ${torRunDirectory}
-           ${pkgs.tor}/bin/tor -f ${torRcFile} --verify-config
-         '';
- 
-@@ -716,7 +729,7 @@ in
-             DevicePolicy            = "closed";
-             InaccessibleDirectories = "/home";
-             ReadOnlyDirectories     = "/";
--            ReadWriteDirectories    = torDirectory;
-+            ReadWriteDirectories    = [torDirectory torRunDirectory];
-             NoNewPrivileges         = "yes";
-           };
-       };
+    builder for '/data/gil2a4/nix/store/5srarxzg2x68zw9jrbiqdrimj7z29gc8-perl-DBD-SQLite-1.54.drv' failed with exit code 2
+
+Works fine once applying the newer fix here:
+https://github.com/NixOS/nixpkgs/commit/d3f76d7747b990b252353c7a97905a26322aae9b#diff-bbdf323d5ff237ed00170e400a4420a0
+
+I believe this commit should be rebased into release-17.09, thoughts?
+
+### Steps to reproduce
+
+    NIX_REMOTE=local NIX_CONF_DIR=$NIXROOT/etc/nix NIX_LOG_DIR=$NIXROOT/nix/var/log/nix NIX_STORE=$NIXROOT/nix/store NIX_STATE_DIR=$NIXROOT/nix/var nix-build -E 'with import "/home/gil2a4/dev/NixOS@github.com/nixpkgs" {}; nix.override { storeDir = "'$NIXROOT'/nix/store"; stateDir = "'$NIXROOT'/nix/var"; confDir = "'$NIXROOT'/etc"; }'
+
+Where `NIXROOT` is not `/nix`
+
+Tried with Nix 1.16 and 2.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/37828
