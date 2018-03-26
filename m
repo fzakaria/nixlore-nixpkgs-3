@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Mon, 26 Mar 2018 21:26:33 +0000
-Message-ID: <30429.c376317273@nixpkgs.nixlore.dev>
-In-Reply-To: <30429@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
+Date: Mon, 26 Mar 2018 22:46:33 +0000
+Message-ID: <30333.c376336239@nixpkgs.nixlore.dev>
+In-Reply-To: <30333@nixpkgs.nixlore.dev>
+References: <30333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-376317273
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-376336239
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.30429&attempt_id=0cab4aa6-fcba-4475-a50b-0c654da1a8cf)
-
-Attempted: alot, gpgme
-
-Partial log (click to expand)
-```
-   Compiling backtrace v0.3.4
-building of '/nix/store/6mm6pr840z429p4l9mk62gh7mr6khj3k-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/68kg61kq3qlbfxdjan2s7hrd0fidyxri-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/2fvhpqf8jjcdzvifkpipb5r41pwvxl2d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/92wjazfxwjpwv6zkqr6xkdxcy1illhny-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/crcmgcgk9q8s2mjj595hn5104xiwdhvi-emacs-25.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/n1860wkakmh2hzx3aaqpivbkaf9ifm4l-notmuch-0.26.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/iw0hhzajgwd0x2cgpsbacrwsgn98x7sv-python2.7-python-notmuch-0.26.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/a6lzm8azz82y8lrdqqr18j77jxjpch6n-python2.7-alot-0.7.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/a6lzm8azz82y8lrdqqr18j77jxjpch6n-python2.7-alot-0.7.drv' failed
-```
+My comment on the bottom of #32279 may be relevant here.
