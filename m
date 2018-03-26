@@ -1,15 +1,31 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://gi?= =?utf-8?q?thub.com/lxc/lxc/issue=E2=80=A6?=
-Date: Mon, 26 Mar 2018 17:47:19 +0000
-Message-ID: <37862.closed.1522086439@nixpkgs.nixlore.dev>
-In-Reply-To: <37862@nixpkgs.nixlore.dev>
-References: <37862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcat-openbsd: fix w/musl by providing b64_ntop
+Date: Mon, 26 Mar 2018 17:55:20 +0000
+Message-ID: <37819.c376255278@nixpkgs.nixlore.dev>
+In-Reply-To: <37819@nixpkgs.nixlore.dev>
+References: <37819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37819#issuecomment-376255278
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37819&attempt_id=34bdc011-b1cd-445b-ad40-56e7be9a49fd)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: netcat-openbsd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
