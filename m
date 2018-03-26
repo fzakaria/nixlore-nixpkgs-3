@@ -1,42 +1,31 @@
-From: "Daniel Goertzen" <daniel.goertzen@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spideraok: 7.0.1 -> 7.1.0
-Date: Mon, 26 Mar 2018 15:13:06 +0000
-Message-ID: <37873.patch.0f857e4e73a7@nixpkgs.nixlore.dev>
-In-Reply-To: <37873@nixpkgs.nixlore.dev>
-References: <37873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8{22,41}: Fix abi-depends non-determinism.
+Date: Mon, 26 Mar 2018 15:14:16 +0000
+Message-ID: <37867.c376202107@nixpkgs.nixlore.dev>
+In-Reply-To: <37867@nixpkgs.nixlore.dev>
+References: <37867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37873/commits/0f857e4e73a77444925ec9deab7283bbc6a9b5a3
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37867#issuecomment-376202107
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/spideroak/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37867&attempt_id=f92233c0-9e71-42d7-b7eb-a8d645b14ac6)
 
-diff --git a/pkgs/applications/networking/spideroak/default.nix b/pkgs/applications/networking/spideroak/default.nix
-index 4f91a2b24e95..c1f3d62af737 100644
---- a/pkgs/applications/networking/spideroak/default.nix
-+++ b/pkgs/applications/networking/spideroak/default.nix
-@@ -12,8 +12,8 @@ let
-     else if stdenv.system == "i686-linux" then "ld-linux.so.2"
-     else throw "Spideroak client for: ${stdenv.system} not supported!";
- 
--  sha256 = if stdenv.system == "x86_64-linux" then "993e01986e3657d6fa979b8d0f45ac25b8223c18f75555016a9f92e651e91b1f"
--    else if stdenv.system == "i686-linux" then "d12c09c3a01bfa48bdecc8763bbf2c7f10b71cea5bcecc177dad031ba79bc83d"
-+  sha256 = if stdenv.system == "x86_64-linux" then "a88e5a8fe4a565ac500668bd53cf5784752d7c9253304ddce39ee7b01d078533"
-+    else if stdenv.system == "i686-linux" then "668f3b83a974a3877d16c8743c233a427ea0a44ab84b7f9aec19a2995db66c16"
-     else throw "Spideroak client for: ${stdenv.system} not supported!";
- 
-   ldpath = stdenv.lib.makeLibraryPath [
-@@ -21,7 +21,7 @@ let
-     libX11 libXext libXrender zlib
-   ];
- 
--  version = "7.0.1";
-+  version = "7.1.0";
- 
- in stdenv.mkDerivation {
-   name = "spideroak-${version}";
+Attempted: haskell.compiler.ghc822, haskell.compiler.ghc841
+
+Partial log (click to expand)
+```
+wrong ELF type
+wrong ELF type
+shrinking RPATHs of ELF executables and libraries in /nix/store/1v189wf6zyrvhj7wljkha3nn2z4lxwvq-ghc-8.4.1-doc
+/nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/1v189wf6zyrvhj7wljkha3nn2z4lxwvq-ghc-8.4.1-doc
+/nix/store/1v189wf6zyrvhj7wljkha3nn2z4lxwvq-ghc-8.4.1-doc/share/doc/ghc/html/libraries/gen_contents_index: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/1v189wf6zyrvhj7wljkha3nn2z4lxwvq-ghc-8.4.1-doc...
+/nix/store/mz7lirsvz0b0s9wffi5ddcb1l90i11sv-ghc-8.2.2
+/nix/store/1clgf3jww0d6dfjpy7blymgqmi4kric0-ghc-8.4.1
+```
