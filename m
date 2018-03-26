@@ -1,120 +1,98 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/generators: introduce a sane default for `mkValueString`
-Date: Mon, 26 Mar 2018 15:46:35 +0000
-Message-ID: <37874.patch.9bdf83197e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib/generators: add an example of overriding defaults
+Date: Mon, 26 Mar 2018 15:46:36 +0000
+Message-ID: <37874.patch.2ef7297d511e@nixpkgs.nixlore.dev>
 In-Reply-To: <37874@nixpkgs.nixlore.dev>
 References: <37874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37874/commits/9bdf83197e2328bd2124f82c0929fabac57f3395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37874/commits/2ef7297d511e6baab4287832799a1d7f7eb5960a
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, `mkValueString` defaulted to `toString`,
-which is a bad match for most configuration file formats,
-especially because how booleans are formatted.
-This also improves error messages for unsupported types.
-
-Add a test to codify the formatting.
+An example of overriding the `toINI` generator is added,
+hopefully clarifying the expressiveness of generators.
 ---
- lib/generators.nix | 26 +++++++++++++++++++++++++-
- lib/tests/misc.nix | 26 ++++++++++++++++++++++++++
- 2 files changed, 51 insertions(+), 1 deletion(-)
+ doc/functions.xml | 61 +++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 57 insertions(+), 4 deletions(-)
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 6adf0c2afbc7..d1a8f6bf8dcd 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -28,6 +28,30 @@ rec {
+diff --git a/doc/functions.xml b/doc/functions.xml
+index 52bdf13eba9b..f790512e7db1 100644
+--- a/doc/functions.xml
++++ b/doc/functions.xml
+@@ -221,16 +221,69 @@
  
-   ## -- HELPER FUNCTIONS & DEFAULTS --
+   <para>
+     All generators follow a similar call interface: <code>generatorName
+-    configFunctions data</code>, where <literal>configFunctions</literal> is a
+-    set of user-defined functions that format variable parts of the content.
++    configFunctions data</code>, where <literal>configFunctions</literal> is
++    an attrset of user-defined functions that format nested parts of the
++    content.
+     They each have common defaults, so often they do not need to be set
+     manually. An example is <code>mkSectionName ? (name: libStr.escape [ "[" "]"
+-    ] name)</code> from the <literal>INI</literal> generator. It gets the name
+-    of a section and returns a sanitized name. The default
++    ] name)</code> from the <literal>INI</literal> generator. It receives the
++    name of a section and sanitizes it. The default
+     <literal>mkSectionName</literal> escapes <literal>[</literal> and
+     <literal>]</literal> with a backslash.
+   </para>
  
-+  /* Convert a value to a sensible default string representation.
-+   * The builtin `toString` function has some strange defaults,
-+   * suitable for bash scripts but not much else.
-+   */
-+  mkValueStringDefault = {}: v: with builtins;
-+    let err = t: v: abort
-+          ("generators.mkValueStringDefault: " +
-+           "${t} not supported: ${toPretty {} v}");
-+    in   if isInt      v then toString v
-+    # we default to not quoting strings
-+    else if isString   v then v
-+    # isString returns "1", which is not a good default
-+    else if true  ==   v then "true"
-+    # here it returns to "", which is even less of a good default
-+    else if false ==   v then "false"
-+    else if null  ==   v then "null"
-+    # if you have lists you probably want to replace this
-+    else if isList     v then err "lists" v
-+    # same as for lists, might want to replace
-+    else if isAttrs    v then err "attrsets" v
-+    else if isFunction v then err "functions" v
-+    else err "this value is" (toString v);
++  <para>
++    Generators can be fine-tuned to produce exactly the file format required
++    by your application/service. One example is an INI-file format which uses
++    <literal>: </literal> as separator, the strings
++    <literal>"yes"</literal>/<literal>"no"</literal> as boolean values
++    and requires all string values to be quoted:
++  </para>
 +
-+
-   /* Generate a line of key k and value v, separated by
-    * character sep. If sep appears in k, it is escaped.
-    * Helper for synaxes with different separators.
-@@ -38,7 +62,7 @@ rec {
-    * > "f\:oo:bar"
-    */
-   mkKeyValueDefault = {
--    mkValueString ? toString
-+    mkValueString ? mkValueStringDefault {}
-   }: sep: k: v:
-     "${libStr.escape [sep] k}${sep}${mkValueString v}";
- 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index e10aea48e48e..5f19dd63f2d8 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -207,6 +207,29 @@ runTests {
-     expected = ''f\:oo:bar'';
-   };
- 
-+  testMkValueString = {
-+    expr = let
-+      vals = {
-+        int = 42;
-+        string = ''fo"o'';
-+        bool = true;
-+        bool2 = false;
-+        null = null;
-+        # float = 42.23; # floats are strange
-+      };
-+      in mapAttrs
-+        (const (generators.mkValueStringDefault {}))
-+        vals;
-+    expected = {
-+      int = "42";
-+      string = ''fo"o'';
-+      bool = "true";
-+      bool2 = "false";
-+      null = "null";
-+      # float = "42.23" true false [ "bar" ] ]'';
-+    };
++<programlisting>
++with lib;
++let
++  customToINI = generators.toINI {
++    # specifies how to format a key/value pair
++    mkKeyValue = generators.mkKeyValueDefault {
++      # specifies the generated string for a subset of nix values
++      mkValueString = v:
++             if v == true then ''"yes"''
++        else if v == false then ''"no"''
++        else if isString v then ''"${v}"''
++        # and delegats all other values to the default generator
++        else generators.mkValueStringDefault {} v;
++    } ":";
 +  };
 +
-   testToKeyValue = {
-     expr = generators.toKeyValue {} {
-       key = "value";
-@@ -249,6 +272,8 @@ runTests {
-       "section 1" = {
-         attribute1 = 5;
-         x = "Me-se JarJar Binx";
-+        # booleans are converted verbatim by default
-+        boolean = false;
-       };
-       "foo[]" = {
-         "he\\h=he" = "this is okay";
-@@ -260,6 +285,7 @@ runTests {
++# the INI file can now be given as plain old nix values
++in customToINI {
++  main = {
++    pushinfo = true;
++    autopush = false;
++    host = "localhost";
++    port = 42;
++  };
++  mergetool = {
++    merge = "diff3";
++  };
++}
++</programlisting>
++
++  <para>This will produce the following INI file as nix string:</para>
++
++<programlisting>
++[main]
++autopush:"no"
++host:"localhost"
++port:42
++pushinfo:"yes"
++str\:ange:"very::strange"
++
++[mergetool]
++merge:"diff3"
++</programlisting>
++
+   <note><para>Nix store paths can be converted to strings by enclosing a
+   derivation attribute like so: <code>"${drv}"</code>.</para></note>
  
-       [section 1]
-       attribute1=5
-+      boolean=false
-       x=Me-se JarJar Binx
-     '';
-   };
