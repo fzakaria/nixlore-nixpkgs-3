@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-pass: 1.5.3 -> 2.0.1
-Date: Mon, 26 Mar 2018 04:11:43 +0000
-Message-ID: <37839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi-pass: 1.5.3 -> 2.0.1
+Date: Mon, 26 Mar 2018 04:11:44 +0000
+Message-ID: <37839.patch.c27c052ec872@nixpkgs.nixlore.dev>
+In-Reply-To: <37839@nixpkgs.nixlore.dev>
+References: <37839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37839/commits/c27c052ec872835472197979bf14096e38055143
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,9 +34,27 @@ These checks were done:
 - ran `/nix/store/wzb6gvnk6sxf2kda842p8bsy9hrf9ccw-rofi-pass-2.0.1/bin/rofi-pass help` got 0 exit code
 - found 2.0.1 with grep in /nix/store/wzb6gvnk6sxf2kda842p8bsy9hrf9ccw-rofi-pass-2.0.1
 - directory tree listing: https://gist.github.com/b535484b83f99920256e8f30a2b337f6
-
-cc @the-kenny @garbas for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37839
-base-commit: a148686a6275a72317ebbb53bd1532c706257190
+ pkgs/tools/security/pass/rofi-pass.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
+index 61f51973ed32..3928f61fa96a 100644
+--- a/pkgs/tools/security/pass/rofi-pass.nix
++++ b/pkgs/tools/security/pass/rofi-pass.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rofi-pass-${version}";
+-  version = "1.5.3";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "carnager";
+     repo = "rofi-pass";
+     rev = version;
+-    sha256 = "1fn1j2rf3abc5qb44zfc8z8ffw6rva4xfp7597hwr1g3szacazpq";
++    sha256 = "1r5z9g2kc6qf9r2d7vanzdc594apf8fgyn1rh30fvxygl2976yrw";
+   };
+ 
+   buildInputs = [ makeWrapper ];
