@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbuffer: 20171011 -> 20180318
-Date: Mon, 26 Mar 2018 01:10:45 +0000
-Message-ID: <37830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbuffer: 20171011 -> 20180318
+Date: Mon, 26 Mar 2018 01:10:46 +0000
+Message-ID: <37830.patch.a84918c06d3a@nixpkgs.nixlore.dev>
+In-Reply-To: <37830@nixpkgs.nixlore.dev>
+References: <37830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37830/commits/a84918c06d3a418ae7113fc9cc48fd17f8641f7c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,26 @@ These checks were done:
 - ran `/nix/store/sjlbs2k9114xlxalqcz2n0jj90lvik07-mbuffer-20180318/bin/mbuffer --version` and found version 20180318
 - found 20180318 with grep in /nix/store/sjlbs2k9114xlxalqcz2n0jj90lvik07-mbuffer-20180318
 - directory tree listing: https://gist.github.com/5b88f842903984d6134c96d89c2169de
-
-cc @tokudan for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37830
-base-commit: 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4
+ pkgs/tools/misc/mbuffer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/mbuffer/default.nix b/pkgs/tools/misc/mbuffer/default.nix
+index ed6c08d55545..664c5cc8e78e 100644
+--- a/pkgs/tools/misc/mbuffer/default.nix
++++ b/pkgs/tools/misc/mbuffer/default.nix
+@@ -3,12 +3,12 @@
+  } :
+ 
+ stdenv.mkDerivation rec {
+-  version = "20171011";
++  version = "20180318";
+   name = "mbuffer-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.maier-komor.de/software/mbuffer/mbuffer-${version}.tgz";
+-    sha256 = "1z6is359dnlf61n6ida9ivghafzz5m8cf4hzdhma8nxv12brfbzb";
++    sha256 = "1sh0ipf77aav1k17dgl9dcjlb17zygs07x01g0nn0cg7yw5y5hfk";
+   };
+ 
+   buildInputs = [ openssl ];
