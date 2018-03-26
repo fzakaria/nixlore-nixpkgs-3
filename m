@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnulib: symlink include/ to lib/
-Date: Mon, 26 Mar 2018 13:39:20 +0000
-Message-ID: <37865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnulib: symlink include/ to lib/
+Date: Mon, 26 Mar 2018 13:39:21 +0000
+Message-ID: <37865.patch.2355189b15ae@nixpkgs.nixlore.dev>
+In-Reply-To: <37865@nixpkgs.nixlore.dev>
+References: <37865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37865/commits/2355189b15ae4e1f2805a2a230fc515edc2ac693
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 so that some programs can find the headers automatically instead of
 adding -I${gnulib}/lib
-
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gnulib/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37865
-base-commit: 1c889be474de6772e6b975cd4a6344ba19adc0e9
+diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
+index 4ca3bf5e0741..eeaec8eb0335 100644
+--- a/pkgs/development/tools/gnulib/default.nix
++++ b/pkgs/development/tools/gnulib/default.nix
+@@ -9,8 +9,12 @@ stdenv.mkDerivation {
+     sha256 = "0sifr3bkmhyr5s6ljgfyr0fw6w49ajf11rlp1r797f3r3r6j9w4k";
+   };
+ 
+-  installPhase = "mkdir -p $out; mv * $out/";
+   dontFixup = true;
++  # no "make install", gnulib is a collection of source code
++  installPhase = ''
++    mkdir -p $out; mv * $out/
++    ln -s $out/lib $out/include
++  '';
+ 
+   meta = {
+     homepage = http://www.gnu.org/software/gnulib/;
