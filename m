@@ -1,48 +1,38 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] pgmanage: 10.1.0 -> 10.1.1
-Date: Mon, 26 Mar 2018 04:20:07 +0000
-Message-ID: <37840.patch.65b1c735de26@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gnome2.zenity: Add docbook_xml_dtd_412 to prevent build from attempting to reference DTD from network and failing.
+Date: Mon, 26 Mar 2018 04:20:08 +0000
+Message-ID: <37840.patch.a31b2ca00fae@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/65b1c735de262d7d618a0fa03a12a6f0ef9e8bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/a31b2ca00fae7db4f02ec0cace9f8774226c6c3a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pgmanage/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-2/desktop/zenity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/pgmanage/default.nix b/pkgs/applications/misc/pgmanage/default.nix
-index aa6555a89f2b..7da71df7814c 100644
---- a/pkgs/applications/misc/pgmanage/default.nix
-+++ b/pkgs/applications/misc/pgmanage/default.nix
-@@ -2,19 +2,23 @@
+diff --git a/pkgs/desktops/gnome-2/desktop/zenity/default.nix b/pkgs/desktops/gnome-2/desktop/zenity/default.nix
+index 55a5f9c0a234..014255785ddf 100644
+--- a/pkgs/desktops/gnome-2/desktop/zenity/default.nix
++++ b/pkgs/desktops/gnome-2/desktop/zenity/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, cairo, libxml2, libxslt, glib, gtk, pango, atk
+-, gnome-doc-utils, intltool, libglade, libX11, which }:
++, gnome-doc-utils, intltool, libglade, libX11, which, docbook_xml_dtd_412 }:
  
- stdenv.mkDerivation rec {
-   name = "pgmanage-${version}";
--  version = "10.1.0";
-+  version = "10.1.1";
- 
-   src = fetchFromGitHub {
-     owner  = "pgManage";
-     repo   = "pgManage";
-     rev    = "v${version}";
--    sha256 = "0kzdq3xl6wyclngq307544yk57vpm10wyklkbgzx649z3pls3kyw";
-+    sha256 = "1gv96an1ff9amh16lf71wknshmxl3l4hsl3ga7wb106c10i14zzc";
+ stdenv.mkDerivation {
+   name = "zenity-2.32.1";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
    };
  
-   patchPhase = ''
-     patchShebangs src/configure
-   '';
+   configureFlags = "--disable-scrollkeeper";
+-  buildInputs = [ gtk libglade libxml2 libxslt libX11 ];
++  buildInputs = [ gtk libglade libxml2 libxslt libX11 docbook_xml_dtd_412 ];
  
-+  configurePhase = ''
-+    ./configure --prefix $out
-+  '';
-+
-   buildInputs = [ postgresql openssl ];
- 
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ pkgconfig intltool gnome-doc-utils which ];
+ }
