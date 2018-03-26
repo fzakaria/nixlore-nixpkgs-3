@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] links: 2.14 -> 2.15
-Date: Mon, 26 Mar 2018 00:55:43 +0000
-Message-ID: <37829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] links: 2.14 -> 2.15
+Date: Mon, 26 Mar 2018 00:55:44 +0000
+Message-ID: <37829.patch.60cbe2376418@nixpkgs.nixlore.dev>
+In-Reply-To: <37829@nixpkgs.nixlore.dev>
+References: <37829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37829/commits/60cbe237641898d6990ff338cbdc99846f137288
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.15 with grep in /nix/store/sv2bhipkaba7wbgkwinbq1xs430zmvra-links2-2.15
 - directory tree listing: https://gist.github.com/c94bde5e3281eca9ed30751401d14020
-
-cc @7c6f434c @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37829
-base-commit: 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4
+ pkgs/applications/networking/browsers/links2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
+index f097d748d48c..7c007e228f81 100644
+--- a/pkgs/applications/networking/browsers/links2/default.nix
++++ b/pkgs/applications/networking/browsers/links2/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.14";
++  version = "2.15";
+   name = "links2-${version}";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/download/links-${version}.tar.bz2";
+-    sha256 = "1f24y83wa1vzzjq5kp857gjqdpnmf8pb29yw7fam0m8wxxw0c3gp";
++    sha256 = "1jp3xyvp87a188b4kg5ycqahrazj7928zncgsznzn54w8d5iqahy";
+   };
+ 
+   buildInputs = with stdenv.lib;
