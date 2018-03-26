@@ -1,39 +1,47 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.tarsum: Fix upstream import
-Date: Mon, 26 Mar 2018 16:52:54 +0000
-Message-ID: <37877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.tarsum: Fix upstream import
+Date: Mon, 26 Mar 2018 16:52:55 +0000
+Message-ID: <37877.patch.4874ce17019c@nixpkgs.nixlore.dev>
+In-Reply-To: <37877@nixpkgs.nixlore.dev>
+References: <37877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37877/commits/4874ce17019cb815a7f8bf6fd1d23b453faa2a01
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Recently, ...
-```
-building '/nix/store/72nalbxv6bwpah2w1v18brm8yfzv9lm0-tarsum.drv'...
-tarsum.go:8:2: code in directory /build/tarsum/src/tarsum expects import "github.com/docker/docker/pkg/tarsum"
-```
-###### Things done
-Add the import paths as specified in the upstream pkg.
-
-A better solution would probably be to split out our "tarsum" entirely and have it properly depend on upstream as a gopkg.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 4 ++--
+ pkgs/build-support/docker/tarsum.go   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37877
-base-commit: 8fe59b5b297543c1186190bda7ba1b2ac29876a2
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 653a651df7bd..f531f1349c68 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -44,8 +44,8 @@ rec {
+ 
+     cp ${./tarsum.go} tarsum.go
+     export GOPATH=$(pwd)
+-    mkdir src
+-    ln -sT ${docker.src}/components/engine/pkg/tarsum src/tarsum
++    mkdir -p src/github.com/docker/docker/pkg
++    ln -sT ${docker.src}/components/engine/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
+     go build
+ 
+     cp tarsum $out
+diff --git a/pkgs/build-support/docker/tarsum.go b/pkgs/build-support/docker/tarsum.go
+index ad33bbac75b4..f91a90bdbdab 100644
+--- a/pkgs/build-support/docker/tarsum.go
++++ b/pkgs/build-support/docker/tarsum.go
+@@ -5,7 +5,7 @@ import (
+ 	"io"
+ 	"io/ioutil"
+ 	"os"
+-	"tarsum"
++	"github.com/docker/docker/pkg/tarsum"
+ )
+ 
+ func main() {
