@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utop: automatically populate the CAML_LD_LIBRARY_PATH env. variable
-Date: Mon, 26 Mar 2018 08:58:37 +0000
-Message-ID: <34981.closed.1522054717@nixpkgs.nixlore.dev>
-In-Reply-To: <34981@nixpkgs.nixlore.dev>
-References: <34981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 0.9.18 -> 1.0
+Date: Mon, 26 Mar 2018 09:39:56 +0000
+Message-ID: <34633.c376106789@nixpkgs.nixlore.dev>
+In-Reply-To: <34633@nixpkgs.nixlore.dev>
+References: <34633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34981
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34633#issuecomment-376106789
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@peterhoeg Thanks!
+I pushed your changes.
