@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librelp: 1.2.14 -> 1.2.15
-Date: Mon, 26 Mar 2018 00:25:38 +0000
-Message-ID: <37823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librelp: 1.2.14 -> 1.2.15
+Date: Mon, 26 Mar 2018 00:25:39 +0000
+Message-ID: <37823.patch.f747740535ab@nixpkgs.nixlore.dev>
+In-Reply-To: <37823@nixpkgs.nixlore.dev>
+References: <37823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37823/commits/f747740535ab7d7f8cbd196e56d8e853b4d4395e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.2.15 with grep in /nix/store/cjbd6mqjf4lgxl73dkvs9xc03yvdcwwv-librelp-1.2.15
 - directory tree listing: https://gist.github.com/bc4e1fc397536ead26ce0d2df2c25296
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37823
-base-commit: 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4
+ pkgs/development/libraries/librelp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librelp/default.nix b/pkgs/development/libraries/librelp/default.nix
+index 5db5d2b59651..55bb22e660b0 100644
+--- a/pkgs/development/libraries/librelp/default.nix
++++ b/pkgs/development/libraries/librelp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, gnutls, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "librelp-1.2.14";
++  name = "librelp-1.2.15";
+ 
+   src = fetchurl {
+     url = "http://download.rsyslog.com/librelp/${name}.tar.gz";
+-    sha256 = "0marms2np729ck0x0hsj1bdmi0ly57pl7pfspwrqld9n8cd29xhi";
++    sha256 = "16d9km99isa4mwk6psf8brny1sfl45dijlkdwzp0yrjnj0nq6cd9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
