@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua51Packages.luaevent: 0.4.3 -> 0.4.4
-Date: Mon, 26 Mar 2018 16:45:06 +0000
-Message-ID: <37498.closed.1522082706@nixpkgs.nixlore.dev>
-In-Reply-To: <37498@nixpkgs.nixlore.dev>
-References: <37498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
+Date: Mon, 26 Mar 2018 18:13:41 +0000
+Message-ID: <37316.c376260937@nixpkgs.nixlore.dev>
+In-Reply-To: <37316@nixpkgs.nixlore.dev>
+References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37498
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-376260937
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have opened a PR but it's not ready yet, and it will take a release at best. I think this should do it before then.
