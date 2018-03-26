@@ -1,17 +1,39 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice constant high cpu usage.
-Date: Mon, 26 Mar 2018 16:32:34 +0000
-Message-ID: <37703.c376228853@nixpkgs.nixlore.dev>
-In-Reply-To: <37703@nixpkgs.nixlore.dev>
-References: <37703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.tarsum: Fix upstream import
+Date: Mon, 26 Mar 2018 16:52:54 +0000
+Message-ID: <37877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-376228853
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37877
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here, the `SAL_USE_VCLPLUGIN=gen` workaround fixes it too.
+###### Motivation for this change
 
-Is there a preferred way to go for fixing this, between fixing `glib` and adding this variable to the environment through a wrapper? Or just waiting for `glib` / `libreoffice` to release a fixed version, as it's not a real blocker?
+Recently, ...
+```
+building '/nix/store/72nalbxv6bwpah2w1v18brm8yfzv9lm0-tarsum.drv'...
+tarsum.go:8:2: code in directory /build/tarsum/src/tarsum expects import "github.com/docker/docker/pkg/tarsum"
+```
+###### Things done
+Add the import paths as specified in the upstream pkg.
+
+A better solution would probably be to split out our "tarsum" entirely and have it properly depend on upstream as a gopkg.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37877
+base-commit: 8fe59b5b297543c1186190bda7ba1b2ac29876a2
