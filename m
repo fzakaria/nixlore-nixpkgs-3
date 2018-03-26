@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-pass: 1.5.3 -> 2.0.1
-Date: Mon, 26 Mar 2018 04:21:46 +0000
-Message-ID: <37839.c376042431@nixpkgs.nixlore.dev>
-In-Reply-To: <37839@nixpkgs.nixlore.dev>
-References: <37839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
+Date: Mon, 26 Mar 2018 04:37:27 +0000
+Message-ID: <37840.c376044117@nixpkgs.nixlore.dev>
+In-Reply-To: <37840@nixpkgs.nixlore.dev>
+References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37839#issuecomment-376042431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#issuecomment-376044117
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37839&attempt_id=b7cdfc92-cfbb-4821-b4f5-fa6162f47b1b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37840&attempt_id=aacebf74-b6c9-44ec-88e8-076ef7342668)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rofi-pass
+Attempted: nettools, unixtools
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+these derivations will be built:
+  /nix/store/zjz0yd4bzn2v25piiawig75wl4wjvf4p-unixtools.drv
+building '/nix/store/zjz0yd4bzn2v25piiawig75wl4wjvf4p-unixtools.drv'...
+created 126 symlinks in user environment
+/nix/store/44h6cshmzlb1mv045zl2n1f2n1wnzla1-net-tools-1.60_p20170221182432
+/nix/store/9bq5jhh4dkqbni06pgn0y7r9zxiiqbwd-unixtools
 ```
