@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.2 -> 1.7.4
-Date: Mon, 26 Mar 2018 02:21:01 +0000
-Message-ID: <37836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocaml_extlib: 1.7.2 -> 1.7.4
+Date: Mon, 26 Mar 2018 02:21:02 +0000
+Message-ID: <37836.patch.caa8fd8486a5@nixpkgs.nixlore.dev>
+In-Reply-To: <37836@nixpkgs.nixlore.dev>
+References: <37836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37836/commits/caa8fd8486a581b31beb6cfb6c65489db48fc80b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.7.4 with grep in /nix/store/dvi3qa5d9bkfr31vdwf1q87bh79jjh0n-ocaml-extlib-1.7.4
 - directory tree listing: https://gist.github.com/7757241c8441089d6d514b9245f26bfd
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37836
-base-commit: fab46dc9de6114e3dc813bb54029998f887246a4
+ pkgs/development/ocaml-modules/extlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
+index 6c2cb894b542..e1c56bf7ebe5 100644
+--- a/pkgs/development/ocaml-modules/extlib/default.nix
++++ b/pkgs/development/ocaml-modules/extlib/default.nix
+@@ -3,11 +3,11 @@
+ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.11";
+ 
+ stdenv.mkDerivation {
+-  name = "ocaml-extlib-1.7.2";
++  name = "ocaml-extlib-1.7.4";
+ 
+   src = fetchurl {
+-    url = http://ygrek.org.ua/p/release/ocaml-extlib/extlib-1.7.2.tar.gz;
+-    sha256 = "0r7mhfgh6n5chj9r12s2x1fxrzvh6nm8h80ykl1mr75j86za41bm";
++    url = http://ygrek.org.ua/p/release/ocaml-extlib/extlib-1.7.4.tar.gz;
++    sha256 = "18jb4rvkk6p3mqnkamwb41x8q49shgn43h020bs4cp4vac7nrhnr";
+   };
+ 
+   buildInputs = [ ocaml findlib cppo ];
