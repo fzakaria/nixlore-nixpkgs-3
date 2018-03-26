@@ -1,62 +1,78 @@
 From: =?utf-8?q?Katona_L=C3=A1szl=C3=B3?= <muoniurn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pymol: 1.8.4 -> 2.1.0
-Date: Mon, 26 Mar 2018 11:10:31 +0000
-Message-ID: <37855.patch.75d8c81868fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jmol: made it runnable
+Date: Mon, 26 Mar 2018 11:10:32 +0000
+Message-ID: <37855.patch.329d1ba69a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <37855@nixpkgs.nixlore.dev>
 References: <37855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37855/commits/75d8c81868fdbffbc27fe0ae94c6870da5f42143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37855/commits/329d1ba69a3b8b16af228bff28066274bc4cf085
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/science/chemistry/pymol/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../science/chemistry/jmol/default.nix        | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
-index 39c027706ee3..e7dd04377be7 100644
---- a/pkgs/applications/science/chemistry/pymol/default.nix
-+++ b/pkgs/applications/science/chemistry/pymol/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, makeDesktopItem
- , python3, python3Packages
--, glew, freeglut, libpng, libxml2, tk, freetype }:
-+, glew, freeglut, libpng, libxml2, tk, freetype, libmsgpack }:
+diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
+index c85e1143d103..4c4278c30faa 100644
+--- a/pkgs/applications/science/chemistry/jmol/default.nix
++++ b/pkgs/applications/science/chemistry/jmol/default.nix
+@@ -1,9 +1,20 @@
+ { stdenv
+ , fetchurl
+ , unzip
++, makeDesktopItem
+ , jre
+ }:
  
- 
- with stdenv.lib;
- 
- let
-   pname = "pymol";
--  ver_maj = "1.8";
--  ver_min = "4";
-+  ver_maj = "2";
-+  ver_min = "1";
-   version = "${ver_maj}.${ver_min}.0";
-   description = "A Python-enhanced molecular graphics tool";
- 
-@@ -16,7 +16,7 @@ let
-     name = "${pname}";
-     exec = "${pname}";
-     desktopName = "PyMol Molecular Graphics System";
--    genericName = "Molecular Modeller";
++let
++  desktopItem = makeDesktopItem {
++    name = "jmol";
++    exec = "jmol";
++    desktopName = "JMol";
 +    genericName = "Molecular Modeler";
-     comment = description;
-     mimeType = "chemical/x-pdb;chemical/x-mdl-molfile;chemical/x-mol2;chemical/seq-aa-fasta;chemical/seq-na-fasta;chemical/x-xyz;chemical/x-mdl-sdf;";
-     categories = "Graphics;Education;Science;Chemistry;";
-@@ -26,10 +26,10 @@ python3Packages.buildPythonApplication {
-   name = "pymol-${version}";
-   src = fetchurl {
-     url = "mirror://sourceforge/project/pymol/pymol/${ver_maj}/pymol-v${version}.tar.bz2";
--    sha256 = "0yfj8g5yic9zz6f0bw2n8h6ifvgsn8qvhq84alixsi28wzppn55n";
-+    sha256 = "1qpacd5w4r9a0nm5iqmkd92ym3ai00dp7v61cwd6jgakk6wfps3s";
++    mimeType = "chemical/x-pdb;chemical/x-mdl-molfile;chemical/x-mol2;chemical/seq-aa-fasta;chemical/seq-na-fasta;chemical/x-xyz;chemical/x-mdl-sdf;";
++    categories = "Graphics;Education;Science;Chemistry;";
++  };
++in
+ stdenv.mkDerivation rec {
+   version = "${baseVersion}.${patchVersion}";
+   baseVersion = "14.29";
+@@ -16,19 +27,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1ndq9am75janshrnk26334z1nmyh3k4bp20napvf2zv0lfp8k3bv";
    };
  
--  buildInputs = [ python3Packages.numpy glew freeglut libpng libxml2 tk freetype ];
-+  buildInputs = [ python3Packages.numpy glew freeglut libpng libxml2 tk freetype libmsgpack ];
-   NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
+-  buildInputs = [
+-    jre
+-  ];
++  patchPhase = ''
++    sed -i -e "4s:.*:command=${jre}/bin/java:" -e "10s:.*:jarpath=$out/share/jmol/Jmol.jar:" -e "11,21d" jmol
++  '';
  
    installPhase = ''
+-    mkdir -p "$out/share/jmol"
+-    mkdir -p "$out/bin"
++    mkdir -p "$out/share/jmol" "$out/bin"
+ 
+     ${unzip}/bin/unzip jsmol.zip -d "$out/share/"
+ 
+-    sed -i -e 's|command=java|command=${jre}/bin/java|' jmol.sh
+     cp *.jar jmol.sh "$out/share/jmol"
+-    ln -s $out/share/jmol/jmol.sh "$out/bin/jmol"
++    cp -r ${desktopItem}/share/applications $out/share
++    cp jmol $out/bin
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -38,7 +48,6 @@ stdenv.mkDerivation rec {
+      homepage = https://sourceforge.net/projects/jmol;
+      license = licenses.lgpl2;
+      platforms = platforms.all;
+-     maintainers = with maintainers; [ timokau ];
++     maintainers = with maintainers; [ timokau mounium ];
+   };
+ }
+-
