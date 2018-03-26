@@ -1,66 +1,105 @@
 From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] clipper: init at 6.4.2
-Date: Mon, 26 Mar 2018 04:20:45 +0000
-Message-ID: <37840.patch.46a90e3273d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] open-orienteering-mapper: init at 0.8.1
+Date: Mon, 26 Mar 2018 04:20:46 +0000
+Message-ID: <37840.patch.1e0a60b73806@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/46a90e3273d6ff03c5b9492b778b2bf75f31abfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/1e0a60b738064b9bad6fc36e4d939fff8eb7033f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/clipper/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/clipper/default.nix
+ .../gis/openorienteering-mapper/default.nix   | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/applications/gis/openorienteering-mapper/default.nix
 
-diff --git a/pkgs/development/libraries/clipper/default.nix b/pkgs/development/libraries/clipper/default.nix
+diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
 new file mode 100644
-index 000000000000..31af37587821
+index 000000000000..6eb7fba646cb
 --- /dev/null
-+++ b/pkgs/development/libraries/clipper/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, cmake, ninja, unzip }:
++++ b/pkgs/applications/gis/openorienteering-mapper/default.nix
+@@ -0,0 +1,66 @@
++{ stdenv, fetchFromGitHub, gdal, cmake, ninja, proj, clipper, zlib, qtbase, qttools
++  , qtlocation, qtsensors, doxygen, cups, makeWrapper
++}:
 +
 +stdenv.mkDerivation rec {
-+  version = "6.4.2";
-+  name = "Clipper-${version}";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/polyclipping/clipper_ver${version}.zip";
-+    sha256 = "09q6jc5k7p9y5d75qr2na5d1gm0wly5cjnffh127r04l47c20hx1";
++  name = "OpenOrienteering-Mapper-${version}";
++  version = "0.8.1";
++
++  buildInputs = [ gdal qtbase qttools qtlocation qtsensors clipper zlib proj doxygen cups];
++
++  nativeBuildInputs = [ cmake makeWrapper ninja ];
++
++  src = fetchFromGitHub {
++    owner = "OpenOrienteering";
++    repo = "mapper";
++    rev = "v${version}";
++    sha256 = "10viw8bddl76mc2gh84jsl7h237yzvh4nim61pbd63vg1hlqisi6";
 +  };
 +
-+  sourceRoot = "cpp";
++  cmakeFlags =
++    [
++    # Required by the build to be specified
++    "-DPROJ4_ROOT=${proj}"
 +
-+  buildInputs = [ ];
++    # Building the manual and bundling licenses fails
++    "-DLICENSING_PROVIDER:BOOL=OFF"
++    "-DMapper_MANUAL_QTHELP:BOOL=OFF"
++    ] ++
++    (stdenv.lib.optionals stdenv.isDarwin
++    [
++    # Usually enabled on Darwin
++    "-DCMAKE_FIND_FRAMEWORK=never"
++    # FindGDAL is broken and always finds /Library/Framework unless this is
++    # specified
++    "-DGDAL_INCLUDE_DIR=${gdal}/include"
++    "-DGDAL_CONFIG=${gdal}/bin/gdal-config"
++    "-DGDAL_LIBRARY=${gdal}/lib/libgdal.dylib"
++    # Don't bundle libraries
++    "-DMapper_PACKAGE_PROJ=0"
++    "-DMapper_PACKAGE_QT=0"
++    "-DMapper_PACKAGE_ASSISTANT=0"
++    "-DMapper_PACKAGE_GDAL=0"
++    ]);
 +
-+  nativeBuildInputs = [ cmake ninja unzip ];
 +
-+  meta = with stdenv.lib; {
-+    longDescription = ''
-+      The Clipper library performs line & polygon clipping - intersection, union, difference & exclusive-or,
-+      and line & polygon offsetting. The library is based on Vatti's clipping algorithm.
++  postInstall =
++    stdenv.lib.optionalString stdenv.isDarwin ''
++    # Fixes "This application failed to start because it could not find or load the Qt
++    # platform plugin "cocoa"."
++    wrapProgram $out/Mapper.app/Contents/MacOS/Mapper \
++      --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms
++    mkdir -p $out/bin
++    ln -s $out/Mapper.app/Contents/MacOS/Mapper $out/bin/mapper
 +    '';
-+    homepage = https://www.angusj.com/delphi/clipper.php;
-+    license = licenses.boost;
-+    maintainers = with maintainers; [ mpickering ];
-+    platforms = with platforms; unix;
++
++  meta = {
++    description = ''
++      OpenOrienteering Mapper is an orienteering mapmaking program
++      and provides a free alternative to the existing proprietary solution.
++    '';
++    homepage = https://www.openorienteering.org/apps/mapper/;
++    license = stdenv.lib.licenses.gpl3;
++    platforms = with stdenv.lib.platforms; darwin;
++    maintainers = with stdenv.lib.maintainers; [mpickering];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f29919ab6ba2..33c492cd94f0 100644
+index 33c492cd94f0..7c5bc5fd2804 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,6 +8524,8 @@ with pkgs;
+@@ -17036,6 +17036,8 @@ with pkgs;
  
-   clearsilver = callPackage ../development/libraries/clearsilver { };
+   openjump = callPackage ../applications/misc/openjump { };
  
-+  clipper = callPackage ../development/libraries/clipper { };
++  openorienteering-mapper = libsForQt5.callPackage ../applications/gis/openorienteering-mapper { };
 +
-   cln = callPackage ../development/libraries/cln { };
+   openscad = callPackage ../applications/graphics/openscad {};
  
-   clucene_core_2 = callPackage ../development/libraries/clucene-core/2.x.nix { };
+   opentimestamps-client = python3Packages.callPackage ../tools/misc/opentimestamps-client {};
