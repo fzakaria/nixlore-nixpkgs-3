@@ -1,105 +1,38 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] open-orienteering-mapper: init at 0.8.1
-Date: Mon, 26 Mar 2018 04:20:46 +0000
-Message-ID: <37840.patch.1e0a60b73806@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] minio: 2018-02-09T22-40-05Z -> 2018-03-19T19-22-06Z
+Date: Mon, 26 Mar 2018 04:20:47 +0000
+Message-ID: <37840.patch.a76a8cc59434@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/1e0a60b738064b9bad6fc36e4d939fff8eb7033f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/a76a8cc59434e8906806330ca0615efa1a385378
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gis/openorienteering-mapper/default.nix   | 66 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/applications/gis/openorienteering-mapper/default.nix
+ pkgs/servers/minio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
-new file mode 100644
-index 000000000000..6eb7fba646cb
---- /dev/null
-+++ b/pkgs/applications/gis/openorienteering-mapper/default.nix
-@@ -0,0 +1,66 @@
-+{ stdenv, fetchFromGitHub, gdal, cmake, ninja, proj, clipper, zlib, qtbase, qttools
-+  , qtlocation, qtsensors, doxygen, cups, makeWrapper
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "OpenOrienteering-Mapper-${version}";
-+  version = "0.8.1";
-+
-+  buildInputs = [ gdal qtbase qttools qtlocation qtsensors clipper zlib proj doxygen cups];
-+
-+  nativeBuildInputs = [ cmake makeWrapper ninja ];
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenOrienteering";
-+    repo = "mapper";
-+    rev = "v${version}";
-+    sha256 = "10viw8bddl76mc2gh84jsl7h237yzvh4nim61pbd63vg1hlqisi6";
-+  };
-+
-+  cmakeFlags =
-+    [
-+    # Required by the build to be specified
-+    "-DPROJ4_ROOT=${proj}"
-+
-+    # Building the manual and bundling licenses fails
-+    "-DLICENSING_PROVIDER:BOOL=OFF"
-+    "-DMapper_MANUAL_QTHELP:BOOL=OFF"
-+    ] ++
-+    (stdenv.lib.optionals stdenv.isDarwin
-+    [
-+    # Usually enabled on Darwin
-+    "-DCMAKE_FIND_FRAMEWORK=never"
-+    # FindGDAL is broken and always finds /Library/Framework unless this is
-+    # specified
-+    "-DGDAL_INCLUDE_DIR=${gdal}/include"
-+    "-DGDAL_CONFIG=${gdal}/bin/gdal-config"
-+    "-DGDAL_LIBRARY=${gdal}/lib/libgdal.dylib"
-+    # Don't bundle libraries
-+    "-DMapper_PACKAGE_PROJ=0"
-+    "-DMapper_PACKAGE_QT=0"
-+    "-DMapper_PACKAGE_ASSISTANT=0"
-+    "-DMapper_PACKAGE_GDAL=0"
-+    ]);
-+
-+
-+  postInstall =
-+    stdenv.lib.optionalString stdenv.isDarwin ''
-+    # Fixes "This application failed to start because it could not find or load the Qt
-+    # platform plugin "cocoa"."
-+    wrapProgram $out/Mapper.app/Contents/MacOS/Mapper \
-+      --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms
-+    mkdir -p $out/bin
-+    ln -s $out/Mapper.app/Contents/MacOS/Mapper $out/bin/mapper
-+    '';
-+
-+  meta = {
-+    description = ''
-+      OpenOrienteering Mapper is an orienteering mapmaking program
-+      and provides a free alternative to the existing proprietary solution.
-+    '';
-+    homepage = https://www.openorienteering.org/apps/mapper/;
-+    license = stdenv.lib.licenses.gpl3;
-+    platforms = with stdenv.lib.platforms; darwin;
-+    maintainers = with stdenv.lib.maintainers; [mpickering];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33c492cd94f0..7c5bc5fd2804 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17036,6 +17036,8 @@ with pkgs;
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index ea77b32a8666..90a959872673 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+   name = "minio-${version}";
  
-   openjump = callPackage ../applications/misc/openjump { };
+-  version = "2018-02-09T22-40-05Z";
++  version = "2018-03-19T19-22-06Z";
  
-+  openorienteering-mapper = libsForQt5.callPackage ../applications/gis/openorienteering-mapper { };
-+
-   openscad = callPackage ../applications/graphics/openscad {};
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "0qxrzmkm5hza5xbx9dkrgadwjg3hykwf79hix3s0laqyksmpj9mk";
++    sha256 = "0cqvam7i8caqlb0jdn89s1k18gfy4yndsszj7d81qg2sns0p5zgm";
+   };
  
-   opentimestamps-client = python3Packages.callPackage ../tools/misc/opentimestamps-client {};
+   goPackagePath = "github.com/minio/minio";
