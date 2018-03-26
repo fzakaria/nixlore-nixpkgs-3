@@ -1,64 +1,68 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.sseclient: init at 0.0.19
-Date: Mon, 26 Mar 2018 07:05:06 +0000
-Message-ID: <37847.patch.05e0dc4c6dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.ha-ffmpeg: init at 1.9
+Date: Mon, 26 Mar 2018 07:05:07 +0000
+Message-ID: <37847.patch.79086fbc1e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <37847@nixpkgs.nixlore.dev>
 References: <37847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/05e0dc4c6dae622adb699cc48152d2835bc3ea8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/79086fbc1e2a63a01749298310c975f047e4544c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91456c67059e7921fb2c255a210fcf0fac50efdb)
+(cherry picked from commit 083ac5add309581dc94b6f96dafc7f113a2909c7)
 ---
- .../python-modules/sseclient/default.nix      | 24 +++++++++++++++++++
+ .../python-modules/ha-ffmpeg/default.nix      | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/sseclient/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ha-ffmpeg/default.nix
 
-diff --git a/pkgs/development/python-modules/sseclient/default.nix b/pkgs/development/python-modules/sseclient/default.nix
+diff --git a/pkgs/development/python-modules/ha-ffmpeg/default.nix b/pkgs/development/python-modules/ha-ffmpeg/default.nix
 new file mode 100644
-index 000000000000..9ac04e18e4f6
+index 000000000000..4259b7ad0537
 --- /dev/null
-+++ b/pkgs/development/python-modules/sseclient/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, requests, six
-+, backports_unittest-mock, pluggy, pytest, pytestrunner }:
++++ b/pkgs/development/python-modules/ha-ffmpeg/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k
++, ffmpeg, async-timeout }:
 +
 +buildPythonPackage rec {
-+  pname = "sseclient";
-+  version = "0.0.19";
++  pname = "ha-ffmpeg";
++  version = "1.9";
++
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "7a2ea3f4c8525ae9a677bc8193df5db88e23bcaafcc34938a1ee665975703a9f";
++    sha256 = "0644j5fqw8p6li6nrnm1rw7nhvsixq1c7gik3f1yx50776yg05i8";
 +  };
 +
-+  propagatedBuildInputs = [ requests six ];
++  buildInputs = [ ffmpeg ];
 +
-+  checkInputs = [ backports_unittest-mock pytest pytestrunner ];
++  propagatedBuildInputs = [ async-timeout ];
++
++  # only manual tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Client library for reading Server Sent Event streams";
-+    homepage = https://github.com/btubbs/sseclient;
-+    license = licenses.mit;
++    homepage = https://github.com/pvizeli/ha-ffmpeg;
++    description = "Library for home-assistant to handle ffmpeg";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 571dc31ca5b5..045b88511b35 100644
+index 045b88511b35..906bd19a25e7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20479,6 +20479,8 @@ EOF
+@@ -257,6 +257,8 @@ in {
+     hdf5 = pkgs.hdf5-mpi;
+   };
  
-   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
- 
-+  sseclient = callPackage ../development/python-modules/sseclient { };
++  ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
 +
-   textacy = callPackage ../development/python-modules/textacy { };
+   habanero = callPackage ../development/python-modules/habanero { };
  
-   pyemd  = callPackage ../development/python-modules/pyemd { };
+   i3ipc = callPackage ../development/python-modules/i3ipc { };
