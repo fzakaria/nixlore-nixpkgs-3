@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openimageio: 1.8.8 -> 1.8.9
-Date: Mon, 26 Mar 2018 02:42:16 +0000
-Message-ID: <37837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openimageio: 1.8.8 -> 1.8.9
+Date: Mon, 26 Mar 2018 02:42:17 +0000
+Message-ID: <37837.patch.adafa7fdb5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <37837@nixpkgs.nixlore.dev>
+References: <37837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37837/commits/adafa7fdb5ce8b53ec61c1ab31df8d83d447c1d8
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,27 @@ These checks were done:
 - ran `/nix/store/2wwk85adfbywas17rirv6qmqwj2imy6i-openimageio-1.8.9-bin/bin/oiiotool --help` and found version 1.8.9
 - found 1.8.9 with grep in /nix/store/2wwk85adfbywas17rirv6qmqwj2imy6i-openimageio-1.8.9-bin
 - directory tree listing: https://gist.github.com/70525af4a49db9639e7267a05d2d934e
-
-cc @cillianderoiste for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37837
-base-commit: 0e4f68a832ed2869343dad50ab849c5270895864
+ pkgs/applications/graphics/openimageio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/openimageio/default.nix b/pkgs/applications/graphics/openimageio/default.nix
+index c33c0b31a959..49835298f132 100644
+--- a/pkgs/applications/graphics/openimageio/default.nix
++++ b/pkgs/applications/graphics/openimageio/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "openimageio-${version}";
+-  version = "1.8.8";
++  version = "1.8.9";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenImageIO";
+     repo = "oiio";
+     rev = "Release-${version}";
+-    sha256 = "1jn4ph7giwxr65xxbm59i03wywnmxkqnpvqp0kcajl4k48vq3wkr";
++    sha256 = "0xyfb41arvi3cc5jvgj2m8skzjrb0xma8sml74svygjgagxfj65h";
+   };
+ 
+   outputs = [ "bin" "out" "dev" "doc" ];
