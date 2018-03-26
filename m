@@ -1,60 +1,64 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.deluge-client: init at 1.2.0
-Date: Mon, 26 Mar 2018 07:05:05 +0000
-Message-ID: <37847.patch.af9b83af22b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pythonPackages.sseclient: init at 0.0.19
+Date: Mon, 26 Mar 2018 07:05:06 +0000
+Message-ID: <37847.patch.05e0dc4c6dae@nixpkgs.nixlore.dev>
 In-Reply-To: <37847@nixpkgs.nixlore.dev>
 References: <37847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/af9b83af22b3714cb15ef30076429b262159a560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37847/commits/05e0dc4c6dae622adb699cc48152d2835bc3ea8e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bb55edb3ade61d1dcc96cf694e5f8a49fb79450)
+(cherry picked from commit 91456c67059e7921fb2c255a210fcf0fac50efdb)
 ---
- .../python-modules/deluge-client/default.nix  | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/deluge-client/default.nix
+ .../python-modules/sseclient/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sseclient/default.nix
 
-diff --git a/pkgs/development/python-modules/deluge-client/default.nix b/pkgs/development/python-modules/deluge-client/default.nix
+diff --git a/pkgs/development/python-modules/sseclient/default.nix b/pkgs/development/python-modules/sseclient/default.nix
 new file mode 100644
-index 000000000000..838cc8463872
+index 000000000000..9ac04e18e4f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/deluge-client/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/sseclient/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, requests, six
++, backports_unittest-mock, pluggy, pytest, pytestrunner }:
 +
 +buildPythonPackage rec {
-+  pname = "deluge-client";
-+  version = "1.2.0";
++  pname = "sseclient";
++  version = "0.0.19";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "048zfidv08sr4hivdd3xxf1pywhqbnszj5qcn51h2f4y1588fhpf";
++    sha256 = "7a2ea3f4c8525ae9a677bc8193df5db88e23bcaafcc34938a1ee665975703a9f";
 +  };
 +
-+  # it will try to connect to a running instance
-+  doCheck = false;
++  propagatedBuildInputs = [ requests six ];
++
++  checkInputs = [ backports_unittest-mock pytest pytestrunner ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Lightweight pure-python rpc client for deluge";
-+    homepage = https://github.com/JohnDoee/deluge-client;
++    description = "Client library for reading Server Sent Event streams";
++    homepage = https://github.com/btubbs/sseclient;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 558609875afa..571dc31ca5b5 100644
+index 571dc31ca5b5..045b88511b35 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -642,6 +642,7 @@ in {
-     gui = false;
-   };
+@@ -20479,6 +20479,8 @@ EOF
  
-+  deluge-client = callPackage ../development/python-modules/deluge-client { };
+   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
  
-   arrow = callPackage ../development/python-modules/arrow { };
++  sseclient = callPackage ../development/python-modules/sseclient { };
++
+   textacy = callPackage ../development/python-modules/textacy { };
  
+   pyemd  = callPackage ../development/python-modules/pyemd { };
