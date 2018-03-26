@@ -1,33 +1,31 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simp_le is broken on nixos-unstable-small
-Date: Mon, 26 Mar 2018 05:38:03 +0000
-Message-ID: <37689.c376051715@nixpkgs.nixlore.dev>
-In-Reply-To: <37689@nixpkgs.nixlore.dev>
-References: <37689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercollider: 3.9.1 -> 3.9.2
+Date: Mon, 26 Mar 2018 05:39:29 +0000
+Message-ID: <37844.c376051932@nixpkgs.nixlore.dev>
+In-Reply-To: <37844@nixpkgs.nixlore.dev>
+References: <37844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37689#issuecomment-376051715
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37844#issuecomment-376051932
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes I tried running that test through ofborg but the initial setup failed
-somehow
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37844&attempt_id=6bfb0ba3-8939-488d-88c2-8661a8dff336)
 
-On Mon, Mar 26, 2018, 1:27 AM aszlig, <notifications@github.com> wrote:
+The following builds were skipped because they don't evaluate on x86_64-darwin: supercollider
 
-> @wmertens <https://github.com/wmertens>: Ah, okay, so this actually is a
-> problem with the test itself, because we don't use an intermediate
-> certificate there, fixing...
->
-> —
-> You are receiving this because you were mentioned.
->
->
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/37689#issuecomment-376012503>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AADWlvLzjaVltPGGLvOAUHKYVMM3mVHeks5tiCfUgaJpZM4S4VVv>
-> .
->
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
