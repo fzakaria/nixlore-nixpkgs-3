@@ -1,38 +1,31 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnulib: symlink include/ to lib/
-Date: Mon, 26 Mar 2018 13:39:21 +0000
-Message-ID: <37865.patch.2355189b15ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnulib: symlink include/ to lib/
+Date: Mon, 26 Mar 2018 13:50:24 +0000
+Message-ID: <37865.c376172578@nixpkgs.nixlore.dev>
 In-Reply-To: <37865@nixpkgs.nixlore.dev>
 References: <37865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37865/commits/2355189b15ae4e1f2805a2a230fc515edc2ac693
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37865#issuecomment-376172578
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so that some programs can find the headers automatically instead of
-adding -I${gnulib}/lib
----
- pkgs/development/tools/gnulib/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37865&attempt_id=03ca7ed9-8c61-48f5-88d0-181d4540e084)
 
-diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
-index 4ca3bf5e0741..eeaec8eb0335 100644
---- a/pkgs/development/tools/gnulib/default.nix
-+++ b/pkgs/development/tools/gnulib/default.nix
-@@ -9,8 +9,12 @@ stdenv.mkDerivation {
-     sha256 = "0sifr3bkmhyr5s6ljgfyr0fw6w49ajf11rlp1r797f3r3r6j9w4k";
-   };
- 
--  installPhase = "mkdir -p $out; mv * $out/";
-   dontFixup = true;
-+  # no "make install", gnulib is a collection of source code
-+  installPhase = ''
-+    mkdir -p $out; mv * $out/
-+    ln -s $out/lib $out/include
-+  '';
- 
-   meta = {
-     homepage = http://www.gnu.org/software/gnulib/;
+Attempted: gnulib
+
+Partial log (click to expand)
+```
+updateAutotoolsGnuConfigScriptsPhase
+Updating Autotools / GNU config script to a newer upstream version: ./build-aux/config.sub
+Updating Autotools / GNU config script to a newer upstream version: ./build-aux/config.guess
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash
+make: Nothing to be done for 'all'.
+installing
+/nix/store/6rfmkma0nw1wxvy7g7f8g8mqqr9ihj4p-gnulib-20180226
+```
