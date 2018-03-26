@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udisks2: 2.1.6 -> 2.1.8, extend workaround to include musl
-Date: Mon, 26 Mar 2018 18:14:16 +0000
-Message-ID: <37810.c376261101@nixpkgs.nixlore.dev>
-In-Reply-To: <37810@nixpkgs.nixlore.dev>
-References: <37810@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://gi?= =?utf-8?q?thub.com/lxc/lxc/issue=E2=80=A6?=
+Date: Mon, 26 Mar 2018 18:17:44 +0000
+Message-ID: <37862.c376262238@nixpkgs.nixlore.dev>
+In-Reply-To: <37862@nixpkgs.nixlore.dev>
+References: <37862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37810#issuecomment-376261101
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862#issuecomment-376262238
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37810&attempt_id=89a14b84-cc6e-4ff7-b379-e46018c34e55)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: udisks, udisks2
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@Mic92 awesome! thanks.
