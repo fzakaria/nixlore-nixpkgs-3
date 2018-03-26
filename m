@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "chisui" <chisui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Explicitly account for current limitations of RISC-V kernels
-Date: Mon, 26 Mar 2018 17:10:41 +0000
-Message-ID: <37803.c376240884@nixpkgs.nixlore.dev>
-In-Reply-To: <37803@nixpkgs.nixlore.dev>
-References: <37803@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc841.singletons doesn't build
+Date: Mon, 26 Mar 2018 17:12:30 +0000
+Message-ID: <37856.c376241483@nixpkgs.nixlore.dev>
+In-Reply-To: <37856@nixpkgs.nixlore.dev>
+References: <37856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37803#issuecomment-376240884
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37856#issuecomment-376241483
+X-GitHub-Login: chisui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Hmm I'm a bit confused, this PR both moves stuff out of lib/systems *and* allows negative reasoning in individual packages... `meta.platforms.{include,exclude}` seems isomorphic to `meta.{platforms,__badPlatforms}`, especially since `include` is the default if none are specified.
+Than version should be changed from 2.3.1 to 2.4.
