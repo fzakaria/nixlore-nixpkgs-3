@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/znapzend: fix when no previous zetup
-Date: Sun, 25 Mar 2018 17:35:57 +0000
-Message-ID: <35073.c375988388@nixpkgs.nixlore.dev>
-In-Reply-To: <35073@nixpkgs.nixlore.dev>
-References: <35073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] libva: make `libva-full` the default
+Date: Mon, 26 Mar 2018 01:19:03 +0000
+Message-ID: <35115.c376020665@nixpkgs.nixlore.dev>
+In-Reply-To: <35115@nixpkgs.nixlore.dev>
+References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35073#issuecomment-375988388
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115#issuecomment-376020665
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Rebased onto current staging. The old branch lives in `pkgs/libva-full-by-default-before-rebase`.
