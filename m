@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbredir: -Wno-error
-Date: Mon, 26 Mar 2018 20:38:11 +0000
-Message-ID: <37891.c376303648@nixpkgs.nixlore.dev>
-In-Reply-To: <37891@nixpkgs.nixlore.dev>
-References: <37891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: fixed GLib-GIO-ERROR
+Date: Mon, 26 Mar 2018 20:38:15 +0000
+Message-ID: <37587.c376303667@nixpkgs.nixlore.dev>
+In-Reply-To: <37587@nixpkgs.nixlore.dev>
+References: <37587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37891#issuecomment-376303648
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37587#issuecomment-376303667
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37891&attempt_id=dea6dc71-a83c-45b7-9d55-e0781d50ccc7)
+@primeos and @not-fl3, sorry for necrobumping but I just want to learn why this approach is better than just adding `wrapGAppsHook` to the `nativeBuildInputs`. That is how I "solved" the problem on my own setup and it feels a bit cleaner because
+ - there is less repetition since we don't end up redefining the same env vars in every individual package,
+ - the wrapper can be improved (or broken :stuck_out_tongue_closed_eyes:) and all packages that utilize it will reflect the change
+ - the wrapper does a bunch of things that are probably good practice in terms of GTK app house-keeping but aren't failing yet because a situation hasn't presented itself to remind us that perhaps the setup is still lacking.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: usbredir
+I could imagine that the approach in the PR is better in that it only provides the minimal change necessary to resolve the reported error whereas the wrapper may end up doing a lot more that isn't directly related to this problem.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Would like your 2cts on this. Just trying to learn what to do the next time I run into a similar issue :wink:
