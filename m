@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] SELinux libs and tools: 2.4 -> 2.7
-Date: Mon, 26 Mar 2018 21:32:17 +0000
-Message-ID: <36978.c376318882@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 21:33:42 +0000
+Message-ID: <36978.c376319267@nixpkgs.nixlore.dev>
 In-Reply-To: <36978@nixpkgs.nixlore.dev>
 References: <36978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-376318882
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-376319267
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji looking at systemd is a good hint. It is possible to enable selinux in systemd without recompiling everything by loading a custom systemd with `systemd.package =` in `configuration.nix`. I will skim over the code to see if I can find something interesting.
+Looking at the systemd expression, we don't disable selinux. But we don't list `libselinux` (that's what I guess it would be) as build input either. So if we're lucky, just adding that may hopefully configure systemd with `+SELINUX`. I'll give that a try when I have time for a lengthy build...
