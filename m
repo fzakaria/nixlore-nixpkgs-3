@@ -1,57 +1,52 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] jsduck: fix build
-Date: Mon, 26 Mar 2018 04:20:21 +0000
-Message-ID: <37840.patch.f59a544bf1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] qscreenshot: fix darwin build
+Date: Mon, 26 Mar 2018 04:20:22 +0000
+Message-ID: <37840.patch.b5b77a688683@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/f59a544bf1db7141c9686bc65edc201582388d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/b5b77a688683441a36edf18df2278fba160e17e0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-json 1.8.3 is broken with ruby 2.4
+/cc ZHF #36454
 ---
- pkgs/development/tools/jsduck/Gemfile.lock | 2 +-
- pkgs/development/tools/jsduck/gemset.nix   | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/qscreenshot/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                    | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/jsduck/Gemfile.lock b/pkgs/development/tools/jsduck/Gemfile.lock
-index d3e1556a7b39..2a95d72c9465 100644
---- a/pkgs/development/tools/jsduck/Gemfile.lock
-+++ b/pkgs/development/tools/jsduck/Gemfile.lock
-@@ -8,7 +8,7 @@ GEM
-       parallel (~> 0.7.1)
-       rdiscount (~> 2.1.6)
-       rkelly-remix (~> 0.0.4)
--    json (1.8.3)
-+    json (1.8.6)
-     parallel (0.7.1)
-     rdiscount (2.1.8)
-     rkelly-remix (0.0.7)
-diff --git a/pkgs/development/tools/jsduck/gemset.nix b/pkgs/development/tools/jsduck/gemset.nix
-index d80bd70dd728..493cc42f4f4e 100644
---- a/pkgs/development/tools/jsduck/gemset.nix
-+++ b/pkgs/development/tools/jsduck/gemset.nix
-@@ -19,10 +19,10 @@
-   json = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1nsby6ry8l9xg3yw4adlhk2pnc7i0h0rznvcss4vk3v74qg0k8lc";
-+      sha256 = "0qmj7fypgb9vag723w1a49qihxrcf5shzars106ynw2zk352gbv5";
-       type = "gem";
-     };
--    version = "1.8.3";
-+    version = "1.8.6";
+diff --git a/pkgs/applications/graphics/qscreenshot/default.nix b/pkgs/applications/graphics/qscreenshot/default.nix
+index c4f4f6472ed6..fafc76a76ffe 100644
+--- a/pkgs/applications/graphics/qscreenshot/default.nix
++++ b/pkgs/applications/graphics/qscreenshot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, dos2unix, which, qt }:
++{ stdenv, fetchurl, dos2unix, which, qt, Carbon }:
+ 
+ stdenv.mkDerivation rec {
+   name = "qscreenshot-1.0";
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1spj5fg2l8p5bk81xsv6hqn1kcrdiy54w19jsfb7g5i94vcb1pcx";
    };
-   parallel = {
-     source = {
-@@ -48,4 +48,4 @@
-     };
-     version = "0.0.7";
+ 
+-  buildInputs = [ dos2unix which qt ];
++  buildInputs = [ dos2unix which qt ]
++    ++ stdenv.lib.optional stdenv.isDarwin Carbon;
+ 
+   # Remove carriage returns that cause /bin/sh to abort
+   preConfigure = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96d3ecee2c78..a515c543a91d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17310,6 +17310,7 @@ with pkgs;
+   qsampler = libsForQt5.callPackage ../applications/audio/qsampler { };
+ 
+   qscreenshot = callPackage ../applications/graphics/qscreenshot {
++    inherit (darwin.apple_sdk.frameworks) Carbon;
+     qt = qt4;
    };
--}
-\ No newline at end of file
-+}
+ 
