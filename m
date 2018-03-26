@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to start kde
-Date: Mon, 26 Mar 2018 06:30:15 +0000
-Message-ID: <37720.c376059901@nixpkgs.nixlore.dev>
-In-Reply-To: <37720@nixpkgs.nixlore.dev>
-References: <37720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20180223 -> 20180323
+Date: Mon, 26 Mar 2018 06:42:11 +0000
+Message-ID: <37833.c376061993@nixpkgs.nixlore.dev>
+In-Reply-To: <37833@nixpkgs.nixlore.dev>
+References: <37833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37720#issuecomment-376059901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37833#issuecomment-376061993
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am by no means an expert on Qt but what @vcunat is saying seems like the most probably cause. The easiest way to try this out is to blow away any Qt application that you have installed in your user environment.
+Updated in e43e8254a14 as the documentation was changed incorrectly by the (semi) auto-upgrade.
