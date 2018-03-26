@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: musl patches
-Date: Mon, 26 Mar 2018 00:13:15 +0000
-Message-ID: <37815.c376015344@nixpkgs.nixlore.dev>
-In-Reply-To: <37815@nixpkgs.nixlore.dev>
-References: <37815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbitcoin-network: 3.4.0 -> 3.5.0
+Date: Mon, 26 Mar 2018 00:14:52 +0000
+Message-ID: <37817.c376015462@nixpkgs.nixlore.dev>
+In-Reply-To: <37817@nixpkgs.nixlore.dev>
+References: <37817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37815#issuecomment-376015344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37817#issuecomment-376015462
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37815&attempt_id=81d6e842-370d-448f-a7db-c8451fc6b70b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37817&attempt_id=1a0846b7-ed5b-44d6-8e7d-ab645ac2f883)
 
-Attempted: qemu
+Attempted: libbitcoin-network
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+ /nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -c -m 644 libbitcoin-network.pc '/nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0/lib/pkgconfig'
+make[1]: Leaving directory '/build/source'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/x788whk68bx14a6m037w7dpk5g3jx6yb-spice-0.13.3
-shrinking /nix/store/x788whk68bx14a6m037w7dpk5g3jx6yb-spice-0.13.3/lib/libspice-server.so.1.12.1
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x788whk68bx14a6m037w7dpk5g3jx6yb-spice-0.13.3/lib
-patching script interpreter paths in /nix/store/x788whk68bx14a6m037w7dpk5g3jx6yb-spice-0.13.3
-checking for references to /build in /nix/store/x788whk68bx14a6m037w7dpk5g3jx6yb-spice-0.13.3...
-cannot build derivation '/nix/store/970q71q3k12789p9kz8a5k7v5m02ln6w-qemu-2.11.1.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/970q71q3k12789p9kz8a5k7v5m02ln6w-qemu-2.11.1.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0
+shrinking /nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0/lib/libbitcoin-network.so.0.0.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0/lib
+patching script interpreter paths in /nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0
+checking for references to /build in /nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0...
+/nix/store/gvr87w1shrva8rd3m1kd2lgzscjyfgfl-libbitcoin-network-3.5.0
 ```
