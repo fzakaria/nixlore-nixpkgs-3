@@ -1,37 +1,46 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pgmanage: fix build
-Date: Mon, 26 Mar 2018 04:20:06 +0000
-Message-ID: <37840.patch.2653355a9ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pgmanage: 10.1.0 -> 10.1.1
+Date: Mon, 26 Mar 2018 04:20:07 +0000
+Message-ID: <37840.patch.65b1c735de26@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/2653355a9ca9a405fd07ae5ced363c97a322b170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/65b1c735de262d7d618a0fa03a12a6f0ef9e8bc3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configure script uses the `command` builtin command which is bash
-specific while having a "#!/bin/sh" head.
-
-This forces the use nix default shell (bash)
-
-(cherry picked from commit 159a021bd83bc3e1bd385fe89522aea877eea29c)
 ---
- pkgs/applications/misc/pgmanage/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/misc/pgmanage/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/pgmanage/default.nix b/pkgs/applications/misc/pgmanage/default.nix
-index e08035aef571..aa6555a89f2b 100644
+index aa6555a89f2b..7da71df7814c 100644
 --- a/pkgs/applications/misc/pgmanage/default.nix
 +++ b/pkgs/applications/misc/pgmanage/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0kzdq3xl6wyclngq307544yk57vpm10wyklkbgzx649z3pls3kyw";
+@@ -2,19 +2,23 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pgmanage-${version}";
+-  version = "10.1.0";
++  version = "10.1.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "pgManage";
+     repo   = "pgManage";
+     rev    = "v${version}";
+-    sha256 = "0kzdq3xl6wyclngq307544yk57vpm10wyklkbgzx649z3pls3kyw";
++    sha256 = "1gv96an1ff9amh16lf71wknshmxl3l4hsl3ga7wb106c10i14zzc";
    };
  
-+  patchPhase = ''
-+    patchShebangs src/configure
+   patchPhase = ''
+     patchShebangs src/configure
+   '';
+ 
++  configurePhase = ''
++    ./configure --prefix $out
 +  '';
 +
    buildInputs = [ postgresql openssl ];
