@@ -1,19 +1,28 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Mon, 26 Mar 2018 00:23:33 +0000
-Message-ID: <37369.c376016049@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krunner-pass: init at version v1.3.0
+Date: Mon, 26 Mar 2018 02:38:54 +0000
+Message-ID: <37494.rc176968961@nixpkgs.nixlore.dev>
+In-Reply-To: <37494.patch.0c95dee8cb44@nixpkgs.nixlore.dev>
+References: <37494@nixpkgs.nixlore.dev> <37494.patch.0c95dee8cb44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-376016049
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37494#discussion_r176968961
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed my fixes to this into #35115.
+> diff --git a/pkgs/tools/security/krunner-pass/default.nix b/pkgs/tools/security/krunner-pass/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "akermu";
+> +    repo = "krunner-pass";
+> +    rev = "v1.3.0";
+> +    sha256 = "032fs2174ls545kjixbhzyd65wgxkw4s5vg8b20irc5c9ak3pxm0";
+> +  };
+> +
+> +  propagatedBuildInputs  = [
 
-Running on top of that branch with mesa (intel), ati_unfree, and nvidia (>= 340, older don't work on my hardware) drivers without problems (GL works, VA works, no errors in any logs). The only nitpick is that I would add "nixos: " prefix to commit messages that touch nixos modules and maybe sort the commits.
-
-LGTM when combined with #35115.
+These build inputs should not need to be propagated.
+Please change `propagatedBuildInputs` to `buildInputs`.
