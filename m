@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virglrenderer: fix missing include
-Date: Mon, 26 Mar 2018 20:55:34 +0000
-Message-ID: <37892.c376308647@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 20:55:44 +0000
+Message-ID: <37892.c376308704@nixpkgs.nixlore.dev>
 In-Reply-To: <37892@nixpkgs.nixlore.dev>
 References: <37892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376308647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376308704
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=8297889d-a667-4815-b13e-f418d0742af5)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=f78e6e7a-4f58-41cd-9e24-e8d33a8e3fdc)
 
 Attempted: qemu_test
 
