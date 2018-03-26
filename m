@@ -1,62 +1,32 @@
-From: "smatting" <smatting@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra service fails to start on nixos-18.03
-Date: Mon, 26 Mar 2018 07:21:49 +0000
-Message-ID: <37848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testssl: 2.9.5-2 -> 2.9.5-3
+Date: Mon, 26 Mar 2018 07:40:34 +0000
+Message-ID: <37849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37848
-X-GitHub-Login: smatting
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37849
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Bugfix release: https://github.com/drwetter/testssl.sh/releases/tag/v2.9.5-3
 
-With this service declartaion in `configuration.nix`
+###### Things done
 
-```
-  services.hydra = {
-    enable = true;
-    port = 3000;
-    hydraURL = "http://*ip-of-server*:3000";
-    notificationSender = "hydra@example.com";
-  };
-```
-
-the `hydra-server.service` fails to start:
-
-```
-  hydra-evaluator.service                                   loaded active running   hydra-evaluator.service
-  hydra-init.service                                        loaded active exited    hydra-init.service
-  hydra-queue-runner.service                                loaded active running   hydra-queue-runner.service
-  hydra-send-stats.service                                  loaded active running   hydra-send-stats.service
-● hydra-server.service                                      loaded failed failed    hydra-server.service
-```
-
-The logs show
-
-```
-Mar 26 09:27:10 nixos systemd[1]: Started hydra-server.service.
-Mar 26 09:27:11 nixos hydra-server[4557]: [warn] Unicode::Encoding plugin is auto-applied, please remove this from your appclass and make sure to define "encoding" config
-Mar 26 09:27:11 nixos hydra-server[4557]: Open of share file /var/lib/hydra/www/session_data failed: Permission denied at /nix/store/7s8hhkdb2spii3ydzlwmmglm8ssakrqw-hydra-perl-deps/lib/perl5/site_perl/5.24.3/x86_64-linux-thread-multi/Cache/FastMmap.pm line 640.
-Mar 26 09:27:11 nixos hydra-server[4557]: Compilation failed in require at /nix/store/7s8hhkdb2spii3ydzlwmmglm8ssakrqw-hydra-perl-deps/lib/perl5/site_perl/5.24.3/Catalyst/ScriptRunner.pm line 50.
-Mar 26 09:27:11 nixos systemd[1]: hydra-server.service: Main process exited, code=exited, status=13/n/a
-Mar 26 09:27:11 nixos systemd[1]: hydra-server.service: Failed with result 'exit-code'.
-```
-
-### Steps to reproduce
-
-`systemctl start hydra-server.service`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.03pre131562.d843d7f21a6 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37848
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37849
+base-commit: df0a6d0853920a83eb7f1c6c55b6e117da284100
