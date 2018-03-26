@@ -1,48 +1,222 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "Joachim Schiele" <js@lastlog.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://github?= =?utf-8?q?.com/lxc/lxc/issue=E2=80=A6?=
-Date: Mon, 26 Mar 2018 12:30:45 +0000
-Message-ID: <37862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: patch to make LXC work, see https://github.com/lxc/lxc/issues/2226
+Date: Mon, 26 Mar 2018 12:30:46 +0000
+Message-ID: <37862.patch.4b28a09a8ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <37862@nixpkgs.nixlore.dev>
+References: <37862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862/commits/4b28a09a8ae2e086b7dce34b7dd6c53bc5d00a34
 X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-when this patch is not present it is not possible to use LXC on nixos properly with 'user namspace'
-
-see also: https://github.com/lxc/lxc/issues/2226
-
-## note on usability
-
-on nixos we can run a modified version of systemd inside the LXC based container and this patch is only required inside the container. this is pretty cool actually!
-
-**but**, and this is a huge but, it would be helpful to not have to recompile the whole container software stack just because of this small patch not being in systemd in general (on the host and on the guest)
-
-## note on security
-
-> @qknight that pull request in particular changes the behaviour of stuff that systemd does, after fork, but before performing execv of the process in question, for the sub-case when unit has User= Group= specified only. Instead of attempting to use a priviledged KEYCTL_CHOWN operation, privilidges are instead dropped down to User=/Group= specified to create process-session keyring, and then priviledges are elevated back to continue the rest of the process setup code. The session keyring that is setup, is continiously "linked" to the currently forked process, and no communication is performed with the pid1. Overall, there is now less code running with elevated priviledges, and less syscalls used. Overall the security attack surface is now smaller.
->
-> I'm about to upload said pull request into ubuntu, and I will be SRUing it. Thus it will be covered by standard Ubuntu & Canonical support and security maintenance offerings.
-
-https://github.com/lxc/lxc/issues/2226#issuecomment-374655548
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/systemd/8447.patch  | 182 +++++++++++++++++++++
+ pkgs/os-specific/linux/systemd/default.nix |   3 +
+ 2 files changed, 185 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/systemd/8447.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37862
-base-commit: 37f50c15da53fbb017a1136049bb11dd8280eed6
+diff --git a/pkgs/os-specific/linux/systemd/8447.patch b/pkgs/os-specific/linux/systemd/8447.patch
+new file mode 100644
+index 000000000000..d3eb7355e4ea
+--- /dev/null
++++ b/pkgs/os-specific/linux/systemd/8447.patch
+@@ -0,0 +1,182 @@
++From 75b7bd724afddaf60693bc45077a6552ddd373b9 Mon Sep 17 00:00:00 2001
++From: Dimitri John Ledkov <xnox@ubuntu.com>
++Date: Tue, 13 Mar 2018 23:03:37 +0000
++Subject: [PATCH] core: use setreuid/setregid trick to create session keyring
++ with right ownership
++
++Re-use the hacks used to link user keyring, when creating the session
++keyring. This way changing ownership of the keyring is not required, and thus
++incovation_id can be correctly created in restricted environments.
++
++Creating invocation_id with root permissions works and linking it into session
++keyring works, as at that point session keyring is possessed.
++
++Simple way to validate this is with following commands:
++
++$ journalctl -f &
++$ sudo systemd-run --uid 1000 /bin/sh -c 'keyctl describe @s; keyctl list @s; keyctl read `keyctl search @s user invocation_id`'
++
++which now works in LXD containers as well as on the host.
++
++Fixes: https://github.com/systemd/systemd/issues/7655
++---
++ src/core/execute.c | 117 +++++++++++++++++++++++++++--------------------------
++ 1 file changed, 59 insertions(+), 58 deletions(-)
++
++diff --git a/src/core/execute.c b/src/core/execute.c
++index 56e0eec2050..664a3b96f7c 100644
++--- a/src/core/execute.c
+++++ b/src/core/execute.c
++@@ -2434,7 +2434,9 @@ static int setup_keyring(
++                 uid_t uid, gid_t gid) {
++ 
++         key_serial_t keyring;
++-        int r;
+++        int r = 0;
+++        uid_t saved_uid;
+++        gid_t saved_gid;
++ 
++         assert(u);
++         assert(context);
++@@ -2453,6 +2455,26 @@ static int setup_keyring(
++         if (context->keyring_mode == EXEC_KEYRING_INHERIT)
++                 return 0;
++ 
+++        /* Acquiring a reference to the user keyring is nasty. We briefly change identity in order to get things set up
+++         * properly by the kernel. If we don't do that then we can't create it atomically, and that sucks for parallel
+++         * execution. This mimics what pam_keyinit does, too. Setting up session keyring, to be owned by the right user
+++         * & group is just as nasty as acquiring a reference to the user keyring. */
+++
+++        saved_uid = getuid();
+++        saved_gid = getgid();
+++
+++        if (gid_is_valid(gid) && gid != saved_gid) {
+++                if (setregid(gid, -1) < 0)
+++                        return log_unit_error_errno(u, errno, "Failed to change GID for user keyring: %m");
+++        }
+++
+++        if (uid_is_valid(uid) && uid != saved_uid) {
+++                if (setreuid(uid, -1) < 0) {
+++                        r = log_unit_error_errno(u, errno, "Failed to change UID for user keyring: %m");
+++                        goto out;
+++                }
+++        }
+++
++         keyring = keyctl(KEYCTL_JOIN_SESSION_KEYRING, 0, 0, 0, 0);
++         if (keyring == -1) {
++                 if (errno == ENOSYS)
++@@ -2462,12 +2484,36 @@ static int setup_keyring(
++                 else if (errno == EDQUOT)
++                         log_unit_debug_errno(u, errno, "Out of kernel keyrings to allocate, ignoring.");
++                 else
++-                        return log_unit_error_errno(u, errno, "Setting up kernel keyring failed: %m");
+++                        r = log_unit_error_errno(u, errno, "Setting up kernel keyring failed: %m");
++ 
++-                return 0;
+++                goto out;
++         }
++ 
++-        /* Populate they keyring with the invocation ID by default. */
+++        /* When requested link the user keyring into the session keyring. */
+++        if (context->keyring_mode == EXEC_KEYRING_SHARED) {
+++
+++                if (keyctl(KEYCTL_LINK,
+++                           KEY_SPEC_USER_KEYRING,
+++                           KEY_SPEC_SESSION_KEYRING, 0, 0) < 0) {
+++                        r = log_unit_error_errno(u, errno, "Failed to link user keyring into session keyring: %m");
+++                        goto out;
+++                }
+++        }
+++
+++        /* Restore uid/gid back */
+++        if (uid_is_valid(uid) && uid != saved_uid) {
+++                if (setreuid(saved_uid, -1) < 0) {
+++                        r = log_unit_error_errno(u, errno, "Failed to change UID back for user keyring: %m");
+++                        goto out;
+++                }
+++        }
+++
+++        if (gid_is_valid(gid) && gid != saved_gid) {
+++                if (setregid(saved_gid, -1) < 0)
+++                        return log_unit_error_errno(u, errno, "Failed to change GID back for user keyring: %m");
+++        }
+++
+++        /* Populate they keyring with the invocation ID by default, as original saved_uid. */
++         if (!sd_id128_is_null(u->invocation_id)) {
++                 key_serial_t key;
++ 
++@@ -2478,65 +2524,20 @@ static int setup_keyring(
++                         if (keyctl(KEYCTL_SETPERM, key,
++                                    KEY_POS_VIEW|KEY_POS_READ|KEY_POS_SEARCH|
++                                    KEY_USR_VIEW|KEY_USR_READ|KEY_USR_SEARCH, 0, 0) < 0)
++-                                return log_unit_error_errno(u, errno, "Failed to restrict invocation ID permission: %m");
+++                                r = log_unit_error_errno(u, errno, "Failed to restrict invocation ID permission: %m");
++                 }
++         }
++ 
++-        /* And now, make the keyring owned by the service's user */
++-        if (uid_is_valid(uid) || gid_is_valid(gid))
++-                if (keyctl(KEYCTL_CHOWN, keyring, uid, gid, 0) < 0)
++-                        return log_unit_error_errno(u, errno, "Failed to change ownership of session keyring: %m");
++-
++-        /* When requested link the user keyring into the session keyring. */
++-        if (context->keyring_mode == EXEC_KEYRING_SHARED) {
++-                uid_t saved_uid;
++-                gid_t saved_gid;
+++out:
+++        /* Revert back uid & gid for the the last time, and exit */
+++        /* no extra logging, as only the first already reported error matters */
+++        if (getuid() != saved_uid)
+++                (void) setreuid(saved_uid, -1);
++ 
++-                /* Acquiring a reference to the user keyring is nasty. We briefly change identity in order to get things
++-                 * set up properly by the kernel. If we don't do that then we can't create it atomically, and that
++-                 * sucks for parallel execution. This mimics what pam_keyinit does, too.*/
+++        if (getgid() != saved_gid)
+++                (void) setregid(saved_gid, -1);
++ 
++-                saved_uid = getuid();
++-                saved_gid = getgid();
++-
++-                if (gid_is_valid(gid) && gid != saved_gid) {
++-                        if (setregid(gid, -1) < 0)
++-                                return log_unit_error_errno(u, errno, "Failed to change GID for user keyring: %m");
++-                }
++-
++-                if (uid_is_valid(uid) && uid != saved_uid) {
++-                        if (setreuid(uid, -1) < 0) {
++-                                (void) setregid(saved_gid, -1);
++-                                return log_unit_error_errno(u, errno, "Failed to change UID for user keyring: %m");
++-                        }
++-                }
++-
++-                if (keyctl(KEYCTL_LINK,
++-                           KEY_SPEC_USER_KEYRING,
++-                           KEY_SPEC_SESSION_KEYRING, 0, 0) < 0) {
++-
++-                        r = -errno;
++-
++-                        (void) setreuid(saved_uid, -1);
++-                        (void) setregid(saved_gid, -1);
++-
++-                        return log_unit_error_errno(u, r, "Failed to link user keyring into session keyring: %m");
++-                }
++-
++-                if (uid_is_valid(uid) && uid != saved_uid) {
++-                        if (setreuid(saved_uid, -1) < 0) {
++-                                (void) setregid(saved_gid, -1);
++-                                return log_unit_error_errno(u, errno, "Failed to change UID back for user keyring: %m");
++-                        }
++-                }
++-
++-                if (gid_is_valid(gid) && gid != saved_gid) {
++-                        if (setregid(saved_gid, -1) < 0)
++-                                return log_unit_error_errno(u, errno, "Failed to change GID back for user keyring: %m");
++-                }
++-        }
++-
++-        return 0;
+++        return r;
++ }
++ 
++ static void append_socket_pair(int *array, unsigned *n, const int pair[2]) {
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a792283e70e1..c1cfbf5e6f37 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -47,6 +47,9 @@ in stdenv.mkDerivation rec {
+     ];
+ 
+   #dontAddPrefix = true;
++  patches = [
++    ./8447.patch # https://github.com/systemd/systemd/pull/8447
++  ];
+ 
+   mesonFlags = [
+     "-Dloadkeys-path=${kbd}/bin/loadkeys"
