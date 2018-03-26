@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virglrenderer: fix missing include
-Date: Mon, 26 Mar 2018 20:54:51 +0000
-Message-ID: <37892.c376308413@nixpkgs.nixlore.dev>
+Date: Mon, 26 Mar 2018 20:55:03 +0000
+Message-ID: <37892.c376308490@nixpkgs.nixlore.dev>
 In-Reply-To: <37892@nixpkgs.nixlore.dev>
 References: <37892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376308413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37892#issuecomment-376308490
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=1a27bfc3-99cc-4eef-b450-3ca8d7456473)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37892&attempt_id=fd0a347b-cd91-4093-ab8b-d70ea9c33cb9)
 
-Attempted: virglrenderer, qemu_test
+Attempted: qemu_test
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: virglrenderer
 
 Partial log (click to expand)
 ```
-                  ^~~~~~~~~~~~~~~~
-cc1: all warnings being treated as errors
-make[2]: *** [Makefile:455: libusbredirhost_la-usbredirhost.lo] Error 1
-make[2]: Leaving directory '/build/usbredir-0.7.1/usbredirhost'
-make[1]: *** [Makefile:405: all-recursive] Error 1
-make[1]: Leaving directory '/build/usbredir-0.7.1'
-make: *** [Makefile:337: all] Error 2
-builder for '/nix/store/i961ay8v9p8zvspfif1wrn57rkj81gp5-usbredir-0.7.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/g02fcf0d7ni3nvyb41qaic99i65w44fg-qemu-host-cpu-only-for-vm-tests-2.11.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/g02fcf0d7ni3nvyb41qaic99i65w44fg-qemu-host-cpu-only-for-vm-tests-2.11.1.drv' failed
+install -d -m 0755 "/nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1/bin"
+install -c -m 0755 qemu-system-x86_64  "/nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1/bin"
+strip "/nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1/bin/qemu-system-x86_64"
+glibPreFixupPhase
+post-installation fixup
+gzipping man pages under /nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1/share/man/
+strip is /nix/store/5fc1zygrlgfdzkfk1hajdw81czs5v9y9-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1/bin
+patching script interpreter paths in /nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1
+/nix/store/yzcb1i679bzf8azjis7qbzh1a0r30gkr-qemu-host-cpu-only-for-vm-tests-2.11.1
 ```
