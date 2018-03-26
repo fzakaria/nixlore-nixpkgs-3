@@ -1,36 +1,33 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebengine: correct how NIX_BUILD_CORES is propagated to the gn ninja
-Date: Mon, 26 Mar 2018 20:17:27 +0000
-Message-ID: <37889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebengine: correct how NIX_BUILD_CORES is propagated to the gn driven ninja.
+Date: Mon, 26 Mar 2018 20:17:28 +0000
+Message-ID: <37889.patch.807a30862344@nixpkgs.nixlore.dev>
+In-Reply-To: <37889@nixpkgs.nixlore.dev>
+References: <37889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37889/commits/807a308623441b6b765728d22751356d6e274a17
 X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-* without this change the `ninja` builder driven by `gn` will use as many workers as the system has cores. Which may be greater than nix `build-cores`.
-
-###### Things done
-
-1. Verified load without patch exceeded expected by `NIX_BUILD_CORES`. Did not observe process count exceed expected.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37889
-base-commit: 2456060458befca5f16b2a1dfd1efe895b83e004
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index df9995bc3b9f..7e91cff065dd 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -63,8 +63,9 @@ qtModule {
+         src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
+     '';
+ 
++
+   preConfigure = ''
+-    export MAKEFLAGS=-j$NIX_BUILD_CORES
++    export NINJAFLAGS=-j$NIX_BUILD_CORES
+ 
+     if [ -d "$PWD/tools/qmake" ]; then
+         QMAKEPATH="$PWD/tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
