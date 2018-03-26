@@ -1,31 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usbredir: -Wno-error
-Date: Mon, 26 Mar 2018 20:22:59 +0000
-Message-ID: <37891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbredir: -Wno-error
+Date: Mon, 26 Mar 2018 20:23:00 +0000
+Message-ID: <37891.patch.23ace0562866@nixpkgs.nixlore.dev>
+In-Reply-To: <37891@nixpkgs.nixlore.dev>
+References: <37891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37891/commits/23ace056286697a343082b8ee683bbacba78e155
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already adding two `-Wno-error` workarounds,
-instead of adding another to accomodate use of `sys/cdefs.h` w/musl
-simplify and don't disable warnings-are-errors altogether.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/usbredir/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37891
-base-commit: 73320be341cbea5f061035dd1a876bddad02df8f
+diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
+index 507c494ea27d..515c3b2ca3b9 100644
+--- a/pkgs/development/libraries/usbredir/default.nix
++++ b/pkgs/development/libraries/usbredir/default.nix
+@@ -9,9 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1wsnmk4wjpdhbn1zaxg6bmyxspcki2zgy0am9lk037rnl4krwzj0";
+   };
+ 
+-  # Works around bunch of "format '%lu' expects argument of type 'long unsigned int', but argument 4 has type 'uint64_t {aka long long unsigned int}'" warnings
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optional (!stdenv.is64bit) "-Wno-error=format"
+-    ++ [ "-Wno-error=format-truncation" ]; # newly detected with gcc-7
++  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libusb ];
