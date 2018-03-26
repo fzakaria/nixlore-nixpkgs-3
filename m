@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlwatch: 2.8 -> 2.9
-Date: Mon, 26 Mar 2018 06:07:28 +0000
-Message-ID: <37846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlwatch: 2.8 -> 2.9
+Date: Mon, 26 Mar 2018 06:07:29 +0000
+Message-ID: <37846.patch.2096c4a565c8@nixpkgs.nixlore.dev>
+In-Reply-To: <37846@nixpkgs.nixlore.dev>
+References: <37846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37846/commits/2096c4a565c8736bd053fa2c0a587842dbc6383f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,27 @@ These checks were done:
 - ran `/nix/store/sna8dwm4s4n0yjf90y2gv582lw960a81-urlwatch-2.9/bin/urlwatch --version` and found version 2.9
 - found 2.9 with grep in /nix/store/sna8dwm4s4n0yjf90y2gv582lw960a81-urlwatch-2.9
 - directory tree listing: https://gist.github.com/6bc3cfdadc3e257d0540fdedaf7574e7
-
-cc @4z3 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37846
-base-commit: 46e7e5c898fd34b9dc51b789f3d18c3539a71a9c
+ pkgs/tools/networking/urlwatch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
+index 0c37043de9bb..3e77117e55f0 100644
+--- a/pkgs/tools/networking/urlwatch/default.nix
++++ b/pkgs/tools/networking/urlwatch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urlwatch-${version}";
+-  version = "2.8";
++  version = "2.9";
+ 
+   src = fetchFromGitHub {
+     owner  = "thp";
+     repo   = "urlwatch";
+     rev    = version;
+-    sha256 = "1nja7n6pc45azd3l1xyvav89855lvcgwabrvf34rps81dbl8cnl4";
++    sha256 = "0biy02vyhdwghy9qjmjwlfd8hzaz9gfsssd53ng6zpww4wkkiydz";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
