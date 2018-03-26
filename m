@@ -1,71 +1,65 @@
-From: "xeji" <xeji@cat3.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] snabb: 2016.04 -> 2018.01.2
-Date: Mon, 26 Mar 2018 04:20:10 +0000
-Message-ID: <37840.patch.788ed0e61801@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] erlang R18-20: updates
+Date: Mon, 26 Mar 2018 04:20:11 +0000
+Message-ID: <37840.patch.f967d2340334@nixpkgs.nixlore.dev>
 In-Reply-To: <37840@nixpkgs.nixlore.dev>
 References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/788ed0e618018955f50f61dcdc87774bf86a353d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840/commits/f967d2340334416fce239af5f3d0aae1a94c6f1c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/snabb/default.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/interpreters/erlang/R18.nix | 4 ++--
+ pkgs/development/interpreters/erlang/R19.nix | 4 ++--
+ pkgs/development/interpreters/erlang/R20.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/snabb/default.nix b/pkgs/tools/networking/snabb/default.nix
-index 46580c0b802c..cdf14f5af33f 100644
---- a/pkgs/tools/networking/snabb/default.nix
-+++ b/pkgs/tools/networking/snabb/default.nix
-@@ -1,14 +1,18 @@
--{ stdenv, lib, fetchFromGitHub, bash, makeWrapper, git, mysql, diffutils, which, coreutils, procps, nettools }:
-+{ stdenv, fetchFromGitHub, bash, makeWrapper, git, mysql, diffutils, which, coreutils, procps, nettools
-+,supportOpenstack ? true
-+}:
-+
-+with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "snabb-${version}";
--  version = "2016.04";
-+  version = "2018.01.2";
- 
-   src = fetchFromGitHub {
-     owner = "snabbco";
-     repo = "snabb";
-     rev = "v${version}";
--    sha256 = "1b5g477zy6cr5d9171xf8zrhhq6wxshg4cn78i5bki572q86kwlx";
-+    sha256 = "0n6bjf5g4imy0aql8fa55c0db3w8h944ia1dk10167x5pqvkgdgm";
+diff --git a/pkgs/development/interpreters/erlang/R18.nix b/pkgs/development/interpreters/erlang/R18.nix
+index 967940ca184f..ee524feb4c6c 100644
+--- a/pkgs/development/interpreters/erlang/R18.nix
++++ b/pkgs/development/interpreters/erlang/R18.nix
+@@ -12,8 +12,8 @@ let
    };
  
-   buildInputs = [ makeWrapper ];
-@@ -20,10 +24,14 @@ stdenv.mkDerivation rec {
-     for f in $(find src/program/snabbnfv/ -type f); do
-       substituteInPlace $f --replace "/bin/bash" "${bash}/bin/bash"
-     done
--
-+  '' + optionalString supportOpenstack ''
-     # We need a way to pass $PATH to the scripts
--    sed -i '2iexport PATH=${stdenv.lib.makeBinPath [ git mysql.client which procps coreutils ]}' src/program/snabbnfv/neutron_sync_master/neutron_sync_master.sh.inc
--    sed -i '2iexport PATH=${stdenv.lib.makeBinPath [ git coreutils diffutils nettools ]}' src/program/snabbnfv/neutron_sync_agent/neutron_sync_agent.sh.inc
-+    sed -i '2iexport PATH=${git}/bin:${mysql}/bin:${which}/bin:${procps}/bin:${coreutils}/bin' src/program/snabbnfv/neutron_sync_master/neutron_sync_master.sh.inc
-+    sed -i '2iexport PATH=${git}/bin:${coreutils}/bin:${diffutils}/bin:${nettools}/bin' src/program/snabbnfv/neutron_sync_agent/neutron_sync_agent.sh.inc
-+  '';
-+
-+  preBuild = ''
-+    make clean
-   '';
+ in mkDerivation rec {
+-  version = "18.3.4.7";
+-  sha256 = "1l66vzbb1vidrmf6gr84l34kgrpb9k7z2170bac4c6aviah9r02l";
++  version = "18.3.4.8";
++  sha256 = "16c0h25hh5yvkv436ks5jbd7qmxzb6ndvk64mr404347a20iib0g";
  
-   installPhase = ''
-@@ -35,7 +43,7 @@ stdenv.mkDerivation rec {
-   # "Fatal error: can't create obj/arch/sse2_c.o: No such file or directory".
-   enableParallelBuilding = false;
+   patches = [
+     rmAndPwdPatch
+diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+index aa8c941eb93b..d0ba1912e9a4 100644
+--- a/pkgs/development/interpreters/erlang/R19.nix
++++ b/pkgs/development/interpreters/erlang/R19.nix
+@@ -1,8 +1,8 @@
+ { mkDerivation, fetchurl, fetchpatch }:
  
--  meta = with stdenv.lib; {
-+  meta =  {
-     homepage = https://github.com/SnabbCo/snabbswitch;
-     description = "Simple and fast packet networking toolkit";
-     longDescription = ''
+ mkDerivation rec {
+-  version = "19.3.6.4";
+-  sha256 = "1w0h3wj2h58m3jrfgw56xab2352na3i9ccrbpfs4420dn7igf071";
++  version = "19.3.6.6";
++  sha256 = "05l81gig0hmr951pjvwknc9x2qvpm95ph9z072hn4jqg13rzbgvg";
+ 
+   patches = [
+     # macOS 10.13 crypto fix from OTP-20.1.2
+diff --git a/pkgs/development/interpreters/erlang/R20.nix b/pkgs/development/interpreters/erlang/R20.nix
+index 8e955349f2d7..7757039a4a15 100644
+--- a/pkgs/development/interpreters/erlang/R20.nix
++++ b/pkgs/development/interpreters/erlang/R20.nix
+@@ -1,8 +1,8 @@
+ { mkDerivation, fetchurl }:
+ 
+ mkDerivation rec {
+-  version = "20.2.2";
+-  sha256 = "1cns1qcmmr00nyvcvcj4p4n2gvliyjynlwfqc7qzpkjjnkb7fzl6";
++  version = "20.3.1";
++  sha256 = "13qh3an98qm477zr1dvcklbhar001cikp177295llcqpchamgzx3";
+ 
+   prePatch = ''
+     substituteInPlace configure.in --replace '`sw_vers -productVersion`' '10.10'
