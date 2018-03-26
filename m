@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmtp: 1.1.14 -> 1.1.15
-Date: Mon, 26 Mar 2018 00:10:35 +0000
-Message-ID: <37822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmtp: 1.1.14 -> 1.1.15
+Date: Mon, 26 Mar 2018 00:10:36 +0000
+Message-ID: <37822.patch.373cc61045ce@nixpkgs.nixlore.dev>
+In-Reply-To: <37822@nixpkgs.nixlore.dev>
+References: <37822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37822/commits/373cc61045cec5cdf62929bd0a04442321f3a459
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -141,7 +143,25 @@ These checks were done:
 - ran `/nix/store/l43arqcf2m9269ccgw98yv4gw2khik5x-libmtp-1.1.15-bin/bin/mtp-hotplug help` got 0 exit code
 - found 1.1.15 with grep in /nix/store/l43arqcf2m9269ccgw98yv4gw2khik5x-libmtp-1.1.15-bin
 - directory tree listing: https://gist.github.com/9d2ecb7c47b08cae415b4f3d91f3cb82
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37822
-base-commit: 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4
+ pkgs/development/libraries/libmtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
+index dca80bbbe881..88ef55715a7c 100644
+--- a/pkgs/development/libraries/libmtp/default.nix
++++ b/pkgs/development/libraries/libmtp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libusb1 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmtp-1.1.14";
++  name = "libmtp-1.1.15";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libmtp/${name}.tar.gz";
+-    sha256 = "1s0jyhypxmj0j8s003ba1n74x63h1rw8am9q4z2ip3xyjvid65rq";
++    sha256 = "089h79nkz7wcr3lbqi7025l8p75hbp0aigxk3wdk2zkm8q5r0h6h";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
