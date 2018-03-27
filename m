@@ -1,33 +1,60 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flow: 0.66.0 -> 0.68.0
-Date: Tue, 27 Mar 2018 20:43:23 +0000
-Message-ID: <37936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.lwt_ppx: init at 3.3.0
+Date: Tue, 27 Mar 2018 20:43:24 +0000
+Message-ID: <37936.patch.be48c2effc05@nixpkgs.nixlore.dev>
+In-Reply-To: <37936@nixpkgs.nixlore.dev>
+References: <37936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37936/commits/be48c2effc058bb9319d2c920204548439117646
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #37729: updating `flow` needs new package `lwt_ppx`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/lwt/ppx.nix | 19 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix          |  4 ++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lwt/ppx.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37936
-base-commit: cfd79b4d8a525fe875d77bc7dfd2267000a634b0
+diff --git a/pkgs/development/ocaml-modules/lwt/ppx.nix b/pkgs/development/ocaml-modules/lwt/ppx.nix
+new file mode 100644
+index 000000000000..3cf08d06f1eb
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/lwt/ppx.nix
+@@ -0,0 +1,19 @@
++{ stdenv, jbuilder, ocaml, findlib, lwt, ppx_tools_versioned }:
++
++stdenv.mkDerivation {
++  name = "ocaml${ocaml.version}-lwt_ppx-${lwt.version}";
++
++  inherit (lwt) src;
++
++  buildInputs = [ jbuilder ocaml findlib ppx_tools_versioned ];
++
++  propagatedBuildInputs = [ lwt ];
++
++  buildPhase = "jbuilder build -p lwt_ppx";
++  installPhase = "${jbuilder.installPhase} lwt_ppx.install";
++
++  meta = {
++    description = "Ppx syntax extension for Lwt";
++    inherit (lwt.meta) license platforms homepage maintainers;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5c2ec39ade7a..7ac8508d889b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -374,6 +374,10 @@ let
+ 
+     ocaml_lwt = if lib.versionOlder "4.02" ocaml.version then lwt3 else lwt2;
+ 
++    lwt_ppx = callPackage ../development/ocaml-modules/lwt/ppx.nix {
++      lwt = lwt3;
++    };
++
+     lwt_react = callPackage ../development/ocaml-modules/lwt_react {
+       lwt = lwt3;
+     };
