@@ -1,31 +1,44 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.3.3 -> 1.3.4
-Date: Tue, 27 Mar 2018 09:57:06 +0000
-Message-ID: <37906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.3.3 -> 1.3.4
+Date: Tue, 27 Mar 2018 09:57:07 +0000
+Message-ID: <37906.patch.6558ec1dd5d7@nixpkgs.nixlore.dev>
+In-Reply-To: <37906@nixpkgs.nixlore.dev>
+References: <37906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37906/commits/6558ec1dd5d7dcdd105c8ca4a2b7a79dfafdd63a
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-https://github.com/facebook/zstd/releases/tag/v1.3.4
-De facto closes #22218
+ pkgs/tools/compression/zstd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37906
-base-commit: 1a44de831a339771be5a8f804a5cea3a2b2b88d9
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 6617a4346e5e..8fa2d181de5e 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zstd-${version}";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "15h9i9ygry0znlmvll5r21lzwgyqzynaw9q2wbj4bcn7zjy4c1pn";
++    sha256 = "090ba7dnv5z2v4vlb8b275b0n7cqsdzjqvr3b6a0w65z13mgy2nw";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+       speed is preserved and remain roughly the same at all settings, a
+       property shared by most LZ compression algorithms, such as zlib.
+     '';
+-    homepage = http://www.zstd.net/;
++    homepage = https://facebook.github.io/zstd/;
+     # The licence of the CLI programme is GPLv2+, that of the library BSD-2.
+     license = with licenses; [ gpl2Plus bsd2 ];
+ 
