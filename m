@@ -1,22 +1,31 @@
-From: "vitiral" <vitiral@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustCrate should support nix-shell features
-Date: Tue, 27 Mar 2018 21:39:04 +0000
-Message-ID: <37945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: mythtv: 0.27.4 -> 29.1
+Date: Tue, 27 Mar 2018 21:40:54 +0000
+Message-ID: <37940.c376685090@nixpkgs.nixlore.dev>
+In-Reply-To: <37940@nixpkgs.nixlore.dev>
+References: <37940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37945
-X-GitHub-Login: vitiral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37940#issuecomment-376685090
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The following features are currently absent from `buildRustCrate` which would be excellent for `nix-shell`:
-- Shell-only dependencies, i.e.being able to use `cargo` from within the shell without adding build dependencies
-- Setting of environment variables
-- Setting build phases, especially running tests
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37940&attempt_id=a2554f8f-e8c3-4f1c-8e98-637d9f74028f)
 
-This issue was brought up [in this thread](https://github.com/NixOS/nixpkgs/pull/35587#discussion_r177555615)
+The following builds were skipped because they don't evaluate on x86_64-darwin: mythtv
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37945
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
