@@ -1,53 +1,99 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] gimpPlugins.lqrPlugin: use liblqr1 from pkgs
-Date: Tue, 27 Mar 2018 14:34:39 +0000
-Message-ID: <37915.patch.882682827a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ufraw: build gimp plugin
+Date: Tue, 27 Mar 2018 14:34:40 +0000
+Message-ID: <37915.patch.63a234c4a720@nixpkgs.nixlore.dev>
 In-Reply-To: <37915@nixpkgs.nixlore.dev>
 References: <37915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915/commits/882682827a0c23537951d3ad0241df11b3dbb36e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915/commits/63a234c4a720f3457801043276e1884e451d3b85
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../graphics/gimp/plugins/default.nix         | 27 +------------------
+ pkgs/applications/graphics/ufraw/default.nix  | 24 ++++++++++++++---
+ 2 files changed, 21 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index a19a5487b425..444fb37ae338 100644
+index 444fb37ae338..86e3c4e20c54 100644
 --- a/pkgs/applications/graphics/gimp/plugins/default.nix
 +++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -35,15 +35,6 @@ let
-     installPhase = "installScripts ${src}";
+@@ -179,32 +179,7 @@ rec {
+       installPhase = "installPlugins gmic_gimp";
    };
  
-- libLQR = pluginDerivation {
--    name = "liblqr-1-0.4.1";
--    # required by lqrPlugin, you don't havet to install this lib explicitely
--    src = fetchurl {
--      url = http://registry.gimp.org/files/liblqr-1-0.4.1.tar.bz2;
--      sha256 = "02g90wag7xi5rjlmwq8h0qs666b1i2sa90s4303hmym40il33nlz";
--    };
--  };
+-  # this is more than a gimp plugin !
+-  # either load the raw image with gimp (and the import dialog will popup)
+-  # or use the binary
+-  ufraw = pluginDerivation rec {
+-    name = "ufraw-0.19.2";
+-    buildInputs = with pkgs; [ gtkimageview lcms ];
+-      # --enable-mime - install mime files, see README for more information
+-      # --enable-extras - build extra (dcraw, nikon-curve) executables
+-      # --enable-dst-correction - enable DST correction for file timestamps.
+-      # --enable-contrast - enable the contrast setting option.
+-      # --enable-interp-none: enable 'None' interpolation (mostly for debugging).
+-      # --with-lensfun: use the lensfun library - experimental feature, read this before using it.
+-      # --with-prefix=PREFIX - use also PREFIX as an input prefix for the build
+-      # --with-dosprefix=PREFIX - PREFIX in the the prefix in dos format (needed only for ms-window
+-    configureFlags = "--enable-extras --enable-dst-correction --enable-contrast";
 -
- in
- rec {
-   gap = pluginDerivation {
-@@ -166,12 +157,12 @@ rec {
-        Layer/Liquid Rescale
-     */
-     name = "lqr-plugin-0.6.1";
--    buildInputs = with pkgs; [ libLQR ];
-+    buildInputs = with pkgs; [ liblqr1 ];
-     src = fetchurl {
-       url = http://registry.gimp.org/files/gimp-lqr-plugin-0.6.1.tar.bz2;
-       sha256 = "00hklkpcimcbpjly4rjhfipaw096cpy768g9wixglwrsyqhil7l9";
-     };
--    #postInstall = ''mkdir -p $out/nix-support; echo "${libLQR}" > "$out/nix-support/propagated-user-env-packages"'';
-+    #postInstall = ''mkdir -p $out/nix-support; echo "${liblqr1}" > "$out/nix-support/propagated-user-env-packages"'';
-     installPhase = "installPlugins src/gimp-lqr-plugin";
+-    src = fetchurl {
+-      url = "mirror://sourceforge/ufraw/${name}.tar.gz";
+-      sha256 = "1lxba7pb3vcsq94dwapg9bk9mb3ww6r3pvvcyb0ah5gh2sgzxgkk";
+-    };
+-    installPhase = "
+-      installPlugins ufraw-gimp
+-      mkdir -p $out/bin
+-      cp ufraw $out/bin
+-    ";
+-  };
++  ufraw = pkgs.ufraw.gimpPlugin;
+ 
+   gimplensfun = pluginDerivation rec {
+     version = "0.2.4";
+diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
+index fc8e7a62c2ba..cb1c37aefebf 100644
+--- a/pkgs/applications/graphics/ufraw/default.nix
++++ b/pkgs/applications/graphics/ufraw/default.nix
+@@ -1,6 +1,9 @@
+ { fetchurl, stdenv, pkgconfig, gtk2, gettext, bzip2, zlib
++, withGimpPlugin ? true, gimp ? null
+ , libjpeg, libtiff, cfitsio, exiv2, lcms2, gtkimageview, lensfun }:
+ 
++assert withGimpPlugin -> gimp != null;
++
+ stdenv.mkDerivation rec {
+   name = "ufraw-0.22";
+ 
+@@ -10,10 +13,23 @@ stdenv.mkDerivation rec {
+     sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
    };
  
+-  buildInputs =
+-    [ pkgconfig gtk2 gtkimageview gettext bzip2 zlib
+-      libjpeg libtiff cfitsio exiv2 lcms2 lensfun
+-    ];
++  outputs = [ "out" ] ++ stdenv.lib.optional withGimpPlugin "gimpPlugin";
++
++  nativeBuildInputs = [ pkgconfig gettext ];
++  buildInputs = [
++    gtk2 gtkimageview bzip2 zlib
++    libjpeg libtiff cfitsio exiv2 lcms2 lensfun
++  ] ++ stdenv.lib.optional withGimpPlugin gimp;
++
++  configureFlags = [
++    "--enable-extras"
++    "--enable-dst-correction"
++    "--enable-contrast"
++  ] ++ stdenv.lib.optional withGimpPlugin "--with-gimp";
++
++  postInstall = stdenv.lib.optionalString withGimpPlugin ''
++    moveToOutput "lib/gimp" "$gimpPlugin"
++  '';
+ 
+   meta = {
+     homepage = http://ufraw.sourceforge.net/;
