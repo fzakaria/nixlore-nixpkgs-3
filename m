@@ -1,17 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
-Date: Tue, 27 Mar 2018 21:54:05 +0000
-Message-ID: <37840.r107482161@nixpkgs.nixlore.dev>
-In-Reply-To: <37840@nixpkgs.nixlore.dev>
-References: <37840@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate should support nix-shell features
+Date: Tue, 27 Mar 2018 21:57:29 +0000
+Message-ID: <37945.c376689342@nixpkgs.nixlore.dev>
+In-Reply-To: <37945@nixpkgs.nixlore.dev>
+References: <37945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#pullrequestreview-107482161
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37945#issuecomment-376689342
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Quote from @P-E-Meunier 
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+> Ok, I didn't remember this was an issue, so PLEASE add it to the current documentation: a derivation has phases, documented in https://nixos.org/nixpkgs/manual/#sec-stdenv-phases.
+> 
+> Nix-build sets up the environment by downloading all the buildInputs/propagatedBuildInputs, and then runs all the phases, while nix-shell only sets up the environment.
