@@ -1,23 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: include numpy in python environment
-Date: Tue, 27 Mar 2018 21:10:31 +0000
-Message-ID: <37595.rc177573680@nixpkgs.nixlore.dev>
-In-Reply-To: <37595.rc177572873@nixpkgs.nixlore.dev>
-References: <37595@nixpkgs.nixlore.dev> <37595.rc177572873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: godot: 2.1.4 -> 3.0 + godot_headers
+Date: Tue, 27 Mar 2018 21:12:13 +0000
+Message-ID: <37937.c376677040@nixpkgs.nixlore.dev>
+In-Reply-To: <37937@nixpkgs.nixlore.dev>
+References: <37937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37595#discussion_r177573680
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37937#issuecomment-376677040
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-> @@ -1,6 +1,6 @@
->  {
-> -stdenv, fetchFromGitHub, cmake
-> -,qtbase, qttools, python, libGLU_combined
-> +stdenv, fetchFromGitHub, cmake, makeWrapper
-> +,qtbase, qttools, python, pythonPackages, libGLU_combined
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37937&attempt_id=81792bb0-36e4-48b0-be1c-52c0d2111e4c)
 
-Actually, you should probably keep `python` and drop `pythonPackages`. You can use `python.pkgs` instead.
+The following builds were skipped because they don't evaluate on x86_64-darwin: godot
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
