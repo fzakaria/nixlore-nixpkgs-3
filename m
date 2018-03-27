@@ -1,22 +1,32 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "csawyerYumaed" <csawyerYumaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Move to libglvnd for OpenGL
-Date: Tue, 27 Mar 2018 20:16:11 +0000
-Message-ID: <37369.c376660226@nixpkgs.nixlore.dev>
-In-Reply-To: <37369@nixpkgs.nixlore.dev>
-References: <37369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tkinter: fix darwin build
+Date: Tue, 27 Mar 2018 20:54:26 +0000
+Message-ID: <37141.c376671979@nixpkgs.nixlore.dev>
+In-Reply-To: <37141@nixpkgs.nixlore.dev>
+References: <37141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-376660226
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37141#issuecomment-376671979
+X-GitHub-Login: csawyerYumaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Testing and review much appreciated! I've rebased pushed our combined PRs to staging.
-> I've also moved `libva-full` to `aliases.nix` and updated `libva1` to use the same `{,-minimal}` convention.
+For nix morons like me, that get here and don't have tkinter and use nix-darwin:
 
-Awesome! Many thanks.
+environment.systemPackages =
+[
+pkgs.python36Full
+pkgs.python36Packages.tkinter
+]
 
-> @oxij To answer an old comment which I forgot to address earlier -- I didn't document `mesa_noglu` vs `libGL` because there's not much change in usage actually -- `mesa_noglu` is only needed when there're specific Mesa libraries you want to use (`libwayland-egl` etc.).
+worked for me:
 
-I'm not sure that's entirely correct, because you can, in principle, try to `-lGL` with `libGL` stubs and fail while not requiring any particular `libGL`.
+```bash
+$ /run/current-system/sw/bin/python3
+Python 3.6.4 (default, Mar 21 2018, 14:15:32)
+[GCC 4.2.1 Compatible Clang 5.0.1 (tags/RELEASE_501/final)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import tkinter
+>>>
+```
