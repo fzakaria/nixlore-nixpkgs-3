@@ -1,37 +1,47 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [17.09] openssl{,1_1_0} update (1.0.2o, 1.1.0h)
-Date: Tue, 27 Mar 2018 22:05:23 +0000
-Message-ID: <37947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl_1_1_0: 1.1.0g -> 1.1.0h (fixes CVE-2018-0739, CVE-2017-3738)
+Date: Tue, 27 Mar 2018 22:05:24 +0000
+Message-ID: <37947.patch.33aedcee2170@nixpkgs.nixlore.dev>
+In-Reply-To: <37947@nixpkgs.nixlore.dev>
+References: <37947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37947/commits/33aedcee217007e15704bcd2edb3feda1694792f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Also fixes CVE-2018-0733 but we do not support HP-UX to my knowledge :-)
 
-Updating openssl to the latest (known secure) version.
+Announcement at [1].
 
-See https://www.openssl.org/news/secadv/20180327.txt.
+[1] https://www.openssl.org/news/secadv/20180327.txt
 
-This is a backport of #37931.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 72110322c089fc850347f86d7a45053e6b2de7b2)
 ---
+ pkgs/development/libraries/openssl/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37947
-base-commit: 7495912425346c54b5ce2db2ab0f88955660408d
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 94c49af8c4f1..f81a54462d61 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -113,15 +113,8 @@ in {
+   };
+ 
+   openssl_1_1_0 = common {
+-    version = "1.1.0g";
+-    sha256 = "1bvka2wf33w2vxv7yw578nnjqyhz2b3chvfb0l4k2ffscw950kfy";
+-    patches = [
+-      (fetchpatch {
+-        name = "CVE-2017-3738.patch";
+-        url = "https://github.com/openssl/openssl/commit/563066.patch";
+-        sha256 = "0ni9fwpxf8raw8b58pfa15akbqmxx4q64v0ldsm4b9dqhbxf8mkz";
+-      })
+-    ];
++    version = "1.1.0h";
++    sha256 = "05x509lccqjscgyi935z809pwfm708islypwhmjnb6cyvrn64daq";
+   };
+ 
+ }
