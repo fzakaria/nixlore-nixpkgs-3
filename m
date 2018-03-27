@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: mythtv: 0.27.4 -> 29.1
-Date: Tue, 27 Mar 2018 21:40:54 +0000
-Message-ID: <37940.c376685090@nixpkgs.nixlore.dev>
-In-Reply-To: <37940@nixpkgs.nixlore.dev>
-References: <37940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
+Date: Tue, 27 Mar 2018 21:41:36 +0000
+Message-ID: <37840.rc177581451@nixpkgs.nixlore.dev>
+In-Reply-To: <37840.rc177269151@nixpkgs.nixlore.dev>
+References: <37840@nixpkgs.nixlore.dev> <37840.rc177269151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37940#issuecomment-376685090
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#discussion_r177581451
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37940&attempt_id=a2554f8f-e8c3-4f1c-8e98-637d9f74028f)
+> diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +        mkdir -p $out/bin
+> +
+> +        if ! [ -x "${providers.${hostPlatform.parsed.kernel.name}}/bin/${cmd}" ]; then
+> +          echo "Cannot find command ${cmd}"
+> +          exit 1
+> +        fi
+> +
+> +        ln -s ${providers.${hostPlatform.parsed.kernel.name}}/bin/${cmd} $out/bin/${cmd}
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mythtv
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+"throw" is allowed to be a little more descriptive which in this case seems good. I think in the end meta.platforms calls throw if system doesn't match.
