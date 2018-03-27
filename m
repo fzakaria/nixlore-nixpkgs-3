@@ -1,38 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl: 1.0.2n -> 1.0.2o (fixes CVE-2017-3738, CVE-2018-0739)
-Date: Tue, 27 Mar 2018 22:06:05 +0000
-Message-ID: <37948.patch.877cde227288@nixpkgs.nixlore.dev>
-In-Reply-To: <37948@nixpkgs.nixlore.dev>
-References: <37948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: opal: build with gcc6
+Date: Tue, 27 Mar 2018 22:07:28 +0000
+Message-ID: <37942.c376691787@nixpkgs.nixlore.dev>
+In-Reply-To: <37942@nixpkgs.nixlore.dev>
+References: <37942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37948/commits/877cde22728857060a35498028bbccb893b59bf4
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37942#issuecomment-376691787
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement can be found at [1].
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37942&attempt_id=38bbce78-f8c7-4946-9467-cd9003f658c8)
 
-[1] https://www.openssl.org/news/secadv/20180327.txt
+Attempted: opal
 
-(cherry picked from commit 4bf9b4a328e2f8e34be4da1732206a85a2900855)
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 4b1379b20d17..5a9052222cb8 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -113,8 +113,8 @@ let
- in {
- 
-   openssl_1_0_2 = common {
--    version = "1.0.2n";
--    sha256 = "1zm82pyq5a9jm10q6iv7d3dih3xwjds4x30fqph3k317byvsn2rp";
-+    version = "1.0.2o";
-+    sha256 = "0kcy13l701054nhpbd901mz32v1kn4g311z0nifd83xs2jbmqgzc";
-   };
- 
-   openssl_1_1_0 = common {
+Partial log (click to expand)
+```
+shrinking /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib/opal-3.10.10/codecs/audio/speex_ptplugin.so
+shrinking /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib/opal-3.10.10/codecs/audio/iLBC_ptplugin.so
+shrinking /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib/opal-3.10.10/codecs/audio/gsmamrcodec_ptplugin.so
+shrinking /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib/opal-3.10.10/codecs/audio/gsm0610_ptplugin.so
+shrinking /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib/libopal.so.3.10.10
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10/lib
+patching script interpreter paths in /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10
+checking for references to /build in /nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10...
+/nix/store/p0nq24pydvh5ys2arn9g0mzphv7j5gzk-opal-3.10.10
+```
