@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "maximedenes" <maximedenes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpid-cpp: fix build
-Date: Tue, 27 Mar 2018 11:46:20 +0000
-Message-ID: <37717.c376495366@nixpkgs.nixlore.dev>
-In-Reply-To: <37717@nixpkgs.nixlore.dev>
-References: <37717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psc-package: 0.2.5 -> 0.3.2-pre
+Date: Tue, 27 Mar 2018 11:46:42 +0000
+Message-ID: <37911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37717#issuecomment-376495366
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37911
+X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37717&attempt_id=b32632f9-2370-40e0-95ae-f116a3f2c0a3)
+###### Motivation for this change
 
-Attempted: qpid-cpp
+Package update.
 
-Partial log (click to expand)
-```
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/lib64  /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/libexec  /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/bin  /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/sbin
-patching script interpreter paths in /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0
-/nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/etc/rc.d/init.d/qpidd: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/etc/rc.d/init.d/qpidd-primary: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0...
-moving /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/sbin/* to /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/bin
-moving /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/lib64/* to /nix/store/z4y9m583vqx97lkrzndszs1sb7v6nk2s-qpid-cpp-1.37.0/lib
-building '/nix/store/c3j6yllwmsbj1xssvfvvfd881z4siclf-qpid-cpp-1.37.0-env.drv'...
-created 56 symlinks in user environment
-```
+Note: the previous version was not building due to outdated upstream
+dependencies.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37911
+base-commit: 182dd9894614fa89b812519e9f4387d281a148e0
