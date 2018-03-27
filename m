@@ -1,33 +1,30 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hplip: Adds missing depdency `sip`
-Date: Tue, 27 Mar 2018 10:30:34 +0000
-Message-ID: <37907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hplip: Adds missing depdency `sip`
+Date: Tue, 27 Mar 2018 10:30:35 +0000
+Message-ID: <37907.patch.771c868a90f4@nixpkgs.nixlore.dev>
+In-Reply-To: <37907@nixpkgs.nixlore.dev>
+References: <37907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37907/commits/771c868a90f4b411a379bd20593dd7b994a5afab
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/37857
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/drivers/hplip/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37907
-base-commit: 9a4871ad826f767992823c6ac385e96d12fb7af0
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index ed29ee1575cc..b18ae7762df2 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -70,6 +70,7 @@ pythonPackages.buildPythonApplication {
+     pygobject2
+     reportlab
+     usbutils
++    sip
+   ] ++ stdenv.lib.optionals withQt5 [
+     pyqt5
+   ];
