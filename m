@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] SELinux libs and tools: 2.4 -> 2.7
-Date: Tue, 27 Mar 2018 17:07:23 +0000
-Message-ID: <36978.c376601638@nixpkgs.nixlore.dev>
-In-Reply-To: <36978@nixpkgs.nixlore.dev>
-References: <36978@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.XMLParser fails to cross-compile
+Date: Tue, 27 Mar 2018 20:01:42 +0000
+Message-ID: <36675.c376655782@nixpkgs.nixlore.dev>
+In-Reply-To: <36675@nixpkgs.nixlore.dev>
+References: <36675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-376601638
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36675#issuecomment-376655782
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 a selinux module would be nice, let's keep that in mind. Probably quite a bit of work since we need some sort of policy builder/patcher tool to create policies that fit a nixos system.
+@shlevy fixed this in (IIRC) cb88f21b16f8ecc690e1d2539fc6f55bf9987c6c.
