@@ -1,31 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] zathura_wrapper: fix module paths
-Date: Tue, 27 Mar 2018 20:01:25 +0000
-Message-ID: <37932.patch.454ef678727b@nixpkgs.nixlore.dev>
-In-Reply-To: <37932@nixpkgs.nixlore.dev>
-References: <37932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parted: add missing fnctl include, fix w/musl
+Date: Tue, 27 Mar 2018 20:06:08 +0000
+Message-ID: <37933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37932/commits/454ef678727bae0f18fb7614bcc52c5eb0fe42dd
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37933
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Disable tests on musl, maybe fix or refine this in the future.
 
-diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
-index 2fd7d58e63ed..64f617782f2d 100644
---- a/pkgs/applications/misc/zathura/wrapper.nix
-+++ b/pkgs/applications/misc/zathura/wrapper.nix
-@@ -1,7 +1,7 @@
- { symlinkJoin, lib, makeWrapper, zathura_core, plugins ? [] }:
- 
- let
--  pluginsPath = lib.makeLibraryPath plugins;
-+  pluginsPath = lib.makeSearchPath "lib/zathura" plugins;
- 
- in symlinkJoin {
-   name = "zathura-with-plugins-${zathura_core.version}";
+Depends on being able to build sytemd w/musl in order to build/test,
+but fixing this is part of upstreaming fixes that make it possible
+to test systemd-musl via NixOS tests.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37933
+base-commit: 1c110d52851c248f5fa5ee178ba8183bb59a7089
