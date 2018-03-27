@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice constant high cpu usage.
-Date: Tue, 27 Mar 2018 17:23:39 +0000
-Message-ID: <37703.c376606781@nixpkgs.nixlore.dev>
-In-Reply-To: <37703@nixpkgs.nixlore.dev>
-References: <37703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpid-cpp: fix build
+Date: Tue, 27 Mar 2018 17:23:52 +0000
+Message-ID: <37717.c376606849@nixpkgs.nixlore.dev>
+In-Reply-To: <37717@nixpkgs.nixlore.dev>
+References: <37717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-376606781
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37717#issuecomment-376606849
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just pushed a wrapper into `master`. Any testers? (No LibreOffice rebuild needed, the wrapper is a separate derivation)
+`aarch64-linux` fails because of boost failure
