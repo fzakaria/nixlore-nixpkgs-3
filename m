@@ -1,15 +1,27 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bump flow 0.66.0->0.68.0
-Date: Tue, 27 Mar 2018 11:40:58 +0000
-Message-ID: <37729.c376493978@nixpkgs.nixlore.dev>
-In-Reply-To: <37729@nixpkgs.nixlore.dev>
-References: <37729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing_bcachefs: 4.15.2018.02.09 -> 4.15.2018.03.22
+Date: Tue, 27 Mar 2018 11:42:40 +0000
+Message-ID: <37905.rc177394188@nixpkgs.nixlore.dev>
+In-Reply-To: <37905.patch.1b8d2a311904@nixpkgs.nixlore.dev>
+References: <37905@nixpkgs.nixlore.dev> <37905.patch.1b8d2a311904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37729#issuecomment-376493978
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37905#discussion_r177394188
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good work! My first reaction was also upgrading `lwt` but I tried too hard to keep the existing structure. I agree with waiting until merge.
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch b/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/Makefile
+> ++++ b/Makefile
+> +@@ -47,7 +47,7 @@ ifeq ($(PREFIX),/usr)
+> + 	INITRAMFS_DIR=$(PREFIX)/share/initramfs-tools
+> + else
+> + 	ROOT_SBINDIR=$(PREFIX)/sbin
+> +-	INITRAMFS_DIR=/etc/initramfs-tools
+> ++	INITRAMFS_DIR=$(PREFIX)/etc/initramfs-tools
+
+What is this for? Is this configuration really meant to be read-only?
