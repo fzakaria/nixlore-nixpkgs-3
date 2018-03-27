@@ -1,53 +1,48 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/7]_zathura=5Fpdf=5Fmupdf:_0.3.2_=E2=86=92_0.3.3?=
-Date: Tue, 27 Mar 2018 20:01:22 +0000
-Message-ID: <37932.patch.3a8cabfe0b7f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/7]_zathura=5Fdjvu:_0.2.7_=E2=86=92_0.2.8?=
+Date: Tue, 27 Mar 2018 20:01:23 +0000
+Message-ID: <37932.patch.33662598b543@nixpkgs.nixlore.dev>
 In-Reply-To: <37932@nixpkgs.nixlore.dev>
 References: <37932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37932/commits/3a8cabfe0b7f6f2269b5e6cc9f1cec4b5b262663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37932/commits/33662598b5438f0e8dd37a955e82d3ecf66d811c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/zathura/pdf-mupdf/default.nix        | 23 +++++++------------
- 1 file changed, 8 insertions(+), 15 deletions(-)
+ .../misc/zathura/djvu/default.nix             | 23 ++++++-------------
+ .../misc/zathura/djvu/gtkflags.patch          | 23 -------------------
+ 2 files changed, 7 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/misc/zathura/djvu/gtkflags.patch
 
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-index 1ca7644f60f8..86fe453465a5 100644
---- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-@@ -1,35 +1,28 @@
--{ stdenv, lib, fetchurl, pkgconfig, zathura_core, gtk,
-+{ stdenv, lib, meson, ninja, fetchurl, pkgconfig, zathura_core, cairo,
- gtk-mac-integration, girara, mupdf, openssl , libjpeg, jbig2dec,
- openjpeg, fetchpatch }:
+diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
+index d280a10f6180..58985dced425 100644
+--- a/pkgs/applications/misc/zathura/djvu/default.nix
++++ b/pkgs/applications/misc/zathura/djvu/default.nix
+@@ -1,29 +1,20 @@
+-{ stdenv, fetchurl, pkgconfig, gtk, zathura_core, girara, djvulibre, gettext }:
++{ stdenv, fetchurl, meson, ninja, pkgconfig, gtk, zathura_core, girara, djvulibre, gettext }:
  
  stdenv.mkDerivation rec {
--  version = "0.3.2";
-+  version = "0.3.3";
-   name = "zathura-pdf-mupdf-${version}";
+-  name = "zathura-djvu-0.2.7";
++  name = "zathura-djvu-0.2.8";
  
    src = fetchurl {
--    url = "https://pwmt.org/projects/zathura-pdf-mupdf/download/${name}.tar.gz";
--    sha256 = "0xkajc3is7ncmb2fmymbzfgrran2bz12i7zsm1vvxhxds728h7ck";
-+    url = "https://pwmt.org/projects/zathura-pdf-mupdf/download/${name}.tar.xz";
-+    sha256 = "1zbdqimav4wfgimpy3nfzl10qj7vyv23rdy2z5z7z93jwbp2rc2j";
+-    url = "http://pwmt.org/projects/zathura/plugins/download/${name}.tar.gz";
+-    sha256 = "1sbfdsyp50qc85xc4458sn4w1rv1qbygdwmcr5kjlfpsmdq98vhd";
++    url = "https://pwmt.org/projects/zathura/plugins/download/${name}.tar.xz";
++    sha256 = "0axkv1crdxn0z44whaqp2ibkdqcykhjnxk7qzms0dp1b67an9rnh";
    };
  
 -  nativeBuildInputs = [ pkgconfig ];
 +  nativeBuildInputs = [ meson ninja pkgconfig ];
+   buildInputs = [ djvulibre gettext zathura_core gtk girara ];
  
-   buildInputs = [
--    zathura_core gtk girara openssl mupdf libjpeg jbig2dec openjpeg
-+    zathura_core girara mupdf cairo
-   ] ++ stdenv.lib.optional stdenv.isDarwin [
-     gtk-mac-integration
-   ];
- 
+-  patches = [ ./gtkflags.patch ];
+-
 -  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
 -    string1='-shared ''${LDFLAGS} -o $@ ''$(OBJECTS) ''${LIBS}'
 -    string2='-Wl,-dylib_install_name,''${PLUGIN}.dylib -Wl,-bundle_loader,${zathura_core}/bin/.zathura-wrapped -bundle ''${LDFLAGS} -o $@ ''${OBJECTS} ''${LIBS}'
@@ -56,11 +51,40 @@ index 1ca7644f60f8..86fe453465a5 100644
 -  '';
 -
 -  makeFlags = [ "PREFIX=$(out)" "PLUGINDIR=$(out)/lib" ];
-+  PKG_CONFIG_ZATHURA_PLUGINDIR= "lib/zathura";
++  PKG_CONFIG_ZATHURA_PLUGINDIR = "lib/zathura";
  
-   meta = with lib; {
+   meta = with stdenv.lib; {
 -    homepage = http://pwmt.org/projects/zathura/;
-+    homepage = https://pwmt.org/projects/zathura-pdf-mupdf/;
-     description = "A zathura PDF plugin (mupdf)";
++    homepage = https://pwmt.org/projects/zathura-djvu/;
+     description = "A zathura DJVU plugin";
      longDescription = ''
-       The zathura-pdf-mupdf plugin adds PDF support to zathura by
+       The zathura-djvu plugin adds DjVu support to zathura by using the
+diff --git a/pkgs/applications/misc/zathura/djvu/gtkflags.patch b/pkgs/applications/misc/zathura/djvu/gtkflags.patch
+deleted file mode 100644
+index 6e8819e60823..000000000000
+--- a/pkgs/applications/misc/zathura/djvu/gtkflags.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+---- zathura-djvu-0.2.7.orig/config.mk	2017-12-21 14:20:24.000000000 +0100
+-+++ zathura-djvu-0.2.7/config.mk	2017-12-31 00:41:02.580154770 +0100
+-@@ -16,6 +16,9 @@
+- DESKTOPPREFIX ?= ${PREFIX}/share/applications
+- 
+- # libs
+-+GTK_INC ?= $(shell pkg-config --cflags gtk+-2.0)
+-+GTK_LIB ?= $(shell pkg-config --libs gtk+-2.0)
+-+
+- CAIRO_INC ?= $(shell pkg-config --cflags cairo)
+- CAIRO_LIB ?= $(shell pkg-config --libs cairo)
+- 
+-@@ -34,8 +37,8 @@
+- PLUGINDIR = ${LIBDIR}/zathura
+- endif
+- 
+--INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${CAIRO_INC} ${ZATHURA_INC}
+--LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB} ${CAIRO_LIB}
+-+INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${CAIRO_INC} ${ZATHURA_INC} ${GTK_INC}
+-+LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB} ${CAIRO_LIB} ${GTK_LIB}
+- 
+- # pre-processor flags
+- CPPFLAGS += -D_FILE_OFFSET_BITS=64
