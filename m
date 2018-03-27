@@ -1,33 +1,29 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: non-existent dir inserted in PATH from /etc/profile
-Date: Tue, 27 Mar 2018 11:52:48 +0000
-Message-ID: <37912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing_bcachefs: 4.15.2018.02.09 -> 4.15.2018.03.22
+Date: Tue, 27 Mar 2018 12:05:23 +0000
+Message-ID: <37905.rc177399162@nixpkgs.nixlore.dev>
+In-Reply-To: <37905.rc177394188@nixpkgs.nixlore.dev>
+References: <37905@nixpkgs.nixlore.dev> <37905.rc177394188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37912
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37905#discussion_r177399162
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-On my system, /etc/profile contains this line:
-```
-export PATH="/etc/profiles/per-user/$USER/bin:$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
-```
-but /etc/profiles does not exist on my system. I'd guess it's the same with other people?
-### Steps to reproduce
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch b/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/Makefile
+> ++++ b/Makefile
+> +@@ -47,7 +47,7 @@ ifeq ($(PREFIX),/usr)
+> + 	INITRAMFS_DIR=$(PREFIX)/share/initramfs-tools
+> + else
+> + 	ROOT_SBINDIR=$(PREFIX)/sbin
+> +-	INITRAMFS_DIR=/etc/initramfs-tools
+> ++	INITRAMFS_DIR=$(PREFIX)/etc/initramfs-tools
 
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.03pre131587.b6ddb9913f2 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(mcd): `""`
- - channels(root): `"nixos-18.03pre131587.b6ddb9913f2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37912
+It wouldn't finish the `make install` command without it.
+The path there is absolute, and assumed a normal linux installation, not something like NixOS.
+Recently upstream added some initramfs stuff, so that's what that's about.
