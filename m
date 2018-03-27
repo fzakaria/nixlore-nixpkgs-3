@@ -1,15 +1,15 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus no longer works in firefox or chromium with gnome 3.28
-Date: Tue, 27 Mar 2018 22:08:46 +0000
-Message-ID: <37853.c376692124@nixpkgs.nixlore.dev>
-In-Reply-To: <37853@nixpkgs.nixlore.dev>
-References: <37853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
+Date: Tue, 27 Mar 2018 22:08:47 +0000
+Message-ID: <37840.c376692126@nixpkgs.nixlore.dev>
+In-Reply-To: <37840@nixpkgs.nixlore.dev>
+References: <37840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37853#issuecomment-376692124
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#issuecomment-376692126
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have firefox and chromium installed in your user environment (nix-env)? If so, try updating with nix-env -u. I've had this same problem (with ibus-anthy) after rebuilding my system recently, until I updated my user environment as well.
+I really like the idea of making the commands explicit instead of using package collections like utillinux that don't work across multiple platforms. I'm not entirely sure if it's a good idea to expose the fallback collections top-level since not everything is in there but it's probably fine is most cases.
