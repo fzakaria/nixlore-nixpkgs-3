@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paraview: include numpy in python environment
-Date: Tue, 27 Mar 2018 21:07:23 +0000
-Message-ID: <37595.rc177572873@nixpkgs.nixlore.dev>
-In-Reply-To: <37595.patch.dff672ec7c30@nixpkgs.nixlore.dev>
-References: <37595@nixpkgs.nixlore.dev> <37595.patch.dff672ec7c30@nixpkgs.nixlore.dev>
+Date: Tue, 27 Mar 2018 21:10:31 +0000
+Message-ID: <37595.rc177573680@nixpkgs.nixlore.dev>
+In-Reply-To: <37595.rc177572873@nixpkgs.nixlore.dev>
+References: <37595@nixpkgs.nixlore.dev> <37595.rc177572873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37595#discussion_r177572873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37595#discussion_r177573680
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv, fetchFromGitHub, cmake, makeWrapper
 > +,qtbase, qttools, python, pythonPackages, libGLU_combined
 
-drop `python`
+Actually, you should probably keep `python` and drop `pythonPackages`. You can use `python.pkgs` instead.
