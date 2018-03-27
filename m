@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: mythtv: 0.27.4 -> 29.1
-Date: Tue, 27 Mar 2018 22:41:27 +0000
-Message-ID: <37940.c376699427@nixpkgs.nixlore.dev>
-In-Reply-To: <37940@nixpkgs.nixlore.dev>
-References: <37940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotier module: add option to join network and open port
+Date: Tue, 27 Mar 2018 22:42:25 +0000
+Message-ID: <37949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37940#issuecomment-376699427
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37949
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37940&attempt_id=c5e74052-cf52-4da0-8937-e9cfdcf662ba)
+###### Motivation for this change
 
-Attempted: mythtv
+Open firewall port for UDP channel.
+Ability to join network declaratively is useful for new hosts.
 
-Partial log (click to expand)
-```
-make[2]: Circular libavcodec/acelp_filters.o <- libavcodec/ dependency dropped.
-CC      libavcodec/acelp_filters.o
-make[2]: Circular libavcodec/acelp_pitch_delay.o <- libavcodec/ dependency dropped.
-CC      libavcodec/acelp_pitch_delay.o
-make[2]: Circular libavcodec/acelp_vectors.o <- libavcodec/ dependency dropped.
-CC      libavcodec/acelp_vectors.o
-make[2]: Circular libavcodec/adpcm.o <- libavcodec/ dependency dropped.
-CC      libavcodec/adpcm.o
-building of '/nix/store/f2xsfkw2ncnwkibvn3d0w6qicppcyppm-mythtv-29.1.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/f2xsfkw2ncnwkibvn3d0w6qicppcyppm-mythtv-29.1.drv' failed
-```
+Will merge in a few days if no objections.
+
+cc @sjmackenzie @zimbatm @roblabla @ehmry
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37949
+base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
