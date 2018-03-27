@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Tue, 27 Mar 2018 03:29:07 +0000
-Message-ID: <36948.c376385195@nixpkgs.nixlore.dev>
-In-Reply-To: <36948@nixpkgs.nixlore.dev>
-References: <36948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] SELinux libs and tools: 2.4 -> 2.7
+Date: Tue, 27 Mar 2018 07:13:47 +0000
+Message-ID: <36978.c376421475@nixpkgs.nixlore.dev>
+In-Reply-To: <36978@nixpkgs.nixlore.dev>
+References: <36978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-376385195
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36978#issuecomment-376421475
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we still do this? A quick hack for LLVM in cc-wrapper should be easy enough.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36978&attempt_id=50493e2b-0bf3-4317-ad1a-8dd2a051ac13)
+
+Attempted: checkpolicy, libselinux, libsemanage, libsepol, policycoreutils, selinux-python, selinux-sandbox, setools, systemd
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/1wh7qmmwzgmqs0vsg8yzbnbd36gbxrag-selinux-sandbox-2.7/bin/sandbox'...
+/nix/store/3igiz2cgimbqhc2fzka0p8crv8qlmqnv-checkpolicy-2.7
+/nix/store/5gl66m6kgrpyy8i80fmbyqvsfxvj9phg-libselinux-2.7
+/nix/store/0jn58hb0k4zc3jnd79pj20nbng0910jf-libsemanage-2.7
+/nix/store/6ri8425ij5f1bjmhr0wx722dhml1ir78-libsepol-2.7
+/nix/store/n6lb7r5yxccgdq9z7wvp3v8pzbj3kv8w-policycoreutils-2.7
+/nix/store/5hhzhs1z8dl2h09sm018ygvyg8nn7433-selinux-python-2.7
+/nix/store/1wh7qmmwzgmqs0vsg8yzbnbd36gbxrag-selinux-sandbox-2.7
+/nix/store/74vmcgkg3vk8siz7f58qp5bz9lyjwibp-setools-2017-11-10
+/nix/store/aw6jabbci1k81j6hvyskkhb3va45wws2-systemd-237
+```
