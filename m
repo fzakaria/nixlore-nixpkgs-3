@@ -1,35 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl{,1_1_0} update (1.0.2o, 1.1.0h)
-Date: Tue, 27 Mar 2018 19:34:26 +0000
-Message-ID: <37931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: 1.0.2n -> 1.0.2o (fixes CVE-2017-3738, CVE-2018-0739)
+Date: Tue, 27 Mar 2018 19:34:27 +0000
+Message-ID: <37931.patch.4bf9b4a328e2@nixpkgs.nixlore.dev>
+In-Reply-To: <37931@nixpkgs.nixlore.dev>
+References: <37931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37931/commits/4bf9b4a328e2f8e34be4da1732206a85a2900855
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Announcement can be found at [1].
 
-Updating openssl to the latest (known secure) version.
-
-See https://www.openssl.org/news/secadv/20180327.txt.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] https://www.openssl.org/news/secadv/20180327.txt
 ---
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37931
-base-commit: dddf0314bc0b08e863628ab756ffe37c20f1985a
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index af6a540b97c0..b029615d7920 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -113,8 +113,8 @@ let
+ in {
+ 
+   openssl_1_0_2 = common {
+-    version = "1.0.2n";
+-    sha256 = "1zm82pyq5a9jm10q6iv7d3dih3xwjds4x30fqph3k317byvsn2rp";
++    version = "1.0.2o";
++    sha256 = "0kcy13l701054nhpbd901mz32v1kn4g311z0nifd83xs2jbmqgzc";
+   };
+ 
+   openssl_1_1_0 = common {
