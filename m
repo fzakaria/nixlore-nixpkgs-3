@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual fails to build on master
-Date: Tue, 27 Mar 2018 12:17:48 +0000
-Message-ID: <37903.c376503633@nixpkgs.nixlore.dev>
-In-Reply-To: <37903@nixpkgs.nixlore.dev>
-References: <37903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwt3: 3.0.0 -> 3.3.0
+Date: Tue, 27 Mar 2018 12:21:16 +0000
+Message-ID: <37850.c376504466@nixpkgs.nixlore.dev>
+In-Reply-To: <37850@nixpkgs.nixlore.dev>
+References: <37850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37903#issuecomment-376503633
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37850#issuecomment-376504466
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-build -A manual.x86_64-linux nixos/release.nix works
+Builds on NixOS too.
