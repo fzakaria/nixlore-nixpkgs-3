@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsepol,libselinux: fix i686 build
-Date: Tue, 27 Mar 2018 17:37:30 +0000
-Message-ID: <37922.c376611149@nixpkgs.nixlore.dev>
-In-Reply-To: <37922@nixpkgs.nixlore.dev>
-References: <37922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efl: patch binary to handle manual dependency on libcurl.so
+Date: Tue, 27 Mar 2018 17:39:07 +0000
+Message-ID: <37920.c376611665@nixpkgs.nixlore.dev>
+In-Reply-To: <37920@nixpkgs.nixlore.dev>
+References: <37920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37922#issuecomment-376611149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37920#issuecomment-376611665
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37922&attempt_id=bf5a8ac0-fef4-4b31-b4b1-01be82ec9ed8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37920&attempt_id=99feb7af-6e9c-42b7-8f09-ebe5a398d71e)
 
-Attempted: libselinux, libsepol
+Attempted: enlightenment
+
+The following builds were skipped because they don't evaluate on x86_64-linux: efl, econnman, ephoto, rage, terminology
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/lib/python2.7/site-packages/selinux/audit2why.so
-shrinking /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/lib/libselinux.so.1
-gzipping man pages under /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/lib  /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/sbin
-patching script interpreter paths in /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7
-checking for references to /build in /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7...
-moving /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/sbin/* to /nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7/bin
-/nix/store/szsnpanrmw7jdjqs3sqc7wsppccgx9jw-libselinux-2.7
-/nix/store/zd21yvl4wbz8hkghp7vfin9nwj3glcrd-libsepol-2.7
+ /nix/store/qrxs7sabhqcr3j9ai0j0cp58zfnny0jz-coreutils-8.29/bin/install -c -m 644 data/theme/default.edj '/nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1/share/econnman/theme'
+wrapping `/nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1/bin/econnman-bin'...
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1/bin
+patching script interpreter paths in /nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1
+/nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1/bin/.econnman-bin-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/mqwnygh4nb8hdvj3sr9vr092kn39xhpm-python-2.7.14/bin/python"
+checking for references to /build in /nix/store/4q3aaxv7jzl8aw5pb4vybyxfz4rmv7cx-econnman-1.1...
 ```
