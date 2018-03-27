@@ -1,31 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] gimp-with-plugins: filter out broken plugins from default selection
-Date: Tue, 27 Mar 2018 14:34:44 +0000
-Message-ID: <37915.patch.5c4b687a88c9@nixpkgs.nixlore.dev>
-In-Reply-To: <37915@nixpkgs.nixlore.dev>
-References: <37915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment: 0.22.2 -> 0.22.3
+Date: Tue, 27 Mar 2018 14:45:39 +0000
+Message-ID: <37916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915/commits/5c4b687a88c9f4d2b4fa75c1919e96260d6f2e7e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37916
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gimp/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
-index 6e450b25c048..ec529519159b 100644
---- a/pkgs/applications/graphics/gimp/wrapper.nix
-+++ b/pkgs/applications/graphics/gimp/wrapper.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, symlinkJoin, gimp, makeWrapper, gimpPlugins, plugins ? null}:
- 
- let
--allPlugins = lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation") (lib.attrValues gimpPlugins);
-+allPlugins = lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation" && !pkg.meta.broken or false) (lib.attrValues gimpPlugins);
- selectedPlugins = if plugins == null then allPlugins else plugins;
- extraArgs = map (x: x.wrapArgs or "") selectedPlugins;
- versionBranch = stdenv.lib.versions.majorMinor gimp.version;
+Update to version [0.22.3](https://www.enlightenment.org/news/e0.22.3_release)
+
+>This is a bugfix and stability release for the Enlightenment 22 Release series. This release is mostly to fix a lock screen regression in the 0.22.2 release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37916
+base-commit: 67adb994bcbd3d0b160bb3589fb1e436beda0a0c
