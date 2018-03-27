@@ -1,13 +1,13 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clean up rust.md docs
-Date: Tue, 27 Mar 2018 20:49:38 +0000
-Message-ID: <35587.rc177567844@nixpkgs.nixlore.dev>
+Date: Tue, 27 Mar 2018 21:21:18 +0000
+Message-ID: <35587.rc177576325@nixpkgs.nixlore.dev>
 In-Reply-To: <35587.rc177555615@nixpkgs.nixlore.dev>
 References: <35587@nixpkgs.nixlore.dev> <35587.rc177555615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35587#discussion_r177567844
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35587#discussion_r177576325
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +Crates that have the above dependencies will still compile.
 > +
 
-Yes, there is a test phase in standard derivations, but I've not implemented that yet in `build-rust-crate.nix`. I suppose I could work on that some day, but not right now. Meanwhile, you could try to add something in `build-rust-crate.nix` to inherit all extra variables one might set in an overrideCrate, such as `RUST_BACKTRACE`.
+Okay, I think I will just rework the docs noting that those things are not yet supported for `nix-shell` and how to use `stdenv.mkDerivation` instead.
+
+`nix-shell` still seems magical to me -- how does it know what things are "setup time" vs "build time" (rhetorical)? Other newbies will probably have similar questions, so I think it is a good place to admit our faults :)
