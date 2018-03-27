@@ -1,30 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] gimpPlugins.texturize: mark as broken
-Date: Tue, 27 Mar 2018 14:34:43 +0000
-Message-ID: <37915.patch.4779556ed16e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] gimp-with-plugins: filter out broken plugins from default selection
+Date: Tue, 27 Mar 2018 14:34:44 +0000
+Message-ID: <37915.patch.5c4b687a88c9@nixpkgs.nixlore.dev>
 In-Reply-To: <37915@nixpkgs.nixlore.dev>
 References: <37915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915/commits/4779556ed16e95c807784285a64248cf6048da41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915/commits/5c4b687a88c9f4d2b4fa75c1919e96260d6f2e7e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/graphics/gimp/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index b950ae7b2dd4..f491f5dc914a 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -139,6 +139,7 @@ rec {
-       sha256 = "1zzvbczly7k456c0y6s92a1i8ph4ywmbvdl8i4rcc29l4qd2z8fw";
-     };
-     installPhase = "installPlugins src/texturize";
-+    meta.broken = true; # https://github.com/lmanul/gimp-texturize/issues/1
-   };
+diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
+index 6e450b25c048..ec529519159b 100644
+--- a/pkgs/applications/graphics/gimp/wrapper.nix
++++ b/pkgs/applications/graphics/gimp/wrapper.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, symlinkJoin, gimp, makeWrapper, gimpPlugins, plugins ? null}:
  
-   waveletSharpen = pluginDerivation {
+ let
+-allPlugins = lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation") (lib.attrValues gimpPlugins);
++allPlugins = lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation" && !pkg.meta.broken or false) (lib.attrValues gimpPlugins);
+ selectedPlugins = if plugins == null then allPlugins else plugins;
+ extraArgs = map (x: x.wrapArgs or "") selectedPlugins;
+ versionBranch = stdenv.lib.versions.majorMinor gimp.version;
