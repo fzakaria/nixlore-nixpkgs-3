@@ -1,59 +1,87 @@
 From: "Michishige Kaito" <me@mkaito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add support for tarsnap options -H and -L
-Date: Tue, 27 Mar 2018 00:18:51 +0000
-Message-ID: <37897.patch.d46259560030@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add restore service for tarsnap archives
+Date: Tue, 27 Mar 2018 00:18:52 +0000
+Message-ID: <37897.patch.bde525aaaff5@nixpkgs.nixlore.dev>
 In-Reply-To: <37897@nixpkgs.nixlore.dev>
 References: <37897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37897/commits/d46259560030851e9a0ea73375779b9bf56e3b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37897/commits/bde525aaaff5cd99e79a21e30b9fdfdf2cd616d2
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new option `explicitSymlinks` will set `-H` when creating an archive.
-This option makes tarsnap follow any symlinks specified explicitly on
-the commandline, but not any found inside the file tree.
-
-A new option `followSymlinks` will set `-L` when creating an archive.
-This option makes tarsnap follow any symlinks found anywhere in the file
-tree instead of storing them as-is.
+This service will never run automatically, but it encapsulates the
+necessary logic and configuration to run a restore of the latest
+archive, and allows to hook more specific logic, such as loading
+a database dump, via `postStart`.
 ---
- nixos/modules/services/backup/tarsnap.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ nixos/modules/services/backup/tarsnap.nix | 47 ++++++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/backup/tarsnap.nix b/nixos/modules/services/backup/tarsnap.nix
-index 59e9d122fb50..c33aeb76cb03 100644
+index c33aeb76cb03..88c847ed92cd 100644
 --- a/nixos/modules/services/backup/tarsnap.nix
 +++ b/nixos/modules/services/backup/tarsnap.nix
-@@ -238,6 +238,20 @@ in
-                   Whether to produce verbose logging output.
-                 '';
-               };
-+              explicitSymlinks = mkOption {
-+                type = types.bool;
-+                default = false;
-+                description = ''
-+                  Whether to follow symlinks specified as archives.
-+                '';
-+              };
-+              followSymlinks = mkOption {
-+                type = types.bool;
-+                default = false;
-+                description = ''
-+                  Whether to follow all symlinks in archive trees.
-+                '';
-+              };
-             };
-           }
-         ));
-@@ -304,6 +318,8 @@ in
-           let run = ''tarsnap --configfile "/etc/tarsnap/${name}.conf" \
-                         -c -f "${name}-$(date +"%Y%m%d%H%M%S")" \
-                         ${optionalString cfg.verbose "-v"} \
-+                        ${optionalString cfg.explicitSymlinks "-H"} \
-+                        ${optionalString cfg.followSymlinks "-L"} \
-                         ${concatStringsSep " " cfg.directories}'';
-           in if (cfg.cachedir != null) then ''
-             mkdir -p ${cfg.cachedir}
+@@ -299,7 +299,7 @@ in
+         }) gcfg.archives);
+ 
+     systemd.services =
+-      mapAttrs' (name: cfg: nameValuePair "tarsnap-${name}" {
++      (mapAttrs' (name: cfg: nameValuePair "tarsnap-${name}" {
+         description = "Tarsnap archive '${name}'";
+         requires    = [ "network-online.target" ];
+         after       = [ "network-online.target" ];
+@@ -345,7 +345,50 @@ in
+           CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
+           PermissionsStartOnly = "true";
+         };
+-      }) gcfg.archives;
++      }) gcfg.archives) //
++
++      (mapAttrs' (name: cfg: nameValuePair "tarsnap-restore-${name}"{
++        description = "Tarsnap restore '${name}'";
++        requires    = [ "network-online.target" ];
++
++        path = [ pkgs.iputils pkgs.tarsnap pkgs.utillinux ];
++
++        ##
++        preStart = ''
++          while ! ping -q -c 1 v1-0-0-server.tarsnap.com &> /dev/null; do sleep 3; done
++        '';
++
++        script =
++        let
++          tarsnap = ''tarsnap --configfile "/etc/tarsnap/${name}.conf"'';
++          lastArchive = ''$(${tarsnap} --list-archives | sort | tail -1)'';
++          run = ''${tarsnap} -x -f "${lastArchive}" ${optionalString cfg.verbose "-v"}'';
++
++          in if (cfg.cachedir != null) then ''
++            mkdir -p ${cfg.cachedir}
++            chmod 0700 ${cfg.cachedir}
++
++            ( flock 9
++              if [ ! -e ${cfg.cachedir}/firstrun ]; then
++                ( flock 10
++                  flock -u 9
++                  ${tarsnap} --fsck
++                  flock 9
++                ) 10>${cfg.cachedir}/firstrun
++              fi
++            ) 9>${cfg.cachedir}/lockf
++
++             exec flock ${cfg.cachedir}/firstrun ${run}
++          '' else "exec ${run}";
++
++        serviceConfig = {
++          Type = "oneshot";
++          IOSchedulingClass = "idle";
++          NoNewPrivileges = "true";
++          CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
++          PermissionsStartOnly = "true";
++        };
++      }) gcfg.archives);
+ 
+     # Note: the timer must be Persistent=true, so that systemd will start it even
+     # if e.g. your laptop was asleep while the latest interval occurred.
