@@ -1,46 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "maximedenes" <maximedenes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amdgpu: Semi-frequent freezing on 4.15
-Date: Tue, 27 Mar 2018 11:09:30 +0000
-Message-ID: <37909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.spdx: fix build
+Date: Tue, 27 Mar 2018 11:30:28 +0000
+Message-ID: <37910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37909
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37910
+X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Everything will freeze but my mouse and sound for a second to ~30 seconds every now and then, and sometimes frequently.
-I only really notice this when I'm downloading and I'm using something like firefox.
-`dmesg | grep amdgpu`
-`amdgpu 0000:2d:00.0: swiotlb buffer is full (sz: 2097152 bytes)`
-`[ 5591.375008]  amdgpu_bo_do_create+0x184/0x3d0 [amdgpu]`
-`[ 5591.375008]  ? amdgpu_fill_buffer+0x2e0/0x2e0 [amdgpu]`
-`[ 5591.375008]  amdgpu_bo_create+0x3d/0x210 [amdgpu]`
-`[ 5591.375008]  amdgpu_gem_object_create+0x6a/0xf0 [amdgpu]`
-`[ 5591.375008]  ? amdgpu_gem_object_close+0x1b0/0x1b0 [amdgpu]`
-`[ 5591.375008]  amdgpu_gem_create_ioctl+0x1c8/0x240 [amdgpu]`
-`[ 5591.375008]  ? amdgpu_gem_object_close+0x1b0/0x1b0 [amdgpu]`
-`[ 5591.375008]  ? amdgpu_gem_object_close+0x1b0/0x1b0 [amdgpu]`
-`[ 5591.375008]  amdgpu_drm_ioctl+0x49/0x80 [amdgpu]`
-This repeats a lot of times.
+###### Motivation for this change
 
-I'm using the linux_testing_bcachefs kernel, and it did this even before my recent pull request #37905
-Probably has something to do with gpu acceleration on firefox interacting badly with the kernel driver, because I can do something like play a game and there's no issue. Perhaps a linux kernel patch is needed? I don't think the bcachefs kernel source pulls the latest kernel updates.
+Building this package was failing. Some other packages depend on it, like `purescript`.
+We disable tests which depend on old tasty (< 0.12).
 
-### Steps to reproduce
-Have an AMD gpu that uses amdgpu driver with a 4.15 kernel and browse the web normally.
-Possibly do this with a bcachefs kernel.
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0, NixOS, 18.09.git.4167600 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37909
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37910
+base-commit: 1fa341fcc415966bdd6a0d737ef8303d141349e0
