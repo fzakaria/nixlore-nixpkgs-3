@@ -1,35 +1,17 @@
 From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clean up rust.md docs
-Date: Tue, 27 Mar 2018 20:08:41 +0000
-Message-ID: <35587.rc177555843@nixpkgs.nixlore.dev>
-In-Reply-To: <35587.rc177555615@nixpkgs.nixlore.dev>
-References: <35587@nixpkgs.nixlore.dev> <35587.rc177555615@nixpkgs.nixlore.dev>
+Date: Tue, 27 Mar 2018 20:12:16 +0000
+Message-ID: <35587.c376659030@nixpkgs.nixlore.dev>
+In-Reply-To: <35587@nixpkgs.nixlore.dev>
+References: <35587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35587#discussion_r177555843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35587#issuecomment-376659030
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -261,6 +264,43 @@ general. A number of other parameters can be overridden:
-> [...]
-> +```
-> +$ nix-shell --pure
-> +$ cargo build
-> +$ cargo test
-> +```
-> +
-> +Crates that have the above dependencies will still compile.
-> +
+Hi! Any documentation effort on NixOS needs to be welcomed with the highest honours! So first of all, thanks a lot! I'm glad this part of the documentation is finally being tested by new users.
 
-Another option (MacOS-compatible, but you won't get the nightly builds) is simply:
-```
-with import <nixpkgs> {};
-
-stdenv.mkDerivation {
-  name = "rust-env";
-  buildInputs = [ rust ];
-}
-```
+I'd like to see my comments above addressed, I'm willing to review them again as soon as I can.
