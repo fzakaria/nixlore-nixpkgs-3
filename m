@@ -1,50 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildRustCrate: remove ancient test guards
-Date: Tue, 27 Mar 2018 19:15:13 +0000
-Message-ID: <37928.patch.d12cab3bb185@nixpkgs.nixlore.dev>
-In-Reply-To: <37928@nixpkgs.nixlore.dev>
-References: <37928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commandergenius: 1822release -> 2.2.0
+Date: Tue, 27 Mar 2018 19:21:04 +0000
+Message-ID: <37929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37928/commits/d12cab3bb185ebe62b366fe36aca50ec085dbdee
-X-GitHub-Login: VShell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37929
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's leave x"" to the 1990s, where they belong
----
- pkgs/build-support/rust/build-rust-crate.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-index 75563e34c386..b07a09d63559 100644
---- a/pkgs/build-support/rust/build-rust-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate.nix
-@@ -19,7 +19,7 @@ let makeDeps = dependencies:
-       echo_build_heading() {
-        start=""
-        end=""
--       if [[ x"${colors}" = x"always" ]]; then
-+       if [[ "${colors}" == "always" ]]; then
-          start="$(printf '\033[0;1;32m')" #set bold, and set green.
-          end="$(printf '\033[0m')" #returns to "normal"
-        fi
-@@ -34,7 +34,7 @@ let makeDeps = dependencies:
-       noisily() {
-         start=""
-         end=""
--        if [[ x"${colors}" = x"always" ]]; then
-+        if [[ "${colors}" == "always" ]]; then
-           start="$(printf '\033[0;1;32m')" #set bold, and set green.
-           end="$(printf '\033[0m')" #returns to "normal"
-         fi
-@@ -194,7 +194,7 @@ let makeDeps = dependencies:
-       bold=""
-       green=""
-       boldgreen=""
--      if [[ "${colors}" = "always" ]]; then
-+      if [[ "${colors}" == "always" ]]; then
-         norm="$(printf '\033[0m')" #returns to "normal"
-         bold="$(printf '\033[0;1m')" #set bold
-         green="$(printf '\033[0;32m')" #set green
+The `1822-release` build breaks on Hydra, some days ago the stable
+`2.2.0` release has been tagged on upstream.
+
+It required some new build inputs (zlib, curl, SDL2_mixer, python3) and
+some minor changes in the cmakeFlags and makeFlags for the build.
+
+See https://hydra.nixos.org/build/71818713/log
+See ticket #36453 and #31747
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37929
+base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
