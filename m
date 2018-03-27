@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Backport: notary: 0.5.1 -> 0.6.0
-Date: Tue, 27 Mar 2018 21:44:21 +0000
-Message-ID: <37941.c376685990@nixpkgs.nixlore.dev>
+Date: Tue, 27 Mar 2018 21:45:44 +0000
+Message-ID: <37941.c376686328@nixpkgs.nixlore.dev>
 In-Reply-To: <37941@nixpkgs.nixlore.dev>
 References: <37941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37941#issuecomment-376685990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37941#issuecomment-376686328
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37941&attempt_id=97f55bb4-2593-47ba-9031-4bf1c99530d6)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37941&attempt_id=b512fc84-973c-470a-ad94-7968b4890bd4)
 
 Attempted: notary
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin
-shrinking /nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin/bin/notary
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin/bin
-patching script interpreter paths in /nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin
-checking for references to /build in /nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin...
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-/nix/store/mhxf5mc4b15ig78dlzkn9v69pkwy6b7l-notary-0.6.0-bin
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+find: '/nix/store/jwhh9jw8fmhy3cq8k1al3y5jk1p7v5g7-notary-0.6.0': No such file or directory
+/nix/store/8h9002ybrh3z6ry2z7666jljgkzaw79f-notary-0.6.0-bin
 ```
