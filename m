@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpid-cpp: fix build
-Date: Tue, 27 Mar 2018 17:00:33 +0000
-Message-ID: <37717.c376599380@nixpkgs.nixlore.dev>
-In-Reply-To: <37717@nixpkgs.nixlore.dev>
-References: <37717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efl: patch binary to handle manual dependency on libcurl.so
+Date: Tue, 27 Mar 2018 17:04:57 +0000
+Message-ID: <37920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37717#issuecomment-376599380
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37920
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37717&attempt_id=9545699f-9d35-4948-9ef1-f559fb174ce0)
+###### Motivation for this change
 
-Attempted: qpid-cpp
+EFL has a runtime dependency on `libcurl.so` that is manually linked with dlopen, as expalined in https://github.com/NixOS/nixpkgs/pull/25412#issuecomment-316076953.
 
-Partial log (click to expand)
-```
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/lib64  /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/libexec  /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/bin  /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/sbin
-patching script interpreter paths in /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0
-/nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/etc/rc.d/init.d/qpidd: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/etc/rc.d/init.d/qpidd-primary: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0...
-moving /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/sbin/* to /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/bin
-moving /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/lib64/* to /nix/store/iwzhr6w4ab5ppyww6nzwaq9x4kdrmf5p-qpid-cpp-1.37.0/lib
-building '/nix/store/ang05hdplgp0qhmkqacbllkb84mdyh7k-qpid-cpp-1.37.0-env.drv'...
-created 56 symlinks in user environment
-```
+Instead of wrapping all binaries that depends on EFL so that `libcurl.so` can be found, this PR patches the EFL library itself to add `libcurl.so` as a needed library. This way all binaries with such dependency on `libcurl.so` are automatically fixed. Therefore this also fixes the issue with some binaries that has not been wrapped, like `emixer` (from enlightenment).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37920
+base-commit: fb1f35424e7dc10d83830ec7a1177f413e7e622c
