@@ -1,33 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: translate-shell: can't open source file `/home/teto/.nix-profile/bin/metainfo.awk' for reading
-Date: Tue, 27 Mar 2018 03:25:07 +0000
-Message-ID: <37902@nixpkgs.nixlore.dev>
+Subject: manual fails to build on master
+Date: Tue, 27 Mar 2018 04:27:32 +0000
+Message-ID: <37903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37902
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37903
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-I have translate-shell installed via home-manager but I can't use it anymore due to
+Someone in IRC reported that the manual fails to build on master. I tried just now and it fails with an architecture error:
 
-`gawk: fatal: can't open source file `/home/teto/.nix-profile/bin/metainfo.awk' for reading (No such file or directory)`
-@ebzzry any idea ?
+`error: a 'aarch64-linux' is required to build '/nix/store/lw85sjkph6rxj4piw00i2pnnj2436gb1-options-db.xml.drv', but I am a 'x86_64-linux'`
+
+I'm not sure if this is supposed to not work anymore and requires building of all architectures to build the options db for the manual itself, or if this is a bug that needs fixed.
+
+### Steps to reproduce
+
+`git clone https://github.com/NixOS/nixpkgs --branch=master`
+`nix-build -A manual nixos/release.nix`
+
 
 ## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
  - system: `"x86_64-linux"`
- - host os: `Linux 4.15.7, NixOS, 18.03.git.33de64e (Impala)`
+ - host os: `Linux 4.14.27, NixOS, 18.03.git.61ede376684 (Impala)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.0`
- - channels(teto): `"nixos-17.09.3159.c665fcca9e7, nixos-unstable-18.03pre130932.cc4677c36ee"`
- - channels(root): `"nixos-18.03pre130932.cc4677c36ee, nixos-unstable"`
- - nixpkgs: `/home/teto/nixpkgs`
+ - channels(root): `"nixos-18.03pre130932.cc4677c36ee"`
+ - nixpkgs: `/home/sam/nixpkgs/custom`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37902
+GitHub: https://github.com/NixOS/nixpkgs/issues/37903
