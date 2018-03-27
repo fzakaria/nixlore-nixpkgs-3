@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.03 Zero Hydra Failures (generic + x86_64-linux)
-Date: Tue, 27 Mar 2018 11:33:23 +0000
-Message-ID: <36453.c376492021@nixpkgs.nixlore.dev>
-In-Reply-To: <36453@nixpkgs.nixlore.dev>
-References: <36453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysdl2: init at 0.9.6
+Date: Tue, 27 Mar 2018 12:35:01 +0000
+Message-ID: <36506.c376508318@nixpkgs.nixlore.dev>
+In-Reply-To: <36506@nixpkgs.nixlore.dev>
+References: <36506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36453#issuecomment-376492021
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36506#issuecomment-376508318
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#37717 fixes the build of `qpid-cpp` and is now ready to merge.
+Thanks for the review, should be fixed now.
