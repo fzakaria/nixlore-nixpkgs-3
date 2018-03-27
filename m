@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] parted: add missing fnctl include, fix w/musl
-Date: Tue, 27 Mar 2018 20:18:09 +0000
-Message-ID: <37933.c376660739@nixpkgs.nixlore.dev>
+Date: Tue, 27 Mar 2018 20:18:20 +0000
+Message-ID: <37933.c376660798@nixpkgs.nixlore.dev>
 In-Reply-To: <37933@nixpkgs.nixlore.dev>
 References: <37933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37933#issuecomment-376660739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37933#issuecomment-376660798
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37933&attempt_id=89b14307-08c8-4ac2-82a2-d2ec0e971328)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37933&attempt_id=56d34d3a-e802-4a6c-91fc-5e00af9b7be3)
 
-Attempted: parted
+The following builds were skipped because they don't evaluate on x86_64-darwin: parted
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.42 MiB download, 2.08 MiB unpacked):
-  /nix/store/ifpnh41rpy7zbbnmph3dzal423pl8ji6-parted-3.2
-copying path '/nix/store/ifpnh41rpy7zbbnmph3dzal423pl8ji6-parted-3.2' from 'https://cache.nixos.org'...
-/nix/store/ifpnh41rpy7zbbnmph3dzal423pl8ji6-parted-3.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
