@@ -1,15 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
-Date: Tue, 27 Mar 2018 22:08:47 +0000
-Message-ID: <37840.c376692126@nixpkgs.nixlore.dev>
-In-Reply-To: <37840@nixpkgs.nixlore.dev>
-References: <37840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3ql: 2.21 -> 2.26
+Date: Tue, 27 Mar 2018 22:09:43 +0000
+Message-ID: <37944.c376692375@nixpkgs.nixlore.dev>
+In-Reply-To: <37944@nixpkgs.nixlore.dev>
+References: <37944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#issuecomment-376692126
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37944#issuecomment-376692375
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really like the idea of making the commands explicit instead of using package collections like utillinux that don't work across multiple platforms. I'm not entirely sure if it's a good idea to expose the fallback collections top-level since not everything is in there but it's probably fine is most cases.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37944&attempt_id=64085318-b8e7-437d-8383-f4eda514acb9)
+
+Attempted: s3ql
+
+Partial log (click to expand)
+```
+tests/t6_upgrade.py::TestPlainUpgrade::test[True] SKIPPED                [ 99%]
+tests/t6_upgrade.py::TestPlainUpgrade::test[False] SKIPPED               [100%]
+
+=============================== warnings summary ===============================
+None
+  pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============= 321 passed, 30 skipped, 1 warnings in 192.63 seconds =============
+/nix/store/997v397i8sxjgpwfj8prgb3hdq0jvqwg-s3ql-2.26
+```
