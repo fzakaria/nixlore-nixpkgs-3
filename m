@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable gambit/gerbil on darwin
-Date: Tue, 27 Mar 2018 22:20:01 +0000
-Message-ID: <37895.c376694820@nixpkgs.nixlore.dev>
-In-Reply-To: <37895@nixpkgs.nixlore.dev>
-References: <37895@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice constant high cpu usage.
+Date: Tue, 27 Mar 2018 22:32:12 +0000
+Message-ID: <37703.c376697453@nixpkgs.nixlore.dev>
+In-Reply-To: <37703@nixpkgs.nixlore.dev>
+References: <37703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37895#issuecomment-376694820
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-376697453
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also backported to 18.03 so the darwin channel should also get caches once it updates.
+Can confirm on `master` there doesn't seem to be the 100% CPU usage issue any longer. Thanks! :grinning:
