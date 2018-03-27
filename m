@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Cross-platform "unixtools"
-Date: Tue, 27 Mar 2018 23:14:15 +0000
-Message-ID: <37840.rc177599781@nixpkgs.nixlore.dev>
-In-Reply-To: <37840.rc177269151@nixpkgs.nixlore.dev>
-References: <37840@nixpkgs.nixlore.dev> <37840.rc177269151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotier module: add option to join network and open port
+Date: Tue, 27 Mar 2018 23:18:39 +0000
+Message-ID: <37949.c376706746@nixpkgs.nixlore.dev>
+In-Reply-To: <37949@nixpkgs.nixlore.dev>
+References: <37949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37840#discussion_r177599781
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37949#issuecomment-376706746
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +        mkdir -p $out/bin
-> +
-> +        if ! [ -x "${providers.${hostPlatform.parsed.kernel.name}}/bin/${cmd}" ]; then
-> +          echo "Cannot find command ${cmd}"
-> +          exit 1
-> +        fi
-> +
-> +        ln -s ${providers.${hostPlatform.parsed.kernel.name}}/bin/${cmd} $out/bin/${cmd}
+One alternative to using `zerotier-cli join` is to run `touch /var/lib/zerotier-one/networks.d/${cfg.joinNetwork}.conf` in `preStart`.
 
-Ping me and I'll fix it after that is merged :).
+See https://github.com/zerotier/ZeroTierOne/issues/161 as well as the `zerotier-one` manpage under the "networks.d" section. It looks like this is a supported alternative.
