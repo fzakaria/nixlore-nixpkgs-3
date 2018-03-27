@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhall-nix install error: missing dependencies
-Date: Tue, 27 Mar 2018 19:10:11 +0000
-Message-ID: <37753.c376640676@nixpkgs.nixlore.dev>
-In-Reply-To: <37753@nixpkgs.nixlore.dev>
-References: <37753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/docker-registry: add configuration options to support image deletions
+Date: Tue, 27 Mar 2018 19:12:48 +0000
+Message-ID: <37871.c376641456@nixpkgs.nixlore.dev>
+In-Reply-To: <37871@nixpkgs.nixlore.dev>
+References: <37871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37753#issuecomment-376640676
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37871#issuecomment-376641456
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged now. This can be closed.
+/cc @globin
