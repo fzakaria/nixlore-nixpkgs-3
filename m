@@ -1,34 +1,32 @@
-From: "maximedenes" <maximedenes@users.noreply.github.com>
+From: =?utf-8?q?Maxime_D=C3=A9n=C3=A8s?= <mail@maximedenes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.spdx: fix build
-Date: Tue, 27 Mar 2018 11:30:28 +0000
-Message-ID: <37910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.spdx: fix build
+Date: Tue, 27 Mar 2018 11:30:29 +0000
+Message-ID: <37910.patch.a1e8bd39a56e@nixpkgs.nixlore.dev>
+In-Reply-To: <37910@nixpkgs.nixlore.dev>
+References: <37910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37910/commits/a1e8bd39a56e1e801b8420fc2f1e73851d1ddf41
 X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building this package was failing. Some other packages depend on it, like `purescript`.
 We disable tests which depend on old tasty (< 0.12).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37910
-base-commit: 1fa341fcc415966bdd6a0d737ef8303d141349e0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d7ef3a4c11c1..1bc1ffbaf131 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1015,4 +1015,8 @@ self: super: {
+   # https://github.com/haskell-hvr/resolv/issues/1
+   resolv = dontCheck super.resolv;
+ 
++  # spdx 0.2.2.0 needs older tasty
++  # was fixed in spdx master (4288df6e4b7840eb94d825dcd446b42fef25ef56)
++  spdx = dontCheck super.spdx;
++
+ }
