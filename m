@@ -1,32 +1,17 @@
-From: =?utf-8?q?Maxime_D=C3=A9n=C3=A8s?= <mail@maximedenes.fr>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.spdx: fix build
-Date: Tue, 27 Mar 2018 11:30:29 +0000
-Message-ID: <37910.patch.a1e8bd39a56e@nixpkgs.nixlore.dev>
-In-Reply-To: <37910@nixpkgs.nixlore.dev>
-References: <37910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://gi?= =?utf-8?q?thub.com/lxc/lxc/issue=E2=80=A6?=
+Date: Tue, 27 Mar 2018 11:34:40 +0000
+Message-ID: <37862.c376492356@nixpkgs.nixlore.dev>
+In-Reply-To: <37862@nixpkgs.nixlore.dev>
+References: <37862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37910/commits/a1e8bd39a56e1e801b8420fc2f1e73851d1ddf41
-X-GitHub-Login: maximedenes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862#issuecomment-376492356
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We disable tests which depend on old tasty (< 0.12).
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@Mic92 the patch has been merged but i think only for master, see https://github.com/systemd/systemd/pull/8447
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d7ef3a4c11c1..1bc1ffbaf131 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1015,4 +1015,8 @@ self: super: {
-   # https://github.com/haskell-hvr/resolv/issues/1
-   resolv = dontCheck super.resolv;
- 
-+  # spdx 0.2.2.0 needs older tasty
-+  # was fixed in spdx master (4288df6e4b7840eb94d825dcd446b42fef25ef56)
-+  spdx = dontCheck super.spdx;
-+
- }
+so i need to make a PR to https://github.com/nixos/systemd with that patch for 2.37, right? i want that patch to be in 18.03 btw.
