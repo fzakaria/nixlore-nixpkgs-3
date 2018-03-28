@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 14:22:04 +0000
-Message-ID: <37993.c376904817@nixpkgs.nixlore.dev>
-In-Reply-To: <37993@nixpkgs.nixlore.dev>
-References: <37993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] gnome3 update
+Date: Wed, 28 Mar 2018 14:22:51 +0000
+Message-ID: <38001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37993#issuecomment-376904817
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37993&attempt_id=c259903a-50c9-403d-a38e-8d29180d571f)
+###### Motivation for this change
+update
 
-Attempted: mate.mate-desktop
+###### Things done
 
-Partial log (click to expand)
-```
-   Compiling backtrace v0.3.4
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
-building of '/nix/store/hbh7hc1fmhgrf854fw2adjxzfq4dlvjx-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/141qh0sk0wj978wq7p03k61lzgaay8rd-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pgqs1hs22yjrj6i2wqzcmk9sbz35rx1d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/f2vxqfkhjikz95k9zmirpflx6kyfqgjf-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mz7zkvrp6m3r2as86469jq8s4kmwmdls-mate-desktop-1.20.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/mz7zkvrp6m3r2as86469jq8s4kmwmdls-mate-desktop-1.20.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38001
+base-commit: 025881c23649b1c99930081ec9dc6b9fcd04afb4
