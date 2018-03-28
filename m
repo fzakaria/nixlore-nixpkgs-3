@@ -1,33 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added bionic dynamic linker
-Date: Wed, 28 Mar 2018 01:26:57 +0000
-Message-ID: <37957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added bionic dynamic linker
+Date: Wed, 28 Mar 2018 01:26:58 +0000
+Message-ID: <37957.patch.d390ee74e325@nixpkgs.nixlore.dev>
+In-Reply-To: <37957@nixpkgs.nixlore.dev>
+References: <37957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37957/commits/d390ee74e3258a719c7d26dab80c107e7a7e72df
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Partially fixes #37956. Still can't test with qemu, but it should at least run on android now (theoretically; I don't have an android to test with).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/bintools-wrapper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37957
-base-commit: f7342a362507e2680496be23dee736c59c31d104
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index ae910b76c708..5c0436b73ddf 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -53,6 +53,7 @@ let
+   dynamicLinker =
+     /**/ if libc == null then null
+     else if targetPlatform.libc == "musl"             then "${libc_lib}/lib/ld-musl-*"
++    else if targetPlatform.libc == "bionic"           then "/system/bin/linker"
+     else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
+     else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
+     # ARM with a wildcard, which can be "" or "-armhf".
