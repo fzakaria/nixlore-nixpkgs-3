@@ -1,32 +1,44 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] mate-calc: mark linux only
-Date: Wed, 28 Mar 2018 19:08:34 +0000
-Message-ID: <38013.patch.a45ada6614ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] mate-icon-theme: mark linux only
+Date: Wed, 28 Mar 2018 19:08:35 +0000
+Message-ID: <38013.patch.318d8fea4406@nixpkgs.nixlore.dev>
 In-Reply-To: <38013@nixpkgs.nixlore.dev>
 References: <38013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/a45ada6614eeca62bfb98cedeea31a410857e242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/318d8fea4406fb9f90e09af1960c6c842dc40d5e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bdf28cc2b1360dbc202bd2106fa20bbe85fe1b91)
 ---
- pkgs/desktops/mate/mate-calc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/mate/mate-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-calc/default.nix b/pkgs/desktops/mate/mate-calc/default.nix
-index 5f968633d938..7e501fcf379b 100644
---- a/pkgs/desktops/mate/mate-calc/default.nix
-+++ b/pkgs/desktops/mate/mate-calc/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     description = "Calculator for the MATE desktop";
+diff --git a/pkgs/desktops/mate/mate-icon-theme/default.nix b/pkgs/desktops/mate/mate-icon-theme/default.nix
+index 93ad93b07b98..7291b475fe16 100644
+--- a/pkgs/desktops/mate/mate-icon-theme/default.nix
++++ b/pkgs/desktops/mate/mate-icon-theme/default.nix
+@@ -12,18 +12,18 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig intltool iconnamingutils ];
+ 
+   buildInputs = [ librsvg hicolor-icon-theme ];
+-  
++
+   postInstall = ''
+     for theme in "$out"/share/icons/*; do
+       "${gtk3.out}/bin/gtk-update-icon-cache" "$theme"
+     done
+   '';
+-  
++
+   meta = {
+     description = "Icon themes from MATE";
      homepage = http://mate-desktop.org;
-     license = [ licenses.gpl2Plus ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
+     license = stdenv.lib.licenses.lgpl3;
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = stdenv.lib.platforms.linux;
+     maintainers = [ stdenv.lib.maintainers.romildo ];
    };
  }
