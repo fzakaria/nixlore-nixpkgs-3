@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsboat: 2.10.2 -> 2.11
-Date: Wed, 28 Mar 2018 09:31:13 +0000
-Message-ID: <37979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsboat: 2.10.2 -> 2.11
+Date: Wed, 28 Mar 2018 09:31:14 +0000
+Message-ID: <37979.patch.cdac4f2c4198@nixpkgs.nixlore.dev>
+In-Reply-To: <37979@nixpkgs.nixlore.dev>
+References: <37979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37979/commits/cdac4f2c4198575242aec176df57162f9e00728a
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,9 +32,25 @@ These checks were done:
 - ran `/nix/store/nh2qv0hhzggrpyh1jpyc86aqfwm2v469-newsboat-2.11/bin/podboat --help` and found version 2.11
 - found 2.11 with grep in /nix/store/nh2qv0hhzggrpyh1jpyc86aqfwm2v469-newsboat-2.11
 - directory tree listing: https://gist.github.com/0f097babc1eb329357e02d979e211d62
-
-cc @dotlambda @nicknovitski for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37979
-base-commit: 7f1201cf740a4eee784a6e7308979b4d8a318bcd
+ pkgs/applications/networking/feedreaders/newsboat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+index 8546c5b0a3e8..180e66bccd07 100644
+--- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "newsboat-${version}";
+-  version = "2.10.2";
++  version = "2.11";
+ 
+   src = fetchurl {
+     url = "https://newsboat.org/releases/${version}/${name}.tar.xz";
+-    sha256 = "1x4nxx1kvmrcm8jy73dvg56h4z15y3sach2vr13cw8rsbi7v99px";
++    sha256 = "0yh1qdk15s9k4pffiw1155whfckpffq72dpyp9rck7yxgy5ya1hx";
+   };
+ 
+   prePatch = ''
