@@ -1,40 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/8]_orca:_3.27.91_=E2=86=92_3.28.0?=
-Date: Wed, 28 Mar 2018 14:22:53 +0000
-Message-ID: <38001.patch.1449a479789c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] evince: add comic support
+Date: Wed, 28 Mar 2018 14:22:54 +0000
+Message-ID: <38001.patch.78190d2e8789@nixpkgs.nixlore.dev>
 In-Reply-To: <38001@nixpkgs.nixlore.dev>
 References: <38001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001/commits/1449a479789c967c469536d747dd2814a713e0ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001/commits/78190d2e8789d0f06b63a48b7594fe7e0b8c5b2e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/orca/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/evince/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index 9bc9218305c3..109c0afa12d0 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -10,7 +10,7 @@
- with lib;
- let
-   pname = "orca";
--  version = "3.27.91";
-+  version = "3.28.0";
- in buildPythonApplication rec {
-   name = "${pname}-${version}";
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index c60087cf47bc..59a7c6806efa 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl, stdenv, pkgconfig, intltool, libxml2
+ , glib, gtk3, pango, atk, gdk_pixbuf, shared-mime-info, itstool, gnome3
+-, poppler, ghostscriptX, djvulibre, libspectre, libsecret, wrapGAppsHook
++, poppler, ghostscriptX, djvulibre, libspectre, libarchive, libsecret, wrapGAppsHook
+ , librsvg, gobjectIntrospection, yelp-tools
+ , recentListSize ? null # 5 is not enough, allow passing a different number
+ , supportXPS ? false    # Open XML Paper Specification via libgxps
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib gtk3 pango atk gdk_pixbuf libxml2
+     gnome3.gsettings-desktop-schemas
+-    poppler ghostscriptX djvulibre libspectre
++    poppler ghostscriptX djvulibre libspectre libarchive
+     libsecret librsvg gnome3.adwaita-icon-theme
+   ] ++ stdenv.lib.optional supportXPS gnome3.libgxps;
  
-@@ -18,7 +18,7 @@ in buildPythonApplication rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "0phlkn6ffqncvsg7ph3l4xw388baddav9s4pbkvqqa8myca9g4wg";
-+    sha256 = "1jy2zxs50ah1rg4zgiaj2l2sm1zyyvs37phws0hwmy3xd90ljfc2";
-   };
- 
-   patches = [
