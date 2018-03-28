@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] peek: 1.2.2 -> 1.3.0
-Date: Wed, 28 Mar 2018 08:24:24 +0000
-Message-ID: <37977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peek: 1.2.2 -> 1.3.0
+Date: Wed, 28 Mar 2018 08:24:25 +0000
+Message-ID: <37977.patch.c9f3737fa41e@nixpkgs.nixlore.dev>
+In-Reply-To: <37977@nixpkgs.nixlore.dev>
+References: <37977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37977/commits/c9f3737fa41ece368c074ee790e9c07a48b62e5e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,27 @@ These checks were done:
 - ran `/nix/store/m8j6kly45y6clj5pjfza04jfmaklxwwy-peek-1.3.0/bin/.peek-wrapped --version` and found version 1.3.0
 - found 1.3.0 with grep in /nix/store/m8j6kly45y6clj5pjfza04jfmaklxwwy-peek-1.3.0
 - directory tree listing: https://gist.github.com/551f0552b9f1c003d36fd0e56c41a3cc
-
-cc @puffnfresh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37977
-base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
+ pkgs/applications/video/peek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/peek/default.nix b/pkgs/applications/video/peek/default.nix
+index 9858edf82389..6a84154818b0 100644
+--- a/pkgs/applications/video/peek/default.nix
++++ b/pkgs/applications/video/peek/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "peek-${version}";
+-  version = "1.2.2";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "phw";
+     repo = "peek";
+     rev = version;
+-    sha256 = "1ihmq914g2h5iw86bigkkblzqimr50yq6z883lzq656xkcayd8gh";
++    sha256 = "0yizf55rzkm88bfjzwr8yyhm33yqp1mbih2ifwhvnjd1911db0x9";
+   };
+ 
+   nativeBuildInputs = [ cmake gettext pkgconfig libxml2.bin txt2man vala wrapGAppsHook ];
