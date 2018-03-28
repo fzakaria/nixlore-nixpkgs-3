@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-settings-daemon: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 11:16:35 +0000
-Message-ID: <37989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-settings-daemon: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 11:16:36 +0000
+Message-ID: <37989.patch.0e84b74169a8@nixpkgs.nixlore.dev>
+In-Reply-To: <37989@nixpkgs.nixlore.dev>
+References: <37989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37989/commits/0e84b74169a871d5a263b4560a7ffa138b6f27a4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.1 with grep in /nix/store/n8ns53r2lfxa944hp7a8k9ylrwl18mp0-mate-settings-daemon-1.20.1
 - directory tree listing: https://gist.github.com/de97ad2597f0b680b23b448f8353527b
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37989
-base-commit: 93a77eee1aa472a9a85a0546fc24681177716f5b
+ pkgs/desktops/mate/mate-settings-daemon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+index b97b5294d39b..490500fca697 100644
+--- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-settings-daemon-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0p4fr2sgkjcjsrmkdy579xmk20dl0sa6az40rzvm6fb2w6693sf5";
++    sha256 = "1hmc5qfr9yrvrlc1d2mmsqbhv0lhikbadaac18bxjynw9ff857iq";
+   };
+ 
+   nativeBuildInputs = [
