@@ -1,33 +1,42 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.v4l2loopback: 0.9.1 -> 0.11.0
-Date: Wed, 28 Mar 2018 20:18:16 +0000
-Message-ID: <38015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.v4l2loopback: 0.9.1 -> 0.11.0
+Date: Wed, 28 Mar 2018 20:18:17 +0000
+Message-ID: <38015.patch.ef3e74cba478@nixpkgs.nixlore.dev>
+In-Reply-To: <38015@nixpkgs.nixlore.dev>
+References: <38015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38015/commits/ef3e74cba478edffe1dd3cf343ff66f387382a56
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update, fixes compatibility with 4.15 kernel. Please backport to 18.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38015
-base-commit: e53d195c4a578512b0fc599072ac88c0c664479b
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index 920c8c0bdee0..3db2814a0878 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchurl, kernel, kmod }:
++{ stdenv, fetchFromGitHub, kernel, kmod }:
+ 
+ stdenv.mkDerivation rec {
+   name = "v4l2loopback-${version}-${kernel.version}";
+-  version = "0.9.1";
++  version = "0.11.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/umlaeute/v4l2loopback/archive/v${version}.tar.gz";
+-    sha256 = "1crkhxlnskqrfj3f7jmiiyi5m75zmj7n0s26xz07wcwdzdf2p568";
++  src = fetchFromGitHub {
++    owner = "umlaeute";
++    repo = "v4l2loopback";
++    rev = "v${version}";
++    sha256 = "1wb5qmy13w8rl4279bwp69s4sb1x5hk5d2n563p1yk8yi567p2az";
+   };
+ 
+   hardeningDisable = [ "format" "pic" ];
