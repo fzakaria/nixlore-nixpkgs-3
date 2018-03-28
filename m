@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Wed, 28 Mar 2018 13:24:44 +0000
-Message-ID: <36320.merged.1522243484@nixpkgs.nixlore.dev>
-In-Reply-To: <36320@nixpkgs.nixlore.dev>
-References: <36320@nixpkgs.nixlore.dev>
+Subject: Re: Add enableIfSupported helper
+Date: Wed, 28 Mar 2018 15:40:37 +0000
+Message-ID: <36226.c376933367@nixpkgs.nixlore.dev>
+In-Reply-To: <36226@nixpkgs.nixlore.dev>
+References: <36226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-376933367
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7d7abc51e5f9b9c7481a83c47b37508bf08b05b.
+C.F. https://github.com/NixOS/nixpkgs/commit/b0482248fefbf3b6cdd9c92053cfb49778a3a3a8#commitcomment-28303812 interaction with `config.allowBroken`.
