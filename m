@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fatrace: 0.12 -> 0.13
-Date: Wed, 28 Mar 2018 14:05:43 +0000
-Message-ID: <37999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fatrace: 0.12 -> 0.13
+Date: Wed, 28 Mar 2018 14:05:44 +0000
+Message-ID: <37999.patch.8eec667d7df0@nixpkgs.nixlore.dev>
+In-Reply-To: <37999@nixpkgs.nixlore.dev>
+References: <37999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37999/commits/8eec667d7df08c6f5463af5d26d0d9197c14c5ac
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - ran `/nix/store/6qkvyq8dkw4g27id4gz509wixsvz5786-fatrace-0.13/bin/fatrace -h` got 0 exit code
 - ran `/nix/store/6qkvyq8dkw4g27id4gz509wixsvz5786-fatrace-0.13/bin/fatrace --help` got 0 exit code
 - directory tree listing: https://gist.github.com/621ef8c6e91074c88839f359832f776e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37999
-base-commit: c7d7abc51e5f9b9c7481a83c47b37508bf08b05b
+ pkgs/os-specific/linux/fatrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fatrace/default.nix b/pkgs/os-specific/linux/fatrace/default.nix
+index fd955676775a..6f6418edc3e5 100644
+--- a/pkgs/os-specific/linux/fatrace/default.nix
++++ b/pkgs/os-specific/linux/fatrace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fatrace-${version}";
+-  version = "0.12";
++  version = "0.13";
+ 
+   src = fetchurl {
+     url = "http://launchpad.net/fatrace/trunk/${version}/+download/${name}.tar.bz2";
+-    sha256 = "0szn86rbbvmjcw192vjhhgc3v99s5lm2kg93gk1yzm6ay831grsh";
++    sha256 = "0hrh45bpzncw0jkxw3x2smh748r65k2yxvfai466043bi5q0d2vx";
+   };
+ 
+   buildInputs = [ python3 which ];
