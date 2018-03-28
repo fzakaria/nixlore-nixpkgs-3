@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbake: 2.5.1 -> 2.6.0
-Date: Wed, 28 Mar 2018 12:42:59 +0000
-Message-ID: <37997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbake: 2.5.1 -> 2.6.0
+Date: Wed, 28 Mar 2018 12:43:00 +0000
+Message-ID: <37997.patch.fc1c9b33969d@nixpkgs.nixlore.dev>
+In-Reply-To: <37997@nixpkgs.nixlore.dev>
+References: <37997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37997/commits/fc1c9b33969d6c8478403870c3941427ceb03c64
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,26 @@ These checks were done:
 - found 2.6.0 with grep in /nix/store/mn3b11ybbp508yngrds39czbycjhacf6-jbake-2.6.0
 - found 2.6.0 in filename of file in /nix/store/mn3b11ybbp508yngrds39czbycjhacf6-jbake-2.6.0
 - directory tree listing: https://gist.github.com/1cd96e2ec3fd1a83c4b62c8a7213936c
-
-cc @moaxcp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37997
-base-commit: 93a77eee1aa472a9a85a0546fc24681177716f5b
+ pkgs/development/tools/jbake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/jbake/default.nix b/pkgs/development/tools/jbake/default.nix
+index 045ade6e0edc..70b8e7f26638 100644
+--- a/pkgs/development/tools/jbake/default.nix
++++ b/pkgs/development/tools/jbake/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchzip, jre }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.5.1";
++  version = "2.6.0";
+   name = "jbake-${version}";
+ 
+   src = fetchzip {
+     url = "https://dl.bintray.com/jbake/binary/${name}-bin.zip";
+-    sha256 = "1ib5gvz6sl7k0ywx22anhz69i40wc6jj5lxjxj2aa14qf4lrw912";
++    sha256 = "1k71rz82fwyi51xhyghg8laz794xyz06d5apmxa9psy7yz184ylk";
+   };
+ 
+   buildInputs = [ jre ];
