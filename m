@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] compactor: init at 0.11.0
-Date: Wed, 28 Mar 2018 22:17:38 +0000
-Message-ID: <37680.merged.1522275458@nixpkgs.nixlore.dev>
-In-Reply-To: <37680@nixpkgs.nixlore.dev>
-References: <37680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/monit: restart if config changes
+Date: Wed, 28 Mar 2018 22:26:16 +0000
+Message-ID: <38020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37680
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38020
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df5f67de941860478781ccd35e8951c81f4b2ca5.
+###### Motivation for this change
+
+Monit did not restart if the config changed before.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38020
+base-commit: df5f67de941860478781ccd35e8951c81f4b2ca5
