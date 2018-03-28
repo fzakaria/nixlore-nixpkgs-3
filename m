@@ -1,23 +1,39 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackage.nipype: fix build
-Date: Wed, 28 Mar 2018 00:45:08 +0000
-Message-ID: <37952.rc177612787@nixpkgs.nixlore.dev>
-In-Reply-To: <37952.rc177608552@nixpkgs.nixlore.dev>
-References: <37952@nixpkgs.nixlore.dev> <37952.rc177608552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: Changed install flag from PREFIX to DESTDIR, deleted unneeded Makefile
+Date: Wed, 28 Mar 2018 00:48:05 +0000
+Message-ID: <37954.c376722455@nixpkgs.nixlore.dev>
+In-Reply-To: <37954@nixpkgs.nixlore.dev>
+References: <37954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37952#discussion_r177612787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37954#issuecomment-376722455
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-> @@ -36,6 +36,10 @@ buildPythonPackage rec {
->      sha256 = "47f62fda3d6b9a37aa407a6b78c80e91240aa71e61191ed00da68b02839fe258";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace "nipype/info.py" --replace "PROV_VERSION = '1.5.0'" "PROV_VERSION = '1.5.2'"
+I don't think this is what we want:
 
-At least something like `< 1.6.0` or  `< 2`. Also see https://github.com/NixOS/nixpkgs/issues/34775#issue-295974989
+```
+[nix-shell:~/git/nixpkgs]$ find /nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools/hooks
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools/hooks/bcachefs
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools/scripts
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools/scripts/local-premount
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/etc/initramfs-tools/scripts/local-premount/bcachefs
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/share
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/share/man
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/share/man/man8
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/share/man/man8/bcachefs.8
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/sbin
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/sbin/bcachefs
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/sbin/mkfs.bcachefs
+/nix/store/nraz5llxz6d7c4z6fca4gjb55br1fl1z-bcachefs-tools-unstable-2018-03-20/usr/local/sbin/fsck.bcachefs
+```
+
+`usr/local/sbin` is not added to PATH.
