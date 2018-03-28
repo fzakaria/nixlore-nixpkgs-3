@@ -1,31 +1,31 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] catfish: mark linux only
-Date: Wed, 28 Mar 2018 19:08:21 +0000
-Message-ID: <38013.patch.12e87a1ffbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] dlib: mark linux only
+Date: Wed, 28 Mar 2018 19:08:22 +0000
+Message-ID: <38013.patch.9b322eb45dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <38013@nixpkgs.nixlore.dev>
 References: <38013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/12e87a1ffbc11e0d266b166840dd0876ca22875e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/9b322eb45dbe22ff02daca7b70152bdda73dcf9e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/search/catfish/default.nix | 2 +-
+ pkgs/development/libraries/dlib/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/search/catfish/default.nix b/pkgs/applications/search/catfish/default.nix
-index 79af80ea75f5..adf0f51fc4cc 100644
---- a/pkgs/applications/search/catfish/default.nix
-+++ b/pkgs/applications/search/catfish/default.nix
-@@ -61,7 +61,7 @@ pythonPackages.buildPythonApplication rec {
-       options.
-     '';
-     license = licenses.gpl2Plus;
--    platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index 53ec9949f170..eaae1f7ecdad 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.dlib.net;
+     license = licenses.boost;
+     maintainers = with maintainers; [ christopherpoole ];
+-    platforms = platforms.all;
 +    platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
    };
  }
+ 
