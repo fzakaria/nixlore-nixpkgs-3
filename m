@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 11:43:56 +0000
-Message-ID: <37990.c376857247@nixpkgs.nixlore.dev>
-In-Reply-To: <37990@nixpkgs.nixlore.dev>
-References: <37990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] remove godot_headers in favour of a dev output on godot
+Date: Wed, 28 Mar 2018 11:44:00 +0000
+Message-ID: <37992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990#issuecomment-376857247
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37992
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37990&attempt_id=cd75675f-bc76-4630-8587-217a8e4dbe05)
+###### Motivation for this change
+It turns out that `godot_headers` is not guaranteed to be in sync with `godot`.  Rather than suffer two packages that must be in sync, let's copy the actual generated headers from the `godot` build out into a `dev` output, as is conventional.
 
-Attempted: mate.mate-power-manager
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/sbin/mate-power-backlight-helper
-shrinking /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/libexec/.mate-inhibit-applet-wrapped
-shrinking /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/libexec/.mate-brightness-applet-wrapped
-gzipping man pages under /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/libexec  /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/bin  /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/sbin
-patching script interpreter paths in /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1
-checking for references to /build in /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1...
-moving /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/sbin/* to /nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1/bin
-/nix/store/72z5rh6h4884v5zvr9f6mdvpk2myink3-mate-power-manager-1.20.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37992
+base-commit: 236a9189e3f6b4cc5410a816620cc8c2ba670734
