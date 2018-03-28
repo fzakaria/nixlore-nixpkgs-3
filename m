@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildRustCrate: fix equality testing
-Date: Wed, 28 Mar 2018 00:49:44 +0000
-Message-ID: <37928.c376722706@nixpkgs.nixlore.dev>
-In-Reply-To: <37928@nixpkgs.nixlore.dev>
-References: <37928@nixpkgs.nixlore.dev>
+Date: Wed, 28 Mar 2018 00:50:58 +0000
+Message-ID: <37928.rc177613458@nixpkgs.nixlore.dev>
+In-Reply-To: <37928.patch.d12cab3bb185@nixpkgs.nixlore.dev>
+References: <37928@nixpkgs.nixlore.dev> <37928.patch.d12cab3bb185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37928#issuecomment-376722706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37928#discussion_r177613458
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @P-E-Meunier
+> diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
+> @@ -19,7 +19,7 @@ let makeDeps = dependencies:
+>        echo_build_heading() {
+>         start=""
+>         end=""
+> -       if [[ x"${colors}" -eq x"always" ]]; then
+> +       if [[ x"${colors}" = x"always" ]]; then
+
+Is this `x"` stuff needed in any posix shell from this century?
