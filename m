@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dovecot: 2.3.0.1 -> 2.3.1
-Date: Wed, 28 Mar 2018 17:20:59 +0000
-Message-ID: <38000.c376966763@nixpkgs.nixlore.dev>
-In-Reply-To: <38000@nixpkgs.nixlore.dev>
-References: <38000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 17:22:24 +0000
+Message-ID: <37990.c376967221@nixpkgs.nixlore.dev>
+In-Reply-To: <37990@nixpkgs.nixlore.dev>
+References: <37990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38000#issuecomment-376966763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990#issuecomment-376967221
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38000&attempt_id=234b89ac-e042-4594-b9b2-9ce3a8e3ed8a)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37990&attempt_id=b68833d4-d7f9-4503-be1b-02f10e4d48d8)
 
-Attempted: tests.dovecot
+Attempted: mate.mate-power-manager
 
 Partial log (click to expand)
 ```
-building path(s) ‘/nix/store/1wi432hvvf5ak691kgbafqiiijywx4v6-etc’
-building path(s) ‘/nix/store/15ha5vwasfy1dlapnzrjb28p70imyaki-nixos-system-machine-18.09.git.35bb019’
-building path(s) ‘/nix/store/8k6hfrli3dbbkwg41dlnr6qkzfj7n80q-closure-info’
-/nix/store/aj9rz4k3xvg8q9fzqfnb0q123707zp0n-builder: line 1: .attrs.sh: No such file or directory
-builder for ‘/nix/store/vqaq97f8hh42p5nkb438367jri55b7j0-closure-info.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/zjvvx9pm6ip6skgzv51jkbvizg1swaii-run-nixos-vm.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/ymf2iacm5xs4xw3ww8aiqbgcdr6c9585-nixos-vm.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/4d52dg2bfbncs2dgl76w1sdfax0lpf2j-nixos-test-driver-dovecot.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/p5pixcbgdiv701yrlyz1r9rihwxvhriz-vm-test-run-dovecot.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/p5pixcbgdiv701yrlyz1r9rihwxvhriz-vm-test-run-dovecot.drv’ failed
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/hbh7hc1fmhgrf854fw2adjxzfq4dlvjx-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/141qh0sk0wj978wq7p03k61lzgaay8rd-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pgqs1hs22yjrj6i2wqzcmk9sbz35rx1d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/f2vxqfkhjikz95k9zmirpflx6kyfqgjf-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7lpdai2dwccfwmswiwqp6cpp48pm07jr-mate-desktop-1.20.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vikm2shas5bxjg9a8zj7348hrdmncmw0-mate-panel-1.20.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/hsdhpm8s6wl2k1qpx65f93g6lwqn69h5-mate-power-manager-1.20.1.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/hsdhpm8s6wl2k1qpx65f93g6lwqn69h5-mate-power-manager-1.20.1.drv' failed
 ```
