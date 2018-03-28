@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babeltrace: 1.5.4 -> 1.5.5
-Date: Wed, 28 Mar 2018 16:50:40 +0000
-Message-ID: <38009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babeltrace: 1.5.4 -> 1.5.5
+Date: Wed, 28 Mar 2018 16:50:41 +0000
+Message-ID: <38009.patch.85c3e39e65a7@nixpkgs.nixlore.dev>
+In-Reply-To: <38009@nixpkgs.nixlore.dev>
+References: <38009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38009/commits/85c3e39e65a7d1c9134e7152ac2d68aedbdf628e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/yhd43sy0rj5fr0gwh298l959b7bmcsh8-babeltrace-1.5.5/bin/babeltrace-log -h` and found version 1.5.5
 - found 1.5.5 with grep in /nix/store/yhd43sy0rj5fr0gwh298l959b7bmcsh8-babeltrace-1.5.5
 - directory tree listing: https://gist.github.com/d849a2026946a7542bc3e2e6a586d713
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38009
-base-commit: d5f356374cf85a2be9abad797be5e9f06cff7388
+ pkgs/development/tools/misc/babeltrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/babeltrace/default.nix b/pkgs/development/tools/misc/babeltrace/default.nix
+index d4a8d483e2e5..48cf4b31a176 100644
+--- a/pkgs/development/tools/misc/babeltrace/default.nix
++++ b/pkgs/development/tools/misc/babeltrace/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, glib, libuuid, popt, elfutils }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babeltrace-1.5.4";
++  name = "babeltrace-1.5.5";
+ 
+   src = fetchurl {
+     url = "http://www.efficios.com/files/babeltrace/${name}.tar.bz2";
+-    sha256 = "1h8zi7afilbfx4jvdlhhgysj6x01w3799mdk4mdcgax04fch6hwn";
++    sha256 = "1b78fam1gbsalga5pppn8ka461q35a9svz3mlbv82ssakdw4d4a0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
