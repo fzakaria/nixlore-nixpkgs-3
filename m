@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: Changed install flag from PREFIX to DESTDIR, deleted unneeded Makefile
-Date: Wed, 28 Mar 2018 01:00:12 +0000
-Message-ID: <37954.closed.1522198812@nixpkgs.nixlore.dev>
-In-Reply-To: <37954@nixpkgs.nixlore.dev>
-References: <37954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_patch_to_make_LXC_work,_see_https://gi?= =?utf-8?q?thub.com/lxc/lxc/issue=E2=80=A6?=
+Date: Wed, 28 Mar 2018 01:20:22 +0000
+Message-ID: <37862.c376728043@nixpkgs.nixlore.dev>
+In-Reply-To: <37862@nixpkgs.nixlore.dev>
+References: <37862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37954
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37862#issuecomment-376728043
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@qknight yes.
