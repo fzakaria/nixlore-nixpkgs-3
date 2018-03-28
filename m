@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.2.3 -> 7.2.4
-Date: Wed, 28 Mar 2018 08:03:45 +0000
-Message-ID: <37972.c376797883@nixpkgs.nixlore.dev>
-In-Reply-To: <37972@nixpkgs.nixlore.dev>
-References: <37972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.2.13 -> 10.2.14
+Date: Wed, 28 Mar 2018 08:05:16 +0000
+Message-ID: <37974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37972#issuecomment-376797883
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37974
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37972&attempt_id=24c894f7-0057-4beb-a70c-ac1f50541702)
+###### Motivation for this change
 
-Attempted: php
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-checking for references to /tmp/nix-build-php-7.2.4.drv-0 in /nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4...
-moving /nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4/sbin/* to /nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/amvb1gzii17wf1md98f2zdgnsksmw4q2-php-7.2.4-dev
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/amvb1gzii17wf1md98f2zdgnsksmw4q2-php-7.2.4-dev
-checking for references to /tmp/nix-build-php-7.2.4.drv-0 in /nix/store/amvb1gzii17wf1md98f2zdgnsksmw4q2-php-7.2.4-dev...
-/nix/store/zd063j6y1j63yj28jb8fl703r4kywr67-php-7.2.4
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37974
+base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
