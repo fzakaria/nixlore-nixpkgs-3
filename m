@@ -1,31 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb.connector-c: 2.3.4 -> 2.3.5
-Date: Wed, 28 Mar 2018 08:15:18 +0000
-Message-ID: <37976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb.connector-c: 2.3.4 -> 2.3.5
+Date: Wed, 28 Mar 2018 08:15:19 +0000
+Message-ID: <37976.patch.991fd430f3b9@nixpkgs.nixlore.dev>
+In-Reply-To: <37976@nixpkgs.nixlore.dev>
+References: <37976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37976/commits/991fd430f3b97353a6934db3926af6ba6ad33b45
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37976
-base-commit: 2162eb4bedc49b18ccb6386d946aad9a0c1680a8
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 25fee035cd5d..b67cc3bbe89d 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -167,11 +167,11 @@ everything = stdenv.mkDerivation (common // {
+ 
+ connector-c = stdenv.mkDerivation rec {
+   name = "mariadb-connector-c-${version}";
+-  version = "2.3.4";
++  version = "2.3.5";
+ 
+   src = fetchurl {
+     url = "https://downloads.mariadb.org/interstitial/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz/from/http%3A//ftp.hosteurope.de/mirror/archive.mariadb.org/?serve";
+-    sha256 = "1g1sq5knarxkfhpkcczr6qxmq12pid65cdkqnhnfs94av89hbswb";
++    sha256 = "0vvlfs56hxin130vh8pcs5w7jpv1yc6g76bhpzg88hnp4v1z8frg";
+     name   = "mariadb-connector-c-${version}-src.tar.gz";
+   };
+ 
