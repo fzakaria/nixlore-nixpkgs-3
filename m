@@ -1,32 +1,31 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeDBusConf: Look for .conf files in share/dbus-1/system.d/ too
-Date: Wed, 28 Mar 2018 12:11:01 +0000
-Message-ID: <37994.patch.70e8face4c21@nixpkgs.nixlore.dev>
-In-Reply-To: <37994@nixpkgs.nixlore.dev>
-References: <37994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-calc: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 12:21:54 +0000
+Message-ID: <37983.c376866936@nixpkgs.nixlore.dev>
+In-Reply-To: <37983@nixpkgs.nixlore.dev>
+References: <37983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37994/commits/70e8face4c210d372d2b8085a00a70a5ce5c8c21
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37983#issuecomment-376866936
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages install their dbus config files to `share/dbus-1/system.d` instead
-of `etc/dbus-1/system.d`, so look in both places.
----
- pkgs/development/libraries/dbus/make-system-conf.xsl | 1 +
- 1 file changed, 1 insertion(+)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37983&attempt_id=0b1c08f6-c512-49ca-ac84-1327ea259318)
 
-diff --git a/pkgs/development/libraries/dbus/make-system-conf.xsl b/pkgs/development/libraries/dbus/make-system-conf.xsl
-index 3d8b823437d6..dd644b4bce7c 100644
---- a/pkgs/development/libraries/dbus/make-system-conf.xsl
-+++ b/pkgs/development/libraries/dbus/make-system-conf.xsl
-@@ -27,6 +27,7 @@
-       <xsl:for-each select="str:tokenize($serviceDirectories)">
-         <servicedir><xsl:value-of select="." />/share/dbus-1/system-services</servicedir>
-         <includedir><xsl:value-of select="." />/etc/dbus-1/system.d</includedir>
-+        <includedir><xsl:value-of select="." />/share/dbus-1/system.d</includedir>
-       </xsl:for-each>
-     </busconfig>
-   </xsl:template>
+Attempted: mate.mate-calc
+
+Partial log (click to expand)
+```
+   Compiling rls-data v0.14.0
+   Compiling syntax_pos v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_pos)
+   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_errors)
+   Compiling backtrace v0.3.4
+building of '/nix/store/hbh7hc1fmhgrf854fw2adjxzfq4dlvjx-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/141qh0sk0wj978wq7p03k61lzgaay8rd-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pgqs1hs22yjrj6i2wqzcmk9sbz35rx1d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/f2vxqfkhjikz95k9zmirpflx6kyfqgjf-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/46s73ff3xka4gr6kapwlad9gnqfzavs7-mate-calc-1.20.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/46s73ff3xka4gr6kapwlad9gnqfzavs7-mate-calc-1.20.1.drv' failed
+```
