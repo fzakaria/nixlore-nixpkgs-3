@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 28 Mar 2018 05:09:03 +0000
-Message-ID: <30429.c376763134@nixpkgs.nixlore.dev>
-In-Reply-To: <30429@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
+Date: Wed, 28 Mar 2018 05:38:37 +0000
+Message-ID: <30333.c376767628@nixpkgs.nixlore.dev>
+In-Reply-To: <30333@nixpkgs.nixlore.dev>
+References: <30333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-376763134
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-376767628
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the keeping up with the good reviews despite my numerous hesitations in the implementation. Really happy to see it merged !
+Could one of you please try a recent 18.03 beta release with the systemd bump #36918? It's supposed to also fix this issue.
