@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.libmatekbd: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 12:39:13 +0000
-Message-ID: <37995.c376871629@nixpkgs.nixlore.dev>
-In-Reply-To: <37995@nixpkgs.nixlore.dev>
-References: <37995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: disable EFI support on AArch64
+Date: Wed, 28 Mar 2018 12:42:32 +0000
+Message-ID: <37996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37995#issuecomment-376871629
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37996
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37995&attempt_id=87191886-a1dc-463e-850e-5115acfecd0d)
+It seemingly isn't used by NixOS and currently breaks AArch64 build.
 
-Attempted: mate.libmatekbd
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1
-shrinking /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1/lib/libmatekbdui.so.4.2.0
-shrinking /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1/lib/libmatekbd.so.4.2.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1/lib
-patching script interpreter paths in /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1
-checking for references to /build in /nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1...
-/nix/store/8xg65wm90pl51pk04n0445v1x7pxqxkd-libmatekbd-1.20.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Waiting for @GrahamcOfBorg to build it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37996
+base-commit: 2162eb4bedc49b18ccb6386d946aad9a0c1680a8
