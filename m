@@ -1,38 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/8]_gnome3.gnome-themes-extra:_3.27.92_=E2=86=92_3.28?=
-Date: Wed, 28 Mar 2018 14:22:56 +0000
-Message-ID: <38001.patch.5d4f6024e887@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/8]_gnome3.libgweather:_3.28.0_=E2=86=92_3.28.1?=
+Date: Wed, 28 Mar 2018 14:22:57 +0000
+Message-ID: <38001.patch.d70b9e458a8e@nixpkgs.nixlore.dev>
 In-Reply-To: <38001@nixpkgs.nixlore.dev>
 References: <38001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001/commits/5d4f6024e887a34d8f0a4a66c841ae7ca4e81418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001/commits/d70b9e458a8e560e86bb3883be0041391f782c4f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-themes-extra/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/libgweather/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-themes-extra/default.nix b/pkgs/desktops/gnome-3/core/gnome-themes-extra/default.nix
-index dd11da3b11e2..0503d3baa6c1 100644
---- a/pkgs/desktops/gnome-3/core/gnome-themes-extra/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-themes-extra/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/libgweather/default.nix b/pkgs/desktops/gnome-3/core/libgweather/default.nix
+index 7c513e9398a5..fbae8fbcfbd4 100644
+--- a/pkgs/desktops/gnome-3/core/libgweather/default.nix
++++ b/pkgs/desktops/gnome-3/core/libgweather/default.nix
+@@ -3,7 +3,7 @@
  
  let
-   pname = "gnome-themes-extra";
--  version = "3.27.92";
-+  version = "3.28";
+   pname = "libgweather";
+-  version = "3.28.0";
++  version = "3.28.1";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation rec {
+ 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "04jwsg9f29vzhcmf146d3rr27c8ldra378m465ahsal9vaaiywcm";
-+    sha256 = "06aqg9asq2vqi9wr29bs4v8z2bf4manhbhfghf4nvw01y2zs0jvw";
+-    sha256 = "13z12ra5fhn7xhsrskd7q8dnc2qnd1kylhndg6zlhk0brj6yfjsr";
++    sha256 = "1qqbfgmlfs0g0v92rdl96v2b44yr3sqj9x7zpqv1nx9aaf486yhm";
    };
  
-   passthru = {
+   nativeBuildInputs = [ meson ninja pkgconfig gettext vala gtk-doc docbook_xsl gobjectIntrospection ];
