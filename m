@@ -1,33 +1,33 @@
-From: "theNerd247" <theNerd247@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HTML Reports Still Broken For Gnucash26
-Date: Wed, 28 Mar 2018 05:36:17 +0000
-Message-ID: <37962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [17.09] firefox{,-bin,-esr} updates for MFSA2018-10
+Date: Wed, 28 Mar 2018 05:40:51 +0000
+Message-ID: <37963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37962
-X-GitHub-Login: theNerd247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37963
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Generating reports in gnucash are still broken. I'm working from commit 8cbf295b6c1d33fded6a78c7665f980bc2bb72d4 and in `pkgs/applications/office/gnucash/2.6.nix` it states that HTML reports are currently broken. A git-blame shows this has been there since 2015 (not sure how accurate that is). Is there anything I can do to fix this?
+Backports updates from #37960 & 73a7d67795654d35647d217d6d1d3cb0f9cf0899
 
-### Steps to reproduce
+###### Things done
 
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.79, NixOS, 18.03.git.6390a93 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0pre5889_c287d731`
- - channels(noah): `""`
- - channels(root): `""`
- - nixpkgs: `/home/noah/src/com/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/37962
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37963
+base-commit: ae5c5c0680515b5caf915f89fd7fa4dc39943398
