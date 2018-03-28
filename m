@@ -1,206 +1,162 @@
 From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.qscintilla: Enable for python 3.
-Date: Wed, 28 Mar 2018 23:10:50 +0000
-Message-ID: <38022.patch.f43d3bd9d67d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qgis: add 3.0.1.
+Date: Wed, 28 Mar 2018 23:10:51 +0000
+Message-ID: <38022.patch.73ca16cedacd@nixpkgs.nixlore.dev>
 In-Reply-To: <38022@nixpkgs.nixlore.dev>
 References: <38022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022/commits/f43d3bd9d67dbc495d93c48f0d300bde33964406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022/commits/73ca16cedacdace146aeeb4de8aebe7184b56329
 X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uses the recommended configuration for python 3 and qt5. The config
-used for python 2 and qt 4 is unchanged from before.
 ---
- .../python-modules/qscintilla/base.nix        | 15 +++++++
- .../python-modules/qscintilla/default.nix     | 28 ++++++++++++
- .../python-modules/qscintilla/py3k.nix        | 36 +++++++++++++++
- .../qscintilla/qscintilla-pyqt5-widgets.patch | 12 +++++
- pkgs/top-level/python-packages.nix            | 45 +++++--------------
- 5 files changed, 103 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/python-modules/qscintilla/base.nix
- create mode 100644 pkgs/development/python-modules/qscintilla/default.nix
- create mode 100644 pkgs/development/python-modules/qscintilla/py3k.nix
- create mode 100644 pkgs/development/python-modules/qscintilla/qscintilla-pyqt5-widgets.patch
+ pkgs/applications/gis/qgis/3.0.nix            | 51 +++++++++++++++++++
+ pkgs/applications/gis/qgis/wrapped.nix        | 43 ++++++++++++++++
+ .../python-modules/OWSLib/default.nix         |  1 +
+ pkgs/top-level/all-packages.nix               | 10 +++-
+ 4 files changed, 104 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/gis/qgis/3.0.nix
+ create mode 100644 pkgs/applications/gis/qgis/wrapped.nix
 
-diff --git a/pkgs/development/python-modules/qscintilla/base.nix b/pkgs/development/python-modules/qscintilla/base.nix
+diff --git a/pkgs/applications/gis/qgis/3.0.nix b/pkgs/applications/gis/qgis/3.0.nix
 new file mode 100644
-index 000000000000..5e1e85f4ccba
+index 000000000000..f31297670748
 --- /dev/null
-+++ b/pkgs/development/python-modules/qscintilla/base.nix
-@@ -0,0 +1,15 @@
-+{ lib
-+, qscintillaCpp
-+}: rec {
-+  name = "qscintilla-${version}";
-+  version = qscintillaCpp.version;
-+  format = "other";
-+  src = qscintillaCpp.src;
++++ b/pkgs/applications/gis/qgis/3.0.nix
+@@ -0,0 +1,51 @@
++{ stdenv, lib, fetchurl, cmake, ninja, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
++, qwt, fcgi, python3Packages, libspatialindex, libspatialite, postgresql
++, txt2tags, openssl, libzip
++, qtbase, qtwebkit, qtsensors, qca-qt5, qtkeychain, qscintilla
++, withGrass ? true, grass
++}:
++with lib;
++let
++  pythonBuildInputs = with python3Packages;
++    [ python3Packages.qscintilla gdal jinja2 numpy psycopg2
++      chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip OWSLib six ];
++in stdenv.mkDerivation rec {
++  version = "3.0.1";
++  name = "qgis-unwrapped-${version}";
 +
-+  meta = with lib; {
-+    description = "A Python binding to QScintilla, Qt based text editing control";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ danbst ];
-+    platforms = platforms.linux;
++  src = fetchurl {
++    url = "http://qgis.org/downloads/qgis-${version}.tar.bz2";
++    sha256 = "1m24kjl784csbv0dgx1wbdwg8r92cpc1j718aaw85p7vgicm8acy";
++  };
++
++  inherit pythonBuildInputs;
++
++  buildInputs = [ flex openssl bison proj geos xlibsWrapper sqlite gsl qwt
++    fcgi libspatialindex libspatialite postgresql txt2tags libzip
++    qtbase qtwebkit qtsensors qca-qt5 qtkeychain qscintilla ] ++
++    (stdenv.lib.optional withGrass grass) ++ pythonBuildInputs;
++
++  nativeBuildInputs = [ cmake ninja ];
++
++  # Force this pyqt_sip_dir variable to point to the sip dir in PyQt5
++  #
++  # TODO: Correct PyQt5 to provide the expected directory and fix
++  # build to use PYQT5_SIP_DIR consistently.
++  postPatch = ''
++    substituteInPlace cmake/FindPyQt5.py \
++      --replace 'pyqtcfg.pyqt_sip_dir' '"${python3Packages.pyqt5}/share/sip/PyQt5"'
++  '';
++
++  cmakeFlags = [ "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
++                 "-DQSCI_SIP_DIR=${python3Packages.qscintilla}/share/sip/PyQt5"
++                 "-DCMAKE_SKIP_BUILD_RPATH=OFF" ] ++
++            stdenv.lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
++
++  meta = {
++    description = "User friendly Open Source Geographic Information System";
++    homepage = http://www.qgis.org;
++    license = stdenv.lib.licenses.gpl2Plus;
++    platforms = with stdenv.lib.platforms; linux;
++    maintainers = with stdenv.lib.maintainers; [viric];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/qscintilla/default.nix b/pkgs/development/python-modules/qscintilla/default.nix
+diff --git a/pkgs/applications/gis/qgis/wrapped.nix b/pkgs/applications/gis/qgis/wrapped.nix
 new file mode 100644
-index 000000000000..85c0c3bebdbe
+index 000000000000..13cb5088b12a
 --- /dev/null
-+++ b/pkgs/development/python-modules/qscintilla/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+, qscintillaCpp
-+, lndir
-+, pyqt4
++++ b/pkgs/applications/gis/qgis/wrapped.nix
+@@ -0,0 +1,43 @@
++{ stdenv, lib, fetchurl, openssl, python3Packages, makeWrapper, symlinkJoin
++, qgis3-unwrapped
 +}:
++with lib;
++symlinkJoin rec {
++  inherit (qgis3-unwrapped) version;
++  name = "qgis-${version}";
 +
-+let base = import ./base.nix { inherit lib qscintillaCpp; };
-+in buildPythonPackage (base // rec {
-+  buildInputs = [ lndir pyqt4.qt qscintillaCpp ];
-+  propagatedBuildInputs = [ pyqt4 ];
++  paths = [ qgis3-unwrapped ];
 +
-+  # TODO: with qscintilla 2.10 this will have to use configure.py
-+  preConfigure = ''
-+    mkdir -p $out
-+    lndir ${pyqt4} $out
-+    rm -rf "$out/nix-support"
-+    cd Python
-+    ${python.executable} ./configure-old.py \
-+        --destdir $out/lib/${python.libPrefix}/site-packages/PyQt4 \
-+        --apidir $out/api/${python.libPrefix} \
-+        -n ${qscintillaCpp}/include \
-+        -o ${qscintillaCpp}/lib \
-+        --sipdir $out/share/sip
++  nativeBuildInputs = [ makeWrapper python3Packages.wrapPython ];
++
++  # extend to add to the python environment of QGIS without rebuilding QGIS application.
++  pythonInputs = qgis3-unwrapped.pythonBuildInputs;
++
++  # use the source archive directly to avoid rebuilding when changing qgis distro
++  inherit (qgis3-unwrapped) src;
++
++  postBuild = ''
++    unpackPhase
++
++    buildPythonPath "$pythonInputs"
++
++    wrapProgram $out/bin/qgis \
++      --prefix PATH : $program_PATH \
++      --set PYTHONPATH $program_PYTHONPATH
++
++    # desktop link
++    mkdir -p $out/share/applications
++
++    sed "/^Exec=/c\Exec=$out/bin/qgis" \
++      < $sourceRoot/debian/qgis.desktop \
++      > $out/share/applications/qgis.desktop
++
++    # mime types
++    mkdir -p $out/share/mime/packages
++    cp $sourceRoot/debian/qgis.xml $out/share/mime/packages
++
++    # vector icon
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    cp $sourceRoot/images/icons/qgis_icon.svg $out/share/icons/hicolor/scalable/apps/qgis.svg
 +  '';
-+})
-diff --git a/pkgs/development/python-modules/qscintilla/py3k.nix b/pkgs/development/python-modules/qscintilla/py3k.nix
-new file mode 100644
-index 000000000000..7492e7031d02
---- /dev/null
-+++ b/pkgs/development/python-modules/qscintilla/py3k.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+, libsForQt5
-+, lndir
-+, pyqt5
-+, qt5
-+}:
-+
-+let
-+  qscintillaCpp = libsForQt5.qscintilla;
-+  base = import ./base.nix { inherit lib qscintillaCpp; };
-+in buildPythonPackage (base // {
-+  buildInputs = [ lndir qt5.qtbase qscintillaCpp ];
-+  propagatedBuildInputs = [ pyqt5 ];
-+
-+  # a dependency on QT's widget module is missing.
-+  patches = [ ./qscintilla-pyqt5-widgets.patch ];
-+
-+  preConfigure = ''
-+    mkdir -p $out
-+    lndir ${pyqt5} $out
-+    rm -rf "$out/nix-support"
-+    cd Python
-+    ${python.executable} ./configure.py \
-+        --pyqt=PyQt5 \
-+        --destdir=$out/lib/${python.libPrefix}/site-packages/PyQt5 \
-+        --stubsdir=$out/lib/${python.libPrefix}/site-packages/PyQt5 \
-+        --apidir=$out/api/${python.libPrefix} \
-+        --qsci-incdir=${qscintillaCpp}/include \
-+        --qsci-libdir=${qscintillaCpp}/lib \
-+        --pyqt-sipdir=${pyqt5}/share/sip/PyQt5 \
-+        --qsci-sipdir=$out/share/sip/PyQt5
-+  '';
-+})
-diff --git a/pkgs/development/python-modules/qscintilla/qscintilla-pyqt5-widgets.patch b/pkgs/development/python-modules/qscintilla/qscintilla-pyqt5-widgets.patch
-new file mode 100644
-index 000000000000..6c4b7bd72f3e
---- /dev/null
-+++ b/pkgs/development/python-modules/qscintilla/qscintilla-pyqt5-widgets.patch
-@@ -0,0 +1,12 @@
-+diff -u -r orig/Python/configure.py QScintilla_gpl-2.10.3/Python/configure.py
-+--- orig/Python/configure.py    2018-03-26 17:29:11.070069140 -0700
-++++ QScintilla_gpl-2.10.3/Python/configure.py   2018-03-26 17:29:30.304262024 -0700
-+@@ -314,6 +314,8 @@
-+         if target_configuration.qsci_features_dir is not None:
-+                      os.environ['QMAKEFEATURES'] = target_configuration.qsci_features_dir
-+
-++        qmake['QT'] = 'widgets printsupport'
-++
-+         return qmake
-+
-+     @staticmethod
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 849b0abe5e74..23c468bccfe6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8815,7 +8815,7 @@ in {
-   keyutils = callPackage ../development/python-modules/keyutils { };
++}
+diff --git a/pkgs/development/python-modules/OWSLib/default.nix b/pkgs/development/python-modules/OWSLib/default.nix
+index 408e6a502caa..4572f1f407b8 100644
+--- a/pkgs/development/python-modules/OWSLib/default.nix
++++ b/pkgs/development/python-modules/OWSLib/default.nix
+@@ -24,6 +24,7 @@ buildPythonPackage rec {
+   buildInputs = [ dateutil pep8 pillow pyproj pytz requests tox ];
+   checkInputs = [ pytest pytestcov ];
  
-   klein = callPackage ../development/python-modules/klein { };
-- 
++  # test runner finds no tests and fails build with no displayed error.
+   doCheck = false;
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79145b7f996e..7dfc58150a1e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17342,7 +17342,15 @@ with pkgs;
+ 
+   qemu-riscv = callPackage ../applications/virtualization/qemu/riscv.nix {};
+ 
+-  qgis = callPackage ../applications/gis/qgis {};
++  qgis3-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/3.0.nix {
++    postgresql = postgresql100;
++  };
 +
-   koji = callPackage ../development/python-modules/koji { };
++  qgis3 = callPackage ../applications/gis/qgis/wrapped.nix {};
++
++  qgis2 = callPackage ../applications/gis/qgis {};
++
++  qgis = qgis2;
  
-   kombu = buildPythonPackage rec {
-@@ -14045,38 +14045,17 @@ in {
-   # alias for an older package which did not support Python 3
-   Quandl = callPackage ../development/python-modules/quandl { };
+   qgroundcontrol = libsForQt5.callPackage ../applications/science/robotics/qgroundcontrol { };
  
--  qscintilla = disabledIf (isPy3k || isPyPy)
--    (buildPythonPackage rec {
--      # TODO: Qt5 support
--      name = "qscintilla-${version}";
--      version = pkgs.qscintilla.version;
--      format = "other";
--
--      src = pkgs.qscintilla.src;
--
--      buildInputs = with self; [ pkgs.xorg.lndir pyqt4.qt pyqt4 ];
--
--      preConfigure = ''
--        mkdir -p $out
--        lndir ${self.pyqt4} $out
--        rm -rf "$out/nix-support"
--        cd Python
--        ${python.executable} ./configure-old.py \
--            --destdir $out/lib/${python.libPrefix}/site-packages/PyQt4 \
--            --apidir $out/api/${python.libPrefix} \
--            -n ${pkgs.qscintilla}/include \
--            -o ${pkgs.qscintilla}/lib \
--            --sipdir $out/share/sip
--      '';
--
--      meta = with stdenv.lib; {
--        description = "A Python binding to QScintilla, Qt based text editing control";
--        license = licenses.lgpl21Plus;
--        maintainers = with maintainers; [ danbst ];
--        platforms = platforms.linux;
--      };
--    });
--
-+  qscintilla =
-+    if isPy3k then
-+      callPackage ../development/python-modules/qscintilla/py3k.nix {
-+        lndir = pkgs.xorg.lndir;
-+      }
-+    else disabledIf isPyPy (
-+      callPackage ../development/python-modules/qscintilla {
-+        qscintillaCpp = pkgs.qscintilla;
-+        lndir = pkgs.xorg.lndir;
-+      }
-+    );
- 
-   qserve = buildPythonPackage rec {
-     name = "qserve-0.2.8";
