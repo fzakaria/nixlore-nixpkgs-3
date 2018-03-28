@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saga: 6.2.0 -> 6.3.0
-Date: Wed, 28 Mar 2018 06:31:39 +0000
-Message-ID: <37966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saga: 6.2.0 -> 6.3.0
+Date: Wed, 28 Mar 2018 06:31:40 +0000
+Message-ID: <37966.patch.9b3570a7c99a@nixpkgs.nixlore.dev>
+In-Reply-To: <37966@nixpkgs.nixlore.dev>
+References: <37966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37966/commits/9b3570a7c99a0fbbf10ab3b48eb7b5bd6569a497
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,9 +28,30 @@ These checks were done:
 - found 6.3.0 with grep in /nix/store/2wk34cz1vvl58pzw8szv4fdy5qwcc1g9-saga-6.3.0
 - found 6.3.0 in filename of file in /nix/store/2wk34cz1vvl58pzw8szv4fdy5qwcc1g9-saga-6.3.0
 - directory tree listing: https://gist.github.com/338621d772f5e116a34641ab1a84ee1e
-
-cc @michelk for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37966
-base-commit: 8c76754f51e06ff1f3cb815b7b7a1ea02a08ab73
+ pkgs/applications/gis/saga/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
+index 847421de3b1f..a0f2e007555e 100644
+--- a/pkgs/applications/gis/saga/default.nix
++++ b/pkgs/applications/gis/saga/default.nix
+@@ -2,15 +2,15 @@
+   libharu, opencv, vigra, postgresql }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "saga-6.2.0";
++  name = "saga-6.3.0";
+ 
+   buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma jasper ];
+ 
+   enableParallelBuilding = true;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%206/SAGA%20-%206.2.0/saga-6.2.0.tar.gz";
+-    sha256 = "91b030892c894ba02eb4292ebfc9ccbf4acf3062118f2a89a9a11208773fa280";
++    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%206/SAGA%20-%206.3.0/saga-6.3.0.tar.gz";
++    sha256 = "0hyjim8fcp3mna1hig22nnn4ki3j6b7096am2amcs99sdr09jjxv";
+   };
+ 
+   meta = {
