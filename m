@@ -1,33 +1,52 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monit: restart if config changes
-Date: Wed, 28 Mar 2018 22:26:16 +0000
-Message-ID: <38020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/monit: restart if config changes
+Date: Wed, 28 Mar 2018 22:26:17 +0000
+Message-ID: <38020.patch.690fcc97ef69@nixpkgs.nixlore.dev>
+In-Reply-To: <38020@nixpkgs.nixlore.dev>
+References: <38020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38020/commits/690fcc97ef69f6f6692c4be0a6085038a6369d3c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Monit did not restart if the config changed before.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/monit.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38020
-base-commit: df5f67de941860478781ccd35e8951c81f4b2ca5
+diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
+index 71f50cc0f19d..d48e5c550abb 100644
+--- a/nixos/modules/services/monitoring/monit.nix
++++ b/nixos/modules/services/monitoring/monit.nix
+@@ -26,16 +26,10 @@ in
+ 
+     environment.systemPackages = [ pkgs.monit ];
+ 
+-    environment.etc = [
+-      {
+-        source = pkgs.writeTextFile {
+-          name = "monitrc";
+-          text = config.services.monit.config;
+-        };
+-        target = "monitrc";
+-        mode = "0400";
+-      }
+-    ];
++    environment.etc."monitrc" = {
++      text = config.services.monit.config;
++      mode = "0400";
++    };
+ 
+     systemd.services.monit = {
+       description = "Pro-active monitoring utility for unix systems";
+@@ -48,6 +42,8 @@ in
+         KillMode = "process";
+         Restart = "always";
+       };
++      restartTriggers = [ config.environment.etc."monitrc".source ];
+     };
++
+   };
+ }
