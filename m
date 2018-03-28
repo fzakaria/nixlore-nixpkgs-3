@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: 1.8.4 -> 1.8.5
-Date: Wed, 28 Mar 2018 13:23:19 +0000
-Message-ID: <37998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: 1.8.4 -> 1.8.5
+Date: Wed, 28 Mar 2018 13:23:20 +0000
+Message-ID: <37998.patch.6bf8d94c83e1@nixpkgs.nixlore.dev>
+In-Reply-To: <37998@nixpkgs.nixlore.dev>
+References: <37998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37998/commits/6bf8d94c83e1db91ba5db4644c47beda4f905c7b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - ran `/nix/store/skhmvmz0vcqa7gbpsppd0fwrh6a8n761-haproxy-1.8.5/bin/haproxy -v` and found version 1.8.5
 - found 1.8.5 with grep in /nix/store/skhmvmz0vcqa7gbpsppd0fwrh6a8n761-haproxy-1.8.5
 - directory tree listing: https://gist.github.com/1549b5d3c19c1a8193ffc81587748646
-
-cc @garbas for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37998
-base-commit: 93a77eee1aa472a9a85a0546fc24681177716f5b
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 598557380e28..50e4a34c3100 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -9,12 +9,12 @@ assert usePcre -> pcre != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "haproxy";
+-  version = "1.8.4";
++  version = "1.8.5";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${name}.tar.gz";
+-    sha256 = "19l4i0p92ahm3vaw42gz3rmmidfivk36mvqyhir81h6ywyjb01g3";
++    sha256 = "1j90p8wdj8criy05h9c0knnqg3d28znaga4s3jmxacjkm0zhh8hw";
+   };
+ 
+   buildInputs = [ openssl zlib ]
