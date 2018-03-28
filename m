@@ -1,31 +1,37 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radeontop: 2016-10-28 -> 2018-03-25
-Date: Wed, 28 Mar 2018 21:12:11 +0000
-Message-ID: <38018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radeontop: 2016-10-28 -> 2018-03-25
+Date: Wed, 28 Mar 2018 21:12:12 +0000
+Message-ID: <38018.patch.5aa058bfbba0@nixpkgs.nixlore.dev>
+In-Reply-To: <38018@nixpkgs.nixlore.dev>
+References: <38018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38018/commits/5aa058bfbba02d8a543f92010149b9aa626189d6
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To update to latest version. Note, I haven't been able to test this on a box that has a Radeon card.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38018
-base-commit: decfd44b196796b8f80aa436f1a836d45f20d2f1
+ pkgs/os-specific/linux/radeontop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/radeontop/default.nix b/pkgs/os-specific/linux/radeontop/default.nix
+index c87bec3a5264..504d25957858 100644
+--- a/pkgs/os-specific/linux/radeontop/default.nix
++++ b/pkgs/os-specific/linux/radeontop/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "radeontop-${version}";
+-  version = "2016-10-28";
++  version = "2018-03-25";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0y4rl8pm7p22s1ipyb75mlsk9qb6j4rd6nlqb3digmimnyxda1q3";
+-    rev = "v1.0";
++    sha256 = "0s41xy9nrzxmimkdg23fr86rqcfiw6iqh99zpph0j990l8yzmv9b";
++    rev = "v1.1";
+     repo = "radeontop";
+     owner = "clbr";
+   };
