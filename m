@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: 7.2.3 -> 7.2.4
-Date: Wed, 28 Mar 2018 07:39:18 +0000
-Message-ID: <37972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: 7.2.3 -> 7.2.4
+Date: Wed, 28 Mar 2018 07:39:19 +0000
+Message-ID: <37972.patch.43c6a3f23a34@nixpkgs.nixlore.dev>
+In-Reply-To: <37972@nixpkgs.nixlore.dev>
+References: <37972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37972/commits/43c6a3f23a3475736af39119c3189bf44fb3c8fd
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,9 +55,21 @@ These checks were done:
 - ran `/nix/store/jkzy4favahn0mxn1i9ags1zazg4z7y8l-php-7.2.4/bin/php-fpm --help` and found version 7.2.4
 - found 7.2.4 with grep in /nix/store/jkzy4favahn0mxn1i9ags1zazg4z7y8l-php-7.2.4
 - directory tree listing: https://gist.github.com/3c197892ad9174dae3d07c1dd61b418c
-
-cc @globin @etu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37972
-base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index e87d4e89a461..edbb26a3bddc 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -353,7 +353,7 @@ in {
+   };
+ 
+   php72 = generic {
+-    version = "7.2.3";
+-    sha256 = "14mzsp6ysjgc7f6vl0z0j996qf8n75yh0aga121dsr571fn5lwsa";
++    version = "7.2.4";
++    sha256 = "1wvy8jdd1l5hmdqgw7lq2ynkim3mxfsx8q7vp4il1jadfq6qlr8i";
+   };
+ }
