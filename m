@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaarli: 0.9.5 -> 0.9.6
-Date: Wed, 28 Mar 2018 06:46:41 +0000
-Message-ID: <37967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli: 0.9.5 -> 0.9.6
+Date: Wed, 28 Mar 2018 06:46:42 +0000
+Message-ID: <37967.patch.932048c12715@nixpkgs.nixlore.dev>
+In-Reply-To: <37967@nixpkgs.nixlore.dev>
+References: <37967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37967/commits/932048c12715d4bb0e8379da46c2e5b10abee458
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.9.6 with grep in /nix/store/4asag0l86pv5s0klsgh61zga9ih1sllq-shaarli-0.9.6
 - directory tree listing: https://gist.github.com/00a45b2940bf8949773bbdbe4e80767d
-
-cc @schneefux for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37967
-base-commit: f4e32ecb4956b69f0d4584c1eb2a2c28fa7d1e0f
+ pkgs/servers/web-apps/shaarli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/shaarli/default.nix b/pkgs/servers/web-apps/shaarli/default.nix
+index 4c4cd21cddf4..8f6722ed86ec 100644
+--- a/pkgs/servers/web-apps/shaarli/default.nix
++++ b/pkgs/servers/web-apps/shaarli/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "shaarli-${version}";
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
+-    sha256 = "133ffxyw9bf61rky01d3rkkm34np5z4kwmgwx6ygshl83y0ylnwf";
++    sha256 = "0vi59988bjxb1cyifh0fynpxa7l6cl0v57hrxima5c9iid10pw54";
+   };
+ 
+   outputs = [ "out" "doc" ];
