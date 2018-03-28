@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-calc: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 10:16:23 +0000
-Message-ID: <37983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-calc: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 10:16:24 +0000
+Message-ID: <37983.patch.fe12eb847494@nixpkgs.nixlore.dev>
+In-Reply-To: <37983@nixpkgs.nixlore.dev>
+References: <37983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37983/commits/fe12eb84749414a86cd2d0b8ed6c76de797f7bcb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.1 with grep in /nix/store/n3d10s2lcxwlq38y4ffdgbnnx9kid3a1-mate-calc-1.20.1
 - directory tree listing: https://gist.github.com/dd5057aba9569a13321ad8a61f05bea6
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37983
-base-commit: fc0e62a24a868111dfa5c61767d8c5978ac6801d
+ pkgs/desktops/mate/mate-calc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-calc/default.nix b/pkgs/desktops/mate/mate-calc/default.nix
+index efe8adae678e..5f968633d938 100644
+--- a/pkgs/desktops/mate/mate-calc/default.nix
++++ b/pkgs/desktops/mate/mate-calc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-calc-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "03cma6b00chd4026pbnh5i0ckpl8b1l7i1ppvcmbfbx0s3vpbc73";
++    sha256 = "00k063ia4dclvcpg1q733lbi56533s6mj8bgb1nrgna6y7zw4q87";
+   };
+ 
+   nativeBuildInputs = [
