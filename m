@@ -1,33 +1,40 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.phc-intel: 0.4.0-rev24 -> 0.4.0-rev25
-Date: Wed, 28 Mar 2018 20:35:06 +0000
-Message-ID: <38016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.phc-intel: 0.4.0-rev24 -> 0.4.0-rev25
+Date: Wed, 28 Mar 2018 20:35:07 +0000
+Message-ID: <38016.patch.fcb1e6f3c2a4@nixpkgs.nixlore.dev>
+In-Reply-To: <38016@nixpkgs.nixlore.dev>
+References: <38016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38016/commits/fcb1e6f3c2a459e23e48204cf942491b7049b2ed
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update, fixes compatibility with 4.15 kernel. Please backport to 18.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/phc-intel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38016
-base-commit: e53d195c4a578512b0fc599072ac88c0c664479b
+diff --git a/pkgs/os-specific/linux/phc-intel/default.nix b/pkgs/os-specific/linux/phc-intel/default.nix
+index 81db8a9f26d0..cc6ac64d58ad 100644
+--- a/pkgs/os-specific/linux/phc-intel/default.nix
++++ b/pkgs/os-specific/linux/phc-intel/default.nix
+@@ -6,14 +6,14 @@ assert stdenv.lib.versionAtLeast kernel.version "4.10";
+ 
+ let
+   release = "0.4.0";
+-  revbump = "rev24"; # don't forget to change forum download id...
++  revbump = "rev25"; # don't forget to change forum download id...
+ in stdenv.mkDerivation rec {
+   name = "linux-phc-intel-${version}-${kernel.version}";
+   version = "${release}-${revbump}";
+ 
+   src = fetchurl {
+-    sha256 = "02b4j8ap1fy09z36pmpplbw4vpwqdi16jyzw5kl0a60ydgxkmrpz";
+-    url = "http://www.linux-phc.org/forum/download/file.php?id=178";
++    sha256 = "1w91hpphd8i0br7g5qra26jdydqar45zqwq6jq8yyz6l0vb10zlz";
++    url = "http://www.linux-phc.org/forum/download/file.php?id=194";
+     name = "phc-intel-pack-${revbump}.tar.bz2";
+   };
+ 
