@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.28.1 -> 1.28.2
-Date: Wed, 28 Mar 2018 15:12:41 +0000
-Message-ID: <38004.c376923019@nixpkgs.nixlore.dev>
-In-Reply-To: <38004@nixpkgs.nixlore.dev>
-References: <38004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.10.2 -> 2.11
+Date: Wed, 28 Mar 2018 15:13:22 +0000
+Message-ID: <37979.c376923283@nixpkgs.nixlore.dev>
+In-Reply-To: <37979@nixpkgs.nixlore.dev>
+References: <37979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38004#issuecomment-376923019
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37979#issuecomment-376923283
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38004&attempt_id=1963db0f-68e4-414d-9d5d-d14c0c3afea2)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: busybox
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+`/nix/store/nh2qv0hhzggrpyh1jpyc86aqfwm2v469-newsboat-2.11/bin/newsboat -v` shows `2.10.2` for me.
