@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tachyon: 0.98.9 -> 0.99b2
-Date: Wed, 28 Mar 2018 05:09:20 +0000
-Message-ID: <37959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tachyon: 0.98.9 -> 0.99b2
+Date: Wed, 28 Mar 2018 05:09:21 +0000
+Message-ID: <37959.patch.b92a9e150465@nixpkgs.nixlore.dev>
+In-Reply-To: <37959@nixpkgs.nixlore.dev>
+References: <37959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37959/commits/b92a9e150465f176acad2e41e62f71df1f2e3a57
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,24 @@ These checks were done:
 - built on NixOS
 - ran `/nix/store/xpwz7yb6jqisimg2rw0xn5zh8n8i89fb-tachyon-0.99b2/bin/tachyon help` got 0 exit code
 - directory tree listing: https://gist.github.com/755515ff78d7dad0ef3e73cb3333c2d4
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37959
-base-commit: 5d86c50057173cb8bf82012e535ea991d9bb3f6b
+ pkgs/development/libraries/tachyon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
+index b1649da6459f..e4a24279c9b4 100644
+--- a/pkgs/development/libraries/tachyon/default.nix
++++ b/pkgs/development/libraries/tachyon/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl}:
+ stdenv.mkDerivation rec {
+   name = "tachyon-${version}";
+-  version = "0.98.9";
++  version = "0.99b2";
+   src = fetchurl {
+     url = "http://jedi.ks.uiuc.edu/~johns/tachyon/files/${version}/${name}.tar.gz";
+-    sha256 = "1ms0xr4ibrzz291ibm265lyjrdjrmhfrx0a70hwykhsdxn6jk8y6";
++    sha256 = "04m0bniszyg7ryknj8laj3rl5sspacw5nr45x59j2swcsxmdvn1v";
+   };
+   buildInputs = [];
+   preBuild = "cd unix";
