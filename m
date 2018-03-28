@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dovecot: 2.3.0.1 -> 2.3.1
-Date: Wed, 28 Mar 2018 20:05:55 +0000
-Message-ID: <38000.merged.1522267555@nixpkgs.nixlore.dev>
-In-Reply-To: <38000@nixpkgs.nixlore.dev>
-References: <38000@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk-2.20: build broken on hydra
+Date: Wed, 28 Mar 2018 20:08:32 +0000
+Message-ID: <37878.c377019123@nixpkgs.nixlore.dev>
+In-Reply-To: <37878@nixpkgs.nixlore.dev>
+References: <37878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38000
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37878#issuecomment-377019123
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e53d195c4a578512b0fc599072ac88c0c664479b.
+Maybe try setting ```enableParallelBuilding = false;``` ? Not sure if it will help but it has helped with some derivations in the past.
