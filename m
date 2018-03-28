@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome3 update
-Date: Wed, 28 Mar 2018 17:55:10 +0000
-Message-ID: <38001.merged.1522259710@nixpkgs.nixlore.dev>
-In-Reply-To: <38001@nixpkgs.nixlore.dev>
-References: <38001@nixpkgs.nixlore.dev>
+Subject: Re: manual fails to build on master
+Date: Wed, 28 Mar 2018 18:04:44 +0000
+Message-ID: <37903.c376980838@nixpkgs.nixlore.dev>
+In-Reply-To: <37903@nixpkgs.nixlore.dev>
+References: <37903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37903#issuecomment-376980838
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e8a13f7e5c0fb4d1791eb0f44fa013cb39a1035.
+I investigated the xsltproc thing a bit more:
+
+1. the `xsltproc` has a patch to remove the recursion.
+2. `xsltproc-ns` does not have an equivalent patch.
+
+I went for adding an equivalent patch to `xsltproc-ns`:
+
+* https://github.com/coreyoconnor/nixpkgs/tree/master/pkgs/data/sgml%2Bxml/stylesheets/xslt/docbook-xsl
+
+which might be overly aggressive. If that does look reasonable I'll open a PR for it.
