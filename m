@@ -1,53 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gsmartcontrol and ario collide
-Date: Wed, 28 Mar 2018 09:59:49 +0000
-Message-ID: <37981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.10.2 -> 2.11
+Date: Wed, 28 Mar 2018 10:00:05 +0000
+Message-ID: <37979.c376831120@nixpkgs.nixlore.dev>
+In-Reply-To: <37979@nixpkgs.nixlore.dev>
+References: <37979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37981
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37979#issuecomment-376831120
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37979&attempt_id=c6d23d2f-c168-4cd4-81be-08e207893d4d)
 
-I have `gsmartcontrol` installed
+Attempted: newsboat
 
+Partial log (click to expand)
 ```
-$ which gsmartcontrol
-/home/m/.nix-profile/bin/gsmartcontrol
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/bin
+patching script interpreter paths in /nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/contrib/bookmark-delicious.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/contrib/bookmark-pinboard.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/contrib/bookmark-scuttle.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/contrib/getpocket.com/create-pocket-user-token.sh: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11/contrib/getpocket.com/send-to-pocket.sh: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11...
+/nix/store/l8cqldxa9f51mwkh28pgqp6pkrzb04qs-newsboat-2.11
 ```
-
-and wanted to install `ario`: 
-
-```
-$ nix-env -iA nixos.ario
-installing 'ario-1.5.1'
-building '/nix/store/rp77jbk9b8r597477gl6wdn0fcxy82k1-user-environment.drv'...
-error: Packages '/nix/store/w1ns1nmfnydymswfqznqkckhgla4hfq0-gsmartcontrol-0.8.7/share/icons/hicolor/icon-theme.cache' and '/nix/store/ia576bhbypi1vhjgikyxyqx0g0vqy8d8-ario-1.5.1/share/icons/hicolor/icon-theme.cache' have the same priority '5'use 'nix-env --set-flag priority NUMBER INSTALLED_PKGNAME' to change the priority of one of the conflicting packages ('0' being the highest priority)
-builder for '/nix/store/rp77jbk9b8r597477gl6wdn0fcxy82k1-user-environment.drv' failed with exit code 1
-error: build of '/nix/store/rp77jbk9b8r597477gl6wdn0fcxy82k1-user-environment.drv' failed
-```
-
-### Steps to reproduce
-
-```
-nix-env -iA nixos.gsmartcontrol
-nix-env -iA nixos.ario
-```
-
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.24, NixOS, 18.09pre133621.56fb68dcef4 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre133621.56fb68dcef4"`
- - channels(m): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37981
