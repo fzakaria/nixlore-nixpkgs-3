@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20170714 -> 20180325
-Date: Wed, 28 Mar 2018 15:21:49 +0000
-Message-ID: <38006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20170714 -> 20180325
+Date: Wed, 28 Mar 2018 15:21:50 +0000
+Message-ID: <38006.patch.616cf3f7385a@nixpkgs.nixlore.dev>
+In-Reply-To: <38006@nixpkgs.nixlore.dev>
+References: <38006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38006/commits/616cf3f7385a6e57a5381d5277f24ebc93743a89
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 20180325 with grep in /nix/store/xlgh06iiayz3f6svbqhdvnmhklvi4w3i-chirp-daily-20180325
 - directory tree listing: https://gist.github.com/fe1b7b075a9c5f16ef47891d6730b7bb
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38006
-base-commit: c7d7abc51e5f9b9c7481a83c47b37508bf08b05b
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index 673ecdc85496..068d8e794547 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chirp-daily-${version}";
+-  version = "20170714";
++  version = "20180325";
+ 
+   src = fetchurl {
+     url = "http://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "1pglsmc0pf50w7df4vv30z5hmdxy4aqjl3qrv8kfiax7rld21gcy";
++    sha256 = "0z2m74hhkxvxchxv819wy947v3wl13kxrdq4kjjazzrlyaky921y";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
