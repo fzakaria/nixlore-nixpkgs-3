@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] petsc: 3.8.3 -> 3.8.4
-Date: Wed, 28 Mar 2018 07:54:20 +0000
-Message-ID: <37973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] petsc: 3.8.3 -> 3.8.4
+Date: Wed, 28 Mar 2018 07:54:21 +0000
+Message-ID: <37973.patch.85afb4e1e6fd@nixpkgs.nixlore.dev>
+In-Reply-To: <37973@nixpkgs.nixlore.dev>
+References: <37973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37973/commits/85afb4e1e6fdb325aaba60c35571be9caf3c4c61
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,7 +44,25 @@ These checks were done:
 - found 3.8.4 with grep in /nix/store/czmq31v2xa85ql17whbn05774cncbr4a-petsc-3.8.4
 - found 3.8.4 in filename of file in /nix/store/czmq31v2xa85ql17whbn05774cncbr4a-petsc-3.8.4
 - directory tree listing: https://gist.github.com/da90b8c44c7ed274deb2e1a2c7de8dad
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37973
-base-commit: 6f7ded7e77756c33cdfc45982b98582dfe424fe1
+ pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+index e1ce4b497470..ac8129c9032f 100644
+--- a/pkgs/development/libraries/science/math/petsc/default.nix
++++ b/pkgs/development/libraries/science/math/petsc/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "petsc-${version}";
+-  version = "3.8.3";
++  version = "3.8.4";
+ 
+   src = fetchurl {
+     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
+-    sha256 = "1b1yr93g6df8kx10ri2y26bp3l3w3jv10r80krnarbvyjgnw7y81";
++    sha256 = "1iy49gagxncx09d88kxnwkj876p35683mpfk33x37165si6xqy4z";
+   };
+ 
+   nativeBuildInputs = [ blas gfortran.cc.lib liblapack python ];
