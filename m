@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-panel: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 10:01:20 +0000
-Message-ID: <37982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-panel: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 10:01:21 +0000
+Message-ID: <37982.patch.2e08973f81ab@nixpkgs.nixlore.dev>
+In-Reply-To: <37982@nixpkgs.nixlore.dev>
+References: <37982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37982/commits/2e08973f81abfe1996636cfe1e2af431e415195c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,25 @@ These checks were done:
 - ran `/nix/store/k3l12ksm4cczvxiaj9g5j76ri43vi8xi-mate-panel-1.20.1/bin/.mate-panel-test-applets-wrapped --help` got 0 exit code
 - found 1.20.1 with grep in /nix/store/k3l12ksm4cczvxiaj9g5j76ri43vi8xi-mate-panel-1.20.1
 - directory tree listing: https://gist.github.com/5498a5168ebb3f4e2c6cd2cf3279ba16
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37982
-base-commit: fc0e62a24a868111dfa5c61767d8c5978ac6801d
+ pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 0adcb58758c3..df1c15bddd37 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-panel-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0cz1pfwvsmrjcd0wa83cid9yjcygla6rhigyr7f75d75kiknlcm7";
++    sha256 = "1vmvn93apvq6r9m823zyrncbxgsjr4nmigw9k4s4n05z8zd8wy8k";
+   };
+ 
+   nativeBuildInputs = [
