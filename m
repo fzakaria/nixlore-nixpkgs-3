@@ -1,43 +1,31 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?xfce4-13.libxfce4util_broken_on_latest_unstable:_=E2=80=98You_m?= =?utf-8?q?ust_have_"autoconf"_installed_on_your_system.=E2=80=99?=
-Date: Wed, 28 Mar 2018 11:37:06 +0000
-Message-ID: <37991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 11:42:21 +0000
+Message-ID: <37990.c376856907@nixpkgs.nixlore.dev>
+In-Reply-To: <37990@nixpkgs.nixlore.dev>
+References: <37990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37991
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990#issuecomment-376856907
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`$ nix-build '<nixpkgs>' -A xfce4-13.libxfce4util`
-```
-building '/nix/store/n8j7i2lm2mmfp3zvbcxi829kl6qp9mz4-libxfce4util-4.13.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/n6d5wziwsxl6lkgdqilfx0z0zdgj86s6-libxfce4util
-source root is libxfce4util
-patching sources
-xdtAutogenPhase
-xdt-autogen: You must have "autoconf" installed on your system.
-             Download the appropriate package for your distribution,
-             or get the source tarball at ftp://ftp.gnu.org/pub/gnu/.
-builder for '/nix/store/n8j7i2lm2mmfp3zvbcxi829kl6qp9mz4-libxfce4util-4.13.1.drv' failed with exit code 1
-```
-### Steps to reproduce
-Try to build `xfce4-13.libxfce4util`.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37990&attempt_id=9a45f4b1-94be-42d2-ad49-3cd071097449)
 
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 18.09pre133621.56fb68dcef4 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre133621.56fb68dcef4"`
- - channels(twey): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-power-manager
+
+Partial log (click to expand)
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/37991
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
