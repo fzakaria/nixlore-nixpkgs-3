@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-control-center: 1.20.0 -> 1.20.2
-Date: Wed, 28 Mar 2018 09:46:17 +0000
-Message-ID: <37980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-control-center: 1.20.0 -> 1.20.2
+Date: Wed, 28 Mar 2018 09:46:18 +0000
+Message-ID: <37980.patch.7688a1ce92ab@nixpkgs.nixlore.dev>
+In-Reply-To: <37980@nixpkgs.nixlore.dev>
+References: <37980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37980/commits/7688a1ce92abedae48fc109e2c39f17eb7ae7243
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,9 +49,25 @@ These checks were done:
 - ran `/nix/store/0m22i16f18nmpqwna76x1bazaqsbn7sb-mate-control-center-1.20.2/bin/.mate-control-center-wrapped --help` got 0 exit code
 - found 1.20.2 with grep in /nix/store/0m22i16f18nmpqwna76x1bazaqsbn7sb-mate-control-center-1.20.2
 - directory tree listing: https://gist.github.com/6185ae89e86df301c5213f917605137b
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37980
-base-commit: 7f1201cf740a4eee784a6e7308979b4d8a318bcd
+ pkgs/desktops/mate/mate-control-center/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
+index fdee351aeed5..6bde7d7a0172 100644
+--- a/pkgs/desktops/mate/mate-control-center/default.nix
++++ b/pkgs/desktops/mate/mate-control-center/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-control-center-${version}";
+-  version = "1.20.0";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0qq3ln40w7lxa7qvbvbsgdq1c5ybzqw3bw2x4z6y6brl4c77sbh7";
++    sha256 = "1x40gxrz1hrzbdfl8vbag231g08h45vaky5z827k44qwl6pjd6nl";
+   };
+ 
+   nativeBuildInputs = [
