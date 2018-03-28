@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 11:31:37 +0000
-Message-ID: <37990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 11:31:38 +0000
+Message-ID: <37990.patch.a478904130f2@nixpkgs.nixlore.dev>
+In-Reply-To: <37990@nixpkgs.nixlore.dev>
+References: <37990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990/commits/a478904130f2cd49ed45b939b96b7d9949484920
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,9 +37,25 @@ These checks were done:
 - ran `/nix/store/0qj1rkdjfc3yazdk2xa46147sg5rhzd4-mate-power-manager-1.20.1/bin/mate-power-backlight-helper --help` got 0 exit code
 - found 1.20.1 with grep in /nix/store/0qj1rkdjfc3yazdk2xa46147sg5rhzd4-mate-power-manager-1.20.1
 - directory tree listing: https://gist.github.com/a6a1ffa6917fe4c0aa8b463061551af2
-
-cc @romildo @chpatrick for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37990
-base-commit: 93a77eee1aa472a9a85a0546fc24681177716f5b
+ pkgs/desktops/mate/mate-power-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
+index ddde6acf0e0e..c056b1f62fbd 100644
+--- a/pkgs/desktops/mate/mate-power-manager/default.nix
++++ b/pkgs/desktops/mate/mate-power-manager/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-power-manager-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "038c2q5kqvqmkp1i93p4pp9x8p6a9i7lyn3nv522mq06qsbynbww";
++    sha256 = "1s46jvjcrai6xb2k0dy7i121b9ihfl5h3y5809fg9fzrbvw6bafn";
+   };
+ 
+   buildInputs = [
