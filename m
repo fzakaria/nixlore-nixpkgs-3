@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxcfs: 2.0.8 -> 3.0.0
-Date: Wed, 28 Mar 2018 10:46:28 +0000
-Message-ID: <37985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxcfs: 2.0.8 -> 3.0.0
+Date: Wed, 28 Mar 2018 10:46:29 +0000
+Message-ID: <37985.patch.9522d06e851a@nixpkgs.nixlore.dev>
+In-Reply-To: <37985@nixpkgs.nixlore.dev>
+References: <37985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37985/commits/9522d06e851ac8bf79c611d5cb90fcf3eac678fa
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - ran `/nix/store/8zp1vyhabqmk756rycka64phbc77q0pf-lxcfs-3.0.0/bin/lxcfs --version` and found version 3.0.0
 - found 3.0.0 with grep in /nix/store/8zp1vyhabqmk756rycka64phbc77q0pf-lxcfs-3.0.0
 - directory tree listing: https://gist.github.com/a1cba7cee628c2f7061269bc3f706957
-
-cc @mic92 @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37985
-base-commit: fc0e62a24a868111dfa5c61767d8c5978ac6801d
+ pkgs/os-specific/linux/lxcfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
+index 4f62b7eb128a..8c381877fdc9 100644
+--- a/pkgs/os-specific/linux/lxcfs/default.nix
++++ b/pkgs/os-specific/linux/lxcfs/default.nix
+@@ -3,13 +3,13 @@
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  name = "lxcfs-2.0.8";
++  name = "lxcfs-3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "lxcfs";
+     rev = name;
+-    sha256 = "04dzn6snqgw0znf7a7qdm64400jirip6q8amcx5fmz4705qdqahc";
++    sha256 = "0fsy2h7b5dkzvfm6m8vqzhnji42cszdn0b3ndnaxiwv3402ccmvk";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig help2man autoreconfHook ];
