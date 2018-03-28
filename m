@@ -1,33 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/dovecot: set group in config
-Date: Wed, 28 Mar 2018 14:20:48 +0000
-Message-ID: <38000.patch.6a15c8d6f7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <38000@nixpkgs.nixlore.dev>
-References: <38000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 14:22:04 +0000
+Message-ID: <37993.c376904817@nixpkgs.nixlore.dev>
+In-Reply-To: <37993@nixpkgs.nixlore.dev>
+References: <37993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38000/commits/6a15c8d6f7b339a542b0f8f25c12a2d6d1969715
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37993#issuecomment-376904817
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dovecot bump to 2.3.1 caused the dovecot service to fail to start
-because it would try to chgrp sockets to dovecot whereas our default
-dovecot group is called dovecot2.
----
- nixos/modules/services/mail/dovecot.nix | 1 +
- 1 file changed, 1 insertion(+)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37993&attempt_id=c259903a-50c9-403d-a38e-8d29180d571f)
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index b42c73b86668..543e732127a5 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -30,6 +30,7 @@ let
- 
-     ''
-       default_internal_user = ${cfg.user}
-+      default_internal_group = ${cfg.group}
-       ${optionalString (cfg.mailUser != null) "mail_uid = ${cfg.mailUser}"}
-       ${optionalString (cfg.mailGroup != null) "mail_gid = ${cfg.mailGroup}"}
- 
+Attempted: mate.mate-desktop
+
+Partial log (click to expand)
+```
+   Compiling backtrace v0.3.4
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/hbh7hc1fmhgrf854fw2adjxzfq4dlvjx-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/141qh0sk0wj978wq7p03k61lzgaay8rd-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pgqs1hs22yjrj6i2wqzcmk9sbz35rx1d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/f2vxqfkhjikz95k9zmirpflx6kyfqgjf-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/mz7zkvrp6m3r2as86469jq8s4kmwmdls-mate-desktop-1.20.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/mz7zkvrp6m3r2as86469jq8s4kmwmdls-mate-desktop-1.20.1.drv' failed
+```
