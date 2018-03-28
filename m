@@ -1,42 +1,31 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
-Date: Wed, 28 Mar 2018 07:17:43 +0000
-Message-ID: <37971.patch.aef19009235a@nixpkgs.nixlore.dev>
-In-Reply-To: <37971@nixpkgs.nixlore.dev>
-References: <37971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 6.2.0 -> 6.3.0
+Date: Wed, 28 Mar 2018 07:29:17 +0000
+Message-ID: <37966.c376789153@nixpkgs.nixlore.dev>
+In-Reply-To: <37966@nixpkgs.nixlore.dev>
+References: <37966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971/commits/aef19009235aee14c68460f622ceebaceeb4027b
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37966#issuecomment-376789153
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-flake8/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37966&attempt_id=f994c6e5-5fc7-4c58-b64f-a84fb45f3659)
 
-diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
-index d79f32a67662..b170f480e96e 100644
---- a/pkgs/development/python-modules/pytest-flake8/default.nix
-+++ b/pkgs/development/python-modules/pytest-flake8/default.nix
-@@ -1,9 +1,8 @@
- {lib, buildPythonPackage, fetchPypi, fetchpatch, pytest, flake8}:
- 
- buildPythonPackage rec {
--  name = "${pname}-${version}";
-   pname = "pytest-flake8";
--  version = "0.9.1";
-+  version = "1.0.0";
- 
-   # although pytest is a runtime dependency, do not add it as
-   # propagatedBuildInputs in order to allow packages depend on another version
-@@ -13,7 +12,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0032l4x2i5qn7ikaaw0kjs9f4ccpas21j564spyxwmx50wnhf5p7";
-+    sha256 = "01driw4sc6nfi3m3ii7d074pxi3h1h4mbiyad9crg5i1l5jxx5ir";
-   };
- 
-   checkPhase = ''
+Attempted: saga
+
+Partial log (click to expand)
+```
+shrinking /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/lib/saga/libgarden_3d_viewer.so
+shrinking /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/lib/saga/libclimate_tools.so
+shrinking /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/lib/saga/libshapes_polygons.so
+shrinking /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/lib/saga/libpj_georeference.so
+gzipping man pages under /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/lib  /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0/bin
+patching script interpreter paths in /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0
+checking for references to /build in /nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0...
+/nix/store/15s6z5lvi8hnai4j0m8gfxlzwbz2f35v-saga-6.3.0
+```
