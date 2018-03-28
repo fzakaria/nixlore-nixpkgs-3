@@ -1,37 +1,21 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_8/8]_gnome3.gpaste:_3.28.0_=E2=86=92_3.28.1?=
-Date: Wed, 28 Mar 2018 14:22:59 +0000
-Message-ID: <38001.patch.6e8a13f7e5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <38001@nixpkgs.nixlore.dev>
-References: <38001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.43.8 -> 1.44.1
+Date: Wed, 28 Mar 2018 14:36:44 +0000
+Message-ID: <37988.c376909854@nixpkgs.nixlore.dev>
+In-Reply-To: <37988@nixpkgs.nixlore.dev>
+References: <37988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38001/commits/6e8a13f7e5c0fb4d1791eb0f44fa013cb39a1035
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37988#issuecomment-376909854
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gpaste/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since I was curious, release notes:
 
-diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-index b24b51a0c334..361b1ac97f62 100644
---- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-@@ -2,12 +2,12 @@
- , pango, gtk3, gnome3, dbus, clutter, appstream-glib, wrapGAppsHook, systemd, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
--  version = "3.28.0";
-+  version = "3.28.1";
-   name = "gpaste-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/Keruspe/GPaste/archive/v${version}.tar.gz";
--    sha256 = "15zigqmhd2x58ml0rl6srgvpx8ms7a3dapphcr75563pacv46mir";
-+    sha256 = "19rdi2syshrk32hqnjh63fm0wargw546j5wlsnsg1axml0x1xww9";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig vala wrapGAppsHook ];
+* https://github.com/tytso/e2fsprogs/blob/master/doc/RelNotes/v1.43.9.txt
+* https://github.com/tytso/e2fsprogs/blob/master/doc/RelNotes/v1.44.0.txt
+* https://github.com/tytso/e2fsprogs/blob/master/doc/RelNotes/v1.44.1.txt
+
+LGTM, btw! :)
