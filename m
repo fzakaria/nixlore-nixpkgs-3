@@ -1,30 +1,31 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] schroedinger: mark linux only
-Date: Wed, 28 Mar 2018 19:08:43 +0000
-Message-ID: <38013.patch.df776afc3dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] sg3_utils: mark linux only
+Date: Wed, 28 Mar 2018 19:08:44 +0000
+Message-ID: <38013.patch.1a9423ad6dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <38013@nixpkgs.nixlore.dev>
 References: <38013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/df776afc3dc2e648c1b1dbd7bb1f9482b59b0e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013/commits/1a9423ad6dc9296bed3329b576ea02278a050a45
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/schroedinger/default.nix | 2 +-
+ pkgs/tools/system/sg3_utils/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/schroedinger/default.nix b/pkgs/development/libraries/schroedinger/default.nix
-index d8e67baa13df..2309719c2bdc 100644
---- a/pkgs/development/libraries/schroedinger/default.nix
-+++ b/pkgs/development/libraries/schroedinger/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation {
-     homepage = http://diracvideo.org/;
-     maintainers = [ maintainers.spwhitt ];
-     license = [ licenses.mpl11 licenses.lgpl2 licenses.mit ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
+diff --git a/pkgs/tools/system/sg3_utils/default.nix b/pkgs/tools/system/sg3_utils/default.nix
+index c1c4527d0a0a..ca1af7a74e4b 100644
+--- a/pkgs/tools/system/sg3_utils/default.nix
++++ b/pkgs/tools/system/sg3_utils/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://sg.danny.cz/sg/;
+     description = "Utilities that send SCSI commands to devices";
+-    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
+     maintainers = [ ];
    };
  }
