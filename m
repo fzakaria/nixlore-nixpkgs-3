@@ -1,33 +1,36 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: 1.43.8 -> 1.44.1
-Date: Wed, 28 Mar 2018 11:02:20 +0000
-Message-ID: <37988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: 1.43.8 -> 1.44.1
+Date: Wed, 28 Mar 2018 11:02:21 +0000
+Message-ID: <37988.patch.4542ac03d7e6@nixpkgs.nixlore.dev>
+In-Reply-To: <37988@nixpkgs.nixlore.dev>
+References: <37988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37988/commits/4542ac03d7e6e5479aef270dbed04c0104563272
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need large_dir features that ships with 1.44.0 for huge hydra.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37988
-base-commit: 9f24495851b45292d9bb42733ca43af149b493b4
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 6326cda35397..558a99176603 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, pkgconfig, libuuid, gettext, texinfo }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "e2fsprogs-1.43.8";
++  name = "e2fsprogs-1.44.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/e2fsprogs/${name}.tar.gz";
+-    sha256 = "1pn33rap3lcjm3gx07pmgyhx4j634gja63phmi4g5dq8yj0z8ciz";
++    sha256 = "1rn1nvp8kcvjmbh2bxrjfbrz7zz519d52rrxqvc50l0hzs6hda55";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "info" ];
