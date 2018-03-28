@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.libmatekbd: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 22:53:42 +0000
-Message-ID: <37995.merged.1522277622@nixpkgs.nixlore.dev>
-In-Reply-To: <37995@nixpkgs.nixlore.dev>
-References: <37995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 22:54:13 +0000
+Message-ID: <37993.merged.1522277653@nixpkgs.nixlore.dev>
+In-Reply-To: <37993@nixpkgs.nixlore.dev>
+References: <37993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37993
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7893cb22dc09d9a35919188382f0c45b43abbe07.
+Merged into master as 8925cb523862f0cca5d94f2908fed18c0368f1b8.
