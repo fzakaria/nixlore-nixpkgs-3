@@ -1,15 +1,33 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [17.09] openssl{,1_1_0} update (1.0.2o, 1.1.0h)
-Date: Wed, 28 Mar 2018 05:41:59 +0000
-Message-ID: <37947.merged.1522215719@nixpkgs.nixlore.dev>
-In-Reply-To: <37947@nixpkgs.nixlore.dev>
-References: <37947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [18.03] firefox{,-bin,-esr} updates for MFSA2018-10
+Date: Wed, 28 Mar 2018 05:43:44 +0000
+Message-ID: <37964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37964
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as a58c1ce60487b8732bc0cd1cb8778c186fa9f68a.
+###### Motivation for this change
+
+Backports updates from #37960 & 73a7d67795654d35647d217d6d1d3cb0f9cf0899
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/37964
+base-commit: caba43d6facded229e6626f9f044d2220d26cf0a
