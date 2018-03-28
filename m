@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-power-manager: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 22:56:43 +0000
-Message-ID: <37990.merged.1522277803@nixpkgs.nixlore.dev>
-In-Reply-To: <37990@nixpkgs.nixlore.dev>
-References: <37990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-settings-daemon: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 22:57:10 +0000
+Message-ID: <37989.merged.1522277830@nixpkgs.nixlore.dev>
+In-Reply-To: <37989@nixpkgs.nixlore.dev>
+References: <37989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37989
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1c4a9cd3cc5f196b421c99ca503b33d86eb1f8d.
+Merged into master as c448399b3a2a1bccd5013d007368223fc27cf2af.
