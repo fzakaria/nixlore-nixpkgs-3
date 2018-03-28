@@ -1,20 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_udisks2:_2.1.6_=E2=86=92_2.7.6?=
-Date: Tue, 27 Mar 2018 20:11:43 +0000
-Message-ID: <35551.c376658865@nixpkgs.nixlore.dev>
-In-Reply-To: <35551@nixpkgs.nixlore.dev>
-References: <35551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init bulletml and rrootage
+Date: Wed, 28 Mar 2018 13:10:16 +0000
+Message-ID: <35482.rc177743111@nixpkgs.nixlore.dev>
+In-Reply-To: <35482.rc172063312@nixpkgs.nixlore.dev>
+References: <35482@nixpkgs.nixlore.dev> <35482.rc172063312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35551#issuecomment-376658865
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35482#discussion_r177743111
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works (on top of recent staging changes) w/musl, with the following change:
+> diff --git a/pkgs/games/rrootage/default.nix b/pkgs/games/rrootage/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +in stdenv.mkDerivation {
+> +  name = "rrootage-${version}";
+> +  src = fetchurl {
+> +    url = "http://downloads.sourceforge.net/rrootage/rRootage-${version}.tar.gz";
+> +    sha256 = "01zzg4ih3kmbhsn1p9zr7g8srv1d2dhrp8cdd86y9qq233idnkln";
+> +  };
+> +
+> +  patches = [
 
-https://github.com/dtzWill/nixpkgs/commit/3fd44d9caa635cf80e872a810653cebf7fcac096
+I'm checking right now, but I'm unsure about some.
 
-Which can probably be reduced to just building `libblockdev` with `--without-dm` (and drop `dmraid` dep) which upstream says is okay/reasonable if we're only using libblockdev as a dependency of udisks2.
-(See commit message for links to this)
+For example removing [this patch](https://sources.debian.org/src/rrootage/0.23a-12/debian/patches/10_deg_out_of_range.patch/) seems to have no effect on the runtime behavior of rrootage, but looking at the description it makes sense to include it anyway.
+
+What do you think I should do?
