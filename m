@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telepathy-gabble: 0.18.3 -> 0.18.4
-Date: Wed, 28 Mar 2018 05:34:32 +0000
-Message-ID: <37961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telepathy-gabble: 0.18.3 -> 0.18.4
+Date: Wed, 28 Mar 2018 05:34:33 +0000
+Message-ID: <37961.patch.14e24db9dba4@nixpkgs.nixlore.dev>
+In-Reply-To: <37961@nixpkgs.nixlore.dev>
+References: <37961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37961/commits/14e24db9dba463cc6c6a37d5fe3914dfe10b983a
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ These checks were done:
 - found 0.18.4 with grep in /nix/store/pg936ixgiw96xqsrdzbwc1civylmy1q5-telepathy-gabble-0.18.4
 - found 0.18.4 in filename of file in /nix/store/pg936ixgiw96xqsrdzbwc1civylmy1q5-telepathy-gabble-0.18.4
 - directory tree listing: https://gist.github.com/92190024cdfe17a3e79730f988d904f6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37961
-base-commit: 5d86c50057173cb8bf82012e535ea991d9bb3f6b
+ .../instant-messengers/telepathy/gabble/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+index 40de405e0d2e..2d880bef753e 100644
+--- a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+@@ -2,11 +2,11 @@
+ , sqlite, libsoup, libnice, gnutls}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "telepathy-gabble-0.18.3";
++  name = "telepathy-gabble-0.18.4";
+ 
+   src = fetchurl {
+     url = "http://telepathy.freedesktop.org/releases/telepathy-gabble/${name}.tar.gz";
+-    sha256 = "1hl9k6jwn2afwwv7br16wfw5szdhwxqziba47xd8vjwvgrh19iwf";
++    sha256 = "174nlkqm055vrhv11gy73m20jbsggcb0ddi51c7s9m3j5ibr2p0i";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig libxslt ];
