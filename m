@@ -1,32 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcachefs-tools: Changed install flag from PREFIX to DESTDIR, deleted unneeded Makefile
-Date: Wed, 28 Mar 2018 00:33:45 +0000
-Message-ID: <37954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs-tools: Changed install flag from PREFIX to DESTDIR, deleted unneeded Makefile
+Date: Wed, 28 Mar 2018 00:33:46 +0000
+Message-ID: <37954.patch.c5b37ffce8a5@nixpkgs.nixlore.dev>
+In-Reply-To: <37954@nixpkgs.nixlore.dev>
+References: <37954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37954/commits/c5b37ffce8a5e0778edd471724f3749b415ac9aa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As per @wmertens comments in #37905
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/filesystems/bcachefs-tools/Makefile.patch | 13 -------------
+ pkgs/tools/filesystems/bcachefs-tools/default.nix   |  3 +--
+ 2 files changed, 1 insertion(+), 15 deletions(-)
+ delete mode 100644 pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/37954
-base-commit: 15c744a06d606ac5f9f53498756765a4764ce6ca
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch b/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
+deleted file mode 100644
+index 812f9954cf20..000000000000
+--- a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index af7a206..553ac70 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -47,7 +47,7 @@ ifeq ($(PREFIX),/usr)
+- 	INITRAMFS_DIR=$(PREFIX)/share/initramfs-tools
+- else
+- 	ROOT_SBINDIR=$(PREFIX)/sbin
+--	INITRAMFS_DIR=/etc/initramfs-tools
+-+	INITRAMFS_DIR=$(PREFIX)/etc/initramfs-tools
+- endif
+- 
+- .PHONY: all
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 3684b216cd75..223240ce79f9 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -13,9 +13,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ attr libuuid libscrypt libsodium keyutils liburcu zlib libaio zstd ];
+-  patches = [ ./Makefile.patch ];
+ 
+-  installFlags = [ "PREFIX=$(out)" ];
++  installFlags = [ "DESTDIR=$(out)" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Tool for managing bcachefs filesystems";
