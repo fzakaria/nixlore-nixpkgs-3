@@ -1,19 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update JDK 9 and Eclipse to GTK 3
-Date: Tue, 27 Mar 2018 21:10:59 +0000
-Message-ID: <36703.c376676686@nixpkgs.nixlore.dev>
+Date: Wed, 28 Mar 2018 00:45:18 +0000
+Message-ID: <36703.c376722004@nixpkgs.nixlore.dev>
 In-Reply-To: <36703@nixpkgs.nixlore.dev>
 References: <36703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36703#issuecomment-376676686
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36703#issuecomment-376722004
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be fine to move jdk9 to gtk3+ personally (though I don't use a lot of the GTK/UX components admittedly, I often run headless). However, I think the `jdk9` package is not really long for this world as it's been EOL'd.
+Perhaps it is pointless now that 10 is out and 9 is EOL'd; if you want me to close this and just open a PR to remove 9 entirely instead, I'm okay with that.
 
-But it would be nice not to drop this patch on the floor and force a rebase, provided it can build fine and downstream packages are OK.
+I have a similar patch for openjdk10 (https://github.com/jerith666/nixpkgs/commit/599071d21271de79c5c094cbb93670102516a32c), which I'll make a PR for as soon as #37870 is merged.
 
-I wonder if this makes any (noticeable) impact on closure size...
+I've been on vacation the last couple of days, but once I'm back at work I plan to roll eclipse forward to 10 as well, and will report in the PR for 599071d2 how well that goes.  I can also try to find some time to check the closure size too.
