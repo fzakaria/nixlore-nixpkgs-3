@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] convmv: 2.04 -> 2.05
-Date: Wed, 28 Mar 2018 15:06:47 +0000
-Message-ID: <38005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] convmv: 2.04 -> 2.05
+Date: Wed, 28 Mar 2018 15:06:48 +0000
+Message-ID: <38005.patch.f9313bf4aa87@nixpkgs.nixlore.dev>
+In-Reply-To: <38005@nixpkgs.nixlore.dev>
+References: <38005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38005/commits/f9313bf4aa87f4bc7330ed0d467462db2f82fb60
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.05 with grep in /nix/store/m6nrjfc07fmfrb5bgqa47r4rqg3m33bm-convmv-2.05
 - directory tree listing: https://gist.github.com/f979cfc98f20cef8a081e913a83cca1f
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38005
-base-commit: c7d7abc51e5f9b9c7481a83c47b37508bf08b05b
+ pkgs/tools/misc/convmv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/convmv/default.nix b/pkgs/tools/misc/convmv/default.nix
+index e6ff7e99353b..253e6a50b361 100644
+--- a/pkgs/tools/misc/convmv/default.nix
++++ b/pkgs/tools/misc/convmv/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "convmv-2.04";
++  name = "convmv-2.05";
+ 
+   src = fetchurl {
+     url = "http://www.j3e.de/linux/convmv/${name}.tar.gz";
+-    sha256 = "075xn1ill26hbhg4nl54sp75b55db3ikl7lvhqb9ijvkpi67j6yy";
++    sha256 = "19hwv197p7c23f43vvav5bs19z9b72jzca2npkjsxgprwj5ardjk";
+   };
+ 
+   preBuild=''
