@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tvheadend: 4.2.5 -> 4.2.6
-Date: Wed, 28 Mar 2018 05:49:34 +0000
-Message-ID: <37965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tvheadend: 4.2.5 -> 4.2.6
+Date: Wed, 28 Mar 2018 05:49:35 +0000
+Message-ID: <37965.patch.8a1c9a2ce260@nixpkgs.nixlore.dev>
+In-Reply-To: <37965@nixpkgs.nixlore.dev>
+References: <37965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37965/commits/8a1c9a2ce26020e4bd981c577f6ad31c1752dc2b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,9 +41,29 @@ These checks were done:
 - ran `/nix/store/b6w4xxckl2r7raw0zcyiq27f79cv16ng-tvheadend-4.2.6/bin/.tvheadend-wrapped help` and found version 4.2.6
 - found 4.2.6 with grep in /nix/store/b6w4xxckl2r7raw0zcyiq27f79cv16ng-tvheadend-4.2.6
 - directory tree listing: https://gist.github.com/9bfa9dd5fc53c3f7b58b2db82fee94ef
-
-cc @simonvandel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37965
-base-commit: 5d86c50057173cb8bf82012e535ea991d9bb3f6b
+ pkgs/servers/tvheadend/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
+index c5e2b45fe96d..c0a3b5a28c31 100644
+--- a/pkgs/servers/tvheadend/default.nix
++++ b/pkgs/servers/tvheadend/default.nix
+@@ -3,7 +3,7 @@
+ , which, zlib }:
+ 
+ let
+-  version = "4.2.5";
++  version = "4.2.6";
+ 
+ in stdenv.mkDerivation rec {
+   name = "tvheadend-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
+     owner  = "tvheadend";
+     repo   = "tvheadend";
+     rev    = "v${version}";
+-    sha256 = "199b0xm4lfdspmrirvzzg511yh358awciz23zmccvlvq86b548pz";
++    sha256 = "0rnhk0r34mfmz3cnf735nzkkyal7pnv16hfyrs0g4v5rk99rlab3";
+   };
+ 
+   buildInputs = [
