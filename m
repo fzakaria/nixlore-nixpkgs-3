@@ -1,21 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nox-review broken with nix-shell --pure
-Date: Wed, 28 Mar 2018 19:01:16 +0000
-Message-ID: <37970.c376999285@nixpkgs.nixlore.dev>
-In-Reply-To: <37970@nixpkgs.nixlore.dev>
-References: <37970@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] disable broken packages on darwin
+Date: Wed, 28 Mar 2018 19:08:18 +0000
+Message-ID: <38013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37970#issuecomment-376999285
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38013
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a pretty common issue. See discussion in madjar/nox#19. Most likely you will have to set LC_ALL in nix-shell:
+###### Motivation for this change
 
-```
-export LC_ALL=en_us.UTF-8
-```
+/cc ZHF #36454
 
-Technically LC_ALL is an impurity that --pure will overwrite (run printenv inside nix-shell to see what is provided). It's not very easy to solve because we don't want things from your environment "leaking" into nix-shell for build purposes (although there are a few exceptions see https://github.com/NixOS/nix/blob/12913ccf454c1bc82a51c59872f8185b40c533c5/src/nix-build/nix-build.cc#L371). Maybe we should add LC_ALL as a keep var? Although for now I would suggest just leaving out '--pure'.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38013
+base-commit: c45eadf31ddf61328a33dc9215c4b1f1f4f2c0d2
