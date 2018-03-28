@@ -1,40 +1,31 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terminus not found by fontconfig in 18.03
-Date: Wed, 28 Mar 2018 21:04:52 +0000
-Message-ID: <38017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radeontop: 2016-10-28 -> 2018-03-25
+Date: Wed, 28 Mar 2018 21:12:11 +0000
+Message-ID: <38018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38017
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38018
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-With `pkgs.terminus_font`, a bitmap font, in `fonts.fonts`, as of 18.03 `fc-match Terminus` does not find the font, `fc-cache -v |grep fonts/terminus` returns `existing cache is valid: 0 fonts, 0 dirs`, and fontconfig-based programs formerly configured to use it switch to a fallback font.
+###### Motivation for this change
 
-In 17.09, the font is found correctly, and `fc-cache -v |grep fonts/terminus` returns `existing cache is valid: 18 fonts, 0 dirs`. Strangely, `xlsfonts` is able to find the font in both 17.09 and 18.03. `fc-scan` seems to successfully process the font files.
+To update to latest version. Note, I haven't been able to test this on a box that has a Radeon card.
 
-The contents of the font directory appear to be the same on both systems:
-```
-fonts.dir        ter-x12n.pcf.gz  ter-x16b.pcf.gz  ter-x18n.pcf.gz  ter-x22b.pcf.gz  ter-x24n.pcf.gz  ter-x32b.pcf.gz
-fonts.scale      ter-x14b.pcf.gz  ter-x16n.pcf.gz  ter-x20b.pcf.gz  ter-x22n.pcf.gz  ter-x28b.pcf.gz  ter-x32n.pcf.gz
-ter-x12b.pcf.gz  ter-x14n.pcf.gz  ter-x18b.pcf.gz  ter-x20n.pcf.gz  ter-x24b.pcf.gz  ter-x28n.pcf.gz
-```
+###### Things done
 
-### Steps to reproduce
-
-Set `fonts.fonts = [ pkgs.terminus_font ];` and attempt to use the font, e.g. with `fc-match Terminus`.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.27, NixOS, 18.03pre131327.0e7c9b32817 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03pre131327.0e7c9b32817"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38017
+GitHub: https://github.com/NixOS/nixpkgs/pull/38018
+base-commit: decfd44b196796b8f80aa436f1a836d45f20d2f1
