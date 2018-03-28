@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.2.3 -> 7.2.4
-Date: Wed, 28 Mar 2018 08:22:56 +0000
-Message-ID: <37972.c376803106@nixpkgs.nixlore.dev>
-In-Reply-To: <37972@nixpkgs.nixlore.dev>
-References: <37972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.pluma: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 08:23:11 +0000
+Message-ID: <37975.c376803165@nixpkgs.nixlore.dev>
+In-Reply-To: <37975@nixpkgs.nixlore.dev>
+References: <37975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37972#issuecomment-376803106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37975#issuecomment-376803165
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37972&attempt_id=8a1f7c3d-d5ba-446a-af74-90c1c47514a2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37975&attempt_id=e6c76c8c-bb6b-4167-beef-e998179cbae9)
 
-Attempted: php
+Attempted: mate.pluma
 
 Partial log (click to expand)
 ```
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/bin/peardev: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/bin/pecl: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-moving /nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/sbin/* to /nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4/bin
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/k2pm67lpm3i2dzqpy6ylymibaiwrqig1-php-7.2.4-dev
-/nix/store/6mmfpbqrdc9k7ryil0g03c9f3pmhpjd3-php-7.2.4
+stripping (with command strip and flags -S) in /nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/lib  /nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/libexec  /nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/bin
+patching script interpreter paths in /nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/remove-trailing-spaces: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/build: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/switch-c: interpreter directive changed from "/usr/bin/python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/search-recursive: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/run-command: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/share/pluma/plugins/externaltools/tools/open-terminal-here: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+/nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1/libexec/pluma/.pluma-bugreport.sh-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+checking for references to /tmp/nix-build-pluma-1.20.1.drv-0 in /nix/store/a8hl0096nc0yqb543a9nc8s20jnkv10m-pluma-1.20.1...
 ```
