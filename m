@@ -1,54 +1,31 @@
-From: "Okina Matara" <okinan@protonmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: Changed install flag from PREFIX to DESTDIR, deleted unneeded Makefile
-Date: Wed, 28 Mar 2018 00:33:46 +0000
-Message-ID: <37954.patch.c5b37ffce8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <37954@nixpkgs.nixlore.dev>
-References: <37954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svn-all-fast-export: update patch
+Date: Wed, 28 Mar 2018 00:38:12 +0000
+Message-ID: <37951.c376720795@nixpkgs.nixlore.dev>
+In-Reply-To: <37951@nixpkgs.nixlore.dev>
+References: <37951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37954/commits/c5b37ffce8a5e0778edd471724f3749b415ac9aa
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37951#issuecomment-376720795
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/filesystems/bcachefs-tools/Makefile.patch | 13 -------------
- pkgs/tools/filesystems/bcachefs-tools/default.nix   |  3 +--
- 2 files changed, 1 insertion(+), 15 deletions(-)
- delete mode 100644 pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37951&attempt_id=1fdb87f4-e451-4b8c-bb63-af845b67eca0)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch b/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
-deleted file mode 100644
-index 812f9954cf20..000000000000
---- a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/Makefile b/Makefile
--index af7a206..553ac70 100644
----- a/Makefile
--+++ b/Makefile
--@@ -47,7 +47,7 @@ ifeq ($(PREFIX),/usr)
-- 	INITRAMFS_DIR=$(PREFIX)/share/initramfs-tools
-- else
-- 	ROOT_SBINDIR=$(PREFIX)/sbin
---	INITRAMFS_DIR=/etc/initramfs-tools
--+	INITRAMFS_DIR=$(PREFIX)/etc/initramfs-tools
-- endif
-- 
-- .PHONY: all
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 3684b216cd75..223240ce79f9 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -13,9 +13,8 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ attr libuuid libscrypt libsodium keyutils liburcu zlib libaio zstd ];
--  patches = [ ./Makefile.patch ];
- 
--  installFlags = [ "PREFIX=$(out)" ];
-+  installFlags = [ "DESTDIR=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     description = "Tool for managing bcachefs filesystems";
+Attempted: gitAndTools.svn-all-fast-export
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11
+shrinking /nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11/bin/svn-all-fast-export
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11/bin
+patching script interpreter paths in /nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11
+checking for references to /tmp/nix-build-svn-all-fast-export-1.0.11.drv-0 in /nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/qk6zyvkbcqsl20xfvnkip5b9wr4v3m4r-svn-all-fast-export-1.0.11
+```
