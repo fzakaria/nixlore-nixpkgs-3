@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.libmatekbd: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 12:27:55 +0000
-Message-ID: <37995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.libmatekbd: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 12:27:56 +0000
+Message-ID: <37995.patch.f1c2b000f022@nixpkgs.nixlore.dev>
+In-Reply-To: <37995@nixpkgs.nixlore.dev>
+References: <37995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37995/commits/f1c2b000f022493ec1fb9b9845b82b6bc95511a1
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.1 with grep in /nix/store/03zsljdh5dy4xidfi0hr9irs23z5lvj4-libmatekbd-1.20.1
 - directory tree listing: https://gist.github.com/16b4b6e371f933ba6a7c385070a069c0
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37995
-base-commit: 93a77eee1aa472a9a85a0546fc24681177716f5b
+ pkgs/desktops/mate/libmatekbd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+index 209edf1f363b..fb7a8308ee5f 100644
+--- a/pkgs/desktops/mate/libmatekbd/default.nix
++++ b/pkgs/desktops/mate/libmatekbd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libmatekbd-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1n2zphb3g6ai54nfr0r9s06vn3bmm361xpjga88hmq947fvbpx19";
++    sha256 = "1d80xnbb8w51cv9cziybdxca037lksqkc5bd8wqlyb2p79z77426";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
