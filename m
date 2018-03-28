@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dovecot: 2.3.0.1 -> 2.3.1
-Date: Wed, 28 Mar 2018 14:20:45 +0000
-Message-ID: <38000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dovecot: 2.3.0.1 -> 2.3.1
+Date: Wed, 28 Mar 2018 14:20:46 +0000
+Message-ID: <38000.patch.a668ca4aace1@nixpkgs.nixlore.dev>
+In-Reply-To: <38000@nixpkgs.nixlore.dev>
+References: <38000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38000/commits/a668ca4aace155f30c90337924780ecb2a3cbbc6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,29 @@ These checks were done:
 - ran `/nix/store/c20ip7wyymd39l7zisx38ky3bxp1sybv-dovecot-2.3.1/bin/dovecot --version` and found version 2.3.1
 - found 2.3.1 with grep in /nix/store/c20ip7wyymd39l7zisx38ky3bxp1sybv-dovecot-2.3.1
 - directory tree listing: https://gist.github.com/6d90467ee7649d7efc0a48eeacfc42c8
-
-cc @viric @peti @rickynils @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38000
-base-commit: c7d7abc51e5f9b9c7481a83c47b37508bf08b05b
+ pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 0060a59d8071..c9065d041618 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dovecot-2.3.0.1";
++  name = "dovecot-2.3.1";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs =
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://dovecot.org/releases/2.3/${name}.tar.gz";
+-    sha256 = "0lzisrdgrj5qqwjb7bv99mf2aljm568r6g108yisp0s644z2nxxb";
++    sha256 = "14zva4f8k64x86sm9n21cp2yvrpph6k6k52bm22a00pxjwdq50q8";
+   };
+ 
+   preConfigure = ''
