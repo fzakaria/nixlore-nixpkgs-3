@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-applets: 1.20.0 -> 1.20.1
-Date: Wed, 28 Mar 2018 11:01:32 +0000
-Message-ID: <37987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-applets: 1.20.0 -> 1.20.1
+Date: Wed, 28 Mar 2018 11:01:33 +0000
+Message-ID: <37987.patch.8b25726e36b5@nixpkgs.nixlore.dev>
+In-Reply-To: <37987@nixpkgs.nixlore.dev>
+References: <37987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37987/commits/8b25726e36b55bcc40e7ef820952a7bbf6a11d83
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.1 with grep in /nix/store/yivfww8swkvh2y5sf83brw5wbvklz26r-mate-applets-1.20.1
 - directory tree listing: https://gist.github.com/ff5a1f8bc5fd9849a34c7e1d1bbc0c87
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/37987
-base-commit: fc0e62a24a868111dfa5c61767d8c5978ac6801d
+ pkgs/desktops/mate/mate-applets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
+index 0be643c97189..b9f9e0ece35d 100644
+--- a/pkgs/desktops/mate/mate-applets/default.nix
++++ b/pkgs/desktops/mate/mate-applets/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-applets-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1jmhswfcbawp9ax5p5h2dj8pyajadjdyxa0ac7ldvh7viv8qy52s";
++    sha256 = "1a119g49sr7jrd8i32bw7sn2qlsg3sdiwqdb2v36bm2999j261wc";
+   };
+ 
+   nativeBuildInputs = [
