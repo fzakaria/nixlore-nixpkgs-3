@@ -1,15 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config.hardware.onlykey configuration option
-Date: Tue, 27 Mar 2018 10:31:34 +0000
-Message-ID: <33794.c376476861@nixpkgs.nixlore.dev>
-In-Reply-To: <33794@nixpkgs.nixlore.dev>
-References: <33794@nixpkgs.nixlore.dev>
+Subject: Re: Idris doesn't have Builtins or Prelude packages available
+Date: Thu, 29 Mar 2018 12:33:23 +0000
+Message-ID: <33994.c377220727@nixpkgs.nixlore.dev>
+In-Reply-To: <33994@nixpkgs.nixlore.dev>
+References: <33994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33794#issuecomment-376476861
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33994#issuecomment-377220727
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else I should address in this patch?
+I can confirm this as well. Anybody got an idea how we could go and fix this?
