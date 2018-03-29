@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
-Date: Thu, 29 Mar 2018 06:20:10 +0000
-Message-ID: <38028.c377134014@nixpkgs.nixlore.dev>
-In-Reply-To: <38028@nixpkgs.nixlore.dev>
-References: <38028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monit: restart if config changes
+Date: Thu, 29 Mar 2018 06:22:43 +0000
+Message-ID: <38020.c377134430@nixpkgs.nixlore.dev>
+In-Reply-To: <38020@nixpkgs.nixlore.dev>
+References: <38020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377134014
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38020#issuecomment-377134430
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38028&attempt_id=c2844c57-9708-4ef5-81b5-fea8365520f8)
-
-Attempted: frescobaldi
-
-Partial log (click to expand)
-```
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGMaterialFlags.o sipQtQuickQSGMaterialFlags.cpp
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGMaterialShader.o sipQtQuickQSGMaterialShader.cpp
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGMaterialShaderRenderState.o sipQtQuickQSGMaterialShaderRenderState.cpp
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGMaterialShaderRenderStateDirtyStates.o sipQtQuickQSGMaterialShaderRenderStateDirtyStates.cpp
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGMaterialType.o sipQtQuickQSGMaterialType.cpp
-g++ -c -pipe -O2 -fno-exceptions -Wall -W -D_REENTRANT -fPIC -DSIP_PROTECTED_IS_PUBLIC -Dprotected=public -DPy_LIMITED_API=0x03040000 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DQT_PLUGIN -DQT_QUICK_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I. -isystem /nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/include/python3.6m -I../qpy/QtQuick -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQuick -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/x7vkys02kmjywc13ydiyakjhg79yqf3g-qtdeclarative-5.10.1-dev/include/QtQml -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/include/QtCore -I. -isystem /nix/store/ndijf0s6y8xj6yxy2l3y6vz4ydpwdq69-mesa-noglu-17.3.6-dev/include -I/nix/store/8ba9lhzdr13w4vqpam9ss52cq5svrpbk-qtbase-5.10.1-dev/mkspecs/linux-g++ -o sipQtQuickQSGNode.o sipQtQuickQSGNode.cpp
-building of '/nix/store/4mlr9izkj4m6x43bpr7ih6i1q92srbps-python3.6-PyQt-5.10.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/149ya7vq10g9j5rfcrpvnb6zqybhy2v3-python3.6-python-poppler-qt5-0.24.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/aj8sjvniazk2vdxyh6w1n4d4y0azg5g0-frescobaldi-3.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/aj8sjvniazk2vdxyh6w1n4d4y0azg5g0-frescobaldi-3.0.0.drv' failed
-```
+LGTM :+1:
