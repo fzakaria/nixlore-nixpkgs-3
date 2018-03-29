@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvisio: 0.1.3 -> 0.1.6
-Date: Thu, 29 Mar 2018 23:11:43 +0000
-Message-ID: <38088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvisio: 0.1.3 -> 0.1.6
+Date: Thu, 29 Mar 2018 23:11:44 +0000
+Message-ID: <38088.patch.99e0722657fa@nixpkgs.nixlore.dev>
+In-Reply-To: <38088@nixpkgs.nixlore.dev>
+References: <38088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38088/commits/99e0722657fa473c6ea01d7e9400632d184b8440
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,6 +28,59 @@ These checks were done:
 - found 0.1.6 with grep in /nix/store/bm8rhp6ljq7n0iqhpn4f1j3p013ps704-libvisio-0.1.6
 - directory tree listing: https://gist.github.com/a7d83a73b3560d8cfa739ca582d98dcd
 
+Manually cleaned up & split outputs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38088
-base-commit: f54a02df4f1ecca724a4737b936e100e92ed4743
+ .../libraries/libvisio/default.nix            | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvisio/default.nix b/pkgs/development/libraries/libvisio/default.nix
+index bda14d729476..8af8eacd2eae 100644
+--- a/pkgs/development/libraries/libvisio/default.nix
++++ b/pkgs/development/libraries/libvisio/default.nix
+@@ -1,32 +1,31 @@
+ { stdenv, fetchurl, boost, libwpd, libwpg, pkgconfig, zlib, gperf
+-, librevenge, libxml2, icu, perl
++, librevenge, libxml2, icu, perl, cppunit, doxygen
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libvisio-0.1.3";
++  name = "libvisio-${version}";
++  version = "0.1.6";
++
++  outputs = [ "out" "bin" "dev" "doc" ];
+ 
+   src = fetchurl {
+-    url = "http://dev-www.libreoffice.org/src/${name}.tar.bz2";
+-    sha256 = "1blgdwxprqkasm2175imcvy647sqv6xyf3k09p0b1i7hlq889wvy";
++    url = "https://dev-www.libreoffice.org/src/libvisio/${name}.tar.xz";
++    sha256 = "1yahpfl13qk6178irv8jn5ppxdn7isafqisyqsdw0lqxcz9h447y";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig cppunit doxygen ];
+   buildInputs = [ boost libwpd libwpg zlib gperf librevenge libxml2 icu perl ];
+ 
+-  # Boost 1.59 compatability fix
+-  # Attempt removing when updating
+-  postPatch = ''
+-    sed -i 's,^CPPFLAGS.*,\0 -DBOOST_ERROR_CODE_HEADER_ONLY -DBOOST_SYSTEM_NO_DEPRECATED,' src/lib/Makefile.in
+-  '';
+-
+   configureFlags = [
+     "--disable-werror"
+-    "--disable-tests"
+   ];
+ 
+-  meta = {
++  doCheck = true;
++
++  meta = with stdenv.lib; {
+     description = "A library providing ability to interpret and import visio diagrams into various applications";
+-    homepage = http://www.freedesktop.org/wiki/Software/libvisio;
+-    platforms = stdenv.lib.platforms.unix;
++    homepage = https://wiki.documentfoundation.org/DLP/Libraries/libvisio;
++    license = licenses.mpl2;
++    platforms = platforms.unix;
+   };
+ }
