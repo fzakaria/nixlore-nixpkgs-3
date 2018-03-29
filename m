@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180311
-Date: Thu, 29 Mar 2018 20:01:55 +0000
-Message-ID: <38068.c377354909@nixpkgs.nixlore.dev>
-In-Reply-To: <38068@nixpkgs.nixlore.dev>
-References: <38068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio: 1.8.8 -> 1.8.9
+Date: Thu, 29 Mar 2018 20:07:27 +0000
+Message-ID: <38069.c377356490@nixpkgs.nixlore.dev>
+In-Reply-To: <38069@nixpkgs.nixlore.dev>
+References: <38069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068#issuecomment-377354909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38069#issuecomment-377356490
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38068&attempt_id=df46b1e1-dc72-48cd-989a-ef9fafa27e62)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38069&attempt_id=c3f21953-713c-4156-9fe5-264506dd7ae5)
 
-Attempted: papirus-icon-theme
+Attempted: openimageio
 
 Partial log (click to expand)
 ```
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/aq0sb5f08pf10nnzaxp0x689kr6dcj8c-papirus-icon-theme-20180311
-checking for references to /build in /nix/store/aq0sb5f08pf10nnzaxp0x689kr6dcj8c-papirus-icon-theme-20180311...
-gtk-update-icon-cache: Cache file created successfully.
-gtk-update-icon-cache: Cache file created successfully.
-gtk-update-icon-cache: Cache file created successfully.
-gtk-update-icon-cache: Cache file created successfully.
-gtk-update-icon-cache: Cache file created successfully.
-gtk-update-icon-cache: Cache file created successfully.
-/nix/store/aq0sb5f08pf10nnzaxp0x689kr6dcj8c-papirus-icon-theme-20180311
+-- Installing: /build/OpenColorIO-1.0.9/build/ext/dist/include/yaml-cpp/binary.h
+-- Installing: /build/OpenColorIO-1.0.9/build/ext/dist/include/yaml-cpp/anchor.h
+-- Installing: /build/OpenColorIO-1.0.9/build/ext/dist/include/yaml-cpp/aliasmanager.h
+-- Installing: /build/OpenColorIO-1.0.9/build/ext/dist/lib/pkgconfig/yaml-cpp.pc
+[ 15%] Completed 'YAML_CPP_LOCAL'
+[ 15%] Built target YAML_CPP_LOCAL
+make: *** [Makefile:163: all] Error 2
+builder for '/nix/store/8dh8pa07c85q4k93m0i2jgmq9m05ryiy-opencolorio-1.0.9.drv' failed with exit code 2
+cannot build derivation '/nix/store/p38flfyx7jijkrm3cr93qkhz1m12izic-openimageio-1.8.9.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/p38flfyx7jijkrm3cr93qkhz1m12izic-openimageio-1.8.9.drv' failed
 ```
