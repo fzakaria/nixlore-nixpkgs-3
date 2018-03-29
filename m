@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yakuake: 3.0.4 -> 3.0.5
-Date: Thu, 29 Mar 2018 13:54:53 +0000
-Message-ID: <38039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yakuake: 3.0.4 -> 3.0.5
+Date: Thu, 29 Mar 2018 13:54:54 +0000
+Message-ID: <38039.patch.adc39a9b9831@nixpkgs.nixlore.dev>
+In-Reply-To: <38039@nixpkgs.nixlore.dev>
+References: <38039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38039/commits/adc39a9b9831e99b6f5f8cba3ca847e85ca1d54c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.0.5 with grep in /nix/store/8ynmx32jvp39xw8x1n6spjxn7acamcys-yakuake-3.0.5
 - directory tree listing: https://gist.github.com/b997d1ba53b4383b309cdbe6423958b6
-
-cc @fridh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38039
-base-commit: 8152db99d75e690b96e091b1b1a50f7325a30981
+ pkgs/applications/misc/yakuake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
+index 0eb33c845c39..676cfc12eb0f 100644
+--- a/pkgs/applications/misc/yakuake/default.nix
++++ b/pkgs/applications/misc/yakuake/default.nix
+@@ -20,12 +20,12 @@
+ 
+ mkDerivation rec {
+   pname = "yakuake";
+-  version = "3.0.4";
++  version = "3.0.5";
+   name = "${pname}-${version}";
+ 
+     src = fetchurl {
+       url = "http://download.kde.org/stable/${pname}/${version}/src/${name}.tar.xz";
+-      sha256 = "1q31p1cqhz8b2bikqjrr7fww86kaq723ib4ys2zwablfa1ybbqhh";
++      sha256 = "021a9mnghffv2mrdl987mn7wbg8bk6bnf6xz8kn2nwsqxp9kpqh8";
+     };
+ 
+     buildInputs = [
