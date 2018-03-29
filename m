@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqalculate: 2.2.1 -> 2.3.0
-Date: Thu, 29 Mar 2018 22:56:23 +0000
-Message-ID: <38087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqalculate: 2.2.1 -> 2.3.0
+Date: Thu, 29 Mar 2018 22:56:24 +0000
+Message-ID: <38087.patch.45cd057c78c1@nixpkgs.nixlore.dev>
+In-Reply-To: <38087@nixpkgs.nixlore.dev>
+References: <38087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38087/commits/45cd057c78c1c7e79d3dc637bf208db6fbb8c0f4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,25 @@ These checks were done:
 - ran `/nix/store/llqc0hh85xfdxqzkwzxqxhjjjck4vbh7-libqalculate-2.3.0/bin/qalc --version` and found version 2.3.0
 - found 2.3.0 with grep in /nix/store/llqc0hh85xfdxqzkwzxqxhjjjck4vbh7-libqalculate-2.3.0
 - directory tree listing: https://gist.github.com/6f930e6da5dc3ef9c09229cc76f36a31
-
-cc @gebner for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38087
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/libraries/libqalculate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index cdc2a6570022..1b15769465e1 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libqalculate-${version}";
+-  version = "2.2.1";
++  version = "2.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/Qalculate/libqalculate/archive/v${version}.tar.gz";
+-    sha256 = "0bam1xvw4n5sm3g4kmggz2aha34xaw64kw15wl2lbkd2yzdjdm4l";
++    sha256 = "1wrd9ajf00h1ja56r25vljjsgklg0qlzmziax7x26wjqkigc28iq";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
