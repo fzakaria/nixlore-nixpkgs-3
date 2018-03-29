@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandoc: 1.13.4 -> 1.14.3
-Date: Thu, 29 Mar 2018 22:07:36 +0000
-Message-ID: <38078.c377387344@nixpkgs.nixlore.dev>
-In-Reply-To: <38078@nixpkgs.nixlore.dev>
-References: <38078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.9.4 -> 1.9.5
+Date: Thu, 29 Mar 2018 22:16:12 +0000
+Message-ID: <38079.c377389220@nixpkgs.nixlore.dev>
+In-Reply-To: <38079@nixpkgs.nixlore.dev>
+References: <38079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38078#issuecomment-377387344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38079#issuecomment-377389220
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38078&attempt_id=e89271d2-b081-4d0e-a267-2f2310f580ba)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38079&attempt_id=0ee2f402-fcc1-40bb-8a4b-e59fcd217275)
 
-Attempted: mandoc
+Attempted: go
 
 Partial log (click to expand)
 ```
-source root is mandoc-1.14.3
-setting SOURCE_DATE_EPOCH to timestamp 1501936822 of file mandoc-1.14.3/tree.c
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-configure flags: --prefix=/nix/store/2jrj8jfpnfiz03xngmrw0s2fgiq269l5-mandoc-1.14.3
-config.log: writing...
-env: 'make': No such file or directory
-builder for '/nix/store/f091w0j01pbjmx0b5sgkmfkqbkxpij5h-mandoc-1.14.3.drv' failed with exit code 127
-[31;1merror:[0m build of '/nix/store/f091w0j01pbjmx0b5sgkmfkqbkxpij5h-mandoc-1.14.3.drv' failed
+  /nix/store/gc4ig09x03d1kivnjggw0mgi7kfr3swx-serf-1.3.9
+  /nix/store/lcysrm36ydd115w189dxxgkfqhh2422c-apr-util-1.6.1
+  /nix/store/y7xm6lx049yg9lcwxafg25gyid6q0a5b-python2.7-paramiko-2.1.1
+copying path '/nix/store/lcysrm36ydd115w189dxxgkfqhh2422c-apr-util-1.6.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/y7xm6lx049yg9lcwxafg25gyid6q0a5b-python2.7-paramiko-2.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/gc4ig09x03d1kivnjggw0mgi7kfr3swx-serf-1.3.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/adcvv4jqgdcqsz9k62ndmd8kadvdf1vs-bazaar-2.7.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/fwps5dl3jvdp4a94rickl9wn24hwcwl4-subversion-1.9.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/gc4h6v6pafl32ncv93kcca0ma419zjq0-go-1.10' from 'https://cache.nixos.org'...
+/nix/store/gc4h6v6pafl32ncv93kcca0ma419zjq0-go-1.10
 ```
