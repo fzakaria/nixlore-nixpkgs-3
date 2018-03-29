@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptex: 2.1.28 -> 2.1.33
-Date: Thu, 29 Mar 2018 18:46:24 +0000
-Message-ID: <38062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptex: 2.1.28 -> 2.1.33
+Date: Thu, 29 Mar 2018 18:46:25 +0000
+Message-ID: <38062.patch.fcdff20169c0@nixpkgs.nixlore.dev>
+In-Reply-To: <38062@nixpkgs.nixlore.dev>
+References: <38062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38062/commits/fcdff20169c080185939e16030c3d0c9a1405b0f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/88ea582c17048ee1efddf1b2e87ef3bc
-
-cc @guibou for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38062
-base-commit: c91a8b78b493fc51f9437d93081899491aa97c3e
+ pkgs/development/libraries/ptex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ptex/default.nix b/pkgs/development/libraries/ptex/default.nix
+index d40ae8564951..f300a571b0cc 100644
+--- a/pkgs/development/libraries/ptex/default.nix
++++ b/pkgs/development/libraries/ptex/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec
+ {
+   name = "ptex-${version}";
+-  version = "2.1.28";
++  version = "2.1.33";
+ 
+   src = fetchFromGitHub {
+     owner = "wdas";
+     repo = "ptex";
+     rev = "v${version}";
+-    sha256 = "1h6gb3mpis4m6ph7h9q764w50f9jrar3jz2ja76rn5czy6wn318x";
++    sha256 = "15ijjq3w7hwgm4mqah0x4jzjy3v2nnmmv28lbqzmxzcxjgh4sjkn";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "lib" ];
