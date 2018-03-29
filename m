@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.stgit: 0.17.1 -> 0.18
-Date: Thu, 29 Mar 2018 16:08:18 +0000
-Message-ID: <38050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.stgit: 0.17.1 -> 0.18
+Date: Thu, 29 Mar 2018 16:08:19 +0000
+Message-ID: <38050.patch.fc038883e573@nixpkgs.nixlore.dev>
+In-Reply-To: <38050@nixpkgs.nixlore.dev>
+References: <38050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38050/commits/fc038883e5732b7c24fcd62f135281b1c2c589fc
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,30 @@ These checks were done:
 - ran `/nix/store/fwhfsvfs23x3jwc2wgx805x229vxwd24-stgit-0.18/bin/stg help` got 0 exit code
 - found 0.18 with grep in /nix/store/fwhfsvfs23x3jwc2wgx805x229vxwd24-stgit-0.18
 - directory tree listing: https://gist.github.com/b3a9f7bf9ff22a7858ac4f6e4d7d7be0
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38050
-base-commit: e01d485ce41f45dfc060ad1a6ec48c115fbdc1b6
+ .../version-management/git-and-tools/stgit/default.nix     | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+index 7130e057d971..64e700273d12 100644
+--- a/pkgs/applications/version-management/git-and-tools/stgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, fetchurl, python2, git }:
+ 
+ let
+-  name = "stgit-0.17.1";
++  name = "stgit-${version}";
++  version = "0.18";
+ in
+ stdenv.mkDerivation {
+   inherit name;
+ 
+   src = fetchurl {
+-    url = "http://download.gna.org/stgit/${name}.tar.gz";
+-    sha256 = "1pka0ns9x0kabn036zsf0mwmwiynckhnva51kgxsch9fqah6acyl";
++    url = "https://github.com/ctmarinas/stgit/archive/v${version}.tar.gz";
++    sha256 = "19fk6vw3pgp2a98wpd4j3kyiyll5dy9bi4921wq1mrky0l53mj00";
+   };
+ 
+   buildInputs = [ python2 git ];
