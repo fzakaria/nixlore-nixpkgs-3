@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 1.28 -> 1.29
-Date: Thu, 29 Mar 2018 15:15:21 +0000
-Message-ID: <38041.c377268961@nixpkgs.nixlore.dev>
-In-Reply-To: <38041@nixpkgs.nixlore.dev>
-References: <38041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] untex: 1.2 -> 1.3
+Date: Thu, 29 Mar 2018 15:16:05 +0000
+Message-ID: <38045.c377269202@nixpkgs.nixlore.dev>
+In-Reply-To: <38045@nixpkgs.nixlore.dev>
+References: <38045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38041#issuecomment-377268961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38045#issuecomment-377269202
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38041&attempt_id=e9cd30bf-662d-4f8a-9fc7-b15bb5f39d52)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38045&attempt_id=5f18adcd-aea7-4b1a-826d-6f9e2e6df1af)
 
-Attempted: skopeo
+Attempted: untex
 
 Partial log (click to expand)
 ```
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/libdm_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make/test-integration: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-git-marks: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-gofmt: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-lint: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-vet: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29/share/go/src/github.com/projectatomic/skopeo/hack/travis_osx.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/k7i7g7f8j0zlrghj1f81wv0rjcl6sgwj-skopeo-0.1.29...
-/nix/store/fm2nrmqxhkm12mh5yl7rj9zgmfar8b33-skopeo-0.1.29-bin
+cp untex /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/bin
+chmod 755 /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/bin/untex
+cp untex.man /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/share/man/man1/untex.1
+chmod 644 /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/share/man/man1/untex.1
+post-installation fixup
+gzipping man pages under /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/share/man/
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3/bin
+patching script interpreter paths in /nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3
+/nix/store/fz4zps2avqs05bcxap3vkzai6wxbrk3j-untex-1.3
 ```
