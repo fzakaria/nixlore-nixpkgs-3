@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git credential-osxkeychain does not appear to work [ darwin ]
-Date: Thu, 29 Mar 2018 12:47:01 +0000
-Message-ID: <36223.c377223961@nixpkgs.nixlore.dev>
-In-Reply-To: <36223@nixpkgs.nixlore.dev>
-References: <36223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] behave: 1.2.5 -> 1.2.6
+Date: Thu, 29 Mar 2018 15:46:14 +0000
+Message-ID: <36359.c377279106@nixpkgs.nixlore.dev>
+In-Reply-To: <36359@nixpkgs.nixlore.dev>
+References: <36359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36223#issuecomment-377223961
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359#issuecomment-377279106
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting @matthewbauer . I had first installed git using xcode-select, so I wonder if that could impact this. Also, our organization uses Jamf for device profile management. I'm not sure how to determine if that impacts this.
+Finally got a moment to resolve the conflicts.  Let me know if any of my choices should be different.
