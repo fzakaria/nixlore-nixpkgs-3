@@ -1,21 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-env_-qas_fails_with_"error:_attribute_=E2=80=98glibc?= =?utf-8?q?=E2=80=99_missing"?=
-Date: Thu, 29 Mar 2018 09:24:59 +0000
-Message-ID: <36848.c377177301@nixpkgs.nixlore.dev>
-In-Reply-To: <36848@nixpkgs.nixlore.dev>
-References: <36848@nixpkgs.nixlore.dev>
+Subject: Re: multiple applications with .desktop file not missing/provided
+Date: Thu, 29 Mar 2018 10:59:24 +0000
+Message-ID: <36953.c377199952@nixpkgs.nixlore.dev>
+In-Reply-To: <36953@nixpkgs.nixlore.dev>
+References: <36953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36848#issuecomment-377177301
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36953#issuecomment-377199952
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be in either ```~/.nixpkgs/config.nix``` or ```~/.config/nixpkgs/config.nix```. If both don't exist, then you haven't messed with it. Can you verify really quick that this still gives you the issue:
+@jad340 Could you please change bug header from "mgba: .desktop file is not provided" -> "multiple applications with .desktop file not missing/provided"? Thank you!
 
-```
-nix-env -qas --arg config '{allowUnfree = false; allowBroken = false;}' -f https://github.com/NixOS/nixpkgs/archive/7a04c2ca296c0698f1c7d5c17be7f931f77691f7.tar.gz --show-trace
-```
-
-On my machine this gives no errors.
+Following applications are still missing desktop files in [18.03]:
+- clementine (updated, only missing l10n'ed descriptions)
+- zandronum
+- urban terror (non-free, game)
+- openarena
