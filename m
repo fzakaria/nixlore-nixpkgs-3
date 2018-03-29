@@ -1,15 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.8.4 -> 1.8.5
-Date: Thu, 29 Mar 2018 08:13:43 +0000
-Message-ID: <37998.c377158570@nixpkgs.nixlore.dev>
-In-Reply-To: <37998@nixpkgs.nixlore.dev>
-References: <37998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] QGIS: 2.18.17 -> 3.0.1 plus required libs
+Date: Thu, 29 Mar 2018 08:14:18 +0000
+Message-ID: <38022.rc177981829@nixpkgs.nixlore.dev>
+In-Reply-To: <38022.rc177918292@nixpkgs.nixlore.dev>
+References: <38022@nixpkgs.nixlore.dev> <38022.rc177918292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37998#issuecomment-377158570
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022#discussion_r177981829
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, this used to build fine on Darwin: https://hydra.nixos.org/build/71202463
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10065,6 +10065,27 @@ in {
+>      };
+>    };
+>  
+> +  OWSLib = buildPythonPackage rec {
+
+In the past having module expressions in this file was okay; nowadays, we are moving them to separate files.
