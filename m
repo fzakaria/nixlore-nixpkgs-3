@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materia-theme: 20180110 -> 20180321
-Date: Thu, 29 Mar 2018 11:22:11 +0000
-Message-ID: <38036.c377204724@nixpkgs.nixlore.dev>
-In-Reply-To: <38036@nixpkgs.nixlore.dev>
-References: <38036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slstatus: init at unstable-2018-03-28
+Date: Thu, 29 Mar 2018 11:22:25 +0000
+Message-ID: <37706.rc178026076@nixpkgs.nixlore.dev>
+In-Reply-To: <37706.rc176914557@nixpkgs.nixlore.dev>
+References: <37706@nixpkgs.nixlore.dev> <37706.rc176914557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38036#issuecomment-377204724
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37706#discussion_r178026076
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38036&attempt_id=3d2d1c38-18c5-4728-987d-bf7a8283f78a)
+> diff --git a/pkgs/applications/misc/slstatus/default.nix b/pkgs/applications/misc/slstatus/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchgit {
+> +    url = https://git.suckless.org/slstatus;
+> +    rev = "e79d4932ea413c277425ff92c456741e0730c3d6";
+> +    sha256 = "1c1al3vkywv0rpg4qaa67wvnc1v5ggvlsc1ynq11cr8gs4msvcl0";
+> +  };
+> +
+> +  configFile = optionalString (conf!=null) (writeText "config.def.h" conf);
+> +  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: materia-theme
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I see, didn't know that. While I don't like this approach because it possibly does redundant work, I think it it makes sense to have some regularity, so yeah that's okay
