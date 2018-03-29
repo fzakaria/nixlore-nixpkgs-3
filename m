@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysvinit: 2.88dsf -> 2.89
-Date: Thu, 29 Mar 2018 15:38:12 +0000
-Message-ID: <38047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysvinit: 2.88dsf -> 2.89
+Date: Thu, 29 Mar 2018 15:38:13 +0000
+Message-ID: <38047.patch.b6c926a0ff7e@nixpkgs.nixlore.dev>
+In-Reply-To: <38047@nixpkgs.nixlore.dev>
+References: <38047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38047/commits/b6c926a0ff7ed1baf457ad9790c022f355b7fde3
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,27 @@ These checks were done:
 - ran `/nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/bin/wall help` got 0 exit code
 - found 2.89 with grep in /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89
 - directory tree listing: https://gist.github.com/6fdc40b90f12b6caa767385d367da4d9
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38047
-base-commit: e01d485ce41f45dfc060ad1a6ec48c115fbdc1b6
+ pkgs/os-specific/linux/sysvinit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysvinit/default.nix b/pkgs/os-specific/linux/sysvinit/default.nix
+index 6ec8abdc1760..b516cfe65edd 100644
+--- a/pkgs/os-specific/linux/sysvinit/default.nix
++++ b/pkgs/os-specific/linux/sysvinit/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, withoutInitTools ? false }:
+ 
+-let version = "2.88dsf"; in
++let version = "2.89"; in
+ 
+ stdenv.mkDerivation {
+   name = (if withoutInitTools then "sysvtools" else "sysvinit") + "-" + version;
+ 
+   src = fetchurl {
+     url = "mirror://savannah/sysvinit/sysvinit-${version}.tar.bz2";
+-    sha256 = "068mvzaz808a673zigyaqb63xc8bndh2klk16zi5c83rw70wifv0";
++    sha256 = "0rdw5lgg2rpcfdmq90br388qr01w89vsqmpvrqcqjqsmxk9zw3c2";
+   };
+ 
+   prePatch = ''
