@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Prosody 0.10.0
-Date: Thu, 29 Mar 2018 06:00:50 +0000
-Message-ID: <32960.rc177959905@nixpkgs.nixlore.dev>
-In-Reply-To: <32960.patch.0a80f2c0f428@nixpkgs.nixlore.dev>
-References: <32960@nixpkgs.nixlore.dev> <32960.patch.0a80f2c0f428@nixpkgs.nixlore.dev>
+Date: Thu, 29 Mar 2018 08:23:10 +0000
+Message-ID: <32960.rc177983929@nixpkgs.nixlore.dev>
+In-Reply-To: <32960.rc177959905@nixpkgs.nixlore.dev>
+References: <32960@nixpkgs.nixlore.dev> <32960.rc177959905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960#discussion_r177959905
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960#discussion_r177983929
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    vcard = mkOption {
 
-There is a lot of new options, but they are not referenced anywhere in module, so they will not work. What's the purpose of that change then?
+Every option in `moduleOpts` is automatically converted  to lua and added to the config file at https://github.com/NixOS/nixpkgs/pull/32960/files#diff-d51fea555a73d3c752f162a7a433c498R442 so they don't need to be explicitly mentioned anywhere else in the module, avoiding loads of boilerplate code. Note that this mechanism was already in place before this PR, in case that caused the confusion. :wink:
