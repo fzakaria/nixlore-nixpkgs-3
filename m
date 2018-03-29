@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-resolver: 2.1.1 -> 2.2.0
-Date: Thu, 29 Mar 2018 23:30:14 +0000
-Message-ID: <38089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-resolver: 2.1.1 -> 2.2.0
+Date: Thu, 29 Mar 2018 23:30:15 +0000
+Message-ID: <38089.patch.40d43e78cf84@nixpkgs.nixlore.dev>
+In-Reply-To: <38089@nixpkgs.nixlore.dev>
+References: <38089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38089/commits/40d43e78cf84da63c0ad8ba70ae5499b3795af51
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/2fpr2hzspmrnnvmawxd3mv28774rysma-knot-resolver-2.2.0/bin/kresd --help` and found version 2.2.0
 - found 2.2.0 with grep in /nix/store/2fpr2hzspmrnnvmawxd3mv28774rysma-knot-resolver-2.2.0
 - directory tree listing: https://gist.github.com/3b59aaaf9f7d90b8de351b6eb712e2a5
-
-cc @vcunat for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38089
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index a222805fc459..fa474c2f0bf0 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -12,11 +12,11 @@ inherit (stdenv.lib) optional optionals optionalString concatStringsSep;
+ 
+ unwrapped = stdenv.mkDerivation rec {
+   name = "knot-resolver-${version}";
+-  version = "2.1.1";
++  version = "2.2.0";
+ 
+   src = fetchurl {
+     url = "http://secure.nic.cz/files/knot-resolver/${name}.tar.xz";
+-    sha256 = "0b9caee03d7cd30e1dc8fa0ce5fafade31fc1785314986bbf77cad446522a1b3";
++    sha256 = "1yhlwvpl81klyfb8hhvrhii99q7wvydi3vandmq9j7dvig6z1dvv";
+   };
+ 
+   outputs = [ "out" "dev" ];
