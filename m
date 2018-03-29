@@ -1,31 +1,60 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sylpheed: 3.6.0 -> 3.7.0
-Date: Thu, 29 Mar 2018 17:55:41 +0000
-Message-ID: <38055.c377319420@nixpkgs.nixlore.dev>
-In-Reply-To: <38055@nixpkgs.nixlore.dev>
-References: <38055@nixpkgs.nixlore.dev>
+Subject: Re: elm packages and toolchain currently broken
+Date: Thu, 29 Mar 2018 18:08:27 +0000
+Message-ID: <38023.c377323237@nixpkgs.nixlore.dev>
+In-Reply-To: <38023@nixpkgs.nixlore.dev>
+References: <38023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38055#issuecomment-377319420
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38023#issuecomment-377323237
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38055&attempt_id=fdb4e9ef-aace-4722-91c5-b6547f8d3b48)
+No clue if this is the correct way to fix things but this at least gets things building:
 
-Attempted: sylpheed
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0
-shrinking /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0/bin/sylpheed
-shrinking /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0/lib/libsylpheed-plugin-0.so.1.3.0
-shrinking /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0/lib/libsylph-0.so.1.3.0
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0/lib  /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0/bin
-patching script interpreter paths in /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0
-checking for references to /build in /nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0...
-/nix/store/0x60ihf944hl56j9m2wf5mhsvlm3zks9-sylpheed-3.7.0
+```diff
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+index 4520363a53b..b8de962e4dc 100644
+--- a/pkgs/development/compilers/elm/default.nix
++++ b/pkgs/development/compilers/elm/default.nix
+@@ -74,6 +74,16 @@ let
+             elm-format = self.callPackage ./packages/elm-format.nix { };
+             elm-interface-to-json = self.callPackage ./packages/elm-interface-to-json.nix {
+               aeson-pretty = self.aeson-pretty_0_7_2;
++              either = hlib.overrideCabal self.either (drv :{
++                jailbreak = true;
++                version = "4.4.1.1";
++                sha256 = "1lrlwqqnm6ibfcydlv5qvvssw7bm0c6yypy0rayjzv1znq7wp1xh";
++                libraryHaskellDepends = drv.libraryHaskellDepends or [] ++ [
++                  self.exceptions self.free self.mmorph self.monad-control
++                  self.MonadRandom self.profunctors self.transformers
++                  self.transformers-base
++                ];
++              });
+             };
+           };
+       in elmPkgs // {
+@@ -83,6 +93,7 @@ let
+         http-client = hlib.overrideCabal super.http-client (drv: {
+           version = "0.4.31.2";
+           sha256 = "12yq2l6bvmxg5w6cw5ravdh39g8smwn1j44mv36pfmkhm5402h8n";
++          libraryHaskellDepends = drv.libraryHaskellDepends or [] ++ [ super.base64-bytestring ];
+         });
+         http-client-tls = hlib.overrideCabal super.http-client-tls (drv: {
+           version = "0.2.4.1";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+index 757c1d8c32d..9204073ddf8 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+@@ -69,4 +69,7 @@ self: super: {
+   # Newer versions require GHC 8.2.
+   haddock-api = self.haddock-api_2_17_4;
+   haddock = self.haddock_2_17_5;
++  concurrent-output = super.concurrent-output.override {
++    process = super.process_1_6_3_0;
++  };
+ }
 ```
