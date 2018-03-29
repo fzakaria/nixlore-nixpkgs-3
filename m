@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyx: 2.2.3 -> 2.3.0
-Date: Thu, 29 Mar 2018 22:20:33 +0000
-Message-ID: <38073.c377390140@nixpkgs.nixlore.dev>
-In-Reply-To: <38073@nixpkgs.nixlore.dev>
-References: <38073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
+Date: Thu, 29 Mar 2018 22:21:05 +0000
+Message-ID: <38063.c377390239@nixpkgs.nixlore.dev>
+In-Reply-To: <38063@nixpkgs.nixlore.dev>
+References: <38063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38073#issuecomment-377390140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063#issuecomment-377390239
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38073&attempt_id=c692c511-701e-43d1-a98d-0931e36183e2)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38063&attempt_id=2fc9c64b-5f1f-4387-b507-fe69b40fe0ed)
 
-Attempted: lyx
+Attempted: libsForQt5.phonon
 
 Partial log (click to expand)
 ```
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/scripts/listerrors: interpreter directive changed from "/usr/bin/env python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/scripts/gnuplot2pdf.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/scripts/svg2pstex.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/scripts/svg2pdftex.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/configure.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0/share/lyx/lyx2lyx/lyx2lyx: interpreter directive changed from " /usr/bin/env python" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/gc6v1vj6f96w19zz19fkqhmk97nm52f1-lyx-2.3.0
+cannot build derivation '/nix/store/2r92rl114mpx2cwcpjphvx3d4vv36y6b-at-spi2-atk-2.26.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/dh3x5ya059a03fjyc1qijwgp5bsi1c4a-graphviz-2.40.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/99rw5b979vj79mfpvnvi6arv5w8f35k3-gtk+3-3.22.29.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/1fw6apsy8z38s3ryvyb15lb8rjg4adhg-vala-0.40.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/2kzdj7svhi1mpzvi8l7ak9yzplpk9jd6-dconf-0.28.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/2zj2jz8fxbv9f06b80galjzd2i2r49hi-qtbase-5.10.1.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/xx4d287dmqafjwzyl138g21s93spch1w-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3h2fnxiv1x78cdp9bqbiyra602s5w0xp-qttools-5.10.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/gzfd7pmyh70wx7s1b6cx45q97ydcya4k-phonon-qt5-4.10.0.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/gzfd7pmyh70wx7s1b6cx45q97ydcya4k-phonon-qt5-4.10.0.drv' failed
 ```
