@@ -1,32 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rivet: 2.6.0 -> 2.6.0
-Date: Thu, 29 Mar 2018 22:26:22 +0000
-Message-ID: <38085.patch.c0917d2bf112@nixpkgs.nixlore.dev>
-In-Reply-To: <38085@nixpkgs.nixlore.dev>
-References: <38085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgringotts: 1.1.2 -> 1.2.1
+Date: Thu, 29 Mar 2018 22:28:44 +0000
+Message-ID: <38082.c377391899@nixpkgs.nixlore.dev>
+In-Reply-To: <38082@nixpkgs.nixlore.dev>
+References: <38082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38085/commits/c0917d2bf112eeaf20c44ea191287252e2b9b011
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38082#issuecomment-377391899
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream just replaced the tarball with a new version without bumping anything
----
- pkgs/development/libraries/physics/rivet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38082&attempt_id=428048a6-fbeb-422b-87b8-e3765ac764b1)
 
-diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
-index 5d533d4250aa..c13b659f792e 100644
---- a/pkgs/development/libraries/physics/rivet/default.nix
-+++ b/pkgs/development/libraries/physics/rivet/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://www.hepforge.org/archive/rivet/Rivet-${version}.tar.bz2";
--    sha256 = "1mvsa3v8d1pl2fj1dcdf8sikzm1yb2jcl0q34fyfsjw2cisxpv5f";
-+    sha256 = "007rwal8wx2k9gs0r6kym6ix0siz0x9l55q9myq41siirpf2jcpv";
-   };
- 
-   patches = [
+The following builds were skipped because they don't evaluate on x86_64-darwin: libgringotts
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
