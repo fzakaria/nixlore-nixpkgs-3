@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipes: 1.2.0 -> 1.16.1
-Date: Thu, 29 Mar 2018 18:31:22 +0000
-Message-ID: <38061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipes: 1.2.0 -> 1.16.1
+Date: Thu, 29 Mar 2018 18:31:23 +0000
+Message-ID: <38061.patch.14168663ad5f@nixpkgs.nixlore.dev>
+In-Reply-To: <38061@nixpkgs.nixlore.dev>
+References: <38061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38061/commits/14168663ad5fc7fabd4ef3466badb9509263b36a
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,26 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/03b50dc1980c3536f4862a67ac805d5f
-
-cc @matthiasbeyer for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38061
-base-commit: 68c4605f1a251b97cb0fcde251ce52d498e2cef8
+ pkgs/misc/screensavers/pipes/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/pipes/default.nix b/pkgs/misc/screensavers/pipes/default.nix
+index 8539db5e0027..20a033817cc4 100644
+--- a/pkgs/misc/screensavers/pipes/default.nix
++++ b/pkgs/misc/screensavers/pipes/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pipes-${version}";
+-  version = "1.2.0";
++  version = "1.16.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/pipeseroni/pipes.sh/archive/v${version}.tar.gz";
+-    sha256 = "1v0xhgq30zkfjk9l5g8swpivh7rxfjbzhbjpr2c5c836wgn026fb";
++    url = "http://bisqwit.iki.fi/src/arch/${name}.tar.bz2";
++    sha256 = "0b56mls2ygg66p1b66ldws5x0a0k3vk4rmyhlis13s8fw7vh5fyp";
+   };
+ 
+   buildInputs = with pkgs; [ bash ];
