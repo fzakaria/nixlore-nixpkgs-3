@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: 17.11.3 -> 17.11.5
-Date: Thu, 29 Mar 2018 16:23:20 +0000
-Message-ID: <38051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: 17.11.3 -> 17.11.5
+Date: Thu, 29 Mar 2018 16:23:21 +0000
+Message-ID: <38051.patch.0e0b80d4b425@nixpkgs.nixlore.dev>
+In-Reply-To: <38051@nixpkgs.nixlore.dev>
+References: <38051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38051/commits/0e0b80d4b425145c493456bb4ce65226f76420b5
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/kpn869z54bm58ib47qmv74lv01dfyp4f-slurm-17.11.5/bin/slurmd -V` and found version 17.11.5
 - found 17.11.5 with grep in /nix/store/kpn869z54bm58ib47qmv74lv01dfyp4f-slurm-17.11.5
 - directory tree listing: https://gist.github.com/a4fb120a8f87f92e70daccf30910015b
-
-cc @jagajaga for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38051
-base-commit: 01ef780b5ccc07b96f8eb6701dbe1fa113f24235
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index fe028cf812e7..b0460f21bfaf 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "slurm-${version}";
+-  version = "17.11.3";
++  version = "17.11.5";
+ 
+   src = fetchurl {
+     url = "https://download.schedmd.com/slurm/${name}.tar.bz2";
+-    sha256 = "1x3i6z03d9m46fvj1cslrapm1drvgyqch9pn4xf23kvbz4gkhaps";
++    sha256 = "07ghyyz12k4rksm06xf7dshwp1ndm13zphdbqja99401q4xwbx9r";
+   };
+ 
+   outputs = [ "out" "dev" ];
