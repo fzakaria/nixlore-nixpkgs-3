@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openimageio: 1.8.8 -> 1.8.9
-Date: Thu, 29 Mar 2018 20:31:50 +0000
-Message-ID: <38069.c377363163@nixpkgs.nixlore.dev>
+Date: Thu, 29 Mar 2018 20:35:54 +0000
+Message-ID: <38069.c377364197@nixpkgs.nixlore.dev>
 In-Reply-To: <38069@nixpkgs.nixlore.dev>
 References: <38069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38069#issuecomment-377363163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38069#issuecomment-377364197
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38069&attempt_id=e054001c-97b9-45af-8010-a855e97045e7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38069&attempt_id=76443e58-1080-4afd-b654-30af86dc41c4)
 
 Attempted: openimageio
 
 Partial log (click to expand)
 ```
-checking for references to /build in /nix/store/z4nypjzb73lzyh4739bh1hj4557jw9gy-openimageio-1.8.9...
-shrinking RPATHs of ELF executables and libraries in /nix/store/4xrcmxpadjrgn9l5xxqv254g213gmanz-openimageio-1.8.9-dev
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/4xrcmxpadjrgn9l5xxqv254g213gmanz-openimageio-1.8.9-dev
-checking for references to /build in /nix/store/4xrcmxpadjrgn9l5xxqv254g213gmanz-openimageio-1.8.9-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/kb867fhz4idzz7w91mzii7lzn87ncva5-openimageio-1.8.9-doc
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/kb867fhz4idzz7w91mzii7lzn87ncva5-openimageio-1.8.9-doc
-checking for references to /build in /nix/store/kb867fhz4idzz7w91mzii7lzn87ncva5-openimageio-1.8.9-doc...
-/nix/store/p493iy79axka02qddq8zn8ki9qxv89lr-openimageio-1.8.9-bin
+class mem_usage;
+^~~~~
+struct
+In file included from ../../gcc-6.4.0/gcc/cp/lambda.c:29:
+In file included from ../../gcc-6.4.0/gcc/cgraph.h:24:
+building of '/nix/store/655m2xvah5yxf1q8dqc048m5afb5yipq-gcc-6.4.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/d9kb443jhk9lqqdy1vkcjdywbf815v53-gcc-wrapper-6.4.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/92rsh6yn6dfgpwj91fa4apzfnjcsl4sb-stdenv-darwin.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wwd5qvjp02y5c2xym00lxf1j9j977kw2-openimageio-1.8.9.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/wwd5qvjp02y5c2xym00lxf1j9j977kw2-openimageio-1.8.9.drv' failed
 ```
