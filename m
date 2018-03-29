@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mandoc: 1.13.4 -> 1.14.3
-Date: Thu, 29 Mar 2018 21:46:20 +0000
-Message-ID: <38078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mandoc: 1.13.4 -> 1.14.3
+Date: Thu, 29 Mar 2018 21:46:21 +0000
+Message-ID: <38078.patch.953bbd95286f@nixpkgs.nixlore.dev>
+In-Reply-To: <38078@nixpkgs.nixlore.dev>
+References: <38078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38078/commits/953bbd95286f5e8f5677891eec5ced0e8278dee0
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,26 @@ These checks were done:
 - built on NixOS
 - ran `/nix/store/9az9m22hp4dqbnb2fl0rrs92bh2wr47l-mandoc-1.14.3/bin/demandoc help` got 0 exit code
 - directory tree listing: https://gist.github.com/9c37570ea9583a96c58a0d50dd6b500a
-
-cc @ramkromberg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38078
-base-commit: e5cc88a922e92b1c833e1c8993065c7d71c23acd
+ pkgs/tools/misc/mandoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
+index 8a62ccffa490..b460d97ad52d 100644
+--- a/pkgs/tools/misc/mandoc/default.nix
++++ b/pkgs/tools/misc/mandoc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mandoc-${version}";
+-  version = "1.13.4";
++  version = "1.14.3";
+ 
+   src = fetchurl {
+-    url = "http://mdocml.bsd.lv/snapshots/mdocml-${version}.tar.gz";
+-    sha256 = "1vz0g5nvjbz1ckrg9cn6ivlnb13bcl1r6nc4yzb7300qvfnw2m8a";
++    url = "http://mdocml.bsd.lv/snapshots/${name}.tar.gz";
++    sha256 = "0a4mv4pk6939v544dbfjvxwvi13r6c66i45nskm6j5ccjmkqy30b";
+   };
+ 
+   buildInputs = [ zlib ];
