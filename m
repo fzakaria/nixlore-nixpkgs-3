@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectre-meltdown-checker: 0.35 -> 0.36
-Date: Thu, 29 Mar 2018 15:53:15 +0000
-Message-ID: <38048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectre-meltdown-checker: 0.35 -> 0.36
+Date: Thu, 29 Mar 2018 15:53:16 +0000
+Message-ID: <38048.patch.a96132f715c0@nixpkgs.nixlore.dev>
+In-Reply-To: <38048@nixpkgs.nixlore.dev>
+References: <38048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38048/commits/a96132f715c0fdca694df5cbd46a67294cb4b361
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,27 @@ These checks were done:
 - ran `/nix/store/7lrw74lhzrxf9qlykxbq0z4zqick818s-spectre-meltdown-checker-0.36/bin/spectre-meltdown-checker --help` and found version 0.36
 - found 0.36 with grep in /nix/store/7lrw74lhzrxf9qlykxbq0z4zqick818s-spectre-meltdown-checker-0.36
 - directory tree listing: https://gist.github.com/ecf768a2a6ae0c7389c9248d2e0b98dc
-
-cc @dotlambda for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38048
-base-commit: e01d485ce41f45dfc060ad1a6ec48c115fbdc1b6
+ pkgs/tools/security/spectre-meltdown-checker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/spectre-meltdown-checker/default.nix b/pkgs/tools/security/spectre-meltdown-checker/default.nix
+index 13bebe10c623..0baa1538ea15 100644
+--- a/pkgs/tools/security/spectre-meltdown-checker/default.nix
++++ b/pkgs/tools/security/spectre-meltdown-checker/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "spectre-meltdown-checker-${version}";
+-  version = "0.35";
++  version = "0.36";
+ 
+   src = fetchFromGitHub {
+     owner = "speed47";
+     repo = "spectre-meltdown-checker";
+     rev = "v${version}";
+-    sha256 = "0pzs6iznrar5zkg92gsh6d0zhdi715zwqcb8hh1aaykx9igjb1xw";
++    sha256 = "0pcw300hizzm130d0ip7j0ivf53sjlv6qzsdk9l68bj2lpx9n3kd";
+   };
+ 
+   prePatch = ''
