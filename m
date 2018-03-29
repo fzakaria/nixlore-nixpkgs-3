@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 17.11.3 -> 17.11.5
-Date: Thu, 29 Mar 2018 17:19:22 +0000
-Message-ID: <38051.c377308302@nixpkgs.nixlore.dev>
-In-Reply-To: <38051@nixpkgs.nixlore.dev>
-References: <38051@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk-2.20: build broken on hydra
+Date: Thu, 29 Mar 2018 17:24:50 +0000
+Message-ID: <37878.c377309890@nixpkgs.nixlore.dev>
+In-Reply-To: <37878@nixpkgs.nixlore.dev>
+References: <37878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38051#issuecomment-377308302
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37878#issuecomment-377309890
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38051&attempt_id=e52368ee-86fe-4bd3-b325-df5d645aacc5)
+I also got the issue when doing a nixos-rebuild on my 2-core laptop, but it succeeded on the same laptop when using nix-build, which means that all cores are available for just webkitgtk.
 
-Attempted: slurm
-
-Partial log (click to expand)
+This is the error message I got:
 ```
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5/lib  /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5/bin  /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5/sbin
-patching script interpreter paths in /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5
-checking for references to /build in /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5...
-moving /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5/sbin/* to /nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/vymghijfs9ly2nn6rwkpslwzcgcshz34-slurm-17.11.5-dev
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/vymghijfs9ly2nn6rwkpslwzcgcshz34-slurm-17.11.5-dev
-checking for references to /build in /nix/store/vymghijfs9ly2nn6rwkpslwzcgcshz34-slurm-17.11.5-dev...
-/nix/store/w34h9jsdlagd21664708gf2zns2cdydl-slurm-17.11.5
+
+builder for '/nix/store/5a00rqavnjk83naq1h6mgmbdgc1v1f0r-webkitgtk-2.20.0.drv' failed with exit code 1; last 10 log lines:
+                   from ../Source/JavaScriptCore/heap/Heap.h:33,
+                   from ../Source/JavaScriptCore/heap/DeferGC.h:29,
+                   from ../Source/JavaScriptCore/runtime/ConcurrentJSLock.h:28,
+                   from ../Source/JavaScriptCore/bytecode/ArrayProfile.h:28,
+                   from ../Source/JavaScriptCore/llint/LLIntOffsetsExtractor.cpp:28:
+  ../Source/JavaScriptCore/API/JSHeapFinalizerPrivate.h:29:41: fatal error: JavaScriptCore/JSContextRef.h: No such file or directory
+   #include <JavaScriptCore/JSContextRef.h>
+                                           ^
+  compilation terminated.
+ninja: build stopped: subcommand failed.
 ```
