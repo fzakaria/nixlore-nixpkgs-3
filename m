@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmowgli: 0.9.50 -> 2.1.3
-Date: Thu, 29 Mar 2018 22:31:27 +0000
-Message-ID: <38086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmowgli: 0.9.50 -> 2.1.3
+Date: Thu, 29 Mar 2018 22:31:28 +0000
+Message-ID: <38086.patch.09b14764ddfc@nixpkgs.nixlore.dev>
+In-Reply-To: <38086@nixpkgs.nixlore.dev>
+References: <38086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38086/commits/09b14764ddfc016536db3404c7b6c8ed68b531c0
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.1.3 with grep in /nix/store/2dwfl61xs1bwl8xkml0asgxpwcg33n2k-libmowgli-2.1.3
 - directory tree listing: https://gist.github.com/bac007dbe50cb7dc4d1a836655fd1179
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38086
-base-commit: b4e92e0b34e72ed467fe4ed4fa1c5a1dfa3c89b7
+ pkgs/development/libraries/libmowgli/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmowgli/default.nix b/pkgs/development/libraries/libmowgli/default.nix
+index 06a98bcdcebf..b23701837fa0 100644
+--- a/pkgs/development/libraries/libmowgli/default.nix
++++ b/pkgs/development/libraries/libmowgli/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmowgli-0.9.50";
++  name = "libmowgli-${version}";
++  version = "2.1.3";
+   
+   src = fetchurl {
+-    url = "http://distfiles.atheme.org/${name}.tar.bz2";
+-    sha256 = "0wbnpd2rzk5jg6pghgxyx7brjrdmsyg4p0mm9blwmrdrj5ybxx9z";
++    url = "https://github.com/atheme/libmowgli-2/archive/v${version}.tar.gz";
++    sha256 = "0xx4vndmwz40pxa5gikl8z8cskpdl9a30i2i5fjncqzlp4pspymp";
+   };
+   
+   meta = {
