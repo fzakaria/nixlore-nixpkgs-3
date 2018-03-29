@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wirelesstools: 30.pre2 -> 30
-Date: Thu, 29 Mar 2018 14:24:57 +0000
-Message-ID: <38042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wirelesstools: 30.pre2 -> 30
+Date: Thu, 29 Mar 2018 14:24:58 +0000
+Message-ID: <38042.patch.31be93d95b88@nixpkgs.nixlore.dev>
+In-Reply-To: <38042@nixpkgs.nixlore.dev>
+References: <38042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38042/commits/31be93d95b88c5cb9027c4360c3aecef5067a86b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,7 +46,26 @@ These checks were done:
 - ran `/nix/store/dkmg0bv0fi6hqsna2qply6r44hgkgw21-wireless-tools-30/bin/iwspy --version` and found version 30
 - found 30 with grep in /nix/store/dkmg0bv0fi6hqsna2qply6r44hgkgw21-wireless-tools-30
 - directory tree listing: https://gist.github.com/a986cf91a58c3814a2ce5cf1ce53ceaf
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38042
-base-commit: 8152db99d75e690b96e091b1b1a50f7325a30981
+ pkgs/os-specific/linux/wireless-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/wireless-tools/default.nix b/pkgs/os-specific/linux/wireless-tools/default.nix
+index f883bf0d2262..b9d4596cda6a 100644
+--- a/pkgs/os-specific/linux/wireless-tools/default.nix
++++ b/pkgs/os-specific/linux/wireless-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wireless-tools-${version}";
+-  version = "30.pre2";
++  version = "30";
+ 
+   src = fetchurl {
+-    url = "http://www.hpl.hp.com/personal/Jean_Tourrilhes/Linux/wireless_tools.${version}.tar.gz";
+-    sha256 = "01lgf592nk8fnk7l5afqvar4szkngwpgcv4xh58qsg9wkkjlhnls";
++    url = "http://www.hpl.hp.com/personal/Jean_Tourrilhes/Linux/wireless_tools.${version}.pre9.tar.gz";
++    sha256 = "0qscyd44jmhs4k32ggp107hlym1pcyjzihiai48xs7xzib4wbndb";
+   };
+ 
+   preBuild = "
