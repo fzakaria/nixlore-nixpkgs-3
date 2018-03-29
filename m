@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radamsa: 0.4 -> 0.5
-Date: Thu, 29 Mar 2018 17:29:49 +0000
-Message-ID: <38056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radamsa: 0.4 -> 0.5
+Date: Thu, 29 Mar 2018 17:29:50 +0000
+Message-ID: <38056.patch.5c7c6fd5eb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <38056@nixpkgs.nixlore.dev>
+References: <38056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38056/commits/5c7c6fd5eb0f63846113ccb08e6f0127abd56e1c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +25,26 @@ These checks were done:
 - ran `/nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5/bin/radamsa --version` and found version 0.5
 - found 0.5 with grep in /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5
 - directory tree listing: https://gist.github.com/fc1b475926e3a86b55b9d18567458bd4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38056
-base-commit: 68c4605f1a251b97cb0fcde251ce52d498e2cef8
+ pkgs/tools/security/radamsa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/radamsa/default.nix b/pkgs/tools/security/radamsa/default.nix
+index 3a6c09b9291d..3126dd2b4faf 100644
+--- a/pkgs/tools/security/radamsa/default.nix
++++ b/pkgs/tools/security/radamsa/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "radamsa-${version}";
+-  version = "0.4";
++  version = "0.5";
+ 
+   src = fetchurl {
+-    url = "http://haltp.org/download/${name}.tar.gz";
+-    sha256 = "1xs9dsrq6qrf104yi9x21scpr73crfikbi8q9njimiw5c1y6alrv";
++    url = "https://github.com/aoh/radamsa/releases/download/v${version}/${name}.tar.gz";
++    sha256 = "1d2chp45fbdb2v5zpsx6gh3bv8fhcjv0zijz10clcznadnm8c6p2";
+   };
+ 
+   patchPhase = ''
