@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] txt2man: 1.5.6 -> 1.6.0
-Date: Thu, 29 Mar 2018 14:49:15 +0000
-Message-ID: <38044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] txt2man: 1.5.6 -> 1.6.0
+Date: Thu, 29 Mar 2018 14:49:16 +0000
+Message-ID: <38044.patch.046cc41dc466@nixpkgs.nixlore.dev>
+In-Reply-To: <38044@nixpkgs.nixlore.dev>
+References: <38044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38044/commits/046cc41dc46668e8481e65b0b18f6ad4ad986547
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,27 @@ These checks were done:
 - ran `/nix/store/vydx2fidxsxrqm9kanw76gbb8fp4imaz-txt2man-1.6.0/bin/txt2man --help` got 0 exit code
 - ran `/nix/store/vydx2fidxsxrqm9kanw76gbb8fp4imaz-txt2man-1.6.0/bin/txt2man help` got 0 exit code
 - directory tree listing: https://gist.github.com/ae0f9873f1dd72fc8e50875212ed15b3
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38044
-base-commit: e0ae89007bad6e6b9c9fbf1fee1a5304be18f277
+ pkgs/tools/misc/txt2man/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/txt2man/default.nix b/pkgs/tools/misc/txt2man/default.nix
+index 29bd3235dfb9..f37892a231a5 100644
+--- a/pkgs/tools/misc/txt2man/default.nix
++++ b/pkgs/tools/misc/txt2man/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, coreutils, gawk }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "txt2man-1.5.6";
++  name = "txt2man-${version}";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+-    url = "http://mvertes.free.fr/download/${name}.tar.gz";
+-    sha256 = "0ammlb4pwc4ya1kc9791vjl830074zrpfcmzc18lkcqczp2jaj4q";
++    url = "https://github.com/mvertes/txt2man/archive/${name}.tar.gz";
++    sha256 = "168cj96974n2z0igin6j1ic1m45zyic7nm5ark7frq8j78rrx4zn";
+   };
+ 
+   preConfigure = ''
