@@ -1,19 +1,42 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krakenx: init at 0.0.1
-Date: Thu, 29 Mar 2018 10:44:37 +0000
-Message-ID: <38021.rc178018894@nixpkgs.nixlore.dev>
-In-Reply-To: <38021.rc177984108@nixpkgs.nixlore.dev>
-References: <38021@nixpkgs.nixlore.dev> <38021.rc177984108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_custom: fix missing argument and add test
+Date: Thu, 29 Mar 2018 10:49:20 +0000
+Message-ID: <38034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38021#discussion_r178018894
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38034
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/krakenx/default.nix b/pkgs/tools/system/krakenx/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, python3, python3Packages }:
+See also backport to 18.03, #38035
 
-Done. I was using `python3.pkgs` at first and forgot to remove it there %)
+The required argument 'hostPlatform' was missing from linuxPackages_custom's
+call to linuxManualConfig.
+
+In order to prevent this in the future, this commit adds
+linuxPackages_custom_tinyconfig_kernel so linuxPackages_custom gets tested.
+
+This also adds linuxConfig, to derivate default linux configurations
+via make defconfig, make tinyconfig, etc.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38034
+base-commit: 8152db99d75e690b96e091b1b1a50f7325a30981
