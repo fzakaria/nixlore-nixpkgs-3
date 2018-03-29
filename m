@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] varnish: 5.2.1 -> 6.0.0
-Date: Thu, 29 Mar 2018 14:09:55 +0000
-Message-ID: <38040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] varnish: 5.2.1 -> 6.0.0
+Date: Thu, 29 Mar 2018 14:09:56 +0000
+Message-ID: <38040.patch.b90fb82a4e26@nixpkgs.nixlore.dev>
+In-Reply-To: <38040@nixpkgs.nixlore.dev>
+References: <38040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38040/commits/b90fb82a4e268b2e24415a2acc3303755e726bab
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,9 +41,22 @@ These checks were done:
 - ran `/nix/store/lby1kpm8y740il2n9dqlklqd8dblk6z7-varnish-6.0.0/bin/varnishtop -h` and found version 6.0.0
 - found 6.0.0 with grep in /nix/store/lby1kpm8y740il2n9dqlklqd8dblk6z7-varnish-6.0.0
 - directory tree listing: https://gist.github.com/9eadf379ed25ea49c0157493dfd4e6e8
-
-cc @garbas @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38040
-base-commit: 8152db99d75e690b96e091b1b1a50f7325a30981
+ pkgs/servers/varnish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 85192b11c30f..8d2bcf8a9e9f 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -43,8 +43,8 @@ in
+     sha256 = "11zwyasz2fn9qxc87r175wb5ba7388sd79mlygjmqn3yv2m89n12";
+   };
+   varnish5 = common {
+-    version = "5.2.1";
+-    sha256 = "1cqlj12m426c1lak1hr1fx5zcfsjjvka3hfirz47hvy1g2fjqidq";
++    version = "6.0.0";
++    sha256 = "1vhbdch33m6ig4ijy57zvrramhs9n7cba85wd8rizgxjjnf87cn7";
+   };
+   varnish6 = common {
+     version = "6.0.0";
