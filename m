@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: 2.10.2 -> 2.11
-Date: Thu, 29 Mar 2018 19:29:52 +0000
-Message-ID: <37979.c377346499@nixpkgs.nixlore.dev>
-In-Reply-To: <37979@nixpkgs.nixlore.dev>
-References: <37979@nixpkgs.nixlore.dev>
+Subject: Re: electrum fails to start with "This application failed to start because it could not find or load the Qt platform plugin "xcb" in ""."
+Date: Thu, 29 Mar 2018 19:35:10 +0000
+Message-ID: <38053.c377347861@nixpkgs.nixlore.dev>
+In-Reply-To: <38053@nixpkgs.nixlore.dev>
+References: <38053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37979#issuecomment-377346499
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38053#issuecomment-377347861
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported to upstream and filed an issue for the false-positive.
+Comments in PR #31470 might be relevant
