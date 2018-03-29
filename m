@@ -1,34 +1,33 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.lib: Add {en,dis}ableExecutableProfiling transformer
-Date: Thu, 29 Mar 2018 17:38:39 +0000
-Message-ID: <38057.patch.d79fd43c9de6@nixpkgs.nixlore.dev>
-In-Reply-To: <38057@nixpkgs.nixlore.dev>
-References: <38057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.vxi11: init at 0.9
+Date: Thu, 29 Mar 2018 17:40:50 +0000
+Message-ID: <38058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38057/commits/d79fd43c9de60ebfe0be82a5d2fe6b96fda72443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have {en,dis}ableLibraryProfiling and the builder already
-accepts the executable profiling attribute; let's make it easy to use.
----
- pkgs/development/haskell-modules/lib.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 1e58eed2fe02..ff86e06979c1 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -162,6 +162,9 @@ rec {
-   enableLibraryProfiling = drv: overrideCabal drv (drv: { enableLibraryProfiling = true; });
-   disableLibraryProfiling = drv: overrideCabal drv (drv: { enableLibraryProfiling = false; });
- 
-+  enableExecutableProfiling = drv: overrideCabal drv (drv: { enableExecutableProfiling = true; });
-+  disableExecutableProfiling = drv: overrideCabal drv (drv: { enableExecutableProfiling = false; });
-+
-   enableSharedExecutables = drv: overrideCabal drv (drv: { enableSharedExecutables = true; });
-   disableSharedExecutables = drv: overrideCabal drv (drv: { enableSharedExecutables = false; });
- 
+This is a useful package for interfacing with test and measurement equipment.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38058
+base-commit: f37993367221eebebc80a3cf2d1a33107f6c4740
