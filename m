@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sylpheed: 3.6.0 -> 3.7.0
-Date: Thu, 29 Mar 2018 16:54:16 +0000
-Message-ID: <38055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sylpheed: 3.6.0 -> 3.7.0
+Date: Thu, 29 Mar 2018 16:54:17 +0000
+Message-ID: <38055.patch.904330cb84ef@nixpkgs.nixlore.dev>
+In-Reply-To: <38055@nixpkgs.nixlore.dev>
+References: <38055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38055/commits/904330cb84ef228c83c0fb0ccf20b24911953f25
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - ran `/nix/store/h2523jz7ladr0j6m3v6a0x45ak0z9iq8-sylpheed-3.7.0/bin/sylpheed --version` and found version 3.7.0
 - found 3.7.0 with grep in /nix/store/h2523jz7ladr0j6m3v6a0x45ak0z9iq8-sylpheed-3.7.0
 - directory tree listing: https://gist.github.com/8f404aeeccf14771245b2a25b3a1231e
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38055
-base-commit: 01ef780b5ccc07b96f8eb6701dbe1fa113f24235
+ .../networking/mailreaders/sylpheed/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+index d58680d15d5a..22bfddc5b570 100644
+--- a/pkgs/applications/networking/mailreaders/sylpheed/default.nix
++++ b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+@@ -8,11 +8,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "sylpheed-${version}";
+-  version = "3.6.0";
++  version = "3.7.0";
+ 
+   src = fetchurl {
+-    url = "http://sylpheed.sraoss.jp/sylpheed/v3.6/${name}.tar.bz2";
+-    sha256 = "0idk9nz3d200l2bxc38vnxlx0wcslrvncy9lk50vz7dl8c5sg97b";
++    url = "http://sylpheed.sraoss.jp/sylpheed/v3.7/${name}.tar.xz";
++    sha256 = "0j9y5vdzch251s264diw9clrn88dn20bqqkwfmis9l7m8vmwasqd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
