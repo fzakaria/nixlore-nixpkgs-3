@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: 1.9.4 -> 1.9.5
-Date: Thu, 29 Mar 2018 21:50:20 +0000
-Message-ID: <38079.patch.166a6321249d@nixpkgs.nixlore.dev>
-In-Reply-To: <38079@nixpkgs.nixlore.dev>
-References: <38079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_bootstrap: 1.4-20161024 -> 1.4-20170531
+Date: Thu, 29 Mar 2018 21:52:41 +0000
+Message-ID: <38080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38079/commits/166a6321249d32dc15a2d4dd56fad312fc0b0988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38080
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/golang/go/commit/d6bb5454a7855fb87e84117b1bc95b0a71d35cab
 
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index 47c1d1fdc951..829309f94268 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "15d9lfiy1cjfz6nqnig5884ykqckx58cynd1bva1xna7bwcwwp2r";
-+    sha256 = "15dx1b71xv7b265gqk9nv02pirggpw7d83apikhrza2qkj64ydd0";
-   };
- 
-   # perl is used for testing go vet
+This may or may not be useful for our needs...
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38080
+base-commit: e5cc88a922e92b1c833e1c8993065c7d71c23acd
