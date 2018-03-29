@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180311
+Subject: [PATCH 1/1] php70: 7.0.28 -> 7.0.29
 Date: Thu, 29 Mar 2018 19:57:39 +0000
-Message-ID: <38068.c377353809@nixpkgs.nixlore.dev>
-In-Reply-To: <38068@nixpkgs.nixlore.dev>
-References: <38068@nixpkgs.nixlore.dev>
+Message-ID: <38071.patch.da201fbbd413@nixpkgs.nixlore.dev>
+In-Reply-To: <38071@nixpkgs.nixlore.dev>
+References: <38071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068#issuecomment-377353809
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38071/commits/da201fbbd413ccfeb3039bfa67f18f77448ddd94
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38068&attempt_id=a99a0547-0f3b-4902-945e-342de909daa8)
+Changelog: http://www.php.net/ChangeLog-7.php#7.0.29
+---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Attempted: papirus-icon-theme
-
-Partial log (click to expand)
-```
-Cache file created successfully.
-gtk-update-icon-cache:
-Cache file created successfully.
-gtk-update-icon-cache:
-Cache file created successfully.
-gtk-update-icon-cache:
-Cache file created successfully.
-gtk-update-icon-cache:
-Cache file created successfully.
-/nix/store/dhlf55ry7s2r69k4jc4f5rx0hwm6kllw-papirus-icon-theme-20180311
-```
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index edbb26a3bddc..bf1ac5803326 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -343,8 +343,8 @@ in {
+   };
+ 
+   php70 = generic {
+-    version = "7.0.28";
+-    sha256 = "0zrw0saqlfv60f3nmff7288wqfhdsfiqns4ys3ii0drzc6s92m5f";
++    version = "7.0.29";
++    sha256 = "1g1z1nhnmq0idsb9rfb46cdddfimaacw3yal291i2ypzqpal54cq";
+   };
+ 
+   php71 = generic {
