@@ -1,62 +1,31 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.vxi11: init at 0.9
-Date: Thu, 29 Mar 2018 17:40:51 +0000
-Message-ID: <38058.patch.4af9f899bade@nixpkgs.nixlore.dev>
-In-Reply-To: <38058@nixpkgs.nixlore.dev>
-References: <38058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radamsa: 0.4 -> 0.5
+Date: Thu, 29 Mar 2018 17:43:09 +0000
+Message-ID: <38056.c377315761@nixpkgs.nixlore.dev>
+In-Reply-To: <38056@nixpkgs.nixlore.dev>
+References: <38056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058/commits/4af9f899bade5a9a7af36b2ef07f79657279d708
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38056#issuecomment-377315761
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vxi11/default.nix          | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/vxi11/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38056&attempt_id=8dab29f1-bc94-4346-96a3-b277785fb77e)
 
-diff --git a/pkgs/development/python-modules/vxi11/default.nix b/pkgs/development/python-modules/vxi11/default.nix
-new file mode 100644
-index 000000000000..86b05b32540a
---- /dev/null
-+++ b/pkgs/development/python-modules/vxi11/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, nose }:
-+
-+buildPythonPackage rec {
-+  pname = "python-vxi11";
-+  version = "0.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1zvd0wxp6mccaxy9fzlzk3i4pr2ggnj79r3awimjqd89pvaxiyq1";
-+  };
-+
-+  checkInputs = [ nose ];
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "VXI-11 driver for controlling instruments over Ethernet";
-+    homepage = https://github.com/python-ivi/python-vxi11;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bgamari ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f829f25ee0a6..feb6b7d1c278 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19253,6 +19253,8 @@ EOF
-     };
-   };
- 
-+  vxi11 = callPackage ../development/python-modules/vxi11 { };
-+
-   svg2tikz = self.buildPythonPackage {
-     name = "svg2tikz-1.0.0";
-     disabled = ! isPy27;
+Attempted: radamsa
+
+Partial log (click to expand)
+```
+cat doc/radamsa.1 | gzip -9 > /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5/share/man/man1/radamsa.1.gz
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5
+shrinking /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5/bin/radamsa
+gzipping man pages under /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5/bin
+patching script interpreter paths in /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5
+checking for references to /build in /nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5...
+/nix/store/vjls4rpfr18a844phj56y6zkgjhkk44n-radamsa-0.5
+```
