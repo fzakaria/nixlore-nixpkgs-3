@@ -1,34 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php70: 7.0.28 -> 7.0.29
-Date: Thu, 29 Mar 2018 19:57:38 +0000
-Message-ID: <38071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180311
+Date: Thu, 29 Mar 2018 19:57:39 +0000
+Message-ID: <38068.c377353809@nixpkgs.nixlore.dev>
+In-Reply-To: <38068@nixpkgs.nixlore.dev>
+References: <38068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38071
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068#issuecomment-377353809
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: http://www.php.net/ChangeLog-7.php#7.0.29
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38068&attempt_id=a99a0547-0f3b-4902-945e-342de909daa8)
 
-Security releated, needs backporting to 18.03 as well as older if anyone cares about them anymore.
+Attempted: papirus-icon-theme
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38071
-base-commit: 683a73f093efe98daa58a3c7ac0ff3b9fd3166bc
+Partial log (click to expand)
+```
+Cache file created successfully.
+gtk-update-icon-cache:
+Cache file created successfully.
+gtk-update-icon-cache:
+Cache file created successfully.
+gtk-update-icon-cache:
+Cache file created successfully.
+gtk-update-icon-cache:
+Cache file created successfully.
+/nix/store/dhlf55ry7s2r69k4jc4f5rx0hwm6kllw-papirus-icon-theme-20180311
+```
