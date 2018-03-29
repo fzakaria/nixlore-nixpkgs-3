@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180311
-Date: Thu, 29 Mar 2018 19:31:32 +0000
-Message-ID: <38068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papirus-icon-theme: 20180214 -> 20180311
+Date: Thu, 29 Mar 2018 19:31:33 +0000
+Message-ID: <38068.patch.4153f2f4e3f6@nixpkgs.nixlore.dev>
+In-Reply-To: <38068@nixpkgs.nixlore.dev>
+References: <38068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068/commits/4153f2f4e3f62930368a20765b6d2d57d34df620
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/59544662542e96023a79920e1f2b7ae9
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38068
-base-commit: 8dd73d8b7d0825292c5b93c0ef47e8eb0041b6a8
+ pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index df974d8a0359..fce57ec2bced 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "papirus-icon-theme-${version}";
+-  version = "20180214";
++  version = "20180311";
+ 
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = "papirus-icon-theme";
+     rev = version;
+-    sha256 = "0lsp5cmq5wdqw6vyh6hqqrshgpzxfj8dx87l7qdlgrk73dajjmki";
++    sha256 = "11a6z07awq6cxv5wrwh87sj3czdc4r0w9r8883dgg8cmxpzsg3cd";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
