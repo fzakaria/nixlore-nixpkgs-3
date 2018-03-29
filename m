@@ -1,22 +1,31 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QGIS: 2.18.17 -> 3.0.1 plus required libs
-Date: Thu, 29 Mar 2018 03:39:43 +0000
-Message-ID: <38022.rc177946660@nixpkgs.nixlore.dev>
-In-Reply-To: <38022.rc177918292@nixpkgs.nixlore.dev>
-References: <38022@nixpkgs.nixlore.dev> <38022.rc177918292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GHC: Don't use --profiling-detail on GHC < 8.0.2
+Date: Thu, 29 Mar 2018 04:31:23 +0000
+Message-ID: <38031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022#discussion_r177946660
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38031
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10065,6 +10065,27 @@ in {
->      };
->    };
->  
-> +  OWSLib = buildPythonPackage rec {
+###### Motivation for this change
 
-Yes. There is a mix of inline and separate file in python-packages. Is the standard to move to separate file?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38031
+base-commit: 4e645a2781bfc40ca72221781b62a20f148bc8c0
