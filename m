@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libatomic_ops: 7.6.2 -> 7.6.4
-Date: Thu, 29 Mar 2018 22:16:25 +0000
-Message-ID: <38083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libatomic_ops: 7.6.2 -> 7.6.4
+Date: Thu, 29 Mar 2018 22:16:26 +0000
+Message-ID: <38083.patch.b21f8301f572@nixpkgs.nixlore.dev>
+In-Reply-To: <38083@nixpkgs.nixlore.dev>
+References: <38083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38083/commits/b21f8301f57263a001eab4a48f4d3e1f80d60005
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 7.6.4 with grep in /nix/store/n84mhrmyf5gi8ypx3rk8vnj3jzpcr4ss-libatomic_ops-7.6.4
 - directory tree listing: https://gist.github.com/3efac1c700e321bd79a10ade1fb376ee
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38083
-base-commit: 299eb877a72ab73eabe2d0c0e6992122d5a13b59
+ pkgs/development/libraries/libatomic_ops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libatomic_ops/default.nix b/pkgs/development/libraries/libatomic_ops/default.nix
+index 04cf1c1e696e..44bbff13c9a8 100644
+--- a/pkgs/development/libraries/libatomic_ops/default.nix
++++ b/pkgs/development/libraries/libatomic_ops/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libatomic_ops-${version}";
+-  version = "7.6.2";
++  version = "7.6.4";
+ 
+   src = fetchurl {
+     urls = [
+       "http://www.ivmaisoft.com/_bin/atomic_ops/libatomic_ops-${version}.tar.gz"
+       "https://github.com/ivmai/libatomic_ops/releases/download/v${version}/libatomic_ops-${version}.tar.gz"
+     ];
+-    sha256 ="1rif2hjscq5mh639nsnjhb90c01gnmy1sbmj6x6hsn1xmpnj95r1";
++    sha256 ="0knxncsjhbknlyy6lx7ycxhpzfk3sykhvicgxyp0rmsxd1d3v0jv";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
