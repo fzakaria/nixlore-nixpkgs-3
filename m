@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wirelesstools: 30.pre2 -> 30
-Date: Thu, 29 Mar 2018 14:39:23 +0000
-Message-ID: <38042.c377256574@nixpkgs.nixlore.dev>
-In-Reply-To: <38042@nixpkgs.nixlore.dev>
-References: <38042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nx-libs updates
+Date: Thu, 29 Mar 2018 14:40:44 +0000
+Message-ID: <38043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38042#issuecomment-377256574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38043
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38042&attempt_id=5a2803ba-2f3e-4e40-b7fc-8e081235b1b5)
+###### Motivation for this change
 
-Attempted: wirelesstools
+Update to current nx-libs release. Note that there are no direct binaries, these libs are currently only used for x2goclient, which seems to work.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/sbin/iwpriv
-shrinking /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/sbin/iwlist
-shrinking /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/sbin/iwconfig
-gzipping man pages under /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/lib  /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/sbin
-patching script interpreter paths in /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30
-checking for references to /build in /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30...
-moving /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/sbin/* to /nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30/bin
-/nix/store/1gb5sra9qhaswy0kwham86mpfpgg9rhb-wireless-tools-30
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38043
+base-commit: 974386dfba4714e0f4b4b5df092f8ed32ba581a6
