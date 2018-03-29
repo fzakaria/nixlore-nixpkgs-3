@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_bootstrap: 1.4-20161024 -> 1.4-20170531
-Date: Thu, 29 Mar 2018 22:26:08 +0000
-Message-ID: <38080.c377391345@nixpkgs.nixlore.dev>
-In-Reply-To: <38080@nixpkgs.nixlore.dev>
-References: <38080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0 [stable backport]
+Date: Thu, 29 Mar 2018 22:26:21 +0000
+Message-ID: <38085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38080#issuecomment-377391345
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38085
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38080&attempt_id=10713951-823b-45ba-a54d-61c910da42d2)
+upstream just replaced the tarball with a new version without bumping anything
 
-Attempted: go_bootstrap
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
-Installed Go for darwin/amd64 in /nix/store/z72gf36g36ashy8vfk87piw65y7pa20c-go-1.4-bootstrap-20170531/share/go
-Installed commands in /nix/store/z72gf36g36ashy8vfk87piw65y7pa20c-go-1.4-bootstrap-20170531/bin
-post-installation fixup
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z72gf36g36ashy8vfk87piw65y7pa20c-go-1.4-bootstrap-20170531/bin
-patching script interpreter paths in /nix/store/z72gf36g36ashy8vfk87piw65y7pa20c-go-1.4-bootstrap-20170531
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/z72gf36g36ashy8vfk87piw65y7pa20c-go-1.4-bootstrap-20170531
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38085
+base-commit: 7292975ca070125adbae4a7f8c354d693b960c75
