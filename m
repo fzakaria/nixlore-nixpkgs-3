@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.10 -> 1.10.1
-Date: Thu, 29 Mar 2018 22:22:47 +0000
-Message-ID: <38076.c377390595@nixpkgs.nixlore.dev>
-In-Reply-To: <38076@nixpkgs.nixlore.dev>
-References: <38076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0
+Date: Thu, 29 Mar 2018 22:24:28 +0000
+Message-ID: <38084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38076#issuecomment-377390595
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38084
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38076&attempt_id=58436c87-4440-4d6b-858a-c81f129e0fa2)
+upstream just replaced the tarball with a new version without bumping anything
 
-Attempted: go
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-wrong ELF type
-wrong ELF type
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-/nix/store/g5d1grprb2476ji4mbhb4jkpb24l7gzl-go-1.10.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38084
+base-commit: b4e92e0b34e72ed467fe4ed4fa1c5a1dfa3c89b7
