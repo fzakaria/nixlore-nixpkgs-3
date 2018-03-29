@@ -1,38 +1,31 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matomo: 3.3.0 -> 3.4.0
-Date: Thu, 29 Mar 2018 19:49:44 +0000
-Message-ID: <38070.patch.bdf03267e64c@nixpkgs.nixlore.dev>
-In-Reply-To: <38070@nixpkgs.nixlore.dev>
-References: <38070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
+Date: Thu, 29 Mar 2018 19:51:32 +0000
+Message-ID: <38063.c377352174@nixpkgs.nixlore.dev>
+In-Reply-To: <38063@nixpkgs.nixlore.dev>
+References: <38063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38070/commits/bdf03267e64c05420c411895cd42581a7cd61f70
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063#issuecomment-377352174
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/matomo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38063&attempt_id=8f1a3ba5-98e4-4123-abba-ffb082d4bb4d)
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index c99b20a46bd5..c8a918c2bd22 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "matomo-${version}";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchurl {
-     # TODO: As soon as the tarballs are renamed as well on future releases, this should be enabled again
-     # url = "https://builds.matomo.org/${name}.tar.gz";
-     url = "https://builds.matomo.org/piwik-${version}.tar.gz";
--    sha256 = "1ybzj3kk0x29nv8c6xnhir5d9dr0q0fl1vnm4i7zvhml73ryqk0f";
-+    sha256 = "1hnja8mvjvlbqgw7maa76lxd5hxxg7d5ggq9wyrff25mapj398wc";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Attempted: libsForQt5.phonon
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6viabd9x8wl35v3lwq5f0k2jpdjp5b7p-phonon-qt5-4.10.0/lib
+patching script interpreter paths in /nix/store/6viabd9x8wl35v3lwq5f0k2jpdjp5b7p-phonon-qt5-4.10.0
+checking for references to /build in /nix/store/6viabd9x8wl35v3lwq5f0k2jpdjp5b7p-phonon-qt5-4.10.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/64174899j99a86cq4m81c90b9grfcrkf-phonon-qt5-4.10.0-dev
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/64174899j99a86cq4m81c90b9grfcrkf-phonon-qt5-4.10.0-dev/lib
+patching script interpreter paths in /nix/store/64174899j99a86cq4m81c90b9grfcrkf-phonon-qt5-4.10.0-dev
+checking for references to /build in /nix/store/64174899j99a86cq4m81c90b9grfcrkf-phonon-qt5-4.10.0-dev...
+postPatchMkspecs
+```
