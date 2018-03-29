@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monit: restart if config changes
-Date: Thu, 29 Mar 2018 06:22:54 +0000
-Message-ID: <38020.merged.1522304574@nixpkgs.nixlore.dev>
-In-Reply-To: <38020@nixpkgs.nixlore.dev>
-References: <38020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
+Date: Thu, 29 Mar 2018 06:35:29 +0000
+Message-ID: <38028.c377136867@nixpkgs.nixlore.dev>
+In-Reply-To: <38028@nixpkgs.nixlore.dev>
+References: <38028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38020
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377136867
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f93789a9cc35295a5ca47ecf7b9f43b9814b51.
+@grahamc is 3600s limit a known problem/limitation? /me was looking at `x86_64-linux` build logs
