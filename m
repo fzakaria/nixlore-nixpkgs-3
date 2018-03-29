@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] untex: 1.2 -> 1.3
-Date: Thu, 29 Mar 2018 15:04:18 +0000
-Message-ID: <38045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] untex: 1.2 -> 1.3
+Date: Thu, 29 Mar 2018 15:04:19 +0000
+Message-ID: <38045.patch.bed1629337c2@nixpkgs.nixlore.dev>
+In-Reply-To: <38045@nixpkgs.nixlore.dev>
+References: <38045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38045/commits/bed1629337c2bf7b2a76f9bf8a801455956900be
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.3 with grep in /nix/store/vj06kpkl7dm511fy5vnx60dx48n2fhl5-untex-1.3
 - directory tree listing: https://gist.github.com/7507195ef91ce9d4ae79a3f80dc453ac
-
-cc @joachifm for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38045
-base-commit: e01d485ce41f45dfc060ad1a6ec48c115fbdc1b6
+ pkgs/tools/text/untex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/untex/default.nix b/pkgs/tools/text/untex/default.nix
+index ec99e8b4a27a..b1671ad38b53 100644
+--- a/pkgs/tools/text/untex/default.nix
++++ b/pkgs/tools/text/untex/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "untex-${version}";
+-  version = "1.2";
++  version = "1.3";
+ 
+   src = fetchurl {
+-    url = "https://www.ctan.org/tex-archive/support/untex/${name}.tar.gz";
+-    sha256 = "07p836jydd5yjy905m5ylnnac1h4cc4jsr41panqb808mlsiwmmy";
++    url = "ftp://ftp.thp.uni-duisburg.de/pub/source/${name}.tar.gz";
++    sha256 = "1jww43pl9qvg6kwh4h8imp966fzd62dk99pb4s93786lmp3kgdjv";
+   };
+ 
+   hardeningDisable = [ "format" ];
