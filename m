@@ -1,234 +1,66 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (18.03 & master) amarok-kf5 is broken.
-Date: Thu, 29 Mar 2018 01:10:36 +0000
-Message-ID: <38026@nixpkgs.nixlore.dev>
+Subject: gcc-unwrapped is wrapped?
+Date: Thu, 29 Mar 2018 01:32:26 +0000
+Message-ID: <38027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38026
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38027
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-Application displays a dialog box with "Amarok could not find any plugins. This indicates an installation problem." and then quits.
-
-Regular output to console:
+nix-shell -p gcc-unwrapped gives me a shell with PATH:
 ```
-$ amarok
-**********************************************************************************************
-** AMAROK WAS STARTED IN NORMAL MODE. IF YOU WANT TO SEE DEBUGGING INFORMATION, PLEASE USE: **
-** amarok --debug                                                                           **
-**********************************************************************************************
-kf5.kservice.services: KServiceTypeTrader: serviceType "Amarok/Plugin" not found
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-kf5.kservice.services: KServiceTypeTrader: serviceType "Amarok/Plugin" not found
+/nix/store/y5rlyv6nz8134s687d95ysc2gakwx7am-patchelf-0.9/bin
+/nix/store/rf7pnq8qk9bkjpl4s2pm5dm2pk4yqhrc-paxctl-0.9/bin
+/nix/store/gqg2vrcq7krqi9rrl6pphvsg81sb8pjw-gcc-wrapper-7.3.0/bin
+/nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/bin
+/nix/store/6ca5dl2wy0nh37li1n4b152fcazsp3f6-glibc-2.26-131-bin/bin
+/nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin
+/nix/store/cmxaqb5cbzy4jk26na842n6hy1s4yn19-binutils-wrapper-2.28.1/bin
+/nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin
+/nix/store/6ca5dl2wy0nh37li1n4b152fcazsp3f6-glibc-2.26-131-bin/bin
+/nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin
+/nix/store/bm7pb1s7rx1ad80706b5xqrznq7fgpgx-gcc-7.3.0/bin
+/nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin
+/nix/store/364b5gkvgrm87bh1scxm5h8shp975n0r-findutils-4.6.0/bin
+/nix/store/cg3yhpr5hfr00y0aah23pgxiijpzl6nz-diffutils-3.6/bin
+/nix/store/navldm477k3ar6cy0zlw9rk43i459g69-gnused-4.4/bin
+/nix/store/s63b2myh6rxfl4aqwi9yxd6rq66djk33-gnugrep-3.1/bin
+/nix/store/j79xs2j519bmvq0gihz8ff4nw5aj3vlh-gawk-4.2.0/bin
+/nix/store/2p00w952ljb1172nsf3jm7nsjgsw5qpw-gnutar-1.30/bin
+/nix/store/d7895h1an2pgcd6a3vx3yb5fbg786lci-gzip-1.9/bin
+/nix/store/qqv6r9vkpb44rw5d8wyfpx64rgqzlvdm-bzip2-1.0.6.0.1-bin/bin
+/nix/store/lhp5rw0dagi5mgqwr9i3x41240ba4ypz-gnumake-4.2.1/bin
+/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin
+/nix/store/gd1mp76qr4zpbw3lccivhvi30b025x51-patch-2.7.6/bin
+/nix/store/aakgkcvw6j54zg38zrn1w00sgxx0zj8b-xz-5.2.3-bin/bin
+/home/mcd/bin
+/run/wrappers/bin
+/etc/profiles/per-user/mcd/bin
+/home/mcd/.nix-profile/bin
+/nix/var/nix/profiles/default/bin
+/run/current-system/sw/bin
 ```
-
-Full debug output:
-```
-$ PHONON_BACKEND_DEBUG=3 PHONON_SUBSYSTEM_DEBUG=1 amarok --debug
-amarok: BEGIN: void App::continueInit()
-amarok:   BEGIN: virtual int App::newInstance()
-amarok:     BEGIN: void App::handleCliArgs(const QString&)
-amarok:     END__: void App::handleCliArgs(const QString&) [Took: 0s]
-amarok:   END__: virtual int App::newInstance() [Took: 0s]
-amarok:   BEGIN: EngineController::EngineController()
-amarok:   END__: EngineController::EngineController() [Took: 0.003s]
-amarok:   BEGIN: void EngineController::initializePhonon()
-PHONON-GST     Using GStreamer 1.12.3
-PHONON-GST     AudioOutput using "pulsesink"
-PHONON-GST     AudioOutput using "pulsesink"
-PHONON-GST     Backend connected Phonon::Gstreamer::MediaObject to Phonon::Gstreamer::AudioOutput
-amarok:     BEGIN: void EqualizerController::initialize(const Phonon::Path&)
-amarok:       [EqualizerController] Established Phonon equalizer effect with 10 parameters.
-amarok:       BEGIN: void EqualizerController::eqUpdate()
-amarok:       END__: void EqualizerController::eqUpdate() [Took: 0.001s]
-amarok:     END__: void EqualizerController::initialize(const Phonon::Path&) [Took: 0.003s]
-PHONON-GST     Fading to 1
-PHONON-GST     BEGIN: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState)
-PHONON-GST       Transitioning to state "ready"
-PHONON-GST       State change
-PHONON-GST       BEGIN: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64)
-PHONON-GST         -1
-PHONON-GST       END__: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64) [Took: 0s]
-PHONON-GST       BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST         Moving from "null"  Phonon::LoadingState  to "ready"  Phonon::StoppedState 
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::loadingComplete()
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::loadingComplete() [Took: 0s]
-PHONON-GST       END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]                                                                                                       
-PHONON-GST     END__: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState) [Took: 0s]
-PHONON-GST     Backend connected Phonon::Gstreamer::MediaObject to Phonon::Gstreamer::VolumeFaderEffect
-PHONON-GST     Backend connected Phonon::Gstreamer::VolumeFaderEffect to Phonon::Gstreamer::AudioOutput
-PHONON-GST     Fading to 1
-PHONON-GST     BEGIN: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState)
-PHONON-GST       Transitioning to state "ready"
-PHONON-GST     END__: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState) [Took: 0s]
-PHONON-GST     Backend connected Phonon::Gstreamer::VolumeFaderEffect to Phonon::Gstreamer::VolumeFaderEffect
-PHONON-GST     Backend connected Phonon::Gstreamer::VolumeFaderEffect to Phonon::Gstreamer::AudioOutput
-PHONON-GST     Backend connected Phonon::Gstreamer::VolumeFaderEffect to Phonon::Gstreamer::AudioDataOutput
-amarok:     [EngineController] Tick Interval (actual):  100
-amarok:   END__: void EngineController::initializePhonon() [Took: 0.13s]
-amarok:   BEGIN: CollectionManager::CollectionManager()
-amarok:   END__: CollectionManager::CollectionManager() [Took: 0s]
-amarok:   BEGIN: MainWindow::MainWindow()
-amarok:     BEGIN: Plugins::PluginManager::PluginManager(QObject*)
-kf5.kservice.services: KServiceTypeTrader: serviceType "Amarok/Plugin" not found
-amarok:       [PluginManager] 0 plugins in total
-amarok:       BEGIN: void Plugins::PluginManager::handleNoPluginsFound()
-amarok:         [PluginManager] No Amarok plugins found, running kbuildsycoca4.
-QThread::wait: Thread tried to wait on itself
-amarok:         [EngineController] slotTrackLengthChanged( -1 )
-amarok:         [EngineController] slotStateChanged from  Phonon::LoadingState  to  Phonon::StoppedState 
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-QThread::wait: Thread tried to wait on itself
-amarok:         [PluginManager] Second attempt at finding plugins
-kf5.kservice.services: KServiceTypeTrader: serviceType "Amarok/Plugin" not found
-amarok:         [PluginManager] 0 plugins in total
-PHONON-GST         AudioOutput using "pulsesink"
-PHONON-GST         Backend connected Phonon::Gstreamer::MediaObject to Phonon::Gstreamer::AudioOutput
-PHONON-GST         BEGIN: virtual void Phonon::Gstreamer::MediaObject::setSource(const Phonon::MediaSource&)
-PHONON-GST           Setting new source
-PHONON-GST           New source: QUrl("file:///run/current-system/sw/share/sounds/Oxygen-Sys-App-Error-Critical.ogg")
-PHONON-GST           uri "file:///run/current-system/sw/share/sounds/Oxygen-Sys-App-Error-Critical.ogg"
-PHONON-GST         END__: virtual void Phonon::Gstreamer::MediaObject::setSource(const Phonon::MediaSource&) [Took: 0s]
-PHONON-GST         BEGIN: virtual void Phonon::Gstreamer::MediaObject::play()
-PHONON-GST           BEGIN: void Phonon::Gstreamer::MediaObject::requestState(Phonon::State)
-PHONON-GST              Phonon::PlayingState 
-PHONON-GST             BEGIN: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState)
-PHONON-GST               Transitioning to state "playing"
-PHONON-GST               State change
-PHONON-GST               BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST                 Moving from "null"  Phonon::LoadingState  to "ready"  Phonon::StoppedState 
-PHONON-GST                 BEGIN: void Phonon::Gstreamer::MediaObject::loadingComplete()
-PHONON-GST                 END__: void Phonon::Gstreamer::MediaObject::loadingComplete() [Took: 0s]
-PHONON-GST               END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]
-PHONON-GST               BEGIN: static void Phonon::Gstreamer::Pipeline::cb_setupSource(GstElement*, GParamSpec*, gpointer)
-PHONON-GST               END__: static void Phonon::Gstreamer::Pipeline::cb_setupSource(GstElement*, GParamSpec*, gpointer) [Took: 0s]
-PHONON-GST             END__: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState) [Took: 0s]                                                                                                       
-PHONON-GST           END__: void Phonon::Gstreamer::MediaObject::requestState(Phonon::State) [Took: 0.001s]                                                                                                         
-PHONON-GST         END__: virtual void Phonon::Gstreamer::MediaObject::play() [Took: 0.001s]
-PHONON-GST         Stream changed to 
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleStreamChange()
-PHONON-GST           false
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleStreamChange() [Took: 0s]
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleAboutToFinish()
-PHONON-GST           About to finish
-PHONON-GST           total time -1
-PHONON-GST           current time 0
-PHONON-GST           remaining time -1
-PHONON-GST           waiting for 0
-PHONON-GST           [WARNING] aboutToFinishWait timed out!
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleAboutToFinish() [Took: 0s]
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleAboutToFinish()
-PHONON-GST           About to finish
-PHONON-GST           total time -1
-PHONON-GST           current time 0
-PHONON-GST           remaining time -1
-PHONON-GST           waiting for 0
-PHONON-GST           [WARNING] aboutToFinishWait timed out!
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleAboutToFinish() [Took: 0s]
-PHONON-GST         State change
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST           Moving from "ready"  Phonon::StoppedState  to "paused"  Phonon::PausedState 
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]                                                                                                     
-PHONON-GST         State change
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64)
-PHONON-GST           2068
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64) [Took: 0s]
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST           Moving from "paused"  Phonon::PausedState  to "playing"  Phonon::PlayingState 
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]
-PHONON-GST         BEGIN: void Phonon::Gstreamer::MediaObject::handleEndOfStream()
-PHONON-GST           not skipping EOS
-PHONON-GST           BEGIN: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState)
-PHONON-GST             Transitioning to state "ready"
-PHONON-GST             State change
-PHONON-GST             BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST               Moving from "playing"  Phonon::PlayingState  to "paused"  Phonon::PausedState 
-PHONON-GST             END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]
-PHONON-GST             State change
-PHONON-GST             BEGIN: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64)
-PHONON-GST               -1
-PHONON-GST             END__: void Phonon::Gstreamer::MediaObject::handleDurationChange(qint64) [Took: 0s]
-PHONON-GST             BEGIN: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState)
-PHONON-GST               Moving from "paused"  Phonon::PausedState  to "ready"  Phonon::StoppedState 
-PHONON-GST             END__: void Phonon::Gstreamer::MediaObject::handleStateChange(GstState, GstState) [Took: 0s]
-PHONON-GST           END__: GstStateChangeReturn Phonon::Gstreamer::Pipeline::setState(GstState) [Took: 0.004s]
-PHONON-GST         END__: void Phonon::Gstreamer::MediaObject::handleEndOfStream() [Took: 0.004s]
-```
-
+notice the gcc-wrapper.
+is this wanted behaviour?
 
 ### Steps to reproduce
-$ nix-env -i amarok-kf5
-$ amarok
-happens even after reboot.
+
+
 
 ## Technical details
 
  - system: `"x86_64-linux"`
- - host os: `Linux 4.15.12, NixOS, 18.03pre131587.b6ddb9913f2 (Impala)`
+ - host os: `Linux 4.14.29, NixOS, 18.03pre131587.b6ddb9913f2 (Impala)`
  - multi-user?: `yes`
- - sandbox: `yes`
+ - sandbox: `no`
  - version: `nix-env (Nix) 2.0`
+ - channels(mcd): `""`
  - channels(root): `"nixos-18.03pre131587.b6ddb9913f2"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38026
+GitHub: https://github.com/NixOS/nixpkgs/issues/38027
