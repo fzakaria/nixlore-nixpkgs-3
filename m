@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QGIS: 2.18.17 -> 3.0.1 plus required libs
-Date: Thu, 29 Mar 2018 08:40:43 +0000
-Message-ID: <38022.c377165446@nixpkgs.nixlore.dev>
-In-Reply-To: <38022@nixpkgs.nixlore.dev>
-References: <38022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spideraok: 7.0.1 -> 7.1.0
+Date: Thu, 29 Mar 2018 08:40:45 +0000
+Message-ID: <37873.c377165458@nixpkgs.nixlore.dev>
+In-Reply-To: <37873@nixpkgs.nixlore.dev>
+References: <37873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022#issuecomment-377165446
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37873#issuecomment-377165458
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its actually the plugins I meant to refer to. Plugins written in 2 are not compatible with 3. As they are a major feature of QGIS we should not be dropping 2 yet. Before 18.09 we can revisit this choice.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37873&attempt_id=b19a7819-f5c4-482f-af9d-658508c0d4f9)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: spideroak
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
