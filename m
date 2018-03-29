@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
-Date: Thu, 29 Mar 2018 19:01:27 +0000
-Message-ID: <38063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
+Date: Thu, 29 Mar 2018 19:01:28 +0000
+Message-ID: <38063.patch.047324f6fe5b@nixpkgs.nixlore.dev>
+In-Reply-To: <38063@nixpkgs.nixlore.dev>
+References: <38063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063/commits/047324f6fe5be79daef673a770d06109e3a8d314
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,29 @@ These checks were done:
 - found 4.10.0 with grep in /nix/store/lm29qmazpjjlsd9hcirkmnkivray2b9p-phonon-qt5-4.10.0
 - found 4.10.0 in filename of file in /nix/store/lm29qmazpjjlsd9hcirkmnkivray2b9p-phonon-qt5-4.10.0
 - directory tree listing: https://gist.github.com/fd63e321fc3545dfb6376981138d6246
-
-cc @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38063
-base-commit: da9b564bede5539a392576223805cf4399ffe640
+ pkgs/development/libraries/phonon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
+index 8e1ee8196c30..126bde93f857 100644
+--- a/pkgs/development/libraries/phonon/default.nix
++++ b/pkgs/development/libraries/phonon/default.nix
+@@ -6,7 +6,7 @@
+ with lib;
+ 
+ let
+-  v = "4.9.1";
++  v = "4.10.0";
+ 
+   soname = if withQt5 then "phonon4qt5" else "phonon";
+   buildsystemdir = "share/cmake/${soname}";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/phonon/${v}/phonon-${v}.tar.xz";
+-    sha256 = "177647r2jqfm32hqcz2nqfqv6v48hn5ab2vc31svba2wz23fkgk7";
++    sha256 = "0gyhlnwamzfw31kw4qh0v6rj0m47k9wfygd6h07klg9ggp60xhg2";
+   };
+ 
+   buildInputs =
