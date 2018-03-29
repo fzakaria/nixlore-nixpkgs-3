@@ -1,15 +1,20 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.43.8 -> 1.44.1
-Date: Thu, 29 Mar 2018 16:45:09 +0000
-Message-ID: <37988.closed.1522341909@nixpkgs.nixlore.dev>
-In-Reply-To: <37988@nixpkgs.nixlore.dev>
-References: <37988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] staging-18.03 merge
+Date: Thu, 29 Mar 2018 16:45:43 +0000
+Message-ID: <38054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38054
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://hydra.nixos.org/jobset/nixpkgs/staging-18.03#
+
+- e2fsprogs bump
+- btrfs-progs bump
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38054
+base-commit: a6d00d0d8fb47492bd80b506c5a6fa1719a948df
