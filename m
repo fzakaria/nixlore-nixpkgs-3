@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
-Date: Thu, 29 Mar 2018 02:34:07 +0000
-Message-ID: <38028.c377101350@nixpkgs.nixlore.dev>
-In-Reply-To: <38028@nixpkgs.nixlore.dev>
-References: <38028@nixpkgs.nixlore.dev>
+Subject: Quodlibet does not ship translation (L10n, I18n)
+Date: Thu, 29 Mar 2018 02:34:41 +0000
+Message-ID: <38030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377101350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38030
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as thsi fixes the broken `frescobaldi` job on `release-18.03` as well this change should be backported and included into the upcoming release.
+## Issue description
+The language packs are not shipped apparently.
+Application language is en_US regardless of locale.
+
+### Steps to reproduce
+start quodlibet
+notice that its in en_US locale
+go to "File->Plugins"
+locate "Change Language" plugin
+notice that its locked to System Default without ability to change
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.15.12, NixOS, 18.03pre131587.b6ddb9913f2 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03, nixos-master-18.09pre133621.56fb68dcef4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38030
