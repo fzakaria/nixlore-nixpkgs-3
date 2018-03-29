@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sxhkd: 0.5.8 -> 0.5.9
-Date: Thu, 29 Mar 2018 16:38:23 +0000
-Message-ID: <38052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sxhkd: 0.5.8 -> 0.5.9
+Date: Thu, 29 Mar 2018 16:38:24 +0000
+Message-ID: <38052.patch.62f752e26d55@nixpkgs.nixlore.dev>
+In-Reply-To: <38052@nixpkgs.nixlore.dev>
+References: <38052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38052/commits/62f752e26d55e6740f8cf21ab6282ea70c426f56
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,27 @@ These checks were done:
 - ran `/nix/store/psgpqlc79whix5834kvvs9klgiyinl72-sxhkd-0.5.9/bin/sxhkd --help` and found version 0.5.9
 - found 0.5.9 with grep in /nix/store/psgpqlc79whix5834kvvs9klgiyinl72-sxhkd-0.5.9
 - directory tree listing: https://gist.github.com/7b7f60bf79af2063b4100fb74b4c468c
-
-cc @vyp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38052
-base-commit: 01ef780b5ccc07b96f8eb6701dbe1fa113f24235
+ pkgs/applications/window-managers/sxhkd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sxhkd/default.nix b/pkgs/applications/window-managers/sxhkd/default.nix
+index cca9f1c6ac58..86c91347f253 100644
+--- a/pkgs/applications/window-managers/sxhkd/default.nix
++++ b/pkgs/applications/window-managers/sxhkd/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sxhkd-${version}";
+-  version = "0.5.8";
++  version = "0.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "baskerville";
+     repo = "sxhkd";
+     rev = version;
+-    sha256 = "0vnm0d2ckijsp8kc2v8jz4raamb487vg62v58v01a3rb9gzzgl06";
++    sha256 = "0cw547x7vky55k3ksrmzmrra4zhslqcwq9xw0y4cmbvy4s1qf64v";
+   };
+ 
+   buildInputs = [ asciidoc libxcb xcbutil xcbutilkeysyms xcbutilwm ];
