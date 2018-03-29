@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lyx: 2.2.3 -> 2.3.0
-Date: Thu, 29 Mar 2018 21:16:14 +0000
-Message-ID: <38073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lyx: 2.2.3 -> 2.3.0
+Date: Thu, 29 Mar 2018 21:16:15 +0000
+Message-ID: <38073.patch.b0d4f8d71ae9@nixpkgs.nixlore.dev>
+In-Reply-To: <38073@nixpkgs.nixlore.dev>
+References: <38073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38073/commits/b0d4f8d71ae973c727cf4424b826912d2107adc1
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,9 +32,27 @@ These checks were done:
 - ran `/nix/store/p9561m3hhl936qh6wc3zhaypz9axywar-lyx-2.3.0/bin/lyx --version` and found version 2.3.0
 - found 2.3.0 with grep in /nix/store/p9561m3hhl936qh6wc3zhaypz9axywar-lyx-2.3.0
 - directory tree listing: https://gist.github.com/446d7f60ddce2b781c23ff41a2d673d1
-
-cc @vcunat for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38073
-base-commit: e5cc88a922e92b1c833e1c8993065c7d71c23acd
+ pkgs/applications/misc/lyx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
+index e3c4943cb2fe..092ad6bf4780 100644
+--- a/pkgs/applications/misc/lyx/default.nix
++++ b/pkgs/applications/misc/lyx/default.nix
+@@ -3,12 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.2.3";
++  version = "2.3.0";
+   name = "lyx-${version}";
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.lyx.org/pub/lyx/stable/2.2.x/${name}.tar.xz";
+-    sha256 = "0mrbr24xbdg25gd7w8g76gpmy0a10nrnz0mz47mdjwi441yfpjjg";
++    url = "ftp://ftp.lyx.org/pub/lyx/stable/2.3.x/${name}.tar.xz";
++    sha256 = "0axri2h8xkna4mkfchfyyysbjl7s486vx80p5hzj9zgsvdm5a3ri";
+   };
+ 
+   # LaTeX is used from $PATH, as people often want to have it with extra pkgs
