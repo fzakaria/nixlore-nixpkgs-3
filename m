@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediainfo-gui: 17.12 -> 18.03.1
-Date: Thu, 29 Mar 2018 21:31:18 +0000
-Message-ID: <38074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediainfo-gui: 17.12 -> 18.03.1
+Date: Thu, 29 Mar 2018 21:31:19 +0000
+Message-ID: <38074.patch.b2f577d0e812@nixpkgs.nixlore.dev>
+In-Reply-To: <38074@nixpkgs.nixlore.dev>
+References: <38074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38074/commits/b2f577d0e8128601dbb416531616bcd3742c5a2d
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/2d796c04123f1a7255d778b1a9bf3597
-
-cc @devhell for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38074
-base-commit: e5cc88a922e92b1c833e1c8993065c7d71c23acd
+ pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index 8451c783aac6..4fa3b4ee4353 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -2,11 +2,11 @@
+ , desktop-file-utils, libSM, imagemagick }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "17.12";
++  version = "18.03.1";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "1pxdf0ny3c38gl513zdiaagpvk4bqnsc2fn7476yjdpv2lxsw56f";
++    sha256 = "1mpwbqvw6awni5jq7i5yqvf6wgwjc37sl42q20rdq2agdlslqrkr";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
