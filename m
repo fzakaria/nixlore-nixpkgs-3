@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
-Date: Sun, 25 Mar 2018 21:36:32 +0000
-Message-ID: <24476.c376005554@nixpkgs.nixlore.dev>
-In-Reply-To: <24476@nixpkgs.nixlore.dev>
-References: <24476@nixpkgs.nixlore.dev>
+Subject: Re: surfraw error
+Date: Thu, 29 Mar 2018 13:30:32 +0000
+Message-ID: <24351.c377235441@nixpkgs.nixlore.dev>
+In-Reply-To: <24351@nixpkgs.nixlore.dev>
+References: <24351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#issuecomment-376005554
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24351#issuecomment-377235441
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? It doesn't seem to be ready for 18.03 so the milestone should probably be moved (again).
+It seems that I've submitted the PR to the wrong repository. Therefore I've filled one again against the correct repository https://gitlab.com/surfraw/Surfraw/merge_requests/1.
