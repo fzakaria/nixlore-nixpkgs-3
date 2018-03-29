@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc fails to build on OS X
-Date: Wed, 21 Mar 2018 23:23:03 +0000
-Message-ID: <16806.closed.1521674583@nixpkgs.nixlore.dev>
-In-Reply-To: <16806@nixpkgs.nixlore.dev>
-References: <16806@nixpkgs.nixlore.dev>
+Subject: Re: gnome-music 3.20 fails to load plugins
+Date: Thu, 29 Mar 2018 09:09:49 +0000
+Message-ID: <16729.c377173138@nixpkgs.nixlore.dev>
+In-Reply-To: <16729@nixpkgs.nixlore.dev>
+References: <16729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16806
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16729#issuecomment-377173138
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as it is probably fixed.
