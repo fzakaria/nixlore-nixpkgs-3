@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysvinit: 2.88dsf -> 2.89
-Date: Thu, 29 Mar 2018 15:50:15 +0000
-Message-ID: <38047.c377280551@nixpkgs.nixlore.dev>
+Date: Thu, 29 Mar 2018 15:50:30 +0000
+Message-ID: <38047.c377280643@nixpkgs.nixlore.dev>
 In-Reply-To: <38047@nixpkgs.nixlore.dev>
 References: <38047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38047#issuecomment-377280551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38047#issuecomment-377280643
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38047&attempt_id=79ce6d5f-f845-4368-aea5-1453c9438e19)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38047&attempt_id=54981c29-18c1-4c27-a902-09b46b7cf9a3)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sysvinit
+Attempted: sysvinit
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/sbin/bootlogd
+shrinking /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/sbin/runlevel
+shrinking /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/sbin/init
+gzipping man pages under /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/bin  /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/sbin
+patching script interpreter paths in /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89
+checking for references to /build in /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89...
+moving /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/sbin/* to /nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89/bin
+/nix/store/n54idc6ddkgkwnbbg8y6avb5wvzb5s34-sysvinit-2.89
 ```
