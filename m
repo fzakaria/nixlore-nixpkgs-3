@@ -1,35 +1,48 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skopeo: 1.28 -> 1.29
-Date: Thu, 29 Mar 2018 14:21:32 +0000
-Message-ID: <38041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skopeo: 1.28 -> 1.29
+Date: Thu, 29 Mar 2018 14:21:33 +0000
+Message-ID: <38041.patch.919d68e6871c@nixpkgs.nixlore.dev>
+In-Reply-To: <38041@nixpkgs.nixlore.dev>
+References: <38041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38041/commits/919d68e6871cb489000d347b4872ad78faa14179
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also add myself in the maintainer list.
-
-cc @vdemeester
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/skopeo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38041
-base-commit: 8152db99d75e690b96e091b1b1a50f7325a30981
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index de0d7fc54de2..ea0b09241e5e 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -4,13 +4,13 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "0.1.28";
++  version = "0.1.29";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "projectatomic";
+     repo = "skopeo";
+-    sha256 = "068nwrr3nr27alravcq1sxyhdd5jjr24213vdgn1dqva3885gbi0";
++    sha256 = "1lhzbyj2mm25x12s7g2jx4v8w19izjwlgx4lml13r5yy1spn65k2";
+   };
+ 
+   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
+@@ -36,7 +36,7 @@ buildGoPackage rec {
+   meta = {
+     description = "A command line utility for various operations on container images and image repositories";
+     homepage = https://github.com/projectatomic/skopeo;
+-    maintainers = with stdenv.lib.maintainers; [ vdemeester ];
++    maintainers = with stdenv.lib.maintainers; [ vdemeester lewo ];
+     license = stdenv.lib.licenses.asl20;
+   };
+ }
