@@ -1,29 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: 1.10 -> 1.10.1
-Date: Thu, 29 Mar 2018 21:39:44 +0000
-Message-ID: <38076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: 1.10 -> 1.10.1
+Date: Thu, 29 Mar 2018 21:39:45 +0000
+Message-ID: <38076.patch.1661c0b2c614@nixpkgs.nixlore.dev>
+In-Reply-To: <38076@nixpkgs.nixlore.dev>
+References: <38076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38076/commits/1661c0b2c6140c583b4361e683a59dde43b946d5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/golang/go/issues/24563
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38076
-base-commit: da9b564bede5539a392576223805cf4399ffe640
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index 1be94ba5c6ca..7ba547552907 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.10";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "1dzs1mz3zxgg1qyi2lrlxdz1lsvazxvmj9cb69pgqnwjlh3jpw0l";
++    sha256 = "1wqwy52ibb343a4v7b9q26xa6r5jk4khfxd90wbpcayws8cxly8m";
+   };
+ 
+   # perl is used for testing go vet
