@@ -1,33 +1,62 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.vxi11: init at 0.9
-Date: Thu, 29 Mar 2018 17:40:50 +0000
-Message-ID: <38058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.vxi11: init at 0.9
+Date: Thu, 29 Mar 2018 17:40:51 +0000
+Message-ID: <38058.patch.4af9f899bade@nixpkgs.nixlore.dev>
+In-Reply-To: <38058@nixpkgs.nixlore.dev>
+References: <38058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058/commits/4af9f899bade5a9a7af36b2ef07f79657279d708
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a useful package for interfacing with test and measurement equipment.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/vxi11/default.nix          | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vxi11/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38058
-base-commit: f37993367221eebebc80a3cf2d1a33107f6c4740
+diff --git a/pkgs/development/python-modules/vxi11/default.nix b/pkgs/development/python-modules/vxi11/default.nix
+new file mode 100644
+index 000000000000..86b05b32540a
+--- /dev/null
++++ b/pkgs/development/python-modules/vxi11/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, nose }:
++
++buildPythonPackage rec {
++  pname = "python-vxi11";
++  version = "0.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zvd0wxp6mccaxy9fzlzk3i4pr2ggnj79r3awimjqd89pvaxiyq1";
++  };
++
++  checkInputs = [ nose ];
++  checkPhase = ''
++    nosetests
++  '';
++
++  meta = with stdenv.lib; {
++    description = "VXI-11 driver for controlling instruments over Ethernet";
++    homepage = https://github.com/python-ivi/python-vxi11;
++    license = licenses.mit;
++    maintainers = with maintainers; [ bgamari ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f829f25ee0a6..feb6b7d1c278 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19253,6 +19253,8 @@ EOF
+     };
+   };
+ 
++  vxi11 = callPackage ../development/python-modules/vxi11 { };
++
+   svg2tikz = self.buildPythonPackage {
+     name = "svg2tikz-1.0.0";
+     disabled = ! isPy27;
