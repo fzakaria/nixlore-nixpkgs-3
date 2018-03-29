@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Wed, 28 Mar 2018 20:11:24 +0000
-Message-ID: <36320.c377020000@nixpkgs.nixlore.dev>
-In-Reply-To: <36320@nixpkgs.nixlore.dev>
-References: <36320@nixpkgs.nixlore.dev>
+Subject: Re: 18.03 Zero Hydra Failures (generic + x86_64-linux)
+Date: Thu, 29 Mar 2018 02:07:58 +0000
+Message-ID: <36453.c377097251@nixpkgs.nixlore.dev>
+In-Reply-To: <36453@nixpkgs.nixlore.dev>
+References: <36453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-377020000
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36453#issuecomment-377097251
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+currently working on fixing `frescobaldi` (and switching to `poppler_qt5` as the qt4 variant was abandoned) on the following branch: https://github.com/NixOS/nixpkgs/compare/master...Ma27:cleanup-frescobaldi
+
+It requires some improvements (I'd like to have working test suites) before filing a PR
