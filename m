@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgringotts: 1.1.2 -> 1.2.1
-Date: Thu, 29 Mar 2018 22:01:23 +0000
-Message-ID: <38082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgringotts: 1.1.2 -> 1.2.1
+Date: Thu, 29 Mar 2018 22:01:24 +0000
+Message-ID: <38082.patch.dd33193f4cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <38082@nixpkgs.nixlore.dev>
+References: <38082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38082/commits/dd33193f4cb1e5b933372c8a213cc411f0a5c9a7
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.2.1 with grep in /nix/store/9z57bh8m3wr1fjaksavpyjr8y9xanf0l-libgringotts-1.2.1
 - directory tree listing: https://gist.github.com/6efcd3f0105df20d27e52a1f3e69b142
-
-cc @pSub for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38082
-base-commit: 299eb877a72ab73eabe2d0c0e6992122d5a13b59
+ pkgs/development/libraries/libgringotts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgringotts/default.nix b/pkgs/development/libraries/libgringotts/default.nix
+index 1da6cffe3f2c..89fcfdfde8da 100644
+--- a/pkgs/development/libraries/libgringotts/default.nix
++++ b/pkgs/development/libraries/libgringotts/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libgringotts-${version}";
+-  version = "1.1.2";
++  version = "1.2.1";
+ 
+   src = fetchurl {
+-    url = "http://libgringotts.sourceforge.net/current/${name}.tar.bz2";
+-    sha256 = "1bzfnpf2gwc2bisbrw06s63g9z9v4mh1n9ksqr6pbgj2prz7bvlk";
++    url = "https://sourceforge.net/projects/gringotts.berlios/files/${name}.tar.bz2";
++    sha256 = "1ldz1lyl1aml5ci1mpnys8dg6n7khpcs4zpycak3spcpgdsnypm7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
