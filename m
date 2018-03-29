@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_bootstrap: 1.4-20161024 -> 1.4-20170531
-Date: Thu, 29 Mar 2018 21:52:42 +0000
-Message-ID: <38080.patch.168122731880@nixpkgs.nixlore.dev>
-In-Reply-To: <38080@nixpkgs.nixlore.dev>
-References: <38080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo-gui: 17.12 -> 18.03.1
+Date: Thu, 29 Mar 2018 21:53:25 +0000
+Message-ID: <38074.c377384070@nixpkgs.nixlore.dev>
+In-Reply-To: <38074@nixpkgs.nixlore.dev>
+References: <38074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38080/commits/168122731880a7511d4cfc6c4fd0db1d2b755e80
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38074#issuecomment-377384070
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38074&attempt_id=cbba7b5f-e5a2-44b5-8ba0-5a4dc32e1c05)
 
-diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
-index b8c283fef07e..d357529aca3c 100644
---- a/pkgs/development/compilers/go/1.4.nix
-+++ b/pkgs/development/compilers/go/1.4.nix
-@@ -9,12 +9,12 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.4-bootstrap-20161024";
--  revision = "79d85a4965ea7c46db483314c3981751909d7883";
-+  version = "1.4-bootstrap-20170531";
-+  revision = "d6bb5454a7855fb87e84117b1bc95b0a71d35cab";
- 
-   src = fetchurl {
-     url = "https://github.com/golang/go/archive/${revision}.tar.gz";
--    sha256 = "1ljbllwjysya323xxm9s792z8y9jdw19n8sj3mlc8picjclrx5xf";
-+    sha256 = "0v8x14zah6a8db3gnxv2wiqx8h7k89zgn6m8r0jqg0q3i4blsxy5";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Attempted: mediainfo-gui
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
+make[1]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1
+shrinking /nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1/bin/mediainfo-gui
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1/bin
+patching script interpreter paths in /nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1
+checking for references to /build in /nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1...
+/nix/store/phli9z42wc1qfwdixq1l22g791xdhszi-mediainfo-gui-18.03.1
+```
