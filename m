@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polyml: 5.7 -> 5.7.1
-Date: Thu, 29 Mar 2018 18:16:18 +0000
-Message-ID: <38060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polyml: 5.7 -> 5.7.1
+Date: Thu, 29 Mar 2018 18:16:19 +0000
+Message-ID: <38060.patch.c381bdc1c542@nixpkgs.nixlore.dev>
+In-Reply-To: <38060@nixpkgs.nixlore.dev>
+References: <38060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38060/commits/c381bdc1c542a885bea1ac2209f4dc6449206127
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,29 @@ These checks were done:
 - ran `/nix/store/ac6iwd3ixncb9cqjg59fbj2nzcfmsqgn-polyml-5.7.1/bin/polyc --help` and found version 5.7.1
 - found 5.7.1 with grep in /nix/store/ac6iwd3ixncb9cqjg59fbj2nzcfmsqgn-polyml-5.7.1
 - directory tree listing: https://gist.github.com/e23988ea219cf9deddb7b7c0578cfd89
-
-cc @maggesi @yurrriq for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38060
-base-commit: 68c4605f1a251b97cb0fcde251ce52d498e2cef8
+ pkgs/development/compilers/polyml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+index 390d37dd245f..de5b85055273 100644
+--- a/pkgs/development/compilers/polyml/default.nix
++++ b/pkgs/development/compilers/polyml/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "polyml-${version}";
+-  version = "5.7";
++  version = "5.7.1";
+ 
+   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure.ac --replace stdc++ c++
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "polyml";
+     repo = "polyml";
+     rev = "v${version}";
+-    sha256 = "10nsljmcl0zjbcc7ifc991ypwfwq5gh4rcp5rg4nnb706c6bs16y";
++    sha256 = "0j0wv3ijfrjkfngy7dswm4k1dchk3jak9chl5735dl8yrl8mq755";
+   };
+ 
+   meta = with stdenv.lib; {
