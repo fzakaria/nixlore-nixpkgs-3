@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiled: 1.1.3 -> 1.1.4
-Date: Fri, 30 Mar 2018 18:57:14 +0000
-Message-ID: <38145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiled: 1.1.3 -> 1.1.4
+Date: Fri, 30 Mar 2018 18:57:15 +0000
+Message-ID: <38145.patch.85ff3e3c95bd@nixpkgs.nixlore.dev>
+In-Reply-To: <38145@nixpkgs.nixlore.dev>
+References: <38145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38145/commits/85ff3e3c95bd544a38ecee1b8e322f54e7ef4ee4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.4 with grep in /nix/store/zq69nbafa5zpw6l8i0a2vq4z1yzbhl6b-tiled-1.1.4
 - directory tree listing: https://gist.github.com/a9382bc683245aa13b0c434a9a7a6b63
-
-cc @dywedir for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38145
-base-commit: 965821ff42514eab76eb174c0a3d0eb0467ca607
+ pkgs/applications/editors/tiled/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index bd08d599755a..8444ff6eaecc 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tiled-${version}";
+-  version = "1.1.3";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "bjorn";
+     repo = "tiled";
+     rev = "v${version}";
+-    sha256 = "0rf50w7nkdm70999q1mj7sy5hyjj41qjf4izi849q9a7xnhddv44";
++    sha256 = "0ln8lis9g23wp3w70xwbkzqmmbkd02cdx6z7msw9lrpkjzkj7mlr";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig qmake ];
