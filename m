@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.youtube-dl: 2018.03.14 -> 2018.03.26.1
-Date: Fri, 30 Mar 2018 16:43:49 +0000
-Message-ID: <38125.c377566662@nixpkgs.nixlore.dev>
-In-Reply-To: <38125@nixpkgs.nixlore.dev>
-References: <38125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Remove Java 7 and Java 9, bootstrap JDK 10 via JDK 10
+Date: Fri, 30 Mar 2018 16:44:33 +0000
+Message-ID: <38097.c377566834@nixpkgs.nixlore.dev>
+In-Reply-To: <38097@nixpkgs.nixlore.dev>
+References: <38097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38125#issuecomment-377566662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38097#issuecomment-377566834
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38125&attempt_id=c3a8cc22-6c13-4d8c-9b33-d5c1dd6e0c58)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38097&attempt_id=65cc6af3-ad11-456c-8997-b6d7c898f6c4)
 
-Attempted: python27Packages.youtube-dl
+Attempted: openjdk8
 
 Partial log (click to expand)
 ```
-Processing ./youtube_dl-2018.3.26.1-py2.py3-none-any.whl
-Installing collected packages: youtube-dl
-Successfully installed youtube-dl-2018.3.26.1
-/private/tmp/nix-build-youtube-dl-2018.03.26.1.drv-0/youtube-dl
-post-installation fixup
-gzipping man pages under /nix/store/zj2k9lrwvahba4j8hv9n87qq1wxms5lf-youtube-dl-2018.03.26.1/share/man/
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zj2k9lrwvahba4j8hv9n87qq1wxms5lf-youtube-dl-2018.03.26.1/lib  /nix/store/zj2k9lrwvahba4j8hv9n87qq1wxms5lf-youtube-dl-2018.03.26.1/bin
-patching script interpreter paths in /nix/store/zj2k9lrwvahba4j8hv9n87qq1wxms5lf-youtube-dl-2018.03.26.1
-wrapping `/nix/store/zj2k9lrwvahba4j8hv9n87qq1wxms5lf-youtube-dl-2018.03.26.1/bin/youtube-dl'...
+these paths will be fetched (56.31 MiB download, 168.63 MiB unpacked):
+  /nix/store/p417q2rl7dfpjc98rbn1r8hlg30b18hi-zulu1.8.0_121-8.20.0.5
+  /nix/store/qv1jbhrfj7wi614kgwbh4aw39xinyjii-hook
+copying path '/nix/store/qv1jbhrfj7wi614kgwbh4aw39xinyjii-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/p417q2rl7dfpjc98rbn1r8hlg30b18hi-zulu1.8.0_121-8.20.0.5' from 'https://cache.nixos.org'...
+/nix/store/p417q2rl7dfpjc98rbn1r8hlg30b18hi-zulu1.8.0_121-8.20.0.5
 ```
