@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.0.1605 -> 8.0.1655
-Date: Fri, 30 Mar 2018 16:45:53 +0000
-Message-ID: <38126.c377567120@nixpkgs.nixlore.dev>
-In-Reply-To: <38126@nixpkgs.nixlore.dev>
-References: <38126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.2.4 -> 2.2.5
+Date: Fri, 30 Mar 2018 16:46:00 +0000
+Message-ID: <38124.c377567136@nixpkgs.nixlore.dev>
+In-Reply-To: <38124@nixpkgs.nixlore.dev>
+References: <38124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38126#issuecomment-377567120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38124#issuecomment-377567136
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38126&attempt_id=ee04ba48-5dbc-48d5-9aba-6df25a4ca3f9)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38124&attempt_id=da54fdc9-b582-41d0-b827-e56b2b425e98)
 
-Attempted: vim
+Attempted: xpra
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/bin
-patching script interpreter paths in /nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
-/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655
+   Compiling alloc_jemalloc v0.0.0 (file:///build/rustc-1.24.0-src/src/liballoc_jemalloc)
+   Compiling libc v0.0.0 (file:///build/rustc-1.24.0-src/src/rustc/libc_shim)
+   Compiling std_unicode v0.0.0 (file:///build/rustc-1.24.0-src/src/libstd_unicode)
+   Compiling panic_abort v0.0.0 (file:///build/rustc-1.24.0-src/src/libpanic_abort)
+building of '/nix/store/whsyh46wr0zfkw420xcc8ffgahszsd80-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bbqaq71xj30lggbbbf6calm3g7g56c02-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/z97wv2682mjz6bvgffwa3994ryav1vgs-gst-plugins-bad-1.12.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/xg5l95yh0bvzvsadmh0pbb8i685cc9vn-xpra-2.2.5.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/xg5l95yh0bvzvsadmh0pbb8i685cc9vn-xpra-2.2.5.drv' failed
 ```
