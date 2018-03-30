@@ -1,21 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "monotux" <monotux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `host` fails on 18.03
-Date: Fri, 30 Mar 2018 17:02:57 +0000
-Message-ID: <38072.c377571142@nixpkgs.nixlore.dev>
-In-Reply-To: <38072@nixpkgs.nixlore.dev>
-References: <38072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.32.2 -> 0.36.1
+Date: Fri, 30 Mar 2018 17:05:50 +0000
+Message-ID: <38131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38072#issuecomment-377571142
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38131
+X-GitHub-Login: monotux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what to make of this, but I'm.... having trouble convincing `host` to barf on `/etc/resolv.conf` -- even when I replace mind with yours and bounce `nscd`.  Worst that happens is it hangs  (when I remove the other, valid, nameserver entries).
+###### Motivation for this change
+Update to a more recent version. Cherry picked from master as I know little to nothing on how to build go packages.
 
-Oh! "Hooray!" haha, I can trigger it if I use nameserver entries like yours (with "%interface" suffix) **and** remove "search lan".
+###### Things done
 
-Furthermore I'll add that using `host` from 17.09 and 17.03 does not have the same error.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: Apparently latest bind "fixes" :wink: the bit that led me to remove `search lan`, where as it currently/previously ignored resolv.conf errors if it was present: https://gitlab.isc.org/isc-projects/bind9/commit/1f400b68a8e6b7a1111151b512eaee2c49bae2ad
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38131
+base-commit: b8c0cc4551a2324c16b44a522f6772d8b453d607
