@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iana-etc: 20180108 -> 20180221
-Date: Fri, 30 Mar 2018 00:18:25 +0000
-Message-ID: <38091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iana-etc: 20180108 -> 20180221
+Date: Fri, 30 Mar 2018 00:18:26 +0000
+Message-ID: <38091.patch.f9464fecfb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <38091@nixpkgs.nixlore.dev>
+References: <38091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38091/commits/f9464fecfb3e59e12c25c3423e7a14936b45a354
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/289f6783d68f048ce72d01862ad97fa0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38091
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/data/misc/iana-etc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+index 6b1abad02d74..077f1dd675ba 100644
+--- a/pkgs/data/misc/iana-etc/default.nix
++++ b/pkgs/data/misc/iana-etc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iana-etc-${version}";
+-  version = "20180108";
++  version = "20180221";
+ 
+   src = fetchurl {
+     url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
+-    sha256 = "1x4jacrvjwcsan88rg2wf2a8bajsglg6w4396vbr18zh0sya84a2";
++    sha256 = "0rb74kqvbw5gdddp3h7c1sc735wzllgvmnp331446p5jvh2sirjh";
+   };
+ 
+   installPhase = ''
