@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver: 2.1.1 -> 2.2.0
-Date: Fri, 30 Mar 2018 09:23:38 +0000
-Message-ID: <38089.merged.1522401818@nixpkgs.nixlore.dev>
-In-Reply-To: <38089@nixpkgs.nixlore.dev>
-References: <38089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0
+Date: Fri, 30 Mar 2018 09:38:00 +0000
+Message-ID: <38084.c377489232@nixpkgs.nixlore.dev>
+In-Reply-To: <38084@nixpkgs.nixlore.dev>
+References: <38084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38084#issuecomment-377489232
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc13867e99410b9f96e2b8f7a80e4247eeb1caf3.
+Duplicate of #38085
