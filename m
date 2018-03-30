@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.68 -> 0.13.69
-Date: Fri, 30 Mar 2018 16:05:18 +0000
-Message-ID: <38123.c377558031@nixpkgs.nixlore.dev>
-In-Reply-To: <38123@nixpkgs.nixlore.dev>
-References: <38123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numpy, scipy: 1.14.1 -> 1.14.2, 1.0 -> 1.0.1
+Date: Fri, 30 Mar 2018 16:07:44 +0000
+Message-ID: <38127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38123#issuecomment-377558031
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38127
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38123&attempt_id=b09de3cc-865a-482e-a724-bbec03894aef)
+###### Motivation for this change
 
-Attempted: zziplib
+Bump numpy and scipy to the latest versions (bugfix releases).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/lib/libzzipwrap-0.so.13.0.69
-shrinking /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/lib/libzzipfseeko-0.so.13.0.69
-shrinking /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/lib/libzzipmmapped-0.so.13.0.69
-shrinking /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/lib/libzzip-0.so.13.0.69
-gzipping man pages under /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/lib  /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69/bin
-patching script interpreter paths in /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69
-checking for references to /build in /nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69...
-/nix/store/sap0j2jl24r404rxk6bcc5xzqi9vvj0k-zziplib-0.13.69
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38127
+base-commit: 9669d804d0d2b206b2010eb186c298c29198fae9
