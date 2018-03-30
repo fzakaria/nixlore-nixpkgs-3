@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zziplib: 0.13.68 -> 0.13.69
-Date: Fri, 30 Mar 2018 15:05:47 +0000
-Message-ID: <38123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zziplib: 0.13.68 -> 0.13.69
+Date: Fri, 30 Mar 2018 15:05:48 +0000
+Message-ID: <38123.patch.0e6281b79e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <38123@nixpkgs.nixlore.dev>
+References: <38123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38123/commits/0e6281b79e8fc1d9f70e6dba4c0857e6d816a843
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +52,25 @@ These checks were done:
 - ran `/nix/store/9lh4yxh3lq6mv354jvbd3gqjv4dha740-zziplib-0.13.69/bin/unzip-mem --version` and found version 0.13.69
 - found 0.13.69 with grep in /nix/store/9lh4yxh3lq6mv354jvbd3gqjv4dha740-zziplib-0.13.69
 - directory tree listing: https://gist.github.com/fec112f9114c98b118a59917224af5ff
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38123
-base-commit: 1f1ab16e42e55ebacfbd070bdfd99d676b7bd867
+ pkgs/development/libraries/zziplib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/zziplib/default.nix b/pkgs/development/libraries/zziplib/default.nix
+index d43c481c8597..b59cb47eae57 100644
+--- a/pkgs/development/libraries/zziplib/default.nix
++++ b/pkgs/development/libraries/zziplib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zziplib-${version}";
+-  version = "0.13.68";
++  version = "0.13.69";
+ 
+   src = fetchurl {
+     url = "https://github.com/gdraheim/zziplib/archive/v${version}.tar.gz";
+-    sha256 = "0chhl6m02562z6c4hjy568mh11pbq2qngw6g2x924ajr8sdr2q4l";
++    sha256 = "0i052a7shww0fzsxrdp3rd7g4mbzx7324a8ysbc0br7frpblcql4";
+   };
+ 
+   postPatch = ''
