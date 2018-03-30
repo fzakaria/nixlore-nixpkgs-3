@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tortoisehg: 4.5 -> 4.5.2
-Date: Fri, 30 Mar 2018 16:47:23 +0000
-Message-ID: <38129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tortoisehg: 4.5 -> 4.5.2
+Date: Fri, 30 Mar 2018 16:47:24 +0000
+Message-ID: <38129.patch.dfaaf97659e2@nixpkgs.nixlore.dev>
+In-Reply-To: <38129@nixpkgs.nixlore.dev>
+References: <38129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38129/commits/dfaaf97659e2e43403bf7350b16376da7372ad1d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,9 +30,25 @@ These checks were done:
 - found 4.5.2 with grep in /nix/store/r2nsfxghfanq6axdqm3yxzvzx340a7lh-tortoisehg-4.5.2
 - found 4.5.2 in filename of file in /nix/store/r2nsfxghfanq6axdqm3yxzvzx340a7lh-tortoisehg-4.5.2
 - directory tree listing: https://gist.github.com/f1c764d96aa4180dcc8c632ea5d23e35
-
-cc @danbst for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38129
-base-commit: 683300b209afe688ee0c84a00bcef0dafc229166
+ pkgs/applications/version-management/tortoisehg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
+index 437062f7f5e1..3f33410f1b1b 100644
+--- a/pkgs/applications/version-management/tortoisehg/default.nix
++++ b/pkgs/applications/version-management/tortoisehg/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python2Packages.buildPythonApplication rec {
+     name = "tortoisehg-${version}";
+-    version = "4.5";
++    version = "4.5.2";
+ 
+     src = fetchurl {
+       url = "https://bitbucket.org/tortoisehg/targz/downloads/${name}.tar.gz";
+-      sha256 = "11m2hir2y1hblg9sqmansv16rcp560j2d3nhqzfhkim46a59fxvk";
++      sha256 = "0q12zjpgafdch4ns31k4afy25g837xm7v2qwj62806l2dz4rm4h9";
+     };
+ 
+     pythonPath = with python2Packages; [ pyqt4 mercurial qscintilla iniparse ];
