@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isocodes: 3.74 -> 3.79
-Date: Fri, 30 Mar 2018 00:03:22 +0000
-Message-ID: <38090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isocodes: 3.74 -> 3.79
+Date: Fri, 30 Mar 2018 00:03:23 +0000
+Message-ID: <38090.patch.0df04e3a8b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <38090@nixpkgs.nixlore.dev>
+References: <38090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38090/commits/0df04e3a8b6b795d98682f06f6bcc6f608f55a37
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.79 with grep in /nix/store/v3cwlccrh7g5m03wj8j7fhwc9xyrdj1q-iso-codes-3.79
 - directory tree listing: https://gist.github.com/0636a62cebb498fde2d51579ff9c3e99
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38090
-base-commit: 01fb1af4f507a2249668d664575717d84b6c1d89
+ pkgs/development/libraries/iso-codes/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
+index 7d07408236e6..4dfe190124b1 100644
+--- a/pkgs/development/libraries/iso-codes/default.nix
++++ b/pkgs/development/libraries/iso-codes/default.nix
+@@ -1,11 +1,12 @@
+ {stdenv, fetchurl, gettext, python3, xz}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iso-codes-3.74";
++  name = "iso-codes-${version}";
++  version = "3.79";
+ 
+   src = fetchurl {
+-    url = "http://pkg-isocodes.alioth.debian.org/downloads/${name}.tar.xz";
+-    sha256 = "1vkaxkcx8h8lbg3z3jjfjs1x1rz1l01j6ll46ysza2gym37g7x11";
++    url = "https://salsa.debian.org/iso-codes-team/iso-codes/uploads/ef8de8bc12e0512d26ed73436a477871/${name}.tar.xz";
++    sha256 = "08i8hjy0qjlw9kd9i87jx967ihwh45l2xi55q1aa5265sind7byb";
+   };
+   patchPhase = ''
+     for i in `find . -name \*.py`
