@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 2.0.0.5153 -> 2.0.0.5163
-Date: Fri, 30 Mar 2018 18:42:12 +0000
-Message-ID: <38143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 2.0.0.5153 -> 2.0.0.5163
+Date: Fri, 30 Mar 2018 18:42:13 +0000
+Message-ID: <38143.patch.f42f3b544e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <38143@nixpkgs.nixlore.dev>
+References: <38143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38143/commits/f42f3b544e6c4054b9a44eea88d5be704a0f5efa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.0.0.5163 with grep in /nix/store/jj436rg1mvs3g3xf02gmj005v2cxbj49-sonarr-2.0.0.5163
 - directory tree listing: https://gist.github.com/bbde18359d5b8bf065c0a73de225aae1
-
-cc @fadenb for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38143
-base-commit: 77917ffce9a091f151199bc57ce947c1b599975d
+ pkgs/servers/sonarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index 04e6e97c54e2..e7114b957dcb 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sonarr-${version}";
+-  version = "2.0.0.5153";
++  version = "2.0.0.5163";
+ 
+   src = fetchurl {
+     url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
+-    sha256 = "1zdsba5bpi87dhsa62qbpj55wbakl6w380pijs8qxn80bvapv3xy";
++    sha256 = "037rs0cb7dfiblfy02x2l4amv9dmx1wiz5pa97vpczfgk5gq99y3";
+   };
+ 
+   buildInputs = [
