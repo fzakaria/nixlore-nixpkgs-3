@@ -1,132 +1,67 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] Switch to absolute path for includedir/libdir
-Date: Fri, 30 Mar 2018 19:25:59 +0000
-Message-ID: <38149.patch.40b4b87cc43c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_22/27]_pythonPackages.gst-python:_1.12.3_=E2=86=92_1.14.?= =?utf-8?q?0?=
+Date: Fri, 30 Mar 2018 19:26:00 +0000
+Message-ID: <38149.patch.be5bff021436@nixpkgs.nixlore.dev>
 In-Reply-To: <38149@nixpkgs.nixlore.dev>
 References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149/commits/40b4b87cc43cb5f34b8391b08a852cf6b837c127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149/commits/be5bff02143628cafaa7af3cc7d28f04e32a35a0
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/bad/fix_pkgconfig_includedir.patch  | 6 +++---
- .../libraries/gstreamer/base/fix_pkgconfig_includedir.patch | 6 +++---
- .../libraries/gstreamer/core/fix_pkgconfig_includedir.patch | 6 +++---
- .../libraries/gstreamer/ges/fix_pkgconfig_includedir.patch  | 6 +++---
- .../libraries/gstreamer/good/fix_pkgconfig_includedir.patch | 6 +++---
- 5 files changed, 15 insertions(+), 15 deletions(-)
+ .../python-modules/gst-python/default.nix     | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
-index b3deb05aebd9..c687fffc9c08 100644
---- a/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
-+++ b/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
-@@ -1,5 +1,5 @@
- diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
--index 271f327f3..ddc52cca8 100644
-+index 271f327f3..7e2afa754 100644
- --- a/pkgconfig/meson.build
- +++ b/pkgconfig/meson.build
- @@ -2,8 +2,8 @@ pkgconf = configuration_data()
-@@ -8,8 +8,8 @@ index 271f327f3..ddc52cca8 100644
-  pkgconf.set('exec_prefix', '${prefix}')
- -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
- -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
--+pkgconf.set('libdir', get_option('libdir'))
--+pkgconf.set('includedir', get_option('includedir'))
-++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
-++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
-  pkgconf.set('GST_API_VERSION', api_version)
-  pkgconf.set('VERSION', gst_version)
-  
-diff --git a/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
-index 987cf0d87395..04486a4647f9 100644
---- a/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
-+++ b/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
-@@ -1,5 +1,5 @@
- diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
--index 04abfbee5..74e3f290d 100644
-+index 04abfbee5..88c86b431 100644
- --- a/pkgconfig/meson.build
- +++ b/pkgconfig/meson.build
- @@ -2,8 +2,8 @@ pkgconf = configuration_data()
-@@ -8,8 +8,8 @@ index 04abfbee5..74e3f290d 100644
-  pkgconf.set('exec_prefix', '${prefix}')
- -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
- -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
--+pkgconf.set('libdir', get_option('libdir'))
--+pkgconf.set('includedir', get_option('includedir'))
-++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
-++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
-  pkgconf.set('GST_API_VERSION', api_version)
-  pkgconf.set('VERSION', gst_version)
-  pkgconf.set('LIBM', libm.found() ? '-lm' : '')
-diff --git a/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
-index ae0dbfa36ffc..c388a82fa2a8 100644
---- a/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
-+++ b/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
-@@ -1,5 +1,5 @@
- diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
--index edb0586c2..0325cdf4a 100644
-+index edb0586c2..7ed46dfce 100644
- --- a/pkgconfig/meson.build
- +++ b/pkgconfig/meson.build
- @@ -2,8 +2,8 @@ pkgconf = configuration_data()
-@@ -8,8 +8,8 @@ index edb0586c2..0325cdf4a 100644
-  pkgconf.set('exec_prefix', '${prefix}')
- -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
- -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
--+pkgconf.set('libdir', get_option('libdir'))
--+pkgconf.set('includedir', get_option('includedir'))
-++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
-++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
-  pkgconf.set('GST_API_VERSION', apiversion)
-  pkgconf.set('VERSION', gst_version)
-  pkgconf.set('LIBM', mathlib.found() ? '-lm' : '')
-diff --git a/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
-index 6dff6aae39f4..1e12f3bbfbea 100644
---- a/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
-+++ b/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
-@@ -1,5 +1,5 @@
- diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
--index a612b21b..e19cdfe7 100644
-+index a612b21b..c017eaff 100644
- --- a/pkgconfig/meson.build
- +++ b/pkgconfig/meson.build
- @@ -2,8 +2,8 @@ pkgconf = configuration_data()
-@@ -8,8 +8,8 @@ index a612b21b..e19cdfe7 100644
-  pkgconf.set('exec_prefix', '${prefix}')
- -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
- -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
--+pkgconf.set('libdir', get_option('libdir'))
--+pkgconf.set('includedir', get_option('includedir'))
-++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
-++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
-  pkgconf.set('GST_API_VERSION', apiversion)
-  pkgconf.set('VERSION', gst_version)
-  
-diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-index b506a0eda399..f68ad603a37c 100644
---- a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-+++ b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-@@ -1,5 +1,5 @@
- diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
--index b3bf0d4d4..fb4386cfc 100644
-+index b3bf0d4d4..3e6e576c0 100644
- --- a/pkgconfig/meson.build
- +++ b/pkgconfig/meson.build
- @@ -2,8 +2,8 @@ pkgconf = configuration_data()
-@@ -8,8 +8,8 @@ index b3bf0d4d4..fb4386cfc 100644
-  pkgconf.set('exec_prefix', '${prefix}')
- -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
- -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
--+pkgconf.set('libdir', get_option('libdir'))
--+pkgconf.set('includedir', get_option('includedir'))
-++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
-++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
-  pkgconf.set('GST_API_VERSION', api_version)
-  pkgconf.set('VERSION', gst_version)
-  
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 393d00a8176a..b1d19e9f5091 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -1,10 +1,10 @@
+-{ fetchurl, stdenv, pkgconfig, python, pygobject3
++{ fetchurl, stdenv, meson, ninja, pkgconfig, python, pygobject3
+ , gst-plugins-base, ncurses
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-python";
+-  version = "1.12.3";
++  version = "1.14.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+@@ -12,22 +12,25 @@ stdenv.mkDerivation rec {
+       "${meta.homepage}/src/gst-python/${name}.tar.xz"
+       "mirror://gentoo/distfiles/${name}.tar.xz"
+       ];
+-    sha256 = "19rb06x2m7103zwfm0plxx95gb8bp01ng04h4q9k6ii9q7g2kxf3";
++    sha256 = "1rlr6gl4lg97ng4jxh3gb2ldmywm15vwsa72nvggr8qa2l8q3fg0";
+   };
+ 
+-  patches = [ ./different-path-with-pygobject.patch ];
+-
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ pkgconfig python ];
++  nativeBuildInputs = [ meson ninja pkgconfig python ];
+ 
+   # XXX: in the Libs.private field of python3.pc
+   buildInputs = [ ncurses ];
+ 
+-  configureFlags = [
+-    "--with-pygi-overrides-dir=$(out)/${python.sitePackages}/gi/overrides"
++  mesonFlags = [
++    "-Dpygi-overrides-dir=${python.sitePackages}/gi/overrides"
+   ];
+ 
++  postPatch = ''
++    chmod +x scripts/pythondetector # patchShebangs requires executable file
++    patchShebangs scripts/pythondetector
++  '';
++
+   propagatedBuildInputs = [ gst-plugins-base pygobject3 ];
+ 
+   # Needed for python.buildEnv
