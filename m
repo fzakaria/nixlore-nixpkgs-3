@@ -1,69 +1,132 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] gst-gnonlin: Remove package as it is deprecated
-Date: Fri, 30 Mar 2018 19:25:58 +0000
-Message-ID: <38149.patch.3508f3058dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] Switch to absolute path for includedir/libdir
+Date: Fri, 30 Mar 2018 19:25:59 +0000
+Message-ID: <38149.patch.40b4b87cc43c@nixpkgs.nixlore.dev>
 In-Reply-To: <38149@nixpkgs.nixlore.dev>
 References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149/commits/3508f3058dade0098984b7e909f44d32cb896a42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149/commits/40b4b87cc43cb5f34b8391b08a852cf6b837c127
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/default.nix           |  2 --
- .../libraries/gstreamer/gnonlin/default.nix   | 30 -------------------
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/development/libraries/gstreamer/gnonlin/default.nix
+ .../libraries/gstreamer/bad/fix_pkgconfig_includedir.patch  | 6 +++---
+ .../libraries/gstreamer/base/fix_pkgconfig_includedir.patch | 6 +++---
+ .../libraries/gstreamer/core/fix_pkgconfig_includedir.patch | 6 +++---
+ .../libraries/gstreamer/ges/fix_pkgconfig_includedir.patch  | 6 +++---
+ .../libraries/gstreamer/good/fix_pkgconfig_includedir.patch | 6 +++---
+ 5 files changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index a62d0e1cdb16..ce74b2f27ff1 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -17,8 +17,6 @@ rec {
- 
-   gst-libav = callPackage ./libav { inherit gst-plugins-base; };
- 
--  gnonlin = callPackage ./gnonlin { inherit gst-plugins-base; };
--
-   gst-editing-services = callPackage ./ges { inherit gst-plugins-base; };
- 
-   gst-vaapi = callPackage ./vaapi {
-diff --git a/pkgs/development/libraries/gstreamer/gnonlin/default.nix b/pkgs/development/libraries/gstreamer/gnonlin/default.nix
-deleted file mode 100644
-index c04b64ae3c6a..000000000000
---- a/pkgs/development/libraries/gstreamer/gnonlin/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchurl, pkgconfig
--, gst-plugins-base
--}:
--
--stdenv.mkDerivation rec {
--  name = "gnonlin-1.4.0";
--
--  meta = with stdenv.lib; {
--    description = "Gstreamer Non-Linear Multimedia Editing Plugins";
--    homepage    = "https://gstreamer.freedesktop.org";
--    longDescription = ''
--      Gnonlin is a library built on top of GStreamer which provides 
--      support for writing non-linear audio and video editing
--      applications. It introduces the concept of a timeline.
--    '';
--    license     = licenses.lgpl2Plus;
--    platforms   = platforms.unix;
--  };
--
--  src = fetchurl {
--    url = "${meta.homepage}/src/gnonlin/${name}.tar.xz";
--    sha256 = "0zv60rq2h736a6fivd3a3wp59dj1jar7b2vwzykahvl168b7wrid";
--  };
--
--  outputs = [ "out" "dev" ];
--
--  nativeBuildInputs = [ pkgconfig ];
--
--  propagatedBuildInputs = [ gst-plugins-base ];
--}
+diff --git a/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
+index b3deb05aebd9..c687fffc9c08 100644
+--- a/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
++++ b/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
+@@ -1,5 +1,5 @@
+ diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+-index 271f327f3..ddc52cca8 100644
++index 271f327f3..7e2afa754 100644
+ --- a/pkgconfig/meson.build
+ +++ b/pkgconfig/meson.build
+ @@ -2,8 +2,8 @@ pkgconf = configuration_data()
+@@ -8,8 +8,8 @@ index 271f327f3..ddc52cca8 100644
+  pkgconf.set('exec_prefix', '${prefix}')
+ -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
+ -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+-+pkgconf.set('libdir', get_option('libdir'))
+-+pkgconf.set('includedir', get_option('includedir'))
+++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
+++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
+  pkgconf.set('GST_API_VERSION', api_version)
+  pkgconf.set('VERSION', gst_version)
+  
+diff --git a/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
+index 987cf0d87395..04486a4647f9 100644
+--- a/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
++++ b/pkgs/development/libraries/gstreamer/base/fix_pkgconfig_includedir.patch
+@@ -1,5 +1,5 @@
+ diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+-index 04abfbee5..74e3f290d 100644
++index 04abfbee5..88c86b431 100644
+ --- a/pkgconfig/meson.build
+ +++ b/pkgconfig/meson.build
+ @@ -2,8 +2,8 @@ pkgconf = configuration_data()
+@@ -8,8 +8,8 @@ index 04abfbee5..74e3f290d 100644
+  pkgconf.set('exec_prefix', '${prefix}')
+ -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
+ -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+-+pkgconf.set('libdir', get_option('libdir'))
+-+pkgconf.set('includedir', get_option('includedir'))
+++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
+++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
+  pkgconf.set('GST_API_VERSION', api_version)
+  pkgconf.set('VERSION', gst_version)
+  pkgconf.set('LIBM', libm.found() ? '-lm' : '')
+diff --git a/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
+index ae0dbfa36ffc..c388a82fa2a8 100644
+--- a/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
++++ b/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch
+@@ -1,5 +1,5 @@
+ diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+-index edb0586c2..0325cdf4a 100644
++index edb0586c2..7ed46dfce 100644
+ --- a/pkgconfig/meson.build
+ +++ b/pkgconfig/meson.build
+ @@ -2,8 +2,8 @@ pkgconf = configuration_data()
+@@ -8,8 +8,8 @@ index edb0586c2..0325cdf4a 100644
+  pkgconf.set('exec_prefix', '${prefix}')
+ -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
+ -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+-+pkgconf.set('libdir', get_option('libdir'))
+-+pkgconf.set('includedir', get_option('includedir'))
+++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
+++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
+  pkgconf.set('GST_API_VERSION', apiversion)
+  pkgconf.set('VERSION', gst_version)
+  pkgconf.set('LIBM', mathlib.found() ? '-lm' : '')
+diff --git a/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
+index 6dff6aae39f4..1e12f3bbfbea 100644
+--- a/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
++++ b/pkgs/development/libraries/gstreamer/ges/fix_pkgconfig_includedir.patch
+@@ -1,5 +1,5 @@
+ diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+-index a612b21b..e19cdfe7 100644
++index a612b21b..c017eaff 100644
+ --- a/pkgconfig/meson.build
+ +++ b/pkgconfig/meson.build
+ @@ -2,8 +2,8 @@ pkgconf = configuration_data()
+@@ -8,8 +8,8 @@ index a612b21b..e19cdfe7 100644
+  pkgconf.set('exec_prefix', '${prefix}')
+ -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
+ -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+-+pkgconf.set('libdir', get_option('libdir'))
+-+pkgconf.set('includedir', get_option('includedir'))
+++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
+++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
+  pkgconf.set('GST_API_VERSION', apiversion)
+  pkgconf.set('VERSION', gst_version)
+  
+diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
+index b506a0eda399..f68ad603a37c 100644
+--- a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
++++ b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
+@@ -1,5 +1,5 @@
+ diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+-index b3bf0d4d4..fb4386cfc 100644
++index b3bf0d4d4..3e6e576c0 100644
+ --- a/pkgconfig/meson.build
+ +++ b/pkgconfig/meson.build
+ @@ -2,8 +2,8 @@ pkgconf = configuration_data()
+@@ -8,8 +8,8 @@ index b3bf0d4d4..fb4386cfc 100644
+  pkgconf.set('exec_prefix', '${prefix}')
+ -pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
+ -pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+-+pkgconf.set('libdir', get_option('libdir'))
+-+pkgconf.set('includedir', get_option('includedir'))
+++pkgconf.set('libdir', join_paths(get_option('prefix'), get_option('libdir')))
+++pkgconf.set('includedir', join_paths(get_option('prefix'), get_option('includedir')))
+  pkgconf.set('GST_API_VERSION', api_version)
+  pkgconf.set('VERSION', gst_version)
+  
