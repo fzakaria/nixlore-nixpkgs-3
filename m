@@ -1,15 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv_gtk: 2.5.10 -> 2.5.11
-Date: Fri, 30 Mar 2018 19:17:00 +0000
-Message-ID: <37794.merged.1522437420@nixpkgs.nixlore.dev>
-In-Reply-To: <37794@nixpkgs.nixlore.dev>
-References: <37794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
+Date: Fri, 30 Mar 2018 19:17:11 +0000
+Message-ID: <38028.rc178356267@nixpkgs.nixlore.dev>
+In-Reply-To: <38028.rc178158401@nixpkgs.nixlore.dev>
+References: <38028@nixpkgs.nixlore.dev> <38028.rc178158401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37794
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#discussion_r178356267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc81e62c26cd119d958797a449a12407c1bbc4a.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2366,7 +2366,7 @@ with pkgs;
+>  
+>    freetds = callPackage ../development/libraries/freetds { };
+>  
+> -  frescobaldi = callPackage ../misc/frescobaldi {};
+> +  frescobaldi = python3Packages.callPackage ../misc/frescobaldi {};
+
+That is not really unique to python, even if it is somewhat exaggerated by the need for package uniqueness. Perhaps there is a way to reScope a package, or apply overlay locally?
