@@ -1,40 +1,31 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keepassx-community: Cannot mix incompatible Qt library
-Date: Fri, 30 Mar 2018 19:17:11 +0000
-Message-ID: <38148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.1.3 -> 1.1.4
+Date: Fri, 30 Mar 2018 19:18:42 +0000
+Message-ID: <38145.c377601138@nixpkgs.nixlore.dev>
+In-Reply-To: <38145@nixpkgs.nixlore.dev>
+References: <38145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38148
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38145#issuecomment-377601138
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38145&attempt_id=7b82c5be-d5a1-446e-a1b2-6fc2da0ec494)
 
-When starting `keepassxc` from the package `keepassx-community`, it aborts and throws an error message.
+Attempted: tiled
 
-
-### Steps to reproduce
-
+Partial log (click to expand)
 ```
-# nix-env -iA nixos.keepassx-community
-# keepassxc
-Cannot mix incompatible Qt library (version 0x50900) with this library (version 0x50901)
-Aborted
+shrinking /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4/lib/tiled/plugins/libcsv.so
+shrinking /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4/lib/libtiled.so.1.0.0
+gzipping man pages under /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4/lib  /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4/bin
+patching script interpreter paths in /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4
+checking for references to /build in /nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/fd0siq7r9ivmazwg65g5plj9ipv5pv15-tiled-1.1.4
 ```
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.1.39, NixOS, 18.03.git.ee74e26 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121670.4cbbecc85db"`
- - channels(turion): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38148
