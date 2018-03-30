@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim: 8.0.1605 -> 8.0.1655
-Date: Fri, 30 Mar 2018 16:03:22 +0000
-Message-ID: <38126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim: 8.0.1605 -> 8.0.1655
+Date: Fri, 30 Mar 2018 16:03:23 +0000
+Message-ID: <38126.patch.1cf499360293@nixpkgs.nixlore.dev>
+In-Reply-To: <38126@nixpkgs.nixlore.dev>
+References: <38126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38126/commits/1cf499360293ec8bbc083ddda7d6adbfb540d727
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,26 @@ These checks were done:
 - ran `/nix/store/j6w96w36f0naab7fffqri1cmspaa3mnb-vim-8.0.1655/bin/vim --version` and found version 8.0.1655
 - found 8.0.1655 with grep in /nix/store/j6w96w36f0naab7fffqri1cmspaa3mnb-vim-8.0.1655
 - directory tree listing: https://gist.github.com/b65f9cb4045c205c8c3ee68503c42596
-
-cc @lovek323 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38126
-base-commit: 1f1ab16e42e55ebacfbd070bdfd99d676b7bd867
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 00b2b23c6f47..5b4f631987f2 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.0.1605";
++  version = "8.0.1655";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "0a8zf43q806py14vq1frm350wycn47cmanj1hn1i7bqx1gdgcal9";
++    sha256 = "1c6raqjaxgsjazn4l7wqg2cscd5i4bz9m2g2xhn9ba1injs7mps1";
+   };
+ 
+   enableParallelBuilding = true;
