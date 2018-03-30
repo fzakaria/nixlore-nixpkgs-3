@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromaprint: 1.3.2 -> 1.4.3
-Date: Fri, 30 Mar 2018 04:18:59 +0000
-Message-ID: <38101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromaprint: 1.3.2 -> 1.4.3
+Date: Fri, 30 Mar 2018 04:19:00 +0000
+Message-ID: <38101.patch.8484c521fe5c@nixpkgs.nixlore.dev>
+In-Reply-To: <38101@nixpkgs.nixlore.dev>
+References: <38101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38101/commits/8484c521fe5c89bc36db8b7766c9c4b943acb705
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,26 @@ These checks were done:
 - found 1.4.3 with grep in /nix/store/6x9xsd68jksc7c2y710z4wsrjwgd8wsp-chromaprint-1.4.3
 - found 1.4.3 in filename of file in /nix/store/6x9xsd68jksc7c2y710z4wsrjwgd8wsp-chromaprint-1.4.3
 - directory tree listing: https://gist.github.com/92fabeb9999c33c02a2f56a437b69c64
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38101
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/libraries/chromaprint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 4e7488f7eb37..158ae2539d3a 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chromaprint-${version}";
+-  version = "1.3.2";
++  version = "1.4.3";
+ 
+   src = fetchurl {
+-    url = "http://bitbucket.org/acoustid/chromaprint/downloads/${name}.tar.gz";
+-    sha256 = "0lln8dh33gslb9cbmd1hcv33pr6jxdwipd8m8gbsyhksiq6r1by3";
++    url = "https://github.com/acoustid/chromaprint/releases/download/v${version}/${name}.tar.gz";
++    sha256 = "10kz8lncal4s2rp2rqpgc6xyjp0jzcrihgkx7chf127vfs5n067a";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
