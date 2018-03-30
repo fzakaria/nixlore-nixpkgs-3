@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix some downloads in release-18.03 branch
-Date: Fri, 30 Mar 2018 15:54:11 +0000
-Message-ID: <38113.c377555538@nixpkgs.nixlore.dev>
-In-Reply-To: <38113@nixpkgs.nixlore.dev>
-References: <38113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zziplib: 0.13.68 -> 0.13.69
+Date: Fri, 30 Mar 2018 15:58:54 +0000
+Message-ID: <38123.c377556636@nixpkgs.nixlore.dev>
+In-Reply-To: <38123@nixpkgs.nixlore.dev>
+References: <38123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38113#issuecomment-377555538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38123#issuecomment-377556636
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38113&attempt_id=43e7b1e0-362d-4e4a-bf79-9536a3e5e06b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38123&attempt_id=4598de66-6ad9-4dee-bc4a-aff1317d5459)
 
-Attempted: cups
+Attempted: zziplib
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/1sds79vpd7m16akjz757mbppq625wkf0-cups-2.2.6-dev/bin
-patching script interpreter paths in /nix/store/1sds79vpd7m16akjz757mbppq625wkf0-cups-2.2.6-dev
-/nix/store/1sds79vpd7m16akjz757mbppq625wkf0-cups-2.2.6-dev/bin/cups-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/1sds79vpd7m16akjz757mbppq625wkf0-cups-2.2.6-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/cypdkp0hj039zmdnpzfraw54w4qhfclk-cups-2.2.6-man
-gzipping man pages under /nix/store/cypdkp0hj039zmdnpzfraw54w4qhfclk-cups-2.2.6-man/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/cypdkp0hj039zmdnpzfraw54w4qhfclk-cups-2.2.6-man
-checking for references to /build in /nix/store/cypdkp0hj039zmdnpzfraw54w4qhfclk-cups-2.2.6-man...
-/nix/store/rlwf2qkpgn9n2yixdg6c4dgxdpr0imgl-cups-2.2.6
+shrinking /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/bin/zzxordir
+shrinking /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/lib/libzzip-0.so.13.0.69
+shrinking /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/lib/libzzipmmapped-0.so.13.0.69
+shrinking /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/lib/libzzipfseeko-0.so.13.0.69
+shrinking /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/lib/libzzipwrap-0.so.13.0.69
+gzipping man pages under /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/lib  /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69/bin
+patching script interpreter paths in /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69
+checking for references to /build in /nix/store/i2cpvlv4pk69cabf7806s2nfmvbppfwr-zziplib-0.13.69...
 ```
