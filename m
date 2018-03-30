@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdman: 2017.04.02 -> 2018.03.11
-Date: Fri, 30 Mar 2018 17:47:33 +0000
-Message-ID: <38140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdman: 2017.04.02 -> 2018.03.11
+Date: Fri, 30 Mar 2018 17:47:34 +0000
+Message-ID: <38140.patch.af0001ecec78@nixpkgs.nixlore.dev>
+In-Reply-To: <38140@nixpkgs.nixlore.dev>
+References: <38140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38140/commits/af0001ecec78c46a40ea0c5b33ec60e83efd663b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/61aadf45c197a34f488d838b7d3dd602
-
-cc @twey for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38140
-base-commit: c0748e568ef49d7e42fee51a14ef84979733f8d3
+ pkgs/data/documentation/stdman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/documentation/stdman/default.nix b/pkgs/data/documentation/stdman/default.nix
+index 59a7612c6aa0..25df45258a6f 100644
+--- a/pkgs/data/documentation/stdman/default.nix
++++ b/pkgs/data/documentation/stdman/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "stdman-${version}";
+-  version = "2017.04.02";
++  version = "2018.03.11";
+ 
+   src = fetchFromGitHub {
+     owner = "jeaye";
+     repo = "stdman";
+     rev = "${version}";
+-    sha256 = "1wfxd9ca8b9l976rnlhjd0sp364skfm99wxi633swwwjvhy26sgm";
++    sha256 = "1017vwhcwlwi5sa8h6pkhj048in826wxnhl6qarykmzksvidff3r";
+   };
+ 
+   outputDevdoc = "out";
