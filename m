@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idnkit: 1.0 -> 2.3
-Date: Fri, 30 Mar 2018 00:33:27 +0000
-Message-ID: <38092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idnkit: 1.0 -> 2.3
+Date: Fri, 30 Mar 2018 00:33:28 +0000
+Message-ID: <38092.patch.3b938b95d7cc@nixpkgs.nixlore.dev>
+In-Reply-To: <38092@nixpkgs.nixlore.dev>
+References: <38092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38092/commits/3b938b95d7cce3e0b5847c792af2e7b883b2fb9b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,27 @@ These checks were done:
 - found 2.3 with grep in /nix/store/i6jnwdj4yjd07jpr0v9alrvprv06qm39-idnkit-2.3
 - found 2.3 in filename of file in /nix/store/i6jnwdj4yjd07jpr0v9alrvprv06qm39-idnkit-2.3
 - directory tree listing: https://gist.github.com/79f15455351ddaf8b8f16b15897f346f
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38092
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/libraries/idnkit/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/idnkit/default.nix b/pkgs/development/libraries/idnkit/default.nix
+index 4cee28630935..442da700f345 100644
+--- a/pkgs/development/libraries/idnkit/default.nix
++++ b/pkgs/development/libraries/idnkit/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "idnkit-1.0";
++  name = "idnkit-${version}";
++  version = "2.3";
+ 
+   src = fetchurl {
+-    url = "http://www.nic.ad.jp/ja/idn/idnkit/download/sources/${name}-src.tar.gz";
+-    sha256 = "1z4i6fmyv67sflmjg763ymcxrcv84rbj1kv15im0s655h775zk8n";
++    url = "https://jprs.co.jp/idn/${name}.tar.bz2";
++    sha256 = "0zp9yc84ff5s0g2i6v9yfyza2n2x4xh0kq7hjd3anhh0clbp3l16";
+   };
+ 
+   buildInputs = [ libiconv ];
