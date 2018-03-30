@@ -1,196 +1,126 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixpkgs: remove ancient 'classpath' package
-Date: Fri, 30 Mar 2018 02:53:46 +0000
-Message-ID: <38097.patch.dd3676967bca@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixpkgs: remove ancient 'ecj' package
+Date: Fri, 30 Mar 2018 02:53:47 +0000
+Message-ID: <38097.patch.fc04c2b1f190@nixpkgs.nixlore.dev>
 In-Reply-To: <38097@nixpkgs.nixlore.dev>
 References: <38097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38097/commits/dd3676967bca30500e6ff5c9eafd84e16856b648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38097/commits/fc04c2b1f1900663b5ce6354fa48108f4948d59c
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the only package that still needs ECJ and has no dependencies.
-It's ancient and unmaintained and should just be removed.
+Nobody has stepped up to keep maintaining this and it's several
+years old, and the last strict Java 7 dependency, as it won't work
+with newer versions without an update.
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../libraries/java/classpath/default.nix      | 61 --------------
- .../java/classpath/missing-casts.patch        | 80 -------------------
- pkgs/top-level/all-packages.nix               |  6 --
- 3 files changed, 147 deletions(-)
- delete mode 100644 pkgs/development/libraries/java/classpath/default.nix
- delete mode 100644 pkgs/development/libraries/java/classpath/missing-casts.patch
+ doc/languages-frameworks/java.xml        | 11 +----
+ pkgs/development/eclipse/ecj/default.nix | 59 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 1 insertion(+), 71 deletions(-)
+ delete mode 100644 pkgs/development/eclipse/ecj/default.nix
 
-diff --git a/pkgs/development/libraries/java/classpath/default.nix b/pkgs/development/libraries/java/classpath/default.nix
+diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
+index 2d40a254cedf..2507cc2c469a 100644
+--- a/doc/languages-frameworks/java.xml
++++ b/doc/languages-frameworks/java.xml
+@@ -62,16 +62,7 @@ depending on the JDK at runtime.</para>
+ 
+ <para>It is possible to use a different Java compiler than
+ <command>javac</command> from the OpenJDK.  For instance, to use the
+-Eclipse Java Compiler:
+-
+-<programlisting>
+-buildInputs = [ jre ant ecj ];
+-</programlisting>
+-
+-(Note that here you don’t need the full JDK as an input, but just the
+-JRE.)  The ECJ has a stdenv setup hook that sets some environment
+-variables to cause Ant to use ECJ, but this doesn’t work with all Ant
+-files.  Similarly, you can use the GNU Java Compiler:
++GNU Java Compiler:
+ 
+ <programlisting>
+ buildInputs = [ gcj ant ];
+diff --git a/pkgs/development/eclipse/ecj/default.nix b/pkgs/development/eclipse/ecj/default.nix
 deleted file mode 100644
-index 82e02d06906b..000000000000
---- a/pkgs/development/libraries/java/classpath/default.nix
+index b6bee8aead02..000000000000
+--- a/pkgs/development/eclipse/ecj/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
--{ fetchurl, stdenv, javac, jvm, antlr, pkgconfig, gtk2, gconf, ecj }:
+@@ -1,59 +0,0 @@
+-{ stdenv, fetchurl, unzip, ant, jdk7, makeWrapper }:
+-
+-let
+-  version = "3.7.2";
+-  date    = "201202080800";
+-in
 -
 -stdenv.mkDerivation rec {
--  name = "classpath-0.99";
+-  name = "ecj-${version}";
 -
 -  src = fetchurl {
--    url = "mirror://gnu/classpath/${name}.tar.gz";
--    sha256 = "1j7cby4k66f1nvckm48xcmh352b1d1b33qk7l6hi7dp9i9zjjagr";
+-    url = "http://eclipse.ialto.org/eclipse/downloads/drops/R-${version}-${date}/ecjsrc-${version}.jar";
+-    sha256 = "0swyysbyfmv068x8q1c5jqpwk5zb4xahg17aypx5rwb660f8fpbm";
 -  };
 -
--  patches = [ ./missing-casts.patch ];
+-  buildInputs = [ unzip ant jdk7 makeWrapper ];
 -
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ javac jvm antlr gtk2 gconf ecj ];
--
--  configurePhase = ''
--    # GCJ tries to compile all of Classpath during the `configure' run when
--    # trying to build in the source tree (see
--    # http://www.mail-archive.com/classpath@gnu.org/msg15079.html), thus we
--    # build out-of-tree.
--    mkdir ../build
--    cd ../build
--    echo "building in \`$PWD'"
--
--    ../${name}/configure --prefix="$out"                        \
--         --enable-fast-install --disable-dependency-tracking    \
--         ${configureFlags}
+-  unpackPhase = ''
+-    mkdir "${name}"
+-    cd "${name}"
+-    unzip "$src"
 -  '';
 -
--  /* Plug-in support requires Xulrunner and all that.  Maybe someday,
--     optionally.
+-  # Use whatever compiler Ant knows.
+-  buildPhase = "ant build";
 -
--    Compilation with `-Werror' is disabled because of this:
+-  installPhase = ''
+-    mkdir -pv $out/share/java
+-    cp -v *.jar $out/share/java
 -
--      native/jni/native-lib/cpnet.c: In function 'cpnet_addMembership':
--      native/jni/native-lib/cpnet.c:583: error: dereferencing type-punned pointer will break strict-aliasing rules
--      native/jni/native-lib/cpnet.c: In function 'cpnet_dropMembership':
--      native/jni/native-lib/cpnet.c:598: error: dereferencing type-punned pointer will break strict-aliasing rules
+-    mkdir -pv $out/bin
+-    makeWrapper ${jdk7.jre}/bin/java $out/bin/ecj \
+-      --add-flags "-cp $out/share/java/ecj.jar org.eclipse.jdt.internal.compiler.batch.Main"
 -
--   */
--
--  configureFlags = "--disable-Werror --disable-plugin --with-antlr-jar=${antlr}/lib/antlr.jar";
+-    # Add a setup hook that causes Ant to use the ECJ.
+-    mkdir -p $out/nix-support
+-    cat <<EOF > $out/nix-support/setup-hook
+-    export NIX_ANT_ARGS="-Dbuild.compiler=org.eclipse.jdt.core.JDTCompilerAdapter \$NIX_ANT_ARGS"
+-    EOF
+-  '';
 -
 -  meta = {
--    description = "Essential libraries for Java";
+-    description = "The Eclipse Compiler for Java (ECJ)";
 -
 -    longDescription = ''
--      GNU Classpath, Essential Libraries for Java, is a GNU project to create
--      free core class libraries for use with virtual machines and compilers
--      for the Java programming language.
+-      ECJ is an incremental Java compiler.  Implemented as an Eclipse
+-      builder, it is based on technology evolved from VisualAge for Java
+-      compiler.  In particular, it allows users to run and debug code which
+-      still contains unresolved errors.
 -    '';
 -
--    homepage = http://www.gnu.org/software/classpath/;
+-    homepage = http://www.eclipse.org/jdt/core/index.php;
 -
--    # The exception makes it similar to LGPLv2+ AFAICS.
--    license = stdenv.lib.licenses.gpl2ClasspathPlus;
+-    # http://www.eclipse.org/legal/epl-v10.html (free software, copyleft)
+-    license = stdenv.lib.licenses.epl10;
 -
--    maintainers = [ ];
--    platforms = stdenv.lib.platforms.linux;
+-    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
 -  };
 -}
-diff --git a/pkgs/development/libraries/java/classpath/missing-casts.patch b/pkgs/development/libraries/java/classpath/missing-casts.patch
-deleted file mode 100644
-index 863ca2cac8ce..000000000000
---- a/pkgs/development/libraries/java/classpath/missing-casts.patch
-+++ /dev/null
-@@ -1,80 +0,0 @@
--Add missing casts.  The GCC folks applied a similar patch in
--GCC's own copy of Classpath:
--http://gcc.gnu.org/ml/java/2007-05/msg00039.html .
--
----- classpath-0.98/javax/management/NotificationBroadcasterSupport.java	2009-07-30 16:52:08.000000000 +0200
--+++ classpath-0.98/javax/management/NotificationBroadcasterSupport.java	2009-07-30 16:51:58.000000000 +0200
--@@ -218,7 +218,7 @@
--   {
--     if (info == null || info.length == 0)
--       return new MBeanNotificationInfo[0];
---    return info.clone();
--+    return (MBeanNotificationInfo[]) info.clone();
--   }
-- 
--   /**
--
----- classpath-0.98/java/util/concurrent/CopyOnWriteArrayList.java	2008-03-27 18:39:25.000000000 +0100
--+++ classpath-0.98/java/util/concurrent/CopyOnWriteArrayList.java	2009-07-30 17:08:30.000000000 +0200
--@@ -147,7 +148,7 @@ public class CopyOnWriteArrayList<E> 
--    */
--   public CopyOnWriteArrayList(E[] array)
--   {
---    data = array.clone();
--+    data = (E[]) array.clone();
--   }
-- 
--   /**
--@@ -364,7 +365,7 @@ public class CopyOnWriteArrayList<E> 
--   public synchronized E set(int index, E e)
--   {
--     E result = data[index];
---    E[] newData = data.clone();
--+    E[] newData = (E[]) data.clone();
--     newData[index] = e;
--     data = newData;
--     return result;
--
----- classpath-0.98/java/util/EnumMap.java	2007-07-24 17:26:36.000000000 +0200
--+++ classpath-0.98/java/util/EnumMap.java	2009-07-30 17:12:19.000000000 +0200
--@@ -398,7 +398,7 @@ public class EnumMap<K extends Enum<K>, 
-- 	// Can't happen.
-- 	result = null;
--       }
---    result.store = store.clone();
--+    result.store = (V[]) store.clone();
--     return result;
--   }
-- 
----- classpath-0.98/gnu/java/lang/reflect/GenericSignatureParser.java	2008-03-01 11:13:31.000000000 +0100
--+++ classpath-0.98/gnu/java/lang/reflect/GenericSignatureParser.java	2009-07-30 17:14:24.000000000 +0200
--@@ -75,7 +75,7 @@ final class TypeVariableImpl extends Typ
--     public Type[] getBounds()
--     {
--         resolve(bounds);
---        return bounds.clone();
--+        return (Type[]) bounds.clone();
--     }
-- 
--     public GenericDeclaration getGenericDeclaration()
--@@ -154,7 +154,7 @@ final class ParameterizedTypeImpl extend
-- 
--     public Type[] getActualTypeArguments()
--     {
---        return typeArgs.clone();
--+        return (Type[]) typeArgs.clone();
--     }
-- 
--     public Type getRawType()
--
----- classpath-0.98/external/jsr166/java/util/ArrayDeque.java	2006-12-10 21:25:40.000000000 +0100
--+++ classpath-0.98/external/jsr166/java/util/ArrayDeque.java	2009-07-30 17:15:35.000000000 +0200
--@@ -787,7 +790,7 @@ public class ArrayDeque<E> extends Abstr
--             ArrayDeque<E> result = (ArrayDeque<E>) super.clone();
--             // Classpath local: we don't have Arrays.copyOf yet.
--             // result.elements = Arrays.copyOf(elements, elements.length);
---            result.elements = elements.clone();
--+            result.elements = (E[]) elements.clone();
--             return result;
-- 
--         } catch (CloneNotSupportedException e) {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f75ed5f91ed..5557e6695d9e 100644
+index 5557e6695d9e..98b8a4ae25e3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8522,12 +8522,6 @@ with pkgs;
+@@ -7326,8 +7326,6 @@ with pkgs;
  
-   classads = callPackage ../development/libraries/classads { };
+   sourceFromHead = callPackage ../build-support/source-from-head-fun.nix {};
  
--  classpath = callPackage ../development/libraries/java/classpath {
--    javac = gcj;
--    jvm = gcj;
--    gconf = gnome2.GConf;
--  };
+-  ecj = callPackage ../development/eclipse/ecj { };
 -
-   clearsilver = callPackage ../development/libraries/clearsilver { };
+   jruby = callPackage ../development/interpreters/jruby { };
  
-   clipper = callPackage ../development/libraries/clipper { };
+   jython = callPackage ../development/interpreters/jython {};
