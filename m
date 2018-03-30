@@ -1,20 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `host` fails on 18.03
-Date: Fri, 30 Mar 2018 17:25:54 +0000
-Message-ID: <38072.c377576045@nixpkgs.nixlore.dev>
-In-Reply-To: <38072@nixpkgs.nixlore.dev>
-References: <38072@nixpkgs.nixlore.dev>
+Subject: Package request: dropwatch
+Date: Fri, 30 Mar 2018 17:25:55 +0000
+Message-ID: <38135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38072#issuecomment-377576045
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38135
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use `drill` and it seems to work fine on 18.03 and master.  
-~~As for `host`, we could also try to apply the patch mentioned in the upstream bug: https://gitlab.isc.org/isc-projects/bind9/commit/e50849097a05ee3fc9e7357d4e238540cb076d22 .~~
-Or use ldns ...
+## Issue description
+It seems https://github.com/pavel-odintsov/drop_watch is the current upstream (changes end of 2017).
+Man page: https://linux.die.net/man/1/dropwatch
 
-Edit: That patch only fixes part of the problem - I should have read the comments more carefully...
-So I guess we'd better wait for upstream to sort this out.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38135
