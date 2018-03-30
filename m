@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 4.0.8 -> 4.0.9
-Date: Fri, 30 Mar 2018 23:23:19 +0000
-Message-ID: <38154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 4.0.8 -> 4.0.9
+Date: Fri, 30 Mar 2018 23:23:20 +0000
+Message-ID: <38154.patch.1e0979ed862e@nixpkgs.nixlore.dev>
+In-Reply-To: <38154@nixpkgs.nixlore.dev>
+References: <38154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38154/commits/1e0979ed862e49dd0d9e3bf42fe329ef75908f5c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,26 @@ These checks were done:
 - ran `/nix/store/li8wiv90v6f9gbsfsg6m9kppyvccmsgg-redis-4.0.9/bin/redis-cli --version` and found version 4.0.9
 - found 4.0.9 with grep in /nix/store/li8wiv90v6f9gbsfsg6m9kppyvccmsgg-redis-4.0.9
 - directory tree listing: https://gist.github.com/aa9a9c80a05ebbc58dac3d99c31f5258
-
-cc @berdario for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38154
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 662117800219..07489b627288 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.0.8";
++  version = "4.0.9";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "1b9jqacckx4qqyz905mnclxfcpsvrwc507n6zr4r4canq6w3h37z";
++    sha256 = "0465bv6yxnwmas3wzg07vmrprv2pxhnr56hn5pxrybwf66y76kyz";
+   };
+ 
+   buildInputs = [ lua ];
