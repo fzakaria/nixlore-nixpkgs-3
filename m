@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bspwm: 0.9.3 -> 0.9.4
-Date: Fri, 30 Mar 2018 06:04:53 +0000
-Message-ID: <38106.c377453596@nixpkgs.nixlore.dev>
-In-Reply-To: <38106@nixpkgs.nixlore.dev>
-References: <38106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyml: 5.7 -> 5.7.1
+Date: Fri, 30 Mar 2018 06:19:03 +0000
+Message-ID: <38060.c377455466@nixpkgs.nixlore.dev>
+In-Reply-To: <38060@nixpkgs.nixlore.dev>
+References: <38060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38106#issuecomment-377453596
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38060#issuecomment-377455466
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38106&attempt_id=3f01dd44-7888-464f-8888-b283d2940439)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: bspwm
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+LGTM
