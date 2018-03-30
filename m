@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.2.4 -> 2.2.5
-Date: Fri, 30 Mar 2018 16:44:43 +0000
-Message-ID: <38124.merged.1522428283@nixpkgs.nixlore.dev>
-In-Reply-To: <38124@nixpkgs.nixlore.dev>
-References: <38124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.0.1605 -> 8.0.1655
+Date: Fri, 30 Mar 2018 16:45:53 +0000
+Message-ID: <38126.c377567120@nixpkgs.nixlore.dev>
+In-Reply-To: <38126@nixpkgs.nixlore.dev>
+References: <38126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38124
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38126#issuecomment-377567120
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 683300b209afe688ee0c84a00bcef0dafc229166.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38126&attempt_id=ee04ba48-5dbc-48d5-9aba-6df25a4ca3f9)
+
+Attempted: vim
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/bin
+patching script interpreter paths in /nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655/share/vim/vim80/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/x030a63qdilnv02pkivfjg44pdxsh5km-bash-4.4-p19/bin/sh"
+/nix/store/nvn4bcb8z81mmng5s70xq6bxdc0d0h51-vim-8.0.1655
+```
