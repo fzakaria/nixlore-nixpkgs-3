@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2c-tools: 3.1.2 -> 4.0
-Date: Fri, 30 Mar 2018 02:58:35 +0000
-Message-ID: <38093.c377432086@nixpkgs.nixlore.dev>
-In-Reply-To: <38093@nixpkgs.nixlore.dev>
-References: <38093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatling: 0.13 -> 0.15
+Date: Fri, 30 Mar 2018 02:58:40 +0000
+Message-ID: <38095.c377432095@nixpkgs.nixlore.dev>
+In-Reply-To: <38095@nixpkgs.nixlore.dev>
+References: <38095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38093#issuecomment-377432086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38095#issuecomment-377432095
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38093&attempt_id=3bc6ee8d-703b-4861-a6ea-567a59159c15)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38095&attempt_id=19d48a99-8980-4800-bc01-4c6e87c99c95)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: i2c-tools
+The following builds were skipped because they don't evaluate on x86_64-darwin: gatling
 
 Partial log (click to expand)
 ```
