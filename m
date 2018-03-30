@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mrbob: fix build
-Date: Fri, 30 Mar 2018 15:32:18 +0000
-Message-ID: <37950.r108358481@nixpkgs.nixlore.dev>
-In-Reply-To: <37950@nixpkgs.nixlore.dev>
-References: <37950@nixpkgs.nixlore.dev>
+Subject: Re: electrum fails to start with "This application failed to start because it could not find or load the Qt platform plugin "xcb" in ""."
+Date: Fri, 30 Mar 2018 15:38:56 +0000
+Message-ID: <38053.closed.1522424336@nixpkgs.nixlore.dev>
+In-Reply-To: <38053@nixpkgs.nixlore.dev>
+References: <38053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37950#pullrequestreview-108358481
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38053
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.
