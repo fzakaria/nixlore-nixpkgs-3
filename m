@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0
-Date: Fri, 30 Mar 2018 21:08:53 +0000
-Message-ID: <38084.c377623837@nixpkgs.nixlore.dev>
-In-Reply-To: <38084@nixpkgs.nixlore.dev>
-References: <38084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.smart_open: fix build, 1.5.6 -> 1.5.7
+Date: Fri, 30 Mar 2018 21:10:02 +0000
+Message-ID: <38151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38084#issuecomment-377623837
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38151
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38084&attempt_id=a03a7ae8-7f47-4687-86ab-020478635d16)
+###### Motivation for this change
 
-Attempted: rivet
+ZHF #36453
 
-Partial log (click to expand)
-```
-   Compiling rustc_passes v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_passes)
-   Compiling rustc_lint v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_lint)
-   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_save_analysis)
-   Compiling rustc_privacy v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_privacy)
-building of '/nix/store/whsyh46wr0zfkw420xcc8ffgahszsd80-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bbqaq71xj30lggbbbf6calm3g7g56c02-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/2wv8f7z40qblqrn0id8xay3yj9v7cka1-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wa0xpqiffn897xmi3s50bbakg90fzqfr-rivet-2.6.0.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/wa0xpqiffn897xmi3s50bbakg90fzqfr-rivet-2.6.0.drv' failed
-```
+Previous version didn't build (according to available Hydra logs, 1.5.6 never built - last successful build was 1.5.3). Had to disable tests because they are incompatible with nixpkgs version of `moto`, causing some of the tests to fail.
+
+/cc maintainer @jyp
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38151
+base-commit: 5de6ee22d1286b8b87b8dae56a1310f4b43af81e
