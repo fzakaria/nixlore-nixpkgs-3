@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gatling: 0.13 -> 0.15
-Date: Fri, 30 Mar 2018 02:15:24 +0000
-Message-ID: <38095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gatling: 0.13 -> 0.15
+Date: Fri, 30 Mar 2018 02:15:25 +0000
+Message-ID: <38095.patch.44d704e8e245@nixpkgs.nixlore.dev>
+In-Reply-To: <38095@nixpkgs.nixlore.dev>
+References: <38095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38095/commits/44d704e8e245ad374628b71de27291094d55dd88
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,9 +35,29 @@ These checks were done:
 - ran `/nix/store/l781ikxl4sjd90dkwylgyvyz53lyn5vm-gatling-0.15/bin/getlinks help` got 0 exit code
 - found 0.15 with grep in /nix/store/l781ikxl4sjd90dkwylgyvyz53lyn5vm-gatling-0.15
 - directory tree listing: https://gist.github.com/d54dd9d5cdf367db1648e6719090a75d
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38095
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/servers/http/gatling/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/gatling/default.nix b/pkgs/servers/http/gatling/default.nix
+index 549beec674cc..19b2d01f5be8 100644
+--- a/pkgs/servers/http/gatling/default.nix
++++ b/pkgs/servers/http/gatling/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, libowfat, zlib, openssl }:
+ 
+ let
+-  version = "0.13";
++  version = "0.15";
+ in
+ stdenv.mkDerivation rec {
+   name = "gatling-${version}";
+ 
+   src = fetchurl {
+-    url = "http://dl.fefe.de/${name}.tar.bz2";
+-    sha256 = "0icjx20ws8gqxgpm77dx7p9zcwi1fv162in6igx04rmnyzyla8dl";
++    url = "https://www.fefe.de/gatling/${name}.tar.xz";
++    sha256 = "194srqyja3pczpbl6l169zlvx179v7ln0m6yipmhvj6hrv82k8vg";
+   };
+ 
+   buildInputs = [  libowfat zlib openssl.dev ];
