@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umockdev: 0.11.1 -> 0.11.2
-Date: Fri, 30 Mar 2018 19:14:40 +0000
-Message-ID: <38128.c377600333@nixpkgs.nixlore.dev>
-In-Reply-To: <38128@nixpkgs.nixlore.dev>
-References: <38128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: 2.1.1 -> 2.2.0
+Date: Fri, 30 Mar 2018 19:16:01 +0000
+Message-ID: <38089.c377600614@nixpkgs.nixlore.dev>
+In-Reply-To: <38089@nixpkgs.nixlore.dev>
+References: <38089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38128#issuecomment-377600333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38089#issuecomment-377600614
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks @jtojnar!
+Just trying to keep up with @ryantm's flow :)
