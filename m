@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpra: 2.2.4 -> 2.2.5
-Date: Fri, 30 Mar 2018 15:33:14 +0000
-Message-ID: <38124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpra: 2.2.4 -> 2.2.5
+Date: Fri, 30 Mar 2018 15:33:15 +0000
+Message-ID: <38124.patch.1d4649064a58@nixpkgs.nixlore.dev>
+In-Reply-To: <38124@nixpkgs.nixlore.dev>
+References: <38124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38124/commits/1d4649064a583f5d6f21a25c75a1a430b0d2051d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,9 +49,25 @@ These checks were done:
 - ran `/nix/store/fdgkwl5jg6lzkkf3s06xnljssfcwgpbg-xpra-2.2.5/bin/.xpra-wrapped --help` and found version 2.2.5
 - found 2.2.5 with grep in /nix/store/fdgkwl5jg6lzkkf3s06xnljssfcwgpbg-xpra-2.2.5
 - directory tree listing: https://gist.github.com/b8906f2abe5109a6ace5790246e4d62a
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38124
-base-commit: 3f8b7a41e64dd98c30d7a0bc951080c451759c34
+ pkgs/tools/X11/xpra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 805e5c03816c..b931f270dee2 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -12,11 +12,11 @@ let
+   inherit (python2Packages) python cython buildPythonApplication;
+ in buildPythonApplication rec {
+   name = "xpra-${version}";
+-  version = "2.2.4";
++  version = "2.2.5";
+ 
+   src = fetchurl {
+     url = "http://xpra.org/src/${name}.tar.xz";
+-    sha256 = "0v8yflvisk94bfj0zg4ggdfwrig0f3ss9kjnws3zflsr33cb2hxy";
++    sha256 = "1q2l00nc3bgwlhjzkbk4a8x2l8z9w1799yn31icsx5hrgh98a1js";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
