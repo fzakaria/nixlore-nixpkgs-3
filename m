@@ -1,33 +1,39 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmtp: pass --datapath in the wrapper
-Date: Fri, 30 Mar 2018 22:16:57 +0000
-Message-ID: <38152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmtp: pass --datapath in the wrapper
+Date: Fri, 30 Mar 2018 22:16:58 +0000
+Message-ID: <38152.patch.38f7daebdb3b@nixpkgs.nixlore.dev>
+In-Reply-To: <38152@nixpkgs.nixlore.dev>
+References: <38152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38152/commits/38f7daebdb3b51ef977b5a4ac21e2dd38b96f0b8
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some icons (locales maybe too...?) are missing. Seems like a minor change that could perhaps be included in 18.03 as well?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+gmtp gets somewhat confused trying to lookup some of its own assets when
+installed system-wide. It first attempts to locate the path to its own binary by
+searching for itself in $PATH, arrives at /run/current-system/sw/bin/gmtp, and
+then performs lookups relative to that path without dereferencing the
+symlink. Some of the lookups result in searching for, for example, icons in
+/run/current-system/sw/bin/../share/gmtp/ which doesn't exist.
 ---
+ pkgs/applications/misc/gmtp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38152
-base-commit: 99e0722657fa473c6ea01d7e9400632d184b8440
+diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
+index 423eea914b95..bb1556c7c4dc 100644
+--- a/pkgs/applications/misc/gmtp/default.nix
++++ b/pkgs/applications/misc/gmtp/default.nix
+@@ -17,6 +17,10 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(--add-flags "--datapath \"$out/share\"");
++  '';
++
+   meta = {
+     description = "A simple MP3 and Media player client for UNIX and UNIX like systems.";
+     homepage = https://gmtp.sourceforge.io;
