@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkbashism: 2.0.0.2 -> 2.18.1
-Date: Fri, 30 Mar 2018 04:34:01 +0000
-Message-ID: <38102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkbashism: 2.0.0.2 -> 2.18.1
+Date: Fri, 30 Mar 2018 04:34:02 +0000
+Message-ID: <38102.patch.c4ac43a20ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <38102@nixpkgs.nixlore.dev>
+References: <38102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38102/commits/c4ac43a20ccf6a53587e3a5b5d6f2c87e4a9de5c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,26 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/6e3ce06d60c67525f1f11df0822e6b36
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38102
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/tools/misc/checkbashisms/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/checkbashisms/default.nix b/pkgs/development/tools/misc/checkbashisms/default.nix
+index 2564b42731b3..6f4330ef0a9a 100644
+--- a/pkgs/development/tools/misc/checkbashisms/default.nix
++++ b/pkgs/development/tools/misc/checkbashisms/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl }:
+ stdenv.mkDerivation rec {
+-  version = "2.0.0.2";
++  version = "2.18.1";
+   name = "checkbashisms-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/checkbaskisms/${version}/checkbashisms";
+-    sha256 = "1vm0yykkg58ja9ianfpm3mgrpah109gj33b41kl0jmmm11zip9jd";
++    url = "mirror://debian/pool/main/d/devscripts/devscripts_${version}.tar.xz";
++    sha256 = "1yaygfzv5jzvcbahz6sdfnzhch9mxgsrlsym2ad62nk0svsnp24n";
+   };
+ 
+   buildInputs = [ perl ];
