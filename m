@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc8{22,41}: Fix abi-depends non-determinism.
-Date: Fri, 30 Mar 2018 17:09:13 +0000
-Message-ID: <37867.c377572495@nixpkgs.nixlore.dev>
-In-Reply-To: <37867@nixpkgs.nixlore.dev>
-References: <37867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst-rtsp-server: Init at 1.12.3
+Date: Fri, 30 Mar 2018 17:58:07 +0000
+Message-ID: <37780.c377583277@nixpkgs.nixlore.dev>
+In-Reply-To: <37780@nixpkgs.nixlore.dev>
+References: <37780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37867#issuecomment-377572495
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37780#issuecomment-377583277
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg build gst_all_1.gst-rtsp-server
