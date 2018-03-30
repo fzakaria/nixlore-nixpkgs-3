@@ -1,15 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `host` fails on 18.03
-Date: Fri, 30 Mar 2018 17:09:50 +0000
-Message-ID: <38072.c377572635@nixpkgs.nixlore.dev>
-In-Reply-To: <38072@nixpkgs.nixlore.dev>
-References: <38072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwb: remove package as its insecure and outdated
+Date: Fri, 30 Mar 2018 17:10:47 +0000
+Message-ID: <38133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38072#issuecomment-377572635
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38133
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW the `drill` command from `ldns` seems to have no problem with these `resolv.conf` files, if you need something to use right now.  Arch apparently moved to using that for their dns CLI needs a while back: https://www.archlinux.org/todo/dnsutils-to-ldns-migration .
+###### Motivation for this change
+dwb is no longer developed nor maintained and represents a security risk. It should therefore be removed. 
+
+If nobody has a good reason to keep it, I'll merge this in the next days. I would also remove it from 18.03.
+
+cf. https://wiki.archlinux.org/index.php/dwb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38133
+base-commit: 514e3e8a0798d468c0e907adf080c21a09083ba2
