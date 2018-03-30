@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confuse: 2.7 -> 3.2.1
-Date: Fri, 30 Mar 2018 04:49:03 +0000
-Message-ID: <38103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confuse: 2.7 -> 3.2.1
+Date: Fri, 30 Mar 2018 04:49:04 +0000
+Message-ID: <38103.patch.3bc4007d37c1@nixpkgs.nixlore.dev>
+In-Reply-To: <38103@nixpkgs.nixlore.dev>
+References: <38103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38103/commits/3bc4007d37c1909f886dbc1c81e0da638e367a9c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.2.1 with grep in /nix/store/nbr6d47mgzxmmxymjh3rw0yc7il66wks-confuse-3.2.1
 - directory tree listing: https://gist.github.com/cc2599089248ae14f15a25547413838b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38103
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/libraries/confuse/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/confuse/default.nix b/pkgs/development/libraries/confuse/default.nix
+index 95af4d94cf5f..3257dfe5d37c 100644
+--- a/pkgs/development/libraries/confuse/default.nix
++++ b/pkgs/development/libraries/confuse/default.nix
+@@ -1,10 +1,11 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "confuse-2.7";
++  name = "confuse-${version}";
++  version = "3.2.1";
+   src = fetchurl {
+-    url = "mirror://savannah/confuse/${name}.tar.gz";
+-    sha256 = "0y47r2ashz44wvnxdb18ivpmj8nxhw3y9bf7v9w0g5byhgyp89g3";
++    url = "https://github.com/martinh/libconfuse/releases/download/v${version}/${name}.tar.xz";
++    sha256 = "0pnjmlj9i0alp407qd7c0vq83sz7gpsjrbdgpcn4xvzjp9r35ii3";
+   };
+ 
+   meta = {
