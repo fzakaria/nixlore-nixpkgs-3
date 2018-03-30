@@ -1,17 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Quodlibet does not ship translation (L10n, I18n)
-Date: Fri, 30 Mar 2018 14:56:49 +0000
-Message-ID: <38030.c377542099@nixpkgs.nixlore.dev>
-In-Reply-To: <38030@nixpkgs.nixlore.dev>
-References: <38030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
+Date: Fri, 30 Mar 2018 15:26:22 +0000
+Message-ID: <37971.rc178311521@nixpkgs.nixlore.dev>
+In-Reply-To: <37971.patch.aef19009235a@nixpkgs.nixlore.dev>
+References: <37971@nixpkgs.nixlore.dev> <37971.patch.aef19009235a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38030#issuecomment-377542099
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#discussion_r178311521
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://github.com/quodlibet/quodlibet/issues/2819
+> diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
+> @@ -3,7 +3,7 @@
+>  buildPythonPackage rec {
+>    name = "${pname}-${version}";
 
-Also, version bump: https://github.com/NixOS/nixpkgs/pull/38122
+Please drop this line.
