@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buku: 3.6 -> 3.7
-Date: Fri, 30 Mar 2018 05:14:50 +0000
-Message-ID: <38104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buku: 3.6 -> 3.7
+Date: Fri, 30 Mar 2018 05:14:51 +0000
+Message-ID: <38104.patch.c6fb7010181a@nixpkgs.nixlore.dev>
+In-Reply-To: <38104@nixpkgs.nixlore.dev>
+References: <38104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38104/commits/c6fb7010181a8d395afb5f9382f41f6751f9d4d2
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,28 @@ These checks were done:
 - ran `/nix/store/xhqxppgivy66mf4v46acf4p9qzqrnfhs-buku-3.7/bin/buku --help` and found version 3.7
 - found 3.7 with grep in /nix/store/xhqxppgivy66mf4v46acf4p9qzqrnfhs-buku-3.7
 - directory tree listing: https://gist.github.com/231e0667743da0993083d1dd37c787b7
-
-cc @matthiasbeyer @infinisil for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38104
-base-commit: a7af5d4f88f9e30bc9b401a84b7cb3cf036fccbb
+ pkgs/applications/misc/buku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index e75076e53d1c..c645d9bf0b43 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, python3, fetchFromGitHub }:
+ 
+ with python3.pkgs; buildPythonApplication rec {
+-  version = "3.6";
++  version = "3.7";
+   name = "buku-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "buku";
+     rev = "v${version}";
+-    sha256 = "1639sf200n9rxgkvvhlhnrjsb7vn42p1fl1rx562axh3vpr6j4c4";
++    sha256 = "0qc6xkrhf2phaj9fhym19blr4rr2vllvnyljjz909xr4vsynvb41";
+   };
+ 
+   nativeBuildInputs = [
