@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.youtube-dl: 2018.03.14 -> 2018.03.26.1
-Date: Fri, 30 Mar 2018 15:48:20 +0000
-Message-ID: <38125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.youtube-dl: 2018.03.14 -> 2018.03.26.1
+Date: Fri, 30 Mar 2018 15:48:21 +0000
+Message-ID: <38125.patch.ba580b84b726@nixpkgs.nixlore.dev>
+In-Reply-To: <38125@nixpkgs.nixlore.dev>
+References: <38125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38125/commits/ba580b84b7261520db492ce30ee9666593c0d4c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,25 @@ These checks were done:
 - ran `/nix/store/xh1vx2vp7syc711vijy1qs452xxkmk1n-youtube-dl-2018.03.26.1/bin/youtube-dl --help` got 0 exit code
 - found 2018.03.26.1 with grep in /nix/store/xh1vx2vp7syc711vijy1qs452xxkmk1n-youtube-dl-2018.03.26.1
 - directory tree listing: https://gist.github.com/0697ddb269c38c62a33bd198ac505324
-
-cc @bluescreen303 @phreedom @AndersonTorres @fuuzetsu @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38125
-base-commit: 3f8b7a41e64dd98c30d7a0bc951080c451759c34
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 316d3f181fef..cbfbf77739ba 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   pname = "youtube-dl";
+-  version = "2018.03.14";
++  version = "2018.03.26.1";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0j8j797gqc29fd5ra3cjvwkp8dgvigdydsj0zzjs05zccfqrj9lh";
++    sha256 = "1sbapwx2zdhprvmljqs6rzxnhiyfpxgin7qyjdrg6h25hhq63vss";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
