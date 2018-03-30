@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bspwm: 0.9.3 -> 0.9.4
-Date: Fri, 30 Mar 2018 05:44:56 +0000
-Message-ID: <38106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bspwm: 0.9.3 -> 0.9.4
+Date: Fri, 30 Mar 2018 05:44:57 +0000
+Message-ID: <38106.patch.a7c8c222e341@nixpkgs.nixlore.dev>
+In-Reply-To: <38106@nixpkgs.nixlore.dev>
+References: <38106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38106/commits/a7c8c222e341d07155d5603b6f597adea0a2db94
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,27 @@ These checks were done:
 - ran `/nix/store/w78rv4f7aq8nww3k2nmmkwfgl0mcqf60-bspwm-0.9.4/bin/bspwm --help` and found version 0.9.4
 - found 0.9.4 with grep in /nix/store/w78rv4f7aq8nww3k2nmmkwfgl0mcqf60-bspwm-0.9.4
 - directory tree listing: https://gist.github.com/7ea8e79c97fb5b6594093a8d96aeb4e0
-
-cc @meisternu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38106
-base-commit: a7af5d4f88f9e30bc9b401a84b7cb3cf036fccbb
+ pkgs/applications/window-managers/bspwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/bspwm/default.nix b/pkgs/applications/window-managers/bspwm/default.nix
+index 16c624b09ccf..c494ee266be3 100644
+--- a/pkgs/applications/window-managers/bspwm/default.nix
++++ b/pkgs/applications/window-managers/bspwm/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bspwm-${version}";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner  = "baskerville";
+     repo   = "bspwm";
+     rev    = version;
+-    sha256 = "144g0vg0jsy0lja2jv1qbdps8k05nk70pc7vslj3im61a21vnbis";
++    sha256 = "1srgsszp184zg123wdij0zp57c16m7lmal51rhflyx2c9fiiqm9l";
+   };
+ 
+   buildInputs = [ libxcb libXinerama xcbutil xcbutilkeysyms xcbutilwm ];
