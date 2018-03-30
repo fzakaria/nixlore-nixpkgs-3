@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi: 1.5.0 -> 1.5.1
-Date: Fri, 30 Mar 2018 23:45:07 +0000
-Message-ID: <38156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi: 1.5.0 -> 1.5.1
+Date: Fri, 30 Mar 2018 23:45:08 +0000
+Message-ID: <38156.patch.2d2db7014a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <38156@nixpkgs.nixlore.dev>
+References: <38156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38156/commits/2d2db7014a5becf6808538f445e88af884bf4282
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,26 @@ These checks were done:
 - ran `/nix/store/rzgrg39hw115rmgjvp74hha615i3pjdv-rofi-1.5.1/bin/rofi -v` and found version 1.5.1
 - found 1.5.1 with grep in /nix/store/rzgrg39hw115rmgjvp74hha615i3pjdv-rofi-1.5.1
 - directory tree listing: https://gist.github.com/530abc3c76cf94bde0f289edec8973b6
-
-cc @mbakke @garbas for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38156
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/applications/misc/rofi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index 734adf3eb589..f291060a10f2 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -4,12 +4,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.0";
++  version = "1.5.1";
+   name = "rofi-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "0h068wqf0n6gmil2g3lh263pm7spkp4k5rxbnfp52n8izqgyf7al";
++    sha256 = "1dc33zf33z38jcxb0lxpyd31waalpf6d4cd9z5f9m5qphdk1g679";
+   };
+ 
+   # config.patch may be removed in the future - https://github.com/DaveDavenport/rofi/pull/781
