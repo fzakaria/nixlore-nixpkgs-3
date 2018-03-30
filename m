@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsboat: 2.10.2 -> 2.11.1
-Date: Fri, 30 Mar 2018 19:07:37 +0000
-Message-ID: <38146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsboat: 2.10.2 -> 2.11.1
+Date: Fri, 30 Mar 2018 19:07:38 +0000
+Message-ID: <38146.patch.1257e8ef3c83@nixpkgs.nixlore.dev>
+In-Reply-To: <38146@nixpkgs.nixlore.dev>
+References: <38146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38146/commits/1257e8ef3c83c5a911f23d51047b03c304e9db5d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,9 +32,25 @@ These checks were done:
 - ran `/nix/store/sijgq2a38x45ada8xzl69s7c6lsiar3c-newsboat-2.11.1/bin/podboat --help` and found version 2.11.1
 - found 2.11.1 with grep in /nix/store/sijgq2a38x45ada8xzl69s7c6lsiar3c-newsboat-2.11.1
 - directory tree listing: https://gist.github.com/b1dad1e84335a691d0ccf4aa357c12ad
-
-cc @dotlambda @nicknovitski for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38146
-base-commit: 977737a997f9d990f424ef7a20e3f9db892cb8a6
+ pkgs/applications/networking/feedreaders/newsboat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+index 8546c5b0a3e8..24fed4ca8521 100644
+--- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "newsboat-${version}";
+-  version = "2.10.2";
++  version = "2.11.1";
+ 
+   src = fetchurl {
+     url = "https://newsboat.org/releases/${version}/${name}.tar.xz";
+-    sha256 = "1x4nxx1kvmrcm8jy73dvg56h4z15y3sach2vr13cw8rsbi7v99px";
++    sha256 = "1krpxl854h5dwmpr81m1s84cwk8zivdzvw0s5s0i4dba736pvdma";
+   };
+ 
+   prePatch = ''
