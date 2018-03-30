@@ -1,22 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.68 -> 0.13.69
-Date: Fri, 30 Mar 2018 15:22:23 +0000
-Message-ID: <38123.c377548408@nixpkgs.nixlore.dev>
-In-Reply-To: <38123@nixpkgs.nixlore.dev>
-References: <38123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.vxi11: init at 0.9
+Date: Fri, 30 Mar 2018 15:23:47 +0000
+Message-ID: <38058.rc178311044@nixpkgs.nixlore.dev>
+In-Reply-To: <38058.patch.4af9f899bade@nixpkgs.nixlore.dev>
+References: <38058@nixpkgs.nixlore.dev> <38058.patch.4af9f899bade@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38123#issuecomment-377548408
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058#discussion_r178311044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38123&attempt_id=7b4d8a2e-5778-4072-b260-733d7510c723)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -19253,6 +19253,22 @@ EOF
+>      };
+>    };
+>  
+> +  vxi11 = buildPythonPackage rec {
 
-Attempted: zziplib
-
-Partial log (click to expand)
-```
-/nix/store/y6y52p2wcci4b5cgndw1wf40hnlhzcs1-zziplib-0.13.69
-```
+Python packages should have a dedicated directory in `pkgs/development/python-modules` and be included using `callPackage`.
