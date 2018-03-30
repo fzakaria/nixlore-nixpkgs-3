@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diction: 1.11 -> 1.13
-Date: Fri, 30 Mar 2018 03:48:54 +0000
-Message-ID: <38099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diction: 1.11 -> 1.13
+Date: Fri, 30 Mar 2018 03:48:55 +0000
+Message-ID: <38099.patch.14997bbfcbbb@nixpkgs.nixlore.dev>
+In-Reply-To: <38099@nixpkgs.nixlore.dev>
+References: <38099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38099/commits/14997bbfcbbbd458e018176d86f10d99e892de8d
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +29,27 @@ These checks were done:
 - ran `/nix/store/7583849c1dwqg9ryxy8ws0y8sagnxm1s-diction-1.13/bin/style --version` and found version 1.13
 - found 1.13 with grep in /nix/store/7583849c1dwqg9ryxy8ws0y8sagnxm1s-diction-1.13
 - directory tree listing: https://gist.github.com/e06700dfb7b8b7cf0f1f8e7e6f84aba6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38099
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/tools/text/diction/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/diction/default.nix b/pkgs/tools/text/diction/default.nix
+index bf27fc3de5d3..cfb627d70428 100644
+--- a/pkgs/tools/text/diction/default.nix
++++ b/pkgs/tools/text/diction/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "diction-1.11";
++  name = "diction-${version}";
++  version = "1.13";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/diction/${name}.tar.gz";
+-    sha256 = "1xi4l1x1vvzmzmbhpx0ghmfnwwrhabjwizrpyylmy3fzinzz3him";
++    url = "http://www.moria.de/~michael/diction/${name}.tar.gz";
++    sha256 = "08fi971b8qa4xycxbgb42i6b5ms3qx9zpp5hwpbxy2vypfs0wph9";
+   };
+ 
+   meta = {
