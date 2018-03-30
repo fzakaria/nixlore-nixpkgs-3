@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 4.5 -> 4.5.2
-Date: Fri, 30 Mar 2018 08:42:15 +0000
-Message-ID: <37219.c377479383@nixpkgs.nixlore.dev>
-In-Reply-To: <37219@nixpkgs.nixlore.dev>
-References: <37219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `gcompris` educational package
+Date: Fri, 30 Mar 2018 15:45:51 +0000
+Message-ID: <37377.rc178315053@nixpkgs.nixlore.dev>
+In-Reply-To: <37377.rc175672897@nixpkgs.nixlore.dev>
+References: <37377@nixpkgs.nixlore.dev> <37377.rc175672897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37219#issuecomment-377479383
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#discussion_r178315053
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macOS build is often broken but sometimes succeeds: https://hydra.nixos.org/job/nixpkgs/staging/mercurial.x86_64-darwin
+> diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  name = "gcompris-${version}";
+> +
+> +  src = fetchurl {
+> +    url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
+> +    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
+> +  };
+> +
+> +  enableParallelBuilding = true;
 
-This specific build timed out on configd: `building of '/nix/store/yc8sdvyaxhs2djaad0p94614dk3rwwna-configd-osx-10.8.5.drv' timed out after 1800 seconds`
+Done.
