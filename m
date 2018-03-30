@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beancount: 2.0rc1 -> 2.0.0
-Date: Fri, 30 Mar 2018 05:29:53 +0000
-Message-ID: <38105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beancount: 2.0rc1 -> 2.0.0
+Date: Fri, 30 Mar 2018 05:29:54 +0000
+Message-ID: <38105.patch.60f248e68600@nixpkgs.nixlore.dev>
+In-Reply-To: <38105@nixpkgs.nixlore.dev>
+References: <38105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38105/commits/60f248e68600b8b9b2a645f7963952fed8ba43e9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -81,9 +83,27 @@ These checks were done:
 - ran `/nix/store/5r7zwzwph71lx046skfi6jc6akxwr5kl-beancount-2.0.0/bin/upload-to-sheets --help` got 0 exit code
 - found 2.0.0 with grep in /nix/store/5r7zwzwph71lx046skfi6jc6akxwr5kl-beancount-2.0.0
 - directory tree listing: https://gist.github.com/3d2aa084b7967bb83107f51498228abe
-
-cc @matthiasbeyer for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38105
-base-commit: a7af5d4f88f9e30bc9b401a84b7cb3cf036fccbb
+ pkgs/applications/office/beancount/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/beancount/default.nix b/pkgs/applications/office/beancount/default.nix
+index efc61dba7a49..d88e37a4c5fd 100644
+--- a/pkgs/applications/office/beancount/default.nix
++++ b/pkgs/applications/office/beancount/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchhg, pkgs, pythonPackages }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "2.0rc1";
++  version = "2.0.0";
+   name = "beancount-${version}";
+   namePrefix = "";
+ 
+   src = pkgs.fetchurl {
+     url = "mirror://pypi/b/beancount/${name}.tar.gz";
+-    sha256 = "12vlkck4q3dax9866krp6963c6d845b7inkkwrlkk4njh84n71wf";
++    sha256 = "0wxwf02d3raglwqsxdsgf89fniakv1m19q825w76k5z004g18y42";
+   };
+ 
+   buildInputs = with pythonPackages; [ nose ];
