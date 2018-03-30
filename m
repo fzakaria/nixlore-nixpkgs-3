@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Remove Java 7 and Java 9, bootstrap JDK 10 via JDK 10
-Date: Fri, 30 Mar 2018 03:53:07 +0000
-Message-ID: <38097.c377438545@nixpkgs.nixlore.dev>
-In-Reply-To: <38097@nixpkgs.nixlore.dev>
-References: <38097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diction: 1.11 -> 1.13
+Date: Fri, 30 Mar 2018 04:00:20 +0000
+Message-ID: <38099.c377439400@nixpkgs.nixlore.dev>
+In-Reply-To: <38099@nixpkgs.nixlore.dev>
+References: <38099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38097#issuecomment-377438545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38099#issuecomment-377439400
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38097&attempt_id=e959bcb2-478a-4562-9680-03f366c23ff1)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38099&attempt_id=bf7098eb-cd8d-40e3-bf6c-40d9f098d132)
 
-Attempted: diffoscope, openjdk, openjdk10, openjdk8
+Attempted: diction
 
 Partial log (click to expand)
 ```
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-[31;1merror:[0m build of '/nix/store/jg0sa9l8305p1801a6ymplfqmrlg32rr-openjdk-8u172b02.drv' failed
+make install-po-no
+make[1]: Entering directory '/private/tmp/nix-build-diction-1.13.drv-0/diction-1.13'
+/nix/store/rw826h6lgbqirzbpj60ycvsz7802jkd5-diction-1.13
+make[1]: Nothing to be done for 'install-po-no'.
+make[1]: Leaving directory '/private/tmp/nix-build-diction-1.13.drv-0/diction-1.13'
+post-installation fixup
+gzipping man pages under /nix/store/rw826h6lgbqirzbpj60ycvsz7802jkd5-diction-1.13/share/man/
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rw826h6lgbqirzbpj60ycvsz7802jkd5-diction-1.13/bin
+patching script interpreter paths in /nix/store/rw826h6lgbqirzbpj60ycvsz7802jkd5-diction-1.13
 ```
