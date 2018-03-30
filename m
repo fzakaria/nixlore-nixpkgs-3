@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0
-Date: Fri, 30 Mar 2018 09:38:00 +0000
-Message-ID: <38084.closed.1522402680@nixpkgs.nixlore.dev>
-In-Reply-To: <38084@nixpkgs.nixlore.dev>
-References: <38084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0 [stable backport]
+Date: Fri, 30 Mar 2018 09:42:43 +0000
+Message-ID: <38085.c377490091@nixpkgs.nixlore.dev>
+In-Reply-To: <38085@nixpkgs.nixlore.dev>
+References: <38085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38085#issuecomment-377490091
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should we be concerned about tampering?
