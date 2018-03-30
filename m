@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0 [stable backport]
-Date: Fri, 30 Mar 2018 19:18:54 +0000
-Message-ID: <38085.c377601178@nixpkgs.nixlore.dev>
-In-Reply-To: <38085@nixpkgs.nixlore.dev>
-References: <38085@nixpkgs.nixlore.dev>
+Subject: Re: `host` fails on 18.03
+Date: Fri, 30 Mar 2018 19:20:16 +0000
+Message-ID: <38072.c377601439@nixpkgs.nixlore.dev>
+In-Reply-To: <38072@nixpkgs.nixlore.dev>
+References: <38072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38085#issuecomment-377601178
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38072#issuecomment-377601439
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz No, they made some minor changes to the source code, updated the changelog. This is how this upstream does things sometimes.
+I don't think there's much to do except to apply upstream patches for `host` (when available).  Most software should handle link-local addresses correctly.
