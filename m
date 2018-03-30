@@ -1,88 +1,31 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwb: remove package as its insecure and outdated
-Date: Fri, 30 Mar 2018 17:10:48 +0000
-Message-ID: <38133.patch.0680093baafa@nixpkgs.nixlore.dev>
-In-Reply-To: <38133@nixpkgs.nixlore.dev>
-References: <38133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.youtube-dl: 2018.03.14 -> 2018.03.26.1
+Date: Fri, 30 Mar 2018 17:12:58 +0000
+Message-ID: <38125.c377573280@nixpkgs.nixlore.dev>
+In-Reply-To: <38125@nixpkgs.nixlore.dev>
+References: <38125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38133/commits/0680093baafa14a0032f336580c3f3fcc6e42ffd
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38125#issuecomment-377573280
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/dwb/default.nix       | 35 -------------------
- pkgs/top-level/aliases.nix                    |  1 -
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 39 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/dwb/default.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38125&attempt_id=2559eeab-a8ce-498b-96f8-32cd69e2f932)
 
-diff --git a/pkgs/applications/networking/browsers/dwb/default.nix b/pkgs/applications/networking/browsers/dwb/default.nix
-deleted file mode 100644
-index ec585e53fd23..000000000000
---- a/pkgs/applications/networking/browsers/dwb/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ stdenv, fetchgit, pkgconfig, makeWrapper, libsoup, webkitgtk24x-gtk2, gtk2, gnutls
--, json_c, m4, glib-networking, gsettings-desktop-schemas, dconf }:
--
--stdenv.mkDerivation {
--  name = "dwb-2016-03-21";
--
--  src = fetchgit {
--    url = "https://bitbucket.org/portix/dwb";
--    rev = "7fb82bc1db36a5d1d2436088c9b58054d2c51f96";
--    sha256 = "1wg7pslcx7z4fw595a3nbnygxy2bwfj0h377i48mxhddvl3wzzbq";
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ makeWrapper gsettings-desktop-schemas libsoup
--    webkitgtk24x-gtk2 gtk2 gnutls json_c m4 ];
--
--  # There are Xlib and gtk warnings therefore I have set Wno-error
--  makeFlags = ''PREFIX=$(out) GTK=2 CPPFLAGS="-Wno-error"'';
--
--  preFixup=''
--    wrapProgram "$out/bin/dwb" \
--     --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules:${stdenv.lib.getLib dconf}/lib/gio/modules" \
--     --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share"
--    wrapProgram "$out/bin/dwbem" \
--     --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = http://portix.bitbucket.org/dwb/;
--    description = "A lightweight web browser based on the webkit web browser engine and the gtk toolkit";
--    platforms = platforms.mesaPlatforms;
--    maintainers = with maintainers; [ pSub ];
--    license = licenses.gpl3;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9962c3c8fe6e..bf3aa8c75ff4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -59,7 +59,6 @@ mapAliases (rec {
-   digikam5 = digikam; # added 2017-02-18
-   double_conversion = double-conversion; # 2017-11-22
-   dwarf_fortress = dwarf-fortress; # added 2016-01-23
--  dwbWrapper = dwb; # added 2015-01
-   enblendenfuse = enblend-enfuse; # 2015-09-30
-   evolution_data_server = evolution-data-server; # added 2018-02-25
-   exfat-utils = exfat;                  # 2015-09-11
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2be52c9fce8..d67ffdb98382 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15236,9 +15236,6 @@ with pkgs;
-     inherit (gnome2) libgnomeui;
-   };
- 
--  dwb-unwrapped = callPackage ../applications/networking/browsers/dwb { dconf = gnome3.dconf; };
--  dwb = wrapFirefox dwb-unwrapped { desktopName = "dwb"; };
--
-   dwm = callPackage ../applications/window-managers/dwm {
-     patches = config.dwm.patches or [];
-   };
+Attempted: python27Packages.youtube-dl
+
+Partial log (click to expand)
+```
+g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/annotation/line_annotation_impl.o src/mbgl/annotation/line_annotation_impl.cpp
+g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/annotation/render_annotation_source.o src/mbgl/annotation/render_annotation_source.cpp
+g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/annotation/shape_annotation_impl.o src/mbgl/annotation/shape_annotation_impl.cpp
+g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/annotation/symbol_annotation_impl.o src/mbgl/annotation/symbol_annotation_impl.cpp
+g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/geometry/feature_index.o src/mbgl/geometry/feature_index.cpp
+building of '/nix/store/ssrcm6ya64n6lv7qk6yqimwmpw6yphxr-qtlocation-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/89g5i28pri3gsdgfhwrrj414h4v661mq-qtwebkit-5.9.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pcil77cvr3bkq1fizb0zs2inpp7czgaw-phantomjs-2.1.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/njnf8qf61wayffscw0f0vcvays2zwrfd-youtube-dl-2018.03.26.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/njnf8qf61wayffscw0f0vcvays2zwrfd-youtube-dl-2018.03.26.1.drv' failed
+```
