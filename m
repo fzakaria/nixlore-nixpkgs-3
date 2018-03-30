@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.spyder: 3.2.7 -> 3.2.8
-Date: Fri, 30 Mar 2018 17:32:31 +0000
-Message-ID: <38138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.spyder: 3.2.7 -> 3.2.8
+Date: Fri, 30 Mar 2018 17:32:32 +0000
+Message-ID: <38138.patch.740be51a7d46@nixpkgs.nixlore.dev>
+In-Reply-To: <38138@nixpkgs.nixlore.dev>
+References: <38138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38138/commits/740be51a7d46ec7cd4a4a9d566ecd08727698248
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.2.8 with grep in /nix/store/q075j1pw2p0j7wldlcq0mx2kj018fgn4-spyder-3.2.8
 - directory tree listing: https://gist.github.com/354834c75ad6240801f447820cd9067e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38138
-base-commit: c0748e568ef49d7e42fee51a14ef84979733f8d3
+ pkgs/applications/science/spyder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/spyder/default.nix b/pkgs/applications/science/spyder/default.nix
+index ed6e6334a5d7..4b3ef167d532 100644
+--- a/pkgs/applications/science/spyder/default.nix
++++ b/pkgs/applications/science/spyder/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "spyder";
+-  version = "3.2.7";
++  version = "3.2.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b5bb8fe0a556930dc09b68fa2741a0de3da6488843ec960e0c62f1f3b2e08e2f";
++    sha256 = "0iwcby2bxvayz0kp282yh864br55w6gpd8rqcdj1cp3jbn3q6vg5";
+   };
+ 
+   # Somehow setuptools can't find pyqt5. Maybe because the dist-info folder is missing?
