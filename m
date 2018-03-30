@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diction: 1.11 -> 1.13
-Date: Fri, 30 Mar 2018 09:44:20 +0000
-Message-ID: <38099.merged.1522403060@nixpkgs.nixlore.dev>
-In-Reply-To: <38099@nixpkgs.nixlore.dev>
-References: <38099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: 2.1.1 -> 2.2.0
+Date: Fri, 30 Mar 2018 09:46:29 +0000
+Message-ID: <38089.c377490727@nixpkgs.nixlore.dev>
+In-Reply-To: <38089@nixpkgs.nixlore.dev>
+References: <38089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38099
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38089#issuecomment-377490727
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cb20780157c40d8ae6e4a63bf5cb8835e2eb094.
+:-D you're fast!  I do believe no other changes are required.
