@@ -1,21 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blank screen after choosing NixOS on LiveCD
-Date: Sun, 25 Mar 2018 18:31:11 +0000
-Message-ID: <5829.c375992383@nixpkgs.nixlore.dev>
-In-Reply-To: <5829@nixpkgs.nixlore.dev>
-References: <5829@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use nix-env from a user account
+Date: Fri, 30 Mar 2018 13:47:30 +0000
+Message-ID: <5713.c377527606@nixpkgs.nixlore.dev>
+In-Reply-To: <5713@nixpkgs.nixlore.dev>
+References: <5713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829#issuecomment-375992383
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5713#issuecomment-377527606
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to report that I've successfully installed NixOS on a Macbook Air (late 2011), which previously had the same issue. That wasn't easy: I booted an Ubuntu live cd, then followed @chris-martin 's excellent guide to install NixOS from there (https://gist.github.com/chris-martin/4ead9b0acbd2e3ce084576ee06961000).
-
-My first attempt had the exact same result: I saw the system-boot menu, and then a blank screen.
-
-Then I tried again, this time setting Grub2 as the boot loader (and disabling systemd-loader). It worked!
-
-I suggest switching to Grub2 for the installation CD. Not sure how to do it though.
+After upgrading to the pre-release version of 18.03, i've got a similar issue in bash, but with `nix-repl` instead of `nix-env`.  Using `export NIX_REMOTE=daemon` helped... How can i fix this?
