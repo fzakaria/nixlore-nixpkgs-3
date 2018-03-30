@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.1.3 -> 1.1.4
-Date: Fri, 30 Mar 2018 19:09:42 +0000
-Message-ID: <38145.c377599267@nixpkgs.nixlore.dev>
-In-Reply-To: <38145@nixpkgs.nixlore.dev>
-References: <38145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.kmsxx: fix build
+Date: Fri, 30 Mar 2018 19:10:13 +0000
+Message-ID: <38147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38145#issuecomment-377599267
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38147
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38145&attempt_id=53871554-d1a6-4955-9b89-bd05b3c432e5)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: tiled
+gcc7 build fails with "internal compiler error", use gcc6 instead.
 
-Partial log (click to expand)
-```
+(#37653 fixed this for the regular `kmsxx` package but not for the python packages which are built from the same expression. Not sure why we have both, looks kinda redundant, but let's fix it first.)
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+/cc ZHF #36453
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38147
+base-commit: 2b6bae5699450e1cf764e02fd70f75822d3d8079
