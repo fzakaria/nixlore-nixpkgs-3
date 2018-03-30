@@ -1,26 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "augu5te" <augu5te@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QGIS: 2.18.17 -> 3.0.1 plus required libs
-Date: Fri, 30 Mar 2018 06:19:15 +0000
-Message-ID: <38022.rc178238828@nixpkgs.nixlore.dev>
-In-Reply-To: <38022.patch.73ca16cedacd@nixpkgs.nixlore.dev>
-References: <38022@nixpkgs.nixlore.dev> <38022.patch.73ca16cedacd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot: 2.1.4 -> 3.0.2
+Date: Fri, 30 Mar 2018 07:01:03 +0000
+Message-ID: <37851.c377461514@nixpkgs.nixlore.dev>
+In-Reply-To: <37851@nixpkgs.nixlore.dev>
+References: <37851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022#discussion_r178238828
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37851#issuecomment-377461514
+X-GitHub-Login: augu5te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/wrapped.nix b/pkgs/applications/gis/qgis/wrapped.nix
-> @@ -0,0 +1,46 @@
-> +{ stdenv, lib, fetchurl, openssl, python3Packages, makeWrapper, symlinkJoin
-> +, qgis3-unwrapped
-> +}:
-> +with lib;
-> +let
-> +  # the python packages that should be included in the PYTHONPATH
-> +  pythonInputs = with python3Packages;
-> +    qgis3-unwrapped.pythonBuildInputs ++ [ chardet dateutil pyyaml pytz requests urllib3 ];
-
-Why should these few be included in the wrapper, but *not* in the build? Are they needed for specific plugins?
+ Issue addressed by #34971
