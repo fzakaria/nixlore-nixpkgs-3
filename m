@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urh: 2.0.0 -> 2.0.1
-Date: Fri, 30 Mar 2018 17:02:25 +0000
-Message-ID: <38130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urh: 2.0.0 -> 2.0.1
+Date: Fri, 30 Mar 2018 17:02:26 +0000
+Message-ID: <38130.patch.18289eb77951@nixpkgs.nixlore.dev>
+In-Reply-To: <38130@nixpkgs.nixlore.dev>
+References: <38130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38130/commits/18289eb77951d77a2f365f8f3f921a6516a1044c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.0.1 with grep in /nix/store/29377wngwlydpc5x0cdc7fks4pr6fs6k-urh-2.0.1
 - directory tree listing: https://gist.github.com/1781a86976c5e26a0668a5047280ba81
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38130
-base-commit: c0748e568ef49d7e42fee51a14ef84979733f8d3
+ pkgs/applications/misc/urh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/urh/default.nix b/pkgs/applications/misc/urh/default.nix
+index 5b5c57579893..d2463616d677 100644
+--- a/pkgs/applications/misc/urh/default.nix
++++ b/pkgs/applications/misc/urh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urh-${version}";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jopohl";
+     repo = "urh";
+     rev = "v${version}";
+-    sha256 = "0s8nbrkqcb4q3m8w17sqijbds5irk4xpzhjpwkkakzs0rm5g10sk";
++    sha256 = "0mnnrxm49s77s1qg7zbfciw0525ipsl010sciqdw8a22jg1rfjh8";
+   };
+ 
+   buildInputs = [ hackrf rtl-sdr ];
