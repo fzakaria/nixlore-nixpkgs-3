@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix some downloads in release-18.03 branch
-Date: Fri, 30 Mar 2018 07:21:14 +0000
-Message-ID: <38113.c377464632@nixpkgs.nixlore.dev>
-In-Reply-To: <38113@nixpkgs.nixlore.dev>
-References: <38113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdadm: allow sending mail when using opensmtpd
+Date: Fri, 30 Mar 2018 07:25:27 +0000
+Message-ID: <38067.c377465395@nixpkgs.nixlore.dev>
+In-Reply-To: <38067@nixpkgs.nixlore.dev>
+References: <38067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38113#issuecomment-377464632
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38067#issuecomment-377465395
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38113&attempt_id=a0aba9a2-6380-4051-8faa-c854651ea6e2)
-
-Attempted: cups
-
-Partial log (click to expand)
+I can confirm it does work with PATH, actually that's the way I initially chose to develop. The issue I came upon with that is that there are likely people with services such as:
+```nix
+systemd.services.mdadm-monitor = {
+  description = "Monitor RAID disks";
+  wantedBy = [ "multi-user.target" ];
+  script = "${pkgs.mdadm}/bin/mdadm --scan --monitor -m root";
+};
 ```
-/nix/store/w7a7w33905cy843n1rgvpi52qnc0xwq2-cups-2.2.6-lib/lib/libcupsppdc.1.dylib: fixing dylib
-/nix/store/w7a7w33905cy843n1rgvpi52qnc0xwq2-cups-2.2.6-lib/lib/libcupscgi.1.dylib: fixing dylib
-strip is /nix/store/qzbvvjrkbcqczzdqdr2d7ljzk07cmd9f-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k4vwd4fw8x6pcchcs2aypsf3ngm7slgn-cups-2.2.6-dev/bin
-patching script interpreter paths in /nix/store/k4vwd4fw8x6pcchcs2aypsf3ngm7slgn-cups-2.2.6-dev
-/nix/store/k4vwd4fw8x6pcchcs2aypsf3ngm7slgn-cups-2.2.6-dev/bin/cups-config: interpreter directive changed from "/bin/sh" to "/nix/store/4cq7zlsqbs3l2lf7bb3vr03xxf0v2czz-bash-4.4-p12/bin/sh"
-gzipping man pages under /nix/store/adm3zfhvfq6wddiski2xvz7s8ykhprl5-cups-2.2.6-man/share/man/
-strip is /nix/store/qzbvvjrkbcqczzdqdr2d7ljzk07cmd9f-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/adm3zfhvfq6wddiski2xvz7s8ykhprl5-cups-2.2.6-man
-/nix/store/88if03w7wd65arww6xghvpag3kcasjvc-cups-2.2.6
-```
+And such a script would be silently broken by such an update: it would no longer send any email were one of the disks to fail. This sounds like an easy way to have someone hate nixpkgs, unfortunately.
+
+And I don't really know of any way to handle the switch cleanly. Using `lib.warn` to warn on all installs of `mdadm` until 18.09 seems… a bit overkill. And I'd rather not just break everything silently until then.
+
+Do you have any idea how to handle this better?
