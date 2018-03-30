@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] talloc: 2.1.11 -> 2.1.12
-Date: Fri, 30 Mar 2018 18:02:36 +0000
-Message-ID: <38141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] talloc: 2.1.11 -> 2.1.12
+Date: Fri, 30 Mar 2018 18:02:37 +0000
+Message-ID: <38141.patch.f7afc1011f24@nixpkgs.nixlore.dev>
+In-Reply-To: <38141@nixpkgs.nixlore.dev>
+References: <38141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38141/commits/f7afc1011f24fdfed2cedb39d850f5ce1c298c81
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,25 @@ These checks were done:
 - found 2.1.12 with grep in /nix/store/9yy48ck3ahhkisjaj5w2w3wsmqg2bgxw-talloc-2.1.12
 - found 2.1.12 in filename of file in /nix/store/9yy48ck3ahhkisjaj5w2w3wsmqg2bgxw-talloc-2.1.12
 - directory tree listing: https://gist.github.com/ab01ab39025b7d1a3a88e508b20ab4ed
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38141
-base-commit: 376302290aac71f4afea9c2cfc4483d550a8ca5e
+ pkgs/development/libraries/talloc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
+index 8b06e3f2e096..1d6818276eb8 100644
+--- a/pkgs/development/libraries/talloc/default.nix
++++ b/pkgs/development/libraries/talloc/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "talloc-2.1.11";
++  name = "talloc-2.1.12";
+ 
+   src = fetchurl {
+     url = "mirror://samba/talloc/${name}.tar.gz";
+-    sha256 = "1lzfxv2zjxap5snf9ydl1bqgjpz0kgkq7n644f8rkbx0arav77k3";
++    sha256 = "0jv0ri9vj93fczzgl7rn7xvnfgl2kfx4x85cr8h8v52yh7v0qz4q";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
