@@ -1,15 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyper-haskell: init at 0.1.0.2
-Date: Fri, 23 Mar 2018 01:26:01 +0000
-Message-ID: <27624.c375509703@nixpkgs.nixlore.dev>
-In-Reply-To: <27624@nixpkgs.nixlore.dev>
-References: <27624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
+Date: Fri, 30 Mar 2018 09:36:52 +0000
+Message-ID: <27688.rc178263594@nixpkgs.nixlore.dev>
+In-Reply-To: <27688.patch.c1bed05e3417@nixpkgs.nixlore.dev>
+References: <27688@nixpkgs.nixlore.dev> <27688.patch.c1bed05e3417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27624#issuecomment-375509703
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#discussion_r178263594
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for missing this, and thanks @matthewbauer for handling it 😄
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -185,33 +179,58 @@ let
+> [...]
+> +                    via = optionalString (route.via != null) ''via "${route.via}"'';
+> +                    options = concatStrings (mapAttrsToList (name: val: "${name} ${val} ") route.options);
+> +                  in
+> +                  ''
+> +                     echo "${cidr}" >> $state
+> +                     echo -n "adding route ${cidr}... "
+> +                     if out=$(ip route add "${cidr}" ${options} ${via} dev "${i.name}" 2>&1); then
+> +                       echo "done"
+
+I don't know... maybe retrying a few times with a loop before giving up?
