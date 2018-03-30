@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i2c-tools: 3.1.2 -> 4.0
-Date: Fri, 30 Mar 2018 00:48:30 +0000
-Message-ID: <38093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i2c-tools: 3.1.2 -> 4.0
+Date: Fri, 30 Mar 2018 00:48:31 +0000
+Message-ID: <38093.patch.1625cf24655f@nixpkgs.nixlore.dev>
+In-Reply-To: <38093@nixpkgs.nixlore.dev>
+References: <38093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38093/commits/1625cf24655f3699969d0f487d6ad47d7bec987c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,9 +44,26 @@ These checks were done:
 - ran `/nix/store/01psgfkqwlff69addbhp08xi5z2p3y7w-i2c-tools-4.0/bin/i2ctransfer -V` and found version 4.0
 - found 4.0 with grep in /nix/store/01psgfkqwlff69addbhp08xi5z2p3y7w-i2c-tools-4.0
 - directory tree listing: https://gist.github.com/7e7d303f66bb0a865a35ab286258a07e
-
-cc @dezgeg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38093
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/os-specific/linux/i2c-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/i2c-tools/default.nix b/pkgs/os-specific/linux/i2c-tools/default.nix
+index 1f67743af0d4..eacac156c975 100644
+--- a/pkgs/os-specific/linux/i2c-tools/default.nix
++++ b/pkgs/os-specific/linux/i2c-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "i2c-tools-${version}";
+-  version = "3.1.2";
++  version = "4.0";
+ 
+   src = fetchurl {
+-    url = "http://http.debian.net/debian/pool/main/i/i2c-tools/i2c-tools_${version}.orig.tar.bz2";
+-    sha256 = "0hd4c1w8lnwc3j95h3vpd125170l1d4myspyrlpamqx6wbr6jpnv";
++    url = "https://www.kernel.org/pub/software/utils/i2c-tools/${name}.tar.xz";
++    sha256 = "1mi8mykvl89y6liinc9jv1x8m2q093wrdc2hm86a47n524fcl06r";
+   };
+ 
+   buildInputs = [ perl ];
