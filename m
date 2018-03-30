@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "reinhardt" <reinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tahoe-lafs: install documentation, run tests
-Date: Fri, 30 Mar 2018 07:29:29 +0000
-Message-ID: <38110.c377466048@nixpkgs.nixlore.dev>
-In-Reply-To: <38110@nixpkgs.nixlore.dev>
-References: <38110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bugwarrior: 1.4.0 -> 1.5.1
+Date: Fri, 30 Mar 2018 08:09:14 +0000
+Message-ID: <38115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38110#issuecomment-377466048
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38115
+X-GitHub-Login: reinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38110&attempt_id=28831898-b348-4152-9d44-e405ec35760d)
+###### Motivation for this change
 
-Attempted: tahoe-lafs
+1.5.1 imports 100 redmine issues, plus much more (see https://github.com/ralphbean/bugwarrior/blob/develop/CHANGELOG.rst)
 
-Partial log (click to expand)
-```
-===============================================================================
-[SUCCESS!?!]
-Reason: 'fails on certain linux flavors: see ticket #2834'
+###### Things done
 
-allmydata.test.test_magic_folder.MockTest.test_move_tree
--------------------------------------------------------------------------------
-Ran 1241 tests in 1085.215s
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-PASSED (skips=10, expectedFailures=4, unexpectedSuccesses=1, successes=1226)
-/nix/store/fwv7z4g3i5l75c5iqqxigi43vfmjxw9z-tahoe-lafs-1.12.1
-```
+cc @nbp 
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38115
+base-commit: dc13867e99410b9f96e2b8f7a80e4247eeb1caf3
