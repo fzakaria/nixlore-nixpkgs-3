@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
-Date: Fri, 30 Mar 2018 15:28:26 +0000
-Message-ID: <37971.r108357377@nixpkgs.nixlore.dev>
-In-Reply-To: <37971@nixpkgs.nixlore.dev>
-References: <37971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mrbob: fix build
+Date: Fri, 30 Mar 2018 15:31:03 +0000
+Message-ID: <37950.rc178312380@nixpkgs.nixlore.dev>
+In-Reply-To: <37950.patch.9215e03e17e1@nixpkgs.nixlore.dev>
+References: <37950@nixpkgs.nixlore.dev> <37950.patch.9215e03e17e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#pullrequestreview-108357377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37950#discussion_r178312380
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/mrbob/default.nix b/pkgs/development/python-modules/mrbob/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  checkInputs = [ nose ];
+> +  checkPhase = ''
+> +    LC_ALL="en_US.UTF-8" nosetests
+> +  '';
+> +
+> +  propagatedBuildInputs = [ argparse jinja2 six ]
+> +    ++ (lib.optionals isPy26 [ importlib ordereddict ]);
+
+This line can be dropped as Python 2.6 is no longer supported.
