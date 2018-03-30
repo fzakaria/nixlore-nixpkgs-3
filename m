@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: 2.6.0 -> 2.6.0 [stable backport]
-Date: Fri, 30 Mar 2018 02:01:26 +0000
-Message-ID: <38085.c377424315@nixpkgs.nixlore.dev>
-In-Reply-To: <38085@nixpkgs.nixlore.dev>
-References: <38085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmowgli: 0.9.50 -> 2.1.3
+Date: Fri, 30 Mar 2018 02:03:24 +0000
+Message-ID: <38086.c377424606@nixpkgs.nixlore.dev>
+In-Reply-To: <38086@nixpkgs.nixlore.dev>
+References: <38086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38085#issuecomment-377424315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38086#issuecomment-377424606
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38085&attempt_id=44149638-2281-4572-9b91-2a1369c813f7)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38086&attempt_id=475f60a6-d5a3-4cd6-b288-fccb071f9f95)
 
-Attempted: rivet
+Attempted: libmowgli
 
 Partial log (click to expand)
 ```
-[ 33%] Building CXX object lib/Object/CMakeFiles/LLVMObject.dir/Decompressor.cpp.o
-[ 33%] Building CXX object lib/Object/CMakeFiles/LLVMObject.dir/ELF.cpp.o
-[ 33%] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTOBackend.cpp.o
-[ 33%] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTOModule.cpp.o
-building of '/nix/store/qmjf4495x8fbnsr2qy6laxspgqv3y0mk-rustc-1.24.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/ilbf5jp0avvn0w53j6q7vhkmcvhxgx56-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/n7cb8kyw5hxk5g84jl4zq2173pkhlz23-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/habxhbb76c4kw4l0kabzrpd8raq3136r-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/fryjjcn48d0s8dgf7pbzwk2b1jbz6jpr-rivet-2.6.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/fryjjcn48d0s8dgf7pbzwk2b1jbz6jpr-rivet-2.6.0.drv' failed
+Install: thread.h
+Install: mutex.h
+Install: vio.h
+Install: libmowgli-2.dylib
+Install: mowgli.h
+post-installation fixup
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j49sd1d3riv2pngq1a7q86i0hkiirm4x-libmowgli-2.1.3/lib
+patching script interpreter paths in /nix/store/j49sd1d3riv2pngq1a7q86i0hkiirm4x-libmowgli-2.1.3
+/nix/store/j49sd1d3riv2pngq1a7q86i0hkiirm4x-libmowgli-2.1.3
 ```
