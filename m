@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkSSLCert: 1.51.0 -> 1.64.0
-Date: Fri, 30 Mar 2018 04:03:57 +0000
-Message-ID: <38100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkSSLCert: 1.51.0 -> 1.64.0
+Date: Fri, 30 Mar 2018 04:03:58 +0000
+Message-ID: <38100.patch.3ffae6fc8c53@nixpkgs.nixlore.dev>
+In-Reply-To: <38100@nixpkgs.nixlore.dev>
+References: <38100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38100/commits/3ffae6fc8c53b679e9541c2e668b53a53df67565
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.64.0 with grep in /nix/store/yiphzx29lcf6zx02g4bh1p80pappzw6f-check_ssl_cert-1.64.0
 - directory tree listing: https://gist.github.com/37591ae2c040336904beb8059082afdc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38100
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+index 4989a01c9e39..deac45eadb62 100644
+--- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
++++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "check_ssl_cert-${version}";
+-  version = "1.51.0";
++  version = "1.64.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matteocorti";
+     repo = "check_ssl_cert";
+     rev = "v${version}";
+-    sha256 = "07g4dhwp1plzmlqazapn0s0hysmf3kk0pa2x0wns482xm1v1mr05";
++    sha256 = "0pq297sbz9hzcaccnnsfmra0bac81cki9xfrnb22a1hgfhqjxy5r";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
