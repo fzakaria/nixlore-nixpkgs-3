@@ -1,35 +1,41 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.root_numpy: fix build
-Date: Fri, 30 Mar 2018 18:29:27 +0000
-Message-ID: <38142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.root_numpy: fix build
+Date: Fri, 30 Mar 2018 18:29:28 +0000
+Message-ID: <38142.patch.ebd4d3865197@nixpkgs.nixlore.dev>
+In-Reply-To: <38142@nixpkgs.nixlore.dev>
+References: <38142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38142/commits/ebd4d3865197579b4ad3b05149405ed673358392
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build has failed ever since checks were enabled by default. checkPhase needs to run nosetest.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+checkPhase must use nosetest
 ---
+ pkgs/development/python-modules/root_numpy/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38142
-base-commit: 5fabc510aa809a914021eeed864f8d573fbbffcc
+diff --git a/pkgs/development/python-modules/root_numpy/default.nix b/pkgs/development/python-modules/root_numpy/default.nix
+index 008bafae9d75..105119522287 100644
+--- a/pkgs/development/python-modules/root_numpy/default.nix
++++ b/pkgs/development/python-modules/root_numpy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchPypi, isPy3k, buildPythonPackage, numpy, root }:
++{ lib, fetchPypi, isPy3k, buildPythonPackage, numpy, root, nose }:
+ 
+ buildPythonPackage rec {
+   pname = "root_numpy";
+@@ -11,6 +11,11 @@ buildPythonPackage rec {
+   };
+ 
+   disabled = isPy3k; # blocked by #27649
++  checkInputs = [ nose ];
++  checkPhase = ''
++    python setup.py install_lib -d .
++    nosetests -s -v root_numpy
++  '';
+ 
+   propagatedBuildInputs = [ numpy root ];
+ 
