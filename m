@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gecode: 5.0.0 -> 6.0.0
-Date: Fri, 30 Mar 2018 02:37:43 +0000
-Message-ID: <38096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gecode: 5.0.0 -> 6.0.0
+Date: Fri, 30 Mar 2018 02:37:44 +0000
+Message-ID: <38096.patch.e873bbb6d17f@nixpkgs.nixlore.dev>
+In-Reply-To: <38096@nixpkgs.nixlore.dev>
+References: <38096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38096/commits/e873bbb6d17f106a2f99a8a4d8ccda403d10f5b6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -191,9 +193,25 @@ These checks were done:
 - ran `/nix/store/39yw7af1kjv8nxb43jfmz5l3vm8czl26-gecode-6.0.0/bin/descartes-folium --help` and found version 6.0.0
 - found 6.0.0 with grep in /nix/store/39yw7af1kjv8nxb43jfmz5l3vm8czl26-gecode-6.0.0
 - directory tree listing: https://gist.github.com/e064209ab25e76839d89e65c77630cf7
-
-cc @manveru for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38096
-base-commit: cef9812b934d0d8de64d6e547a3385af9fe9ef9f
+ pkgs/development/libraries/gecode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gecode/default.nix b/pkgs/development/libraries/gecode/default.nix
+index 5d683de404d9..83ec0edfb49f 100644
+--- a/pkgs/development/libraries/gecode/default.nix
++++ b/pkgs/development/libraries/gecode/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gecode-${version}";
+-  version = "5.0.0";
++  version = "6.0.0";
+ 
+   src = fetchurl {
+     url = "http://www.gecode.org/download/${name}.tar.gz";
+-    sha256 = "0yz7m4msp7g2jzsn216q74d9n7rv6qh8abcv0jdc1n7y2nhjzzzl";
++    sha256 = "0dp7bm6k790jx669y4jr0ffi5cdfpwsqm1ykj2c0zh56jsgs6hfs";
+   };
+ 
+   enableParallelBuilding = true;
