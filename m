@@ -1,10 +1,12 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: remove 9
-Date: Fri, 30 Mar 2018 17:26:12 +0000
-Message-ID: <38136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: remove 9
+Date: Fri, 30 Mar 2018 17:26:13 +0000
+Message-ID: <38136.patch.79ccca9962a3@nixpkgs.nixlore.dev>
+In-Reply-To: <38136@nixpkgs.nixlore.dev>
+References: <38136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38136/commits/79ccca9962a3ec3a7f163add76393cf13225ad59
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,57 @@ end of life is March 2018.
 
 we need to retain it only in order to bootstrap the build of Java 10,
 which requires a modular JDK as its bootstrap JDK.
-
-###### Motivation for this change
-
-as discussed in #36703; cc @NeQuissimus @rycee @thoughtpolice @fpletz @edwtjo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38136
-base-commit: c0748e568ef49d7e42fee51a14ef84979733f8d3
+ pkgs/top-level/all-packages.nix | 30 ++++++------------------------
+ 1 file changed, 6 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60e5bc59188b..7c82f6d051e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6378,18 +6378,14 @@ with pkgs;
+         inherit (gnome2) GConf gnome_vfs;
+       };
+ 
+-  openjdk9 =
+-    # if stdenv.isDarwin then
+-    #   callPackage ../development/compilers/openjdk-darwin/9.nix { }
+-    # else
+-      callPackage ../development/compilers/openjdk/9.nix {
+-        bootjdk = openjdk8;
+-        inherit (gnome2) GConf gnome_vfs;
+-      };
+-
+   openjdk10 =
+       callPackage ../development/compilers/openjdk/10.nix {
+-        bootjdk = openjdk9;
++        #10 needs a modular jdk to bootstrap itself
++        #but aside from that, 9 is EOL'd, so don't expose it
++        bootjdk = callPackage ../development/compilers/openjdk/9.nix {
++          bootjdk = openjdk8;
++          inherit (gnome2) GConf gnome_vfs;
++        };
+         inherit (gnome2) GConf gnome_vfs;
+       };
+ 
+@@ -6414,20 +6410,6 @@ with pkgs;
+         (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+           ((openjdk8.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
+ 
+-  jdk9 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk9 else openjdk9 // { outputs = [ "out" ]; };
+-  jre9 = if stdenv.isArm || stdenv.isAarch64 then oraclejre9 else lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}"
+-    (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+-      (openjdk9.jre // { outputs = [ "jre" ]; }));
+-  jre9_headless =
+-    if stdenv.isArm || stdenv.isAarch64 then
+-      oraclejre9
+-    else if stdenv.isDarwin then
+-      jre9
+-    else
+-      lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}-headless"
+-        (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+-          ((openjdk9.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
+-
+   jdk10 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk10 else openjdk10 // { outputs = [ "out" ]; };
+   jre10 = if stdenv.isArm || stdenv.isAarch64 then oraclejre10 else lib.setName "openjre-${lib.getVersion pkgs.openjdk10.jre}"
+     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
