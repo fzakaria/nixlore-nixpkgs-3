@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: 21.0.3 -> 21.1.1
-Date: Sat, 31 Mar 2018 06:52:00 +0000
-Message-ID: <38187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: 21.0.3 -> 21.1.1
+Date: Sat, 31 Mar 2018 06:52:01 +0000
+Message-ID: <38187.patch.ca27a6271386@nixpkgs.nixlore.dev>
+In-Reply-To: <38187@nixpkgs.nixlore.dev>
+References: <38187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38187/commits/ca27a6271386c70462c246161affa1f2ffec7e46
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,27 @@ These checks were done:
 - ran `/nix/store/3dqzcmdm5caax4gqr61k05hmxrs1ca5w-obs-studio-21.1.1/bin/.obs-wrapped --help` got 0 exit code
 - found 21.1.1 with grep in /nix/store/3dqzcmdm5caax4gqr61k05hmxrs1ca5w-obs-studio-21.1.1
 - directory tree listing: https://gist.github.com/08175928e798aeee1fb0326677000c7c
-
-cc @jb55 @MP2E for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38187
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/applications/video/obs-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index a3ed28c3fd0a..f3e2072d6dac 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -29,13 +29,13 @@ let
+   optional = stdenv.lib.optional;
+ in stdenv.mkDerivation rec {
+   name = "obs-studio-${version}";
+-  version = "21.0.3";
++  version = "21.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jp9000";
+     repo = "obs-studio";
+     rev = "${version}";
+-    sha256 = "1mrihhzlsc66w5lr1lcm8c8jg6z0iwmmckr3pk3gk92z4s55969q";
++    sha256 = "11gr4szjypihp0562r23pvkmaln6vjz1z4y4ls34bmc8n9ixrdcv";
+   };
+ 
+   patches = [ ./find-xcb.patch ];
