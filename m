@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icewm: rename strlcat/strlcpy to avoid conflicts, patch to fix w/musl
-Date: Sat, 31 Mar 2018 05:26:02 +0000
-Message-ID: <38176.c377667466@nixpkgs.nixlore.dev>
-In-Reply-To: <38176@nixpkgs.nixlore.dev>
-References: <38176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos testing: significantly reduce deps needed for OCR tests
+Date: Sat, 31 Mar 2018 05:29:14 +0000
+Message-ID: <38181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38176#issuecomment-377667466
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38181
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38176&attempt_id=3c5269d5-d5b4-4dcf-ab97-cee97cc5b2af)
+Instead of imagemagick built with many libraries
+(notably librsvg which these days requires rust)
+use imagemagick_light with support for libtiff added.
 
-Attempted: icewm
+Smaller closure means fewer rebuilds/retests,
+smaller VM sizes, and fewer dependencies
+before being able to leverage OCR features
+in the NixOS tests.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin/icewm-menu-fdo
-shrinking /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin/icewmhint
-shrinking /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin/icewm
-shrinking /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin/icesh
-gzipping man pages under /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin
-patching script interpreter paths in /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2
-/nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2/bin/icewm-set-gnomewm: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/sff28173y1vami6630vwkaklxy0y294g-icewm-1.4.2...
-```
+Mostly, no reason for rust updates to
+cause all tests to be rerun,
+but the other benefits are nice too :)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38181
+base-commit: 372b00dfe9846deca733306c11720553d8d43755
