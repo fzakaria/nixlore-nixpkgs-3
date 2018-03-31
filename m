@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] languagetool: 4.0 -> 4.1
-Date: Sat, 31 Mar 2018 10:58:26 +0000
-Message-ID: <38205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] languagetool: 4.0 -> 4.1
+Date: Sat, 31 Mar 2018 10:58:27 +0000
+Message-ID: <38205.patch.6a71e6515100@nixpkgs.nixlore.dev>
+In-Reply-To: <38205@nixpkgs.nixlore.dev>
+References: <38205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38205/commits/6a71e6515100cd123d1d146f13a46913bd0c1db7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,25 @@ These checks were done:
 - ran `/nix/store/nfv5l06pzfk7xicqzawx5syh6mwg9csk-LanguageTool-4.1/bin/languagetool-commandline --version` and found version 4.1
 - found 4.1 with grep in /nix/store/nfv5l06pzfk7xicqzawx5syh6mwg9csk-LanguageTool-4.1
 - directory tree listing: https://gist.github.com/2125d88e98c5831d6acc52597d8d69e5
-
-cc @edwtjo @jgeerds for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38205
-base-commit: 91c162e66a157fef91fa5610ababf5f425f9c469
+ pkgs/tools/text/languagetool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
+index 2d18edeb44d6..e60ead5bc8f5 100644
+--- a/pkgs/tools/text/languagetool/default.nix
++++ b/pkgs/tools/text/languagetool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "LanguageTool-${version}";
+-  version = "4.0";
++  version = "4.1";
+ 
+   src = fetchzip {
+     url = "https://www.languagetool.org/download/${name}.zip";
+-    sha256 = "0nfqn04fb5kvxvpsc6xbgj03rmqcsn8vy2xj0zazijhvbxaf0zfb";
++    sha256 = "0qc4z5rl9239lqfi2jrggzmjkx4f33n0arlqm5xgfaqgi8wypz0l";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ jre ];
