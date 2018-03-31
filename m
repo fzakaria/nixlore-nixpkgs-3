@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwts: 18.02.00 -> 18.03.00
-Date: Sat, 31 Mar 2018 16:21:36 +0000
-Message-ID: <38238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwts: 18.02.00 -> 18.03.00
+Date: Sat, 31 Mar 2018 16:21:37 +0000
+Message-ID: <38238.patch.d1cab34956f8@nixpkgs.nixlore.dev>
+In-Reply-To: <38238@nixpkgs.nixlore.dev>
+References: <38238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38238/commits/d1cab34956f831fc95f0ccb97ab26f9ac67b27f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,9 +28,25 @@ These checks were done:
 - ran `/nix/store/vvq9vagwr2qzs3xg1ssrkpbiwk6ayq2c-fwts-18.03.00/bin/fwts --help` and found version 18.03.00
 - found 18.03.00 with grep in /nix/store/vvq9vagwr2qzs3xg1ssrkpbiwk6ayq2c-fwts-18.03.00
 - directory tree listing: https://gist.github.com/cf8ebe142dd89bc324517d19193e70f4
-
-cc @tadfisher for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38238
-base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
+ pkgs/os-specific/linux/fwts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+index c4c49515f04b..c02bfb1615c3 100644
+--- a/pkgs/os-specific/linux/fwts/default.nix
++++ b/pkgs/os-specific/linux/fwts/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fwts-${version}";
+-  version = "18.02.00";
++  version = "18.03.00";
+ 
+   src = fetchzip {
+     url = "http://fwts.ubuntu.com/release/fwts-V${version}.tar.gz";
+-    sha256 = "0z8yvicp4qk1xi8xmbrngnc294fjdnb9qn5d9lnyls4i6mmvpr2d";
++    sha256 = "1f2gdnaygsj0spd6a559bzf3wii7l59k3sk49rjbbdb9g77nkhg2";
+     stripRoot = false;
+   };
+ 
