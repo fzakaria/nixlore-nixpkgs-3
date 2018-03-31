@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.enlightenment: 0.22.2 -> 0.22.3
-Date: Sat, 31 Mar 2018 18:01:51 +0000
-Message-ID: <38246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.enlightenment: 0.22.2 -> 0.22.3
+Date: Sat, 31 Mar 2018 18:01:52 +0000
+Message-ID: <38246.patch.e1e179a3c56b@nixpkgs.nixlore.dev>
+In-Reply-To: <38246@nixpkgs.nixlore.dev>
+References: <38246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38246/commits/e1e179a3c56b0fe1757189c6e218a23ef5fb2106
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,9 +37,25 @@ These checks were done:
 - ran `/nix/store/l1vjy2m5lw7190vm1rz9mrx2j85x8wd7-enlightenment-0.22.3/bin/enlightenment_remote help` got 0 exit code
 - found 0.22.3 with grep in /nix/store/l1vjy2m5lw7190vm1rz9mrx2j85x8wd7-enlightenment-0.22.3
 - directory tree listing: https://gist.github.com/1fc2dd61f015d76a18d79380a213e98b
-
-cc @matejc @ftrvxmtrx @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38246
-base-commit: 0526d015b68db413e8b422c04ed51814bb90e424
+ pkgs/desktops/enlightenment/enlightenment.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
+index 5dc9e9a72623..9b782b94f7ff 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.nix
++++ b/pkgs/desktops/enlightenment/enlightenment.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "enlightenment-${version}";
+-  version = "0.22.2";
++  version = "0.22.3";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/enlightenment/${name}.tar.xz";
+-    sha256 = "0b33w75s4w7xmz9cv8dyp8vy2gcffnrvjys20fhcpw26abw1wn2d";
++    sha256 = "16zydv7z94aw3rywmb9gr8ya85k7b75h22wng95lfx1x0y1yb0ad";
+   };
+ 
+   nativeBuildInputs = [
