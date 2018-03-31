@@ -1,33 +1,48 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaarli-material: 0.9.1 -> 0.9.5
-Date: Sat, 31 Mar 2018 12:16:04 +0000
-Message-ID: <38213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli-material: 0.9.1 -> 0.9.5
+Date: Sat, 31 Mar 2018 12:16:05 +0000
+Message-ID: <38213.patch.115872829413@nixpkgs.nixlore.dev>
+In-Reply-To: <38213@nixpkgs.nixlore.dev>
+References: <38213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38213/commits/11587282941305317b5d36fdfce6faaa3dd0a612
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated the shaarli material theme to its latest release.
-Fixed the asset link replacement: The hash at the end makes the template engine resolve a relative path (`src="/images/logo.png"` instead of `src="/nix/store/d9pi3la5slpkjbd46b51qkmcwl4kl6l9-shaarli-material-0.9.5/images/logo.png"`). That did not work with the version hash at the end so I removed it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/shaarli/material-theme.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38213
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+diff --git a/pkgs/servers/web-apps/shaarli/material-theme.nix b/pkgs/servers/web-apps/shaarli/material-theme.nix
+index 9831d7dabce1..939976b0a269 100644
+--- a/pkgs/servers/web-apps/shaarli/material-theme.nix
++++ b/pkgs/servers/web-apps/shaarli/material-theme.nix
+@@ -2,21 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "shaarli-material-${version}";
+-  version = "0.9.1";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "kalvn";
+     repo = "Shaarli-Material";
+     rev = "v${version}";
+-    sha256 = "0x8d9425n3jrwzsyxclbxfspvi91v1klq8r3m6wcj81kys7vmzgh";
++    sha256 = "1bxw74ksvfv46995iwc7jhvl78hd84lcq3h9iyxvs8gpkhkapv55";
+   };
+ 
+   patchPhase = ''
+     for f in material/*.html
+     do
+       substituteInPlace $f \
+-        --replace '.min.css"' '.min.css#"' \
+-        --replace '.min.js"'  '.min.js#"' \
++        --replace '.min.css?v={$version_hash}"' '.min.css#"' \
++        --replace '.min.js?v={$version_hash}"'  '.min.js#"' \
+         --replace '.png"'     '.png#"'
+     done
+   '';
