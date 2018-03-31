@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendht: 1.6.0 -> 1.6.1
-Date: Sat, 31 Mar 2018 08:08:19 +0000
-Message-ID: <38192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendht: 1.6.0 -> 1.6.1
+Date: Sat, 31 Mar 2018 08:08:20 +0000
+Message-ID: <38192.patch.2c0a5635d316@nixpkgs.nixlore.dev>
+In-Reply-To: <38192@nixpkgs.nixlore.dev>
+References: <38192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38192/commits/2c0a5635d316a4299fe6f6f7b113779ff41db3c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,27 @@ These checks were done:
 - ran `/nix/store/8ma5flfjdkb4gs01vyc35mfmi2rzmm12-opendht-1.6.1/bin/dhtscanner --help` got 0 exit code
 - found 1.6.1 with grep in /nix/store/8ma5flfjdkb4gs01vyc35mfmi2rzmm12-opendht-1.6.1
 - directory tree listing: https://gist.github.com/2fabb2b68bb3484aee392ab952c5a428
-
-cc @Radvendii @olynch for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38192
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/development/libraries/opendht/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+index 46a8ebffbb8c..68486fca54d6 100644
+--- a/pkgs/development/libraries/opendht/default.nix
++++ b/pkgs/development/libraries/opendht/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opendht-${version}";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "savoirfairelinux";
+     repo = "opendht";
+     rev = "${version}";
+-    sha256 = "0ybv41nbh86ricxfv478z4izbxvnvk86csr29c6qf4dinmrysf96";
++    sha256 = "13sxcg2sdhnzdkrjqmhg16p4001w3rd048p71k74pbmi8qpd0bw2";
+   };
+ 
+   buildInputs = [
