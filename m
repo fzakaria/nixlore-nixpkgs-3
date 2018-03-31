@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] automake: 1.16 -> 1.16.1
-Date: Sat, 31 Mar 2018 19:17:04 +0000
-Message-ID: <38251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] automake: 1.16 -> 1.16.1
+Date: Sat, 31 Mar 2018 19:17:05 +0000
+Message-ID: <38251.patch.73b1c9cfb5d5@nixpkgs.nixlore.dev>
+In-Reply-To: <38251@nixpkgs.nixlore.dev>
+References: <38251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38251/commits/73b1c9cfb5d5eec99b8ededec42edbaad6ddf5f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,7 +32,25 @@ These checks were done:
 - found 1.16.1 with grep in /nix/store/jiqmw5sf5crwh8gc6fnc0g40xb7fpmhz-automake-1.16.1
 - found 1.16.1 in filename of file in /nix/store/jiqmw5sf5crwh8gc6fnc0g40xb7fpmhz-automake-1.16.1
 - directory tree listing: https://gist.github.com/7557568756588aab7da2228ba50c2261
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38251
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/tools/misc/automake/automake-1.16.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/automake/automake-1.16.x.nix b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+index 43efcf462800..affc400a9ed0 100644
+--- a/pkgs/development/tools/misc/automake/automake-1.16.x.nix
++++ b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl, autoconf, makeWrapper, doCheck ? false }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "automake-1.16";
++  name = "automake-1.16.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/automake/${name}.tar.xz";
+-    sha256 = "12jvcmkcmd5p14b41w9f7ixd3sca97pymd6lqbkwnl8qn6bjv3zr";
++    sha256 = "08g979ficj18i1w6w5219bgmns7czr03iadf20mk3lrzl8wbn1ax";
+   };
+ 
+   nativeBuildInputs = [ autoconf perl ];
