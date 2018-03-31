@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: 18.02.00 -> 18.03.00
-Date: Sat, 31 Mar 2018 17:19:17 +0000
-Message-ID: <38238.c377708876@nixpkgs.nixlore.dev>
-In-Reply-To: <38238@nixpkgs.nixlore.dev>
-References: <38238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightstep-tracer-cpp: mark as broken
+Date: Sat, 31 Mar 2018 17:23:26 +0000
+Message-ID: <38242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38238#issuecomment-377708876
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38242
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38238&attempt_id=1b1de00c-cac0-4565-b840-1e9c4d8c4a90)
+needs an update + https://github.com/opentracing/opentracing-cpp
 
-Attempted: fwts
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/bin/fwts
-shrinking /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/lib/fwts/libfwtsacpica.so.1.0.0
-shrinking /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/lib/fwts/libfwts.so.1.0.0
-shrinking /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/lib/fwts/libfwtsiasl.so.1.0.0
-gzipping man pages under /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/lib  /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00/bin
-patching script interpreter paths in /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00
-checking for references to /build in /nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00...
-/nix/store/nj8ibkgdd5clvzb828997gbm37khn516-fwts-18.03.00
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38242
+base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
