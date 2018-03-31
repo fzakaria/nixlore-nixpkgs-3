@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.1 -> 4.1.2
-Date: Sat, 31 Mar 2018 04:49:50 +0000
-Message-ID: <38169.c377665991@nixpkgs.nixlore.dev>
-In-Reply-To: <38169@nixpkgs.nixlore.dev>
-References: <38169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libglvnd: patch from upstream for libdl
+Date: Sat, 31 Mar 2018 04:49:51 +0000
+Message-ID: <38170.c377665993@nixpkgs.nixlore.dev>
+In-Reply-To: <38170@nixpkgs.nixlore.dev>
+References: <38170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38169#issuecomment-377665991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38170#issuecomment-377665993
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38169&attempt_id=ea9f9e63-b1ac-4278-bf7e-d8bde6e6d156)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38170&attempt_id=d311c5dc-582f-42e3-82da-6336a2684872)
 
-Attempted: pdns-recursor
+Attempted: libglvnd
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2
-shrinking /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/bin/rec_control
-shrinking /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/sbin/pdns_recursor
-gzipping man pages under /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/bin  /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/sbin
-patching script interpreter paths in /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2
-checking for references to /build in /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2...
-moving /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/sbin/* to /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/bin
-/nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0/lib
+patching script interpreter paths in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0
+checking for references to /build in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev/lib
+patching script interpreter paths in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev
+checking for references to /build in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev...
+/nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0
 ```
