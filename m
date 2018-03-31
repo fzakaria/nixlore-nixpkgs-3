@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocaml_expat: 1.0.0 -> 1.1.0
-Date: Sat, 31 Mar 2018 05:06:44 +0000
-Message-ID: <38175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocaml_expat: 1.0.0 -> 1.1.0
+Date: Sat, 31 Mar 2018 05:06:45 +0000
+Message-ID: <38175.patch.a1632f94f04f@nixpkgs.nixlore.dev>
+In-Reply-To: <38175@nixpkgs.nixlore.dev>
+References: <38175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38175/commits/a1632f94f04fae687bd6dea2b9a83c3e033cdb4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.0 with grep in /nix/store/h5vpz6lcpakpprcah598pq14m0bj0rkk-ocaml4.05.0-expat-1.1.0
 - directory tree listing: https://gist.github.com/3f0b6925ca3a2bb122939a3f22a13b5c
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38175
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/development/ocaml-modules/expat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/expat/default.nix b/pkgs/development/ocaml-modules/expat/default.nix
+index 575ca45624f3..6058c87e7bd5 100644
+--- a/pkgs/development/ocaml-modules/expat/default.nix
++++ b/pkgs/development/ocaml-modules/expat/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+ 	name = "ocaml${ocaml.version}-expat-${version}";
+-	version = "1.0.0";
++	version = "1.1.0";
+ 
+ 	src = fetchFromGitHub {
+ 		owner = "whitequark";
+ 		repo = "ocaml-expat";
+ 		rev = "v${version}";
+-		sha256 = "0rb47v08ra2hhh73p3d8sl4sizqwiwc37gnkl22b23sbwbjrpbz0";
++		sha256 = "07wm9663z744ya6z2lhiz5hbmc76kkipg04j9vw9dqpd1y1f2x3q";
+ 	};
+ 
+ 	prePatch = ''
