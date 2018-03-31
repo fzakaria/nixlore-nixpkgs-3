@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] igv: 2.4.9 -> 2.4.10
-Date: Sat, 31 Mar 2018 16:02:08 +0000
-Message-ID: <38237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] igv: 2.4.9 -> 2.4.10
+Date: Sat, 31 Mar 2018 16:02:09 +0000
+Message-ID: <38237.patch.34257096e638@nixpkgs.nixlore.dev>
+In-Reply-To: <38237@nixpkgs.nixlore.dev>
+References: <38237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38237/commits/34257096e638e95b4f31cc9e4785a07f450919bd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.4.10 with grep in /nix/store/171fy8d969ynn0m74xi7dxvrbv9di37z-igv-2.4.10
 - directory tree listing: https://gist.github.com/9164cca651385e7845f2ac52628d5ad7
-
-cc @mimadrid for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38237
-base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
+ pkgs/applications/science/biology/igv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
+index 853203e7dbb1..bf963958406d 100644
+--- a/pkgs/applications/science/biology/igv/default.nix
++++ b/pkgs/applications/science/biology/igv/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "igv-${version}";
+-  version = "2.4.9";
++  version = "2.4.10";
+ 
+   src = fetchurl {
+     url = "http://data.broadinstitute.org/igv/projects/downloads/2.4/IGV_${version}.zip";
+-    sha256 = "0acyq7602g2pz6mc9ip1297c68kgl9pq9yzk3k2lli9l5qvxi3g1";
++    sha256 = "1wyv3ny06m6ipb83hi3pzcc50v49zms69c5714iixh0nqpd826f2";
+   };
+ 
+   buildInputs = [ unzip jre ];
