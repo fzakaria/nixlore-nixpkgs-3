@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osinfo-db: 20180311 -> 20180325
-Date: Sat, 31 Mar 2018 04:51:42 +0000
-Message-ID: <38173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osinfo-db: 20180311 -> 20180325
+Date: Sat, 31 Mar 2018 04:51:43 +0000
+Message-ID: <38173.patch.022b5bf693e6@nixpkgs.nixlore.dev>
+In-Reply-To: <38173@nixpkgs.nixlore.dev>
+References: <38173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38173/commits/022b5bf693e6097b140bccf307450ff7d963c8bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 20180325 with grep in /nix/store/sdr910akq1gsdl16247miad3846naixs-osinfo-db-20180325
 - directory tree listing: https://gist.github.com/9b051f2ceaf735649e31d21d5881f6bd
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38173
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index bbcc55f9bc55..93676b790890 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, osinfo-db-tools, intltool, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "osinfo-db-20180311";
++  name = "osinfo-db-20180325";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${name}.tar.xz";
+-    sha256 = "0pzm9vsr2f5943nlp2ljm19czcys5pvq6hjxh0ja2vx74pwhylb6";
++    sha256 = "0lma4szxwg5vzb23p3hplllz9yi77x57dzijsz6n4qa399wzv8rs";
+   };
+ 
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
