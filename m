@@ -1,78 +1,79 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/99] pythonPackages.cmdline: Move to own file
-Date: Sat, 31 Mar 2018 11:17:31 +0000
-Message-ID: <38207.patch.0af60739da36@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/99] pythonPackages.cogapp: Move to own file
+Date: Sat, 31 Mar 2018 11:17:32 +0000
+Message-ID: <38207.patch.aab3406b411a@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/0af60739da36331bd43f9775c2a61a42a76ce1f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/aab3406b411ae73fc09e313b70c0768e13a2c040
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cmdline/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-----------------
- 2 files changed, 22 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/cmdline/default.nix
+ .../python-modules/cogapp/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +------------------
+ 2 files changed, 22 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cogapp/default.nix
 
-diff --git a/pkgs/development/python-modules/cmdline/default.nix b/pkgs/development/python-modules/cmdline/default.nix
+diff --git a/pkgs/development/python-modules/cogapp/default.nix b/pkgs/development/python-modules/cogapp/default.nix
 new file mode 100644
-index 000000000000..4c53126cf5c2
+index 000000000000..5f70437ec4fb
 --- /dev/null
-+++ b/pkgs/development/python-modules/cmdline/default.nix
++++ b/pkgs/development/python-modules/cogapp/default.nix
 @@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pyyaml }:
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "cmdline";
-+  version = "0.1.6";
++  pname = "cogapp";
++  version = "2.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0sjkcfp4w3rxy2lm2n60dbfkc33kdb3f6254hrrvn4ci3rqv8b5y";
++    sha256 = "0gzmzbsk54r1qa6wd0yg4zzdxvn2f19ciprr2acldxaknzrpllnn";
 +  };
 +
-+  # No tests, https://github.com/rca/cmdline/issues/1
++  # there are no tests
 +  doCheck = false;
-+  propagatedBuildInputs = [ pyyaml ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilities for consistent command line tools";
-+    homepage = https://github.com/rca/cmdline;
-+    license = licenses.asl20;
++    description = "A code generator for executing Python snippets in source files";
++    homepage = http://nedbatchelder.com/code/cog;
++    license = licenses.mit;
++    maintainers = with maintainers; [ lovek323 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6006b02446d..0e44d01d458b 100644
+index 0e44d01d458b..a5f827360e9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1576,25 +1576,7 @@ in {
- 
-   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
- 
--  cmdline = buildPythonPackage rec {
--    pname = "cmdline";
--    version = "0.1.6";
--    name = "${pname}-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/${pname}/${name}.tar.gz";
--      sha256 = "be2cb4711e9111bb7386a408e3c66a730c36dd6ac05851a9f03d0f4eae63536a";
--    };
--
--    # No tests, https://github.com/rca/cmdline/issues/1
--    doCheck = false;
--    propagatedBuildInputs = with self; [ pyyaml ];
--    meta = {
--      description = "Utilities for consistent command line tools";
--      homepage = https://github.com/rca/cmdline;
--      license = licenses.asl20;
--    };
--  };
-+  cmdline = callPackage ../development/python-modules/cmdline { };
+@@ -1580,26 +1580,7 @@ in {
  
    codecov = callPackage ../development/python-modules/codecov {};
+ 
+-  cogapp = buildPythonPackage rec {
+-    version = "2.3";
+-    name    = "cogapp-${version}";
+-
+-    src = pkgs.fetchurl {
+-      url    = "mirror://pypi/c/cogapp/${name}.tar.gz";
+-      sha256 = "0gzmzbsk54r1qa6wd0yg4zzdxvn2f19ciprr2acldxaknzrpllnn";
+-    };
+-
+-    # there are no tests
+-    doCheck = false;
+-
+-    meta = {
+-      description = "A code generator for executing Python snippets in source files";
+-      homepage    = http://nedbatchelder.com/code/cog;
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ lovek323 ];
+-      platforms   = platforms.unix;
+-    };
+-  };
++  cogapp = callPackage ../development/python-modules/cogapp {};
+ 
+   colorama = callPackage ../development/python-modules/colorama { };
  
