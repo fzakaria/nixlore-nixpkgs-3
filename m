@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epoxy: explicitly search libGL path as fallback
-Date: Sat, 31 Mar 2018 04:19:24 +0000
-Message-ID: <38168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epoxy: explicitly search libGL path as fallback
+Date: Sat, 31 Mar 2018 04:19:25 +0000
+Message-ID: <38168.patch.503f8efbcd27@nixpkgs.nixlore.dev>
+In-Reply-To: <38168@nixpkgs.nixlore.dev>
+References: <38168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38168/commits/503f8efbcd2734eedaf3d0913dc4d1e5f7e89052
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,29 +52,68 @@ the libraries otherwise.
 ---------
 
 This fixes use of libepoxy w/musl on NixOS!
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/epoxy/default.nix  |  7 ++--
+ .../libraries/epoxy/libgl-path.patch          | 35 +++++++++++++++++++
+ 2 files changed, 38 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/epoxy/libgl-path.patch
 
-I've tested this with a variety of NixOS tests on my dev branch,
-confirming it fixes things w/musl and doesn't regress w/glibc.
-
-FWIW the "slim" NixOS test actually is a good candidate for this,
-as well as many qemu tests, by way of glamor--even though it
-eventually fails to initialize in the successful case,
-if it can't find libEGL.so.1 at all it errors out and test fails.
-
-I've checked the "slim" test works as of this revision.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38168
-base-commit: 00ffbc4b8c97072a414ce47ad7c66d5d7d9cc3c5
+diff --git a/pkgs/development/libraries/epoxy/default.nix b/pkgs/development/libraries/epoxy/default.nix
+index 81966f14a568..e0f8e9ff8c76 100644
+--- a/pkgs/development/libraries/epoxy/default.nix
++++ b/pkgs/development/libraries/epoxy/default.nix
+@@ -25,10 +25,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace src/dispatch_common.h --replace "PLATFORM_HAS_GLX 0" "PLATFORM_HAS_GLX 1"
+   '';
+ 
+-  # add libGL to rpath because libepoxy dlopen()s libEGL
+-  postFixup = optionalString stdenv.isLinux ''
+-    patchelf --set-rpath "${stdenv.lib.makeLibraryPath [ libGL ]}:$(patchelf --print-rpath $out/lib/libepoxy.so.0.0.0)" $out/lib/libepoxy.so.0.0.0
+-  '';
++  patches = [ ./libgl-path.patch ];
++
++  NIX_CFLAGS_COMPILE = ''-DLIBGL_PATH="${getLib libGL}/lib"'';
+ 
+   meta = {
+     description = "A library for handling OpenGL function pointer management";
+diff --git a/pkgs/development/libraries/epoxy/libgl-path.patch b/pkgs/development/libraries/epoxy/libgl-path.patch
+new file mode 100644
+index 000000000000..6f50b9d262b5
+--- /dev/null
++++ b/pkgs/development/libraries/epoxy/libgl-path.patch
+@@ -0,0 +1,35 @@
++From 4046e0ac8ed93354c01de5f3b5cae790cce70404 Mon Sep 17 00:00:00 2001
++From: Will Dietz <w@wdtz.org>
++Date: Thu, 29 Mar 2018 07:21:02 -0500
++Subject: [PATCH] Explicitly search LIBGL_PATH as fallback, if defined.
++
++---
++ src/dispatch_common.c | 12 ++++++++++++
++ 1 file changed, 12 insertions(+)
++
++diff --git a/src/dispatch_common.c b/src/dispatch_common.c
++index bc2fb94..776237b 100644
++--- a/src/dispatch_common.c
+++++ b/src/dispatch_common.c
++@@ -306,6 +306,18 @@ get_dlopen_handle(void **handle, const char *lib_name, bool exit_on_fail)
++     pthread_mutex_lock(&api.mutex);
++     if (!*handle) {
++         *handle = dlopen(lib_name, RTLD_LAZY | RTLD_LOCAL);
+++#ifdef LIBGL_PATH
+++        if (!*handle) {
+++          char pathbuf[sizeof(LIBGL_PATH) + 1 + 1024 + 1];
+++          int l = snprintf(pathbuf, sizeof(pathbuf), "%s/%s", LIBGL_PATH, lib_name);
+++          if (l < 0 || l >= sizeof(pathbuf)) {
+++            // This really shouldn't happen
+++            fprintf(stderr, "Error prefixing library pathname\n");
+++            exit(1);
+++          }
+++          *handle = dlopen(pathbuf, RTLD_LAZY | RTLD_LOCAL);
+++        }
+++#endif
++         if (!*handle) {
++             if (exit_on_fail) {
++                 fprintf(stderr, "Couldn't open %s: %s\n", lib_name, dlerror());
++-- 
++2.16.3
++
