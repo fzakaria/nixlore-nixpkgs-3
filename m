@@ -1,87 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/99] pythonPackages.coilmq: Move to own file
-Date: Sat, 31 Mar 2018 11:17:33 +0000
-Message-ID: <38207.patch.73892189de33@nixpkgs.nixlore.dev>
-In-Reply-To: <38207@nixpkgs.nixlore.dev>
-References: <38207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-ppx_deriving_json: init at 3.1.0
+Date: Sat, 31 Mar 2018 11:17:34 +0000
+Message-ID: <38203.c377685730@nixpkgs.nixlore.dev>
+In-Reply-To: <38203@nixpkgs.nixlore.dev>
+References: <38203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/73892189de335fb28302fc26547430dbbabc2b2b
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38203#issuecomment-377685730
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coilmq/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +------------------
- 2 files changed, 26 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/coilmq/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38203&attempt_id=8d9d9917-9990-4061-a222-aa13a26ad015)
 
-diff --git a/pkgs/development/python-modules/coilmq/default.nix b/pkgs/development/python-modules/coilmq/default.nix
-new file mode 100644
-index 000000000000..ea008e46631d
---- /dev/null
-+++ b/pkgs/development/python-modules/coilmq/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, stompclient, pythondaemon, redis, pid, pytest, six, click, coverage
-+, sqlalchemy }:
-+
-+buildPythonPackage rec {
-+  pname = "CoilMQ";
-+  version = "1.0.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0wwa6fsqw1mxsryvgp0yrdjil8axyj0kslzi7lr45cnhgp5ab375";
-+  };
-+
-+  propagatedBuildInputs = [ stompclient pythondaemon redis pid ];
-+  buildInputs = [ pytest six click coverage sqlalchemy ];
-+
-+  # The teste data is not included in the distribution
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Simple, lightweight, and easily extensible STOMP message broker";
-+    homepage = http://code.google.com/p/coilmq/;
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5f827360e9f..27813b82ef7a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1596,30 +1596,7 @@ in {
-     };
-   });
- 
--
--  coilmq = buildPythonPackage (rec {
--    name = "CoilMQ-${version}";
--    version = "1.0.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/C/CoilMQ/${name}.tar.gz";
--      sha256 = "0wwa6fsqw1mxsryvgp0yrdjil8axyj0kslzi7lr45cnhgp5ab375";
--    };
--
--    propagatedBuildInputs = with self; [ stompclient pythondaemon redis pid];
--
--    buildInputs = with self; [ pytest six click coverage sqlalchemy ];
--
--    # The teste data is not included in the distribution
--    doCheck = false;
--
--    meta = {
--      description = "Simple, lightweight, and easily extensible STOMP message broker";
--      homepage = http://code.google.com/p/coilmq/;
--      license = licenses.asl20;
--    };
--  });
--
-+  coilmq = callPackage ../development/python-modules/coilmq { };
- 
-   colander = callPackage ../development/python-modules/colander { };
- 
+Attempted: ocaml-ng.ocamlPackages_4_02.js_of_ocaml-ppx_deriving_json, ocaml-ng.ocamlPackages_4_03.js_of_ocaml-ppx_deriving_json, ocaml-ng.ocamlPackages_4_04.js_of_ocaml-ppx_deriving_json, ocaml-ng.ocamlPackages_4_05.js_of_ocaml-ppx_deriving_json, ocaml-ng.ocamlPackages_4_06.js_of_ocaml-ppx_deriving_json
+
+Partial log (click to expand)
+```
+shrinking /nix/store/m7avm58pp3f4hivb75capfwnqa8924jh-js_of_ocaml-ppx_deriving_json-3.1.0/lib/ocaml/4.03.0/site-lib/js_of_ocaml-ppx_deriving_json/ppx_deriving_json.cmxs
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m7avm58pp3f4hivb75capfwnqa8924jh-js_of_ocaml-ppx_deriving_json-3.1.0/lib
+patching script interpreter paths in /nix/store/m7avm58pp3f4hivb75capfwnqa8924jh-js_of_ocaml-ppx_deriving_json-3.1.0
+checking for references to /build in /nix/store/m7avm58pp3f4hivb75capfwnqa8924jh-js_of_ocaml-ppx_deriving_json-3.1.0...
+/nix/store/ndk3j8d08x05afvxcpxr4j6bmv9jjd8i-js_of_ocaml-ppx_deriving_json-3.1.0
+/nix/store/m7avm58pp3f4hivb75capfwnqa8924jh-js_of_ocaml-ppx_deriving_json-3.1.0
+/nix/store/bjfww4s1xqb3rgb2mzzg943jbr3wqrzy-js_of_ocaml-ppx_deriving_json-3.1.0
+/nix/store/vqn2dagbnp42v7nkl5gq7ki5h47nah8d-js_of_ocaml-ppx_deriving_json-3.1.0
+/nix/store/wc4085x6snx8dgfcwnbjgf98zz6w4kiq-js_of_ocaml-ppx_deriving_json-3.1.0
+```
