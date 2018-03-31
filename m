@@ -1,95 +1,95 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/99] pythonPackages.bugwarrior: Move to own file
-Date: Sat, 31 Mar 2018 11:17:16 +0000
-Message-ID: <38207.patch.dd5ac96d65de@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/99] pythonPackages.bugzilla: Move to own file
+Date: Sat, 31 Mar 2018 11:17:17 +0000
+Message-ID: <38207.patch.36f8059901f5@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/dd5ac96d65de075c2907f3b196f3d53085b6b373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/36f8059901f508c7eaceb73012ef4b7a6500ee1f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bugwarrior/default.nix     | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +---------------
- 2 files changed, 32 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/bugwarrior/default.nix
+ .../python-modules/bugzilla/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +----------------
+ 2 files changed, 31 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bugzilla/default.nix
 
-diff --git a/pkgs/development/python-modules/bugwarrior/default.nix b/pkgs/development/python-modules/bugwarrior/default.nix
+diff --git a/pkgs/development/python-modules/bugzilla/default.nix b/pkgs/development/python-modules/bugzilla/default.nix
 new file mode 100644
-index 000000000000..ada8397f9754
+index 000000000000..b57fdd5625be
 --- /dev/null
-+++ b/pkgs/development/python-modules/bugwarrior/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/bugzilla/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, mock, unittest2, nose
-+, twiggy, requests, offtrac, bugzilla, taskw, dateutil, pytz, keyring, six
-+, jinja2, pycurl, dogpile_cache, lockfile, click, pyxdg, future15 }:
++, pep8, coverage, logilab_common, requests }:
 +
 +buildPythonPackage rec {
-+  pname = "bugwarrior";
-+  version = "1.5.1";
++  pname = "bugzilla";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0kxknjbw5kchd88i577vlzibg8j60r7zzdhbnragj9wg5s3w60xb";
++    sha256 = "0ikx21nm7cch4lz9agv5h1hx6zvg2alkpfdrl01khqgilhsicdhi";
 +  };
 +
-+  buildInputs = [ mock unittest2 nose /* jira megaplan */ ];
-+  propagatedBuildInputs = [
-+    twiggy requests offtrac bugzilla taskw dateutil pytz keyring six
-+    jinja2 pycurl dogpile_cache lockfile click pyxdg future15
-+  ];
++  patches = [ ./checkPhase-fix-cookie-compare.patch ];
 +
-+  # for the moment jira>=0.22 and megaplan>=1.4 are missing for running the test suite.
-+  doCheck = false;
++  buildInputs = [ pep8 coverage logilab_common ];
++  propagatedBuildInputs = [ requests ];
++
++  preCheck = ''
++    mkdir -p check-phase
++    export HOME=$(pwd)/check-phase
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage =  https://github.com/ralphbean/bugwarrior;
-+    description = "Sync github, bitbucket, bugzilla, and trac issues with taskwarrior";
-+    license = licenses.gpl3Plus;
++    homepage = https://fedorahosted.org/python-bugzilla/;
++    description = "Bugzilla XMLRPC access module";
++    license = licenses.gpl2;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ pierron ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a83ea5228148..da932a6757cf 100644
+index da932a6757cf..40bfc4242a7e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1394,32 +1394,7 @@ in {
+@@ -1414,33 +1414,7 @@ in {
+   #   };
+   # });
  
-   branca = callPackage ../development/python-modules/branca { };
- 
--  bugwarrior = buildPythonPackage rec {
--    name = "bugwarrior-${version}";
--    version = "1.5.1";
+-  bugzilla = buildPythonPackage rec {
+-    name = "bugzilla-${version}";
+-    version = "1.1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bugwarrior/${name}.tar.gz";
--      sha256 = "0kxknjbw5kchd88i577vlzibg8j60r7zzdhbnragj9wg5s3w60xb";
+-      url = "mirror://pypi/p/python-bugzilla/python-${name}.tar.gz";
+-      sha256 = "11361635a4f1613803a0b9b93ba9126f7fd36180653f953e2590b1536d107d46";
 -    };
 -
--    buildInputs = with self; [ mock unittest2 nose /* jira megaplan */ ];
--    propagatedBuildInputs = with self; [
--      twiggy requests offtrac bugzilla taskw dateutil pytz keyring six
--      jinja2 pycurl dogpile_cache lockfile click pyxdg future15
--    ];
+-    patches = [ ../development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch ];
 -
--    # for the moment jira>=0.22 and megaplan>=1.4 are missing for running the test suite.
--    doCheck = false;
+-    buildInputs = with self; [ pep8 coverage logilab_common ];
+-    propagatedBuildInputs = [ self.requests ];
+-
+-    preCheck = ''
+-      mkdir -p check-phase
+-      export HOME=$(pwd)/check-phase
+-    '';
 -
 -    meta = {
--      homepage =  https://github.com/ralphbean/bugwarrior;
--      description = "Sync github, bitbucket, bugzilla, and trac issues with taskwarrior";
--      license = licenses.gpl3Plus;
+-      homepage = https://fedorahosted.org/python-bugzilla/;
+-      description = "Bugzilla XMLRPC access module";
+-      license = licenses.gpl2;
 -      platforms = platforms.all;
 -      maintainers = with maintainers; [ pierron ];
 -    };
 -  };
-+  bugwarrior = callPackage ../development/python-modules/bugwarrior { };
++  bugzilla = callPackage ../development/python-modules/bugzilla { };
  
-   # bugz = buildPythonPackage (rec {
-   #   name = "bugz-0.9.3";
+   check-manifest = buildPythonPackage rec {
+     name = "check-manifest";
