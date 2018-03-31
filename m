@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alembic: 1.7.6 -> 1.7.7
-Date: Sat, 31 Mar 2018 23:49:05 +0000
-Message-ID: <38269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alembic: 1.7.6 -> 1.7.7
+Date: Sat, 31 Mar 2018 23:49:06 +0000
+Message-ID: <38269.patch.fd34ea4f370c@nixpkgs.nixlore.dev>
+In-Reply-To: <38269@nixpkgs.nixlore.dev>
+References: <38269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38269/commits/fd34ea4f370c24778a2154e3396d04908f0ab62b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,27 @@ These checks were done:
 - ran `/nix/store/739vhfkmanak88f4g6yzqkrsid2mi59r-alembic-1.7.7-bin/bin/abcconvert --help` got 0 exit code
 - found 1.7.7 with grep in /nix/store/739vhfkmanak88f4g6yzqkrsid2mi59r-alembic-1.7.7-bin
 - directory tree listing: https://gist.github.com/ef5ac862933e11b24f7c82cf0d0c4b16
-
-cc @guibou for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38269
-base-commit: a4dc9ef13e32c724668ae579b8d72d104ef372c3
+ pkgs/development/libraries/alembic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
+index 3d90eb36f3d4..2276264e03f1 100644
+--- a/pkgs/development/libraries/alembic/default.nix
++++ b/pkgs/development/libraries/alembic/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec
+ {
+   name = "alembic-${version}";
+-  version = "1.7.6";
++  version = "1.7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "alembic";
+     repo = "alembic";
+     rev = "${version}";
+-    sha256 = "0vz7pda7n50d490vv9i044xpi8rhrvs6qxcapwd49wzwrvkg67dk";
++    sha256 = "16cgzn8cz3qbfpfh53bhn4ibwp5ddam3vxgz8zaglbj7z1a3pxfv";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "lib" ];
