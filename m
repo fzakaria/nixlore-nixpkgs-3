@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.0.0 -> 3.1.0
-Date: Sat, 31 Mar 2018 10:19:29 +0000
-Message-ID: <37656.merged.1522491569@nixpkgs.nixlore.dev>
-In-Reply-To: <37656@nixpkgs.nixlore.dev>
-References: <37656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
+Date: Sat, 31 Mar 2018 10:23:49 +0000
+Message-ID: <38028.c377682877@nixpkgs.nixlore.dev>
+In-Reply-To: <38028@nixpkgs.nixlore.dev>
+References: <38028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37656
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377682877
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cb865e100569a0a7003f96e99aa6deabee9e20a.
+@Ma27 The issue happens when some dependency also depends on `poppler-qt5`. It would not get overridden and the two `poppler-qt` packages would clash. I do not think it is much of a problem, though, using a global overlay will work in most cases.
