@@ -1,67 +1,72 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/99] pythonPackages.application: Move to own file
-Date: Sat, 31 Mar 2018 11:16:47 +0000
-Message-ID: <38207.patch.27083bd64991@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/99] pythonPackages.asyncio: Move to own file
+Date: Sat, 31 Mar 2018 11:16:48 +0000
+Message-ID: <38207.patch.c0a4422eb3bc@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/27083bd64991e912b4b6d8307ee3fc11d1d78072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/c0a4422eb3bc80069b2347c1605686d4c0a01172
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/application/default.nix        | 15 +++++++++++++++
- pkgs/top-level/python-packages.nix                | 15 +--------------
- 2 files changed, 16 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/application/default.nix
+ .../python-modules/asyncio/default.nix         | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             | 17 +----------------
+ 2 files changed, 19 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/asyncio/default.nix
 
-diff --git a/pkgs/development/python-modules/application/default.nix b/pkgs/development/python-modules/application/default.nix
+diff --git a/pkgs/development/python-modules/asyncio/default.nix b/pkgs/development/python-modules/asyncio/default.nix
 new file mode 100644
-index 000000000000..32314b81edca
+index 000000000000..c3ed7bed7426
 --- /dev/null
-+++ b/pkgs/development/python-modules/application/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, buildPythonPackage, fetchdarcs, zope_interface, isPy3k }:
++++ b/pkgs/development/python-modules/asyncio/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy33, pythonOlder }:
 +
 +buildPythonPackage rec {
-+  pname = "python-application";
-+  version = "2.0.2";
-+  disabled = isPy3k;
++  pname = "asyncio";
++  version = "3.4.3";
++  disabled = pythonOlder "3.3";
 +
-+  src = fetchdarcs {
-+    url = "http://devel.ag-projects.com/repositories/${pname}";
-+    rev = "release-${version}";
-+    sha256 = "19dszv44py8qrq0jcjdycxpa7z2p8hi3ijq9gnqdsazbbjzf9svn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hfbqwk9y0bbfgxzg93s2wyk6gcjsdxlr5jwy97hx64ppkw0ydl3";
 +  };
 +
-+  buildInputs = [ zope_interface ];
++  meta = with stdenv.lib; {
++    description = "Reference implementation of PEP 3156";
++    homepage = http://www.python.org/dev/peps/pep-3156;
++    license = licenses.free;
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95d17418fb2b..09d49e712860 100644
+index 09d49e712860..aa5a3571f7a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -494,20 +494,7 @@ in {
+@@ -517,22 +517,7 @@ in {
  
-   appdirs = callPackage ../development/python-modules/appdirs { };
+   astor = callPackage ../development/python-modules/astor {};
  
--  application = buildPythonPackage rec {
--    pname = "python-application";
--    name = "${pname}-${version}";
--    version = "2.0.2";
--    disabled = isPy3k;
+-  asyncio = if (pythonAtLeast "3.3") then buildPythonPackage rec {
+-    name = "asyncio-${version}";
+-    version = "3.4.3";
 -
--    src = pkgs.fetchdarcs {
--      url = "http://devel.ag-projects.com/repositories/${pname}";
--      rev = "release-${version}";
--      sha256 = "19dszv44py8qrq0jcjdycxpa7z2p8hi3ijq9gnqdsazbbjzf9svn";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/a/asyncio/${name}.tar.gz";
+-      sha256 = "0hfbqwk9y0bbfgxzg93s2wyk6gcjsdxlr5jwy97hx64ppkw0ydl3";
 -    };
--    buildInputs = with self; [ zope_interface ];
 -
--  };
-+  application = callPackage ../development/python-modules/application { };
+-    meta = {
+-      description = "Reference implementation of PEP 3156";
+-      homepage = http://www.python.org/dev/peps/pep-3156;
+-      license = licenses.free;
+-    };
+-  } else null;
++  asyncio = callPackage ../development/python-modules/asyncio {};
  
-   appnope = buildPythonPackage rec {
-     version = "0.1.0";
+   python-fontconfig = callPackage ../development/python-modules/python-fontconfig { };
+ 
