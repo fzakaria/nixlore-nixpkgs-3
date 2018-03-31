@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2018.03.08 -> 2018.03.21
-Date: Sat, 31 Mar 2018 23:04:01 +0000
-Message-ID: <38264.c377729631@nixpkgs.nixlore.dev>
-In-Reply-To: <38264@nixpkgs.nixlore.dev>
-References: <38264@nixpkgs.nixlore.dev>
+Subject: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
+Date: Sat, 31 Mar 2018 23:13:06 +0000
+Message-ID: <38266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38264#issuecomment-377729631
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38264&attempt_id=0870a15d-e9c9-4ae0-8427-02b0bfa5254c)
+## Issue description
 
-Attempted: abcmidi
+When starting OwnCloud client on NixOS, it prompts for password with the message:
+> Reading from keychain failed with error: 'No keychain service available'
 
-Partial log (click to expand)
+This is on GNOME3, and the keyring is unlocked.
+
+### Steps to reproduce
+
+Unlock Gnome Keyring and start OwnCloud client.
+
+## Technical details
+
 ```
-shrinking /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/bin/mftext
-shrinking /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/bin/abc2abc
-shrinking /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/bin/midi2abc
-shrinking /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/bin/abc2midi
-gzipping man pages under /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21/bin
-patching script interpreter paths in /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21
-checking for references to /build in /nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21...
-/nix/store/x54nk2kjf82jxg5gczlpg0sqza8psd4w-abcMIDI-2018.03.21
+§ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.29, NixOS, 18.03pre131587.b6ddb9913f2 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(alexey): `"nixos-17.03-17.03.1949.78e9665b48f, nixos-17.09-17.09.3205.12512f25e9e"`
+ - channels(root): `"nixos-18.03pre131587.b6ddb9913f2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38266
