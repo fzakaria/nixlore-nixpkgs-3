@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discount: 2.2.3 -> 2.2.3a
-Date: Sat, 31 Mar 2018 18:46:59 +0000
-Message-ID: <38249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discount: 2.2.3 -> 2.2.3a
+Date: Sat, 31 Mar 2018 18:47:00 +0000
+Message-ID: <38249.patch.a91c34b85af9@nixpkgs.nixlore.dev>
+In-Reply-To: <38249@nixpkgs.nixlore.dev>
+References: <38249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38249/commits/a91c34b85af9f8ea30206615f72f2f324c9add6c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,26 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/6518564df191411db8f0004111604991
-
-cc @VShell @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38249
-base-commit: 6ba76776651d820fdf02518cb54d009d62568851
+ pkgs/tools/text/discount/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
+index 8a1de29b0d9c..81b88ff8d835 100644
+--- a/pkgs/tools/text/discount/default.nix
++++ b/pkgs/tools/text/discount/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.2.3";
++  version = "2.2.3a";
+   name = "discount-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.pell.portland.or.us/~orc/Code/discount/discount-${version}.tar.bz2";
+-    sha256 = "17797xiaq0kk152pj4rvd9grg4i518x3glnwg1lgl8rry3dbrzx8";
++    sha256 = "0m09x9dd75d3pqvmrwr0kqw3dm2x3ss9clj5fxf7lq79lbyxbxbm";
+   };
+ 
+   patches = ./fix-configure-path.patch;
