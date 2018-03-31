@@ -1,90 +1,82 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/99] pythonPackages.configparser: Move to own file
-Date: Sat, 31 Mar 2018 11:17:34 +0000
-Message-ID: <38207.patch.10fd0ec6e794@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/99] pythonPackages.configobj: Move to own file
+Date: Sat, 31 Mar 2018 11:17:35 +0000
+Message-ID: <38207.patch.bc731de8d3c8@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/10fd0ec6e79468ec3cabe74f48a7c71e4b3b749a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/bc731de8d3c837079677589fecf618d1d4198860
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/configparser/default.nix   | 24 +++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +------------------
- 2 files changed, 25 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/configparser/default.nix
+ .../python-modules/configobj/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-----------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/configobj/default.nix
 
-diff --git a/pkgs/development/python-modules/configparser/default.nix b/pkgs/development/python-modules/configparser/default.nix
+diff --git a/pkgs/development/python-modules/configobj/default.nix b/pkgs/development/python-modules/configobj/default.nix
 new file mode 100644
-index 000000000000..8d1539c241d1
+index 000000000000..98631b6920b3
 --- /dev/null
-+++ b/pkgs/development/python-modules/configparser/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/development/python-modules/configobj/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, six }:
 +
 +buildPythonPackage rec {
-+  pname = "configparser";
-+  version = "3.5.0";
-+  disabled = isPy3k;
++  pname = "configobj";
++  version = "5.0.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fi7vf09vi1588jd8f16a021m5y6ih2hy7rpbjb408xw45qb822k";
++    sha256 = "00h9rcmws03xvdlfni11yb60bz3kxfvsj6dg6nrpzj71f03nbxd2";
 +  };
 +
-+  # No tests available
++  # error: invalid command 'test'
 +  doCheck = false;
 +
-+  # Fix issue when used together with other namespace packages
-+  # https://github.com/NixOS/nixpkgs/issues/23855
-+  patches = [
-+    ./0001-namespace-fix.patch
-+  ];
++  propagatedBuildInputs = [ six ];
 +
 +  meta = with stdenv.lib; {
++    description = "Config file reading, writing and validation";
++    homepage = https://pypi.python.org/pypi/configobj;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ garbas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27813b82ef7a..db666935e491 100644
+index db666935e491..a6583209e516 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1601,34 +1601,7 @@ in {
-   colander = callPackage ../development/python-modules/colander { };
+@@ -1631,27 +1631,7 @@ in {
  
-   # Backported version of the ConfigParser library of Python 3.3
--  configparser = if isPy3k then null else buildPythonPackage rec {
--    name = "configparser-${version}";
--    version = "3.5.0";
--
--    # running install_egg_info
--    # error: [Errno 9] Bad file descriptor: '<stdout>'
--    disabled = isPyPy;
+   conda = callPackage ../development/python-modules/conda { };
+ 
+-  configobj = buildPythonPackage (rec {
+-    name = "configobj-5.0.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/configparser/${name}.tar.gz";
--      sha256 = "5308b47021bc2340965c371f0f058cc6971a04502638d4244225c49d80db273a";
+-      url = "mirror://pypi/c/configobj/${name}.tar.gz";
+-      sha256 = "a2f5650770e1c87fb335af19a9b7eb73fc05ccf22144eb68db7d00cd2bcb0902";
 -    };
 -
--    # No tests available
+-    # error: invalid command 'test'
 -    doCheck = false;
 -
--    # Fix issue when used together with other namespace packages
--    # https://github.com/NixOS/nixpkgs/issues/23855
--    patches = [
--      ./../development/python-modules/configparser/0001-namespace-fix.patch
--    ];
+-    propagatedBuildInputs = with self; [ six ];
 -
 -    meta = {
--      maintainers = [ ];
--      platforms = platforms.all;
+-      description = "Config file reading, writing and validation";
+-      homepage = https://pypi.python.org/pypi/configobj;
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ garbas ];
 -    };
--  };
+-  });
 -
-+  configparser = callPackage ../development/python-modules/configparser { };
++  configobj = callPackage ../development/python-modules/configobj { };
  
-   ColanderAlchemy = buildPythonPackage rec {
-     name = "ColanderAlchemy-${version}";
+   confluent-kafka = callPackage ../development/python-modules/confluent-kafka {};
+ 
