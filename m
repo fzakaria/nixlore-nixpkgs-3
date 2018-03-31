@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icoutils: 0.32.2 -> 0.32.3
-Date: Sat, 31 Mar 2018 15:16:59 +0000
-Message-ID: <38234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icoutils: 0.32.2 -> 0.32.3
+Date: Sat, 31 Mar 2018 15:17:00 +0000
+Message-ID: <38234.patch.dc27c397e030@nixpkgs.nixlore.dev>
+In-Reply-To: <38234@nixpkgs.nixlore.dev>
+References: <38234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38234/commits/dc27c397e0300f9b0e57fb0a94e10136eec98ee2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,7 +46,25 @@ These checks were done:
 - ran `/nix/store/9h7cpd3qsaklbxsqvw7s4r9vl07f6pj3-icoutils-0.32.3/bin/.genresscript-wrapped help` and found version 0.32.3
 - found 0.32.3 with grep in /nix/store/9h7cpd3qsaklbxsqvw7s4r9vl07f6pj3-icoutils-0.32.3
 - directory tree listing: https://gist.github.com/b0d187c96c8551d0d9c33805a2e38645
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38234
-base-commit: 09049153e561eca38bfa357a43e380586b5c5d07
+ pkgs/tools/graphics/icoutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
+index 0941b3eabf95..3ab2232e26c6 100644
+--- a/pkgs/tools/graphics/icoutils/default.nix
++++ b/pkgs/tools/graphics/icoutils/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libpng, perl, perlPackages, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "icoutils-0.32.2";
++  name = "icoutils-0.32.3";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/icoutils/${name}.tar.bz2";
+-    sha256 = "1g8ihxw24gbiy189h36w16lbyfq7fn260qkbc85n9jqrvkxsz4p8";
++    sha256 = "1q66cksms4l62y0wizb8vfavhmf7kyfgcfkynil3n99s0hny1aqp";
+   };
+ 
+   buildInputs = [ makeWrapper libpng perl ];
