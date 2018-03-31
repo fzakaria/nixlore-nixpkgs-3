@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift: 4.0.3 -> 4.1
-Date: Sat, 31 Mar 2018 06:39:34 +0000
-Message-ID: <38172.c377670882@nixpkgs.nixlore.dev>
-In-Reply-To: <38172@nixpkgs.nixlore.dev>
-References: <38172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop: patch for musl
+Date: Sat, 31 Mar 2018 06:40:54 +0000
+Message-ID: <38179.c377670949@nixpkgs.nixlore.dev>
+In-Reply-To: <38179@nixpkgs.nixlore.dev>
+References: <38179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38172#issuecomment-377670882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38179#issuecomment-377670949
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38172&attempt_id=22f4ca3f-e264-4b3d-ab23-7377aeea6b53)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38179&attempt_id=d205d9e0-9848-4157-8ca1-a3c4b63cfe1a)
 
-Attempted: swift
+Attempted: powertop
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/bin/swift-package
-shrinking /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/bin/swift-build
-shrinking /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/bin/.swift-wrapped
-gzipping man pages under /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/lib  /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/libexec  /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1/bin
-patching script interpreter paths in /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1
-checking for references to /build in /nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1...
-wrong ELF type
-/nix/store/qrv2996c20kwacxrahphqcidz60draqi-swift-4.1
+stripping (with command strip and flags -S) in /nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9/sbin
+patching script interpreter paths in /nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9
+checking for references to /build in /nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9...
+moving /nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9/sbin/* to /nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/cgij34hxsyg2vy04z029r9ss8wasxi5g-powertop-2.9-man
+gzipping man pages under /nix/store/cgij34hxsyg2vy04z029r9ss8wasxi5g-powertop-2.9-man/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cgij34hxsyg2vy04z029r9ss8wasxi5g-powertop-2.9-man
+checking for references to /build in /nix/store/cgij34hxsyg2vy04z029r9ss8wasxi5g-powertop-2.9-man...
+/nix/store/b9xqfvi4a3rp2nwj0mfylf5nyfx76h7n-powertop-2.9
 ```
