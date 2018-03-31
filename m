@@ -1,20 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
-Date: Sat, 31 Mar 2018 08:41:32 +0000
-Message-ID: <37971.rc178426852@nixpkgs.nixlore.dev>
-In-Reply-To: <37971.rc178311521@nixpkgs.nixlore.dev>
-References: <37971@nixpkgs.nixlore.dev> <37971.rc178311521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] staging-18.03 merge
+Date: Sat, 31 Mar 2018 09:36:41 +0000
+Message-ID: <38054.c377680255@nixpkgs.nixlore.dev>
+In-Reply-To: <38054@nixpkgs.nixlore.dev>
+References: <38054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#discussion_r178426852
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38054#issuecomment-377680255
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
-> @@ -3,7 +3,7 @@
->  buildPythonPackage rec {
->    name = "${pname}-${version}";
-
-Done
+@vcunat makes sense - I think there are no regressions otherwise in staging.
