@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.uchar: 0.0.1 -> 0.0.2
-Date: Sat, 31 Mar 2018 07:07:02 +0000
-Message-ID: <38188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.uchar: 0.0.1 -> 0.0.2
+Date: Sat, 31 Mar 2018 07:07:03 +0000
+Message-ID: <38188.patch.1864eb7a05e4@nixpkgs.nixlore.dev>
+In-Reply-To: <38188@nixpkgs.nixlore.dev>
+References: <38188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38188/commits/1864eb7a05e43dfcff393d4e47adbd682f64031a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +21,26 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/175ff46f681c6b301d59001ed300be77
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38188
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/development/ocaml-modules/uchar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/uchar/default.nix b/pkgs/development/ocaml-modules/uchar/default.nix
+index c2e5a1fc9298..6b27f00fb150 100644
+--- a/pkgs/development/ocaml-modules/uchar/default.nix
++++ b/pkgs/development/ocaml-modules/uchar/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ocaml, ocamlbuild, opam }:
+ 
+ stdenv.mkDerivation {
+-  name = "ocaml${ocaml.version}-uchar-0.0.1";
++  name = "ocaml${ocaml.version}-uchar-0.0.2";
+ 
+   src = fetchurl {
+-    url = https://github.com/ocaml/uchar/releases/download/v0.0.1/uchar-0.0.1.tbz;
+-    sha256 = "0ficw1x7ymbd6m8hqw3w1aycwm1hbwd6bad3c5pspwnzh3qlikhi";
++    url = https://github.com/ocaml/uchar/releases/download/v0.0.2/uchar-0.0.2.tbz;
++    sha256 = "1w2saw7zanf9m9ffvz2lvcxvlm118pws2x1wym526xmydhqpyfa7";
+   };
+ 
+   unpackCmd = "tar xjf $src";
