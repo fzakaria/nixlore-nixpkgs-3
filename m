@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bftpd: 4.8 -> 4.9
-Date: Sat, 31 Mar 2018 22:33:51 +0000
-Message-ID: <38262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bftpd: 4.8 -> 4.9
+Date: Sat, 31 Mar 2018 22:33:52 +0000
+Message-ID: <38262.patch.2cf5fe97d048@nixpkgs.nixlore.dev>
+In-Reply-To: <38262@nixpkgs.nixlore.dev>
+References: <38262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38262/commits/2cf5fe97d048bc301a3e7e6bcef3a00accd01e88
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/22swhqg3b1j8jxnlnndb9d4rhx5ajaam-bftpd-4.9/bin/bftpd --help` and found version 4.9
 - found 4.9 with grep in /nix/store/22swhqg3b1j8jxnlnndb9d4rhx5ajaam-bftpd-4.9
 - directory tree listing: https://gist.github.com/f0a3568c5073cae5ff7e99964b767161
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38262
-base-commit: a4dc9ef13e32c724668ae579b8d72d104ef372c3
+ pkgs/servers/ftp/bftpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/ftp/bftpd/default.nix b/pkgs/servers/ftp/bftpd/default.nix
+index 865b6f3faba1..38fb7d250e34 100644
+--- a/pkgs/servers/ftp/bftpd/default.nix
++++ b/pkgs/servers/ftp/bftpd/default.nix
+@@ -2,11 +2,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "bftpd";
+-  version = "4.8";
++  version = "4.9";
+   # or fetchFromGitHub(owner,repo,rev) or fetchgit(rev)
+   src = fetchurl {
+     url = "mirror://sourceforge/project/${pname}/${pname}/${name}/${name}.tar.gz";
+-    sha256 = "1zlsajj6wjd9wcijzngmafhy2gr3sm5rphsr5n44rlmx1jdkk00c";
++    sha256 = "13pjil9cjggpi773m0516lszyqvwzlgcrmmj8yn9nc24rbxwvn6d";
+   };
+   buildInputs = [];
+   preConfigure = ''
