@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-ltc: 3.0.6.2 -> 3.1.2.1
-Date: Sat, 31 Mar 2018 19:02:02 +0000
-Message-ID: <38250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum-ltc: 3.0.6.2 -> 3.1.2.1
+Date: Sat, 31 Mar 2018 19:02:03 +0000
+Message-ID: <38250.patch.3e599e339054@nixpkgs.nixlore.dev>
+In-Reply-To: <38250@nixpkgs.nixlore.dev>
+References: <38250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38250/commits/3e599e3390548a075df45984e0efae05eb200473
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/01743lqqy8qxmygc7rk86h14089v8ijx-electrum-ltc-3.1.2.1/bin/electrum-ltc help` got 0 exit code
 - found 3.1.2.1 with grep in /nix/store/01743lqqy8qxmygc7rk86h14089v8ijx-electrum-ltc-3.1.2.1
 - directory tree listing: https://gist.github.com/7bdf4bff59f77c44f7aa7a0cddfb60b7
-
-cc @asymmetric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38250
-base-commit: 6ba76776651d820fdf02518cb54d009d62568851
+ pkgs/applications/misc/electrum-ltc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum-ltc/default.nix b/pkgs/applications/misc/electrum-ltc/default.nix
+index 8540c39d1336..7852e6eb790e 100644
+--- a/pkgs/applications/misc/electrum-ltc/default.nix
++++ b/pkgs/applications/misc/electrum-ltc/default.nix
+@@ -5,11 +5,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "electrum-ltc-${version}";
+-  version = "3.0.6.2";
++  version = "3.1.2.1";
+ 
+   src = fetchurl {
+     url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
+-    sha256 = "1bay4vfkanxsa8pj8n99sj55yc59s84nns97lbvagyp0p0lclia7";
++    sha256 = "0sdql4k8g3py941rzdskm3k4hkwam4hzvg4qlvs0b5pw139mri86";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
