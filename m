@@ -1,72 +1,78 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/99] pythonPackages.asyncio: Move to own file
-Date: Sat, 31 Mar 2018 11:16:48 +0000
-Message-ID: <38207.patch.c0a4422eb3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/99] pythonPackages.atomiclong: Move to own file
+Date: Sat, 31 Mar 2018 11:16:49 +0000
+Message-ID: <38207.patch.eb1c65e2a5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/c0a4422eb3bc80069b2347c1605686d4c0a01172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/eb1c65e2a5a5302a7923c8b867df94b721841d57
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncio/default.nix         | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             | 17 +----------------
- 2 files changed, 19 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/asyncio/default.nix
+ .../python-modules/atomiclong/default.nix     | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/atomiclong/default.nix
 
-diff --git a/pkgs/development/python-modules/asyncio/default.nix b/pkgs/development/python-modules/asyncio/default.nix
+diff --git a/pkgs/development/python-modules/atomiclong/default.nix b/pkgs/development/python-modules/atomiclong/default.nix
 new file mode 100644
-index 000000000000..c3ed7bed7426
+index 000000000000..8f3aae7b19dd
 --- /dev/null
-+++ b/pkgs/development/python-modules/asyncio/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy33, pythonOlder }:
++++ b/pkgs/development/python-modules/atomiclong/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest, cffi }:
 +
 +buildPythonPackage rec {
-+  pname = "asyncio";
-+  version = "3.4.3";
-+  disabled = pythonOlder "3.3";
++  pname = "atomiclong";
++  version = "0.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0hfbqwk9y0bbfgxzg93s2wyk6gcjsdxlr5jwy97hx64ppkw0ydl3";
++    sha256 = "1gjbc9lvpkgg8vj7dspif1gz9aq4flkhxia16qj6yvb7rp27h4yb";
 +  };
 +
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ cffi ];
++
 +  meta = with stdenv.lib; {
-+    description = "Reference implementation of PEP 3156";
-+    homepage = http://www.python.org/dev/peps/pep-3156;
-+    license = licenses.free;
++    description = "Long data type with atomic operations using CFFI";
++    homepage = https://github.com/dreid/atomiclong;
++    license = licenses.mit;
++    maintainers = with maintainers; [ robbinch ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 09d49e712860..aa5a3571f7a5 100644
+index aa5a3571f7a5..5a71b4288ff7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -517,22 +517,7 @@ in {
+@@ -555,25 +555,7 @@ in {
  
-   astor = callPackage ../development/python-modules/astor {};
+   asn1ate = callPackage ../development/python-modules/asn1ate { };
  
--  asyncio = if (pythonAtLeast "3.3") then buildPythonPackage rec {
--    name = "asyncio-${version}";
--    version = "3.4.3";
--
+-  atomiclong = buildPythonPackage rec {
+-    version = "0.1.1";
+-    name = "atomiclong-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/asyncio/${name}.tar.gz";
--      sha256 = "0hfbqwk9y0bbfgxzg93s2wyk6gcjsdxlr5jwy97hx64ppkw0ydl3";
+-      url = "mirror://pypi/a/atomiclong/atomiclong-${version}.tar.gz";
+-      sha256 = "1gjbc9lvpkgg8vj7dspif1gz9aq4flkhxia16qj6yvb7rp27h4yb";
 -    };
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ cffi ];
 -
 -    meta = {
--      description = "Reference implementation of PEP 3156";
--      homepage = http://www.python.org/dev/peps/pep-3156;
--      license = licenses.free;
+-      description = "Long data type with atomic operations using CFFI";
+-      homepage = https://github.com/dreid/atomiclong;
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ robbinch ];
 -    };
--  } else null;
-+  asyncio = callPackage ../development/python-modules/asyncio {};
+-
+-  };
++  atomiclong = callPackage ../development/python-modules/atomiclong { };
  
-   python-fontconfig = callPackage ../development/python-modules/python-fontconfig { };
- 
+   atomicwrites = buildPythonPackage rec {
+     version = "0.1.9";
