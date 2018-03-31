@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-slim-9_x: 9.8.0 -> 9.10.1
-Date: Sat, 31 Mar 2018 08:31:26 +0000
-Message-ID: <38193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-slim-9_x: 9.8.0 -> 9.10.1
+Date: Sat, 31 Mar 2018 08:31:27 +0000
+Message-ID: <38193.patch.fab2f432a6eb@nixpkgs.nixlore.dev>
+In-Reply-To: <38193@nixpkgs.nixlore.dev>
+References: <38193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38193/commits/fab2f432a6ebb448a201867dd626307ee2eb65e2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,21 @@ These checks were done:
 - ran `/nix/store/x8x8w4v4mnzkvyyhvijaybqrpnj7iybb-nodejs-slim-9.10.1/bin/node --version` and found version 9.10.1
 - found 9.10.1 with grep in /nix/store/x8x8w4v4mnzkvyyhvijaybqrpnj7iybb-nodejs-slim-9.10.1
 - directory tree listing: https://gist.github.com/100cb702224b8d878ab1ae23f07ed9cb
-
-cc @cillianderoiste @gilligan @cko for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38193
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/development/web/nodejs/v9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v9.nix b/pkgs/development/web/nodejs/v9.nix
+index 71d0f6e21f97..85d6dd7493eb 100644
+--- a/pkgs/development/web/nodejs/v9.nix
++++ b/pkgs/development/web/nodejs/v9.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "9.8.0";
+-    sha256 = "1b0ynhvnq25w29rmshim0dn4m1dknkn1p52idi6acpzswi4vn1h7";
++    version = "9.10.1";
++    sha256 = "1widvxbc8sp8p8vp7q38b3zy0w1nx4iaqmp81s6bvaqs08h7wfy9";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+   }
