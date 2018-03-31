@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsass: 3.5.1 -> 3.5.2
-Date: Sat, 31 Mar 2018 12:28:40 +0000
-Message-ID: <38214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsass: 3.5.1 -> 3.5.2
+Date: Sat, 31 Mar 2018 12:28:41 +0000
+Message-ID: <38214.patch.8faf41fe05fa@nixpkgs.nixlore.dev>
+In-Reply-To: <38214@nixpkgs.nixlore.dev>
+References: <38214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38214/commits/8faf41fe05fa21d77a2c56fca783ad3334f7f65d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.5.2 with grep in /nix/store/nmrdgaid01pxdciii293qs8pj79a0jm1-libsass-3.5.2
 - directory tree listing: https://gist.github.com/56876c4a3406ecb01ba31b9a9dbed572
-
-cc @codyopel @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38214
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/libsass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsass/default.nix b/pkgs/development/libraries/libsass/default.nix
+index df160f3405a3..ec4fa6b7427a 100644
+--- a/pkgs/development/libraries/libsass/default.nix
++++ b/pkgs/development/libraries/libsass/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libsass-${version}";
+-  version = "3.5.1";
++  version = "3.5.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/sass/libsass/archive/${version}.tar.gz";
+-    sha256 = "0qy5hsglrdwzlb1x83v40pnm52hrjbdrc5zardp89i3vwcdzkrq8";
++    sha256 = "1qjpicbjsj9gf8s00ma0d6kw6qfnc29fhrqdkvq8427wfffj654r";
+   };
+ 
+   patchPhase = ''
