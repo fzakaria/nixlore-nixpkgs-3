@@ -1,80 +1,81 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 81/99] pythonPackages.zict: Move to own file
-Date: Sat, 31 Mar 2018 11:18:06 +0000
-Message-ID: <38207.patch.daca35106c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/99] pythonPackages.digital-ocean: Move to own file
+Date: Sat, 31 Mar 2018 11:18:07 +0000
+Message-ID: <38207.patch.b57425dc59f8@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/daca35106c831613057370b7d9cc72977a45eb34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/b57425dc59f8c572da52d155f71c96de8ba00fbc
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zict/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +-----------------
- 2 files changed, 23 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/zict/default.nix
+ .../python-modules/digitalocean/default.nix   | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +----------------
+ 2 files changed, 24 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/digitalocean/default.nix
 
-diff --git a/pkgs/development/python-modules/zict/default.nix b/pkgs/development/python-modules/zict/default.nix
+diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
 new file mode 100644
-index 000000000000..0d1a806b2f86
+index 000000000000..0e4bb15fe18f
 --- /dev/null
-+++ b/pkgs/development/python-modules/zict/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, pytest, heapdict }:
++++ b/pkgs/development/python-modules/digitalocean/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, requests }:
 +
 +buildPythonPackage rec {
-+  pname = "zict";
-+  version = "0.1.1";
++  pname = "python-digitalocean";
++  version = "1.10.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "12h95vbkbar1hc6cr1kpr6zr486grj3mpx4lznvmnai0iy6pbqp4";
++    sha256 = "12qybflfnl08acspz7rpaprmlabgrzimacbd7gm9qs5537hl3qnp";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ heapdict ];
++  propagatedBuildInputs = [ requests ];
++
++  # Package doesn't distribute tests.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Mutable mapping tools.";
-+    homepage = https://github.com/dask/zict;
-+    license = licenses.bsd3;
++    description = "digitalocean.com API to manage Droplets and Images";
++    homepage = https://pypi.python.org/pypi/python-digitalocean;
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ teh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33d656e67b6b..297b4a64e1dd 100644
+index 297b4a64e1dd..3fa8f770729b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2007,26 +2007,7 @@ in {
+@@ -2037,26 +2037,7 @@ in {
+     };
+   };
  
-   heapdict = callPackage ../development/python-modules/heapdict { };
- 
--  zict = buildPythonPackage rec {
+-  digital-ocean = buildPythonPackage rec {
+-    name = "python-digitalocean-1.10.1";
 -
--    name = "zict-${version}";
--    version = "0.1.1";
+-    propagatedBuildInputs = with self; [ requests ];
+-
+-    # Package doesn't distribute tests.
+-    doCheck = false;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zict/${name}.tar.gz";
--      sha256 = "12h95vbkbar1hc6cr1kpr6zr486grj3mpx4lznvmnai0iy6pbqp4";
+-      url = "mirror://pypi/p/python-digitalocean/${name}.tar.gz";
+-      sha256 = "12qybflfnl08acspz7rpaprmlabgrzimacbd7gm9qs5537hl3qnp";
 -    };
 -
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ heapdict ];
--
 -    meta = {
--      description = "Mutable mapping tools.";
--      homepage = https://github.com/dask/zict;
--      license = licenses.bsd3;
+-      description = "digitalocean.com API to manage Droplets and Images";
+-      homepage = https://pypi.python.org/pypi/python-digitalocean;
+-      license = licenses.lgpl3;
 -      maintainers = with maintainers; [ teh ];
 -    };
 -  };
-+  zict = callPackage ../development/python-modules/zict { };
++  digital-ocean = callPackage ../development/python-modules/digitalocean { };
  
-   distributed = buildPythonPackage rec {
+   leather = callPackage ../development/python-modules/leather { };
  
