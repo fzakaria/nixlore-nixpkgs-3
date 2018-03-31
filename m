@@ -1,77 +1,62 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/99] pythonPackages.datadog: Move to own file
-Date: Sat, 31 Mar 2018 11:17:04 +0000
-Message-ID: <38207.patch.092eff9f9fe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/99] pythonPackages.debian: Move to own file
+Date: Sat, 31 Mar 2018 11:17:05 +0000
+Message-ID: <38207.patch.0482316c0492@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/092eff9f9fe48735e11120d980a7eee1460cbdf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/0482316c0492535e09d60b6dac8dada9be3b4de6
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datadog/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/datadog/default.nix
+ pkgs/development/python-modules/debian/default.nix | 14 ++++++++++++++
+ pkgs/top-level/python-packages.nix                 | 11 +----------
+ 2 files changed, 15 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/debian/default.nix
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+diff --git a/pkgs/development/python-modules/debian/default.nix b/pkgs/development/python-modules/debian/default.nix
 new file mode 100644
-index 000000000000..20d6db20404a
+index 000000000000..38d81c1f16b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/debian/default.nix
+@@ -0,0 +1,14 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, pillow, tox, mock, six, nose, requests, decorator, simplejson }:
++, chardet, six}:
 +
 +buildPythonPackage rec {
-+  pname = "datadog";
-+  version = "0.10.0";
++  pname = "python-debian";
++  version = "0.1.23";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y2if4jj43n5jis20imragvhhyhr840w4m1g7j7fxh9bn7h273zp";
++    sha256 = "193faznwnjc3n5991wyzim6h9gyq1zxifmfrnpm3avgkh7ahyynh";
 +  };
 +
-+  buildInputs = [ pillow tox mock six nose ];
-+  propagatedBuildInputs = [ requests decorator simplejson ];
-+
-+  meta = with stdenv.lib; {
-+    description = "The Datadog Python library";
-+    license = licenses.bsd3;
-+    homepage = https://github.com/DataDog/datadogpy;
-+  };
++  propagatedBuildInputs = [ chardet six ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c15a3da509f..d82270673da6 100644
+index d82270673da6..d1d17e2e650b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1193,24 +1193,7 @@ in {
-     checkInputs = with self; [ pytest ];
-   };
+@@ -1195,16 +1195,7 @@ in {
  
--  datadog = buildPythonPackage rec {
+   datadog = callPackage ../development/python-modules/datadog {};
+ 
+-  debian = buildPythonPackage rec {
 -    name = "${pname}-${version}";
--    pname = "datadog";
--    version = "0.10.0";
+-    pname = "python-debian";
+-    version = "0.1.23";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/${pname}/${name}.tar.gz";
--      sha256 = "0y2if4jj43n5jis20imragvhhyhr840w4m1g7j7fxh9bn7h273zp";
+-      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "193faznwnjc3n5991wyzim6h9gyq1zxifmfrnpm3avgkh7ahyynh";
 -    };
--
--    buildInputs = with self; [ pillow tox mock six nose ];
--    propagatedBuildInputs = with self; [ requests decorator simplejson ];
--
--    meta = {
--      description = "The Datadog Python library ";
--      license = licenses.bsd3;
--      homepage = https://github.com/DataDog/datadogpy;
--    };
+-    propagatedBuildInputs = with self; [ chardet six ];
 -  };
-+  datadog = callPackage ../development/python-modules/datadog {};
++  debian = callPackage ../development/python-modules/debian {};
  
-   debian = buildPythonPackage rec {
+   defusedxml = buildPythonPackage rec {
      name = "${pname}-${version}";
