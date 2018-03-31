@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmic: 2.2.0 -> 2.2.1
-Date: Sat, 31 Mar 2018 17:09:34 +0000
-Message-ID: <38241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmic: 2.2.0 -> 2.2.1
+Date: Sat, 31 Mar 2018 17:09:35 +0000
+Message-ID: <38241.patch.f1aa64fa8a35@nixpkgs.nixlore.dev>
+In-Reply-To: <38241@nixpkgs.nixlore.dev>
+References: <38241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38241/commits/f1aa64fa8a359d61608896f1405e350b0b1d87cb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ These checks were done:
 - ran `/nix/store/7d5z4y0x7ky7j3pk5pfswlbalv3wfg62-gmic-2.2.1/bin/gmic version` and found version 2.2.1
 - found 2.2.1 with grep in /nix/store/7d5z4y0x7ky7j3pk5pfswlbalv3wfg62-gmic-2.2.1
 - directory tree listing: https://gist.github.com/1ee00489ce101a45c1c33912ab4c43c0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38241
-base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
+ pkgs/tools/graphics/gmic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+index cbfdd56cca10..a8c491b049ff 100644
+--- a/pkgs/tools/graphics/gmic/default.nix
++++ b/pkgs/tools/graphics/gmic/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gmic-${version}";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchurl {
+     url = "http://gmic.eu/files/source/gmic_${version}.tar.gz";
+-    sha256 = "0yvb9iwwmjxvck2in3ymqszaddz502v2ryk50qs0wskhbhdh96c7";
++    sha256 = "0iac1zaix2zv1dfp45ca0wk9pj6k02gf8l1vmg820z8jd12pa19w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
