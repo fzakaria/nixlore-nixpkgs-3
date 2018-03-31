@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbedtls: 2.7.1 -> 2.8.0
-Date: Sat, 31 Mar 2018 08:46:28 +0000
-Message-ID: <38194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: 2.7.1 -> 2.8.0
+Date: Sat, 31 Mar 2018 08:46:29 +0000
+Message-ID: <38194.patch.0514ae44df84@nixpkgs.nixlore.dev>
+In-Reply-To: <38194@nixpkgs.nixlore.dev>
+References: <38194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38194/commits/0514ae44df84156b544e87694f012a35bce0ab46
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -73,9 +75,27 @@ These checks were done:
 - ran `/nix/store/x57v8nrdybz3s7r1m45cszyv2057qipx-mbedtls-2.8.0/bin/mbedtls_req_app help` got 0 exit code
 - found 2.8.0 with grep in /nix/store/x57v8nrdybz3s7r1m45cszyv2057qipx-mbedtls-2.8.0
 - directory tree listing: https://gist.github.com/92469e3cebca93b78007715bf034598e
-
-cc @wkennington @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38194
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/development/libraries/mbedtls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
+index 91fcba97e184..8c2a2a694b03 100644
+--- a/pkgs/development/libraries/mbedtls/default.nix
++++ b/pkgs/development/libraries/mbedtls/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mbedtls-2.7.1";
++  name = "mbedtls-2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ARMmbed";
+     repo = "mbedtls";
+     rev = name;
+-    sha256 = "0dkmhvs38sqgnfxgzrs81ghajyyzp9bb7wy9kn96q7zy4lly0gg6";
++    sha256 = "1pnwmy0qg8g9lz26fpr5fzpvrdjm59winxpwdjfp6d62qxdjbgmn";
+   };
+ 
+   nativeBuildInputs = [ perl ];
