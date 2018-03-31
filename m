@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: patch from upstream for libdl
-Date: Sat, 31 Mar 2018 04:49:51 +0000
-Message-ID: <38170.c377665993@nixpkgs.nixlore.dev>
-In-Reply-To: <38170@nixpkgs.nixlore.dev>
-References: <38170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swift: 4.0.3 -> 4.1
+Date: Sat, 31 Mar 2018 04:50:10 +0000
+Message-ID: <38172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38170#issuecomment-377665993
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38172
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38170&attempt_id=d311c5dc-582f-42e3-82da-6336a2684872)
+Patching up build system and such was a pain
+(error always occurs right at the end of long builds! always! :D)
+but other than minor touchups was a straightforward upgrade.
 
-Attempted: libglvnd
+Resulting "swift" can handle "import Foundation",
+and I'm able to build a local non-trivial project.
 
-Partial log (click to expand)
-```
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0/lib
-patching script interpreter paths in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0
-checking for references to /build in /nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev/lib
-patching script interpreter paths in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev
-checking for references to /build in /nix/store/wd7m43z7xlbkmxjxraj3ax2bx632fkmq-libglvnd-1.0.0-dev...
-/nix/store/c4fpjq06qcb84q5jq76dpb71pgmy72lk-libglvnd-1.0.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of a few binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38172
+base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
