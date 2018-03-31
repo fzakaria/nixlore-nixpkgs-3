@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdrm: 2.4.90 -> 2.4.91
-Date: Sat, 31 Mar 2018 12:58:46 +0000
-Message-ID: <38217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdrm: 2.4.90 -> 2.4.91
+Date: Sat, 31 Mar 2018 12:58:47 +0000
+Message-ID: <38217.patch.c40d1d80ac94@nixpkgs.nixlore.dev>
+In-Reply-To: <38217@nixpkgs.nixlore.dev>
+References: <38217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38217/commits/c40d1d80ac94c73454f030d1cc309e25ce9365c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.4.91 with grep in /nix/store/rff4bpz0j9w5fgxsd5qq1vdv5wpdlwxy-libdrm-2.4.91
 - directory tree listing: https://gist.github.com/c13751993f64b3543f93979f9450e5d1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38217
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/libdrm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index 3eb7325132a8..82307e9ab163 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libpthreadstubs, libpciaccess, valgrind-light }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libdrm-2.4.90";
++  name = "libdrm-2.4.91";
+ 
+   src = fetchurl {
+     url = "http://dri.freedesktop.org/libdrm/${name}.tar.bz2";
+-    sha256 = "db37ec8f1dbaa2c192ad9903c8d0988b858ae88031e96f169bf76aaf705db68b";
++    sha256 = "0068dn47c478vm1lyyhy02gilrpsma0xmcblhvs0dzqyrk80wjk3";
+   };
+ 
+   outputs = [ "out" "dev" "bin" ];
