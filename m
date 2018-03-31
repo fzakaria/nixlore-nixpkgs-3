@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
-Date: Sat, 31 Mar 2018 15:42:07 +0000
-Message-ID: <38028.c377701952@nixpkgs.nixlore.dev>
-In-Reply-To: <38028@nixpkgs.nixlore.dev>
-References: <38028@nixpkgs.nixlore.dev>
+Subject: Re: Unable to start kde
+Date: Sat, 31 Mar 2018 16:41:05 +0000
+Message-ID: <37720.c377706041@nixpkgs.nixlore.dev>
+In-Reply-To: <37720@nixpkgs.nixlore.dev>
+References: <37720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377701952
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37720#issuecomment-377706041
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38028&attempt_id=5863346a-3638-406d-9a1f-c18f2be5a2f0)
+@peterhoeg Running a radeon card, I have a similar problem with sddm, which seemed to also be caused by 
 
-Attempted: python2.pkgs.poppler-qt5, python3.pkgs.poppler-qt5, python2.pkgs.python-ly, python3.pkgs.python-ly
+`Cannot mix incompatible Qt library (version 0x50a00) with this library (version 0x50a01)`, but I do not know the exact versions of the libraries involved. 
 
-Partial log (click to expand)
+I do not have this problem when I rolled back to a previously working generation. 
+
+This happened when I did:
+
 ```
-g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/renderer/buckets/circle_bucket.o src/mbgl/renderer/buckets/circle_bucket.cpp
-g++ -c -pipe -DNDEBUG -DQT_IMAGE_DECODERS -DRAPIDJSON_HAS_STDSTRING=1 -DMBGL_USE_GLES2 -D__QT__ -O3 -ftemplate-depth=1024 -fvisibility-inlines-hidden -fvisibility=hidden -DMBGL_VERSION_REV=\"qt-v1.2.0\" -O2 -fPIC -std=c++1z -w -D_REENTRANT -fvisibility=hidden -fvisibility-inlines-hidden -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_NO_DEBUG -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_CORE_LIB -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -I. -Ideps/boost/1.62.0 -Ideps/boost/1.62.0/include -Ideps/cheap-ruler/2.5.3 -Ideps/cheap-ruler/2.5.3/include -Ideps/earcut/0.12.4 -Ideps/earcut/0.12.4/include -Ideps/geojson/0.4.2 -Ideps/geojson/0.4.2/include -Ideps/geojsonvt/6.3.0 -Ideps/geojsonvt/6.3.0/include -Ideps/geometry/0.9.2 -Ideps/geometry/0.9.2/include -Ideps/kdbush/0.1.1-1 -Ideps/kdbush/0.1.1-1/include -Ideps/pixelmatch/0.10.0 -Ideps/pixelmatch/0.10.0/include -Ideps/polylabel/1.0.3 -Ideps/polylabel/1.0.3/include -Ideps/protozero/1.5.2 -Ideps/protozero/1.5.2/include -Ideps/rapidjson/1.1.0 -Ideps/rapidjson/1.1.0/include -Ideps/shelf-pack/2.1.1 -Ideps/shelf-pack/2.1.1/include -Ideps/supercluster/0.2.2 -Ideps/supercluster/0.2.2/include -Ideps/unique_resource/cba309e -Ideps/unique_resource/cba309e/include -Ideps/variant/1.1.4 -Ideps/variant/1.1.4/include -Ideps/vector-tile/1.0.0-rc7 -Ideps/vector-tile/1.0.0-rc7/include -Ideps/wagyu/0.4.3 -Ideps/wagyu/0.4.3/include -Iinclude -Iplatform/default -Iplatform/qt -Iplatform/qt/include -Isrc -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork/5.10.1/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui/5.10.1/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql/5.10.1/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1 -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore/5.10.1/QtCore -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtNetwork -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtGui -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtSql -isystem /nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/include/QtCore -I.moc -isystem /nix/store/71fay6zbq29ny7fyp0p9a7pqdpci4qrl-mesa-noglu-17.3.6-dev/include -I/nix/store/j4n5fiw6zfrccwkj48zylz7qllgpqili-qtbase-5.10.1-dev/mkspecs/linux-g++ -o .obj/src/mbgl/renderer/buckets/debug_bucket.o src/mbgl/renderer/buckets/debug_bucket.cpp
-building of '/nix/store/f3kkww43pvqgrnz4f42yikz7sw20hd7p-qtlocation-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/fjdpckq6vi0va8yi2j82nrbrza01mm2a-qtwebengine-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6p96ayfygagh1hf19qv20l4yislh9dky-qtwebkit-5.9.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1kly89m9ydban5h0dd9d3ymqd5630vik-python2.7-PyQt-5.10.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/s90grjhlrkx31cbxs3cvczxcrzpbxybc-python3.6-PyQt-5.10.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/9l0snk93fa5z8w6q78512jl21jkpy0wz-python2.7-python-poppler-qt5-0.24.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/30shxnxcda68vgbapampkms9s4r1hv3v-python3.6-python-poppler-qt5-0.24.2.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/30shxnxcda68vgbapampkms9s4r1hv3v-python3.6-python-poppler-qt5-0.24.2.drv', '/nix/store/9l0snk93fa5z8w6q78512jl21jkpy0wz-python2.7-python-poppler-qt5-0.24.2.drv' failed
+nixos-rebuild switch -I nixpkgs=http://nixos.org/channels/nixos-17.09/nixexprs.tar.xz
 ```
+
+The error message should mention the file locations of the libraries involved too.
+
+My nix-info output as a result of building like that doesn't return the correct answer. How to configure it such that it does return the configuration of the system and the right channel used for the system?
