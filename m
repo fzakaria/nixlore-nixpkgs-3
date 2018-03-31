@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] json_c: 0.13 -> 0.13.1
-Date: Sat, 31 Mar 2018 13:31:42 +0000
-Message-ID: <38222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] json_c: 0.13 -> 0.13.1
+Date: Sat, 31 Mar 2018 13:31:43 +0000
+Message-ID: <38222.patch.b7954524994a@nixpkgs.nixlore.dev>
+In-Reply-To: <38222@nixpkgs.nixlore.dev>
+References: <38222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38222/commits/b7954524994ac6b784351e4e8b58fea3ad74c4cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.13.1 with grep in /nix/store/3ckha7sbyy0la7qswa3b01n3wgnccqsf-json-c-0.13.1
 - directory tree listing: https://gist.github.com/cad3ba1104556e76a7088a0fd5427df9
-
-cc @lovek323 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38222
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/json-c/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
+index 315296ea2dfb..27d1b701f054 100644
+--- a/pkgs/development/libraries/json-c/default.nix
++++ b/pkgs/development/libraries/json-c/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, autoconf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "json-c-0.13";
++  name = "json-c-0.13.1";
+   src = fetchurl {
+     url    = "https://s3.amazonaws.com/json-c_releases/releases/${name}-nodoc.tar.gz";
+-    sha256 = "01jsr647faqrcbsrmzb52s9ppa9ll4pscz4nizk3xlp98q37cwl5";
++    sha256 = "0ch1v18wk703bpbyzj7h1mkwvsw4rw4qdwvgykscypvqq10678ll";
+   };
+ 
+   outputs = [ "out" "dev" ];
