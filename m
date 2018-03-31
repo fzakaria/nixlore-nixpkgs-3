@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos testing: significantly reduce deps needed for OCR tests
-Date: Sat, 31 Mar 2018 07:03:33 +0000
-Message-ID: <38181.c377671921@nixpkgs.nixlore.dev>
-In-Reply-To: <38181@nixpkgs.nixlore.dev>
-References: <38181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 21.0.3 -> 21.1.1
+Date: Sat, 31 Mar 2018 07:03:55 +0000
+Message-ID: <38187.c377671947@nixpkgs.nixlore.dev>
+In-Reply-To: <38187@nixpkgs.nixlore.dev>
+References: <38187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38181#issuecomment-377671921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38187#issuecomment-377671947
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38181&attempt_id=49063d3b-e55b-42f1-b65c-80502cf93d2c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38187&attempt_id=ef51f782-d64a-4cb2-aebf-894165092b42)
 
-Attempted: tests.slim, tests.sddm
+The following builds were skipped because they don't evaluate on x86_64-darwin: obs-studio
 
 Partial log (click to expand)
 ```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 22.98s
-cleaning up
-killing machine (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/0q7vi2a932sqz3pp1zrh60fdlgz1h6lj-vm-test-run-slim
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
