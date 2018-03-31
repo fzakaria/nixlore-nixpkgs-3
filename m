@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfst: 1.6.6 -> 1.6.7
-Date: Sat, 31 Mar 2018 07:54:40 +0000
-Message-ID: <38190.c377674705@nixpkgs.nixlore.dev>
-In-Reply-To: <38190@nixpkgs.nixlore.dev>
-References: <38190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 21.0.3 -> 21.1.1
+Date: Sat, 31 Mar 2018 08:05:13 +0000
+Message-ID: <38187.c377675290@nixpkgs.nixlore.dev>
+In-Reply-To: <38187@nixpkgs.nixlore.dev>
+References: <38187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38190#issuecomment-377674705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38187#issuecomment-377675290
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38190&attempt_id=57057821-4e18-4dc4-b947-2db3e7630f0d)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38187&attempt_id=1b4cea42-967a-434c-b3f6-e470f1f3f29a)
 
-Attempted: openfst
+Attempted: obs-studio
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin/fstshortestpath
-shrinking /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin/fstsymbols
-shrinking /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin/fstsynchronize
-shrinking /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin/fsttopsort
-shrinking /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin/fstunion
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/lib  /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7/bin
-patching script interpreter paths in /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7
-checking for references to /build in /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7...
-/nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7
+   Compiling backtrace v0.3.4
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/whsyh46wr0zfkw420xcc8ffgahszsd80-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bbqaq71xj30lggbbbf6calm3g7g56c02-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/syp60jp3487fpf730g1bl9zic8dhdvkz-vlc-2.2.8.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/dbwrry4mxbijmvyqf766cqs2pbav20n4-obs-studio-21.1.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/dbwrry4mxbijmvyqf766cqs2pbav20n4-obs-studio-21.1.1.drv' failed
 ```
