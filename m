@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qpdf: 8.0.0 -> 8.0.2
-Date: Sat, 31 Mar 2018 00:40:18 +0000
-Message-ID: <38159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpdf: 8.0.0 -> 8.0.2
+Date: Sat, 31 Mar 2018 00:40:19 +0000
+Message-ID: <38159.patch.f74293987ee5@nixpkgs.nixlore.dev>
+In-Reply-To: <38159@nixpkgs.nixlore.dev>
+References: <38159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38159/commits/f74293987ee585a5d4a7483a4eb05ceb16d402b8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,27 @@ These checks were done:
 - ran `/nix/store/ck7mhavin0im813rf4hawqswmrg47pc8-qpdf-8.0.2/bin/qpdf --version` and found version 8.0.2
 - found 8.0.2 with grep in /nix/store/ck7mhavin0im813rf4hawqswmrg47pc8-qpdf-8.0.2
 - directory tree listing: https://gist.github.com/3d0da50b8418a253f7a33f8df1e1ed7f
-
-cc @abbradar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38159
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/development/libraries/qpdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
+index 7f6c47a9a7fc..00ce51330487 100644
+--- a/pkgs/development/libraries/qpdf/default.nix
++++ b/pkgs/development/libraries/qpdf/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, libjpeg, zlib, perl }:
+ 
+-let version = "8.0.0";
++let version = "8.0.2";
+ in
+ stdenv.mkDerivation rec {
+   name = "qpdf-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
+-    sha256 = "01a1d5wyrj1m35d68yj0cyqfjyrwhxq2yqwaw5an1d1p4aaid8gz";
++    sha256 = "1hf8jfjar8p7v288d7ccmr8w171mv9kb86b6hq1nk58mnlq1g7mh";
+   };
+ 
+   nativeBuildInputs = [ perl ];
