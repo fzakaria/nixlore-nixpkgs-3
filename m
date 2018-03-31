@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdns-recursor: 4.1.1 -> 4.1.2
-Date: Sat, 31 Mar 2018 04:21:37 +0000
-Message-ID: <38169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 4.1.1 -> 4.1.2
+Date: Sat, 31 Mar 2018 04:21:38 +0000
+Message-ID: <38169.patch.22b2b6ad01a4@nixpkgs.nixlore.dev>
+In-Reply-To: <38169@nixpkgs.nixlore.dev>
+References: <38169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38169/commits/22b2b6ad01a4124031a73780c462a1c64eb69b85
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,25 @@ These checks were done:
 - ran `/nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2/bin/pdns_recursor --help` and found version 4.1.2
 - found 4.1.2 with grep in /nix/store/x1l2ipjyj57g4h4zb8pnggs4if00zv4x-pdns-recursor-4.1.2
 - directory tree listing: https://gist.github.com/78903ab083c7a33959374a77efcf439b
-
-cc @rnhmjoj for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38169
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index 25b333a46188..76f1bd91e33d 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -8,11 +8,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "pdns-recursor-${version}";
+-  version = "4.1.1";
++  version = "4.1.2";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "0srrw726qpwg69v75dwbxab9hk73x1wia4rcnmf7g5qr2k3h7swg";
++    sha256 = "0xpd8k7ahwrwabz05zbjmg54dmd4hm5hkbfn8m1ws6y4f7qm4inv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
