@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 27.8.0 -> 27.8.3
-Date: Sat, 31 Mar 2018 07:23:12 +0000
-Message-ID: <38189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 27.8.0 -> 27.8.3
+Date: Sat, 31 Mar 2018 07:23:13 +0000
+Message-ID: <38189.patch.e3a91b050bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <38189@nixpkgs.nixlore.dev>
+References: <38189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38189/commits/e3a91b050bfb227ce0643518c78931a99cd65f1a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 27.8.3 with grep in /nix/store/jnhd2rzskaad61xh3d3rs63hjy8cwi7y-palemoon-27.8.3
 - directory tree listing: https://gist.github.com/97a439e8880c3937586c5d06a2ac0844
-
-cc @rnhmjoj @AndersonTorres for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38189
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index f3eb38422c69..0c0ef501e996 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "palemoon-${version}";
+-  version = "27.8.0";
++  version = "27.8.3";
+ 
+   src = fetchFromGitHub {
+     name   = "palemoon-src";
+     owner  = "MoonchildProductions";
+     repo   = "Pale-Moon";
+     rev    = version + "_Release";
+-    sha256 = "0b08rzn50jg59rnjzx6dvsmj5dikfjipnmvhpkimvr38v8q7wdar";
++    sha256 = "1v3wliq8k5yq17ms214fhwka8x4l3sq8kja59dx4pbvczzb1zyzh";
+   };
+ 
+   desktopItem = makeDesktopItem {
