@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] closurecompiler: 20180204 -> 20180319
-Date: Sat, 31 Mar 2018 17:46:49 +0000
-Message-ID: <38244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] closurecompiler: 20180204 -> 20180319
+Date: Sat, 31 Mar 2018 17:46:50 +0000
+Message-ID: <38244.patch.a8cceae60305@nixpkgs.nixlore.dev>
+In-Reply-To: <38244@nixpkgs.nixlore.dev>
+References: <38244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38244/commits/a8cceae6030548cced40e4defd57234020eabf7d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,25 @@ These checks were done:
 - found 20180319 with grep in /nix/store/5cwv2kws2j74bchi3gd1fknaxglrplmi-closure-compiler-20180319
 - found 20180319 in filename of file in /nix/store/5cwv2kws2j74bchi3gd1fknaxglrplmi-closure-compiler-20180319
 - directory tree listing: https://gist.github.com/f4c40a73ba5b7b3b9eeb7c65db12a641
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38244
-base-commit: 55fadc51b345465049d0c72a048bf787ab85cc0f
+ pkgs/development/compilers/closure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+index 9472384020bc..de3126371bfa 100644
+--- a/pkgs/development/compilers/closure/default.nix
++++ b/pkgs/development/compilers/closure/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "closure-compiler-${version}";
+-  version = "20180204";
++  version = "20180319";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
+-    sha256 = "1nh4yznabwpp9k6flk9562w87d6sxk1fwwpk4d3knwy25iyn3mwq";
++    sha256 = "181cskxamq9vkrmb2c78v6hpknrzzp49vkzp53r9pisf5j0p7220";
+   };
+ 
+   sourceRoot = ".";
