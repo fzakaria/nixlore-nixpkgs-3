@@ -1,35 +1,31 @@
-From: "plumps" <plumps@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Global shortcuts triggering dbus commands are defunct in Plasma
-Date: Sat, 31 Mar 2018 13:04:43 +0000
-Message-ID: <38219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.90 -> 2.4.91
+Date: Sat, 31 Mar 2018 13:11:33 +0000
+Message-ID: <38217.c377692054@nixpkgs.nixlore.dev>
+In-Reply-To: <38217@nixpkgs.nixlore.dev>
+References: <38217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38219
-X-GitHub-Login: plumps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38217#issuecomment-377692054
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38217&attempt_id=afd8bc19-fef2-4f37-a616-6e1c68ced6b1)
 
-Global shortcuts can trigger Plasma Api via dbus. Like it's done for taking a screenshot with Spectactle. Unfortunately this doesn't work for any dbus related Shortcuts. Mapping Plasma internal commands (e.g. switch between applications) works though.
+The following builds were skipped because they don't evaluate on x86_64-darwin: libdrm
 
-![Screenshot](https://i.imgur.com/MmF7KTq.png)
+Partial log (click to expand)
+```
 
-### Steps to reproduce
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-Install spectacle and press the `<PrintSc>` button.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
-## Technical details
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.09pre133621.56fb68dcef4 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos"`
- - channels(plumps): `"nixpkgs-18.09pre133875.182dd989461"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38219
+```
