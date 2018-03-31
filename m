@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efl: patch binary to handle manual dependency on libcurl.so
-Date: Sat, 31 Mar 2018 17:32:08 +0000
-Message-ID: <37920.merged.1522517528@nixpkgs.nixlore.dev>
-In-Reply-To: <37920@nixpkgs.nixlore.dev>
-References: <37920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackage.nipype: fix build
+Date: Sat, 31 Mar 2018 18:46:43 +0000
+Message-ID: <37952.c377714624@nixpkgs.nixlore.dev>
+In-Reply-To: <37952@nixpkgs.nixlore.dev>
+References: <37952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37920
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37952#issuecomment-377714624
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d060c3d7f9198f9cb23a5870831baa346c19ca6b.
+@GrahamcOfBorg build python2.pkgs.nipype python3.pkgs.nipype
