@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grails: 3.3.2 -> 3.3.3
-Date: Sat, 31 Mar 2018 14:46:55 +0000
-Message-ID: <38230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grails: 3.3.2 -> 3.3.3
+Date: Sat, 31 Mar 2018 14:46:56 +0000
+Message-ID: <38230.patch.661115a45ded@nixpkgs.nixlore.dev>
+In-Reply-To: <38230@nixpkgs.nixlore.dev>
+References: <38230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38230/commits/661115a45dedafa289dc7cb8d53bdf13dc817a87
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,25 @@ These checks were done:
 - found 3.3.3 with grep in /nix/store/frwxcwdrb1krnp6pz6cijgnr95wf4qcy-grails-3.3.3
 - found 3.3.3 in filename of file in /nix/store/frwxcwdrb1krnp6pz6cijgnr95wf4qcy-grails-3.3.3
 - directory tree listing: https://gist.github.com/2469271cf9e5770d815f84baf8ff7bc7
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38230
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/web/grails/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index b15109757f2c..80731de84fb2 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "grails-${version}";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
+-    sha256 = "0rr1q84zgr8xvy40w0wq9ai9gilyn6by4j6av02aszjxciqblvzd";
++    sha256 = "087bd1vjpg0wghqbkyldmzma7ziqi7hf745chfr31x8cn5ys0jji";
+   };
+ 
+   buildInputs = [ unzip ];
