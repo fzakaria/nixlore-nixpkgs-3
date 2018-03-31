@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkwave: 3.3.87 -> 3.3.89
-Date: Sat, 31 Mar 2018 14:31:52 +0000
-Message-ID: <38227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkwave: 3.3.87 -> 3.3.89
+Date: Sat, 31 Mar 2018 14:31:53 +0000
+Message-ID: <38227.patch.15981cc3e3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <38227@nixpkgs.nixlore.dev>
+References: <38227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38227/commits/15981cc3e3e0de6fc556b502a025bd56402ae30c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -120,9 +122,25 @@ These checks were done:
 - ran `/nix/store/njhhnirg6nvrvkx8n6fb3nzwzj491h34-gtkwave-3.3.89/bin/vermin -h` and found version 3.3.89
 - found 3.3.89 with grep in /nix/store/njhhnirg6nvrvkx8n6fb3nzwzj491h34-gtkwave-3.3.89
 - directory tree listing: https://gist.github.com/69f7a88d0a20c6860e8ee145090b3375
-
-cc @thoughtpolice @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38227
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/applications/science/electronics/gtkwave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
+index 4da7f0f608f7..671c53365aba 100644
+--- a/pkgs/applications/science/electronics/gtkwave/default.nix
++++ b/pkgs/applications/science/electronics/gtkwave/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gtkwave-${version}";
+-  version = "3.3.87";
++  version = "3.3.89";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/gtkwave/${name}.tar.gz";
+-    sha256 = "0yjvxvqdl276wv0y55bqxwna6lwc99hy6dkfiy6bij3nd1qm5rf6";
++    sha256 = "1j7byy0kmapa66dp17gjvs4pa4gckjccljydixswdknpxs5ma45g";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
