@@ -1,31 +1,31 @@
-From: =?utf-8?q?Johannes_L=C3=B6tzsch?= <github@johannesloetzsch.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fixed typo
-Date: Sat, 31 Mar 2018 21:34:14 +0000
-Message-ID: <38259.patch.a0fb6edc62fa@nixpkgs.nixlore.dev>
-In-Reply-To: <38259@nixpkgs.nixlore.dev>
-References: <38259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imbalanced-learn: 0.3.2 -> 0.3.3, fix build
+Date: Sat, 31 Mar 2018 21:38:33 +0000
+Message-ID: <38245.c377725319@nixpkgs.nixlore.dev>
+In-Reply-To: <38245@nixpkgs.nixlore.dev>
+References: <38245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38259/commits/a0fb6edc62fae1af0b294630f06cd6f6fe39b2a8
-X-GitHub-Login: johannesloetzsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38245#issuecomment-377725319
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38245&attempt_id=3d139981-77bb-45be-97fe-f977a90f10be)
 
-diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
-index 808257ca121f..a0f7341571ce 100644
---- a/pkgs/servers/monitoring/plugins/default.nix
-+++ b/pkgs/servers/monitoring/plugins/default.nix
-@@ -62,7 +62,7 @@ _EOF
-   '';
- 
-   meta = {
--    description = "Official monitoring plugins for Nagios/Ichinga/Sensu and others.";
-+    description = "Official monitoring plugins for Nagios/Icinga/Sensu and others.";
-     homepage    = https://www.monitoring-plugins.org;
-     license     = licenses.gpl2;
-     platforms   = platforms.linux;
+Attempted: python27Packages.imbalanced-learn, python36Packages.imbalanced-learn
+
+Partial log (click to expand)
+```
+........................................................................ [ 67%]
+................................................................         [ 68%]
+../../nix/store/v67mrh16nc6169icwhivb2b98l742lqc-python2.7-pandas-0.22.0/lib/python2.7/site-packages/pandas/tests/io/formats/test_printing.py . [ 68%]
+......sssss                                                              [ 68%]
+../../nix/store/v67mrh16nc6169icwhivb2b98l742lqc-python2.7-pandas-0.22.0/lib/python2.7/site-packages/pandas/tests/io/formats/test_style.py . [ 68%]
+building of '/nix/store/qaan05bxk57cz3gcqn1ykld9v4884p22-python2.7-pandas-0.22.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/gm853kvwibpnc5l24pgfypdkcqvzxsxv-python2.7-imbalanced-learn-0.3.3.drv': 2 dependencies couldn't be built
+building of '/nix/store/qs99hvyac7xkv7fzazgqwlhxkvkc0rc1-python3.6-pandas-0.22.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/mxgbrhmla632fjrzn525b9m7qi0wdpqh-python3.6-imbalanced-learn-0.3.3.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/gm853kvwibpnc5l24pgfypdkcqvzxsxv-python2.7-imbalanced-learn-0.3.3.drv', '/nix/store/mxgbrhmla632fjrzn525b9m7qi0wdpqh-python3.6-imbalanced-learn-0.3.3.drv' failed
+```
