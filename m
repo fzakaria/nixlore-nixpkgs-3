@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtbitcointrader: 1.10.01 -> 1.40.13
-Date: Sat, 31 Mar 2018 00:55:20 +0000
-Message-ID: <38160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtbitcointrader: 1.10.01 -> 1.40.13
+Date: Sat, 31 Mar 2018 00:55:21 +0000
+Message-ID: <38160.patch.63e0da91c7d2@nixpkgs.nixlore.dev>
+In-Reply-To: <38160@nixpkgs.nixlore.dev>
+References: <38160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38160/commits/63e0da91c7d2dba02b116a9418070f773f8eb927
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,28 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/95cf4d47d097431369b8e95e4720f1f4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38160
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/applications/misc/qtbitcointrader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/qtbitcointrader/default.nix b/pkgs/applications/misc/qtbitcointrader/default.nix
+index 3a2ec62222f0..90908c67b4e0 100644
+--- a/pkgs/applications/misc/qtbitcointrader/default.nix
++++ b/pkgs/applications/misc/qtbitcointrader/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, qt5 }:
+ 
+ let
+-  version = "1.10.01";
++  version = "1.40.13";
+ in
+ stdenv.mkDerivation {
+   name = "qtbitcointrader-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/JulyIGHOR/QtBitcoinTrader/archive/v${version}.tar.gz";
+-    sha256 = "0pgj8rsk9yxvls7yjpzblzbci2vvd0mlf9c7wdbjhwf6qyi7dfi3";
++    sha256 = "0d6b9ls742nghzg5y97dx7myvv8i88f0s27lhr52yy4833hdxdwn";
+   };
+ 
+   buildInputs = [ qt5.qtbase qt5.qtmultimedia qt5.qtscript ];
