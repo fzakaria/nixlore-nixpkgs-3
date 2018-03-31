@@ -1,21 +1,15 @@
-From: "jacobdillon" <jacobdillon@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multiple applications with .desktop file not missing/provided
-Date: Sat, 31 Mar 2018 02:21:21 +0000
-Message-ID: <36953.c377659104@nixpkgs.nixlore.dev>
-In-Reply-To: <36953@nixpkgs.nixlore.dev>
-References: <36953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysqlconnectorcpp: 1.1.7 -> 1.1.9
+Date: Sat, 31 Mar 2018 10:23:50 +0000
+Message-ID: <36609.merged.1522491830@nixpkgs.nixlore.dev>
+In-Reply-To: <36609@nixpkgs.nixlore.dev>
+References: <36609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36953#issuecomment-377659104
-X-GitHub-Login: jacobdillon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36609
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cx405 Certainly
-
-Here are some other applications I've noticed do not have desktop files:
-- logisim
-- dwarf-fortress
-- xonotic
-- gzdoom
+Merged into master as 91c162e66a157fef91fa5610ababf5f425f9c469.
