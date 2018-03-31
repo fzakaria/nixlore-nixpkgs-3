@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtins: 3.5 -> 4.0
-Date: Sat, 31 Mar 2018 11:28:31 +0000
-Message-ID: <38208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtins: 3.5 -> 4.0
+Date: Sat, 31 Mar 2018 11:28:32 +0000
+Message-ID: <38208.patch.55f6e0b28453@nixpkgs.nixlore.dev>
+In-Reply-To: <38208@nixpkgs.nixlore.dev>
+References: <38208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38208/commits/55f6e0b284530a8fceca9f72e2aea884a9963b8d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,27 @@ These checks were done:
 - found 4.0 with grep in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0
 - found 4.0 in filename of file in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0
 - directory tree listing: https://gist.github.com/26990576c9472ca38b4d21613157856b
-
-cc @fdns for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38208
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/libtins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtins/default.nix b/pkgs/development/libraries/libtins/default.nix
+index efd63148fb10..1af7548ac962 100644
+--- a/pkgs/development/libraries/libtins/default.nix
++++ b/pkgs/development/libraries/libtins/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libtins-${version}";
+-  version = "3.5";
++  version = "4.0";
+   
+   src = fetchFromGitHub {
+     owner = "mfontanini";
+     repo = "libtins";
+     rev = "v${version}";
+-    sha256 = "00d1fxyg8q6djljm79ms69gcrsqxxksny3b16v99bzf3aivfss5x";
++    sha256 = "13sdqad976j7gq2k1il6g51yxwr8rlqdkzf1kj9mzhihjq8541qs";
+   };
+ 
+   postPatch = ''
