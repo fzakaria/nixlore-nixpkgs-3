@@ -1,33 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightstep-tracer-cpp: mark as broken
-Date: Sat, 31 Mar 2018 17:23:26 +0000
-Message-ID: <38242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightstep-tracer-cpp: mark as broken
+Date: Sat, 31 Mar 2018 17:23:27 +0000
+Message-ID: <38242.patch.eea21b28356a@nixpkgs.nixlore.dev>
+In-Reply-To: <38242@nixpkgs.nixlore.dev>
+References: <38242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38242/commits/eea21b28356ab7d0f02680b34589846dc45d96f0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 needs an update + https://github.com/opentracing/opentracing-cpp
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/lightstep-tracer-cpp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38242
-base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
+diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+index f5660e93d79a..f2a8d75a9cbb 100644
+--- a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
++++ b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ cstrahan ];
++    broken = true; # 2018-02-16
+   };
+ }
