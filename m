@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ted: init at 2.23
-Date: Sat, 31 Mar 2018 20:07:00 +0000
-Message-ID: <38252.c377719681@nixpkgs.nixlore.dev>
-In-Reply-To: <38252@nixpkgs.nixlore.dev>
-References: <38252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.10.1 -> 0.11.1
+Date: Sat, 31 Mar 2018 20:09:16 +0000
+Message-ID: <38254.c377719815@nixpkgs.nixlore.dev>
+In-Reply-To: <38254@nixpkgs.nixlore.dev>
+References: <38254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38252#issuecomment-377719681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38254#issuecomment-377719815
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38252&attempt_id=2f619341-eac3-42ab-9201-17c96738c07c)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38254&attempt_id=cb80b374-3fad-4565-99c8-b77b2715b367)
 
-Attempted: ted
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel
 
 Partial log (click to expand)
 ```
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/rtf2txt.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/rtf2html.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/fixOpenOfficeRtf.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/rtf2epub.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/rtf2pdf.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/rtf2ps.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/examples/gsafm.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23/share/Ted/fontsdocs/checkfontsdocs.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-checking for references to /tmp/nix-build-ted-2.23.drv-0 in /nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23...
-/nix/store/dj9hjp0s516i9h5iv32bzrzzlqij4bj0-ted-2.23
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
