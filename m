@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: 2.8.4 -> 2.8.5
-Date: Sat, 31 Mar 2018 17:24:36 +0000
-Message-ID: <38243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdcm: 2.8.4 -> 2.8.5
+Date: Sat, 31 Mar 2018 17:24:37 +0000
+Message-ID: <38243.patch.aa753ed896f8@nixpkgs.nixlore.dev>
+In-Reply-To: <38243@nixpkgs.nixlore.dev>
+References: <38243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38243/commits/aa753ed896f826f22c3ebb05640cc86201111e11
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -101,7 +103,26 @@ These checks were done:
 - found 2.8.5 with grep in /nix/store/ad2zv13plf5b02jqmbfamm9rj4nbf8ff-gdcm-2.8.5
 - found 2.8.5 in filename of file in /nix/store/ad2zv13plf5b02jqmbfamm9rj4nbf8ff-gdcm-2.8.5
 - directory tree listing: https://gist.github.com/394151986c20ad18aa843271bc40a48f
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38243
-base-commit: f53175bf0b455c63779e277284857ba55ac4c025
+ pkgs/development/libraries/gdcm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 6da29ef2a3c4..47f9e9c66760 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, vtk }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.8.4";
++  version = "2.8.5";
+   name = "gdcm-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gdcm/${name}.tar.bz2";
+-    sha256 = "1wjs9sfdi1v4bm750xl26mik5zyvmlk88jy2zf2jsm9y3qmcyfff";
++    sha256 = "0aiwmxwa67zsb2sbadf8r2p9018qhc8gycb04kfrsf7rskz3x2h5";
+   };
+ 
+   dontUseCmakeBuildDir = true;
