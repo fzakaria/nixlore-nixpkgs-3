@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdkafka: 0.11.3 -> 0.11.4
-Date: Sat, 31 Mar 2018 12:43:43 +0000
-Message-ID: <38215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdkafka: 0.11.3 -> 0.11.4
+Date: Sat, 31 Mar 2018 12:43:44 +0000
+Message-ID: <38215.patch.9f447ca367f6@nixpkgs.nixlore.dev>
+In-Reply-To: <38215@nixpkgs.nixlore.dev>
+References: <38215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38215/commits/9f447ca367f6717607421ccd47e1855d6c3d9b1e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.11.4 with grep in /nix/store/p7dbh8kabl3bqr28icnkzp55s6636mpl-rdkafka-0.11.4
 - directory tree listing: https://gist.github.com/ab8b067a5f31e07af4ed6b1dbdc1a8a4
-
-cc @boothead @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38215
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/rdkafka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+index bb43a49235bd..b0e43e08653f 100644
+--- a/pkgs/development/libraries/rdkafka/default.nix
++++ b/pkgs/development/libraries/rdkafka/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rdkafka-${version}";
+-  version = "0.11.3";
++  version = "0.11.4";
+ 
+   src = fetchFromGitHub {
+     owner = "edenhill";
+     repo = "librdkafka";
+     rev = "v${version}";
+-    sha256 = "17ghq0kzk2fdpxhr40xgg3s0p0n0gkvd0d85c6jsww3mj8v5xd14";
++    sha256 = "11ps8sy4v8yvj4sha7d1q3rmhfw7l1rd52rnl01xam9862yasahs";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
