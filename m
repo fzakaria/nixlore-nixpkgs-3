@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.stdint: 0.3.0 -> 0.5.0
-Date: Sat, 31 Mar 2018 06:21:55 +0000
-Message-ID: <38185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.stdint: 0.3.0 -> 0.5.0
+Date: Sat, 31 Mar 2018 06:21:56 +0000
+Message-ID: <38185.patch.676a19ff8551@nixpkgs.nixlore.dev>
+In-Reply-To: <38185@nixpkgs.nixlore.dev>
+References: <38185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38185/commits/676a19ff8551b7e133fd4265e6ed7ca80911afed
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.0 with grep in /nix/store/cdk364zsik7s521fmy4x3h81gs22zxli-ocaml4.05.0-stdint-0.5.0
 - directory tree listing: https://gist.github.com/ef751f20c22e979145384a6ae474b9a8
-
-cc @gebner for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38185
-base-commit: 136a6d942653748fd3c77a263082206c45da3c2e
+ pkgs/development/ocaml-modules/stdint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+index 42771d1e35f1..129f9dd7289f 100644
+--- a/pkgs/development/ocaml-modules/stdint/default.nix
++++ b/pkgs/development/ocaml-modules/stdint/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-stdint-${version}";
+-  version = "0.3.0";
++  version = "0.5.0";
+   src = fetchFromGitHub {
+     owner = "andrenth";
+     repo = "ocaml-stdint";
+     rev = version;
+-    sha256 = "18nh23yx4ghgq7mjf4mdyq8kj1fdw5d0abw919s8n4mv21cmpwia";
++    sha256 = "1xjzqq13m7cqrfwa6vcwxirm17w8bx025dgnjqjgd3k2lxfgd1j7";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild ];
