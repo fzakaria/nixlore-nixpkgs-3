@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwacom: 0.28 -> 0.29
-Date: Sat, 31 Mar 2018 12:13:37 +0000
-Message-ID: <38212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwacom: 0.28 -> 0.29
+Date: Sat, 31 Mar 2018 12:13:38 +0000
+Message-ID: <38212.patch.2d57df881fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <38212@nixpkgs.nixlore.dev>
+References: <38212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38212/commits/2d57df881fc15d3e4806490af0cce1760d964c5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,25 @@ These checks were done:
 - ran `/nix/store/pdk4f0vsb3ynh1jdvqfinji6grl47m8m-libwacom-0.29/bin/libwacom-list-local-devices help` got 0 exit code
 - found 0.29 with grep in /nix/store/pdk4f0vsb3ynh1jdvqfinji6grl47m8m-libwacom-0.29
 - directory tree listing: https://gist.github.com/cc947710a926712edfc2c49d7f55510b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38212
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/libwacom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index 8e36edff7edd..cc3f19ab7d31 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libwacom-${version}";
+-  version = "0.28";
++  version = "0.29";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/linuxwacom/libwacom/${name}.tar.bz2";
+-    sha256 = "1vv768870597rvwxdb59v6pjn1pxaxg4r6znbb5j3cl828q35mp7";
++    sha256 = "1diklgcjhmvcxi9p1ifp6wcnyr6k7z9jhrlzfhzjqd6zipk01slw";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
