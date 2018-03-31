@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdvdcss: 1.4.1 -> 1.4.2
-Date: Sat, 31 Mar 2018 11:13:28 +0000
-Message-ID: <38206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdvdcss: 1.4.1 -> 1.4.2
+Date: Sat, 31 Mar 2018 11:13:29 +0000
+Message-ID: <38206.patch.46a99d140927@nixpkgs.nixlore.dev>
+In-Reply-To: <38206@nixpkgs.nixlore.dev>
+References: <38206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38206/commits/46a99d140927686fe5c04e1dd96a6cc5d907c4d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4.2 with grep in /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2
 - directory tree listing: https://gist.github.com/8d034c11cb818a43ba4b289989a957a3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38206
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/libdvdcss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdvdcss/default.nix b/pkgs/development/libraries/libdvdcss/default.nix
+index 66cb5215a8a9..f18e0622d0cc 100644
+--- a/pkgs/development/libraries/libdvdcss/default.nix
++++ b/pkgs/development/libraries/libdvdcss/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libdvdcss-${version}";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin IOKit;
+ 
+   src = fetchurl {
+     url = "http://get.videolan.org/libdvdcss/${version}/${name}.tar.bz2";
+-    sha256 = "1b7awvyahivglp7qmgx2g5005kc5npv257gw7wxdprjsnx93f1zb";
++    sha256 = "0x957zzpf4w2cp8zlk29prj8i2q6hay3lzdzsyz8y3cwxivyvhkq";
+   };
+ 
+   meta = with stdenv.lib; {
