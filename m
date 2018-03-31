@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsolv: 0.6.33 -> 0.6.34
-Date: Sat, 31 Mar 2018 11:43:33 +0000
-Message-ID: <38209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsolv: 0.6.33 -> 0.6.34
+Date: Sat, 31 Mar 2018 11:43:34 +0000
+Message-ID: <38209.patch.ea18a00a76e4@nixpkgs.nixlore.dev>
+In-Reply-To: <38209@nixpkgs.nixlore.dev>
+References: <38209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38209/commits/ea18a00a76e4fddd041a06dae75e56583ef21b0b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,9 +35,28 @@ These checks were done:
 - ran `/nix/store/bs3l8vgzajfslygxd6428x9agz7k0sdz-libsolv-0.6.34/bin/deltainfoxml2solv -h` got 0 exit code
 - found 0.6.34 with grep in /nix/store/bs3l8vgzajfslygxd6428x9agz7k0sdz-libsolv-0.6.34
 - directory tree listing: https://gist.github.com/55d7c975b96261e699fe5ba6b9bdddec
-
-cc @copumpkin for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38209
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/libsolv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
+index 396bd09921fe..2d5fa20c7cf8 100644
+--- a/pkgs/development/libraries/libsolv/default.nix
++++ b/pkgs/development/libraries/libsolv/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, zlib, expat, rpm, db }:
+ 
+ stdenv.mkDerivation rec {
+-  rev  = "0.6.33";
++  rev  = "0.6.34";
+   name = "libsolv-${rev}";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner  = "openSUSE";
+     repo   = "libsolv";
+-    sha256 = "1vf8mwqzjjqkd5ir71h4lifybibs5nhqgfgq5zzlazby02zx2yiz";
++    sha256 = "1knr48dilg8kscbmpjvd7m2krvgcdq0f9vpbqcgmxxa969mzrcy7";
+   };
+ 
+   cmakeFlags = "-DENABLE_RPMMD=true -DENABLE_RPMDB=true -DENABLE_PUBKEY=true -DENABLE_RPMDB_BYRPMHEADER=true";
