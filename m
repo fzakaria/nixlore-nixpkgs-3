@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nspr: 4.18 -> 4.19
-Date: Sat, 31 Mar 2018 11:24:45 +0000
-Message-ID: <38199.c377686142@nixpkgs.nixlore.dev>
-In-Reply-To: <38199@nixpkgs.nixlore.dev>
-References: <38199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdvdcss: 1.4.1 -> 1.4.2
+Date: Sat, 31 Mar 2018 11:26:43 +0000
+Message-ID: <38206.c377686252@nixpkgs.nixlore.dev>
+In-Reply-To: <38206@nixpkgs.nixlore.dev>
+References: <38206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38199#issuecomment-377686142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38206#issuecomment-377686252
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38199&attempt_id=056f4fe9-4b61-4574-b716-9b80148b6ad4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38206&attempt_id=3bd856b1-7b03-4bff-9a06-6ee3e4b80519)
 
-Attempted: nspr
+Attempted: libdvdcss
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/9lw9z7w4kn10ipyzxhl5kavlbpxr9nhx-apple-framework-IOKit.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/cr6ljb2a7akj8qf4f9c98jlw7xjvmvkx-apple-framework-NetFS.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/xw3sikhb1xx5bw4ps9s025drvp33j5lb-apple-framework-OpenDirectory.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/s1r8fysw6fwxjfcw1gjhnhq8aax92lam-apple-framework-CoreAudio.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/hykrpjlf7vdhld3ryq73yqjhf4z1x37x-apple-framework-DiskArbitration.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/n06h4bvgd1xsr276h1k036jv9xayza2g-apple-framework-Security.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/cr5hcsfzf7g561g8mmv8dyv0wc6zrs40-apple-framework-ServiceManagement.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/cb8nxhiyia7baj6bznllfr8jfk3n6m02-apple-framework-CoreServices.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/rc45r40zakbzgi08ss4lpxq4wbd7c62k-nspr-4.19.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/rc45r40zakbzgi08ss4lpxq4wbd7c62k-nspr-4.19.drv' failed
+ /nix/store/qrxs7sabhqcr3j9ai0j0cp58zfnny0jz-coreutils-8.29/bin/install -c -m 644 src/dvdcss/dvdcss.h src/dvdcss/version.h '/nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2/include/dvdcss'
+make[1]: Leaving directory '/tmp/nix-build-libdvdcss-1.4.2.drv-0/libdvdcss-1.4.2'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2
+shrinking /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2/lib/libdvdcss.so.2.2.0
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2/lib
+patching script interpreter paths in /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2
+checking for references to /tmp/nix-build-libdvdcss-1.4.2.drv-0 in /nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2...
+/nix/store/4fb959a9v1a5nv65smypcp3vxk3j1jhl-libdvdcss-1.4.2
 ```
