@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
-Date: Sat, 31 Mar 2018 11:03:34 +0000
-Message-ID: <37971.rc178429593@nixpkgs.nixlore.dev>
+Date: Sat, 31 Mar 2018 11:04:20 +0000
+Message-ID: <37971.rc178429605@nixpkgs.nixlore.dev>
 In-Reply-To: <37971.rc178311860@nixpkgs.nixlore.dev>
 References: <37971@nixpkgs.nixlore.dev> <37971.rc178311860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#discussion_r178429593
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#discussion_r178429605
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    # although pytest is a runtime dependency, do not add it as
 >    # propagatedBuildInputs in order to allow packages depend on another version
 
-It can stay as it is.
+Ok, thanks! Then I think this should be ready to merge.
