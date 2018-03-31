@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-themes: 3.22.15 -> 3.22.16
-Date: Sat, 31 Mar 2018 09:16:35 +0000
-Message-ID: <38198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-themes: 3.22.15 -> 3.22.16
+Date: Sat, 31 Mar 2018 09:16:36 +0000
+Message-ID: <38198.patch.761e26951058@nixpkgs.nixlore.dev>
+In-Reply-To: <38198@nixpkgs.nixlore.dev>
+References: <38198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38198/commits/761e26951058a11e2aa2cfa25309506636032b3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.22.16 with grep in /nix/store/vjm6m5yyzsrwv51iryqq326w3829dx2c-mate-themes-3.22.16
 - directory tree listing: https://gist.github.com/d3a254df8c888718ac16edea0d4dce1d
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38198
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/desktops/mate/mate-themes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
+index c68b8b7d9bd8..9d82d439c825 100644
+--- a/pkgs/desktops/mate/mate-themes/default.nix
++++ b/pkgs/desktops/mate/mate-themes/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-themes-${version}";
+-  version = "3.22.15";
++  version = "3.22.16";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/themes/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0cmlbj6vlkavdirc5xnsgwmy0m11bj9yrbv1dkq46n1s23rvv6wg";
++    sha256 = "1k8qp2arjv4vj8kyjhjgyj5h46jy0darlfh48l5h25623z1firdj";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
