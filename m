@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ssl: 0.5.4 -> 0.5.5
-Date: Sat, 31 Mar 2018 05:51:51 +0000
-Message-ID: <38183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ssl: 0.5.4 -> 0.5.5
+Date: Sat, 31 Mar 2018 05:51:52 +0000
+Message-ID: <38183.patch.fc442fef92af@nixpkgs.nixlore.dev>
+In-Reply-To: <38183@nixpkgs.nixlore.dev>
+References: <38183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38183/commits/fc442fef92afa1751d49e251ae3265f16f3fccb2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.5 with grep in /nix/store/07s2f76gcv770rgdhnj5bxy5zyy4w7ix-ocaml4.05.0-ssl-0.5.5
 - directory tree listing: https://gist.github.com/ebb0545b605a5199102d6277726bbc02
-
-cc @maggesi for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38183
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/development/ocaml-modules/ssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
+index 3886af37512f..b24d799cf28e 100644
+--- a/pkgs/development/ocaml-modules/ssl/default.nix
++++ b/pkgs/development/ocaml-modules/ssl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-ssl-${version}";
+-  version = "0.5.4";
++  version = "0.5.5";
+ 
+   src = fetchzip {
+     url = "https://github.com/savonet/ocaml-ssl/releases/download/${version}/ocaml-ssl-${version}.tar.gz";
+-    sha256 = "01sy3f94b463ff7dmkfsv67jh8g8h20wh7npjwqilniif7lgf4l3";
++    sha256 = "0j5zvsx51dg5r7sli7bakv7gfd29z890h0xzi876pg9vywwz9w7l";
+   };
+ 
+   buildInputs = [which ocaml findlib];
