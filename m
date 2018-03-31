@@ -1,34 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php56: 5.6.34 -> 5.6.35
-Date: Sat, 31 Mar 2018 08:51:33 +0000
-Message-ID: <38195.patch.130008101d59@nixpkgs.nixlore.dev>
-In-Reply-To: <38195@nixpkgs.nixlore.dev>
-References: <38195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-slim-9_x: 9.8.0 -> 9.10.1
+Date: Sat, 31 Mar 2018 08:55:33 +0000
+Message-ID: <38193.c377678002@nixpkgs.nixlore.dev>
+In-Reply-To: <38193@nixpkgs.nixlore.dev>
+References: <38193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38195/commits/130008101d598cb183be75b7c0665cfd6cf8e22b
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38193#issuecomment-377678002
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: http://www.php.net/ChangeLog-5.php#5.6.35
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38193&attempt_id=063ca320-dba5-4dc4-a1a7-e4e211fdc9b2)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 23bdc0b0fa12..7cb9b4dea7f6 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -338,8 +338,8 @@ let
- 
- in {
-   php56 = generic {
--    version = "5.6.34";
--    sha256 = "1kgjgkabhrm8ksmh6j3m59vm85n401mcn7inh03hnjzfijflk7z1";
-+    version = "5.6.35";
-+    sha256 = "14ivsxdny0s7qm9pf773pafs8xzlzzpmaz039lwymn11rblsfy7f";
-   };
- 
-   php70 = generic {
+Attempted: nodejs-slim-9_x
+
+Partial log (click to expand)
+```
+installing /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1/include/node/libplatform/libplatform-export.h
+installing /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1/include/node/libplatform/libplatform.h
+installing /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1/include/node/libplatform/v8-tracing.h
+patching script interpreter paths in /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1
+post-installation fixup
+gzipping man pages under /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1/share/man/
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1/bin
+patching script interpreter paths in /nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1
+/nix/store/wgalb6qqz4nwdm5kcn4y2ryhpzlf76lg-nodejs-slim-9.10.1
+```
