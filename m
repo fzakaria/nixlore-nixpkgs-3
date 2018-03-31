@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itk: 4.12.2 -> 4.13.0
-Date: Sat, 31 Mar 2018 13:16:40 +0000
-Message-ID: <38221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itk: 4.12.2 -> 4.13.0
+Date: Sat, 31 Mar 2018 13:16:41 +0000
+Message-ID: <38221.patch.a6b18034e9cf@nixpkgs.nixlore.dev>
+In-Reply-To: <38221@nixpkgs.nixlore.dev>
+References: <38221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38221/commits/a6b18034e9cf6ad84948745a201e4a40ae43d801
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.13.0 with grep in /nix/store/9dfpbhp02y597y9zw3xvdcjsb8w3gqjv-itk-4.13.0
 - directory tree listing: https://gist.github.com/4a6da5cc90a5718caa480eba957def8f
-
-cc @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38221
-base-commit: 113f0ff3b1b185db99250e6a14b7ae53019ad75b
+ pkgs/development/libraries/itk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
+index bb90ec4831ac..10c160eacc6e 100644
+--- a/pkgs/development/libraries/itk/default.nix
++++ b/pkgs/development/libraries/itk/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, fetchpatch, cmake, libX11, libuuid, xz, vtk }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "itk-4.12.2";
++  name = "itk-4.13.0";
+ 
+   src = fetchurl {
+-    url = mirror://sourceforge/itk/InsightToolkit-4.12.2.tar.xz;
+-    sha256 = "1qw9mxbh083siljygahl4gdfv91xvfd8hfl7ghwii19f60xrvn2w";
++    url = mirror://sourceforge/itk/InsightToolkit-4.13.0.tar.xz;
++    sha256 = "09d1gmqx3wbdfgwf7r91r12m2vknviv0i8wxwh2q9w1vrpizrczy";
+   };
+ 
+   cmakeFlags = [
