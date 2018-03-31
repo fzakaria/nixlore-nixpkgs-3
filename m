@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.10.0 -> 1.10.3
-Date: Sat, 31 Mar 2018 10:28:20 +0000
-Message-ID: <38202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.10.0 -> 1.10.3
+Date: Sat, 31 Mar 2018 10:28:21 +0000
+Message-ID: <38202.patch.0e48f5ffb3f3@nixpkgs.nixlore.dev>
+In-Reply-To: <38202@nixpkgs.nixlore.dev>
+References: <38202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38202/commits/0e48f5ffb3f35707b6dc1001da5ed31c05af1ee9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,25 @@ These checks were done:
 - ran `/nix/store/h8pwbpjg88axygjj65y4y7lbq2z0m5lp-libinput-1.10.3/bin/libinput --help` got 0 exit code
 - found 1.10.3 with grep in /nix/store/h8pwbpjg88axygjj65y4y7lbq2z0m5lp-libinput-1.10.3
 - directory tree listing: https://gist.github.com/27c5534de9dd9c8e7237f21c2dc8e824
-
-cc @codyopel @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38202
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 0e2458a38959..6773b7c1b1f1 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -16,11 +16,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.10.0";
++  version = "1.10.3";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "0mrzsf0349d1g68lizkzxw7vaw459fl8xhl7v0s8njb31hp2riy2";
++    sha256 = "0002xk9cqzpqrlhgav1wp8nimsbp9d2w8rd8mgygczq2hjar0lhd";
+   };
+ 
+   outputs = [ "out" "dev" ];
