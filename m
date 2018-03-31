@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] byobu: 5.124 -> 5.125
-Date: Sat, 31 Mar 2018 23:03:56 +0000
-Message-ID: <38265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] byobu: 5.124 -> 5.125
+Date: Sat, 31 Mar 2018 23:03:57 +0000
+Message-ID: <38265.patch.b603da767b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <38265@nixpkgs.nixlore.dev>
+References: <38265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38265/commits/b603da767b9f536baf2e59a3f3356af367023aac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,9 +50,26 @@ These checks were done:
 - ran `/nix/store/8i4i0fbhavhgzjd5jpcl7mafg60sxy46-byobu-5.125/bin/byobu-ulevel --help` and found version 5.125
 - found 5.125 with grep in /nix/store/8i4i0fbhavhgzjd5jpcl7mafg60sxy46-byobu-5.125
 - directory tree listing: https://gist.github.com/4f031bcb114e255a50f875c9a2d8221c
-
-cc @qknight for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38265
-base-commit: a4dc9ef13e32c724668ae579b8d72d104ef372c3
+ pkgs/tools/misc/byobu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/byobu/default.nix b/pkgs/tools/misc/byobu/default.nix
+index 8f3c067018df..c5ebe7cf32ee 100644
+--- a/pkgs/tools/misc/byobu/default.nix
++++ b/pkgs/tools/misc/byobu/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, ncurses, python, perl, textual-window-manager }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.124";
++  version = "5.125";
+   name = "byobu-" + version;
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/byobu/trunk/${version}/+download/byobu_${version}.orig.tar.gz";
+-    sha256 = "08pipvh2iwy5d4b1bnrh0vwlmm884cqzgsz6jx3ar4shp63i5jjf";
++    sha256 = "1nx9vpyfn9zs8iyqnqdlskr8lqh4zlciijwd9qfpzmd50lkwh8jh";
+   };
+ 
+   doCheck = true;
