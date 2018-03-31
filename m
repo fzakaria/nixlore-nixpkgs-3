@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nspr: 4.18 -> 4.19
-Date: Sat, 31 Mar 2018 09:42:36 +0000
-Message-ID: <38199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nspr: 4.18 -> 4.19
+Date: Sat, 31 Mar 2018 09:42:37 +0000
+Message-ID: <38199.patch.ea968066ef63@nixpkgs.nixlore.dev>
+In-Reply-To: <38199@nixpkgs.nixlore.dev>
+References: <38199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38199/commits/ea968066ef63fb127d85721525beceefbf483260
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.19 with grep in /nix/store/0gx5qa3iipnwiyaixnqgd4lljy70gqx8-nspr-4.19
 - directory tree listing: https://gist.github.com/9813e84e7c71d6493cbe5b433f8f7f25
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38199
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 17805f32afb1..ce18498ee858 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl
+ , CoreServices ? null }:
+ 
+-let version = "4.18"; in
++let version = "4.19"; in
+ 
+ stdenv.mkDerivation {
+   name = "nspr-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "0d7vr3wrgp73qbywrvdkikk8vq1s1n9vhf62db80g1zqkg05g5mq";
++    sha256 = "0agpv3f17h8kmzi0ifibaaxc1k3xc0q61wqw3l6r2xr2z8bmkn9f";
+   };
+ 
+   outputs = [ "out" "dev" ];
