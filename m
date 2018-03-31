@@ -1,47 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_9: 1.9.4 -> 1.9.5
-Date: Sat, 31 Mar 2018 15:04:16 +0000
-Message-ID: <38233.patch.e9f74b91d6f0@nixpkgs.nixlore.dev>
-In-Reply-To: <38233@nixpkgs.nixlore.dev>
-References: <38233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz-icu: 1.7.5 -> 1.7.6
+Date: Sat, 31 Mar 2018 15:04:22 +0000
+Message-ID: <38224.c377699267@nixpkgs.nixlore.dev>
+In-Reply-To: <38224@nixpkgs.nixlore.dev>
+References: <38224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38233/commits/e9f74b91d6f0d6997ee25cae6d100e6ba4b3a6eb
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38224#issuecomment-377699267
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a maintenance bump of the golang 1.9 version.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38224&attempt_id=41bb5436-6f91-4ef9-8b03-e9fe9e508b50)
 
-Within the updates are a few bug fixes including an (extended?)
-fix for CVE-2018-7187 [1].
+Attempted: harfbuzz-icu
 
-The complete changelog is available at the golang GitHub project [2].
-
-[1] https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-7187
-[2] https://github.com/golang/go/issues?q=milestone%3AGo1.9.5
----
- pkgs/development/compilers/go/1.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index c866212170c4..631e61c23053 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "15d9lfiy1cjfz6nqnig5884ykqckx58cynd1bva1xna7bwcwwp2r";
-+    sha256 = "15dx1b71xv7b265gqk9nv02pirggpw7d83apikhrza2qkj64ydd0";
-   };
- 
-   # perl is used for testing go vet
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/q9js7rk2yjryp08ni17h9xgskzljycnw-apple-framework-Foundation.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/sdff5fzlz42nfikacia21xziqk1mifb3-libuv-1.19.2.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/n35gwc3wrdhxh3whk5cmvggm9rk9vcsx-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/grvi8pypvgba2b0silx6nlv5m0lddnl3-cmake-3.10.2.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/98lnkfrm8gsvj2cr279rijf0ai8l9y05-apple-framework-Carbon.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/jxvgqy39anql3sq2z8g08cmmxsf71vk9-graphite2-1.3.6.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/93b7wf4kb8wp82hf1kkcb3wbpgab2mvr-cairo-1.14.10.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/jzh8094cxr9iil41nzr3m89cr90xj37y-harfbuzz-1.7.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/qdxzvinv7b3psasjy3q53c11id15rpn1-harfbuzz-icu-1.7.6.drv': 11 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/qdxzvinv7b3psasjy3q53c11id15rpn1-harfbuzz-icu-1.7.6.drv' failed
+```
