@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity: 2.4.2 -> 2.4.5
-Date: Sat, 31 Mar 2018 03:02:48 +0000
-Message-ID: <38163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: 2.4.2 -> 2.4.5
+Date: Sat, 31 Mar 2018 03:02:49 +0000
+Message-ID: <38163.patch.3fdf0a656a39@nixpkgs.nixlore.dev>
+In-Reply-To: <38163@nixpkgs.nixlore.dev>
+References: <38163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38163/commits/3fdf0a656a393993769449d5393fd04ef29bf37a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,29 @@ These checks were done:
 - ran `/nix/store/893zy5r9ih8lp9p24s9l198jdjdwadj4-singularity-2.4.5/bin/singularity -v` and found version 2.4.5
 - found 2.4.5 with grep in /nix/store/893zy5r9ih8lp9p24s9l198jdjdwadj4-singularity-2.4.5
 - directory tree listing: https://gist.github.com/f42298f39e3c1c4832de9817cc1fc5bf
-
-cc @jbedo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38163
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/applications/virtualization/singularity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
+index 662805438958..0a45b4d5d90d 100644
+--- a/pkgs/applications/virtualization/singularity/default.nix
++++ b/pkgs/applications/virtualization/singularity/default.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "singularity-${version}";
+-  version = "2.4.2";
++  version = "2.4.5";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     owner = "singularityware";
+     repo = "singularity";
+     rev = version;
+-    sha256 = "0cpa2yp82g9j64mgr90p75ddk85kbj1qi1r6hy0sz17grqdlaxl4";
++    sha256 = "0wz2in07197n5c2csww864nn2qmr925lqcjsd1kmlwwnrhq6lzl3";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper ];
