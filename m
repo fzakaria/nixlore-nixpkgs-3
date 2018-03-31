@@ -1,81 +1,94 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/99] pythonPackages.cssutils: Move to own file
-Date: Sat, 31 Mar 2018 11:18:02 +0000
-Message-ID: <38207.patch.04de271c8379@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/99] pythonPackages.darcsver: Move to own file
+Date: Sat, 31 Mar 2018 11:18:03 +0000
+Message-ID: <38207.patch.aaed3e5a2db5@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/04de271c8379d7a38c1d43e8cf35392f2ce9928a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/aaed3e5a2db5cfb54992c87ce2c2ef834c9326df
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cssutils/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------------
- 2 files changed, 23 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/cssutils/default.nix
+ .../python-modules/darcsver/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +-----------------
+ 2 files changed, 30 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/darcsver/default.nix
 
-diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
+diff --git a/pkgs/development/python-modules/darcsver/default.nix b/pkgs/development/python-modules/darcsver/default.nix
 new file mode 100644
-index 000000000000..30398fd50062
+index 000000000000..753b592a4c59
 --- /dev/null
-+++ b/pkgs/development/python-modules/cssutils/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, mock }:
++++ b/pkgs/development/python-modules/darcsver/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "cssutils";
-+  version = "1.0.1";
++  pname = "darcsver";
++  version = "1.7.4";
++
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0qwha9x1wml2qmipbcz03gndnlwhzrjdvw9i09si247a90l8p8fq";
++    sha256 = "1yb1c3jxqvy4r3qiwvnb86qi5plw6018h15r3yk5ji3nk54qdcb6";
 +  };
 +
 +  buildInputs = [ mock ];
 +
-+  # couple of failing tests
++  # Note: We don't actually need to provide Darcs as a build input.
++  # Darcsver will DTRT when Darcs isn't available.  See news.gmane.org
++  # http://thread.gmane.org/gmane.comp.file-systems.tahoe.devel/3200 for a
++  # discussion.
++
++  # AttributeError: 'module' object has no attribute 'test_darcsver'
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python package to parse and build CSS";
-+    homepage = http://code.google.com/p/cssutils/;
-+    license = licenses.lgpl3Plus;
++    description = "Darcsver, generate a version number from Darcs history";
++    homepage = https://pypi.python.org/pypi/darcsver;
++    license = "BSD-style";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfbec02f8bea..37422d9e8842 100644
+index 37422d9e8842..ddbe91ee5548 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1997,27 +1997,7 @@ in {
+@@ -1999,33 +1999,7 @@ in {
  
-   cssselect = callPackage ../development/python-modules/cssselect { };
+   cssutils = callPackage ../development/python-modules/cssutils { };
  
--  cssutils = buildPythonPackage (rec {
--    name = "cssutils-1.0.1";
+-  darcsver = buildPythonPackage (rec {
+-    name = "darcsver-1.7.4";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/c/cssutils/cssutils-1.0.1.tar.gz;
--      sha256 = "0qwha9x1wml2qmipbcz03gndnlwhzrjdvw9i09si247a90l8p8fq";
+-      url = "mirror://pypi/d/darcsver/${name}.tar.gz";
+-      sha256 = "1yb1c3jxqvy4r3qiwvnb86qi5plw6018h15r3yk5ji3nk54qdcb6";
 -    };
 -
 -    buildInputs = with self; [ self.mock ];
 -
--    # couple of failing tests
+-    # Note: We don't actually need to provide Darcs as a build input.
+-    # Darcsver will DTRT when Darcs isn't available.  See news.gmane.org
+-    # http://thread.gmane.org/gmane.comp.file-systems.tahoe.devel/3200 for a
+-    # discussion.
+-
+-    # AttributeError: 'module' object has no attribute 'test_darcsver'
 -    doCheck = false;
 -
 -    meta = {
--      description = "A Python package to parse and build CSS";
+-      description = "Darcsver, generate a version number from Darcs history";
 -
--      homepage = http://code.google.com/p/cssutils/;
+-      homepage = https://pypi.python.org/pypi/darcsver;
 -
--      license = licenses.lgpl3Plus;
+-      license = "BSD-style";
 -    };
 -  });
-+  cssutils = callPackage ../development/python-modules/cssutils { };
++  darcsver = callPackage ../development/python-modules/darcsver { };
  
-   darcsver = buildPythonPackage (rec {
-     name = "darcsver-1.7.4";
+   dask = callPackage ../development/python-modules/dask { };
+ 
