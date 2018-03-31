@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoxy: explicitly search libGL path as fallback
-Date: Sat, 31 Mar 2018 04:30:27 +0000
-Message-ID: <38168.c377665211@nixpkgs.nixlore.dev>
-In-Reply-To: <38168@nixpkgs.nixlore.dev>
-References: <38168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.1 -> 4.1.2
+Date: Sat, 31 Mar 2018 04:32:57 +0000
+Message-ID: <38169.c377665312@nixpkgs.nixlore.dev>
+In-Reply-To: <38169@nixpkgs.nixlore.dev>
+References: <38169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38168#issuecomment-377665211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38169#issuecomment-377665312
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38168&attempt_id=e0b2606e-11c1-48bb-b140-5f19c739d3d0)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38169&attempt_id=b91438bd-9c00-4adb-9028-a72773a8e040)
 
-Attempted: epoxy
+The following builds were skipped because they don't evaluate on x86_64-darwin: pdns-recursor
 
 Partial log (click to expand)
 ```
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h89js41hjnpd23ixaf1kqdw9amksqhcy-epoxy-1.5.0/lib
-patching script interpreter paths in /nix/store/h89js41hjnpd23ixaf1kqdw9amksqhcy-epoxy-1.5.0
-checking for references to /build in /nix/store/h89js41hjnpd23ixaf1kqdw9amksqhcy-epoxy-1.5.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/knz1nzcmvclrn946f1fny4zsxmgbvgqf-epoxy-1.5.0-dev
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/knz1nzcmvclrn946f1fny4zsxmgbvgqf-epoxy-1.5.0-dev/lib
-patching script interpreter paths in /nix/store/knz1nzcmvclrn946f1fny4zsxmgbvgqf-epoxy-1.5.0-dev
-checking for references to /build in /nix/store/knz1nzcmvclrn946f1fny4zsxmgbvgqf-epoxy-1.5.0-dev...
-/nix/store/h89js41hjnpd23ixaf1kqdw9amksqhcy-epoxy-1.5.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
