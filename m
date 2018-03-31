@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: 5.124 -> 5.125
-Date: Sat, 31 Mar 2018 23:16:38 +0000
-Message-ID: <38265.c377730253@nixpkgs.nixlore.dev>
-In-Reply-To: <38265@nixpkgs.nixlore.dev>
-References: <38265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Major update of various JetBrains IDEs
+Date: Sat, 31 Mar 2018 23:17:47 +0000
+Message-ID: <38229.c377730305@nixpkgs.nixlore.dev>
+In-Reply-To: <38229@nixpkgs.nixlore.dev>
+References: <38229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38265#issuecomment-377730253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38229#issuecomment-377730305
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38265&attempt_id=e3aa4583-54ca-4e88-a587-24489a60bc1a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38229&attempt_id=380c085b-e360-4cc5-a6df-77a88f505995)
 
-Attempted: byobu
+Attempted: jetbrains.idea-community, jetbrains.pycharm-community
+
+The following builds were skipped because they don't evaluate on x86_64-linux: jetbrains.clion, jetbrains.goland, jetbrains.idea-ultimate, jetbrains.phpstorm, jetbrains.pycharm-professional, jetbrains.webstorm
 
 Partial log (click to expand)
 ```
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/color: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/cpu_temp: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/cpu_freq: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/cpu_count: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/battery: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/arch: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/lib/byobu/apport: interpreter directive changed from "/bin/sh -e" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh -e"
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125/share/byobu/tests/byobu-time-notifications: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125...
-/nix/store/x154v5im1w1jjg5cr32h7bdan7azpbwr-byobu-5.125
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/idea-community-2018.1/jre64/bin/rmid
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/idea-community-2018.1/jre64/bin/rmiregistry
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/idea-community-2018.1/jre64/bin/servertool
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/idea-community-2018.1/jre64/bin/tnameserv
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/idea-community-2018.1/jre64/bin/unpack200
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/libexec/idea-community-2018.1/fsnotifier
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/libexec/idea-community-2018.1/fsnotifier-arm
+shrinking /nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1/libexec/idea-community-2018.1/fsnotifier64
+/nix/store/z7k3i7pwmdx3zl66zjkbffmrfph2bf0q-idea-community-2018.1
+/nix/store/w6lvsyz95b0ps3s0jrdxk10l6p7hmxhg-pycharm-community-2018.1
 ```
