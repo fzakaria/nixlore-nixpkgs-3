@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pkgs.nixos function
-Date: Tue, 27 Mar 2018 10:03:42 +0000
-Message-ID: <32422.c376469054@nixpkgs.nixlore.dev>
-In-Reply-To: <32422@nixpkgs.nixlore.dev>
-References: <32422@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container terminate doesn't terminate systemd in container, container hangs
+Date: Sat, 31 Mar 2018 20:10:40 +0000
+Message-ID: <32551.c377719922@nixpkgs.nixlore.dev>
+In-Reply-To: <32551@nixpkgs.nixlore.dev>
+References: <32551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422#issuecomment-376469054
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32551#issuecomment-377719922
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp The delay is no problem, except 18.03 has been branched off. Shall we add it to 18.03 as well?
+I guess this can be closed as the PR fixing this has been merged,
