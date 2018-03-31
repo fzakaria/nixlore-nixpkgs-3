@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtins: 3.5 -> 4.0
-Date: Sat, 31 Mar 2018 11:55:36 +0000
-Message-ID: <38208.c377687852@nixpkgs.nixlore.dev>
-In-Reply-To: <38208@nixpkgs.nixlore.dev>
-References: <38208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsolv: 0.6.33 -> 0.6.34
+Date: Sat, 31 Mar 2018 11:57:13 +0000
+Message-ID: <38209.c377687947@nixpkgs.nixlore.dev>
+In-Reply-To: <38209@nixpkgs.nixlore.dev>
+References: <38209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38208#issuecomment-377687852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38209#issuecomment-377687947
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38208&attempt_id=4fe768ae-dd83-4130-8ee4-a03c22d0fbac)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38209&attempt_id=698fc95c-59a5-497d-9a4b-2faa998ee62b)
 
-Attempted: libtins
+The following builds were skipped because they don't evaluate on x86_64-darwin: libsolv
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0/include/tins/sniffer.h
--- Installing: /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0/include/tins/tcp_stream.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0
-shrinking /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0/lib/libtins.so.4.0
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0/lib
-patching script interpreter paths in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0
-checking for references to /build in /nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0...
-/nix/store/izz1bkj35g5bb6kvqa5kqgb376xhardg-libtins-4.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
