@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: 1.5.0 -> 1.5.1
-Date: Sat, 31 Mar 2018 00:41:09 +0000
-Message-ID: <38156.c377652987@nixpkgs.nixlore.dev>
-In-Reply-To: <38156@nixpkgs.nixlore.dev>
-References: <38156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 8.0.0 -> 8.0.2
+Date: Sat, 31 Mar 2018 00:54:15 +0000
+Message-ID: <38159.c377653916@nixpkgs.nixlore.dev>
+In-Reply-To: <38159@nixpkgs.nixlore.dev>
+References: <38159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38156#issuecomment-377652987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38159#issuecomment-377653916
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38156&attempt_id=44f3a098-8492-4109-9741-994f273fec43)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38159&attempt_id=3bd748ff-2c81-47f1-9cb0-74e11705c6cd)
 
-Attempted: rofi
+Attempted: qpdf
 
 Partial log (click to expand)
 ```
-[ 42%] Building CXX object lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/MachineLoopInfo.cpp.o
-[ 42%] Building CXX object lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/MachineModuleInfo.cpp.o
-[ 42%] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldChecker.cpp.o
-[ 42%] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/OrcCBindings.cpp.o
-[ 42%] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldCOFF.cpp.o
-building of '/nix/store/xf4jw7a54gn7dxry8qqgb8vp0llqc8pv-rustc-1.24.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/3ga07ndrczi8v8chj01hp74n8jfavs83-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/sgn57njzs6p5cxilqsmrh0fy7pgijbwl-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/i9r4nxic2qfzjngbppqlx59lwjvx4hii-rofi-1.5.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/i9r4nxic2qfzjngbppqlx59lwjvx4hii-rofi-1.5.1.drv' failed
+if [ -f doc/qpdf-manual.pdf ]; then \
+        cp doc/qpdf-manual.pdf /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2/share/doc/qpdf; \
+fi
+cp doc/*.1 /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2/share/man/man1
+post-installation fixup
+gzipping man pages under /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2/share/man/
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2/lib  /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2/bin
+patching script interpreter paths in /nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2
+/nix/store/c03cz2fjm3i4ciqibjcsq44dcr8xd3iz-qpdf-8.0.2
 ```
