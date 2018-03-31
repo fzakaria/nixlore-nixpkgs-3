@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksndiamonds: 4.0.1.3 -> 4.0.1.4
-Date: Sat, 31 Mar 2018 00:00:10 +0000
-Message-ID: <38158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksndiamonds: 4.0.1.3 -> 4.0.1.4
+Date: Sat, 31 Mar 2018 00:00:11 +0000
+Message-ID: <38158.patch.0b5256a9c568@nixpkgs.nixlore.dev>
+In-Reply-To: <38158@nixpkgs.nixlore.dev>
+References: <38158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38158/commits/0b5256a9c568365eafffac2a9aac88537c17f2ad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,25 @@ These checks were done:
 - ran `/nix/store/jz5l9xw33k6q5j5qvjslpq06w03ivafc-rocksndiamonds-4.0.1.4/bin/rocksndiamonds --version` and found version 4.0.1.4
 - found 4.0.1.4 with grep in /nix/store/jz5l9xw33k6q5j5qvjslpq06w03ivafc-rocksndiamonds-4.0.1.4
 - directory tree listing: https://gist.github.com/cb40222a7b56f1f60a415ec319d8fe0c
-
-cc @orivej for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38158
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/games/rocksndiamonds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/rocksndiamonds/default.nix b/pkgs/games/rocksndiamonds/default.nix
+index 7e31202754a9..b84e7dd3af61 100644
+--- a/pkgs/games/rocksndiamonds/default.nix
++++ b/pkgs/games/rocksndiamonds/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${project}-${version}";
+   project = "rocksndiamonds";
+-  version = "4.0.1.3";
++  version = "4.0.1.4";
+ 
+   src = fetchurl {
+     url = "https://www.artsoft.org/RELEASES/unix/${project}/${name}.tar.gz";
+-    sha256 = "0y8w96hav7k5qwpm6rvzn3g4czfpsc58dix3x98anqii9l6vwrdd";
++    sha256 = "0rvi4crfh4rfczpsflzcfj6nqrg49mhm163k6ms9gxz97xj2jp3g";
+   };
+ 
+   desktopItem = makeDesktopItem {
