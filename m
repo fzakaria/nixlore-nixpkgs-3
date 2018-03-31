@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matio: 1.5.11 -> 1.5.12
-Date: Sat, 31 Mar 2018 09:58:14 +0000
-Message-ID: <38200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matio: 1.5.11 -> 1.5.12
+Date: Sat, 31 Mar 2018 09:58:15 +0000
+Message-ID: <38200.patch.84af16a54781@nixpkgs.nixlore.dev>
+In-Reply-To: <38200@nixpkgs.nixlore.dev>
+References: <38200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38200/commits/84af16a54781cc509263ffeaeeea37ec17d7c612
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,23 @@ These checks were done:
 - ran `/nix/store/g0zdli6b3hzmnwdzyq1jblh89kqvxaqw-matio-1.5.12/bin/matdump --version` and found version 1.5.12
 - found 1.5.12 with grep in /nix/store/g0zdli6b3hzmnwdzyq1jblh89kqvxaqw-matio-1.5.12
 - directory tree listing: https://gist.github.com/d5648482494f82e4d49cc3aea608b4fa
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38200
-base-commit: 1fa341fcc415966bdd6a0d737ef8303d141349e0
+ pkgs/development/libraries/matio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/matio/default.nix b/pkgs/development/libraries/matio/default.nix
+index 9fcc9c70a9b1..573215227369 100644
+--- a/pkgs/development/libraries/matio/default.nix
++++ b/pkgs/development/libraries/matio/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchurl }:
+ stdenv.mkDerivation rec {
+-  name = "matio-1.5.11";
++  name = "matio-1.5.12";
+   src = fetchurl {
+     url = "mirror://sourceforge/matio/${name}.tar.gz";
+-    sha256 = "02ygr7bslzvn6mhxvapz57bh4d448xjf3ds82g1cvhn9al6fvk0c";
++    sha256 = "1afqjhc1wbm7g1vry3w30c7dbrxg6n4i482ybgx6l1b5wj0f75c6";
+   };
+ 
+   meta = with stdenv.lib; {
