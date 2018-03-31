@@ -1,34 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Machine.pm: tweak to look for graphical target in waitForX
-Date: Sat, 31 Mar 2018 05:01:39 +0000
-Message-ID: <38174.patch.0086036141f5@nixpkgs.nixlore.dev>
-In-Reply-To: <38174@nixpkgs.nixlore.dev>
-References: <38174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20180311 -> 20180325
+Date: Sat, 31 Mar 2018 05:03:17 +0000
+Message-ID: <38173.c377666544@nixpkgs.nixlore.dev>
+In-Reply-To: <38173@nixpkgs.nixlore.dev>
+References: <38173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38174/commits/0086036141f59d80bb2ff534fed59caabb19c8bc
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38173#issuecomment-377666544
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current message may not be printed
-(nothing in systemd contains that string,
- it comes from elsewhere)
----
- nixos/lib/test-driver/Machine.pm | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38173&attempt_id=9f94bc5d-c7fb-4829-8e52-3f50301fd99a)
 
-diff --git a/nixos/lib/test-driver/Machine.pm b/nixos/lib/test-driver/Machine.pm
-index 78598b3efb4b..7e269b43e70f 100644
---- a/nixos/lib/test-driver/Machine.pm
-+++ b/nixos/lib/test-driver/Machine.pm
-@@ -612,7 +612,7 @@ sub waitForX {
-     my ($self, $regexp) = @_;
-     $self->nest("waiting for the X11 server", sub {
-         retry sub {
--            my ($status, $out) = $self->execute("journalctl -b SYSLOG_IDENTIFIER=systemd | grep 'session opened'");
-+            my ($status, $out) = $self->execute("journalctl -b SYSLOG_IDENTIFIER=systemd | grep 'Reached target Current graphical'");
-             return 0 if $status != 0;
-             ($status, $out) = $self->execute("[ -e /tmp/.X11-unix/X0 ]");
-             return 1 if $status == 0;
+The following builds were skipped because they don't evaluate on x86_64-darwin: osinfo-db
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
