@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: 3.2.5 -> 3.3.0
-Date: Sat, 31 Mar 2018 15:32:02 +0000
-Message-ID: <38235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: 3.2.5 -> 3.3.0
+Date: Sat, 31 Mar 2018 15:32:03 +0000
+Message-ID: <38235.patch.81de9ba81481@nixpkgs.nixlore.dev>
+In-Reply-To: <38235@nixpkgs.nixlore.dev>
+References: <38235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38235/commits/81de9ba814814cc9e2bf0fe9da91162bf5bb1be3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.3.0 with grep in /nix/store/h1yhag04m1gxx3bapi01y3ahlcnsnpd1-gzdoom-3.3.0
 - directory tree listing: https://gist.github.com/966485cdbf00be087392e66856da4b43
-
-cc @Lassulus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38235
-base-commit: d44d35947e915661c1cd29f05cbd51a5026216ae
+ pkgs/games/gzdoom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 62ab349afa85..d622299cf0f3 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gzdoom-${version}";
+-  version = "3.2.5";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coelckers";
+     repo = "gzdoom";
+     rev = "g${version}";
+-    sha256 = "1x4v3cv448wqx4cdhs28nxrv0lm2c2pd9i2hm92q9lg5yw8vv19q";
++    sha256 = "1q1hjfxhksny236a058ys36mpdl434vbmgapqr51n82pia838h2l";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
