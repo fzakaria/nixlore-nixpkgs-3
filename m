@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
-Date: Sat, 31 Mar 2018 11:07:12 +0000
-Message-ID: <37971.merged.1522494432@nixpkgs.nixlore.dev>
-In-Reply-To: <37971@nixpkgs.nixlore.dev>
-References: <37971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
+Date: Sat, 31 Mar 2018 11:14:12 +0000
+Message-ID: <38028.c377685558@nixpkgs.nixlore.dev>
+In-Reply-To: <38028@nixpkgs.nixlore.dev>
+References: <38028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377685558
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 113f0ff3b1b185db99250e6a14b7ae53019ad75b.
+@FRidh @jtojnar @dotlambda thanks a lot for elaborting. As two python maintainers are now in favor of injecting `pythonPackages` into the expression for building `frescobaldi`, I'll change it for now (if some folks would change their minds, we can change it later), as this is still relevant for 18.03
