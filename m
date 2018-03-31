@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdparm: 9.55 -> 9.56
-Date: Sat, 31 Mar 2018 15:01:57 +0000
-Message-ID: <38232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdparm: 9.55 -> 9.56
+Date: Sat, 31 Mar 2018 15:01:58 +0000
+Message-ID: <38232.patch.dd74b140318d@nixpkgs.nixlore.dev>
+In-Reply-To: <38232@nixpkgs.nixlore.dev>
+References: <38232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38232/commits/dd74b140318d28cb4a6e79bb681ea81259af7b66
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,25 @@ These checks were done:
 - ran `/nix/store/c646kg7w31rm3rz30n145jf77kjw2dmg-hdparm-9.56/bin/hdparm -h` and found version 9.56
 - found 9.56 with grep in /nix/store/c646kg7w31rm3rz30n145jf77kjw2dmg-hdparm-9.56
 - directory tree listing: https://gist.github.com/288d8bff26d3af52b38fbd8055ee2aac
-
-cc @fuuzetsu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38232
-base-commit: d3b9cabd6e623a2815d0d1005b65cab4864e625b
+ pkgs/os-specific/linux/hdparm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hdparm/default.nix b/pkgs/os-specific/linux/hdparm/default.nix
+index 2c5fd70ac95c..cbdbefeb2a0e 100644
+--- a/pkgs/os-specific/linux/hdparm/default.nix
++++ b/pkgs/os-specific/linux/hdparm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "hdparm-9.55";
++  name = "hdparm-9.56";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hdparm/${name}.tar.gz";
+-    sha256 = "1ivdvrzimaayiq03by8mcq0mhmdljndj06h012zkdpw34irnpixm";
++    sha256 = "1np42qyhb503khvacnjcl3hb1dqly68gj0a1xip3j5qhbxlyvybg";
+ 
+   };
+ 
