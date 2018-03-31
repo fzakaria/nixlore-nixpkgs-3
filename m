@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos testing: significantly reduce deps needed for OCR tests
-Date: Sat, 31 Mar 2018 05:29:14 +0000
-Message-ID: <38181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos testing: significantly reduce deps needed for OCR tests
+Date: Sat, 31 Mar 2018 05:29:15 +0000
+Message-ID: <38181.patch.ddd10e0836ba@nixpkgs.nixlore.dev>
+In-Reply-To: <38181@nixpkgs.nixlore.dev>
+References: <38181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38181/commits/ddd10e0836ba3f16f3d28cec8da929157154600a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,28 +15,29 @@ Content-Transfer-Encoding: 8bit
 Instead of imagemagick built with many libraries
 (notably librsvg which these days requires rust)
 use imagemagick_light with support for libtiff added.
-
-Smaller closure means fewer rebuilds/retests,
-smaller VM sizes, and fewer dependencies
-before being able to leverage OCR features
-in the NixOS tests.
-
-Mostly, no reason for rust updates to
-cause all tests to be rerun,
-but the other benefits are nice too :)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/testing.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38181
-base-commit: 372b00dfe9846deca733306c11720553d8d43755
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index d990a5f8b6ac..57acc990a48f 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -111,6 +111,8 @@ in rec {
+ 
+       ocrProg = tesseract_4.override { enableLanguages = [ "eng" ]; };
+ 
++      imagemagick_tiff = imagemagick_light.override { inherit libtiff; };
++
+       # Generate onvenience wrappers for running the test driver
+       # interactively with the specified network, and for starting the
+       # VMs from the command line.
+@@ -128,7 +130,7 @@ in rec {
+           wrapProgram $out/bin/nixos-test-driver \
+             --add-flags "''${vms[*]}" \
+             ${lib.optionalString enableOCR
+-              "--prefix PATH : '${ocrProg}/bin:${imagemagick}/bin'"} \
++              "--prefix PATH : '${ocrProg}/bin:${imagemagick_tiff}/bin'"} \
+             --run "export testScript=\"\$(cat $out/test-script)\"" \
+             --set VLANS '${toString vlans}'
+           ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
