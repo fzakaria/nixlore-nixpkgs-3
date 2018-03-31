@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memcached: 1.5.6 -> 1.5.7
-Date: Sat, 31 Mar 2018 10:13:17 +0000
-Message-ID: <38201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memcached: 1.5.6 -> 1.5.7
+Date: Sat, 31 Mar 2018 10:13:18 +0000
+Message-ID: <38201.patch.17035bb30c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <38201@nixpkgs.nixlore.dev>
+References: <38201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38201/commits/17035bb30c2bc97b4a1eeafd550f876523744b87
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,26 @@ These checks were done:
 - ran `/nix/store/mkaiblx8rmxg196cx0zav38kmask6vjy-memcached-1.5.7/bin/memcached --help` and found version 1.5.7
 - found 1.5.7 with grep in /nix/store/mkaiblx8rmxg196cx0zav38kmask6vjy-memcached-1.5.7
 - directory tree listing: https://gist.github.com/affc1a31a9e5b9194408621fe24a9f04
-
-cc @coreyoconnor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38201
-base-commit: 1fa341fcc415966bdd6a0d737ef8303d141349e0
+ pkgs/servers/memcached/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
+index 4668702fcee6..e326aff0d7ee 100644
+--- a/pkgs/servers/memcached/default.nix
++++ b/pkgs/servers/memcached/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl, cyrus_sasl, libevent}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.6";
++  version = "1.5.7";
+   name = "memcached-${version}";
+ 
+   src = fetchurl {
+     url = "http://memcached.org/files/${name}.tar.gz";
+-    sha256 = "00szy9d4szaixi260dcd4846zci04y0sd47ia2lzg0bxkn2ywxcn";
++    sha256 = "0ijfiy1w4hk3j8hhra6kablq8kjabvcdvsl8cwd4drvszjl0ddsv";
+   };
+ 
+   buildInputs = [cyrus_sasl libevent];
