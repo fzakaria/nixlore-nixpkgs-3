@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harfbuzz-icu: 1.7.5 -> 1.7.6
-Date: Sat, 31 Mar 2018 14:01:46 +0000
-Message-ID: <38224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz-icu: 1.7.5 -> 1.7.6
+Date: Sat, 31 Mar 2018 14:01:47 +0000
+Message-ID: <38224.patch.16affca0be6f@nixpkgs.nixlore.dev>
+In-Reply-To: <38224@nixpkgs.nixlore.dev>
+References: <38224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38224/commits/16affca0be6f32ea5b38e1c8ef2658dce9fa27de
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,29 @@ These checks were done:
 - found 1.7.6 with grep in /nix/store/9dzws8q45r5sybzlcz8xc9gil9ng0wf6-harfbuzz-icu-1.7.6
 - found 1.7.6 in filename of file in /nix/store/9dzws8q45r5sybzlcz8xc9gil9ng0wf6-harfbuzz-icu-1.7.6
 - directory tree listing: https://gist.github.com/660379e3d103a344b19913754635a124
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38224
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index bb68ae94a7f0..2c59fb3f9ea6 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "1.7.5";
++  version = "1.7.6";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
+-    sha256 = "84574e1b1f65ca694cb8fb6905309665c0368af18a312357f8ff886ee2f29563";
++    sha256 = "16rf7qwgy1gza74v2ws79zdwwb1lpvgz2abwwm8ws9j82cwysyys";
+   };
+ 
+   outputs = [ "out" "dev" ];
