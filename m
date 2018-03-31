@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_derivers: 1.0 -> 1.2
-Date: Sat, 31 Mar 2018 06:36:57 +0000
-Message-ID: <38186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_derivers: 1.0 -> 1.2
+Date: Sat, 31 Mar 2018 06:36:58 +0000
+Message-ID: <38186.patch.bc5c98fcaefd@nixpkgs.nixlore.dev>
+In-Reply-To: <38186@nixpkgs.nixlore.dev>
+References: <38186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38186/commits/bc5c98fcaefd2792a22328dae4e877ac4f4e0dc7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.2 with grep in /nix/store/1z3j5cy1fcy8f0qhb4vfhkqk83sayq3d-ocaml4.05.0-ppx_derivers-1.2
 - directory tree listing: https://gist.github.com/7778f1cdaa30a426b29cad1badb930de
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38186
-base-commit: 136a6d942653748fd3c77a263082206c45da3c2e
+ pkgs/development/ocaml-modules/ppx_derivers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_derivers/default.nix b/pkgs/development/ocaml-modules/ppx_derivers/default.nix
+index 52c28efcb49a..2dc7ef2b13e5 100644
+--- a/pkgs/development/ocaml-modules/ppx_derivers/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_derivers/default.nix
+@@ -6,13 +6,13 @@ else
+ 
+ stdenv.mkDerivation rec {
+ 	name = "ocaml${ocaml.version}-ppx_derivers-${version}";
+-	version = "1.0";
++	version = "1.2";
+ 
+ 	src = fetchFromGitHub {
+ 		owner = "diml";
+ 		repo = "ppx_derivers";
+ 		rev = version;
+-		sha256 = "049yy9706lv1li6a1bibkz1qq2ixxbdyhf4f5w9pv71jc3dlpfy8";
++		sha256 = "0bnhihl1w31as5w2czly1v3d6pbir9inmgsjg2cj6aaj9v1dzd85";
+ 	};
+ 
+ 	buildInputs = [ ocaml findlib jbuilder ];
