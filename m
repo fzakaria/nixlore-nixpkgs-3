@@ -1,78 +1,71 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/99] pythonPackages.atomiclong: Move to own file
-Date: Sat, 31 Mar 2018 11:16:49 +0000
-Message-ID: <38207.patch.eb1c65e2a5a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/99] pythonPackages.atomicwrites: Move to own file
+Date: Sat, 31 Mar 2018 11:16:50 +0000
+Message-ID: <38207.patch.f0e0b33e7d4a@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/eb1c65e2a5a5302a7923c8b867df94b721841d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/f0e0b33e7d4aa47c1712940e6999c467170d3a61
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atomiclong/default.nix     | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-----------------
- 2 files changed, 22 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/atomiclong/default.nix
+ .../python-modules/atomicwrites/default.nix     | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              | 17 +----------------
+ 2 files changed, 18 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/atomicwrites/default.nix
 
-diff --git a/pkgs/development/python-modules/atomiclong/default.nix b/pkgs/development/python-modules/atomiclong/default.nix
+diff --git a/pkgs/development/python-modules/atomicwrites/default.nix b/pkgs/development/python-modules/atomicwrites/default.nix
 new file mode 100644
-index 000000000000..8f3aae7b19dd
+index 000000000000..724f662e5d3c
 --- /dev/null
-+++ b/pkgs/development/python-modules/atomiclong/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, cffi }:
++++ b/pkgs/development/python-modules/atomicwrites/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "atomiclong";
-+  version = "0.1.1";
++  pname = "atomicwrites";
++  version = "0.1.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1gjbc9lvpkgg8vj7dspif1gz9aq4flkhxia16qj6yvb7rp27h4yb";
++    sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ cffi ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Long data type with atomic operations using CFFI";
-+    homepage = https://github.com/dreid/atomiclong;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ robbinch ];
++    description = "Atomic file writes on POSIX";
++    homepage = https://pypi.python.org/pypi/atomicwrites;
++    maintainers = with maintainers; [ matthiasbeyer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa5a3571f7a5..5a71b4288ff7 100644
+index 5a71b4288ff7..f50c036b3c88 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -555,25 +555,7 @@ in {
+@@ -557,22 +557,7 @@ in {
  
-   asn1ate = callPackage ../development/python-modules/asn1ate { };
+   atomiclong = callPackage ../development/python-modules/atomiclong { };
  
--  atomiclong = buildPythonPackage rec {
--    version = "0.1.1";
--    name = "atomiclong-${version}";
+-  atomicwrites = buildPythonPackage rec {
+-    version = "0.1.9";
+-    name = "atomicwrites-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/atomiclong/atomiclong-${version}.tar.gz";
--      sha256 = "1gjbc9lvpkgg8vj7dspif1gz9aq4flkhxia16qj6yvb7rp27h4yb";
+-      url = "mirror://pypi/a/atomicwrites/atomicwrites-${version}.tar.gz";
+-      sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
 -    };
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ cffi ];
 -
 -    meta = {
--      description = "Long data type with atomic operations using CFFI";
--      homepage = https://github.com/dreid/atomiclong;
--      license = licenses.mit;
--      maintainers = with maintainers; [ robbinch ];
+-      description = "Atomic file writes on POSIX";
+-      homepage = https://pypi.python.org/pypi/atomicwrites/0.1.0;
+-      maintainers = with maintainers; [ matthiasbeyer ];
 -    };
 -
 -  };
-+  atomiclong = callPackage ../development/python-modules/atomiclong { };
++  atomicwrites = callPackage ../development/python-modules/atomicwrites { };
  
-   atomicwrites = buildPythonPackage rec {
-     version = "0.1.9";
+   # argparse is part of stdlib in 2.7 and 3.2+
+   argparse = null;
