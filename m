@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipenv: 10.1.2 -> 11.9.0
-Date: Sat, 31 Mar 2018 03:51:33 +0000
-Message-ID: <38166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipenv: 10.1.2 -> 11.9.0
+Date: Sat, 31 Mar 2018 03:51:34 +0000
+Message-ID: <38166.patch.64886dbf8f84@nixpkgs.nixlore.dev>
+In-Reply-To: <38166@nixpkgs.nixlore.dev>
+References: <38166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38166/commits/64886dbf8f84f0a08a0f3adbf74c979ad9ff19f4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,25 @@ These checks were done:
 - ran `/nix/store/rvcwp8484qsyr6v5ywyv6sczwjm38ja8-pipenv-11.9.0/bin/pipenv --version` and found version 11.9.0
 - found 11.9.0 with grep in /nix/store/rvcwp8484qsyr6v5ywyv6sczwjm38ja8-pipenv-11.9.0
 - directory tree listing: https://gist.github.com/337ab29e465a94749153801749378df1
-
-cc @berdario for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38166
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/development/tools/pipenv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+index c5c406ef36c0..41be99b7d6e5 100644
+--- a/pkgs/development/tools/pipenv/default.nix
++++ b/pkgs/development/tools/pipenv/default.nix
+@@ -2,11 +2,11 @@
+ with python3Packages; buildPythonApplication rec {
+     name = "${pname}-${version}";
+     pname = "pipenv";
+-    version = "10.1.2";
++    version = "11.9.0";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "ce6dbb305fb1f262dba0dcb50c06591e4d146f7bfe079cc9f0ce3f89c7516ae9";
++      sha256 = "0s291ayiszqg4ia0fiya2g3ra6m6bf7mrds1c4dscz71azxm4g3v";
+     };
+ 
+     LC_ALL = "en_US.UTF-8";
