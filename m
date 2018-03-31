@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doit: 0.31.0 -> 0.31.1
-Date: Sat, 31 Mar 2018 18:16:54 +0000
-Message-ID: <38247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doit: 0.31.0 -> 0.31.1
+Date: Sat, 31 Mar 2018 18:16:55 +0000
+Message-ID: <38247.patch.2ad2e5f0f7ce@nixpkgs.nixlore.dev>
+In-Reply-To: <38247@nixpkgs.nixlore.dev>
+References: <38247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38247/commits/2ad2e5f0f7cefed15a47fe513987065c9c97fcac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,28 @@ These checks were done:
 - ran `/nix/store/xgn48w19lgr8xnijgqcx91389b5hldv2-doit-0.31.1/bin/doit --version` and found version 0.31.1
 - found 0.31.1 with grep in /nix/store/xgn48w19lgr8xnijgqcx91389b5hldv2-doit-0.31.1
 - directory tree listing: https://gist.github.com/a0ba66d49e0c01c3003ca50e9ad705a0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38247
-base-commit: fb72ee1d2b22ce2b0cd1847d6c4b541dc3824d74
+ pkgs/development/tools/build-managers/doit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/doit/default.nix b/pkgs/development/tools/build-managers/doit/default.nix
+index aeeb4dbd7798..e6ec8c2a80ce 100644
+--- a/pkgs/development/tools/build-managers/doit/default.nix
++++ b/pkgs/development/tools/build-managers/doit/default.nix
+@@ -3,14 +3,14 @@
+ let
+ 
+   name = "doit";
+-  version = "0.31.0";
++  version = "0.31.1";
+ 
+ in python3Packages.buildPythonApplication {
+   name = "${name}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/d/${name}/${name}-${version}.tar.gz";
+-    sha256 = "0v1yr04bfqnz3sp261np3zhf0y1b3a1daxc83iq308lscf39fdgx";
++    sha256 = "1spm8vfjh4kvalaj0i2ggbdln1yy5k68d8mfwfnpqlzxxx4ikl5s";
+   };
+ 
+   buildInputs = with python3Packages; [ mock pytest ];
