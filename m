@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightstep-tracer-cpp: mark as broken
-Date: Sat, 31 Mar 2018 18:33:19 +0000
-Message-ID: <38242.c377713722@nixpkgs.nixlore.dev>
+Date: Sat, 31 Mar 2018 18:33:24 +0000
+Message-ID: <38242.c377713729@nixpkgs.nixlore.dev>
 In-Reply-To: <38242@nixpkgs.nixlore.dev>
 References: <38242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38242#issuecomment-377713722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38242#issuecomment-377713729
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38242&attempt_id=ef077fc2-c5a7-4bab-b2ad-44e550a68d87)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38242&attempt_id=4792ef68-6dfb-45eb-90e3-eb235e7a2351)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lightstep-tracer-cpp
+The following builds were skipped because they don't evaluate on aarch64-linux: lightstep-tracer-cpp
 
 Partial log (click to expand)
 ```
