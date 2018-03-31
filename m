@@ -1,77 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 99/99] pythonPackages.EasyProcess: Move to own file
-Date: Sat, 31 Mar 2018 11:18:24 +0000
-Message-ID: <38207.patch.760d52d9252d@nixpkgs.nixlore.dev>
-In-Reply-To: <38207@nixpkgs.nixlore.dev>
-References: <38207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nspr: 4.18 -> 4.19
+Date: Sat, 31 Mar 2018 11:24:45 +0000
+Message-ID: <38199.c377686142@nixpkgs.nixlore.dev>
+In-Reply-To: <38199@nixpkgs.nixlore.dev>
+References: <38199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/760d52d9252d090140232e78bfcd7ad96fc64949
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38199#issuecomment-377686142
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/easyprocess/default.nix    | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/easyprocess/default.nix
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38199&attempt_id=056f4fe9-4b61-4574-b716-9b80148b6ad4)
 
-diff --git a/pkgs/development/python-modules/easyprocess/default.nix b/pkgs/development/python-modules/easyprocess/default.nix
-new file mode 100644
-index 000000000000..dc5784aafb7e
---- /dev/null
-+++ b/pkgs/development/python-modules/easyprocess/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "EasyProcess";
-+  version = "0.2.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "07z6485bjxkmx26mp1p1ww19d10qavw0s006bidzailsvk543qll";
-+  };
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Easy to use python subprocess interface";
-+    homepage = https://github.com/ponty/EasyProcess;
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ layus ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3dcfffbaa887..cab156c95e25 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2213,24 +2213,7 @@ in {
- 
-   easydict = callPackage ../development/python-modules/easydict { };
- 
--  EasyProcess = buildPythonPackage rec {
--    name = "EasyProcess-0.2.3";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/E/EasyProcess/${name}.tar.gz";
--      sha256 = "94e241cadc9a46f55b5c06000df85618849602e7e1865b8de87576b90a22e61f";
--    };
--
--    # No tests
--    doCheck = false;
--
--    meta = {
--      description = "Easy to use python subprocess interface";
--      homepage = "https://github.com/ponty/EasyProcess";
--      license = licenses.bsdOriginal;
--      maintainers = with maintainers; [ layus ];
--    };
--  };
-+  EasyProcess = callPackage ../development/python-modules/easyprocess { };
- 
-   easy-thumbnails = callPackage ../development/python-modules/easy-thumbnails { };
- 
+Attempted: nspr
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/9lw9z7w4kn10ipyzxhl5kavlbpxr9nhx-apple-framework-IOKit.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/cr6ljb2a7akj8qf4f9c98jlw7xjvmvkx-apple-framework-NetFS.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/xw3sikhb1xx5bw4ps9s025drvp33j5lb-apple-framework-OpenDirectory.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/s1r8fysw6fwxjfcw1gjhnhq8aax92lam-apple-framework-CoreAudio.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/hykrpjlf7vdhld3ryq73yqjhf4z1x37x-apple-framework-DiskArbitration.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/n06h4bvgd1xsr276h1k036jv9xayza2g-apple-framework-Security.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/cr5hcsfzf7g561g8mmv8dyv0wc6zrs40-apple-framework-ServiceManagement.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/cb8nxhiyia7baj6bznllfr8jfk3n6m02-apple-framework-CoreServices.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/rc45r40zakbzgi08ss4lpxq4wbd7c62k-nspr-4.19.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/rc45r40zakbzgi08ss4lpxq4wbd7c62k-nspr-4.19.drv' failed
+```
