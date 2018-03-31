@@ -1,27 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imbalanced-learn: 0.3.2 -> 0.3.3, fix build
-Date: Sat, 31 Mar 2018 22:02:30 +0000
-Message-ID: <38245.rc178443147@nixpkgs.nixlore.dev>
-In-Reply-To: <38245.patch.6b2bc4b5d195@nixpkgs.nixlore.dev>
-References: <38245@nixpkgs.nixlore.dev> <38245.patch.6b2bc4b5d195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tamarin-prover: install vim syntax highlighting files
+Date: Sat, 31 Mar 2018 22:05:37 +0000
+Message-ID: <38260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38245#discussion_r178443147
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38260
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +    src = fetchPypi {
-> +      inherit pname version;
-> +      sha256 = "1r5js9kw6rvmfvxxkfjlcxv5xn5h19qvg7d41byilxwq9kd515g4";
-> +    };
-> +
-> +    preConfigure = ''
-> +      export HOME=$PWD
+note that this was tested on 13e74a838db27825c88be99b1a21fbee33aa6803
+because tamarin-prover does not build on master...
 
-Is this needed for anything other than the tests? If not, it belongs into `checkPhase`.
+###### Motivation for this change
+
+Vim syntax highlighting files were not installed.
+
+###### Things done
+
+Tested as follows:
+```
+environment.etc.vimrc.source =
+  let vimrcConfig = {
+     packages.myVimPackages = {
+        start = [ pkgs.tamarin-prover ];
+    };
+  };
+  in 
+  "${pkgs.vimUtils.vimrcFile vimrcConfig}";
+```
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38260
+base-commit: 2dfaf6992c5ab7e8dfa27d5e749c01265c553e63
