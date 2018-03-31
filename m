@@ -1,74 +1,76 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 89/99] pythonPackages.jdatetime: Move to own file
-Date: Sat, 31 Mar 2018 11:18:14 +0000
-Message-ID: <38207.patch.904eb1b99f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 90/99] pythonPackages.dateutil_1_5: Move to own file
+Date: Sat, 31 Mar 2018 11:18:15 +0000
+Message-ID: <38207.patch.6512aafcdf7e@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/904eb1b99f4c3a5fd434f7244a85673f5f924200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/6512aafcdf7ecf5a615fa6fbfb9159ce82728004
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jdatetime/default.nix      | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-----------------
- 2 files changed, 20 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/jdatetime/default.nix
+ .../python-modules/dateutil/1_5.nix           | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-----------------
+ 2 files changed, 21 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dateutil/1_5.nix
 
-diff --git a/pkgs/development/python-modules/jdatetime/default.nix b/pkgs/development/python-modules/jdatetime/default.nix
+diff --git a/pkgs/development/python-modules/dateutil/1_5.nix b/pkgs/development/python-modules/dateutil/1_5.nix
 new file mode 100644
-index 000000000000..bf7ba56eb4ea
+index 000000000000..6580b0e10070
 --- /dev/null
-+++ b/pkgs/development/python-modules/jdatetime/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six }:
++++ b/pkgs/development/python-modules/dateutil/1_5.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six }:
 +
 +buildPythonPackage rec {
-+  pname = "jdatetime";
-+  version = "1.7.1";
++  pname = "python-dateutil";
++  version = "1.5";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1b1ksspm86r272ar8v0v4ip1821i4azpix6xhxpb4l133iwsb2y0";
++    sha256 = "02dhw57jf5kjcp7ng1if7vdrbnlpb9yjmz7wygwwvf3gni4766bg";
 +  };
 +
 +  propagatedBuildInputs = [ six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Jalali datetime binding for python";
-+    homepage = https://pypi.python.org/pypi/jdatetime;
-+    license = licenses.psfl;
++    description = "Powerful extensions to the standard datetime module";
++    homepage = https://pypi.python.org/pypi/python-dateutil;
++    license = "BSD-style";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index abb25bb169d9..d1cb16cc0359 100644
+index d1cb16cc0359..900a5320c9b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2065,23 +2065,7 @@ in {
+@@ -2077,24 +2077,7 @@ in {
+   dateutil = self.python-dateutil;
  
-   neurotools = callPackage ../development/python-modules/neurotools {};
- 
--  jdatetime = buildPythonPackage (rec {
--    name = "jdatetime-${version}";
--    version = "1.7.1";
+   # Buildbot 0.8.7p1 needs dateutil==1.5
+-  dateutil_1_5 = buildPythonPackage (rec {
+-    name = "dateutil-1.5";
+-
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jdatetime/${name}.tar.gz";
--      sha256 = "c08ba5791c2350b26e87ddf478bf223108146e241b6c949538221b54afd633ac";
+-      url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
+-      sha256 = "02dhw57jf5kjcp7ng1if7vdrbnlpb9yjmz7wygwwvf3gni4766bg";
 -    };
 -
 -    propagatedBuildInputs = with self; [ self.six ];
 -
 -    meta = {
--      description = "Jalali datetime binding for python";
--      homepage = https://pypi.python.org/pypi/jdatetime;
--      license = licenses.psfl;
+-      description = "Powerful extensions to the standard datetime module";
+-      homepage = https://pypi.python.org/pypi/python-dateutil;
+-      license = "BSD-style";
 -    };
 -  });
-+  jdatetime = callPackage ../development/python-modules/jdatetime {};
++  dateutil_1_5 = callPackage ../development/python-modules/dateutil/1_5.nix { };
  
-   daphne = callPackage ../development/python-modules/daphne { };
+   decorator = callPackage ../development/python-modules/decorator { };
  
