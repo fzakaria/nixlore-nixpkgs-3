@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.cstruct: 3.0.2 -> 3.1.1
-Date: Sat, 31 Mar 2018 05:36:48 +0000
-Message-ID: <38182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.cstruct: 3.0.2 -> 3.1.1
+Date: Sat, 31 Mar 2018 05:36:49 +0000
+Message-ID: <38182.patch.eacc74dff93d@nixpkgs.nixlore.dev>
+In-Reply-To: <38182@nixpkgs.nixlore.dev>
+References: <38182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38182/commits/eacc74dff93d694412c0481ffb20ec24fa1926f7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.1.1 with grep in /nix/store/5c95avaixqmphvir48h0c8njns9f36ib-ocaml4.05.0-cstruct-3.1.1
 - directory tree listing: https://gist.github.com/202a8dc3e8f2f39f90c4dd1db40e3634
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38182
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/development/ocaml-modules/cstruct/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
+index 976ff697c98f..0f5380f9a41f 100644
+--- a/pkgs/development/ocaml-modules/cstruct/default.nix
++++ b/pkgs/development/ocaml-modules/cstruct/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-cstruct-${version}";
+-  version = "3.0.2";
++  version = "3.1.1";
+   src = fetchurl {
+     url = "https://github.com/mirage/ocaml-cstruct/releases/download/v${version}/cstruct-${version}.tbz";
+-    sha256 = "03caxcyzfjmbnnwa15zy9s1ckkl4sc834d1qkgi4jcs3zqchvd8z";
++    sha256 = "1x4jxsvd1lrfibnjdjrkfl7hqsc48rljnwbap6faanj9qhwwa6v2";
+   };
+ 
+   unpackCmd = "tar -xjf $curSrc";
