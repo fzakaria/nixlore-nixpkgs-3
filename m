@@ -1,77 +1,75 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/99] pythonPackages.colorclass: Move to own file
-Date: Sat, 31 Mar 2018 11:17:02 +0000
-Message-ID: <38207.patch.ac5a215c673d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/99] pythonPackages.colour: Move to own file
+Date: Sat, 31 Mar 2018 11:17:03 +0000
+Message-ID: <38207.patch.07eda817aaf2@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/ac5a215c673dd22865dc740336e8d8ed53bd2a8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/07eda817aaf2b6efafbc04a6bab674f18f1b5d2f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colorclass/default.nix     | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +------------------
- 2 files changed, 21 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/colorclass/default.nix
+ .../python-modules/colour/default.nix         | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------------------
+ 2 files changed, 20 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/colour/default.nix
 
-diff --git a/pkgs/development/python-modules/colorclass/default.nix b/pkgs/development/python-modules/colorclass/default.nix
+diff --git a/pkgs/development/python-modules/colour/default.nix b/pkgs/development/python-modules/colour/default.nix
 new file mode 100644
-index 000000000000..b035bb9b57c9
+index 000000000000..527696622831
 --- /dev/null
-+++ b/pkgs/development/python-modules/colorclass/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/colour/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, d2to1 }:
 +
 +buildPythonPackage rec {
-+  pname = "colorclass";
-+  version = "2.2.0";
++  pname = "colour";
++  version = "0.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b05c2a348dfc1aff2d502527d78a5b7b7e2f85da94a96c5081210d8e9ee8e18b";
++    sha256 = "0w1j43l76zw10dvs2kk7jz7kqj2ss7gfgfdxyls27pckwin89gxb";
 +  };
 +
-+  # No tests in archive
-+  doCheck = false;
++  buildInputs = [ d2to1 ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/Robpol86/colorclass;
-+    license = licenses.mit;
-+    description = "Automatic support for console colors";
++    description = "Converts and manipulates common color representation (RGB, HSV, web, ...)";
++    homepage = https://github.com/vaab/colour;
++    license = licenses.bsd2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c29440f1ce0..02ef0152293a 100644
+index 02ef0152293a..9c15a3da509f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1119,25 +1119,7 @@ in {
- 
-   circus = callPackage ../development/python-modules/circus {};
- 
--  colorclass = buildPythonPackage rec {
--    pname = "colorclass";
--    version = "2.2.0";
--    name = "${pname}-${version}";
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "b05c2a348dfc1aff2d502527d78a5b7b7e2f85da94a96c5081210d8e9ee8e18b";
--    };
--
--    # No tests in archive
--    doCheck = false;
--
--    meta = {
--      homepage = "https://github.com/Robpol86/colorclass";
--      license = licenses.mit;
--      description = "Automatic support for console colors";
--    };
--  };
-+  colorclass = callPackage ../development/python-modules/colorclass {};
+@@ -1123,24 +1123,7 @@ in {
  
    colorlog = callPackage ../development/python-modules/colorlog { };
+ 
+-  colour = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "colour";
+-    version = "0.1.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/c/${pname}/${name}.tar.gz";
+-      sha256 = "0w1j43l76zw10dvs2kk7jz7kqj2ss7gfgfdxyls27pckwin89gxb";
+-    };
+-
+-    buildInputs = with self; [ d2to1 ];
+-
+-    meta = {
+-      description = "Converts and manipulates common color representation (RGB, HSV, web, ...)";
+-      homepage = https://github.com/vaab/colour;
+-      license = licenses.bsd2;
+-    };
+-  };
++  colour = callPackage ../development/python-modules/colour {};
+ 
+   constantly = callPackage ../development/python-modules/constantly { };
  
