@@ -1,67 +1,69 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/99] pythonPackages.responses: Move to own file
-Date: Sat, 31 Mar 2018 11:17:09 +0000
-Message-ID: <38207.patch.c7b6ba0e4b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/99] pythonPackages.pyechonest: Move to own file
+Date: Sat, 31 Mar 2018 11:17:10 +0000
+Message-ID: <38207.patch.0447560ac3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/c7b6ba0e4b3bb228c36883c9ae6c281de1569a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/0447560ac3b3b3a4e8f5a1053247dc6ca253e4cd
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also disable on Py3k due to syntax errors.
 ---
- .../python-modules/responses/default.nix         | 16 ++++++++++++++++
- pkgs/top-level/python-packages.nix               | 14 +-------------
- 2 files changed, 17 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/responses/default.nix
+ .../python-modules/pyechonest/default.nix       | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              | 14 +-------------
+ 2 files changed, 18 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyechonest/default.nix
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+diff --git a/pkgs/development/python-modules/pyechonest/default.nix b/pkgs/development/python-modules/pyechonest/default.nix
 new file mode 100644
-index 000000000000..193c116fe55a
+index 000000000000..6a2559710a90
 --- /dev/null
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, cookies, mock, requests, six }:
++++ b/pkgs/development/python-modules/pyechonest/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "responses";
-+  version = "0.4.0";
++  pname = "pyechonest";
++  version = "8.0.2";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fs7a4cf4f12mjhcjd5vfh0f3ixcy2nawzxpgsfr3ahf0rg7ppx5";
++    sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
 +  };
 +
-+  propagatedBuildInputs = [ cookies mock requests six ];
-+
-+  doCheck = false;
++  meta = with stdenv.lib; {
++    description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
++    homepage = https://github.com/echonest/pyechonest;
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0004efbf547..a9af77a647f3 100644
+index a9af77a647f3..38bcc3808fb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1226,19 +1226,7 @@ in {
+@@ -1234,19 +1234,7 @@ in {
  
-   iowait = callPackage ../development/python-modules/iowait {};
+   py4j = callPackage ../development/python-modules/py4j { };
  
--  responses = self.buildPythonPackage rec {
--    name = "responses-0.4.0";
+-  pyechonest = self.buildPythonPackage rec {
+-    name = "pyechonest-8.0.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/responses/${name}.tar.gz";
--      sha256 = "0fs7a4cf4f12mjhcjd5vfh0f3ixcy2nawzxpgsfr3ahf0rg7ppx5";
+-      url = "mirror://pypi/p/pyechonest/pyechonest-8.0.2.tar.gz";
+-      sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
 -    };
 -
--    propagatedBuildInputs = with self; [ cookies mock requests six ];
--
--    doCheck = false;
--
+-    meta = {
+-      description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
+-      homepage = https://github.com/echonest/pyechonest;
+-    };
 -  };
-+  responses = callPackage ../development/python-modules/responses {};
++  pyechonest = callPackage ../development/python-modules/pyechonest { };
  
-   rarfile = callPackage ../development/python-modules/rarfile { inherit (pkgs) libarchive; };
- 
+   billiard = buildPythonPackage rec {
+     name = "billiard-${version}";
