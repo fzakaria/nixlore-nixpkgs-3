@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeswitch: 1.6.19 -> 1.6.20
-Date: Sat, 31 Mar 2018 16:36:39 +0000
-Message-ID: <38239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeswitch: 1.6.19 -> 1.6.20
+Date: Sat, 31 Mar 2018 16:36:40 +0000
+Message-ID: <38239.patch.34aad990ee45@nixpkgs.nixlore.dev>
+In-Reply-To: <38239@nixpkgs.nixlore.dev>
+References: <38239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38239/commits/34aad990ee45e8363faace78c03edbb0d1f26ca3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,9 +30,25 @@ These checks were done:
 - ran `/nix/store/l4s511s11hp68d9nask5izbjp46d38a6-freeswitch-1.6.20/bin/fsxs --help` got 0 exit code
 - found 1.6.20 with grep in /nix/store/l4s511s11hp68d9nask5izbjp46d38a6-freeswitch-1.6.20
 - directory tree listing: https://gist.github.com/9f4955edd83c39fb3a3623049474525a
-
-cc @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38239
-base-commit: fbac1cbc06568380b538e81546e9d3b1715cab14
+ pkgs/servers/sip/freeswitch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index 559af3bdbef0..a952dbada66f 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -3,11 +3,11 @@
+ , ldns, libedit, yasm, which, lua, libopus, libsndfile }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "freeswitch-1.6.19";
++  name = "freeswitch-1.6.20";
+ 
+   src = fetchurl {
+     url = "http://files.freeswitch.org/freeswitch-releases/${name}.tar.bz2";
+-    sha256 = "019n16yyzk9yp6h7iwsg30h62zj5vqvigr5cl8pjik4106xzcjyr";
++    sha256 = "0hqz68abs5x5vzf1mndcvdi35nrhmnklzdrnrk8dyvzvz67hp2ah";
+   };
+   postPatch = ''
+     patchShebangs     libs/libvpx/build/make/rtcd.pl
