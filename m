@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.8.716 -> 0.8.823
-Date: Sat, 31 Mar 2018 14:06:44 +0000
-Message-ID: <38223.c377695466@nixpkgs.nixlore.dev>
-In-Reply-To: <38223@nixpkgs.nixlore.dev>
-References: <38223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: 4.12.2 -> 4.13.0
+Date: Sat, 31 Mar 2018 14:10:02 +0000
+Message-ID: <38221.c377695678@nixpkgs.nixlore.dev>
+In-Reply-To: <38221@nixpkgs.nixlore.dev>
+References: <38221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38223#issuecomment-377695466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38221#issuecomment-377695678
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38223&attempt_id=0666fc02-ee04-415a-b301-1a8a0f20688e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38221&attempt_id=23f980b0-7ed7-430b-9ab0-320bed90283c)
 
-Attempted: jackett
+Attempted: itk
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823/bin
-patching script interpreter paths in /nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823/share/jackett-0.8.823/install_service_macos: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823...
-/nix/store/kwh7gb5sp7psf4b3jrdd983qkz6j83gm-jackett-0.8.823
+shrinking /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib/libitkv3p_netlib-4.13.so.1
+shrinking /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib/libitknetlib-4.13.so.1
+shrinking /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib/libitkvcl-4.13.so.1
+shrinking /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib/libitksys-4.13.so.1
+shrinking /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib/libitkdouble-conversion-4.13.so.1
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/lib  /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0/bin
+patching script interpreter paths in /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0
+checking for references to /build in /nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0...
+/nix/store/f9q89d5pfg716d2xpxg7c52hbcmqa2k8-itk-4.13.0
 ```
