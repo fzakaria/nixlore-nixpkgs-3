@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osrm-backend: 5.16.3 -> 5.16.4
-Date: Sat, 31 Mar 2018 07:53:17 +0000
-Message-ID: <38191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osrm-backend: 5.16.3 -> 5.16.4
+Date: Sat, 31 Mar 2018 07:53:18 +0000
+Message-ID: <38191.patch.111cd883f1a7@nixpkgs.nixlore.dev>
+In-Reply-To: <38191@nixpkgs.nixlore.dev>
+References: <38191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38191/commits/111cd883f1a7d3bda1ff13e97915e521dbb7cb09
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,9 +45,27 @@ These checks were done:
 - ran `/nix/store/s74bykwy8cr3jgykhcir2r70r2y2yq1f-osrm-backend-5.16.4/bin/osrm-routed --version` and found version 5.16.4
 - found 5.16.4 with grep in /nix/store/s74bykwy8cr3jgykhcir2r70r2y2yq1f-osrm-backend-5.16.4
 - directory tree listing: https://gist.github.com/8382c5e9f142346dca3141c89cf3169c
-
-cc @erictapen for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38191
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/servers/osrm-backend/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index c2ec4b9ff172..b7c85a8f9a4b 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "osrm-backend-${version}";
+-  version = "5.16.3";
++  version = "5.16.4";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner  = "Project-OSRM";
+     repo   = "osrm-backend";
+-    sha256 = "0dmcp5s5kjnvdd7sn53sbjawfhiwjs30fr7iwi9h6ssz6188x0jp";
++    sha256 = "01wghly0rqv4f9lfabmbfddjp2pclcfip45rmn0fvnj5c6x23v6v";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
