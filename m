@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.containers: 1.3 -> 1.4
-Date: Sat, 31 Mar 2018 06:06:53 +0000
-Message-ID: <38184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.containers: 1.3 -> 1.4
+Date: Sat, 31 Mar 2018 06:06:54 +0000
+Message-ID: <38184.patch.c4489fd5600e@nixpkgs.nixlore.dev>
+In-Reply-To: <38184@nixpkgs.nixlore.dev>
+References: <38184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38184/commits/c4489fd5600e91a8cdba90194b082dba24e65265
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4 with grep in /nix/store/p0g436dlnc44lad3n445za13hd4anljy-ocaml4.05.0-containers-1.4
 - directory tree listing: https://gist.github.com/822b73a3a44e2d6d2d832aa7badaed9e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38184
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/development/ocaml-modules/containers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+index ef930007aff4..214721fa0906 100644
+--- a/pkgs/development/ocaml-modules/containers/default.nix
++++ b/pkgs/development/ocaml-modules/containers/default.nix
+@@ -6,7 +6,7 @@ let
+   mkpath = p:
+       "${p}/lib/ocaml/${ocaml.version}/site-lib";
+ 
+-  version = "1.3";
++  version = "1.4";
+ 
+ in
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+     owner = "c-cube";
+     repo = "ocaml-containers";
+     rev = "${version}";
+-    sha256 = "1gjs9d6759zpgp68djv296zwmvhdc6dqfb27aip7dhj6ic2bwgil";
++    sha256 = "1wbarxphdrxvy7qsdp4p837h1zrv0z83pgs5lbz2h3kdnyvz2f1i";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild cppo gen sequence qtest ounit qcheck ];
