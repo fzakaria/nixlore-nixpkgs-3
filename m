@@ -1,82 +1,82 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/99] pythonPackages.configobj: Move to own file
-Date: Sat, 31 Mar 2018 11:17:35 +0000
-Message-ID: <38207.patch.bc731de8d3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/99] pythonPackages.consul: Move to own file
+Date: Sat, 31 Mar 2018 11:17:36 +0000
+Message-ID: <38207.patch.82e5018758e7@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/bc731de8d3c837079677589fecf618d1d4198860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/82e5018758e7b74a4d8d3d15df15432d6a4553db
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/configobj/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------------
- 2 files changed, 24 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/configobj/default.nix
+ .../python-modules/consul/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +---------------
+ 2 files changed, 25 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/consul/default.nix
 
-diff --git a/pkgs/development/python-modules/configobj/default.nix b/pkgs/development/python-modules/configobj/default.nix
+diff --git a/pkgs/development/python-modules/consul/default.nix b/pkgs/development/python-modules/consul/default.nix
 new file mode 100644
-index 000000000000..98631b6920b3
+index 000000000000..4a4b351e20ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/configobj/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six }:
++++ b/pkgs/development/python-modules/consul/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, requests, six, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "configobj";
-+  version = "5.0.6";
++  pname = "python-consul";
++  version = "0.7.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "00h9rcmws03xvdlfni11yb60bz3kxfvsj6dg6nrpzj71f03nbxd2";
++    sha256 = "18gs5myk9wkkq5zvj0n0s68ngj3mrbdcifshxfj1j0bgb1km0wpm";
 +  };
 +
-+  # error: invalid command 'test'
++  buildInputs = [ requests six pytest ];
++
++  # No tests distributed. https://github.com/cablehead/python-consul/issues/133
 +  doCheck = false;
 +
-+  propagatedBuildInputs = [ six ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Config file reading, writing and validation";
-+    homepage = https://pypi.python.org/pypi/configobj;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ garbas ];
++    description = "Python client for Consul (https://www.consul.io/)";
++    homepage = https://github.com/cablehead/python-consul;
++    license = licenses.mit;
++    maintainers = with maintainers; [ desiderius ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db666935e491..a6583209e516 100644
+index a6583209e516..cfa94fa3723a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1631,27 +1631,7 @@ in {
+@@ -1639,26 +1639,7 @@ in {
  
-   conda = callPackage ../development/python-modules/conda { };
+   construct = callPackage ../development/python-modules/construct {};
  
--  configobj = buildPythonPackage (rec {
--    name = "configobj-5.0.6";
+-  consul = buildPythonPackage (rec {
+-    name = "python-consul-0.7.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/configobj/${name}.tar.gz";
--      sha256 = "a2f5650770e1c87fb335af19a9b7eb73fc05ccf22144eb68db7d00cd2bcb0902";
+-      url = "mirror://pypi/p/python-consul/${name}.tar.gz";
+-      sha256 = "18gs5myk9wkkq5zvj0n0s68ngj3mrbdcifshxfj1j0bgb1km0wpm";
 -    };
 -
--    # error: invalid command 'test'
+-    buildInputs = with self; [ requests six pytest ];
+-
+-    # No tests distributed. https://github.com/cablehead/python-consul/issues/133
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ six ];
--
 -    meta = {
--      description = "Config file reading, writing and validation";
--      homepage = https://pypi.python.org/pypi/configobj;
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ garbas ];
+-      description = "Python client for Consul (https://www.consul.io/)";
+-      homepage = https://github.com/cablehead/python-consul;
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ desiderius ];
 -    };
 -  });
--
-+  configobj = callPackage ../development/python-modules/configobj { };
++  consul = callPackage ../development/python-modules/consul { };
  
-   confluent-kafka = callPackage ../development/python-modules/confluent-kafka {};
- 
+   contexter = buildPythonPackage rec {
+     name = "contexter-${version}";
