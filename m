@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: add kubectl zsh completion
-Date: Sat, 31 Mar 2018 19:57:31 +0000
-Message-ID: <38228.c377719097@nixpkgs.nixlore.dev>
-In-Reply-To: <38228@nixpkgs.nixlore.dev>
-References: <38228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discount: 2.2.3 -> 2.2.3a
+Date: Sat, 31 Mar 2018 19:57:38 +0000
+Message-ID: <38249.c377719109@nixpkgs.nixlore.dev>
+In-Reply-To: <38249@nixpkgs.nixlore.dev>
+References: <38249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38228#issuecomment-377719097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38249#issuecomment-377719109
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38228&attempt_id=11789ce7-a6b0-49c0-b702-7cf69006751b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38249&attempt_id=cf2324a9-b3bf-41ce-bc41-eea2a4123891)
 
-Attempted: kubernetes
+Attempted: discount
 
 Partial log (click to expand)
 ```
-    cmd/genkubedocs
-    cmd/genman
-    cmd/genyaml
-make: Leaving directory '/tmp/nix-build-kubernetes-1.9.1.drv-0/source'
-installing
-patching script interpreter paths in /nix/store/j1rdyq0vyx03z77im8iqidg214m4a4fy-kubernetes-1.9.1/bin/kube-addons
-/nix/store/j1rdyq0vyx03z77im8iqidg214m4a4fy-kubernetes-1.9.1/bin/kube-addons: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-/nix/store/6kz2vbh98s2r1pfshidkzhiy2s2qdw0a-stdenv-linux/setup: line 1233: /share/zsh/site-functions/_kubectl: No such file or directory
-builder for ‘/nix/store/rlfmc0vjnfy5xmgjpik4f2zl8afn6kay-kubernetes-1.9.1.drv’ failed with exit code 1
-error: build of ‘/nix/store/rlfmc0vjnfy5xmgjpik4f2zl8afn6kay-kubernetes-1.9.1.drv’ failed
+/nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -m 444 mkdio.h /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a/include
+#/nix/store/c8bwnx988ckbw2igggv41s1mbd0v743m-coreutils-8.29/bin/install -m 444 libmarkdown.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a
+shrinking /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a/bin/markdown
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a/lib  /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a/bin
+patching script interpreter paths in /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a
+checking for references to /build in /nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a...
+/nix/store/934124pgd9a811fpa6hwrff1l4iv2g4f-discount-2.2.3a
 ```
