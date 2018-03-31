@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgroonga: 2.0.3 -> 2.0.4
-Date: Sat, 31 Mar 2018 04:06:35 +0000
-Message-ID: <38167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgroonga: 2.0.3 -> 2.0.4
+Date: Sat, 31 Mar 2018 04:06:36 +0000
+Message-ID: <38167.patch.590109453f9f@nixpkgs.nixlore.dev>
+In-Reply-To: <38167@nixpkgs.nixlore.dev>
+References: <38167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38167/commits/590109453f9f2156d46951a62669793b3db3ee0a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.0.4 with grep in /nix/store/hyp69cvzva8cqx4ra33mdvyi8jwl7lzr-pgroonga-2.0.4
 - directory tree listing: https://gist.github.com/35ee8b9cab2a9568994e16e9555ce3ff
-
-cc @DerTim1 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38167
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/servers/sql/postgresql/pgroonga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/pgroonga/default.nix b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+index 24f0610cba3d..1f612116ae3a 100644
+--- a/pkgs/servers/sql/postgresql/pgroonga/default.nix
++++ b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pgroonga-${version}";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   src = fetchurl {
+     url = "http://packages.groonga.org/source/pgroonga/${name}.tar.gz";
+-    sha256 = "0jlaxkj33dgr2hgh0f861ja1z53kqw0g1syinl2sacsna2i9pdxy";
++    sha256 = "0hx7bzxmjv0rsvv6b77gpmwhw4ajy8sgjbmrg7hj3dc51kiyiai0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
