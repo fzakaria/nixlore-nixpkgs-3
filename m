@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.yojson: 1.4.0 -> 1.4.1
-Date: Sat, 31 Mar 2018 05:21:46 +0000
-Message-ID: <38178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.yojson: 1.4.0 -> 1.4.1
+Date: Sat, 31 Mar 2018 05:21:47 +0000
+Message-ID: <38178.patch.9a7bc4c41fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <38178@nixpkgs.nixlore.dev>
+References: <38178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38178/commits/9a7bc4c41fc3940a6ad70af25b6ce2d673f40b6f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +23,22 @@ These checks were done:
 - ran `/nix/store/k3c6sbqahg7xbrraipzbbbvkrncfbb78-ocaml4.05.0-yojson-1.4.1/bin/ydump --help` and found version 1.4.1
 - found 1.4.1 with grep in /nix/store/k3c6sbqahg7xbrraipzbbbvkrncfbb78-ocaml4.05.0-yojson-1.4.1
 - directory tree listing: https://gist.github.com/45ad3b6379841d4750efc7dcfe6b602f
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38178
-base-commit: 97aa38c1d9fe09922287c2891e5402a283351f0a
+ pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
+index 5d751d3dc997..f494a8cf17cc 100644
+--- a/pkgs/development/ocaml-modules/yojson/default.nix
++++ b/pkgs/development/ocaml-modules/yojson/default.nix
+@@ -3,8 +3,8 @@ let
+   pname = "yojson";
+   param =
+   if stdenv.lib.versionAtLeast ocaml.version "4.02" then {
+-    version = "1.4.0";
+-    sha256 = "0rzn4yihfi0psd2qmgrx5fvwpby87sqx4zws3ijf49f7wbpycccv";
++    version = "1.4.1";
++    sha256 = "0nwsfkmqpyfab4rxq76q8ff7giyanghw08094jyrp275v99zdjr9";
+     buildInputs = [ jbuilder ];
+     extra = { inherit (jbuilder) installPhase; };
+   } else {
