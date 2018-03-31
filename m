@@ -1,69 +1,77 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/99] pythonPackages.pyechonest: Move to own file
-Date: Sat, 31 Mar 2018 11:17:10 +0000
-Message-ID: <38207.patch.0447560ac3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/99] pythonPackages.billiard: Move to own file
+Date: Sat, 31 Mar 2018 11:17:11 +0000
+Message-ID: <38207.patch.f378a4b2762e@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/0447560ac3b3b3a4e8f5a1053247dc6ca253e4cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/f378a4b2762e537bfba2787fa889b4c8e250a5b0
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also disable on Py3k due to syntax errors.
 ---
- .../python-modules/pyechonest/default.nix       | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              | 14 +-------------
- 2 files changed, 18 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyechonest/default.nix
+ .../python-modules/billiard/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +------------------
+ 2 files changed, 21 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/billiard/default.nix
 
-diff --git a/pkgs/development/python-modules/pyechonest/default.nix b/pkgs/development/python-modules/pyechonest/default.nix
+diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
 new file mode 100644
-index 000000000000..6a2559710a90
+index 000000000000..fa68a8497f14
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyechonest/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/development/python-modules/billiard/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest, case }:
 +
 +buildPythonPackage rec {
-+  pname = "pyechonest";
-+  version = "8.0.2";
-+  disabled = isPy3k;
++  pname = "billiard";
++  version = "3.5.0.2";
++  disabled = isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
++    sha256 = "1anw68rkja1dbgvndxz5mq6f89hmxwaha0fjcdnsl5j1wj7imc1y";
 +  };
 +
++  buildInputs = [ pytest case ];
++
 +  meta = with stdenv.lib; {
-+    description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
-+    homepage = https://github.com/echonest/pyechonest;
++    homepage = https://github.com/celery/billiard;
++    description = "Python multiprocessing fork with improvements and bugfixes";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9af77a647f3..38bcc3808fb4 100644
+index 38bcc3808fb4..4385966fb5c1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1234,19 +1234,7 @@ in {
+@@ -1236,25 +1236,7 @@ in {
  
-   py4j = callPackage ../development/python-modules/py4j { };
+   pyechonest = callPackage ../development/python-modules/pyechonest { };
  
--  pyechonest = self.buildPythonPackage rec {
--    name = "pyechonest-8.0.2";
+-  billiard = buildPythonPackage rec {
+-    name = "billiard-${version}";
+-    version = "3.5.0.2";
+-
+-    disabled = isPyPy;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyechonest/pyechonest-8.0.2.tar.gz";
--      sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
+-      url = "mirror://pypi/b/billiard/${name}.tar.gz";
+-      sha256 = "1anw68rkja1dbgvndxz5mq6f89hmxwaha0fjcdnsl5j1wj7imc1y";
 -    };
 -
+-    buildInputs = with self; [ pytest case ];
+-
 -    meta = {
--      description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
--      homepage = https://github.com/echonest/pyechonest;
+-      homepage = https://github.com/celery/billiard;
+-      description = "Python multiprocessing fork with improvements and bugfixes";
+-      license = licenses.bsd3;
 -    };
 -  };
-+  pyechonest = callPackage ../development/python-modules/pyechonest { };
++  billiard = callPackage ../development/python-modules/billiard { };
  
-   billiard = buildPythonPackage rec {
-     name = "billiard-${version}";
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
+ 
