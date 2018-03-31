@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfst: 1.6.6 -> 1.6.7
-Date: Sat, 31 Mar 2018 07:38:14 +0000
-Message-ID: <38190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfst: 1.6.6 -> 1.6.7
+Date: Sat, 31 Mar 2018 07:38:15 +0000
+Message-ID: <38190.patch.dc1b32d020ef@nixpkgs.nixlore.dev>
+In-Reply-To: <38190@nixpkgs.nixlore.dev>
+References: <38190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38190/commits/dc1b32d020ef89bd7498f83204b14d67aaf13306
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.6.7 with grep in /nix/store/38nl69xxg8n8qjv95bsmypfqd5jqhdl8-openfst-1.6.7
 - directory tree listing: https://gist.github.com/bf617c469da4df6bef7fc0c08bb30666
-
-cc @dfordivam for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38190
-base-commit: 59ff9d9c92508c873d6eb38d0d3c7a8ec6eb4b44
+ pkgs/development/libraries/openfst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
+index f8cbc867b2be..1ab6661db5bb 100644
+--- a/pkgs/development/libraries/openfst/default.nix
++++ b/pkgs/development/libraries/openfst/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "openfst";
+-  version = "1.6.6";
++  version = "1.6.7";
+ 
+   src = fetchurl {
+     url = "http://www.openfst.org/twiki/pub/FST/FstDownload/${name}.tar.gz";
+-    sha256 = "1b13nzf9xh1iv0k8z7sdfs9ya2ykf0gzjiixpb1qn3bydck6ppdm";
++    sha256 = "1xqpc1qlvghprwih99immsjh3ba08lg754cf5icnmpkwh9nlh6p2";
+   };
+   meta = {
+     description = "Library for working with finite-state transducers";
