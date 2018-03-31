@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2018.03.08 -> 2018.03.21
-Date: Sat, 31 Mar 2018 22:48:54 +0000
-Message-ID: <38264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2018.03.08 -> 2018.03.21
+Date: Sat, 31 Mar 2018 22:48:55 +0000
+Message-ID: <38264.patch.5bc261f59ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <38264@nixpkgs.nixlore.dev>
+References: <38264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38264/commits/5bc261f59ef2aa5237d6a81dde66d62820f48091
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,9 +34,25 @@ These checks were done:
 - ran `/nix/store/21xl9z5m4rag6rhc5jhy3ik15vdzj8dd-abcMIDI-2018.03.21/bin/yaps -h` got 0 exit code
 - ran `/nix/store/21xl9z5m4rag6rhc5jhy3ik15vdzj8dd-abcMIDI-2018.03.21/bin/abcmatch -h` got 0 exit code
 - directory tree listing: https://gist.github.com/4a5c8556345e7bb0a99964ec83e3384b
-
-cc @dotlambda for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38264
-base-commit: a4dc9ef13e32c724668ae579b8d72d104ef372c3
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index 7af507c35bec..ab06a3b6983e 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcMIDI-${version}";
+-  version = "2018.03.08";
++  version = "2018.03.21";
+ 
+   src = fetchzip {
+     url = "http://ifdo.ca/~seymour/runabc/${name}.zip";
+-    sha256 = "0pdia3n23l4nhc4lmyphgh6swq35nnzqk2z4ykif1xajbkbddxm3";
++    sha256 = "0h34bjs5p3vkabg6c1dpwrwfxypki0xyd0m6jf4ys7xbs9qnal6l";
+   };
+ 
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
