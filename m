@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.alcotest: 0.8.1 -> 0.8.2
-Date: Sat, 31 Mar 2018 04:36:39 +0000
-Message-ID: <38171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.alcotest: 0.8.1 -> 0.8.2
+Date: Sat, 31 Mar 2018 04:36:40 +0000
+Message-ID: <38171.patch.2ddd539807b6@nixpkgs.nixlore.dev>
+In-Reply-To: <38171@nixpkgs.nixlore.dev>
+References: <38171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38171/commits/2ddd539807b69fbe7252156849ac8ec389d71638
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,22 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.8.2 with grep in /nix/store/q08nmvvkyka038kqhmhbgfqvn97c5wzw-ocaml4.05.0-alcotest-0.8.2
 - directory tree listing: https://gist.github.com/5da539318dc6e7b77255ad7f544bb828
-
-cc @ericbmerritt for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38171
-base-commit: 80e730c9a41ee327308144ffcde47f03a148e7c2
+ pkgs/development/ocaml-modules/alcotest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index 80e34ecd06ac..000ff8285c53 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -4,8 +4,8 @@
+ 
+ let param =
+   if stdenv.lib.versionAtLeast ocaml.version "4.02" then {
+-    version = "0.8.1";
+-    sha256 = "1bjhgwmshlaz9xncrrkknys7prigf8vlg1kqvfx9l8kn92mlf10b";
++    version = "0.8.2";
++    sha256 = "1zpg079v89mz2dpnh59f9hk5r03wl26skfn43llrv3kg24abjfpf";
+     buildInputs = [ jbuilder ];
+     buildPhase = "jbuilder build -p alcotest";
+     inherit (jbuilder) installPhase;
