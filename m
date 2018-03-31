@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansifilter: 2.9 -> 2.10
-Date: Sat, 31 Mar 2018 23:34:02 +0000
-Message-ID: <38268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansifilter: 2.9 -> 2.10
+Date: Sat, 31 Mar 2018 23:34:03 +0000
+Message-ID: <38268.patch.45b0e744613f@nixpkgs.nixlore.dev>
+In-Reply-To: <38268@nixpkgs.nixlore.dev>
+References: <38268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38268/commits/45b0e744613f9080618b3f42883c7112f0c9abe5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,25 @@ These checks were done:
 - ran `/nix/store/wp22r5r6lyy9is1b6nb0vdhh8n7jfazc-ansifilter-2.10/bin/ansifilter --version` and found version 2.10
 - found 2.10 with grep in /nix/store/wp22r5r6lyy9is1b6nb0vdhh8n7jfazc-ansifilter-2.10
 - directory tree listing: https://gist.github.com/88abe21b0d96cd9fa48d2f4a459faa6b
-
-cc @Adjective-Object for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38268
-base-commit: a4dc9ef13e32c724668ae579b8d72d104ef372c3
+ pkgs/tools/text/ansifilter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/ansifilter/default.nix b/pkgs/tools/text/ansifilter/default.nix
+index 7b899e0399ef..3e9511fefdaa 100644
+--- a/pkgs/tools/text/ansifilter/default.nix
++++ b/pkgs/tools/text/ansifilter/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ansifilter-${version}";
+-  version = "2.9";
++  version = "2.10";
+ 
+   src = fetchurl {
+     url = "http://www.andre-simon.de/zip/ansifilter-${version}.tar.bz2";
+-    sha256 = "0fmwb8w1bpfxjwddal6cnhgmip26xqgcanpz2vp8jasklkcc1i7r";
++    sha256 = "0gzfxfpic47cs2kqrbvaw166ji62c5nq5cjhh3ngpm2fkm1wzli3";
+ 
+   };
+ 
