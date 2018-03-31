@@ -1,15 +1,15 @@
-From: "maximedenes" <maximedenes@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psc-package: 0.2.5 -> 0.3.2-pre
-Date: Sat, 31 Mar 2018 09:43:20 +0000
-Message-ID: <37911.c377680635@nixpkgs.nixlore.dev>
-In-Reply-To: <37911@nixpkgs.nixlore.dev>
-References: <37911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocp-ocamlres: 0.3 -> 0.4
+Date: Sat, 31 Mar 2018 09:44:21 +0000
+Message-ID: <37978.merged.1522489461@nixpkgs.nixlore.dev>
+In-Reply-To: <37978@nixpkgs.nixlore.dev>
+References: <37978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37911#issuecomment-377680635
-X-GitHub-Login: maximedenes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37978
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as f8acdb08f0f996ce20165c9663f0f9eb78280fbb.
