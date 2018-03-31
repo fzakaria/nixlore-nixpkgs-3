@@ -1,15 +1,15 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift service doesn't quite work
-Date: Sat, 31 Mar 2018 12:48:05 +0000
-Message-ID: <38216.c377690751@nixpkgs.nixlore.dev>
-In-Reply-To: <38216@nixpkgs.nixlore.dev>
-References: <38216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
+Date: Sat, 31 Mar 2018 12:48:33 +0000
+Message-ID: <38063.c377690785@nixpkgs.nixlore.dev>
+In-Reply-To: <38063@nixpkgs.nixlore.dev>
+References: <38063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38216#issuecomment-377690751
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063#issuecomment-377690785
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if relevant, I'm trying to use it with XFCE desktop manager.
+I want to check for backend updates before we merge this.
