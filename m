@@ -1,21 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go_1_10: 1.10 -> 1.10.1, g_1_9: 1.9.4 -> 1.9.5
-Date: Sat, 31 Mar 2018 15:04:14 +0000
-Message-ID: <38233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go_1_10: 1.10 -> 1.10.1
+Date: Sat, 31 Mar 2018 15:04:15 +0000
+Message-ID: <38233.patch.568d30bb1024@nixpkgs.nixlore.dev>
+In-Reply-To: <38233@nixpkgs.nixlore.dev>
+References: <38233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38233/commits/568d30bb10246e3f4483f259561367c322fac707
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates go to the latest version of the golang 1.9 & 1.10 branches.
-A few minor (but important) things are fixed in this version(s).
-
-Below are the details for the 1.10 changes. Read the commit message for details about the 1.9 changes.
+This updates go to the latest version of the golang 1.10 branch.
+A few minor (but important) things are fixed in this version:
 
 * CVE-2018-7187 - arbitrary code execution in `go get` (when used with
   --insecure) [1]
@@ -28,23 +26,27 @@ The full list of changes can se been on GitHub [2] & [4].
 [2] https://github.com/golang/go/issues?q=milestone%3AGo1.10.1
 [3] https://github.com/golang/go/issues/23884
 [4] https://github.com/golang/go/issues/24563
-
-Currently running a (re)build of all affected expressions on x86_64-linux.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38233
-base-commit: d3b9cabd6e623a2815d0d1005b65cab4864e625b
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index 145f6a17978d..173d7a32fdc6 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.10";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "1dzs1mz3zxgg1qyi2lrlxdz1lsvazxvmj9cb69pgqnwjlh3jpw0l";
++    sha256 = "1wqwy52ibb343a4v7b9q26xa6r5jk4khfxd90wbpcayws8cxly8m";
+   };
+ 
+   # perl is used for testing go vet
