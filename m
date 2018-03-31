@@ -1,74 +1,80 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/99] pythonPackages.heapdict: Move to own file
-Date: Sat, 31 Mar 2018 11:18:05 +0000
-Message-ID: <38207.patch.cd957cd5bf0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/99] pythonPackages.zict: Move to own file
+Date: Sat, 31 Mar 2018 11:18:06 +0000
+Message-ID: <38207.patch.daca35106c83@nixpkgs.nixlore.dev>
 In-Reply-To: <38207@nixpkgs.nixlore.dev>
 References: <38207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/cd957cd5bf0f04217aff10f20830a80a62ed9ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38207/commits/daca35106c831613057370b7d9cc72977a45eb34
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/heapdict/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +---------------
- 2 files changed, 21 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/heapdict/default.nix
+ .../python-modules/zict/default.nix           | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +-----------------
+ 2 files changed, 23 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zict/default.nix
 
-diff --git a/pkgs/development/python-modules/heapdict/default.nix b/pkgs/development/python-modules/heapdict/default.nix
+diff --git a/pkgs/development/python-modules/zict/default.nix b/pkgs/development/python-modules/zict/default.nix
 new file mode 100644
-index 000000000000..34c01091ddf2
+index 000000000000..0d1a806b2f86
 --- /dev/null
-+++ b/pkgs/development/python-modules/heapdict/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/development/python-modules/zict/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, pytest, heapdict }:
 +
 +buildPythonPackage rec {
-+  pname = "HeapDict";
-+  version = "1.0.0";
++  pname = "zict";
++  version = "0.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0nhvxyjq6fp6zd7jzmk5x4fg6xhakqx9lhkp5yadzkqn0rlf7ja0";
++    sha256 = "12h95vbkbar1hc6cr1kpr6zr486grj3mpx4lznvmnai0iy6pbqp4";
 +  };
 +
-+  doCheck = !isPy3k;
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ heapdict ];
 +
 +  meta = with stdenv.lib; {
-+    description = "a heap with decrease-key and increase-key operations.";
-+    homepage = http://stutzbachenterprises.com;
++    description = "Mutable mapping tools.";
++    homepage = https://github.com/dask/zict;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ teh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45843ce63dc6..33d656e67b6b 100644
+index 33d656e67b6b..297b4a64e1dd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2005,22 +2005,7 @@ in {
+@@ -2007,26 +2007,7 @@ in {
  
-   datrie = callPackage ../development/python-modules/datrie { };
+   heapdict = callPackage ../development/python-modules/heapdict { };
  
--  heapdict = buildPythonPackage rec {
--    name = "HeapDict-${version}";
--    version = "1.0.0";
+-  zict = buildPythonPackage rec {
+-
+-    name = "zict-${version}";
+-    version = "0.1.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/H/HeapDict/${name}.tar.gz";
--      sha256 = "0nhvxyjq6fp6zd7jzmk5x4fg6xhakqx9lhkp5yadzkqn0rlf7ja0";
+-      url = "mirror://pypi/z/zict/${name}.tar.gz";
+-      sha256 = "12h95vbkbar1hc6cr1kpr6zr486grj3mpx4lznvmnai0iy6pbqp4";
 -    };
--    doCheck = !isPy3k;
+-
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ heapdict ];
+-
 -    meta = {
--      description = "a heap with decrease-key and increase-key operations.";
--      homepage = http://stutzbachenterprises.com;
+-      description = "Mutable mapping tools.";
+-      homepage = https://github.com/dask/zict;
 -      license = licenses.bsd3;
 -      maintainers = with maintainers; [ teh ];
 -    };
 -  };
-+  heapdict = callPackage ../development/python-modules/heapdict { };
++  zict = callPackage ../development/python-modules/zict { };
  
-   zict = buildPythonPackage rec {
+   distributed = buildPythonPackage rec {
  
