@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmediainfo: 18.03 -> 18.03.1
-Date: Sat, 31 Mar 2018 10:43:24 +0000
-Message-ID: <38204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmediainfo: 18.03 -> 18.03.1
+Date: Sat, 31 Mar 2018 10:43:25 +0000
+Message-ID: <38204.patch.a3b98b1c2f5b@nixpkgs.nixlore.dev>
+In-Reply-To: <38204@nixpkgs.nixlore.dev>
+References: <38204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38204/commits/a3b98b1c2f5b1ff25d13ad9879e76f6e48e86f72
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 18.03.1 with grep in /nix/store/6q9709wh9dins0xbp9cp9yc9w1vj29ja-libmediainfo-18.03.1
 - directory tree listing: https://gist.github.com/433043833de962c7cbb5237224bdc026
-
-cc @devhell for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38204
-base-commit: 91c162e66a157fef91fa5610ababf5f425f9c469
+ pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+index 36343faa0f99..8c204ba4006f 100644
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ b/pkgs/development/libraries/libmediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.03";
++  version = "18.03.1";
+   name = "libmediainfo-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
+-    sha256 = "1d4zqik9sm8fsr26w5jsp0rgczlh5vh3gwknxy4g3gd6pqri4igv";
++    sha256 = "183gcb6h81blgvssfl5lxsv8h5izkgg6b86z0jy9g699adgkchq2";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
