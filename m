@@ -1,15 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frescobaldi: 2.0.16 -> 3.0.0; fix build
-Date: Sat, 31 Mar 2018 11:01:52 +0000
-Message-ID: <38028.c377684936@nixpkgs.nixlore.dev>
-In-Reply-To: <38028@nixpkgs.nixlore.dev>
-References: <38028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: 0.9.1 -> 1.0.0
+Date: Sat, 31 Mar 2018 11:03:34 +0000
+Message-ID: <37971.rc178429593@nixpkgs.nixlore.dev>
+In-Reply-To: <37971.rc178311860@nixpkgs.nixlore.dev>
+References: <37971@nixpkgs.nixlore.dev> <37971.rc178311860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38028#issuecomment-377684936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37971#discussion_r178429593
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When applications require overriding libraries, then the overriding should be done inside the expression, not in `all-packages.nix`. For deep overrides it is necessary to the package set of `python`. That's eventually why we should not use `pythonPackages.callPackage` for applications.
+> diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
+> @@ -3,7 +3,7 @@
+>  buildPythonPackage rec {
+>    name = "${pname}-${version}";
+>    pname = "pytest-flake8";
+> -  version = "0.9.1";
+> +  version = "1.0.0";
+>  
+>    # although pytest is a runtime dependency, do not add it as
+>    # propagatedBuildInputs in order to allow packages depend on another version
+
+It can stay as it is.
