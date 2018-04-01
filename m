@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 6.1.6 -> 6.1.7
-Date: Sun, 01 Apr 2018 05:24:13 +0000
-Message-ID: <38282.c377755332@nixpkgs.nixlore.dev>
-In-Reply-To: <38282@nixpkgs.nixlore.dev>
-References: <38282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.sysdig: 0.20.0 -> 0.21.0
+Date: Sun, 01 Apr 2018 05:34:36 +0000
+Message-ID: <38281.c377755703@nixpkgs.nixlore.dev>
+In-Reply-To: <38281@nixpkgs.nixlore.dev>
+References: <38281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282#issuecomment-377755332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38281#issuecomment-377755703
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38282&attempt_id=432c0d94-ada6-473b-b66a-8583f232b8a4)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38281&attempt_id=c7445f28-6f73-4c1c-bb88-d5d8aaa819fb)
 
-Attempted: seafile-client
+Attempted: linuxPackages.sysdig
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7
-shrinking /nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7/bin/.seafile-applet-wrapped
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7/bin
-patching script interpreter paths in /nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7
-checking for references to /build in /nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/xvvbjlpva8aihjhrwq3ygpqphbk99lh1-seafile-client-6.1.7
+                                                                      ^~~~~~~~~~
+/build/source/userspace/libsinsp/chisel.cpp: In static member function 'static void sinsp_chisel::get_chisel_list(std::vector<chisel_desc>*)':
+/build/source/userspace/libsinsp/chisel.cpp:1110:13: warning: 'dir.tinydir_dir::has_next' may be used uninitialized in this function [-Wmaybe-uninitialized]
+   while(dir.has_next)
+         ~~~~^~~~~~~~
+[ 93%] Linking CXX static library libsinsp.a
+[ 93%] Built target sinsp
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/byhsb2cdj7sgl5999fjgrkhhk6v0qnpf-sysdig-0.21.0.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/byhsb2cdj7sgl5999fjgrkhhk6v0qnpf-sysdig-0.21.0.drv' failed
 ```
