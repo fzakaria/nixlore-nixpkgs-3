@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivemount: 0.8.9 -> 0.8.12
-Date: Sun, 01 Apr 2018 01:26:16 +0000
-Message-ID: <38276.c377735681@nixpkgs.nixlore.dev>
-In-Reply-To: <38276@nixpkgs.nixlore.dev>
-References: <38276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Elm break fix
+Date: Sun, 01 Apr 2018 01:27:34 +0000
+Message-ID: <38277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276#issuecomment-377735681
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38277
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38276&attempt_id=3db1012c-5e79-43c5-9d4a-db925602743a)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: archivemount
+fixes #38023
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
+I'm pretty unfamiliar with the haskell infrastructure, just want to keep compiling my elm code.  :)  so please let me know if any of this is off-base!
 
-```
+cc @domenkozar @flokli @pbogdan @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38277
+base-commit: 29d739a86a4aa7b012b0a40485d2accb6703a551
