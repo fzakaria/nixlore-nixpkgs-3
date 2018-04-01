@@ -1,36 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amazonka-core fails to build after recent hackage update
-Date: Sun, 01 Apr 2018 19:40:59 +0000
-Message-ID: <38306@nixpkgs.nixlore.dev>
+Subject: Dfhack doesn't put its binaries on the `$PATH`
+Date: Sun, 01 Apr 2018 20:03:18 +0000
+Message-ID: <38307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38306
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38307
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+The `dfhack` package contains two binaries: `dfhack` and `dfhack-run`. These are both contained in the derivation, but are not put on the `$PATH`.
 
-after b79f68ae7a83d3aea2110c5b73057602ea2cda09 (automated hackage update from @peti), `amazonka-core` does not build:
-```
-$ nix-build -A haskellPackages.amazonka-core
-these derivations will be built:
-  /nix/store/pxswfhggma6phy6p3ba8dm45gixrm1dd-amazonka-core-1.5.0.drv
-...
-Setup: Encountered missing dependencies:
-conduit >=1.1 && <1.3
-```
+### Steps to reproduce
+Install `nixos.dwarf-fortress-packages.dfhack` from nixpkgs unstable. Try to run `dfhack`. Observe it can't find the executable.
+
+List the files in the [derivation](https://gist.github.com/mkaito/8f103b13f0ce4cbf0b369327621d88c0). Observe the binaries are present at the root, instead of a `bin` folder.
+
 ## Technical details
-
-$ NIX_PATH=nixpkgs=/home/matt/git/nixos/nixpkgs nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.09.git.177acf2 (Jellyfish)`
+ - host os: `Linux 4.14.29, NixOS, 18.09pre133621.56fb68dcef4 (Jellyfish)`
  - multi-user?: `yes`
- - sandbox: `yes`
+ - sandbox: `no`
  - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-16.03.1299.a8e0739"`
- - nixpkgs: `/home/matt/git/nixos/nixpkgs`
+ - channels(chris): `""`
+ - channels(root): `"nixos-18.09pre133621.56fb68dcef4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38306
+GitHub: https://github.com/NixOS/nixpkgs/issues/38307
