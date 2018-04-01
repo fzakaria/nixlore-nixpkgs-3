@@ -1,35 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-gnupg: 0.4.1 -> 0.4.2
-Date: Sun, 01 Apr 2018 21:35:37 +0000
-Message-ID: <38310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-gnupg: 0.4.1 -> 0.4.2
+Date: Sun, 01 Apr 2018 21:35:38 +0000
+Message-ID: <38310.patch.0cec45e090b1@nixpkgs.nixlore.dev>
+In-Reply-To: <38310@nixpkgs.nixlore.dev>
+References: <38310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38310/commits/0cec45e090b1c41d35888a95ca1e159f607331c8
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF #36453. Build [failed on python27](https://hydra.nixos.org/build/72118481), fixed by bump.
-
-/cc maintainer @copumpkin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/python-gnupg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38310
-base-commit: 085eab7ef644a9c0fd38b6e81d546916db150f1d
+diff --git a/pkgs/development/python-modules/python-gnupg/default.nix b/pkgs/development/python-modules/python-gnupg/default.nix
+index 9d29e109db49..12b6bf929187 100644
+--- a/pkgs/development/python-modules/python-gnupg/default.nix
++++ b/pkgs/development/python-modules/python-gnupg/default.nix
+@@ -3,11 +3,11 @@
+ buildPythonPackage rec {
+   name    = "${pname}-${version}";
+   pname   = "python-gnupg";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "06hfw9cmiw5306fyisp3kzg1hww260qzip829g7y7pj1mwpb0izg";
++    sha256 = "0wzvx8y4ii1y1vch28a0m6f2y4px9r7qd8fpimsx6y5z4pfscm2s";
+   };
+ 
+   propagatedBuildInputs = [ gnupg1 ];
