@@ -1,13 +1,13 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 13:36:55 +0000
-Message-ID: <38149.rc178458371@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 13:40:21 +0000
+Message-ID: <38149.rc178458472@nixpkgs.nixlore.dev>
 In-Reply-To: <38149.rc178447075@nixpkgs.nixlore.dev>
 References: <38149@nixpkgs.nixlore.dev> <38149.rc178447075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178458371
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178458472
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ pkgconfig python ];
 > +  nativeBuildInputs = [ meson ninja pkgconfig python ];
 
-Why isn't `gettext` and `ninja` automatically propagated by meson? But I will add it.
+Not every project uses i18n. And ninja is not needed for meson to work, you can use other builders.
