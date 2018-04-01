@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: 2.0.50 -> 2.0.51
-Date: Sun, 01 Apr 2018 00:04:08 +0000
-Message-ID: <38271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: 2.0.50 -> 2.0.51
+Date: Sun, 01 Apr 2018 00:04:09 +0000
+Message-ID: <38271.patch.11012b3aca12@nixpkgs.nixlore.dev>
+In-Reply-To: <38271@nixpkgs.nixlore.dev>
+References: <38271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38271/commits/11012b3aca12c4988f8fedcd4923fb1a1d7d8ede
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,9 +30,29 @@ These checks were done:
 - ran `/nix/store/pc80xsrc6hc3xw5fibqhcd3xy2z6krj8-anki-2.0.51/bin/.anki-wrapped --version` and found version 2.0.51
 - found 2.0.51 with grep in /nix/store/pc80xsrc6hc3xw5fibqhcd3xy2z6krj8-anki-2.0.51
 - directory tree listing: https://gist.github.com/47b6928b65d620f470e7c7f117898265
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38271
-base-commit: c00b5bf6a2ec642c7088c22f825d56629ebbba5e
+ pkgs/games/anki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 673ad585dbfb..efc30c1bbf3c 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -28,7 +28,7 @@ let
+     qt4 = pyqt4.qt;
+ 
+ in buildPythonApplication rec {
+-    version = "2.0.50";
++    version = "2.0.51";
+     name = "anki-${version}";
+ 
+     src = fetchurl {
+@@ -37,7 +37,7 @@ in buildPythonApplication rec {
+         # "http://ankisrs.net/download/mirror/${name}.tgz"
+         # "http://ankisrs.net/download/mirror/archive/${name}.tgz"
+       ];
+-      sha256 = "05hq1f9m4vv3zpv7d05m4y6d82ibp1kk0gpwp73vza1ffq0wdcip";
++      sha256 = "17prfkz9hbz1sdb62ddi6m4jwsb50n08myhai997x8d0r0xxilw0";
+     };
+ 
+     propagatedBuildInputs = [ pyqt4 sqlalchemy pyaudio beautifulsoup httplib2 ]
