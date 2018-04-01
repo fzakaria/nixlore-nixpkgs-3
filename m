@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libamqpcpp: 2.7.4 -> 3.0.0
-Date: Sun, 01 Apr 2018 15:13:35 +0000
-Message-ID: <38275.c377793470@nixpkgs.nixlore.dev>
-In-Reply-To: <38275@nixpkgs.nixlore.dev>
-References: <38275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.0.50 -> 2.0.51
+Date: Sun, 01 Apr 2018 15:14:24 +0000
+Message-ID: <38271.c377793537@nixpkgs.nixlore.dev>
+In-Reply-To: <38271@nixpkgs.nixlore.dev>
+References: <38271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38275#issuecomment-377793470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38271#issuecomment-377793537
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38275&attempt_id=c9b07260-6c9f-41ae-b24d-ffbe53214f2a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38271&attempt_id=32d9bbd8-3204-48c2-b295-0fd0d64595ce)
 
-Attempted: libamqpcpp
+Attempted: anki
 
 Partial log (click to expand)
 ```
-ln -r -s -f /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib/libamqpcpp.so.3.0.0 /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib/libamqpcpp.so
-ln -r -s -f /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib/libamqpcpp.a.3.0.0 /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib/libamqpcpp.a
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0
-shrinking /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib/libamqpcpp.so.3.0.0
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0/lib
-patching script interpreter paths in /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0
-checking for references to /build in /nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0...
-/nix/store/rywwhvixw52ibvd03hzw2gkmpa1k4pic-libamqpcpp-3.0.0
+.
+.
+.
+.
+                                              [100%]
+
+
+========================= 107 passed in 26.45 seconds ==========================
+
+/nix/store/pc80xsrc6hc3xw5fibqhcd3xy2z6krj8-anki-2.0.51
 ```
