@@ -1,44 +1,15 @@
-From: "Mike Playle" <mike@mythik.co.uk>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libamqpcpp: 2.7.4 -> 3.0.0
-Date: Sun, 01 Apr 2018 01:02:42 +0000
-Message-ID: <38275.patch.4247776e0879@nixpkgs.nixlore.dev>
-In-Reply-To: <38275@nixpkgs.nixlore.dev>
-References: <38275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Remove Java 7 and Java 9, bootstrap JDK 10 via JDK 10
+Date: Sun, 01 Apr 2018 01:04:04 +0000
+Message-ID: <38097.c377734796@nixpkgs.nixlore.dev>
+In-Reply-To: <38097@nixpkgs.nixlore.dev>
+References: <38097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38275/commits/4247776e08790274dcabd549b08ebf9fb1253fd8
-X-GitHub-Login: MikePlayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38097#issuecomment-377734796
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libamqpcpp/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
-index 421c73cbb056..85972e67e103 100644
---- a/pkgs/development/libraries/libamqpcpp/default.nix
-+++ b/pkgs/development/libraries/libamqpcpp/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, openssl }:
- 
- stdenv.mkDerivation rec {
-   name = "libamqpcpp-${version}";
--  version = "2.7.4";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "CopernicaMarketingSoftware";
-     repo = "AMQP-CPP";
-     rev = "v${version}";
--    sha256 = "0m010bz0axawcpv4d1p1vx7c6r8lg27w2s2vjqpbpg99w35n6c8k";
-+    sha256 = "0n93wy2v2hx9zalpyn8zxsxihh0xpgcd472qwvwsc253y97v8ngv";
-   };
- 
-+  buildInputs = [ openssl ];
-+
-   patches = [ ./libamqpcpp-darwin.patch ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+@thoughtpolice `http://tarballs.nixos.org/openjdk/2018-03-31/{8,10}/{x86_64,i686}-linux.tar.xz` now exist. You probably want to use the `name` attribute to `fetchurl` to avoid changing all the downstream hashes.
