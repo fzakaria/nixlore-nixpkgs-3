@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 02:31:12 +0000
-Message-ID: <38149.rc178446525@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.patch.e7410733f152@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.patch.e7410733f152@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 02:33:27 +0000
+Message-ID: <38149.rc178446546@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.patch.edd17a0cabef@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.patch.edd17a0cabef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446546
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-> @@ -42,18 +43,27 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+> @@ -15,24 +15,28 @@ stdenv.mkDerivation rec {
 > [...]
+> -    sha256 = "19ffwdch7m777ragmwpy6prqmfb742ym1n3ki40s0zyki627plyk";
+> +    sha256 = "0h39bcp7fcd9kgb189lxr8l0hm0almvzpzgpdh1jpq2nzxh4d43y";
+>    };
 >  
-> -  patchPhase = ''
-> +  preConfigure = ''
-> +    patchShebangs .
-> +  '';
-> +
-> +  prePatch = ''
->      sed -i 's/openjpeg-2.2/openjpeg-${openJpegVersion}/' ext/openjpeg/*
+>    outputs = [ "out" "dev" ];
+>  
+>    nativeBuildInputs = [
+> -    pkgconfig python gobjectIntrospection
 
-This seems to be no longer needed – the string seems to be no longer in the files.
+Why remove `gobjectIntrospection`?
