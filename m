@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 11:34:22 +0000
-Message-ID: <38149.rc178455633@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 11:41:30 +0000
+Message-ID: <38149.rc178455798@nixpkgs.nixlore.dev>
 In-Reply-To: <38149.rc178446907@nixpkgs.nixlore.dev>
 References: <38149@nixpkgs.nixlore.dev> <38149.rc178446907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178455633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178455798
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > ++    configuration : pkgconf,
 > ++    install_dir : pkg_install_dir)
 
-Right, I was grepping for the wrong thing. They are optionally required for tests. Though rather than installing the uninstalled pc file, we should revert GStreamer/gst-plugins-good@1b3bdf3
+It is only used here: https://github.com/GStreamer/gst-editing-services/blob/1.14.0/tests/check/meson.build#L44
+
+`uninstalled` is definitely useless since it will just point to a build directory.
