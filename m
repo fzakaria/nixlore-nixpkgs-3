@@ -1,19 +1,27 @@
 From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sun, 01 Apr 2018 14:36:51 +0000
-Message-ID: <35065.c377791121@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 16:04:47 +0000
+Message-ID: <35065.c377796918@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-377791121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-377796918
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the esp path can be set by a config file as well, so that might be a fix for the time till the upstream issue is fixed.
+With the changes in https://github.com/Moredread/nixpkgs/commit/67250f386d73e4a71b30271a6e1b09f7566442d1 it fails now with
 
-See i.e. https://wiki.archlinux.org/index.php/Fwupd#Running_fwupd
+```
+> fwupdmgr update 
+Downloading 0.1.2.1 for XPS 13 9370 System Firmware...
+Updating 0.1.2.1 on XPS 13 9370 System Firmware...
+Decompressing…         [***************************************]
+Authenticating…        [***************************************]
+Scheduling…            [***************************************]
+UEFI firmware update failed: {error #0} libfwup.c:1513 get_fd_and_media_path(): mkostemps(/boot/EFI/nixos/fw/fwupdate-2BaElw.cap) failed: Read-only file system
+```
 
-Edit: It is available in fwupd 1.0.6
+although that path should be writable.
