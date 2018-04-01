@@ -1,17 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzdoom: 3.2.5 -> 3.3.0
-Date: Sun, 01 Apr 2018 13:56:17 +0000
-Message-ID: <38235.r108519284@nixpkgs.nixlore.dev>
-In-Reply-To: <38235@nixpkgs.nixlore.dev>
-References: <38235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Sun, 01 Apr 2018 13:58:07 +0000
+Message-ID: <38149.rc178459017@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.rc178446546@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.rc178446546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38235#pullrequestreview-108519284
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178459017
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+> @@ -15,24 +15,28 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sha256 = "19ffwdch7m777ragmwpy6prqmfb742ym1n3ki40s0zyki627plyk";
+> +    sha256 = "0h39bcp7fcd9kgb189lxr8l0hm0almvzpzgpdh1jpq2nzxh4d43y";
+>    };
+>  
+>    outputs = [ "out" "dev" ];
+>  
+>    nativeBuildInputs = [
+> -    pkgconfig python gobjectIntrospection
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+It builds fine for me, if you also keep it in core.
