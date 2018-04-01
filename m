@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libidn: 1.33 -> 1.34
-Date: Sun, 01 Apr 2018 08:59:46 +0000
-Message-ID: <38290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libidn: 1.33 -> 1.34
+Date: Sun, 01 Apr 2018 08:59:47 +0000
+Message-ID: <38290.patch.47e497b6692f@nixpkgs.nixlore.dev>
+In-Reply-To: <38290@nixpkgs.nixlore.dev>
+References: <38290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38290/commits/47e497b6692f979fee1addead853c2eac102b460
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +28,25 @@ These checks were done:
 - ran `/nix/store/0i5mh79ayn9s5hzk33qc4r46iv6vq39b-libidn-1.34-bin/bin/idn --help` and found version 1.34
 - found 1.34 with grep in /nix/store/0i5mh79ayn9s5hzk33qc4r46iv6vq39b-libidn-1.34-bin
 - directory tree listing: https://gist.github.com/2097e7f4c50acbee75a30738c68f417c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38290
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+ pkgs/development/libraries/libidn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
+index 54d669f1913b..185cd2ede84c 100644
+--- a/pkgs/development/libraries/libidn/default.nix
++++ b/pkgs/development/libraries/libidn/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libidn-1.33";
++  name = "libidn-1.34";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libidn/${name}.tar.gz";
+-    sha256 = "068fjg2arlppjqqpzd714n1lf6gxkpac9v5yyvp1qwmv6nvam9s4";
++    sha256 = "0g3fzypp0xjcgr90c5cyj57apx1cmy0c6y9lvw2qdcigbyby469p";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
