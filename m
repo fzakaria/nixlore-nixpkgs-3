@@ -1,30 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] seafile-client: add dotlambda as maintainer
-Date: Sun, 01 Apr 2018 05:12:18 +0000
-Message-ID: <38282.patch.248a60ffba7d@nixpkgs.nixlore.dev>
-In-Reply-To: <38282@nixpkgs.nixlore.dev>
-References: <38282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmon: init at 16g
+Date: Sun, 01 Apr 2018 05:18:33 +0000
+Message-ID: <38283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282/commits/248a60ffba7de557639b7eb94d98de8b5ca742fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38283
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seafile-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Previous PR for `nmon` #33285. This PR doesn't use a custom builder script.
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 4dbfd2745832..35926836e30d 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
-     description = "Desktop client for Seafile, the Next-generation Open Source Cloud Storage";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38283
+base-commit: f07348890d0821d185567a51fd3487cf7399afe6
