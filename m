@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 03:17:51 +0000
-Message-ID: <38149.rc178447151@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.patch.42d3b5c846da@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.patch.42d3b5c846da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libseccomp: only on Linux
+Date: Sun, 01 Apr 2018 03:18:47 +0000
+Message-ID: <38280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178447151
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38280
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-> @@ -16,12 +16,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sha256 = "1v3lghx75l05hssgwxdxsgrxpn10gxlgkfb6vq0rl0hnpdqmj9b7";
-> +    sha256 = "0mlp9ms5hfbyzyvmc9xgi7934g4zrh1sbgky2p9zc5fqprvs0rbb";
->    };
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  nativeBuildInputs = [ meson ninja pkgconfig ];
+Enable libseccomp only on Linux, make it null on other platforms, as
+it was before the previous change.
 
-`gobjectIntrospection` is missing.
+###### Motivation for this change
+
+nixUnstable is broken on Darwin, because libseccomp was accidentally
+enabled in commit 26e8d58cb545004acb7cbd00db81a402923a2445 (merged in commit cd7047c46169b935719ed5f19f693d97bd760ec7).
+
+###### Things done
+
+- [✓] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [✓] macOS
+   - [✓] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [✓] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [✓] Tested execution of all binary files (usually in `./result/bin/`)
+- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38280
+base-commit: 29d739a86a4aa7b012b0a40485d2accb6703a551
