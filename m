@@ -1,17 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undefined variable 'placeholder' after pipewire cleanup
-Date: Sun, 01 Apr 2018 12:29:54 +0000
-Message-ID: <38285.c377783461@nixpkgs.nixlore.dev>
-In-Reply-To: <38285@nixpkgs.nixlore.dev>
-References: <38285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pytest: 3.4.1 -> 3.4.2
+Date: Sun, 01 Apr 2018 12:34:29 +0000
+Message-ID: <38297.c377783775@nixpkgs.nixlore.dev>
+In-Reply-To: <38297@nixpkgs.nixlore.dev>
+References: <38297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38285#issuecomment-377783461
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38297#issuecomment-377783775
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh oh, ignore my comment about nixpkgs-unstable. That is only relevant for nixos.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38297&attempt_id=26fc2b9d-6b68-4df6-83df-b3a4132b88f4)
 
-I don't know exactly how `nix-env -u` behaves but it's possible you have to update both channels to avoid the error. Note the ee28e35ba37 (root channel) in the path of the error.
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/ivdcnkynqa01bq6n1srwi1kpjnawifkd-python-2.7.14
+```
