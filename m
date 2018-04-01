@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 03:26:07 +0000
-Message-ID: <38149.r108507198@nixpkgs.nixlore.dev>
-In-Reply-To: <38149@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: only on Linux
+Date: Sun, 01 Apr 2018 03:27:44 +0000
+Message-ID: <38280.c377740910@nixpkgs.nixlore.dev>
+In-Reply-To: <38280@nixpkgs.nixlore.dev>
+References: <38280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#pullrequestreview-108507198
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38280#issuecomment-377740910
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It is possible that `p.meta.available or true` in `lib/meta.nix` is a mistake. It looks backwards to me.
