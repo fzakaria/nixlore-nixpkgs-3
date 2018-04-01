@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "qfjp" <qfjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-gnupg: 0.4.1 -> 0.4.2
-Date: Sun, 01 Apr 2018 21:41:15 +0000
-Message-ID: <38310.c377818887@nixpkgs.nixlore.dev>
-In-Reply-To: <38310@nixpkgs.nixlore.dev>
-References: <38310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use lib/purple-2 directory instead of lib/pidgin
+Date: Sun, 01 Apr 2018 22:16:10 +0000
+Message-ID: <38311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38310#issuecomment-377818887
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38311
+X-GitHub-Login: qfjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38310&attempt_id=644e1c4f-b3ad-428a-8289-a36a6878a0eb)
+###### Motivation for this change
+This plugin should be available for all libpurple applications, but currently it is only available for pidgin
 
-Attempted: python27Packages.python-gnupg, python36Packages.python-gnupg
+###### Things done
+Changed output directory to $out/lib/purple-2 (e.g. as in nixpkgs.pidgin-opensteamworks)
 
-Partial log (click to expand)
-```
-Test that signing and verification works via the GPG output ... ok
-test_signature_verification (test_gnupg.GPGTestCase)
-Test that signing and verification works ... ok
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-----------------------------------------------------------------------
-Ran 23 tests in 95.520s
+---
 
-OK
-/nix/store/xc9z3gacjk6zqpq4dbpfb4ydqb15pksa-python2.7-python-gnupg-0.4.2
-/nix/store/wj4a1pcqnkrcs1bqc8a3l5lacmwi1k72-python3.6-python-gnupg-0.4.2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38311
+base-commit: 35f474d61d8ed34aec8bb72ffc7e7b6d27bbd712
