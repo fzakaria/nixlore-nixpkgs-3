@@ -1,15 +1,18 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 1.1.9 -> 1.1.10
-Date: Sun, 01 Apr 2018 20:47:03 +0000
-Message-ID: <37185.merged.1522615623@nixpkgs.nixlore.dev>
-In-Reply-To: <37185@nixpkgs.nixlore.dev>
-References: <37185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Sun, 01 Apr 2018 23:00:26 +0000
+Message-ID: <37252.c377823458@nixpkgs.nixlore.dev>
+In-Reply-To: <37252@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37185
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-377823458
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 00ffbc4b8c97072a414ce47ad7c66d5d7d9cc3c5.
+Update: `product`s can no also be `open`, meaning additional fields in the attrset are ignored/checked as `any`.
+This is required to check e.g. a few fields of a derivation attrset, which can have arbitrarily many key/value pairs.
+
+An example can be found in [this WIP commit](https://github.com/Profpatsch/nixpkgs/commit/d74203a73651d2d404a4da5ae9b0bf87d5d4218d), adding a check for a `tests` meta-attribute, which contains derivations which themselves need to contain certain fields, like `name` and `meta.description`.
