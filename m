@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lmdb: 0.9.21 -> 0.9.22
-Date: Sun, 01 Apr 2018 08:31:11 +0000
-Message-ID: <38289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lmdb: 0.9.21 -> 0.9.22
+Date: Sun, 01 Apr 2018 08:31:12 +0000
+Message-ID: <38289.patch.b5b314c13728@nixpkgs.nixlore.dev>
+In-Reply-To: <38289@nixpkgs.nixlore.dev>
+References: <38289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289/commits/b5b314c13728b09b353104a68ee856f12e6304dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +25,27 @@ These checks were done:
 - ran `/nix/store/lycr0rb3lgdhnjfsl44wv9vw74gpsh44-lmdb-0.9.22-bin/bin/mdb_load -V` and found version 0.9.22
 - found 0.9.22 with grep in /nix/store/lycr0rb3lgdhnjfsl44wv9vw74gpsh44-lmdb-0.9.22-bin
 - directory tree listing: https://gist.github.com/f4d443d41dd66aa5f5038de9319c607d
-
-cc @jb55 @vcunat for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38289
-base-commit: 32a98a635a52e365e46925afa5230b198e62a3d1
+ pkgs/development/libraries/lmdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
+index d96b5ed6d520..f1dabfc6c20e 100644
+--- a/pkgs/development/libraries/lmdb/default.nix
++++ b/pkgs/development/libraries/lmdb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lmdb-${version}";
+-  version = "0.9.21";
++  version = "0.9.22";
+ 
+   src = fetchFromGitHub {
+     owner = "LMDB";
+     repo = "lmdb";
+     rev = "LMDB_${version}";
+-    sha256 = "026a6himvg3y4ssnccdbgr3c2pq3w2d47nayn05v512875z4f2w3";
++    sha256 = "0lng4ra2qrbqcf8klvqp68qarha0z4bkqhhv8lhh45agsxyrhfkj";
+   };
+ 
+   postUnpack = "sourceRoot=\${sourceRoot}/libraries/liblmdb";
