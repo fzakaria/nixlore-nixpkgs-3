@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binaryen: 44 -> 45
-Date: Sun, 01 Apr 2018 01:47:04 +0000
-Message-ID: <38279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binaryen: 44 -> 45
+Date: Sun, 01 Apr 2018 01:47:05 +0000
+Message-ID: <38279.patch.942edf52a0c2@nixpkgs.nixlore.dev>
+In-Reply-To: <38279@nixpkgs.nixlore.dev>
+References: <38279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38279/commits/942edf52a0c24d9027e6b8cb0b998bb3c8bfc862
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,9 +45,25 @@ These checks were done:
 - ran `/nix/store/vqjm60x3syaf55njww7a4g4dq7r0x6qy-binaryen-45/bin/wasm-reduce --help` got 0 exit code
 - found 45 with grep in /nix/store/vqjm60x3syaf55njww7a4g4dq7r0x6qy-binaryen-45
 - directory tree listing: https://gist.github.com/d46c9206b6d0b68c0f9dcc3bf83b6540
-
-cc @asppsa for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38279
-base-commit: 29d739a86a4aa7b012b0a40485d2accb6703a551
+ pkgs/development/compilers/binaryen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index 2c2869f76e72..fc75fe92c730 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, cmake, fetchFromGitHub, emscriptenRev ? null }:
+ 
+ let
+-  defaultVersion = "44";
++  defaultVersion = "45";
+ 
+   # Map from git revs to SHA256 hashes
+   sha256s = {
+-    "version_44" = "0zsqppc05fm62807w6vyccxkk2y2gar7kxbxxixq8zz3xsp6w84p";
++    "version_45" = "1wgzfzjjzkiaz0rf2lnwrcvlcsjvjhyvbyh58jxhqq43vi34zyjc";
+     "1.37.36" = "1wgzfzjjzkiaz0rf2lnwrcvlcsjvjhyvbyh58jxhqq43vi34zyjc";
+   };
+ in
