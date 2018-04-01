@@ -1,17 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `gcompris` educational package
-Date: Sat, 31 Mar 2018 18:13:45 +0000
-Message-ID: <37377.c377712442@nixpkgs.nixlore.dev>
-In-Reply-To: <37377@nixpkgs.nixlore.dev>
-References: <37377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workcraft: init at 3.1.9
+Date: Sun, 01 Apr 2018 00:15:14 +0000
+Message-ID: <37465.merged.1522541714@nixpkgs.nixlore.dev>
+In-Reply-To: <37465@nixpkgs.nixlore.dev>
+References: <37465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#issuecomment-377712442
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37465
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo 
-
-Done, set to `[ "i686-linux" "x86_64-linux" ]`.
+Merged into master as 2cd044b2fe770a52767aa3561f2825b8300f6a46.
