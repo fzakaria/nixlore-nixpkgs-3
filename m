@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lmdb: 0.9.21 -> 0.9.22
-Date: Sun, 01 Apr 2018 08:50:38 +0000
-Message-ID: <38289.r108513015@nixpkgs.nixlore.dev>
-In-Reply-To: <38289@nixpkgs.nixlore.dev>
-References: <38289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix monero-gui build
+Date: Sun, 01 Apr 2018 08:55:02 +0000
+Message-ID: <38218.c377772790@nixpkgs.nixlore.dev>
+In-Reply-To: <38218@nixpkgs.nixlore.dev>
+References: <38218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289#pullrequestreview-108513015
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38218#issuecomment-377772790
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-[Changelog](https://github.com/LMDB/lmdb/blob/LMDB_0.9.22/libraries/liblmdb/CHANGES) only shows bugfixes, so hopefully there will be no regressions.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+@LnL7 Sorry to bother you but could you please see what's the problem on darwin?
