@@ -1,66 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lmdb: patch-out hardcoded compiler
-Date: Sun, 01 Apr 2018 08:31:13 +0000
-Message-ID: <38289.patch.a48f50641c02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmdb: 0.9.21 -> 0.9.22
+Date: Sun, 01 Apr 2018 08:41:44 +0000
+Message-ID: <38289.c377772189@nixpkgs.nixlore.dev>
 In-Reply-To: <38289@nixpkgs.nixlore.dev>
 References: <38289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289/commits/a48f50641c02de6e3555f853163f756c28a6ca83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289#issuecomment-377772189
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lmdb/default.nix   |  3 +++
- .../libraries/lmdb/hardcoded-compiler.patch   | 26 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/lmdb/hardcoded-compiler.patch
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38289&attempt_id=e3767f8e-8c1e-4404-93b1-d23d9fe429ee)
 
-diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
-index f1dabfc6c20e..0bb3a67d9502 100644
---- a/pkgs/development/libraries/lmdb/default.nix
-+++ b/pkgs/development/libraries/lmdb/default.nix
-@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
- 
-   postUnpack = "sourceRoot=\${sourceRoot}/libraries/liblmdb";
- 
-+  patches = [ ./hardcoded-compiler.patch ];
-+  patchFlags = "-p3";
-+
-   outputs = [ "bin" "out" "dev" ];
- 
-   makeFlags = [ "prefix=$(out)" "CC=cc" ]
-diff --git a/pkgs/development/libraries/lmdb/hardcoded-compiler.patch b/pkgs/development/libraries/lmdb/hardcoded-compiler.patch
-new file mode 100644
-index 000000000000..ddb247b7f113
---- /dev/null
-+++ b/pkgs/development/libraries/lmdb/hardcoded-compiler.patch
-@@ -0,0 +1,26 @@
-+commit 029031a68873bc3784a8561bd8e049efbd34f9d0 (HEAD)
-+Author: Vladimír Čunát <vcunat@gmail.com>
-+Date:   Sun Apr 1 11:05:31 2018 +0200
-+
-+    make: gcc -> $(CC)
-+
-+diff --git a/libraries/liblmdb/Makefile b/libraries/liblmdb/Makefile
-+index f254511..612484e 100644
-+--- a/libraries/liblmdb/Makefile
-++++ b/libraries/liblmdb/Makefile
-+@@ -102,13 +102,13 @@ COV_OBJS=xmdb.o xmidl.o
-+ 
-+ coverage: xmtest
-+ 	for i in mtest*.c [0-9]*.c; do j=`basename \$$i .c`; $(MAKE) $$j.o; \
-+-		gcc -o x$$j $$j.o $(COV_OBJS) -pthread $(COV_FLAGS); \
-++		$(CC) -o x$$j $$j.o $(COV_OBJS) -pthread $(COV_FLAGS); \
-+ 		rm -rf testdb; mkdir testdb; ./x$$j; done
-+ 	gcov xmdb.c
-+ 	gcov xmidl.c
-+ 
-+ xmtest:	mtest.o xmdb.o xmidl.o
-+-	gcc -o xmtest mtest.o xmdb.o xmidl.o -pthread $(COV_FLAGS)
-++	$(CC) -o xmtest mtest.o xmdb.o xmidl.o -pthread $(COV_FLAGS)
-+ 
-+ xmdb.o: mdb.c lmdb.h midl.h
-+ 	$(CC) $(CFLAGS) -fPIC $(CPPFLAGS) -O0 $(COV_FLAGS) -c mdb.c -o $@
+Attempted: lmdb
+
+Partial log (click to expand)
+```
+cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized  -Wl,-install_name,/nix/store/df0k7kbha71ikqlcjja8d31hh1j6h603-lmdb-0.9.22/lib/liblmdb.so mtest4.o liblmdb.a  -o mtest4
+cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized   -c mtest5.c
+cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized  -Wl,-install_name,/nix/store/df0k7kbha71ikqlcjja8d31hh1j6h603-lmdb-0.9.22/lib/liblmdb.so mtest5.o liblmdb.a  -o mtest5
+running tests
+ar rs liblmdb.a mdb.o midl.o
+gcc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized   mdb_stat.o liblmdb.a  -o mdb_stat
+make: gcc: Command not found
+make: *** [Makefile:95: mdb_stat] Error 127
+builder for '/nix/store/hzf8adj4812158fcjj1bx5jvmnz36pz4-lmdb-0.9.22.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/hzf8adj4812158fcjj1bx5jvmnz36pz4-lmdb-0.9.22.drv' failed
+```
