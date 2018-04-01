@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.sysdig: 0.20.0 -> 0.21.0
-Date: Sun, 01 Apr 2018 04:48:47 +0000
-Message-ID: <38281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.sysdig: 0.20.0 -> 0.21.0
+Date: Sun, 01 Apr 2018 04:48:48 +0000
+Message-ID: <38281.patch.af0415089d25@nixpkgs.nixlore.dev>
+In-Reply-To: <38281@nixpkgs.nixlore.dev>
+References: <38281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38281/commits/af0415089d25baed8c32fa218b61b85a2e075c59
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,9 +35,27 @@ These checks were done:
 - ran `/nix/store/q46s7qx6pq8wlwqgi6dcdjcb41qc0zn9-sysdig-0.21.0/bin/csysdig --help` and found version 0.21.0
 - found 0.21.0 with grep in /nix/store/q46s7qx6pq8wlwqgi6dcdjcb41qc0zn9-sysdig-0.21.0
 - directory tree listing: https://gist.github.com/90f767f238a59aa31ac34058784510d7
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38281
-base-commit: f07348890d0821d185567a51fd3487cf7399afe6
+ pkgs/os-specific/linux/sysdig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index 5c7b2e69edf2..6223c967619d 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -3,13 +3,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "sysdig-${version}";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    sha256 = "0nbsfm2jh5gjy2wh79f35rqk3c3z15lymmcz3gviw0jaxdv6drzw";
++    sha256 = "0dakxv2pkbsivavz09fwvav4dla7qzklnv45zb7x306gankkjgi1";
+   };
+ 
+   buildInputs = [
