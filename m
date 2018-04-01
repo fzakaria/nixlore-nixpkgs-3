@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lttng-tools: 2.10.2 -> 2.10.3
-Date: Sun, 01 Apr 2018 07:31:35 +0000
-Message-ID: <38286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lttng-tools: 2.10.2 -> 2.10.3
+Date: Sun, 01 Apr 2018 07:31:36 +0000
+Message-ID: <38286.patch.dec657f8c6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <38286@nixpkgs.nixlore.dev>
+References: <38286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38286/commits/dec657f8c6c79b6cee243fcbf4151714a16eb53c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +26,25 @@ These checks were done:
 - ran `/nix/store/jfs54222qa6kkqs2vnf54p48ar94h6r1-lttng-tools-2.10.3/bin/lttng-crash --version` and found version 2.10.3
 - found 2.10.3 with grep in /nix/store/jfs54222qa6kkqs2vnf54p48ar94h6r1-lttng-tools-2.10.3
 - directory tree listing: https://gist.github.com/bf4b92fc08881141af11b0444ed15630
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38286
-base-commit: 7a33e5727b01e6e48aa2894277c960c39f6dec00
+ pkgs/development/tools/misc/lttng-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
+index 236402b56634..8294b68126fc 100644
+--- a/pkgs/development/tools/misc/lttng-tools/default.nix
++++ b/pkgs/development/tools/misc/lttng-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lttng-tools-${version}";
+-  version = "2.10.2";
++  version = "2.10.3";
+ 
+   src = fetchurl {
+     url = "https://lttng.org/files/lttng-tools/${name}.tar.bz2";
+-    sha256 = "17wsdhkw8c8gb0d1bcgw4dfx2ljrq4rzgpi8sb9y9hs6pbwqy0xk";
++    sha256 = "0x3b6jps053s9pxc7bslj5qsn2z53yf0fk9pcrmxjf9yri17n3qr";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
