@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate/mate-screensaver: fixed unixAuth
-Date: Sun, 01 Apr 2018 17:06:55 +0000
-Message-ID: <38302.r108523927@nixpkgs.nixlore.dev>
-In-Reply-To: <38302@nixpkgs.nixlore.dev>
-References: <38302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.smart_open: fix build, 1.5.6 -> 1.5.7
+Date: Sun, 01 Apr 2018 17:14:37 +0000
+Message-ID: <38151.c377801557@nixpkgs.nixlore.dev>
+In-Reply-To: <38151@nixpkgs.nixlore.dev>
+References: <38151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38302#pullrequestreview-108523927
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38151#issuecomment-377801557
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+:+1:
