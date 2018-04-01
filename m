@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mod_wsgi: 4.6.2 -> 4.6.3
-Date: Sun, 01 Apr 2018 01:32:02 +0000
-Message-ID: <38278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mod_wsgi: 4.6.2 -> 4.6.3
+Date: Sun, 01 Apr 2018 01:32:03 +0000
+Message-ID: <38278.patch.f0a0efb89665@nixpkgs.nixlore.dev>
+In-Reply-To: <38278@nixpkgs.nixlore.dev>
+References: <38278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38278/commits/f0a0efb89665189fa97bd410387ab0cca9ddbab7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.6.3 with grep in /nix/store/gbxacl8l13m47bgjr1gnqarwi24jpchg-mod_wsgi-4.6.3
 - directory tree listing: https://gist.github.com/a4132a8c78a2ba061a8c9c4b629bb2ae
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38278
-base-commit: 29d739a86a4aa7b012b0a40485d2accb6703a551
+ pkgs/servers/http/apache-modules/mod_wsgi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
+index 007cfc967794..0599d3affc89 100644
+--- a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mod_wsgi-${version}";
+-  version = "4.6.2";
++  version = "4.6.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/GrahamDumpleton/mod_wsgi/archive/${version}.tar.gz";
+-    sha256 = "0gviv9x4w4i8d26d8vyrr8zk4p5hdx63rxpzqw769cmhvvy8r3g2";
++    sha256 = "1vi2bf2spak70qqc1c673a7pwmzq01gmli43xwhrwdw7l2ig4wj9";
+   };
+ 
+   buildInputs = [ apacheHttpd python2 ];
