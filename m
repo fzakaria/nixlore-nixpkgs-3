@@ -1,43 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 4.3.3 -> 5.0.1
-Date: Sun, 01 Apr 2018 00:10:34 +0000
-Message-ID: <38272.patch.8f03a76a85e2@nixpkgs.nixlore.dev>
-In-Reply-To: <38272@nixpkgs.nixlore.dev>
-References: <38272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alembic: 1.7.6 -> 1.7.7
+Date: Sun, 01 Apr 2018 00:12:46 +0000
+Message-ID: <38269.c377732768@nixpkgs.nixlore.dev>
+In-Reply-To: <38269@nixpkgs.nixlore.dev>
+References: <38269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38272/commits/8f03a76a85e2fa1e6b86e71e64e88120d6dc64de
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38269#issuecomment-377732768
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ae8a448b89e818bf573e51b3e18e44239f76848)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38269&attempt_id=f24e2b81-f071-46c4-9f82-79e7410ede67)
 
-Reason: Updates software as needed.
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Attempted: alembic
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index caf40ef5faf9..58db5b129d56 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "4.3.3";
-+  version = "5.0.1";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "063h2za2m33b4k9s756lwicxwszzsqr2sqr2gi4ai05dqkgkw951";
-+    sha256 = "0211aw3rhxyka7006y6ny8xzf4l2yn77zmgdxhmi69ywjp12lql7";
-   };
- 
-   installPhase = ''
+Partial log (click to expand)
+```
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/cjjh46c4fb4g2nw3b2ys82lp0bs8ka3n-alembic-1.7.7
+checking for references to /build in /nix/store/cjjh46c4fb4g2nw3b2ys82lp0bs8ka3n-alembic-1.7.7...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ic27whc93p03qflh8r9bkvq69vmxnsk8-alembic-1.7.7-lib
+shrinking /nix/store/ic27whc93p03qflh8r9bkvq69vmxnsk8-alembic-1.7.7-lib/lib/libAlembic.so.1.7.7
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ic27whc93p03qflh8r9bkvq69vmxnsk8-alembic-1.7.7-lib/lib
+patching script interpreter paths in /nix/store/ic27whc93p03qflh8r9bkvq69vmxnsk8-alembic-1.7.7-lib
+checking for references to /build in /nix/store/ic27whc93p03qflh8r9bkvq69vmxnsk8-alembic-1.7.7-lib...
+/nix/store/hc37k11v7n1pal3b7ss5pf746838a2d6-alembic-1.7.7-bin
+```
