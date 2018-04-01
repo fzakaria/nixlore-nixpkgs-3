@@ -1,32 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: pytest: 3.4.1 -> 3.4.2
-Date: Sun, 01 Apr 2018 11:52:13 +0000
-Message-ID: <38297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: pytest: 3.4.1 -> 3.4.2
+Date: Sun, 01 Apr 2018 11:52:14 +0000
+Message-ID: <38297.patch.b1437e5737c8@nixpkgs.nixlore.dev>
+In-Reply-To: <38297@nixpkgs.nixlore.dev>
+References: <38297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38297/commits/b1437e5737c85ce85830524eef0ff790787a097a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes the buku build for now because https://github.com/jarun/Buku/pull/254 updated the pytest requirement from `>=3.4.0` to `==3.4.2`, and nixpkgs only had 3.4.1 before. So this will break buku again if pytest gets an update before buku, as @jarun has [pushed a fix](https://github.com/jarun/Buku/commit/71881b451c442e42b9e67fd1d4741864474a9dce) already.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38297
-base-commit: a5358e39aad03af9aec1f1f23b10f3951cf79d0b
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 7288ad0332b5..71696085b094 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -2,7 +2,7 @@
+ , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k
+ }:
+ buildPythonPackage rec {
+-  version = "3.4.1";
++  version = "3.4.2";
+   pname = "pytest";
+ 
+   preCheck = ''
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9ddcb879c8cc859d2540204b5399011f842e5e8823674bf429f70ada281b3cc6";
++    sha256 = "1idq7s8da2p82ynf9fcg77rzj1dsagg3bpsrlslf31x7q4vasyqi";
+   };
+ 
+   checkInputs = [ hypothesis ];
