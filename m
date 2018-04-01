@@ -1,27 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] click: init at 0.3.1
-Date: Sun, 01 Apr 2018 09:37:16 +0000
-Message-ID: <38225.rc178453025@nixpkgs.nixlore.dev>
-In-Reply-To: <38225.rc178450352@nixpkgs.nixlore.dev>
-References: <38225@nixpkgs.nixlore.dev> <38225.rc178450352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: free-4.12.4 for ghc-7.10.x
+Date: Sun, 01 Apr 2018 09:46:37 +0000
+Message-ID: <38287.c377775415@nixpkgs.nixlore.dev>
+In-Reply-To: <38287@nixpkgs.nixlore.dev>
+References: <38287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38225#discussion_r178453025
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38287#issuecomment-377775415
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/click/default.nix b/pkgs/applications/networking/cluster/click/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "03vgbkv9xsnx44vivbbhjgxv9drp0yjnimgy6hwm32x74r00k3hj";
-> +
-> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The \"Command Line Interactive Controller for Kubernetes\"";
-
-yes, exactly, sorry:)
+OK. I reverted the change in 70ddb32caba040353054c10f57d017c54ac4ade5.
