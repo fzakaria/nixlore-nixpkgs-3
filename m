@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 6.1.6 -> 6.1.7
-Date: Sun, 01 Apr 2018 17:42:07 +0000
-Message-ID: <38282.c377803645@nixpkgs.nixlore.dev>
-In-Reply-To: <38282@nixpkgs.nixlore.dev>
-References: <38282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bettercap: 1.6.2 -> 2.4.0
+Date: Sun, 01 Apr 2018 17:52:03 +0000
+Message-ID: <38304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282#issuecomment-377803645
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38304
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38282&attempt_id=bf233525-10a1-4d55-b12c-1b618a882a52)
+###### Motivation for this change
+bettercap 2 is a complete reimplementation using go instead of ruby
+See: https://www.evilsocket.net/2018/02/27/All-hail-bettercap-2-0-one-tool-to-rule-them-all/
 
-Attempted: seafile-client
+###### Things done
 
-Partial log (click to expand)
-```
-[4779/17378] CC obj/third_party/libsrtp/libsrtp/cipher.o
-[4780/17378] CXX obj/third_party/icu/bundled_icuuc/locavailable.o
-[4781/17378] CXX obj/third_party/icu/bundled_icuuc/servls.o
-[4782/17378] CXX obj/third_party/icu/bundled_icuuc/servlkf.o
-[4783/17378] CXX obj/third_party/icu/bundled_icuuc/servnotf.o
-[4784/17378] CXX obj/third_party/icu/bundled_icuuc/dictionarydata.o
-[4785/17378] CC obj/third_party/libvpx/bundled_libvpx/dc_only_idct_add_neon.o
-building of '/nix/store/fjdpckq6vi0va8yi2j82nrbrza01mm2a-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/69p39dvx6ryanbdh7jachn4smygcbarp-seafile-client-6.1.7.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/69p39dvx6ryanbdh7jachn4smygcbarp-seafile-client-6.1.7.drv' failed
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38304
+base-commit: bffc8c0481bb0dd57ada2ce31d765aa18a7725e5
