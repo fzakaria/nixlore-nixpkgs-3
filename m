@@ -1,33 +1,41 @@
-From: "qfjp" <qfjp@users.noreply.github.com>
+From: "DJP" <djpade@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use lib/purple-2 directory instead of lib/pidgin
-Date: Sun, 01 Apr 2018 22:16:10 +0000
-Message-ID: <38311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use lib/purple-2 directory instead of lib/pidgin
+Date: Sun, 01 Apr 2018 22:16:11 +0000
+Message-ID: <38311.patch.75f79581736c@nixpkgs.nixlore.dev>
+In-Reply-To: <38311@nixpkgs.nixlore.dev>
+References: <38311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38311/commits/75f79581736c4f233fcca354118479c5a4f4ecdd
 X-GitHub-Login: qfjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This plugin should be available for all libpurple applications, but currently it is only available for pidgin
-
-###### Things done
-Changed output directory to $out/lib/purple-2 (e.g. as in nixpkgs.pidgin-opensteamworks)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pidgin-plugins/telegram-purple/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38311
-base-commit: 35f474d61d8ed34aec8bb72ffc7e7b6d27bbd712
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
+index 68083a7b9d25..8527593c1a20 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
+@@ -16,14 +16,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ pidgin libwebp libgcrypt gettext ];
+ 
+   preConfigure = ''
+-    sed -i "s|/etc/telegram-purple/server.tglpub|$out/lib/pidgin/server.tglpub|g" telegram-purple.c
++    sed -i "s|/etc/telegram-purple/server.tglpub|$out/lib/purple-2/server.tglpub|g" telegram-purple.c
+     echo "#define GIT_COMMIT \"${builtins.substring 0 10 src.rev}\"" > commit.h
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/lib/pidgin/
+-    cp bin/*.so $out/lib/pidgin/ #*/
+-    cp tg-server.tglpub $out/lib/pidgin/server.tglpub
++    mkdir -p $out/lib/purple-2/
++    cp bin/*.so $out/lib/purple-2/ #*/
++    cp tg-server.tglpub $out/lib/purple-2/server.tglpub
+     mkdir -p $out/pixmaps/pidgin/protocols/{16,22,48}
+     cp imgs/telegram16.png $out/pixmaps/pidgin/protocols/16
+     cp imgs/telegram22.png $out/pixmaps/pidgin/protocols/22
