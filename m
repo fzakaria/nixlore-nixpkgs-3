@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-filters: 1.20.1 -> 1.20.2
-Date: Sun, 01 Apr 2018 10:43:45 +0000
-Message-ID: <38294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-filters: 1.20.1 -> 1.20.2
+Date: Sun, 01 Apr 2018 10:43:46 +0000
+Message-ID: <38294.patch.37275927aeab@nixpkgs.nixlore.dev>
+In-Reply-To: <38294@nixpkgs.nixlore.dev>
+References: <38294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38294/commits/37275927aeabd2a55d30955725c3d987e95fb470
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.2 with grep in /nix/store/zbwgknzkhih8rlcizp4s5yi5kinjfv5w-cups-filters-1.20.2
 - directory tree listing: https://gist.github.com/a1bcdc4c27ed6a03fa20b81303aaa036
-
-cc @layus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38294
-base-commit: 70ddb32caba040353054c10f57d017c54ac4ade5
+ pkgs/misc/cups/filters.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
+index 72e265360bf2..d3d59b205316 100644
+--- a/pkgs/misc/cups/filters.nix
++++ b/pkgs/misc/cups/filters.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "cups-filters-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://openprinting.org/download/cups-filters/${name}.tar.xz";
+-    sha256 = "0qix1whz5n4ijnl6d44f1v8nzkpv99wqjyrby8vx6xnpskw5hsxk";
++    sha256 = "1f6dw476m9gc94jy38f79a5aa40mk91yc81cdwrsz42wlz3nbdq2";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
