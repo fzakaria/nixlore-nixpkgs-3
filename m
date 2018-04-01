@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 11:59:43 +0000
-Message-ID: <38149.rc178456169@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.rc178446907@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.rc178446907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pytest: 3.4.1 -> 3.4.2
+Date: Sun, 01 Apr 2018 12:02:58 +0000
+Message-ID: <38297.c377781991@nixpkgs.nixlore.dev>
+In-Reply-To: <38297@nixpkgs.nixlore.dev>
+References: <38297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178456169
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38297#issuecomment-377781991
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> + 
-> +@@ -20,5 +20,6 @@ foreach p : pkg_files
-> +   outfile = p + '-1.0-uninstalled.pc'
-> +   configure_file(input : infile,
-> +     output : outfile,
-> +-    configuration : pkgconf)
-> ++    configuration : pkgconf,
-> ++    install_dir : pkg_install_dir)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38297&attempt_id=a774e55f-ed2d-4a09-979b-4fa7dcad449d)
 
-I think I understand it now, this is indeed for `gst-build`, during normal build `GST_PLUGIN_SYSTEM_PATH` (which we set in the setup hook) should be used. You can ignore the dependency not found warnings and not install any .pc file.
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14
+```
