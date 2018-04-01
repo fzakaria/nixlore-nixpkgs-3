@@ -1,27 +1,17 @@
 From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 16:14:57 +0000
-Message-ID: <38149.rc178462568@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.rc178447118@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.rc178447118@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 16:17:27 +0000
+Message-ID: <38149.c377797710@nixpkgs.nixlore.dev>
+In-Reply-To: <38149@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178462568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#issuecomment-377797710
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-> @@ -14,12 +15,17 @@ stdenv.mkDerivation rec {
-> [...]
->      url = "${meta.homepage}/src/gstreamer-editing-services/${name}.tar.xz";
-> -    sha256 = "0xjz8r0wbzc0kwi9q8akv7w71ii1n2y2dmb0q2p5k4h78382ybh3";
-> +    sha256 = "14cdd6y9p4k603hsnyhdjw2igg855gwpx0362jmg8k1gagmr0pwd";
->    };
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkgconfig python gobjectIntrospection flex perl ];
+@jtojnar I think I'm ready now. 
 
-Done
+Regarding `gst-python`, I looked into the package and tried porting it to meson, but my knowledge with meson is not that good. Maybe you could look into it?
