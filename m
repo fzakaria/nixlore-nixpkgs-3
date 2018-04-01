@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 44 -> 45
-Date: Sun, 01 Apr 2018 01:59:12 +0000
-Message-ID: <38279.c377737084@nixpkgs.nixlore.dev>
-In-Reply-To: <38279@nixpkgs.nixlore.dev>
-References: <38279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Sun, 01 Apr 2018 02:07:24 +0000
+Message-ID: <38149.rc178446172@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.patch.40b4b87cc43c@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.patch.40b4b87cc43c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38279#issuecomment-377737084
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446172
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38279&attempt_id=45b2ffdd-8f7c-4fd6-abc2-c84c134970bc)
+> diff --git a/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/bad/fix_pkgconfig_includedir.patch
+> @@ -0,0 +1,13 @@
+> +diff --git a/pkgconfig/meson.build b/pkgconfig/meson.build
+> +index 271f327f3..99a9b75fa 100644
+> +--- a/pkgconfig/meson.build
+> ++++ b/pkgconfig/meson.build
+> +@@ -3,7 +3,7 @@ pkgconf = configuration_data()
+> + pkgconf.set('prefix', join_paths(get_option('prefix')))
+> + pkgconf.set('exec_prefix', '${prefix}')
+> + pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
 
-Attempted: binaryen
-
-Partial log (click to expand)
-```
-shrinking /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/bin/wasm-metadce
-shrinking /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/bin/wasm-merge
-shrinking /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/bin/wasm-opt
-shrinking /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/bin/wasm-shell
-shrinking /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/lib/libbinaryen.so
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/lib  /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45/bin
-patching script interpreter paths in /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45
-checking for references to /build in /nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45...
-/nix/store/9ma4xlza15mrxdrh86yw9g48fa8i9mvg-binaryen-45
-```
+The `libdir` needs the same fix as `includedir`.
