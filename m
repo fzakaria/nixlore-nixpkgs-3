@@ -1,45 +1,31 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross-compiling openssl for mingw32 fails
-Date: Sun, 01 Apr 2018 10:51:01 +0000
-Message-ID: <38295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.20.1 -> 1.20.2
+Date: Sun, 01 Apr 2018 10:54:25 +0000
+Message-ID: <38294.c377778707@nixpkgs.nixlore.dev>
+In-Reply-To: <38294@nixpkgs.nixlore.dev>
+References: <38294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38295
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38294#issuecomment-377778707
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38294&attempt_id=3a10a54e-9462-49d2-9267-0214f49cff9b)
 
-Trying to cross-compile openssl for Win32 fails on configure. Apparently, `mingw64` exists, but `mingw32` doesn't.
+The following builds were skipped because they don't evaluate on x86_64-darwin: cups-filters
 
-    configure flags: --prefix=/nix/store/ngk18rgw21cjabs3my8in4h6jx2qkaqb-openssl-1.0.2o-i686-pc-
-    mingw32 shared --libdir=lib --openssldir=etc/ssl
-    Usage: Configure [no-<cipher> ...] [enable-<cipher> ...] [experimental-<cipher> ...] [-Dxxx] [-lxxx] [-
-    Lxxx] [-fxxx] [-Kxxx] [no-hw-xxx|no-hw] [[no-]threads] [[no-]shared] [[no-]zlib|zlib-dynamic] [no-asm]
-    [no-dso] [no-krb5] [sctp] [386] [--prefix=DIR] [--openssldir=OPENSSLDIR] [--with-xxx[=vvv]] [--test-
-    sanity] os/compiler[:flags]
+Partial log (click to expand)
+```
 
-    pick os/compiler from:
-    ...
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-### Steps to reproduce
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
-Issue the following
 
-    nix-build -A openssl --arg crossSystem '(import <nixpkgs/lib>).systems.examples.mingw32'
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.12, NixOS, 18.09pre133621.56fb68dcef4 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(philipp): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38295
+```
