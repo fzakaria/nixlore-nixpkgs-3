@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "johannesloetzsch" <johannesloetzsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buku: 3.6 -> 3.7
-Date: Sun, 01 Apr 2018 17:03:48 +0000
-Message-ID: <38104.c377800827@nixpkgs.nixlore.dev>
-In-Reply-To: <38104@nixpkgs.nixlore.dev>
-References: <38104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate/mate-screensaver: fixed unixAuth
+Date: Sun, 01 Apr 2018 17:04:37 +0000
+Message-ID: <38302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38104#issuecomment-377800827
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38302
+X-GitHub-Login: johannesloetzsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are indeed, the logs indicate that a local version of the package could not be found (because of the == requirement and Nix has not that exact version), so it tried to fetch it from online, which was prevented by the sandbox.
+Without this fix, it's not possible to unlock the mate-screensaver.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38302
+base-commit: 7513208cd33e87eb1d66e4663232a3242e6818dd
