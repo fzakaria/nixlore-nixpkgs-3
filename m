@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoPackage: use a separator when joining extraSrcPaths together
-Date: Sun, 01 Apr 2018 22:37:17 +0000
-Message-ID: <38301.merged.1522622237@nixpkgs.nixlore.dev>
-In-Reply-To: <38301@nixpkgs.nixlore.dev>
-References: <38301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.kmsxx: fix build
+Date: Sun, 01 Apr 2018 22:38:02 +0000
+Message-ID: <38147.c377822280@nixpkgs.nixlore.dev>
+In-Reply-To: <38147@nixpkgs.nixlore.dev>
+References: <38147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38301
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38147#issuecomment-377822280
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1687d3a95e48d018aa04860382a7bc7236a513f.
+I did that `overrideCC` for the non-python  `kmsxx` package previously and tried to do the same for the python packages built from `pkgs/top-level/python-packages.nix` but that did not work. Is there another way? 
+Edit: This is a weird expression because it is referenced from both all-packages.nix and python-packages.nix
