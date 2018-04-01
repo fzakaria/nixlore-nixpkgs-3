@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 02:33:27 +0000
-Message-ID: <38149.rc178446546@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.patch.edd17a0cabef@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.patch.edd17a0cabef@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 02:52:55 +0000
+Message-ID: <38149.rc178446799@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.r108507198@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.r108507198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446799
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-> @@ -15,24 +15,28 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/gstreamer/base/fix_install_dir.patch b/pkgs/development/libraries/gstreamer/base/fix_install_dir.patch
+> @@ -0,0 +1,100 @@
 > [...]
-> -    sha256 = "19ffwdch7m777ragmwpy6prqmfb742ym1n3ki40s0zyki627plyk";
-> +    sha256 = "0h39bcp7fcd9kgb189lxr8l0hm0almvzpzgpdh1jpq2nzxh4d43y";
->    };
->  
->    outputs = [ "out" "dev" ];
->  
->    nativeBuildInputs = [
-> -    pkgconfig python gobjectIntrospection
+> +--- a/gst-libs/gst/video/meson.build
+> ++++ b/gst-libs/gst/video/meson.build
+> +@@ -89,7 +89,7 @@ gstvideo_h = custom_target('gstvideoenum_h',
+> +   output : 'video-enumtypes.h',
+> +   input : video_mkenum_headers,
+> +   install : true,
+> +-  install_dir : 'include/gstreamer-1.0/gst/video/',
+> ++  install_dir : get_option('includedir') + '/gstreamer-1.0/gst/video',
 
-Why remove `gobjectIntrospection`?
+`join_paths` should be used here for maximum upstreamability.
