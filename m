@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `gcompris` educational package
-Date: Sun, 01 Apr 2018 07:14:25 +0000
-Message-ID: <37377.merged.1522566865@nixpkgs.nixlore.dev>
-In-Reply-To: <37377@nixpkgs.nixlore.dev>
-References: <37377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 1.1.9 -> 1.1.10
+Date: Sun, 01 Apr 2018 20:47:03 +0000
+Message-ID: <37185.merged.1522615623@nixpkgs.nixlore.dev>
+In-Reply-To: <37185@nixpkgs.nixlore.dev>
+References: <37185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37185
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a6d6373c83d8bd20a8e933660ec3f06a949652b.
+Merged into staging as 00ffbc4b8c97072a414ce47ad7c66d5d7d9cc3c5.
