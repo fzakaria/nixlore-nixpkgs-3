@@ -1,27 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 11:29:58 +0000
-Message-ID: <38149.rc178455524@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.rc178446907@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.rc178446907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buku: 3.6 -> 3.7
+Date: Sun, 01 Apr 2018 11:30:54 +0000
+Message-ID: <38104.c377780431@nixpkgs.nixlore.dev>
+In-Reply-To: <38104@nixpkgs.nixlore.dev>
+References: <38104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178455524
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38104#issuecomment-377780431
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> + 
-> +@@ -20,5 +20,6 @@ foreach p : pkg_files
-> +   outfile = p + '-1.0-uninstalled.pc'
-> +   configure_file(input : infile,
-> +     output : outfile,
-> +-    configuration : pkgconf)
-> ++    configuration : pkgconf,
-> ++    install_dir : pkg_install_dir)
-
-Hmm, while configuring the package it outputs that it searches for the packages.
+I'm not sure why this was merged, as @GrahamcOfBorg indicated already, it doesn't even build..
