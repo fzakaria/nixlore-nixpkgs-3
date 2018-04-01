@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seafile-client: 6.1.6 -> 6.1.7
-Date: Sun, 01 Apr 2018 05:12:16 +0000
-Message-ID: <38282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seafile-client: 6.1.6 -> 6.1.7
+Date: Sun, 01 Apr 2018 05:12:17 +0000
+Message-ID: <38282.patch.6bb2d957847f@nixpkgs.nixlore.dev>
+In-Reply-To: <38282@nixpkgs.nixlore.dev>
+References: <38282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282/commits/6bb2d957847fce1246480f729c194e75f60d1ceb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 6.1.7 with grep in /nix/store/a366qmps5kxnbp50jw7hyyxx2bizakyl-seafile-client-6.1.7
 - directory tree listing: https://gist.github.com/add05f4339b66469b6acbaad439c677f
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38282
-base-commit: 05ff2aa7360e95dfdd168633074e10bab178636d
+ pkgs/applications/networking/seafile-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 0d7bdf970f5b..4dbfd2745832 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -5,14 +5,14 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.1.6";
++  version = "6.1.7";
+   name = "seafile-client-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile-client";
+     rev = "v${version}";
+-    sha256 = "0r02frlspjq8k0zz1z4wh2sx3jm6b1qby5mxg394sb3rjdxb8jhk";
++    sha256 = "1wf258sxn4pqdn1xypqwlxbnls771k2c6whpbinpns3knv5zvgaq";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
