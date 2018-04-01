@@ -1,17 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_10: 1.10 -> 1.10.1, g_1_9: 1.9.4 -> 1.9.5
-Date: Sun, 01 Apr 2018 11:21:14 +0000
-Message-ID: <38233.c377779946@nixpkgs.nixlore.dev>
-In-Reply-To: <38233@nixpkgs.nixlore.dev>
-References: <38233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Sun, 01 Apr 2018 11:29:58 +0000
+Message-ID: <38149.rc178455524@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.rc178446907@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.rc178446907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38233#issuecomment-377779946
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178455524
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the changes for golang 1.9.5 to this PR.
+> diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> + 
+> +@@ -20,5 +20,6 @@ foreach p : pkg_files
+> +   outfile = p + '-1.0-uninstalled.pc'
+> +   configure_file(input : infile,
+> +     output : outfile,
+> +-    configuration : pkgconf)
+> ++    configuration : pkgconf,
+> ++    install_dir : pkg_install_dir)
 
-Running a rebuild of all affected packages right now.
+Hmm, while configuring the package it outputs that it searches for the packages.
