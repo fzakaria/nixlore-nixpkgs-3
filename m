@@ -1,10 +1,12 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "Michishige Kaito" <me@mkaito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwarf-fortress: Provide package with plugins
-Date: Sun, 01 Apr 2018 23:09:24 +0000
-Message-ID: <38313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Dwarf Fortress: Provide package with plugins
+Date: Sun, 01 Apr 2018 23:09:25 +0000
+Message-ID: <38313.patch.78c0c2169115@nixpkgs.nixlore.dev>
+In-Reply-To: <38313@nixpkgs.nixlore.dev>
+References: <38313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38313/commits/78c0c2169115ddd1271e549b7e4ac1d8506d8482
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,29 @@ This package calls the existing wrapper enabling all available plugins:
 * SoundSense
 * StoneSense
 
-###### Motivation for this change
-To provide a package for dwarf fortress that enables the above plugins.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #38307
 ---
+ pkgs/games/dwarf-fortress/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38313
-base-commit: eccebc679ceb2a03ed80a2345d0c4d3f70341058
+diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+index c759c4c60dae..6d8f8dd8a82b 100644
+--- a/pkgs/games/dwarf-fortress/default.nix
++++ b/pkgs/games/dwarf-fortress/default.nix
+@@ -22,6 +22,16 @@ let
+       };
+     };
+ 
++    hacked = callPackage ./wrapper {
++      enableDFHack = true;
++      enableSoundSense = true;
++      enableStoneSense = true;
++      themes = {
++        "phoebus" = phoebus-theme;
++        "cla" = cla-theme;
++      };
++    };
++
+     dwarf-therapist-original = pkgs.qt5.callPackage ./dwarf-therapist {
+       texlive = pkgs.texlive.combine {
+         inherit (pkgs.texlive) scheme-basic float caption wrapfig adjmulticol sidecap preprint enumitem;
