@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add `gcompris` educational package
-Date: Sun, 01 Apr 2018 07:10:46 +0000
-Message-ID: <37377.c377767746@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 07:10:51 +0000
+Message-ID: <37377.c377767750@nixpkgs.nixlore.dev>
 In-Reply-To: <37377@nixpkgs.nixlore.dev>
 References: <37377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#issuecomment-377767746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37377#issuecomment-377767750
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37377&attempt_id=a7177cc0-2182-42bd-a445-9143e5c14fea)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37377&attempt_id=2ce7c9ad-ac59-406c-b430-c128e1674c4e)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: qmlbox2d
+The following builds were skipped because they don't evaluate on aarch64-linux: qmlbox2d
 
 Partial log (click to expand)
 ```
