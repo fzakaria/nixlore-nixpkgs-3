@@ -1,39 +1,31 @@
-From: "rebeka-catalina" <rebeka-catalina@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Undefined variable 'placeholder' after pipewire cleanup
-Date: Sun, 01 Apr 2018 06:19:46 +0000
-Message-ID: <38285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-client: 6.1.6 -> 6.1.7
+Date: Sun, 01 Apr 2018 06:36:45 +0000
+Message-ID: <38282.c377766409@nixpkgs.nixlore.dev>
+In-Reply-To: <38282@nixpkgs.nixlore.dev>
+References: <38282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38285
-X-GitHub-Login: rebeka-catalina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38282#issuecomment-377766409
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38282&attempt_id=f00cefc6-3daa-4b5e-a3de-9b96d4980c43)
 
-Can't run software updates because
+Attempted: seafile-client
 
-``
-error: undefined variable ‘placeholder’ at /nix/store/f6brq23x3l16612vkhw8wklaz2zvzdyn-nixpkgs-18.09pre133932.ee28e35ba37/nixpkgs/pkgs/development/libraries/pipewire/default.nix:37:46
-``
-
-wich came in with commit ``0bf6fb76f5ec8e218b5d93bbb3ef50ee22cb0827``
-
-### Steps to reproduce
-
-For me commands like ``nix-env -u '*'`` or ``nix-env -qaP`` don't work anymore and I don't know what to do now.
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.76-gentoo-r1, Gentoo, noversion`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(rebeka): `"nixpkgs-18.03pre126798.42b9b8f7c86"`
- - channels(root): `"nixpkgs-18.09pre133932.ee28e35ba37"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38285
+Partial log (click to expand)
+```
+[4895/17378] CC obj/third_party/libvpx/bundled_libvpx/vp9_denoiser_neon.o
+[4896/17378] CXX obj/device/usb/public/interfaces/interfaces_blink/chooser_service.mojom-blink.o
+[4897/17378] CC obj/third_party/libvpx/bundled_libvpx/vp9_decodemv.o
+[4898/17378] CC obj/third_party/libvpx/bundled_libvpx/vp9_alt_ref_aq.o
+[4899/17378] CXX obj/device/usb/public/interfaces/interfaces_blink/device_manager.mojom-blink.o
+[4900/17378] CC obj/third_party/libvpx/bundled_libvpx/vp9_context_tree.o
+[4901/17378] CC obj/third_party/libvpx/bundled_libvpx/vp9_aq_360.o
+building of '/nix/store/fjdpckq6vi0va8yi2j82nrbrza01mm2a-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/69p39dvx6ryanbdh7jachn4smygcbarp-seafile-client-6.1.7.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/69p39dvx6ryanbdh7jachn4smygcbarp-seafile-client-6.1.7.drv' failed
+```
