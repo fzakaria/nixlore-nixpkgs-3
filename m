@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bepasty: make it a package again
-Date: Sun, 01 Apr 2018 18:04:22 +0000
-Message-ID: <38300.c377805130@nixpkgs.nixlore.dev>
-In-Reply-To: <38300@nixpkgs.nixlore.dev>
-References: <38300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: packettracer: init at 7.1.1
+Date: Sun, 01 Apr 2018 18:04:58 +0000
+Message-ID: <38305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38300#issuecomment-377805130
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38305
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38300&attempt_id=060732d6-502b-4d19-8572-f8884269d68b)
 
-Attempted: bepasty
+###### Things done
 
-Partial log (click to expand)
-```
-   Compiling backtrace v0.3.4
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
-building of '/nix/store/whsyh46wr0zfkw420xcc8ffgahszsd80-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/gcfp76fva6nhz86042ivcnq23dza7cgi-geckodriver-unstable-2018-02-24.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/dpxr3s8mscknnmagwbc3dr4vdpa48d0m-python2.7-selenium-3.6.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/99m2kmgjpqi93k3fscmvmsq18m0mfzqi-python2.7-bepasty-0.4.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/99m2kmgjpqi93k3fscmvmsq18m0mfzqi-python2.7-bepasty-0.4.0.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+**Not ready for merge!** Some quirks to figure out first.
+
+This commit adds build files for Cisco's Packet Tracer.
+
+This builds and runs when declared in an overlay (via `~/.config/nixpkgs/overlays/`), but when installed from this nixpkgs fork does not link against `libQt5{Multimedia,PrintSupport,Svg,Widgets,Gui,Network,Xml,Core}.so.5` , which can all be found in `qt56.full` according to `nix-locate`. I request some help with this.
+
+Other than that, the `bin/meta` binary depends on `lib{icui18n,icuuc}.co.52`, neither of which can be found by `nix-locate`. Should they perhaps be replaced with the libraries from icu59?
+
+Some files fails to extract from the tarball, but these are but saves; they are not required to run the program.
+
+Lastly, the program will complain and not use the `extensions/upnp/upnp` binary if patched. I suspect it's checked against some hash behind the scenes. (Not that the unpatched binary can be used anyway..) Any case, the program appears to function without it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38305
+base-commit: 7513208cd33e87eb1d66e4663232a3242e6818dd
