@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 02:28:04 +0000
-Message-ID: <38149.rc178446492@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 02:31:12 +0000
+Message-ID: <38149.rc178446525@nixpkgs.nixlore.dev>
 In-Reply-To: <38149.patch.e7410733f152@nixpkgs.nixlore.dev>
 References: <38149@nixpkgs.nixlore.dev> <38149.patch.e7410733f152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446525
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
 > @@ -42,18 +43,27 @@ stdenv.mkDerivation rec {
->    #       old version of Apple SDK's.
->    configureFlags = optional stdenv.isDarwin "--disable-cocoa";
+> [...]
+>  
+> -  patchPhase = ''
+> +  preConfigure = ''
+> +    patchShebangs .
+> +  '';
+> +
+> +  prePatch = ''
+>      sed -i 's/openjpeg-2.2/openjpeg-${openJpegVersion}/' ext/openjpeg/*
 
-Can be removed.
+This seems to be no longer needed – the string seems to be no longer in the files.
