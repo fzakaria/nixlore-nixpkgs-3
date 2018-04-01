@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archivemount: 0.8.9 -> 0.8.12
-Date: Sun, 01 Apr 2018 01:16:59 +0000
-Message-ID: <38276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archivemount: 0.8.9 -> 0.8.12
+Date: Sun, 01 Apr 2018 01:17:00 +0000
+Message-ID: <38276.patch.ca7167d8fb44@nixpkgs.nixlore.dev>
+In-Reply-To: <38276@nixpkgs.nixlore.dev>
+References: <38276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276/commits/ca7167d8fb44b77eb46856cdfde120e3cd131aa9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,28 @@ These checks were done:
 - ran `/nix/store/7dc19v4ibkd9a958mxrhbn8hi4dj6flw-archivemount-0.8.12/bin/archivemount --version` and found version 0.8.12
 - found 0.8.12 with grep in /nix/store/7dc19v4ibkd9a958mxrhbn8hi4dj6flw-archivemount-0.8.12
 - directory tree listing: https://gist.github.com/9f95a5aa5b6c354b2dd5db0351c8fb72
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38276
-base-commit: 29d739a86a4aa7b012b0a40485d2accb6703a551
+ pkgs/tools/filesystems/archivemount/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/archivemount/default.nix b/pkgs/tools/filesystems/archivemount/default.nix
+index b7ade4c5abc2..e720634ca44a 100644
+--- a/pkgs/tools/filesystems/archivemount/default.nix
++++ b/pkgs/tools/filesystems/archivemount/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, fuse, libarchive }:
+ 
+ let
+-  name = "archivemount-0.8.9";
++  name = "archivemount-0.8.12";
+ in
+ stdenv.mkDerivation {
+   inherit name;
+ 
+   src = fetchurl {
+     url = "http://www.cybernoia.de/software/archivemount/${name}.tar.gz";
+-    sha256 = "0v4si1ri6lhnq9q87gkx7fsh6lv6xz4bynknwndqncpvfp5cy1jg";
++    sha256 = "12fb8fcmd1zwvfgzx4pay47md5cr2kgxcgq82cm6skmq75alfzi4";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
