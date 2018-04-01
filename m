@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
-Date: Sun, 01 Apr 2018 03:07:02 +0000
-Message-ID: <38149.rc178446969@nixpkgs.nixlore.dev>
-In-Reply-To: <38149.rc178446907@nixpkgs.nixlore.dev>
-References: <38149@nixpkgs.nixlore.dev> <38149.rc178446907@nixpkgs.nixlore.dev>
+Date: Sun, 01 Apr 2018 03:08:24 +0000
+Message-ID: <38149.rc178446984@nixpkgs.nixlore.dev>
+In-Reply-To: <38149.patch.69fb4ddb6e08@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev> <38149.patch.69fb4ddb6e08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#discussion_r178446984
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch b/pkgs/development/libraries/gstreamer/good/fix_pkgconfig_includedir.patch
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
+> @@ -1,31 +1,31 @@
 > [...]
-> + 
-> +@@ -20,5 +20,6 @@ foreach p : pkg_files
-> +   outfile = p + '-1.0-uninstalled.pc'
-> +   configure_file(input : infile,
-> +     output : outfile,
-> +-    configuration : pkgconf)
-> ++    configuration : pkgconf,
-> ++    install_dir : pkg_install_dir)
+>    buildInputs = [
+>      gstreamer gst-plugins-base gst-plugins-bad libva wayland libdrm udev
+>      xorg.libX11 xorg.libXext xorg.libXv xorg.libXrandr xorg.libSM
+>      xorg.libICE libGLU_combined nasm libvpx python
+>    ];
+>  
+> -  preConfigure = "
+> +  preConfigure = ''
 
-Hmm, the pc file probably is not needed. It is not there on nixpkgs-master either.
+This is not needed.
