@@ -1,27 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] click: init at 0.3.1
-Date: Sun, 01 Apr 2018 09:17:55 +0000
-Message-ID: <38225.rc178452694@nixpkgs.nixlore.dev>
-In-Reply-To: <38225.rc178450352@nixpkgs.nixlore.dev>
-References: <38225@nixpkgs.nixlore.dev> <38225.rc178450352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmdb: 0.9.21 -> 0.9.22
+Date: Sun, 01 Apr 2018 09:20:26 +0000
+Message-ID: <38289.c377774051@nixpkgs.nixlore.dev>
+In-Reply-To: <38289@nixpkgs.nixlore.dev>
+References: <38289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38225#discussion_r178452694
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38289#issuecomment-377774051
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/click/default.nix b/pkgs/applications/networking/cluster/click/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "03vgbkv9xsnx44vivbbhjgxv9drp0yjnimgy6hwm32x74r00k3hj";
-> +
-> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The \"Command Line Interactive Controller for Kubernetes\"";
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38289&attempt_id=fbfa5340-b361-4257-b503-8e85325878b8)
 
-I'm pretty sure that should be '' (two single quotes). (The triple quotes thing is Python.)
+Attempted: lmdb
+
+Partial log (click to expand)
+```
+/nix/store/r6pyfgjlpkpcksrfmsaqs92j93yg3nx3-lmdb-0.9.22-bin
+```
