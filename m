@@ -1,42 +1,31 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] elm: override either for elm-interface-to-json
-Date: Sun, 01 Apr 2018 01:27:37 +0000
-Message-ID: <38277.patch.5f69a5cf8cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <38277@nixpkgs.nixlore.dev>
-References: <38277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivemount: 0.8.9 -> 0.8.12
+Date: Sun, 01 Apr 2018 01:29:15 +0000
+Message-ID: <38276.c377735826@nixpkgs.nixlore.dev>
+In-Reply-To: <38276@nixpkgs.nixlore.dev>
+References: <38276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38277/commits/5f69a5cf8cb0feccc6fc74c22174808867b4127f
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276#issuecomment-377735826
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as suggested by @pbogdan
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38276&attempt_id=d77dc3ed-c0f3-4167-afd6-58c271315bd1)
 
-final fix for #38023
----
- pkgs/development/compilers/elm/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Attempted: archivemount
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 086a40d69add..8ed34cf9d1e0 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -74,6 +74,16 @@ let
-             elm-format = self.callPackage ./packages/elm-format.nix { };
-             elm-interface-to-json = self.callPackage ./packages/elm-interface-to-json.nix {
-               aeson-pretty = self.aeson-pretty_0_7_2;
-+              either = hlib.overrideCabal self.either (drv :{
-+                jailbreak = true;
-+                version = "4.4.1.1";
-+                sha256 = "1lrlwqqnm6ibfcydlv5qvvssw7bm0c6yypy0rayjzv1znq7wp1xh";
-+                libraryHaskellDepends = drv.libraryHaskellDepends or [] ++ [
-+                  self.exceptions self.free self.mmorph self.monad-control
-+                  self.MonadRandom self.profunctors self.transformers
-+                  self.transformers-base
-+                ];
-+              });
-             };
-           };
-       in elmPkgs // {
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/archivemount-0.8.12'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12
+shrinking /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12/bin/archivemount
+gzipping man pages under /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12/bin
+patching script interpreter paths in /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12
+checking for references to /build in /nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12...
+/nix/store/09drviswlz60jjklc8abidzjdkl733j1-archivemount-0.8.12
+```
