@@ -1,17 +1,15 @@
-From: "azdle" <azdle@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 1.3.52 -> 4.1.9 and refactor
-Date: Sun, 01 Apr 2018 18:16:48 +0000
-Message-ID: <34194.c377805898@nixpkgs.nixlore.dev>
-In-Reply-To: <34194@nixpkgs.nixlore.dev>
-References: <34194@nixpkgs.nixlore.dev>
+Subject: Re: aspell cannot find installed dictionaries when using nix-shell
+Date: Mon, 02 Apr 2018 13:11:18 +0000
+Message-ID: <34308.c377926071@nixpkgs.nixlore.dev>
+In-Reply-To: <34308@nixpkgs.nixlore.dev>
+References: <34308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34194#issuecomment-377805898
-X-GitHub-Login: azdle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-377926071
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schuppentier is there anything required to use this other than adding it to `displayDrivers`? I've been trying to get this to work for a few months now and your fix has solved the segfault issue, but am still not getting anything on my external displays.
-
-My config: https://github.com/azdle/my-nixos-config/blob/master/desktop-configuration.nix#L31
+@yegle Did you find a solution to getting aspell working with weechat?
