@@ -1,35 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Containers: private networking broken with linux 4.14 and systemd 238
-Date: Mon, 02 Apr 2018 16:03:07 +0000
-Message-ID: <38341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.0.37 -> 6.0.38
+Date: Mon, 02 Apr 2018 16:03:50 +0000
+Message-ID: <38335.c377964183@nixpkgs.nixlore.dev>
+In-Reply-To: <38335@nixpkgs.nixlore.dev>
+References: <38335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38335#issuecomment-377964183
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38335&attempt_id=d6a3aeff-55af-4085-84d5-f59a23747b50)
 
-`systemd-nspawn` containers started with `--private-network` (or related options) only see a loopback interface, the desired interface to the host is missing. Same applies to containers created by `nixos-container`.  Problem exists with linux 4.14 and systemd 238. 
-With linux 4.9 and systemd 238, container networking looks ok.
+Attempted: praat
 
-See also discussion in https://github.com/NixOS/nixpkgs/commit/6b9771e4a
-
-/cc @fpletz @vcunat 
-
-### Steps to reproduce
-
-Any of these: 
-- `nix-build nixos/tests/containers-imperative.nix` fails, container complains about missing `host0` interface
-- Try to start a container created by `nixos-container create foo`.
-- manual tests with `systemd-nspawn -n`  show only loopback interface in container.
-
-
-## Technical details
-
-18.03pre131587.b6ddb9913f2.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38341
+Partial log (click to expand)
+```
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38
+shrinking /nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38/bin/praat
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38/bin
+patching script interpreter paths in /nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38
+checking for references to /build in /nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38...
+/nix/store/c60kbfjw35finx07d460zkziivvjiwzy-praat-6.0.38
+```
