@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoxy: explicitly search libGL path as fallback
-Date: Mon, 02 Apr 2018 17:47:37 +0000
-Message-ID: <38168.c377991439@nixpkgs.nixlore.dev>
-In-Reply-To: <38168@nixpkgs.nixlore.dev>
-References: <38168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raspberrypi-uboot: Init
+Date: Mon, 02 Apr 2018 17:51:23 +0000
+Message-ID: <38342.rc178602780@nixpkgs.nixlore.dev>
+In-Reply-To: <38342.rc178591781@nixpkgs.nixlore.dev>
+References: <38342@nixpkgs.nixlore.dev> <38342.rc178591781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38168#issuecomment-377991439
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38342#discussion_r178602780
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38168&attempt_id=73f32fea-1f96-4875-b20d-c5de7ac3496c)
+> diff --git a/nixos/modules/system/boot/loader/raspberrypi-uboot/builder.sh b/nixos/modules/system/boot/loader/raspberrypi-uboot/builder.sh
+> @@ -0,0 +1,24 @@
+> +#! @bash@/bin/sh -e
+> +
+> +# Delete old boot folder content
+> +rm -rf /boot/*
 
-Attempted: epoxy
-
-Partial log (click to expand)
-```
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0/lib
-patching script interpreter paths in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0
-checking for references to /build in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev/lib
-patching script interpreter paths in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev
-checking for references to /build in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev...
-/nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0
-```
+Yeah, I also thought about that. I could first write all the files to a temporary directory and then swap these directories. Or do you have any better idea.
