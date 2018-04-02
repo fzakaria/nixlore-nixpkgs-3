@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veracrypt: 1.21 -> 1.22
-Date: Mon, 02 Apr 2018 13:31:10 +0000
-Message-ID: <38331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veracrypt: 1.21 -> 1.22
+Date: Mon, 02 Apr 2018 13:31:11 +0000
+Message-ID: <38331.patch.4a3881ed6173@nixpkgs.nixlore.dev>
+In-Reply-To: <38331@nixpkgs.nixlore.dev>
+References: <38331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38331/commits/4a3881ed6173d461b66aa6b7eae0c0627006fa80
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +24,25 @@ These checks were done:
 - ran `/nix/store/qx2d8v3a4gx3rp8wpcmw0av3vn0dchkw-veracrypt-1.22/bin/veracrypt --version` and found version 1.22
 - found 1.22 with grep in /nix/store/qx2d8v3a4gx3rp8wpcmw0av3vn0dchkw-veracrypt-1.22
 - directory tree listing: https://gist.github.com/8690e0df710362cb464457218630b6ee
-
-cc @dsferruzza for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38331
-base-commit: 181e0675da948927f63a8bc45d1a8f4116f49d5d
+ pkgs/applications/misc/veracrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+index 201e2bcc6ac0..1c5c4d1dcaac 100644
+--- a/pkgs/applications/misc/veracrypt/default.nix
++++ b/pkgs/applications/misc/veracrypt/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "veracrypt-${version}";
+-  version = "1.21";
++  version = "1.22";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/veracrypt/trunk/${version}/+download/VeraCrypt_${version}_Source.tar.bz2";
+-    sha256 = "0n036znmwnv70wy8r2j3b55bx2z3cch5fr83vnwjvzyyp0j7swa4";
++    sha256 = "0w5qyxnx03vn93ach1kb995w2mdg43s82gf1isbk206sxp00qk4y";
+   };
+ 
+   unpackPhase =
