@@ -1,24 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "joestein" <joestein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Mon, 02 Apr 2018 07:05:59 +0000
-Message-ID: <33673.c377871040@nixpkgs.nixlore.dev>
-In-Reply-To: <33673@nixpkgs.nixlore.dev>
-References: <33673@nixpkgs.nixlore.dev>
+Subject: Re: python grpcio doesn't build on darwin
+Date: Mon, 02 Apr 2018 10:45:27 +0000
+Message-ID: <33765.c377905300@nixpkgs.nixlore.dev>
+In-Reply-To: <33765@nixpkgs.nixlore.dev>
+References: <33765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-377871040
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33765#issuecomment-377905300
+X-GitHub-Login: joestein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself in the jupyter group yet I could not read /var/lib/jupyter as it belonged to root (I can't remember if this is my fault or a nix problem when creating home).
-Also I believe there might be a need to wrap jupyter as
-```
-nix-shell -p python3Packages.qtconsole
-jupyter qtconsole --existing <json>
-
-```
-won't work http://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Connecting%20with%20the%20Qt%20Console.html
-I have to chown/chmod /var/lib/jupyter and use the fullpath to the running instance
-jupyter qtconsole --existing /var/lib/jupyter/.local/share/jupyter/runtime/kernel-e881c4f5-8115-406d-838a-888907eeb5b4.json
+Thanks @dajmaki that worked to get past the AR error, fighting another error now with libtool 
+`libtool:   error: unrecognised option: '-no_warning_for_no_symbols'`
+but progressing along again. Thanks!!!
