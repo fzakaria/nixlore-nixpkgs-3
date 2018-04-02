@@ -1,38 +1,38 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minio: 2018-03-19T19-22-06Z -> 2018-03-30T00-38-44Z
-Date: Mon, 02 Apr 2018 10:15:47 +0000
-Message-ID: <38323.patch.8d87272adabf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] minio-client: 2018-02-09T23-07-36Z -> 2018-03-25T01-22-22Z
+Date: Mon, 02 Apr 2018 10:15:48 +0000
+Message-ID: <38323.patch.8b3bf022da87@nixpkgs.nixlore.dev>
 In-Reply-To: <38323@nixpkgs.nixlore.dev>
 References: <38323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323/commits/8d87272adabf6b77d616e6befdbcd9392c5a94ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323/commits/8b3bf022da87f79500540a1f0f633e19a13f54c7
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/minio/default.nix | 4 ++--
+ pkgs/tools/networking/minio-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 90a959872673..786a188bbfd8 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
+diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
+index 7538c08249c0..bfe7dfc2dc0d 100644
+--- a/pkgs/tools/networking/minio-client/default.nix
++++ b/pkgs/tools/networking/minio-client/default.nix
 @@ -3,13 +3,13 @@
  buildGoPackage rec {
-   name = "minio-${version}";
+   name = "minio-client-${version}";
  
--  version = "2018-03-19T19-22-06Z";
-+  version = "2018-03-30T00-38-44Z";
+-  version = "2018-02-09T23-07-36Z";
++  version = "2018-03-25T01-22-22Z";
  
    src = fetchFromGitHub {
      owner = "minio";
-     repo = "minio";
+     repo = "mc";
      rev = "RELEASE.${version}";
--    sha256 = "0cqvam7i8caqlb0jdn89s1k18gfy4yndsszj7d81qg2sns0p5zgm";
-+    sha256 = "17vam9ifi632yfxakanxi2660wqgqrhrhhzywrgh2jmzljippf80";
+-    sha256 = "1mzjqcvl8740jkkrsyycwqminnd0vdl1m2mvq8hnywj8hs816bfd";
++    sha256 = "1x71va37jaqsi99d0i0mccybrs9kjgmpfsm0dchmc58mmhyagh3k";
    };
  
-   goPackagePath = "github.com/minio/minio";
+   goPackagePath = "github.com/minio/mc";
