@@ -1,29 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] react-native-debugger: init at 0.7.18
-Date: Mon, 02 Apr 2018 17:37:37 +0000
-Message-ID: <38327.rc178599166@nixpkgs.nixlore.dev>
-In-Reply-To: <38327.rc178528295@nixpkgs.nixlore.dev>
-References: <38327@nixpkgs.nixlore.dev> <38327.rc178528295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epoxy: explicitly search libGL path as fallback
+Date: Mon, 02 Apr 2018 17:47:37 +0000
+Message-ID: <38168.c377991439@nixpkgs.nixlore.dev>
+In-Reply-To: <38168@nixpkgs.nixlore.dev>
+References: <38168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38327#discussion_r178599166
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38168#issuecomment-377991439
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/react-native-debugger/default.nix b/pkgs/development/tools/react-native-debugger/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  buildCommand = ''
-> +    shopt -s extglob
-> +    mkdir -p $out
-> +    unzip $src -d $out
-> +
-> +    mkdir $out/{lib,bin,share}
-> +    mv $out/lib{node,ffmpeg}.so $out/lib
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38168&attempt_id=73f32fea-1f96-4875-b20d-c5de7ac3496c)
 
-No, unfortunately not. This is a package I currently need for some projects and I wanted to file a patch with the expression I originally added to my personal overlay.
-The thing is, building from source would require way more effort ATM as we would some kind of builder for electron apps first and regarding such a feature there are currently pending discussions in #26698, #17073 and this project: https://github.com/NixOS/nixpkgs/projects/6
-As I don't think I'm sufficiently qualified for this job (and I don't think that I'll have enough time in the next months) I didn't work on this, however I'd rewrite the expression in case we have such a feature.
+Attempted: epoxy
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0/lib
+patching script interpreter paths in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0
+checking for references to /build in /nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev/lib
+patching script interpreter paths in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev
+checking for references to /build in /nix/store/4z8mvpdjpjsx6r6rhr5bqxfa4fbyvah2-epoxy-1.5.0-dev...
+/nix/store/h20xayk66zrfxh90yf4v1h3l3pf40k2d-epoxy-1.5.0
+```
