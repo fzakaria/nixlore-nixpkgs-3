@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 21.0.0 -> 22.0.0
-Date: Mon, 02 Apr 2018 16:50:24 +0000
-Message-ID: <38346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 21.0.0 -> 22.0.0
+Date: Mon, 02 Apr 2018 16:50:25 +0000
+Message-ID: <38346.patch.307cdeda2963@nixpkgs.nixlore.dev>
+In-Reply-To: <38346@nixpkgs.nixlore.dev>
+References: <38346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38346/commits/307cdeda296395ff8a7996826164a41ed1e527c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,9 +37,27 @@ These checks were done:
 - ran `/nix/store/qzarbwgjblj2vw9wc017gich3a5rv9f0-mkvtoolnix-22.0.0/bin/mkvpropedit --version` and found version 22.0.0
 - found 22.0.0 with grep in /nix/store/qzarbwgjblj2vw9wc017gich3a5rv9f0-mkvtoolnix-22.0.0
 - directory tree listing: https://gist.github.com/7834479431ce4c1f041e9b5d9da3129d
-
-cc @codyopel @fuuzetsu @rnhmjoj for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38346
-base-commit: a4f03e9cdaf6619e9aa9d267eddf2aa935cbaeaf
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 7afc3b502ad5..3a3a009d18f1 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -12,13 +12,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mkvtoolnix-${version}";
+-  version = "21.0.0";
++  version = "22.0.0";
+ 
+   src = fetchFromGitLab {
+     owner  = "mbunkus";
+     repo   = "mkvtoolnix";
+     rev    = "release-${version}";
+-    sha256 = "06nixp0qqa6g2fv40f7l0i0sqbc7qswpgq4534l98nan08wjbk2r";
++    sha256 = "07nggqkpl6dkfcqli8y9dn0jbznldz03nqj2l3fgj3vhqa0phlab";
+   };
+ 
+   nativeBuildInputs = [
