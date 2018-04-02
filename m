@@ -1,15 +1,15 @@
-From: "greglearns" <greglearns@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nginx serving nix store paths sets last-modified header to unix+1 timestamp
-Date: Mon, 02 Apr 2018 19:36:30 +0000
-Message-ID: <25485.c378020903@nixpkgs.nixlore.dev>
+Date: Mon, 02 Apr 2018 23:08:32 +0000
+Message-ID: <25485.c378076786@nixpkgs.nixlore.dev>
 In-Reply-To: <25485@nixpkgs.nixlore.dev>
 References: <25485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25485#issuecomment-378020903
-X-GitHub-Login: greglearns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25485#issuecomment-378076786
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 this is a problem. And turning off etag seems like overkill. Is there some way to 1) set the date on a file so that Nginx can pick it up, or 2) do something else awesome?
+Is the zero-timestamp rule set in stone in Nix, or is there some way to override it if you really want a file in /nix/store to have a particular timestamp?
