@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] staging-18.03 merge
-Date: Mon, 02 Apr 2018 10:43:55 +0000
-Message-ID: <38054.c377905061@nixpkgs.nixlore.dev>
-In-Reply-To: <38054@nixpkgs.nixlore.dev>
-References: <38054@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk-2.20: build broken on hydra
+Date: Mon, 02 Apr 2018 11:41:35 +0000
+Message-ID: <37878.c377912833@nixpkgs.nixlore.dev>
+In-Reply-To: <37878@nixpkgs.nixlore.dev>
+References: <37878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38054#issuecomment-377905061
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37878#issuecomment-377912833
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38054&attempt_id=21125bb6-95d3-49ff-95c8-7cf82e373104)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: btrfs-progs, e2fsprogs
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Would it make sense to add the stopgap fix suggested in https://bugs.webkit.org/show_bug.cgi?id=183788#c4? So something like this:
+```diff
+diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
+index 8b44f11ee93..81e9b9855da 100644
+--- a/pkgs/development/libraries/webkitgtk/2.20.nix
++++ b/pkgs/development/libraries/webkitgtk/2.20.nix
+@@ -60,6 +60,12 @@ stdenv.mkDerivation rec {
+   "-DENABLE_GTKDOC=OFF"
+   ];
+ 
++  postConfigure = ''
++    # A stopgap for a non-deterministic build failure when using only one core
++    # Upstream bug: https://bugs.webkit.org/show_bug.cgi?id=183788#c4
++    ninja JavaScriptCoreForwardingHeaders WTFForwardingHeaders
++  '';
++
+   NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
