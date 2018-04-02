@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] criu: 3.8 -> 3.8.1
-Date: Mon, 02 Apr 2018 19:13:37 +0000
-Message-ID: <38350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] criu: 3.8 -> 3.8.1
+Date: Mon, 02 Apr 2018 19:13:38 +0000
+Message-ID: <38350.patch.cd43915ce0b9@nixpkgs.nixlore.dev>
+In-Reply-To: <38350@nixpkgs.nixlore.dev>
+References: <38350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38350/commits/cd43915ce0b989709cb10c52aede2a541db7efb7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,25 @@ These checks were done:
 - ran `/nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/bin/criu --version` and found version 3.8.1
 - found 3.8.1 with grep in /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1
 - directory tree listing: https://gist.github.com/4324a1815464a7da41c4b8cd5056b1b7
-
-cc @thoughtpolice for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38350
-base-commit: 5a6291f1a6bc5724981252638a590880a15f217b
+ pkgs/os-specific/linux/criu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
+index 42ab0092f7d9..fc7a66dcf1b6 100644
+--- a/pkgs/os-specific/linux/criu/default.nix
++++ b/pkgs/os-specific/linux/criu/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "criu-${version}";
+-  version = "3.8";
++  version = "3.8.1";
+ 
+   src = fetchurl {
+     url    = "http://download.openvz.org/criu/${name}.tar.bz2";
+-    sha256 = "0gmvbnb5wa3f4nzam7gssclfai8g5363dhp8qc7q32dcx4wxbgam";
++    sha256 = "0csyhsc5d6wkcjyvsp6h9x8zxn3zk574s84gfmy3gjagv3nwqd51";
+   };
+ 
+   enableParallelBuilding = true;
