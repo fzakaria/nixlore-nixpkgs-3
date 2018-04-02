@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpegoptim: 1.4.4 -> 1.4.5
-Date: Mon, 02 Apr 2018 18:27:23 +0000
-Message-ID: <38349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpegoptim: 1.4.4 -> 1.4.5
+Date: Mon, 02 Apr 2018 18:27:24 +0000
+Message-ID: <38349.patch.54fe9578c340@nixpkgs.nixlore.dev>
+In-Reply-To: <38349@nixpkgs.nixlore.dev>
+References: <38349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38349/commits/54fe9578c34059ba5e40f731da11cf2cee1752dd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,9 +28,26 @@ These checks were done:
 - ran `/nix/store/qldhz6lqamsv2pbdyimsgwdfc53bawyn-jpegoptim-1.4.5/bin/jpegoptim --help` and found version 1.4.5
 - found 1.4.5 with grep in /nix/store/qldhz6lqamsv2pbdyimsgwdfc53bawyn-jpegoptim-1.4.5
 - directory tree listing: https://gist.github.com/5b96a382d26959a9ce1da4b4d0b45d55
-
-cc @aristidb for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38349
-base-commit: 2f0e2376ac45f8ee7724c35df5c72b11f9e03418
+ pkgs/applications/graphics/jpegoptim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/jpegoptim/default.nix b/pkgs/applications/graphics/jpegoptim/default.nix
+index b7063a0c4e7f..0cad1e1aabb6 100644
+--- a/pkgs/applications/graphics/jpegoptim/default.nix
++++ b/pkgs/applications/graphics/jpegoptim/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.4";
++  version = "1.4.5";
+   name = "jpegoptim-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.kokkonen.net/tjko/src/${name}.tar.gz";
+-    sha256 = "1cn1i0g1xjdwa12w0ifbnzgb1vqbpr8ji6h05vxksj79vyi3x849";
++    sha256 = "1mngi8c4mhzwa7i4wqrqq6i80cqj4adbacblfvk6dy573wywyxmi";
+   };
+ 
+   # There are no checks, it seems.
