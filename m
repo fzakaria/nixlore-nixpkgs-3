@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] praat: 6.0.37 -> 6.0.38
-Date: Mon, 02 Apr 2018 15:11:11 +0000
-Message-ID: <38335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] praat: 6.0.37 -> 6.0.38
+Date: Mon, 02 Apr 2018 15:11:12 +0000
+Message-ID: <38335.patch.98d3404f5c95@nixpkgs.nixlore.dev>
+In-Reply-To: <38335@nixpkgs.nixlore.dev>
+References: <38335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38335/commits/98d3404f5c950387d26d34a169ade32ae68da76c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ These checks were done:
 - ran `/nix/store/ip7a4lqz98n8dx635131vi3pijyv3kci-praat-6.0.38/bin/praat --version` and found version 6.0.38
 - found 6.0.38 with grep in /nix/store/ip7a4lqz98n8dx635131vi3pijyv3kci-praat-6.0.38
 - directory tree listing: https://gist.github.com/3cbb0648e4b084a658f6dd5b7c8ed3a4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38335
-base-commit: cae39c7c5e4fd4b1602378bc86ed7204b1e58568
+ pkgs/applications/audio/praat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+index 94b240ebb028..ada12eefaf7e 100644
+--- a/pkgs/applications/audio/praat/default.nix
++++ b/pkgs/applications/audio/praat/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "praat-${version}";
+-  version = "6.0.37";
++  version = "6.0.38";
+ 
+   src = fetchurl {
+     url = "https://github.com/praat/praat/archive/v${version}.tar.gz";
+-    sha256 = "1c675jfzcrwfn8lcswm5y5kmazkhnb0p4mzlf5sim57hms88ffjq";
++    sha256 = "1l01mdhd0kf6mnyrg8maydr56cpw4312gryk303kr0a4w0gwzhhc";
+   };
+ 
+   configurePhase = ''
