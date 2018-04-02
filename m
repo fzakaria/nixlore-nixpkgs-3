@@ -1,34 +1,31 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.opencflite: fix build
-Date: Mon, 02 Apr 2018 12:27:54 +0000
-Message-ID: <38329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.opencflite: fix build
+Date: Mon, 02 Apr 2018 12:27:55 +0000
+Message-ID: <38329.patch.d1dfe27ad9d4@nixpkgs.nixlore.dev>
+In-Reply-To: <38329@nixpkgs.nixlore.dev>
+References: <38329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38329/commits/d1dfe27ad9d4e7acb4c3ba6382e4526b33ed3552
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF-18.03: #36453
-See: https://hydra.nixos.org/job/nixos/release-18.03/nixpkgs.darwin.opencflite.x86_64-linux
-Please backport to 18.03.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/opencflite/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38329
-base-commit: e410315f18f5b350c8ee1381218d83a54818f473
+diff --git a/pkgs/os-specific/darwin/opencflite/default.nix b/pkgs/os-specific/darwin/opencflite/default.nix
+index 09a346e4446d..960e0677da1e 100644
+--- a/pkgs/os-specific/darwin/opencflite/default.nix
++++ b/pkgs/os-specific/darwin/opencflite/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0jgmzs0ycl930hmzcvx0ykryik56704yw62w394q1q3xw5kkjn9v";
+   };
+ 
+-  configureFlags = [ "--with-uuid=${libuuid}" ];
++  configureFlags = [ "--with-uuid=${libuuid.dev}" ];
+   buildInputs = [ icu tzdata.dev ];
+   enableParallelBuilding = true;
+ 
