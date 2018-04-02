@@ -1,49 +1,57 @@
-From: "Matthew Stewart" <m.scott.stewart@gmail.com>
+From: "redfish64" <redfish64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-loader: Fix validation layers.
-Date: Mon, 02 Apr 2018 05:06:42 +0000
-Message-ID: <38316.patch.b7c4ff74079d@nixpkgs.nixlore.dev>
-In-Reply-To: <38316@nixpkgs.nixlore.dev>
-References: <38316@nixpkgs.nixlore.dev>
+Subject: lxqt needs upower for support of "powerManagement.enable = true;" in configuration.nix
+Date: Mon, 02 Apr 2018 05:54:52 +0000
+Message-ID: <38317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38316/commits/b7c4ff74079dc19cfd4c8209dde38f950de323d5
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38317
+X-GitHub-Login: redfish64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When vulkan tries to load validation layers, it looks for JSON files in
-several directories, one of which is:
+## Issue description
 
-<vulkan-loader>/etc/vulkan/explicit_layer.d
+lxqt battery monitor doesn't work even with "powerManagement.enable = true;" enabled in the configuration
 
-It does *not* look in:
+### Steps to reproduce
 
-<vulkan-loader>/share/vulkan/explicit_layer.d
+On a laptop with battery power, in configuration.nix, add the lines:
 
-Yet that is where the install phase of the vulkan-loader default.nix
-places the files.  Thus, I modified the install phase to place them in
-the etc location instead.
+`services.xserver.lxqt.enable = true;powerManagement.enable = true;`
+
+Run `nixos-rebuild switch`
+ 
+After starting up lxqt, enable the battery watcher under main menu/Preferences/LXQt settings/Power Management
+
+Battery watcher will complain no battery exists.
+
+## Technical details
+
+lxqt is unable to display battery usage without upower. Most other desktop managers tie upower to "powerManagement.enable = true;" by including the following line in their service:
+
+  `services.upower.enable = config.powerManagement.enable;`
+
+> $ grep services.upower.enable nixos/modules/services/x11/desktop-managers/*
+> nixos/modules/services/x11/desktop-managers/enlightenment.nix:    services.upower.enable = config.powerManagement.enable;
+> nixos/modules/services/x11/desktop-managers/gnome3.nix:    services.upower.enable = config.powerManagement.enable;
+> nixos/modules/services/x11/desktop-managers/mate.nix:    services.upower.enable = config.powerManagement.enable;
+> nixos/modules/services/x11/desktop-managers/plasma5.nix:      services.upower.enable = config.powerManagement.enable;
+> nixos/modules/services/x11/desktop-managers/xfce.nix:    services.upower.enable = config.powerManagement.enable;
+
+I think nixos/modules/services/x11/desktop-managers/lxqt.nix should have this line, too.
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.29, NixOS, 18.09.git.56fb68d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(tim): `""`
+ - channels(root): `"nixos-18.09pre133621.56fb68dcef4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/development/libraries/vulkan-loader/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index b9b18dc79103..0d3bfd4379fe 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -47,10 +47,11 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/lib $out/bin
-     cp -d loader/libvulkan.so* $out/lib
-     cp demos/vulkaninfo $out/bin
--    mkdir -p $out/lib $out/share/vulkan/explicit_layer.d
-+    mkdir -p $out/etc/vulkan/explicit_layer.d
-+    ln -s $out/etc $out/share
-     cp -L layers/*.so $out/lib/
--    cp -L layers/*.json $out/share/vulkan/explicit_layer.d/
--    sed -i "s:\\./lib:$out/lib/lib:g" "$out/share/vulkan/"*/*.json
-+    cp -L layers/*.json $out/etc/vulkan/explicit_layer.d/
-+    sed -i "s:\\./lib:$out/lib/lib:g" "$out/etc/vulkan/"*/*.json
-     mkdir -p $dev/include
-     cp -rv ../include $dev/
-     mkdir -p $demos/share/vulkan-demos
+GitHub: https://github.com/NixOS/nixpkgs/issues/38317
