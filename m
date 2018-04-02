@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.3 -> 2.17.0
-Date: Mon, 02 Apr 2018 22:04:16 +0000
-Message-ID: <38354.c378060829@nixpkgs.nixlore.dev>
-In-Reply-To: <38354@nixpkgs.nixlore.dev>
-References: <38354@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild does not have documented verbosity options.
+Date: Mon, 02 Apr 2018 22:15:28 +0000
+Message-ID: <38355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38354#issuecomment-378060829
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38355
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38354&attempt_id=7931211b-b0b1-441f-b7a7-76443ae8deef)
+## Issue description
 
-Attempted: git
+nixos-rebuild verbosity options do not match manual pages. Also no flag to be "quiet".
 
-Partial log (click to expand)
-```
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git/contrib/remote-helpers/git-remote-bzr: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git/contrib/remote-helpers/git-remote-hg: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git/contrib/remotes2config.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git/contrib/diff-highlight/t/t9400-diff-highlight.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git/contrib/thunderbird-patch-inline/appp.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/share/git-core/templates/hooks/fsmonitor-watchman.sample: interpreter directive changed from "/usr/bin/perl" to "/nix/store/cxdmh98g0lvl1dyq304c1lq7f90dh01f-perl-5.24.3/bin/perl"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/libexec/git-core/git-subtree: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0/libexec/git-core/git-gui--askpass: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /tmp/nix-build-git-2.17.0.drv-0 in /nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0...
-/nix/store/7n5d82d7a85n6ndamny4ii0jh2dvp70h-git-2.17.0
-```
+### Steps to reproduce
+
+The manual pages say "-v 0 .. 5" , yet the ```nixos-rebuild --verbose 0``` itself rejects any provided number.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3205.12512f25e9e (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38355
