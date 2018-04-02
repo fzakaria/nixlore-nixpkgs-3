@@ -1,23 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers: private networking broken with linux 4.14 and systemd 238
-Date: Mon, 02 Apr 2018 18:04:46 +0000
-Message-ID: <38341.c377996176@nixpkgs.nixlore.dev>
-In-Reply-To: <38341@nixpkgs.nixlore.dev>
-References: <38341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icedtea8_web: 1.6.2 -> 1.7.1
+Date: Mon, 02 Apr 2018 18:06:46 +0000
+Message-ID: <38347.c377996685@nixpkgs.nixlore.dev>
+In-Reply-To: <38347@nixpkgs.nixlore.dev>
+References: <38347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341#issuecomment-377996176
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38347#issuecomment-377996685
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I observed is that we compile systemd (and glibc etc. ) with the latest linux-headers (currently 4.15), no matter what kernel version actually runs on the system.  This may not work according to [kernel doc](https://www.kernel.org/doc/Documentation/kbuild/headers_install.txt) : 
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38347&attempt_id=a350c184-7fa2-4c7d-9bbc-cd55e35c4e9d)
 
-> Kernel headers are backwards compatible, but not forwards compatible.  This
-means that a program built against a C library using older kernel headers
-should run on a newer kernel (although it may not have access to new
-features), _but a program built against newer kernel headers may not work on an
-older kernel_.
+The following builds were skipped because they don't evaluate on x86_64-darwin: icedtea8_web
 
-Don't know if that is relevant for this issue but will do a little experiment.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
