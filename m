@@ -1,31 +1,23 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webkitgtk-2.20: build broken on hydra
-Date: Mon, 02 Apr 2018 11:41:35 +0000
-Message-ID: <37878.c377912833@nixpkgs.nixlore.dev>
-In-Reply-To: <37878@nixpkgs.nixlore.dev>
-References: <37878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.2 -> 1.7.4
+Date: Mon, 02 Apr 2018 12:21:54 +0000
+Message-ID: <37836.c377918440@nixpkgs.nixlore.dev>
+In-Reply-To: <37836@nixpkgs.nixlore.dev>
+References: <37836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37878#issuecomment-377912833
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37836#issuecomment-377918440
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to add the stopgap fix suggested in https://bugs.webkit.org/show_bug.cgi?id=183788#c4? So something like this:
-```diff
-diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
-index 8b44f11ee93..81e9b9855da 100644
---- a/pkgs/development/libraries/webkitgtk/2.20.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.20.nix
-@@ -60,6 +60,12 @@ stdenv.mkDerivation rec {
-   "-DENABLE_GTKDOC=OFF"
-   ];
- 
-+  postConfigure = ''
-+    # A stopgap for a non-deterministic build failure when using only one core
-+    # Upstream bug: https://bugs.webkit.org/show_bug.cgi?id=183788#c4
-+    ninja JavaScriptCoreForwardingHeaders WTFForwardingHeaders
-+  '';
-+
-   NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
+Here is the tail of the log I get on Darwin:
+
+```
+ocamlfind ocamlopt -pp "cppo -D OCAML4  -D OCAML4_02  -D OCAML4_03  -D OCAML4_04  -D OCAML4_05  -D OCAML4_06  -D WITH_BYTES" -g -bin-annot -package bytes -c extBuffer.mli extBuffer.ml
+File "extBuffer.mli", line 1:
+Error: Wrong file naming: uchar.cmi contains the compiled interface for
+UChar when Uchar was expected
+make[1]: *** [Makefile:52: extBuffer.cmx] Error 2
+```
