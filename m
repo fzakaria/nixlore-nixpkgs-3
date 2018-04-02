@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winusb: 3.1.4 -> 3.1.5
-Date: Mon, 02 Apr 2018 13:07:01 +0000
-Message-ID: <38330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winusb: 3.1.4 -> 3.1.5
+Date: Mon, 02 Apr 2018 13:07:02 +0000
+Message-ID: <38330.patch.eddc187f10b1@nixpkgs.nixlore.dev>
+In-Reply-To: <38330@nixpkgs.nixlore.dev>
+References: <38330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38330/commits/eddc187f10b15a3cd179aa0f8b2864359e24d48a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,28 @@ These checks were done:
 - ran `/nix/store/8j0k3dnx7vc5wcmayficjdsk02ix55va-woeusb-3.1.5/bin/woeusb --help` and found version 3.1.5
 - found 3.1.5 with grep in /nix/store/8j0k3dnx7vc5wcmayficjdsk02ix55va-woeusb-3.1.5
 - directory tree listing: https://gist.github.com/a1e026683073657b8127fe93d50cdb18
-
-cc @bjornfor @gnidorah for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38330
-base-commit: 181e0675da948927f63a8bc45d1a8f4116f49d5d
+ pkgs/tools/misc/woeusb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
+index 436a252e678d..197eea17d886 100644
+--- a/pkgs/tools/misc/woeusb/default.nix
++++ b/pkgs/tools/misc/woeusb/default.nix
+@@ -3,14 +3,14 @@
+ , wxGTK30 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.1.4";
++  version = "3.1.5";
+   name = "woeusb-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "slacka";
+     repo = "WoeUSB";
+     rev = "v${version}";
+-    sha256 = "0hvxsm6k6s29wnr3i5b9drf6ml0i32is2l50l3cxvf1f499w4bpc";
++    sha256 = "0jbyrd49ikwkfpnka884y3p600bm3nfil2zinrgbac7vyhxxqjmw";
+   };
+ 
+   buildInputs = [ wxGTK30 autoreconfHook makeWrapper ];
