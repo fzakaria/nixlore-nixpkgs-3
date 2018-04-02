@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnused: 4.4 -> 4.5
-Date: Mon, 02 Apr 2018 14:15:26 +0000
-Message-ID: <38332.c377938409@nixpkgs.nixlore.dev>
+Date: Mon, 02 Apr 2018 14:17:32 +0000
+Message-ID: <38332.c377938871@nixpkgs.nixlore.dev>
 In-Reply-To: <38332@nixpkgs.nixlore.dev>
 References: <38332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38332#issuecomment-377938409
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38332#issuecomment-377938871
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38332&attempt_id=c9fca3b2-7224-4e8d-a9e4-66ecbca42861)
+changelog:
 
-Attempted: gnused
+http://lists.gnu.org/archive/html/info-gnu/2018-04/msg00000.html
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5
-shrinking /nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5/bin/sed
-gzipping man pages under /nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5/share/man/
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5/bin
-checking for references to /build in /nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5...
-shrinking RPATHs of ELF executables and libraries in /nix/store/prsslhmi1v0lq1zyb0xviwzpz7if9k54-gnused-4.5-info
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/prsslhmi1v0lq1zyb0xviwzpz7if9k54-gnused-4.5-info...
-/nix/store/d9fn5ivl26qqafvz7aff71ynqwqygd49-gnused-4.5
-```
+> * Noteworthy changes in release 4.5 (2018-03-31) [stable]
+> 
+> ** Bug fixes
+> 
+>   sed now fails when matching very long input lines (>2GB).
+>   Before, sed would silently ignore the regex without indicating an
+>   error. [Bug present at least since sed-3.02]
+> 
+>   sed no longer rejects comments and closing braces after y/// commands.
+>   [Bug existed at least since sed-3.02]
+> 
+>   sed -E --posix no longer ignores special meaning of '+','?','|' .
+>   [Bug introduced in the original implementation of --posix option in
+>   v4.1a-5-gba68fb4]
+> 
+>   sed -i now creates selinux context based on the context of the symlink
+>   instead of the symlink target. [Bug present since at least sed-4.2]
+>   sed -i --follow-symlinks remains unchanged.
+> 
+>   sed now treats the sequence '\x5c' (ASCII 92, backslash) as literal
+>   backslash character, not as an escape prefix character.
+>   [Bug present since sed-3.02.80]
+>   Old behavior:
+>      $ echo z | sed -E 's/(z)/\x5c1/' # identical to 's/(z)/\1/'
+>      z
+>   New behavior:
+>      $ echo z | sed -E 's/(z)/\x5c1/'
+>      \1
