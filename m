@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnulib is broken on darwin
-Date: Thu, 22 Mar 2018 02:16:20 +0000
-Message-ID: <15849.closed.1521684980@nixpkgs.nixlore.dev>
-In-Reply-To: <15849@nixpkgs.nixlore.dev>
-References: <15849@nixpkgs.nixlore.dev>
+Subject: Re: Guided installer
+Date: Mon, 02 Apr 2018 14:47:32 +0000
+Message-ID: <15573.c377945662@nixpkgs.nixlore.dev>
+In-Reply-To: <15573@nixpkgs.nixlore.dev>
+References: <15573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15849
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15573#issuecomment-377945662
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+See also https://github.com/NixOS/nixpkgs/issues/21662
