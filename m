@@ -1,27 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] react-native-debugger: init at 0.7.18
-Date: Mon, 02 Apr 2018 11:26:42 +0000
-Message-ID: <38327.rc178528295@nixpkgs.nixlore.dev>
-In-Reply-To: <38327.patch.767f4fec1e4e@nixpkgs.nixlore.dev>
-References: <38327@nixpkgs.nixlore.dev> <38327.patch.767f4fec1e4e@nixpkgs.nixlore.dev>
+Subject: Re: K3b doesn't find libcdparanoia nor flac encoder
+Date: Mon, 02 Apr 2018 11:31:50 +0000
+Message-ID: <38325.c377911557@nixpkgs.nixlore.dev>
+In-Reply-To: <38325@nixpkgs.nixlore.dev>
+References: <38325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38327#discussion_r178528295
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38325#issuecomment-377911557
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/react-native-debugger/default.nix b/pkgs/development/tools/react-native-debugger/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  buildCommand = ''
-> +    shopt -s extglob
-> +    mkdir -p $out
-> +    unzip $src -d $out
-> +
-> +    mkdir $out/{lib,bin,share}
-> +    mv $out/lib{node,ffmpeg}.so $out/lib
+I tried adding `flac` and `cdparanoia` on the PATH by adding them on this line:
+https://github.com/NixOS/nixpkgs/blob/0fadb81af44fe7f43581a276d2ca863bdb64dd67/pkgs/applications/kde/k3b.nix#L37
 
-Looks like the tarball bundles libnode.so and libffmpeg.so as binaries. Shoulnd't we use nixpkgs versions instead?
+Still, the same error.
