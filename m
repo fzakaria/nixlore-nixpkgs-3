@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnused: 4.4 -> 4.5
-Date: Mon, 02 Apr 2018 14:01:06 +0000
-Message-ID: <38332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnused: 4.4 -> 4.5
+Date: Mon, 02 Apr 2018 14:01:07 +0000
+Message-ID: <38332.patch.731d6486cb1b@nixpkgs.nixlore.dev>
+In-Reply-To: <38332@nixpkgs.nixlore.dev>
+References: <38332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38332/commits/731d6486cb1bc35683616ac5aab95019326ea9fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,25 @@ These checks were done:
 - ran `/nix/store/71dzrirkbkpna9l1mcbjjhdws2y1g1hj-gnused-4.5/bin/sed --help` and found version 4.5
 - found 4.5 with grep in /nix/store/71dzrirkbkpna9l1mcbjjhdws2y1g1hj-gnused-4.5
 - directory tree listing: https://gist.github.com/20a2031e4b27616ba71439622e5fe4d1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38332
-base-commit: 00ffbc4b8c97072a414ce47ad7c66d5d7d9cc3c5
+ pkgs/tools/text/gnused/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
+index 72d632533ffa..47193e61615d 100644
+--- a/pkgs/tools/text/gnused/default.nix
++++ b/pkgs/tools/text/gnused/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gnused-${version}";
+-  version = "4.4";
++  version = "4.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/sed/sed-${version}.tar.xz";
+-    sha256 = "0fv88bcnraixc8jvpacvxshi30p5x9m7yb8ns1hfv07hmb2ypmnb";
++    sha256 = "0h3b2jfj57wmz680vkbyavlsrkak556qhvs7m7fdlawwhg477bbs";
+   };
+ 
+   outputs = [ "out" "info" ];
