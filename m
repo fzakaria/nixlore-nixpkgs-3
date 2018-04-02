@@ -1,40 +1,34 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 2.6.9 -> 2.6.10
-Date: Mon, 02 Apr 2018 10:12:24 +0000
-Message-ID: <38322.patch.65b14735d279@nixpkgs.nixlore.dev>
-In-Reply-To: <38322@nixpkgs.nixlore.dev>
-References: <38322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Minio update
+Date: Mon, 02 Apr 2018 10:15:46 +0000
+Message-ID: <38323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38322/commits/65b14735d279602d42fb85a587881c7e787d8164
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/buildkite/agent/releases/tag/v2.6.10
----
- .../tools/continuous-integration/buildkite-agent/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-index 515e22788e50..7a5f2f44823b 100644
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, coreutils, git, openssh, bash, gnused, gnugrep }:
- let
--  version = "2.6.9";
-+  version = "2.6.10";
-   goPackagePath = "github.com/buildkite/agent";
- in
- buildGoPackage {
-@@ -12,7 +12,7 @@ buildGoPackage {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    sha256 = "0rlinj7dcr8vzl1pb15nfny8jkvvj50i8czf4ahv26avnfycm4pz";
-+    sha256 = "07065hhhb418w5qlqnyiap45r59paysysbwz1l7dmaw3j4q8m8rg";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+https://github.com/minio/mc/releases/tag/RELEASE.2018-03-25T01-22-22Z
+https://github.com/minio/minio/releases/tag/RELEASE.2018-03-30T00-38-44Z
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38323
+base-commit: 75e4d3f2f0dd258c296e77b827dfe934472e187f
