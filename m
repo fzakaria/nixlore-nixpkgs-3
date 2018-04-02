@@ -1,38 +1,36 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minio-client: 2018-02-09T23-07-36Z -> 2018-03-25T01-22-22Z
-Date: Mon, 02 Apr 2018 10:15:48 +0000
-Message-ID: <38323.patch.8b3bf022da87@nixpkgs.nixlore.dev>
-In-Reply-To: <38323@nixpkgs.nixlore.dev>
-References: <38323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: add uriPrefix option
+Date: Mon, 02 Apr 2018 10:16:59 +0000
+Message-ID: <38324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323/commits/8b3bf022da87f79500540a1f0f633e19a13f54c7
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38324
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/minio-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index 7538c08249c0..bfe7dfc2dc0d 100644
---- a/pkgs/tools/networking/minio-client/default.nix
-+++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -3,13 +3,13 @@
- buildGoPackage rec {
-   name = "minio-client-${version}";
- 
--  version = "2018-02-09T23-07-36Z";
-+  version = "2018-03-25T01-22-22Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "1mzjqcvl8740jkkrsyycwqminnd0vdl1m2mvq8hnywj8hs816bfd";
-+    sha256 = "1x71va37jaqsi99d0i0mccybrs9kjgmpfsm0dchmc58mmhyagh3k";
-   };
- 
-   goPackagePath = "github.com/minio/mc";
+Allows the ZNC web interface to be hosted behind a reverse proxy as a subdirectory.
+
+https://wiki.znc.in/Reverse_Proxy#As_subdirectory
+
+Could this also be cherry-picked to the `release-18.03` branch please?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested on my server.
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38324
+base-commit: 75e4d3f2f0dd258c296e77b827dfe934472e187f
