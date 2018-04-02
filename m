@@ -1,34 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clementine requires unfree libspotify to build
-Date: Mon, 02 Apr 2018 15:27:09 +0000
-Message-ID: <38315.c377955250@nixpkgs.nixlore.dev>
-In-Reply-To: <38315@nixpkgs.nixlore.dev>
-References: <38315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update ruby: 2.3.6 -> 2.3.7, 2.4.3 -> 2.4.4, 2.5.0 -> 2.5.1
+Date: Mon, 02 Apr 2018 15:29:17 +0000
+Message-ID: <38336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38315#issuecomment-377955250
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38336
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you're right. I can have a look at the internals of `Clementine`, but it
-should be possible to use some sort of feature flag to optionally enable
-using libspotify %)
+###### Motivation for this change
+- https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-3-7-released/
+- https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-4-4-released/
+- https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-5-1-released/
 
-On Mon, Apr 2, 2018 at 1:14 PM, Jaakko Luttinen <notifications@github.com>
-wrote:
+###### Things done
 
-> @Ma27 <https://github.com/Ma27> Yes, I understood that. I meant to say
-> that perhaps Clementine shouldn't require such unfree packages by default.
-> And as far as I understand, the packaging of Clementine tries to achieve
-> that but there's something wrong because it doesn't work.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/38315#issuecomment-377909259>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AFvwBFSLGOLiiuqDCgCG6lmBitBmlb0dks5tkggrgaJpZM4TDJph>
-> .
->
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38336
+base-commit: 636db4fc58f69f34141af350d3395bb0632fdb4e
