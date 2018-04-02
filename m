@@ -1,34 +1,38 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Minio update
-Date: Mon, 02 Apr 2018 10:15:46 +0000
-Message-ID: <38323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minio: 2018-03-19T19-22-06Z -> 2018-03-30T00-38-44Z
+Date: Mon, 02 Apr 2018 10:15:47 +0000
+Message-ID: <38323.patch.8d87272adabf@nixpkgs.nixlore.dev>
+In-Reply-To: <38323@nixpkgs.nixlore.dev>
+References: <38323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38323/commits/8d87272adabf6b77d616e6befdbcd9392c5a94ce
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/minio/mc/releases/tag/RELEASE.2018-03-25T01-22-22Z
-https://github.com/minio/minio/releases/tag/RELEASE.2018-03-30T00-38-44Z
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/minio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38323
-base-commit: 75e4d3f2f0dd258c296e77b827dfe934472e187f
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 90a959872673..786a188bbfd8 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+   name = "minio-${version}";
+ 
+-  version = "2018-03-19T19-22-06Z";
++  version = "2018-03-30T00-38-44Z";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "0cqvam7i8caqlb0jdn89s1k18gfy4yndsszj7d81qg2sns0p5zgm";
++    sha256 = "17vam9ifi632yfxakanxi2660wqgqrhrhhzywrgh2jmzljippf80";
+   };
+ 
+   goPackagePath = "github.com/minio/minio";
