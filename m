@@ -1,32 +1,47 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <jensbin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshift: Fix binary paths for oc cluster up to work
-Date: Mon, 02 Apr 2018 09:27:50 +0000
-Message-ID: <38321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix openshift oc cluster up mount
+Date: Mon, 02 Apr 2018 09:27:51 +0000
+Message-ID: <38321.patch.fd09c3dcae03@nixpkgs.nixlore.dev>
+In-Reply-To: <38321@nixpkgs.nixlore.dev>
+References: <38321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38321/commits/fd09c3dcae0365871b9bc995a5241431a210e506
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When upgrading to newer release (#37882) I messed up the "oc cluster up" by removing the patch section. Bringing back this functionality.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/openshift/default.nix       | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38321
-base-commit: b838881f11d80334d46fe48af048597a4b7d5c99
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 3f7e0650e0d5..07c9e9ba6784 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, removeReferencesTo, which, go_1_9, go-bindata, makeWrapper, rsync
++{ stdenv, lib, fetchFromGitHub, fetchpatch, removeReferencesTo, which, go_1_9, go-bindata, makeWrapper, rsync, utillinux
+ , iptables, coreutils, kerberos, clang
+ , components ? [
+   "cmd/oc"
+@@ -37,6 +37,18 @@ in stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     patchShebangs ./hack
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt findmnt' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/findmnt'
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mount' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
+   '';
+ 
+   buildPhase = ''
