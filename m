@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] http-parser: 2.8.0 -> 2.8.1
-Date: Mon, 02 Apr 2018 18:12:20 +0000
-Message-ID: <38348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] http-parser: 2.8.0 -> 2.8.1
+Date: Mon, 02 Apr 2018 18:12:21 +0000
+Message-ID: <38348.patch.162224942f6f@nixpkgs.nixlore.dev>
+In-Reply-To: <38348@nixpkgs.nixlore.dev>
+References: <38348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38348/commits/162224942f6f8165d5fce36c1695cc7015e58178
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/e3b01495c51d0693ee8c9d07b2b46ac5
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38348
-base-commit: 00ffbc4b8c97072a414ce47ad7c66d5d7d9cc3c5
+ pkgs/development/libraries/http-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
+index b17fc48c7e9a..5d4eae4e0639 100644
+--- a/pkgs/development/libraries/http-parser/default.nix
++++ b/pkgs/development/libraries/http-parser/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, python2Packages, utillinux, fixDarwinDylibNames }:
+ 
+ let
+-  version = "2.8.0";
++  version = "2.8.1";
+ in stdenv.mkDerivation {
+   name = "http-parser-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/joyent/http-parser/archive/v${version}.tar.gz";
+-    sha256 = "17a7k3nxv2p1sp2x5d89wr51vk770753vz6qnlp2gz7nkgwwcxvj";
++    sha256 = "15ids8k2f0xhnnxh4m85w2f78pg5ndiwrpl24kyssznnp1l5yqai";
+   };
+ 
+   patches = [ ./build-shared.patch ];
