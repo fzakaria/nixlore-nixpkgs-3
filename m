@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icedtea8_web: 1.6.2 -> 1.7.1
-Date: Mon, 02 Apr 2018 17:52:49 +0000
-Message-ID: <38347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icedtea8_web: 1.6.2 -> 1.7.1
+Date: Mon, 02 Apr 2018 17:52:50 +0000
+Message-ID: <38347.patch.ede066dfcc02@nixpkgs.nixlore.dev>
+In-Reply-To: <38347@nixpkgs.nixlore.dev>
+References: <38347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38347/commits/ede066dfcc024342cfca566512852e54c655320e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,9 +29,25 @@ These checks were done:
 - ran `/nix/store/v9maiya65b10q73b3fb5zf02gqyn11jg-icedtea-web-1.7.1/bin/policyeditor help` got 0 exit code
 - found 1.7.1 with grep in /nix/store/v9maiya65b10q73b3fb5zf02gqyn11jg-icedtea-web-1.7.1
 - directory tree listing: https://gist.github.com/0e5014eea224d7b6d3648167d610e4f0
-
-cc @wizeman for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38347
-base-commit: 2f0e2376ac45f8ee7724c35df5c72b11f9e03418
+ pkgs/development/compilers/icedtea-web/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/icedtea-web/default.nix b/pkgs/development/compilers/icedtea-web/default.nix
+index fb03d98dbdc0..9390cbde6377 100644
+--- a/pkgs/development/compilers/icedtea-web/default.nix
++++ b/pkgs/development/compilers/icedtea-web/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "icedtea-web-${version}";
+ 
+-  version = "1.6.2";
++  version = "1.7.1";
+ 
+   src = fetchurl {
+     url = "http://icedtea.wildebeest.org/download/source/${name}.tar.gz";
+-    sha256 = "004kwrngyxxlrlzby4vzxjr0xcyngcdc9dfgnvi61ffnjr006ryf";
++    sha256 = "1b9z0i9b1dsc2qpfdzbn2fi4vi3idrhm7ig45g1ny40ymvxcwwn9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig bc perl ];
