@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: 3.8 -> 3.8.1
-Date: Mon, 02 Apr 2018 19:25:49 +0000
-Message-ID: <38350.c378018061@nixpkgs.nixlore.dev>
-In-Reply-To: <38350@nixpkgs.nixlore.dev>
-References: <38350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add user channels to the default nix path
+Date: Mon, 02 Apr 2018 19:26:30 +0000
+Message-ID: <38351.c378018260@nixpkgs.nixlore.dev>
+In-Reply-To: <38351@nixpkgs.nixlore.dev>
+References: <38351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38350#issuecomment-378018061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38351#issuecomment-378018260
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38350&attempt_id=4c898197-3d85-49c6-9420-4b74c5a81818)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38351&attempt_id=910cdc4c-7d78-4147-b488-51a4b458d662)
 
-Attempted: criu
+Attempted: tests.openssh
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/bin/compel
-shrinking /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/sbin/criu
-gzipping man pages under /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/lib  /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/libexec  /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/bin  /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/sbin
-patching script interpreter paths in /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1
-/nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/libexec/criu/scripts/systemd-autofs-restart.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1...
-/nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1
-moving /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/sbin/* to /nix/store/yqfshz1c0qp2h8vdcswiaknxb6ibxfsl-criu-3.8.1/bin
+cannot build derivation ‘/nix/store/3970kh8h84fcwjmcw0kvw69xj5dx6wfz-run-nixos-vm.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/v03dl9939xcg6sqfin8fb4kb2bsvsyk7-nixos-vm.drv’: 1 dependencies couldn't be built
+building path(s) ‘/nix/store/18466xh1i341grvlisxif2959al1cw5i-closure-info’
+/nix/store/aj9rz4k3xvg8q9fzqfnb0q123707zp0n-builder: line 1: .attrs.sh: No such file or directory
+builder for ‘/nix/store/xcyxdcsjb6f54bypiv2i8231bms1c9d0-closure-info.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/mvzidnd909ksxyr5z9jwa85m1ppmacpf-run-nixos-vm.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/qaaaivv8z1y7cn6cfrsi84p89dv900rm-nixos-vm.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/zsdf1xs9933pjj6pwy2bkx0md518dyzp-nixos-test-driver-openssh.drv’: 3 dependencies couldn't be built
+cannot build derivation ‘/nix/store/c5shh79ayzw035ycimm658c50nsciwcm-vm-test-run-openssh.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/c5shh79ayzw035ycimm658c50nsciwcm-vm-test-run-openssh.drv’ failed
 ```
