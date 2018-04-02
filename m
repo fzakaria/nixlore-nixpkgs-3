@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell cannot find installed dictionaries when using nix-shell
-Date: Mon, 02 Apr 2018 13:11:18 +0000
-Message-ID: <34308.c377926071@nixpkgs.nixlore.dev>
-In-Reply-To: <34308@nixpkgs.nixlore.dev>
-References: <34308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: 1.3.52 -> 4.1.9 and refactor
+Date: Mon, 02 Apr 2018 16:31:10 +0000
+Message-ID: <34194.c377970927@nixpkgs.nixlore.dev>
+In-Reply-To: <34194@nixpkgs.nixlore.dev>
+References: <34194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-377926071
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34194#issuecomment-377970927
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegle Did you find a solution to getting aspell working with weechat?
+@azdle Try something like `xrandr --listproviders` and `xrandr --setprovideroutputsource 0 1`
