@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 5.0.0 -> 5.0.2
-Date: Tue, 03 Apr 2018 13:58:02 +0000
-Message-ID: <38358.c378259443@nixpkgs.nixlore.dev>
-In-Reply-To: <38358@nixpkgs.nixlore.dev>
-References: <38358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix gnome-shell-extensions-3.28.0
+Date: Tue, 03 Apr 2018 13:58:11 +0000
+Message-ID: <38390.rc178833040@nixpkgs.nixlore.dev>
+In-Reply-To: <38390.patch.43ce9b93f536@nixpkgs.nixlore.dev>
+References: <38390@nixpkgs.nixlore.dev> <38390.patch.43ce9b93f536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38358#issuecomment-378259443
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390#discussion_r178833040
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38358&attempt_id=ec35f508-52fa-405a-9770-0a64a9cd7d4a)
+> diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+> @@ -16,13 +17,42 @@ stdenv.mkDerivation rec {
+> [...]
+> +    for f in $extensiondir/*; do
+> +      name=`basename ''${f%%@*}`
+> +      uuid=$name@gnome-shell-extensions.gcampax.github.com
+> +      schema=$schemadir/org.gnome.shell.extensions.$name.gschema.xml
+> +
+> +      if [ -f $schema ]; then
+> +        mkdir $f/schemas
+> +        cp $schema $f/schemas;
 
-Attempted: dbeaver
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2
-shrinking /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2/dbeaver/plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.551.v20171108-1834/eclipse_1630.so
-shrinking /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2/dbeaver/dbeaver
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2/bin
-patching script interpreter paths in /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2
-checking for references to /build in /nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2...
-/nix/store/v46wlk4nm96pzvmmmin0mpd2h4ajq50r-dbeaver-ce-5.0.2
-```
+Symlink should be enough.
