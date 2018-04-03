@@ -1,53 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clementine requires unfree libspotify to build
-Date: Tue, 03 Apr 2018 09:48:40 +0000
-Message-ID: <38315.c378193376@nixpkgs.nixlore.dev>
-In-Reply-To: <38315@nixpkgs.nixlore.dev>
-References: <38315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: fix non-deterministic build failure
+Date: Tue, 03 Apr 2018 09:55:04 +0000
+Message-ID: <38375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38315#issuecomment-378193376
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38375
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried to fix this issue with the following patch:
+###### Motivation for this change
 
-``` diff
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 92a33035c82..fdc1c042217 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, fetchurl, fetchpatch, boost, cmake, chromaprint, gettext, gst_all_1, liblastfm
- , qt4, taglib, fftw, glew, qjson, sqlite, libgpod, libplist, usbmuxd, libmtp
- , libpulseaudio, gvfs, libcdio, libechonest, libspotify, pcre, projectm, protobuf
--, qca2, pkgconfig, sparsehash, config, makeWrapper, runCommand, gst_plugins }:
-+, qca2, pkgconfig, sparsehash, config, makeWrapper, runCommand, gst_plugins
-+}:
- 
- let
-   withSpotify = config.clementine.spotify or false;
-@@ -95,7 +96,7 @@ let
-       ./clementine-spotify-blob.patch
-     ];
- 
--    buildInputs = buildInputs ++ [ libspotify ];
-+    buildInputs = buildInputs ++ stdenv.lib.optional (config.allowUnfree or false) libspotify;
-     # Only build and install the Spotify blob
-     preBuild = ''
-       cd ext/clementine-spotifyblob
-```
+The build sometimes fails, due to some necessary header files being generated too late. Building with `--cores 1` seems to always trigger the issue. See upstream bug: https://bugs.webkit.org/show_bug.cgi?id=183788
 
-However this breaks the build with the following message:
-```
-Either crypto++ must be available or the non-GPL Spotify code must be available
-```
+This is a stopgap which simply generates the header files before compilation starts (at `postConfigure`) and should be removed when the problem is fixed upstream. It might not be ideal, but seems far better than having `webkitgtk` hold up `nixos-unstable`, and in the best case causing manual labor restarting hydra jobs.
 
-I'm not sure about `librespot` as alternative as it seems to be unmaintained as well (https://github.com/plietar/librespot#unmaintained). Furthermore I'm not sure if it might cause legal issues for us if we distribute packages including such libraries (https://github.com/plietar/librespot#disclaimer)
+fixes  #37878
 
-I can have a deeper look at it tonight, but I could image two solutions:
+###### Things done
 
-- patch the source of the affected build accordingly to make sure no `libspotify`is needed anymore or make it truly optional
-- explicitly mark `clementine` as `unfree` and use `clementineFree` as new default
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38375
+base-commit: 39424cfe0d93f3d7e675a4a68be7a90e425fa3a0
