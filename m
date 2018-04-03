@@ -1,29 +1,15 @@
-From: "johnchildren" <johnchildren@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Oni (react based IDE)
-Date: Tue, 03 Apr 2018 13:05:16 +0000
-Message-ID: <38231.c378242711@nixpkgs.nixlore.dev>
-In-Reply-To: <38231@nixpkgs.nixlore.dev>
-References: <38231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake42HEAD: remove attribute to fix eval
+Date: Tue, 03 Apr 2018 13:06:00 +0000
+Message-ID: <38389.merged.1522760760@nixpkgs.nixlore.dev>
+In-Reply-To: <38389@nixpkgs.nixlore.dev>
+References: <38389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-378242711
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38389
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempted to reproduce with this `package.json`: but seems to work
-
-```json
-{
-  "name": "yarn2nix-shelljs",
-  "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
-  "dependencies": {
-    "shelljs": "0.7.7"
-  }
-}
-```
-
-Unsure what to try next.
+Merged into staging as 08b299abeae8b787b90fb5c367020f08a6c6d095.
