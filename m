@@ -1,37 +1,34 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use URL with query parameters in NIX_PATH
-Date: Tue, 03 Apr 2018 13:02:39 +0000
-Message-ID: <38388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnumake42HEAD: remove attribute to fix eval
+Date: Tue, 03 Apr 2018 13:02:55 +0000
+Message-ID: <38389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38388
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38389
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This probably was intended to be removed as part of
+519f0b8db2f91e73964375ee81fc411153bf3aa3 .
 
-It seems like whatever come after the last `/` in URLs is used for the filename when downloading nixpkgs urls.
-When the url contains multiple query parameters, this does not work.
+EDIT: It *was* removed in that commit! Well it's there now, perhaps due to a merge? Dunno.  Should be removed :).
 
-### Steps to reproduce
-```
-nix-shell -p bash -I nixpkgs="https://github.com/NixOS/nixpkgs-channels/archive/8a3eea054838b55aca962c3fbde9c83c102b8bf2.tar.gz?bar=foo&foo=bar"
-```
-fails with
-```
-error: invalid character '&' in name '8a3eea054838b55aca962c3fbde9c83c102b8bf2.tar.gz?bar=foo&foo=bar'
-```
+Noticed borg eval failure in PR's, investigated.
 
-## Technical details
-
-Either a deterministically valid filename or the `Content-Disposition` header provided by the server should be used. Eg.:
-```
-Content-Disposition: attachment; filename=nixpkgs-channels-8a3eea054838b55aca962c3fbde9c83c102b8bf2.tar.gz
-```
-
-This is a real issue for us, as we use bitbucket which requires query parameters in download urls.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38388
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38389
+base-commit: 8515a1a50edd90841fa345be18cc20dd4604730a
