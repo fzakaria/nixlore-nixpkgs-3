@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: No more darwin conditionals
-Date: Tue, 03 Apr 2018 17:37:50 +0000
-Message-ID: <38399.c378334317@nixpkgs.nixlore.dev>
-In-Reply-To: <38399@nixpkgs.nixlore.dev>
-References: <38399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Sublime dev
+Date: Tue, 03 Apr 2018 17:45:37 +0000
+Message-ID: <38383.r109049998@nixpkgs.nixlore.dev>
+In-Reply-To: <38383@nixpkgs.nixlore.dev>
+References: <38383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38399#issuecomment-378334317
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38383#pullrequestreview-109049998
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy urgg... my guess is the lack of a `binutils-unwrapped` preservation override in the Darwin bootstrapping before this caused the mass rebuild. Rebased.
+Approved.
+
+looks good overall, no objections for a merge
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
