@@ -1,27 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-system-tarball: allow alternate compression methods
-Date: Tue, 03 Apr 2018 12:57:58 +0000
-Message-ID: <37288.rc178813943@nixpkgs.nixlore.dev>
-In-Reply-To: <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
-References: <37288@nixpkgs.nixlore.dev> <37288.patch.3c9e579d1ebd@nixpkgs.nixlore.dev>
+Subject: Re: glibc: Strip bonus libraries
+Date: Tue, 03 Apr 2018 18:02:10 +0000
+Message-ID: <37056.c378342091@nixpkgs.nixlore.dev>
+In-Reply-To: <37056@nixpkgs.nixlore.dev>
+References: <37056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37288#discussion_r178813943
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37056#issuecomment-378342091
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-system-tarball.nix b/nixos/lib/make-system-tarball.nix
-> @@ -21,14 +21,23 @@
-> [...]
-> +  # Command used for compression
-> +, compressionCommand ? "pixz"
-> +  # Extension for the compressed tarball
-> +, compressionExtension ? ".xz"
-> +  # extra inputs, like the compressor to use
-> +, extraInputs ? [ pixz ]
-> +  # flags passed to the compressor
-> +, compressorFlags ? ""
+Here's recent Nixpkgs-musl:
 
-Maybe drop compressorFlags and just pass `yourcmd -abc` as the command, instead of as a separate parameter. This simplifies the calling code and we don't do anything special at all with the arguments anyway. Beyond this, which is a minor nit, this LGTM.
+```console
+$ nix run -f channel:nixos-unstable --arg localSystem '{config="x86_64-unknown-linux-musl";}' stdenv.cc -c cc test.c -o test
+/tmp/ccbfeaJi.o: In function `main':
+test.c:(.text.startup+0x3b): undefined reference to `si_search_module_set_flags'
+test.c:(.text.startup+0x40): undefined reference to `has_colors'
+test.c:(.text.startup+0x45): undefined reference to `res_close'
+collect2: error: ld returned 1 exit status
+$ nix run -f channel:nixos-unstable --arg localSystem '{config="x86_64-unknown-linux-musl";}' stdenv.cc -c cc test.c -o test -lm -liconv -lintl -lpthread -linfo -lcurses -lresolv -lrt -lcrypt -lxnet -ldl -lutil
+/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -liconv
+/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -lintl
+/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -linfo
+/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -lcurses
+collect2: error: ld returned 1 exit status
+```
+
+LMK if there's anything more I can do to help!
