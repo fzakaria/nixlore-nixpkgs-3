@@ -1,31 +1,113 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: disable parallel building
-Date: Tue, 03 Apr 2018 11:31:02 +0000
-Message-ID: <38381.c378218264@nixpkgs.nixlore.dev>
-In-Reply-To: <38381@nixpkgs.nixlore.dev>
-References: <38381@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell-extensions-3.28 are broken on unstable
+Date: Tue, 03 Apr 2018 11:40:49 +0000
+Message-ID: <38377.c378220574@nixpkgs.nixlore.dev>
+In-Reply-To: <38377@nixpkgs.nixlore.dev>
+References: <38377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38381#issuecomment-378218264
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38377#issuecomment-378220574
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38381&attempt_id=f5819757-91fe-4085-b4ce-5352df5d0aac)
+The `user-theme` extension works for me when I manually change the directory structure to:
 
-Attempted: mailutils
+```
+result
+└── share
+   └── gnome-shell
+      └── extensions
+         ├── alternate-tab@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── prefs.js
+         │  └── stylesheet.css
+         ├── apps-menu@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  └── stylesheet.css
+         ├── auto-move-windows@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── prefs.js
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.auto-move-windows.gschema.xml
+         │  └── stylesheet.css
+         ├── drive-menu@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  └── stylesheet.css
+         ├── example@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── prefs.js
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.example.gschema.xml
+         │  └── stylesheet.css
+         ├── launch-new-instance@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  └── stylesheet.css
+         ├── native-window-placement@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.native-window-placement.gschema.xml
+         │  └── stylesheet.css
+         ├── places-menu@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── placeDisplay.js
+         │  └── stylesheet.css
+         ├── screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.screenshot-window-sizer.gschema.xml
+         │  └── stylesheet.css
+         ├── user-theme@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.user-theme.gschema.xml
+         │  └── stylesheet.css
+         ├── window-list@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  ├── prefs.js
+         │  ├── schemas
+         │  │  ├── gschemas.compiled
+         │  │  └── org.gnome.shell.extensions.window-list.gschema.xml
+         │  └── stylesheet.css
+         ├── windowsNavigator@gnome-shell-extensions.gcampax.github.com
+         │  ├── convenience.js
+         │  ├── extension.js
+         │  ├── metadata.json
+         │  └── stylesheet.css
+         └── workspace-indicator@gnome-shell-extensions.gcampax.github.com
+            ├── convenience.js
+            ├── extension.js
+            ├── metadata.json
+            ├── prefs.js
+            └── stylesheet.css
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/sbin/maidag
-shrinking /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/sbin/comsatd
-gzipping man pages under /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/lib  /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/bin  /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/sbin
-patching script interpreter paths in /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2
-/nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/bin/mailutils-config: interpreter directive changed from " /bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-/nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/bin/guimb: interpreter directive changed from " /bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2...
-moving /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/sbin/* to /nix/store/c5c6wvynzbhrsq4qb7vsrfm9vjkg514y-mailutils-3.2/bin
-```
+As for the `apps-menu`, I removed `gnome-menus` from `gnome-shell` dependencies so that might explain this failure. The extension should probably be fixed like #36410.
