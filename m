@@ -1,17 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging up libpostal
-Date: Tue, 03 Apr 2018 07:06:13 +0000
-Message-ID: <38024.c378149776@nixpkgs.nixlore.dev>
-In-Reply-To: <38024@nixpkgs.nixlore.dev>
-References: <38024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.wordfreq and dependencies
+Date: Tue, 03 Apr 2018 08:13:44 +0000
+Message-ID: <37784.rc178744329@nixpkgs.nixlore.dev>
+In-Reply-To: <37784.patch.d59fafd896b8@nixpkgs.nixlore.dev>
+References: <37784@nixpkgs.nixlore.dev> <37784.patch.d59fafd896b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-378149776
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784#discussion_r178744329
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that data files generated are meant to be able to be updated: https://github.com/openvenues/libpostal#data-files
+> diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ marisa-trie ];
+> +
+> +  disabled = pythonOlder "3.3";
+> +
+> +  meta = with lib; {
+> +    description = "langcodes is a toolkit for working with and comparing the standardized codes for languages, such as ‘en’ for English, ‘es’ for Spanish, and ‘zh-Hant’ for Traditional Chinese.";
 
-Does that mean the build expression needs to put these files in a temporary location? How would one do this? Do we always expect that there's a mutable home directory with relevant data files? Or do we just fix them just like the built source code?
+https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
