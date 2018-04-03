@@ -1,22 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: No more darwin conditionals
-Date: Tue, 03 Apr 2018 17:18:37 +0000
-Message-ID: <38399.c378328297@nixpkgs.nixlore.dev>
-In-Reply-To: <38399@nixpkgs.nixlore.dev>
-References: <38399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raspberrypifw: 1.20171029 -> 1.20180328
+Date: Tue, 03 Apr 2018 17:22:47 +0000
+Message-ID: <38400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38399#issuecomment-378328297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38400
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38399&attempt_id=74e07a5a-981e-41bd-bf29-93631843aaec)
+###### Motivation for this change
 
-Attempted: binutils
+With this firmware, the camera is working :)
 
-Partial log (click to expand)
-```
-/nix/store/aa96xvaz1x0glq9ih45b9jdcaqsh0yka-binutils-wrapper-2.28.1
-```
+@bachp fyi.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38400
+base-commit: 97e891aee0df5b7edc705a40340be37f2d35bf9f
