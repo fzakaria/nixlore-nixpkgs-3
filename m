@@ -1,15 +1,19 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHCJS 7.10
-Date: Tue, 03 Apr 2018 20:19:00 +0000
-Message-ID: <38314.c378383273@nixpkgs.nixlore.dev>
-In-Reply-To: <38314@nixpkgs.nixlore.dev>
-References: <38314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Tue, 03 Apr 2018 20:22:56 +0000
+Message-ID: <38149.c378384711@nixpkgs.nixlore.dev>
+In-Reply-To: <38149@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38314#issuecomment-378383273
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#issuecomment-378384711
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco beat me to it. Good enough for now. Thanks!
+When trying to play a video in corebird:
+
+> Could not create gtksink. Need gst-plugins-bad >= 1.6
+
+Could you check the _Plugin and library moves_ section in the [1.14 release notes](https://gstreamer.freedesktop.org/releases/1.14/)?
