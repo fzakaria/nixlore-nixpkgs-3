@@ -1,40 +1,30 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mesa: 17.3.6 -> 17.3.7
-Date: Tue, 03 Apr 2018 12:37:38 +0000
-Message-ID: <38385.patch.231cdaf159bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mesa: use llvm6
+Date: Tue, 03 Apr 2018 12:37:39 +0000
+Message-ID: <38385.patch.1d16384bb68e@nixpkgs.nixlore.dev>
 In-Reply-To: <38385@nixpkgs.nixlore.dev>
 References: <38385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38385/commits/231cdaf159bb2e1c19cd36c68850f81b918abf56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38385/commits/1d16384bb68e471e51ad2204b9628ce66e943802
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 984c11d55b9b..c325bb9e1d5e 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -67,7 +67,7 @@ let
- in
- 
- let
--  version = "17.3.6";
-+  version = "17.3.7";
-   branch  = head (splitString "." version);
- in
- 
-@@ -81,7 +81,7 @@ let self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "e5915680d44ac9d05defdec529db7459ac9edd441c9845266eff2e2d3e57fbf8";
-+    sha256 = "07mcfyksspr4xp7fhhdgjhxm0182jhyav11shpzahrdsix591585";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4c68fc15c7e..da3f5d9076ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10520,6 +10520,7 @@ with pkgs;
+     # makes it slower, but during runtime we link against just mesa_drivers
+     # through /run/opengl-driver*, which is overriden according to config.grsecurity
+     # grsecEnabled = true; # no more support in nixpkgs ATM
++    llvmPackages = llvmPackages_6;
    };
  
-   prePatch = "patchShebangs .";
+   mesa_glu =  callPackage ../development/libraries/mesa-glu { };
