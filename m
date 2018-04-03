@@ -1,22 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] weechat: allow specifying dicts for spellchecking
-Date: Tue, 03 Apr 2018 15:32:02 +0000
-Message-ID: <38393.rc178866536@nixpkgs.nixlore.dev>
-In-Reply-To: <38393.rc178829105@nixpkgs.nixlore.dev>
-References: <38393@nixpkgs.nixlore.dev> <38393.rc178829105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdd: init at 1.1
+Date: Tue, 03 Apr 2018 15:33:57 +0000
+Message-ID: <38395.c378293256@nixpkgs.nixlore.dev>
+In-Reply-To: <38395@nixpkgs.nixlore.dev>
+References: <38395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38393#discussion_r178866536
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38395#issuecomment-378293256
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-> @@ -26,6 +34,16 @@ let
->    ];
->    enabledPlugins = builtins.filter (p: p.enabled) plugins;
->  
-> +  aspellDictEnv = buildEnv{
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38395&attempt_id=b63a6dbf-85c5-496f-af13-b1a0101836cc)
 
-Enchant [will pick up](https://github.com/AbiWord/enchant/blob/8ea3877062d7779a685fd326793d84dc6f8122cd/providers/enchant_hunspell.cpp#L188) hunspell dictionaries from `XDG_DATA_DIRS`. Why not just install them globally with an enchant module, instead of overriding each package separately?
+Attempted: pdd
+
+Partial log (click to expand)
+```
+rm -f pdd.1.gz
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1
+gzipping man pages under /nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1/bin
+patching script interpreter paths in /nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1
+/nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1/bin/pdd: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/bin/python3"
+checking for references to /tmp/nix-build-pdd-1.1.drv-0 in /nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1...
+wrapping `/nix/store/la2850aibmbqnxrpk4k6b4g42jhq7xkp-pdd-1.1/bin/pdd'...
+```
