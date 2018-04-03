@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.vxi11: init at 0.9
-Date: Tue, 03 Apr 2018 14:39:18 +0000
-Message-ID: <38058.merged.1522766358@nixpkgs.nixlore.dev>
-In-Reply-To: <38058@nixpkgs.nixlore.dev>
-References: <38058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 2.6.9 -> 2.6.10
+Date: Tue, 03 Apr 2018 14:39:48 +0000
+Message-ID: <38322.c378273839@nixpkgs.nixlore.dev>
+In-Reply-To: <38322@nixpkgs.nixlore.dev>
+References: <38322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38058
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38322#issuecomment-378273839
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef3c42b9c4fcdfa8fe6631b81d415638cb7d0951.
+@GrahamcOfBorg build buildkite-agent
