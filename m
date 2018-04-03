@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] tdesktop: use wrapGAppsHook
-Date: Tue, 03 Apr 2018 00:01:01 +0000
-Message-ID: <38359.c378085366@nixpkgs.nixlore.dev>
-In-Reply-To: <38359@nixpkgs.nixlore.dev>
-References: <38359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mesa: 17.3.6 -> 17.3.7 -> 18.0.0, llvm6, libdrm bump
+Date: Tue, 03 Apr 2018 00:02:18 +0000
+Message-ID: <38360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38359#issuecomment-378085366
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38360
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38359&attempt_id=cfe7f2b4-4c36-4f2e-bff1-ffde4efe5e39)
+Bump libdrm while at it, required by newer mesa.
 
-Attempted: tdesktop
+Picking up version bumps while working on GL-bits
+of NixOS-musl work, but no particularly pressing
+reason to update and needs more testing.
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6/bin/telegram-desktop
-shrinking RPATHs of ELF executables and libraries in /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6
-shrinking /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6/bin/.telegram-desktop-wrapped
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6/bin
-patching script interpreter paths in /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6
-checking for references to /build in /nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/hbhnd8y0czmnzznnmzmvjbbn0yc4ywlj-telegram-desktop-1.2.6
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38360
+base-commit: 747ebe3f660ea4a6e7bd03831f4e95a66d59b526
