@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joseph-long" <joseph-long@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: No more darwin conditionals
-Date: Tue, 03 Apr 2018 18:06:25 +0000
-Message-ID: <38399.c378343358@nixpkgs.nixlore.dev>
-In-Reply-To: <38399@nixpkgs.nixlore.dev>
-References: <38399@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot customization for DSDT patch
+Date: Tue, 03 Apr 2018 18:16:00 +0000
+Message-ID: <38352.c378346368@nixpkgs.nixlore.dev>
+In-Reply-To: <38352@nixpkgs.nixlore.dev>
+References: <38352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38399#issuecomment-378343358
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38352#issuecomment-378346368
+X-GitHub-Login: joseph-long
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38399&attempt_id=0fee5f58-132a-41d3-952e-892367962fd2)
-
-Attempted: binutils
-
-Partial log (click to expand)
-```
-/nix/store/j8wyhwi347990b3rcd5mf0iqr1ng6jd1-binutils-wrapper-2.30
-```
+Cheers, I'll try the first option you listed. As you may have seen in my other issue, GRUB2 is not working for me for some reason... https://github.com/NixOS/nixpkgs/issues/38364
