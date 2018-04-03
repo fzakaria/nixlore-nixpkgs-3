@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orbekk" <orbekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (create-cycle-app): init at 4.0.0
-Date: Tue, 03 Apr 2018 00:24:23 +0000
-Message-ID: <38077.c378089207@nixpkgs.nixlore.dev>
-In-Reply-To: <38077@nixpkgs.nixlore.dev>
-References: <38077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: nixos/nginx certificate location
+Date: Tue, 03 Apr 2018 00:45:51 +0000
+Message-ID: <38362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38077#issuecomment-378089207
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38362
+X-GitHub-Login: orbekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38077&attempt_id=622c1178-c61d-495f-b708-1ca23d7385f5)
+Fix issue when using a cert location other than the default.
 
-Attempted: nodePackages_8_x.create-cycle-app
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-is-fullwidth-code-point@2.0.0 /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0/lib/node_modules/create-cycle-app/node_modules/is-fullwidth-code-point
-strip-ansi@4.0.0 /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0/lib/node_modules/create-cycle-app/node_modules/inquirer/node_modules/strip-ansi
-ansi-regex@3.0.0 /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0/lib/node_modules/create-cycle-app/node_modules/inquirer/node_modules/ansi-regex
-minimist@1.2.0 /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0/lib/node_modules/create-cycle-app/node_modules/minimist
-removed 3 packages in 2.524s
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0
-patching script interpreter paths in /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0
-checking for references to /build in /nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0...
-/nix/store/9kxi6dz12yqylllj3mzqm3f7p8v7fx6i-node-create-cycle-app-4.0.0
-```
+https://github.com/NixOS/nixpkgs/issues/36901
+
+###### Things done
+
+Tested by running nginx with a custom acme directory.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38362
+base-commit: 00fc66dc7dcda7fc38a9cc7f4dbd7bb66f28c5f9
