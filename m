@@ -1,34 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.face_recognition: 1.2.1 -> 1.2.2
-Date: Tue, 03 Apr 2018 00:05:07 +0000
-Message-ID: <38361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.face_recognition: 1.2.1 -> 1.2.2
+Date: Tue, 03 Apr 2018 00:05:08 +0000
+Message-ID: <38361.patch.6df74adb14a3@nixpkgs.nixlore.dev>
+In-Reply-To: <38361@nixpkgs.nixlore.dev>
+References: <38361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38361/commits/6df74adb14a3395a10e18af83030073f96efd38e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The following fixes have been applied according to the changelog (https://github.com/ageitgey/face_recognition/releases)
 
-* Bumped `pythonPackages.face_recognition` to the latest version to get several important fixes (see the commit message for further reference)
-* Reverted the latest `pythonPackages.dlib` bump as its build is currently broken
+- Added the face_detection CLI command
+- Removed dependencies on scipy to make installation easier
+- Cleaned up KNN example and fixed a bug with drawing fonts to label detected faces in the demo
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Furthermore the maintainer switched to actual GIT tags for PyPI releases
+as discussed in ageitgey/face_recognition#417 and #37566
 ---
+ .../python-modules/face_recognition/default.nix        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38361
-base-commit: 57ce94c97121647ceab995cd18bb993751d86f32
+diff --git a/pkgs/development/python-modules/face_recognition/default.nix b/pkgs/development/python-modules/face_recognition/default.nix
+index 3b9a2c15b6e9..d1d8e8535a48 100644
+--- a/pkgs/development/python-modules/face_recognition/default.nix
++++ b/pkgs/development/python-modules/face_recognition/default.nix
+@@ -1,23 +1,23 @@
+ { buildPythonPackage, fetchFromGitHub, pillow, click, dlib, numpy
+-, face_recognition_models, scipy, stdenv, flake8, tox, pytest, glibcLocales
++, face_recognition_models, stdenv, flake8, tox, pytest, glibcLocales
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "face_recognition";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "ageitgey";
+-    rev = "fe421d4acd76e8a19098e942b7bd9c3bbef6ebc4"; # no tags available in Git, pure revs are pushed to pypi
+-    sha256 = "0wv5qxkg7xv1cr43zhhbixaqgj08xw2l7yvwl8g3fb2kdxyndw1c";
++    rev = "v${version}";
++    sha256 = "17jnyr80j1p74gyvh1jabvwd3zsxvip2y7cjhh2g6gsjv2dpvrjv";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.py --replace "flake8==2.6.0" "flake8"
+   '';
+ 
+-  propagatedBuildInputs = [ pillow click dlib numpy face_recognition_models scipy ];
++  propagatedBuildInputs = [ pillow click dlib numpy face_recognition_models ];
+ 
+   checkInputs = [ flake8 tox pytest glibcLocales ];
+   checkPhase = ''
