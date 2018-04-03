@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: 1.7.5 -> 2.0.2
-Date: Tue, 03 Apr 2018 15:12:34 +0000
-Message-ID: <38382.c378285583@nixpkgs.nixlore.dev>
-In-Reply-To: <38382@nixpkgs.nixlore.dev>
-References: <38382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] weechat: allow specifying dicts for spellchecking
+Date: Tue, 03 Apr 2018 15:12:51 +0000
+Message-ID: <38393.rc178859747@nixpkgs.nixlore.dev>
+In-Reply-To: <38393.rc178829105@nixpkgs.nixlore.dev>
+References: <38393@nixpkgs.nixlore.dev> <38393.rc178829105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38382#issuecomment-378285583
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38393#discussion_r178859747
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right that was https://pagure.io/volume_key/c/ecef526a51c5a276681472fd6df239570c9ce518?branch=master and I am already applying it in https://github.com/NixOS/nixpkgs/pull/35551
+> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+> @@ -26,6 +34,16 @@ let
+>    ];
+>    enabledPlugins = builtins.filter (p: p.enabled) plugins;
+>  
+> +  aspellDictEnv = buildEnv{
+
+@FRidh done
