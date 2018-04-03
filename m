@@ -1,74 +1,39 @@
-From: "joseph-long" <joseph-long@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unbootable Grub + EFI configuration after nixos-rebuild switch
-Date: Tue, 03 Apr 2018 04:04:44 +0000
-Message-ID: <38364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Monthly update for Gambit and Gerbil
+Date: Tue, 03 Apr 2018 05:50:38 +0000
+Message-ID: <38365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38364
-X-GitHub-Login: joseph-long
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38365
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I installed NixOS on my new Thinkpad X1 Yoga (3rd generation) using systemd-boot initially, but need GRUB2 for some of the customization hooks it has (e.g. extra initrd). After enabling grub, I rebooted to see the splash screen and chose the NixOS boot entry. However, after hitting enter, I'm presented with a splash screen and it appears to hang.
+Monthly update with regular progress on Gerbil and a few bug fixes for Gambit.
 
-When I forced grub to use text mode, I can see "Booting a command list" and a couple newlines, but no output from the kernel. I tried appending `nomodeset` to the kernel line in the grub editor, but the symptoms didn't change.
+Introduce gambit-unstable and gerbil-unstable with date-based names that fit the nixpkgs convention.
 
-More specifically, I took these lines
-```
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-```
+Have gerbil-unstable use gambit-unstable.
 
-and changed them to
+Make gambit (stable, default) exactly match upstream 4.8.9.
 
-```
-  # Use the GRUB 2 boot loader
-  boot.loader.grub = {
-    enable = true;
-    version = 2;
-    device = "nodev";
-    efiSupport = true;
-    gfxmodeEfi = "text";
-    gfxmodeBios = "text";
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
-```
+###### Things done
 
-My other boot-related configuration is as follows:
-```
-  boot.initrd.luks.devices = [
-    {
-      name = "lvm";
-      device = "/dev/disk/by-uuid/5fbee728-b607-45f1-a17c-cb4ad8b59bac";
-      preLVM = true;
-      allowDiscards = true;
-    }
-  ];
-  boot.initrd.availableKernelModules = [
-    "aes_x86_64"
-    "aesni_intel"
-    "cryptd"
-  ];
-  boot.kernelModules = [
-    "iwlmvm"
-  ];
-```
-
-### Steps to reproduce
-
-I was able to boot a previous generation using a systemd-boot entry left over in my EFI boot menu. So, that all seems to be intact. It must be something about the grub configuration generated.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3205.12512f25e9e (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38364
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38365
+base-commit: 0236a947d09d0c273125eb62deb918010d8b4fd7
