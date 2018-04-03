@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udisks2: 2.1.6 -> 2.1.8, extend workaround to include musl
-Date: Tue, 03 Apr 2018 18:20:10 +0000
-Message-ID: <37810.merged.1522779610@nixpkgs.nixlore.dev>
-In-Reply-To: <37810@nixpkgs.nixlore.dev>
-References: <37810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: 2.8 -> 2.9
+Date: Tue, 03 Apr 2018 18:21:40 +0000
+Message-ID: <38046.merged.1522779700@nixpkgs.nixlore.dev>
+In-Reply-To: <38046@nixpkgs.nixlore.dev>
+References: <38046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37810
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38046
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8422a14493e6bf87023dff54cc115646811ce233.
+Merged into master as b3788ffcb0a79041205e0667a8378b00dc6ea1c3.
