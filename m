@@ -1,51 +1,75 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnome3.gnome-shell-extensions: build schema files
-Date: Tue, 03 Apr 2018 13:09:45 +0000
-Message-ID: <38390.patch.1661e88e8261@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnome3.gnome-shell-extensions: let apps-menu know about gnome-menus
+Date: Tue, 03 Apr 2018 13:09:46 +0000
+Message-ID: <38390.patch.43ce9b93f536@nixpkgs.nixlore.dev>
 In-Reply-To: <38390@nixpkgs.nixlore.dev>
 References: <38390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390/commits/1661e88e8261fc7ccdb271cabd453b62952f2fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390/commits/43ce9b93f5368edf60d5535ae0d1eef1a76fa68e
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/gnome-shell-extensions/default.nix   | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../core/gnome-shell-extensions/default.nix   | 10 +++++++-
+ .../gnome-shell-extensions/fix_gmenu.patch    | 24 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/gnome-shell-extensions/fix_gmenu.patch
 
 diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
-index 0d856e494c38..c6bf38992b5d 100644
+index c6bf38992b5d..7ba3545848f7 100644
 --- a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
 +++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
-@@ -23,6 +23,28 @@ stdenv.mkDerivation rec {
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_52, glib, gnome3 }:
++{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_52, glib
++, gnome3, substituteAll }:
  
-   mesonFlags = [ "-Dextension_set=all" ];
+ stdenv.mkDerivation rec {
+   name = "gnome-shell-extensions-${version}";
+@@ -16,6 +17,13 @@ stdenv.mkDerivation rec {
+     };
+   };
  
-+  preFixup = ''
-+    # The meson build doesn't compile the schemas.
-+    # Fixup adapted from export-zips.sh in the source.
++  patches = [
++    (substituteAll {
++      src = ./fix_gmenu.patch;
++      gmenu_path = "${gnome3.gnome-menus}/lib/girepository-1.0";
++    })
++  ];
 +
-+    extensiondir=$out/share/gnome-shell/extensions
-+    schemadir=$out/share/gsettings-schemas/gnome-shell-extensions-3.28.0/glib-2.0/schemas/
+   doCheck = true;
+ 
+   nativeBuildInputs = [ meson ninja pkgconfig gettext glib ];
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/fix_gmenu.patch b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/fix_gmenu.patch
+new file mode 100644
+index 000000000000..c384826de617
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/fix_gmenu.patch
+@@ -0,0 +1,24 @@
++From f72924a59d4a30daefccf84526bd854ebbe65ac8 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Tor=20Hedin=20Br=C3=B8nner?= <torhedinbronner@gmail.com>
++Date: Tue, 3 Apr 2018 14:13:12 +0200
++Subject: [PATCH] Fix gmenu typelib path
 +
-+    glib-compile-schemas $schemadir
++---
++ extensions/apps-menu/extension.js | 2 ++
++ 1 file changed, 2 insertions(+)
 +
-+    for f in $extensiondir/*; do
-+      name=`basename ''${f%%@*}`
-+      uuid=$name@gnome-shell-extensions.gcampax.github.com
-+      schema=$schemadir/org.gnome.shell.extensions.$name.gschema.xml
++diff --git a/extensions/apps-menu/extension.js b/extensions/apps-menu/extension.js
++index 5b38213..d706f64 100644
++--- a/extensions/apps-menu/extension.js
+++++ b/extensions/apps-menu/extension.js
++@@ -1,5 +1,7 @@
++ /* -*- mode: js2; js2-basic-offset: 4; indent-tabs-mode: nil -*- */
++ 
+++imports.gi.GIRepository.Repository.prepend_search_path('@gmenu_path@');
+++
++ const Atk = imports.gi.Atk;
++ const DND = imports.ui.dnd;
++ const GMenu = imports.gi.GMenu;
++-- 
++2.16.2
 +
-+      if [ -f $schema ]; then
-+        mkdir $f/schemas
-+        ln -s $schema $f/schemas;
-+        glib-compile-schemas $f/schemas
-+      fi
-+    done
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Projects/GnomeShell/Extensions;
-     description = "Modify and extend GNOME Shell functionality and behavior";
