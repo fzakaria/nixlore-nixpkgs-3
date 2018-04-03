@@ -1,56 +1,96 @@
 From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openjdk10: gtk2 -> gtk3
-Date: Tue, 03 Apr 2018 16:37:13 +0000
-Message-ID: <38397.patch.2bd7c3a90668@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eclipse: jdk8 -> jdk10
+Date: Tue, 03 Apr 2018 16:37:14 +0000
+Message-ID: <38397.patch.cb66a7468e44@nixpkgs.nixlore.dev>
 In-Reply-To: <38397@nixpkgs.nixlore.dev>
 References: <38397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38397/commits/2bd7c3a906685884bfcc5996159da2d37c93b200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38397/commits/cb66a7468e44fd4df745fb10f8c81e3d25229d36
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://openjdk.java.net/jeps/283 "Enable GTK 3 on Linux" was included
-in OpenJDK 9.
+in combination with the parent commit that makes jdk10 use gtk3, this
+lets us get onto a current webkitgtk.
 
-nothing else currently in nixpkgs is using 10, so this just lets us
-establish a good baseline as things are ported onto it.  if needed,
-the build could be parameterized so that any packages that turn out to
-need gtk2 could still use it.
+since the current version of webkitgtk is still receiving security
+updates, this also reverts 49ea0e27363e5ab5cb3b4e86f6531e799e43dabd
+"eclipse: Do not use webkitgtk2 by default".
 ---
- pkgs/development/compilers/openjdk/10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/eclipse/build-eclipse.nix | 8 ++++----
+ pkgs/applications/editors/eclipse/default.nix       | 6 +++---
+ pkgs/top-level/all-packages.nix                     | 4 +++-
+ 3 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
-index 2a0c7a1ac01c..db240dac5e20 100644
---- a/pkgs/development/compilers/openjdk/10.nix
-+++ b/pkgs/development/compilers/openjdk/10.nix
-@@ -4,7 +4,7 @@
- , libjpeg, giflib
- , setJavaClassPath
- , minimal ? false
--, enableGnome2 ? true, gtk2, gnome_vfs, glib, GConf
-+, enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
+diff --git a/pkgs/applications/editors/eclipse/build-eclipse.nix b/pkgs/applications/editors/eclipse/build-eclipse.nix
+index 23e4449ee2eb..a26d380ec1df 100644
+--- a/pkgs/applications/editors/eclipse/build-eclipse.nix
++++ b/pkgs/applications/editors/eclipse/build-eclipse.nix
+@@ -1,5 +1,5 @@
+ { stdenv, makeDesktopItem, freetype, fontconfig, libX11, libXrender
+-, zlib, jdk, glib, gtk2, libXtst, gsettings-desktop-schemas, webkitgtk24x-gtk2
++, zlib, jdk, glib, gtk3, libXtst, gsettings-desktop-schemas, webkitgtk
+ , makeWrapper, ... }:
+ 
+ { name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
+@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [
+-    fontconfig freetype glib gsettings-desktop-schemas gtk2 jdk libX11
++    fontconfig freetype glib gsettings-desktop-schemas gtk3 jdk libX11
+     libXrender libXtst makeWrapper zlib
+-  ] ++ stdenv.lib.optional (webkitgtk24x-gtk2 != null) webkitgtk24x-gtk2;
++  ] ++ stdenv.lib.optional (webkitgtk != null) webkitgtk;
+ 
+   buildCommand = ''
+     # Unpack tarball.
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+ 
+     makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
+       --prefix PATH : ${jdk}/bin \
+-      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath ([ glib gtk2 libXtst ] ++ stdenv.lib.optional (webkitgtk24x-gtk2 != null) webkitgtk24x-gtk2)} \
++      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath ([ glib gtk3 libXtst ] ++ stdenv.lib.optional (webkitgtk != null) webkitgtk)} \
+       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+       --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
+ 
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index c69686a0967d..1688e606222d 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, makeDesktopItem, makeWrapper
+ , freetype, fontconfig, libX11, libXext, libXrender, zlib
+-, glib, gtk2, libXtst, jdk, gsettings-desktop-schemas
+-, webkitgtk24x-gtk2 ? null  # for internal web browser
++, glib, gtk3, libXtst, jdk, gsettings-desktop-schemas
++, webkitgtk ? null  # for internal web browser
+ , buildEnv, writeText, runCommand
+ , callPackage
  }:
+@@ -15,7 +15,7 @@ rec {
  
- let
-@@ -38,7 +38,7 @@ let
-       libjpeg giflib libX11 libICE libXext libXrender libXtst libXt libXtst
-       libXi libXinerama libXcursor lndir fontconfig
-     ] ++ lib.optionals (!minimal && enableGnome2) [
--      gtk2 gnome_vfs GConf glib
-+      gtk3 gnome_vfs GConf glib
-     ];
+   buildEclipse = import ./build-eclipse.nix {
+     inherit stdenv makeDesktopItem freetype fontconfig libX11 libXrender zlib
+-            jdk glib gtk2 libXtst gsettings-desktop-schemas webkitgtk24x-gtk2
++            jdk glib gtk3 libXtst gsettings-desktop-schemas webkitgtk
+             makeWrapper;
+   };
  
-     patches = [
-@@ -80,7 +80,7 @@ let
-     NIX_LDFLAGS= lib.optionals (!minimal) [
-       "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
-     ] ++ lib.optionals (!minimal && enableGnome2) [
--      "-lgtk-x11-2.0" "-lgio-2.0" "-lgnomevfs-2" "-lgconf-2"
-+      "-lgtk-3" "-lgio-2.0" "-lgnomevfs-2" "-lgconf-2"
-     ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 969f94b5cde7..652434d96f68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15236,7 +15236,9 @@ with pkgs;
  
-     buildFlags = [ "all" ];
+   eaglemode = callPackage ../applications/misc/eaglemode { };
+ 
+-  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { webkitgtk24x-gtk2 = null; });
++  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse {
++    jdk = jdk10;
++  });
+ 
+   ecs-agent = callPackage ../applications/virtualization/ecs-agent { };
+ 
