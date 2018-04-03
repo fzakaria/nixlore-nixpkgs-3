@@ -1,33 +1,40 @@
-From: "andrestylianos" <andrestylianos@users.noreply.github.com>
+From: "Andre Ramos" <andre.stylianos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joker: 0.8.9 -> 0.9.1
-Date: Tue, 03 Apr 2018 10:53:55 +0000
-Message-ID: <38379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joker: 0.8.9 -> 0.9.1
+Date: Tue, 03 Apr 2018 10:53:56 +0000
+Message-ID: <38379.patch.3f9cc31af4a2@nixpkgs.nixlore.dev>
+In-Reply-To: <38379@nixpkgs.nixlore.dev>
+References: <38379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38379/commits/3f9cc31af4a22aea32359e21cdebf1434d2c2f00
 X-GitHub-Login: andrestylianos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [X] Tested using option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/joker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38379
-base-commit: 09b16a92aff4e62379371672c3d521022a912b53
+diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
+index ea3974525a96..929827ce1120 100644
+--- a/pkgs/development/interpreters/joker/default.nix
++++ b/pkgs/development/interpreters/joker/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "joker-${version}";
+-  version = "0.8.9";
++  version = "0.9.1";
+ 
+   goPackagePath = "github.com/candid82/joker";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "candid82";
+     repo = "joker";
+-    sha256 = "0ph5f3vc6x1qfh3zn3va2xqx3axv1i2ywbhxayk58p55fxblj5c9";
++    sha256 = "10flfjnb9mz3dir3882agcs1lyr5qdpd9qfyvphrh08zr3jnb3hz";
+   };
+ 
+   preBuild = "go generate ./...";
