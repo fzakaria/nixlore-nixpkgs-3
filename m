@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvfs: fix non-deterministic build failure
-Date: Tue, 03 Apr 2018 16:22:49 +0000
-Message-ID: <38392.c378309650@nixpkgs.nixlore.dev>
-In-Reply-To: <38392@nixpkgs.nixlore.dev>
-References: <38392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update OpenJDK 10 and Eclipse to GTK 3
+Date: Tue, 03 Apr 2018 16:37:12 +0000
+Message-ID: <38397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38392#issuecomment-378309650
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38397
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38392&attempt_id=50131d83-6291-4d1b-97c5-1943d22055ea)
+###### Motivation for this change
 
-Attempted: gvfs, gnome3.gvfs
+Eclipse's built-in browser wants webkitgtk, but the current version of webkitgtk in nixpkgs is built on gtk3.  So, we need a version of the JDK that's built on gtk3 as well.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bbqaq71xj30lggbbbf6calm3g7g56c02-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/p6pqwgvm80zsrxbyzpfcyk500f0lfvq5-gst-plugins-bad-1.12.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0hjhsl89xb2yh8m4w00jk2jg1kbqhjzs-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dzg18pavbjmd8fw20csmllyamfp25zgn-geoclue-2.4.7.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lpz5a3686z1gq4n9qrip73k7s7x6pqzy-webkitgtk-2.20.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/abyss2ccxnhvazr29393vphkhpcq2x11-gnome-online-accounts-3.28.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/pgxv5hsgdra7x3l664bg77rbb5h6vgxa-libgdata-0.17.9.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/50drf5cck509891y104lds5i0prg9cfv-gvfs-1.36.0.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/50drf5cck509891y104lds5i0prg9cfv-gvfs-1.36.0.drv' failed
-```
+I've run with this for a couple of days at work and not noticed any problems with Eclipse.  I also confirmed that `jconsole`, a swing app bundled with the JDK, works.
+
+This is the same change as discussed in #36703, just for Java 10 instead of Java 9.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38397
+base-commit: 97e891aee0df5b7edc705a40340be37f2d35bf9f
