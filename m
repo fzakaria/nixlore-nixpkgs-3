@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: 1.20.1 -> 1.20.2
-Date: Tue, 03 Apr 2018 15:56:08 +0000
-Message-ID: <38294.merged.1522770968@nixpkgs.nixlore.dev>
-In-Reply-To: <38294@nixpkgs.nixlore.dev>
-References: <38294@nixpkgs.nixlore.dev>
+Subject: Display managers do not work with multiple displays
+Date: Tue, 03 Apr 2018 15:58:38 +0000
+Message-ID: <38396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38294
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38396
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 729cd0352de9e68936794b8794ef4e56a31cd450.
+I installed NixOS on a workstation with 3 displays. It boots and reaches “login prompt” as per log messages and then “starting D-bus”. However nothing appears on any screen. If I unplug two of my displays and leave only one, DMs work. I tried all of them, actually.
+
+Now, this is not fun at all!
+
+Any advice?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38396
