@@ -1,36 +1,35 @@
-From: "Andre Ramos" <andre.stylianos@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: fix instructions for nox-review usage
-Date: Tue, 03 Apr 2018 11:05:05 +0000
-Message-ID: <38380.patch.51c8e9ff5e37@nixpkgs.nixlore.dev>
-In-Reply-To: <38380@nixpkgs.nixlore.dev>
-References: <38380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: disable parallel building
+Date: Tue, 03 Apr 2018 11:05:16 +0000
+Message-ID: <38381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38380/commits/51c8e9ff5e379cab3fad0884b910bfdc61007d93
-X-GitHub-Login: andrestylianos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38381
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/submitting-changes.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-index f65b2898262e..d3cf221c9b69 100644
---- a/doc/submitting-changes.xml
-+++ b/doc/submitting-changes.xml
-@@ -317,11 +317,11 @@ Additional information.
-     </para>
-     <para>
-       review uncommitted changes:
--      <screen>nix-shell -p nox --run nox-review wip</screen>
-+      <screen>nix-shell -p nox --run "nox-review wip"</screen>
-     </para>
-     <para>
-       review changes from pull request number 12345:
--      <screen>nix-shell -p nox --run nox-review pr 12345</screen>
-+      <screen>nix-shell -p nox --run "nox-review pr 12345"</screen>
-     </para>
-   </section>
-   <section>
+`mailutils` has had some sporadic, not locally reproducible Hydra build failures like [this](https://hydra.nixos.org/build/72269325). Looking at the log, the errors are likely caused by a parallel build with missing internal dependencies.
+
+/cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38381
+base-commit: 09b16a92aff4e62379371672c3d521022a912b53
