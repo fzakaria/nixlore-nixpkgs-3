@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Isso: init at 0.10.6 (plus dependencies)
-Date: Tue, 03 Apr 2018 09:27:41 +0000
-Message-ID: <34296.rc178763413@nixpkgs.nixlore.dev>
-In-Reply-To: <34296.rc170121183@nixpkgs.nixlore.dev>
-References: <34296@nixpkgs.nixlore.dev> <34296.rc170121183@nixpkgs.nixlore.dev>
+Subject: Re: aspell cannot find installed dictionaries when using nix-shell
+Date: Tue, 03 Apr 2018 13:37:34 +0000
+Message-ID: <34308.c378252762@nixpkgs.nixlore.dev>
+In-Reply-To: <34308@nixpkgs.nixlore.dev>
+References: <34308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34296#discussion_r178763413
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-378252762
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/misaka/default.nix b/pkgs/development/python-modules/misaka/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1yqrq3a5rracirmvk52n28nn6ckdaz897gnigv89a9gmyn87sqw7";
-> +  };
-> +
-> +  propagatedBuildInputs = [ cffi ];
-> +
-> +  doCheck = false;
+@yegle please see https://github.com/NixOS/nixpkgs/pull/38393
 
-well, [that](https://github.com/NixOS/nixpkgs/pull/34296/#issuecomment-378171946)'s why. re-disabling.
+If you could try it out and see if it works for you that would be really helpful!
