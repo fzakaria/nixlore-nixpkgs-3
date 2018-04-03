@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hangups: 0.4.4
-Date: Tue, 03 Apr 2018 10:10:22 +0000
-Message-ID: <38255.c378199220@nixpkgs.nixlore.dev>
-In-Reply-To: <38255@nixpkgs.nixlore.dev>
-References: <38255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.face_recognition: 1.2.1 -> 1.2.2
+Date: Tue, 03 Apr 2018 10:11:27 +0000
+Message-ID: <38361.c378199455@nixpkgs.nixlore.dev>
+In-Reply-To: <38361@nixpkgs.nixlore.dev>
+References: <38361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38255#issuecomment-378199220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38361#issuecomment-378199455
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38255&attempt_id=f939b3c2-09d3-46d5-a53c-b53355154bbc)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38361&attempt_id=56c06de6-5208-4084-89d0-cd0babb0510e)
 
-Attempted: python2.pkgs.readlike, python3.pkgs.readlike, python2.pkgs.ReParser, python3.pkgs.ReParser, hangups
+Attempted: python2.pkgs.dlib, python3.pkgs.dlib
 
 Partial log (click to expand)
 ```
-writing top-level names to hangups.egg-info/top_level.txt
-reading manifest file 'hangups.egg-info/SOURCES.txt'
-writing manifest file 'hangups.egg-info/SOURCES.txt'
-running build_ext
+.
+.
+.
+.
+.
+                      [100%]
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.001s
 
-OK
-[31;1merror:[0m build of '/nix/store/1mn9qw0zlrillcmbg9djyrniwkx9nan7-python2.7-ReParser-1.4.3.drv' failed
+========================== 51 passed in 0.59 seconds ===========================
+
 ```
