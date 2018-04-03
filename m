@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mesa: 17.3.6 -> 17.3.7 -> 18.0.0, llvm6, libdrm bump
-Date: Tue, 03 Apr 2018 07:25:59 +0000
-Message-ID: <38360.c378154330@nixpkgs.nixlore.dev>
-In-Reply-To: <38360@nixpkgs.nixlore.dev>
-References: <38360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: nixos/nginx certificate location
+Date: Tue, 03 Apr 2018 07:35:22 +0000
+Message-ID: <38362.c378156554@nixpkgs.nixlore.dev>
+In-Reply-To: <38362@nixpkgs.nixlore.dev>
+References: <38362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38360#issuecomment-378154330
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38362#issuecomment-378156554
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream considers `mesa-*.0.0` as testing releases and recommends only the next release for general usage.  That's what I/we've been following in nixpkgs so far.  The other parts seem OK to me, though I haven't done any testing etc.  `libdrm` is also in #38217.
+:+1: 
+A similar change was approved, but never merged, in #29556 (which has since bitrotted).
