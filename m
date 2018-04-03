@@ -1,29 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocamlify: fix build with OCaml 4.06
-Date: Tue, 03 Apr 2018 09:41:39 +0000
-Message-ID: <38373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocamlify: fix build with OCaml 4.06
+Date: Tue, 03 Apr 2018 09:41:40 +0000
+Message-ID: <38373.patch.d0072be8cdc6@nixpkgs.nixlore.dev>
+In-Reply-To: <38373@nixpkgs.nixlore.dev>
+References: <38373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38373/commits/d0072be8cdc6e92c1943928eedf2271b71aa716f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/ocamlify/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38373
-base-commit: 39424cfe0d93f3d7e675a4a68be7a90e425fa3a0
+diff --git a/pkgs/development/tools/ocaml/ocamlify/default.nix b/pkgs/development/tools/ocaml/ocamlify/default.nix
+index 2876464ab502..df480903d154 100644
+--- a/pkgs/development/tools/ocaml/ocamlify/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlify/default.nix
+@@ -10,9 +10,16 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ ocaml findlib ocamlbuild ];
+ 
+-  configurePhase = "ocaml setup.ml -configure --prefix $out";
+-  buildPhase     = "ocaml setup.ml -build";
+-  installPhase   = "ocaml setup.ml -install";
++  configurePhase = ''
++    substituteInPlace src/ocamlify.ml --replace 'OCamlifyConfig.version' '"0.0.2"'
++  '';
++
++  buildPhase = "ocamlbuild src/ocamlify.native";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    mv _build/src/ocamlify.native $out/bin/ocamlify
++  '';
+ 
+   dontStrip = true;
+ 
