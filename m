@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers: private networking broken with linux 4.14 and systemd 238
-Date: Tue, 03 Apr 2018 09:10:58 +0000
-Message-ID: <38341.c378182553@nixpkgs.nixlore.dev>
-In-Reply-To: <38341@nixpkgs.nixlore.dev>
-References: <38341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.15 -> 1.4.24
+Date: Tue, 03 Apr 2018 09:14:00 +0000
+Message-ID: <38261.merged.1522746840@nixpkgs.nixlore.dev>
+In-Reply-To: <38261@nixpkgs.nixlore.dev>
+References: <38261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341#issuecomment-378182553
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38261
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebuilding with kernel headers downgraded to 4.14, the issue is still there - so that's not the cause.
+Merged into master as 6b27ae33c5d1c38aa90d8acd1e97b58019bbc0e8.
