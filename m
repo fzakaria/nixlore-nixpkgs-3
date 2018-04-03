@@ -1,44 +1,15 @@
-From: =?utf-8?q?Kjetil_=C3=98rbekk?= <kj@orbekk.com>
+From: "clayt0nk" <clayt0nk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: nixos/nginx certificate location
-Date: Tue, 03 Apr 2018 00:45:52 +0000
-Message-ID: <38362.patch.8614e2229705@nixpkgs.nixlore.dev>
-In-Reply-To: <38362@nixpkgs.nixlore.dev>
-References: <38362@nixpkgs.nixlore.dev>
+Subject: Re: nixos-minimal-17.09 fails to boot from USB
+Date: Tue, 03 Apr 2018 00:45:59 +0000
+Message-ID: <38116.c378092433@nixpkgs.nixlore.dev>
+In-Reply-To: <38116@nixpkgs.nixlore.dev>
+References: <38116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38362/commits/8614e22297056da56f50cc059e41da64c4b158c1
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38116#issuecomment-378092433
+X-GitHub-Login: clayt0nk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix issue when using a cert location other than the default.
----
- nixos/modules/services/web-servers/nginx/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index dee877f1c114..938a8a1fe334 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -9,15 +9,16 @@ let
-       serverName = if vhostConfig.serverName != null
-         then vhostConfig.serverName
-         else vhostName;
-+      acmeDirectory = config.security.acme.directory;
-     in
-     vhostConfig // {
-       inherit serverName;
-     } // (optionalAttrs vhostConfig.enableACME {
--      sslCertificate = "/var/lib/acme/${serverName}/fullchain.pem";
--      sslCertificateKey = "/var/lib/acme/${serverName}/key.pem";
-+      sslCertificate = "${acmeDirectory}/${serverName}/fullchain.pem";
-+      sslCertificateKey = "${acmeDirectory}/${serverName}/key.pem";
-     }) // (optionalAttrs (vhostConfig.useACMEHost != null) {
--      sslCertificate = "/var/lib/acme/${vhostConfig.useACMEHost}/fullchain.pem";
--      sslCertificateKey = "/var/lib/acme/${vhostConfig.useACMEHost}/key.pem";
-+      sslCertificate = "${acmeDirectory}/${vhostConfig.useACMEHost}/fullchain.pem";
-+      sslCertificateKey = "${acmeDirectory}/${vhostConfig.useACMEHost}/key.pem";
-     })
-   ) cfg.virtualHosts;
-   enableIPv6 = config.networking.enableIPv6;
+Thanks for the encouragement and suggestions, guys, I am further along. The boot problem was procedural, I neglected to do a sync before removing the USB sticks and the result (per @dezgeg suggestion) was two different USB sticks with an incorrect nix-store.squashfs sha256sum. I think few people do OS installs so often as for it to become routine. I would suggest the documentation needs to list essential steps like doing a sync after writing the USB stick. Since most of the stick image is one file, a debugging footnote suggesting a sha256sum comparison of nix-store.squashfs on disk and on USB is a really elegant self-check.
