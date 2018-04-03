@@ -1,31 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 17.3.6 -> 17.3.7, use llvm6
-Date: Tue, 03 Apr 2018 13:07:45 +0000
-Message-ID: <38385.c378243412@nixpkgs.nixlore.dev>
-In-Reply-To: <38385@nixpkgs.nixlore.dev>
-References: <38385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix gnome-shell-extensions-3.28.0
+Date: Tue, 03 Apr 2018 13:09:44 +0000
+Message-ID: <38390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38385#issuecomment-378243412
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38385&attempt_id=a0ceec6b-c357-42e7-867f-df979e1535ea)
+###### Motivation for this change
 
-Attempted: libGL
+This fixes three problems that surfaced when upgrading to gnome 3.28
 
-Partial log (click to expand)
-```
-  /nix/store/fp9dd5gjy3gcnnw5hppxmvhi0sg78mz9-mesa-8.0.5
-  /nix/store/lbmgbcj8v3d6fgskqin9j217lfskgvwn-libXext-1.3.3
-  /nix/store/m432ap9zadn52aifzh8j0ba0az4v5blv-libxcb-1.12
-  /nix/store/ymjyc7zrhnkn7s8lh63mwk0yrwn4r6m3-apple-framework-OpenGL
-copying path '/nix/store/ymjyc7zrhnkn7s8lh63mwk0yrwn4r6m3-apple-framework-OpenGL' from 'https://cache.nixos.org'...
-copying path '/nix/store/m432ap9zadn52aifzh8j0ba0az4v5blv-libxcb-1.12' from 'https://cache.nixos.org'...
-copying path '/nix/store/1906sb2f0ndip2j9yr3av5lzq3plilk8-libX11-1.6.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/lbmgbcj8v3d6fgskqin9j217lfskgvwn-libXext-1.3.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/fp9dd5gjy3gcnnw5hppxmvhi0sg78mz9-mesa-8.0.5' from 'https://cache.nixos.org'...
-/nix/store/fp9dd5gjy3gcnnw5hppxmvhi0sg78mz9-mesa-8.0.5
-```
+1. The new meson build doesn't compile the schema files.
+
+2. The `apps-menu` extension broke by `gnome-shell` no longer depending on `gnome-menus`.
+
+3. Lastly `gnome-tweaks` didn't find the necessary files to let users change themes when the `user-theme` extension was enabled.
+
+cc @jtojnar
+
+fixes #38377
+
+###### Things done
+
+Light testing of the changes in a VM on top of `nixos-unstable`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38390
+base-commit: f37993367221eebebc80a3cf2d1a33107f6c4740
