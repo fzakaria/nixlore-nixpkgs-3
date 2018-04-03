@@ -1,36 +1,41 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqtxdg: fix pkgconfig files
-Date: Tue, 03 Apr 2018 21:10:51 +0000
-Message-ID: <38410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqtxdg: fix pkgconfig files
+Date: Tue, 03 Apr 2018 21:10:52 +0000
+Message-ID: <38410.patch.a1fec880850b@nixpkgs.nixlore.dev>
+In-Reply-To: <38410@nixpkgs.nixlore.dev>
+References: <38410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38410/commits/a1fec880850bdcd371cfe5a153cd906c30a92dec
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Without this change pkgconfig files contain incorrect values for libdir and
+includedir in the form of:
 
-Tried to build an out of tree package that depends on libqtxdg and it couldn't find the library using pkgconfig because of some incorrect paths in the pkgconfig files, see the commit message for details.
-I admit I'm not quite sure if this is correct way to fix this but worked for my specific use case and doesn't seem to affect compilation of in-tree packages that depend on this library.
-
-/cc @romildo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+prefix: /nix/store/...liblibqtxdg
+libdir: ${prefix}//nix/store/.../libqtxdg/lib
+includedir: ${prefix}//nix/store/.../libqtxdg/include
 ---
+ pkgs/desktops/lxqt/base/libqtxdg/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38410
-base-commit: b705ac629f4ac3f4c5bfc8f8bf2f550511e3eeb6
+diff --git a/pkgs/desktops/lxqt/base/libqtxdg/default.nix b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+index 966566db7c8d..7938e4fd9a17 100644
+--- a/pkgs/desktops/lxqt/base/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+@@ -16,7 +16,11 @@ stdenv.mkDerivation rec {
+   buildInputs = [ qt5.qtbase qt5.qtsvg ];
+ 
+   preConfigure = ''
+-    cmakeFlags+=" -DQTXDGX_ICONENGINEPLUGIN_INSTALL_PATH=$out/$qtPluginPrefix"
++    cmakeFlagsArray+=(
++    "-DQTXDGX_ICONENGINEPLUGIN_INSTALL_PATH=$out/$qtPluginPrefix"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    )
+   '';
+ 
+   meta = with stdenv.lib; {
