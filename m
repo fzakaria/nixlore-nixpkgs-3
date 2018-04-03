@@ -1,83 +1,65 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/rootston: Use an attrset for merging of configuration options
-Date: Tue, 03 Apr 2018 18:02:51 +0000
-Message-ID: <38401.patch.f3e53752d5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rootston: Use the new preferred way to configure the keyboard
+Date: Tue, 03 Apr 2018 18:02:52 +0000
+Message-ID: <38401.patch.1c8fb853f2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <38401@nixpkgs.nixlore.dev>
 References: <38401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38401/commits/f3e53752d5efbb06fa78188485afdf38bb962153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38401/commits/1c8fb853f2c940b1261ff91bc90e77c97981a46c
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is not backwards compatible, but rootston isn't intended to
-be used as a "real" window manager (i.e. it shouldn't break anyone's
-setup).
 ---
- nixos/modules/programs/rootston.nix | 43 +++++++++++++++--------------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+ nixos/modules/programs/rootston.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/programs/rootston.nix b/nixos/modules/programs/rootston.nix
-index 842d9e6cfb48..74e617aaa567 100644
+index 74e617aaa567..5371cb15e8b8 100644
 --- a/nixos/modules/programs/rootston.nix
 +++ b/nixos/modules/programs/rootston.nix
-@@ -53,26 +53,28 @@ in {
+@@ -26,10 +26,6 @@ in {
+       type = types.lines;
+       default = "";
+       example = ''
+-        # Define a keymap (US QWERTY is the default)
+-        export XKB_DEFAULT_LAYOUT=de,us
+-        export XKB_DEFAULT_VARIANT=nodeadkeys
+-        export XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle,caps:escape
+       '';
+       description = ''
+         Shell commands executed just before rootston is started.
+@@ -81,6 +77,22 @@ in {
+       '';
      };
  
-     config = mkOption {
--      type = types.str;
--      default = ''
--        [keyboard]
--        meta-key = Logo
++    extraConfig = mkOption {
 +      type = types.attrs;
-+      default = {
++      default = { };
++      example = {
 +        keyboard = {
-+          meta-key = "Logo";
-+        };
- 
--        # Sway/i3 like Keybindings
--        # Maps key combinations with commands to execute
--        # Commands include:
--        # - "exit" to stop the compositor
--        # - "exec" to execute a shell command
--        # - "close" to close the current view
--        # - "next_window" to cycle through windows
--        [bindings]
--        Logo+Shift+e = exit
--        Logo+q = close
--        Logo+m = maximize
--        Alt+Tab = next_window
--        Logo+Return = exec weston-terminal
--        Logo+d = exec rofi -show run
--      '';
-+        bindings = {
-+          # Sway/i3 like Keybindings
-+          # Maps key combinations with commands to execute
-+          # Commands include:
-+          # - "exit" to stop the compositor
-+          # - "exec" to execute a shell command
-+          # - "close" to close the current view
-+          # - "next_window" to cycle through windows
-+          "Logo+Shift+e" = "exit";
-+          "Logo+q" = "close";
-+          "Logo+m" = "maximize";
-+          "Alt+Tab" = "next_window";
-+          "Logo+Return" = "exec weston-terminal";
-+          "Logo+d" = "exec rofi -show run";
++          layout = "de,us";
++          variant = "nodeadkeys";
++          options = "grp:alt_shift_toggle,caps:escape";
 +        };
 +      };
-       description = ''
-         Default configuration for rootston (used when called without any
-         parameters).
-@@ -91,7 +93,8 @@ in {
-   };
++      description = ''
++        Extra configuration options for rootston. These options will be merged
++        with the base configuration from config (overriding existing options).
++      '';
++    };
++
+     configFile = mkOption {
+       type = types.path;
+       default = "/etc/rootston.ini";
+@@ -94,7 +106,7 @@ in {
  
    config = mkIf cfg.enable {
--    environment.etc."rootston.ini".text = cfg.config;
-+    environment.etc."rootston.ini".text = lib.generators.toINI {}
-+      cfg.config;
+     environment.etc."rootston.ini".text = lib.generators.toINI {}
+-      cfg.config;
++      (lib.recursiveUpdate cfg.config cfg.extraConfig);
      environment.systemPackages = [ rootstonWrapped ] ++ cfg.extraPackages;
  
      hardware.opengl.enable = mkDefault true;
