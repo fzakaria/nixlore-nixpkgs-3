@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] weechat: allow specifying dicts for spellchecking
-Date: Tue, 03 Apr 2018 13:46:38 +0000
-Message-ID: <38393.rc178829105@nixpkgs.nixlore.dev>
-In-Reply-To: <38393.patch.6da6e30fc517@nixpkgs.nixlore.dev>
-References: <38393@nixpkgs.nixlore.dev> <38393.patch.6da6e30fc517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 5.0.0 -> 5.0.2
+Date: Tue, 03 Apr 2018 13:57:18 +0000
+Message-ID: <38358.c378259169@nixpkgs.nixlore.dev>
+In-Reply-To: <38358@nixpkgs.nixlore.dev>
+References: <38358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38393#discussion_r178829105
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38358#issuecomment-378259169
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-> @@ -26,6 +34,16 @@ let
->    ];
->    enabledPlugins = builtins.filter (p: p.enabled) plugins;
->  
-> +  aspellDictEnv = buildEnv{
-
-Can you use `aspellWithDicts`?
+@GrahamcOfBorg build dbeaver
