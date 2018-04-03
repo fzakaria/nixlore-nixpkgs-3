@@ -1,22 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] weechat: allow specifying dicts for spellchecking
-Date: Tue, 03 Apr 2018 15:41:29 +0000
-Message-ID: <38393.rc178869842@nixpkgs.nixlore.dev>
-In-Reply-To: <38393.rc178829105@nixpkgs.nixlore.dev>
-References: <38393@nixpkgs.nixlore.dev> <38393.rc178829105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Sublime dev
+Date: Tue, 03 Apr 2018 15:50:29 +0000
+Message-ID: <38383.c378298987@nixpkgs.nixlore.dev>
+In-Reply-To: <38383@nixpkgs.nixlore.dev>
+References: <38383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38393#discussion_r178869842
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38383#issuecomment-378298987
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-> @@ -26,6 +34,16 @@ let
->    ];
->    enabledPlugins = builtins.filter (p: p.enabled) plugins;
->  
-> +  aspellDictEnv = buildEnv{
-
-One small downside of that is that spelling dictionaries seem to be a fairly fragile part of nixpkgs, and meddling with aspell/hunspell internals might have to be done carefully.
+@jtojnar done.
