@@ -1,45 +1,51 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix gnome-shell-extensions-3.28.0
-Date: Tue, 03 Apr 2018 13:09:44 +0000
-Message-ID: <38390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome3.gnome-shell-extensions: build schema files
+Date: Tue, 03 Apr 2018 13:09:45 +0000
+Message-ID: <38390.patch.1661e88e8261@nixpkgs.nixlore.dev>
+In-Reply-To: <38390@nixpkgs.nixlore.dev>
+References: <38390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38390/commits/1661e88e8261fc7ccdb271cabd453b62952f2fc9
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes three problems that surfaced when upgrading to gnome 3.28
-
-1. The new meson build doesn't compile the schema files.
-
-2. The `apps-menu` extension broke by `gnome-shell` no longer depending on `gnome-menus`.
-
-3. Lastly `gnome-tweaks` didn't find the necessary files to let users change themes when the `user-theme` extension was enabled.
-
-cc @jtojnar
-
-fixes #38377
-
-###### Things done
-
-Light testing of the changes in a VM on top of `nixos-unstable`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../core/gnome-shell-extensions/default.nix   | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38390
-base-commit: f37993367221eebebc80a3cf2d1a33107f6c4740
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+index 0d856e494c38..c6bf38992b5d 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+@@ -23,6 +23,28 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [ "-Dextension_set=all" ];
+ 
++  preFixup = ''
++    # The meson build doesn't compile the schemas.
++    # Fixup adapted from export-zips.sh in the source.
++
++    extensiondir=$out/share/gnome-shell/extensions
++    schemadir=$out/share/gsettings-schemas/gnome-shell-extensions-3.28.0/glib-2.0/schemas/
++
++    glib-compile-schemas $schemadir
++
++    for f in $extensiondir/*; do
++      name=`basename ''${f%%@*}`
++      uuid=$name@gnome-shell-extensions.gcampax.github.com
++      schema=$schemadir/org.gnome.shell.extensions.$name.gschema.xml
++
++      if [ -f $schema ]; then
++        mkdir $f/schemas
++        ln -s $schema $f/schemas;
++        glib-compile-schemas $f/schemas
++      fi
++    done
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Projects/GnomeShell/Extensions;
+     description = "Modify and extend GNOME Shell functionality and behavior";
