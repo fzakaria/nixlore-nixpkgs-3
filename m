@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] bazel, tensorflow: enable Darwin source build
-Date: Tue, 03 Apr 2018 21:02:17 +0000
-Message-ID: <37608.c378398154@nixpkgs.nixlore.dev>
-In-Reply-To: <37608@nixpkgs.nixlore.dev>
-References: <37608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysvinit: 2.88dsf -> 2.89
+Date: Tue, 03 Apr 2018 21:03:45 +0000
+Message-ID: <38047.merged.1522789425@nixpkgs.nixlore.dev>
+In-Reply-To: <38047@nixpkgs.nixlore.dev>
+References: <38047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37608#issuecomment-378398154
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38047
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37608&attempt_id=4fdd6f15-b1e0-4839-830c-c4864889d06c)
-
-Attempted: bazel
-
-Partial log (click to expand)
-```
-//examples/java-native/src/test/java/com/example/myproject:hello
-PASSED in 0.4s
-
-Executed 2 out of 2 tests: 2 tests pass.
-There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/pmlkwlxlhh1qji7r71iy304m679n1pqk-bazel-0.11.1
-checking for references to /tmp in /nix/store/pmlkwlxlhh1qji7r71iy304m679n1pqk-bazel-0.11.1...
-/nix/store/pmlkwlxlhh1qji7r71iy304m679n1pqk-bazel-0.11.1
-```
+Merged into master as b705ac629f4ac3f4c5bfc8f8bf2f550511e3eeb6.
