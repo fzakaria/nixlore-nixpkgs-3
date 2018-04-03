@@ -1,70 +1,61 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] lib/debug: add traceValFn, traceValSeqFn, traceValSeqNFn
-Date: Tue, 03 Apr 2018 07:00:43 +0000
-Message-ID: <38368.patch.9ae35117822d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] lib/debug: remove the deprecated strict function
+Date: Tue, 03 Apr 2018 07:00:44 +0000
+Message-ID: <38368.patch.2cc7caca5c51@nixpkgs.nixlore.dev>
 In-Reply-To: <38368@nixpkgs.nixlore.dev>
 References: <38368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368/commits/9ae35117822dd2497b8d5d876e27eaccaaa0d9de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368/commits/2cc7caca5c5164fdf9e5c38e6cb8e024afe9d6e3
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being able to modify the value on-the-fly before printing is very useful in
-practice.
+The grace period was long enough.
 ---
- lib/debug.nix   | 9 ++++++---
- lib/default.nix | 9 +++++----
- 2 files changed, 11 insertions(+), 7 deletions(-)
+ lib/debug.nix   | 8 ++------
+ lib/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/lib/debug.nix b/lib/debug.nix
-index d163e60b6957..d5e9473ff773 100644
+index d5e9473ff773..7eaa1bd9c8b1 100644
 --- a/lib/debug.nix
 +++ b/lib/debug.nix
-@@ -17,7 +17,8 @@ rec {
+@@ -102,10 +102,6 @@ rec {
+   # usage: { testX = allTrue [ true ]; }
+   testAllTrue = expr: { inherit expr; expected = map (x: true) expr; };
  
-   traceIf = p: msg: x: if p then trace msg x else x;
- 
--  traceVal = x: trace x x;
-+  traceValFn = f: x: trace (f x) x;
-+  traceVal = traceValFn id;
-   traceXMLVal = x: trace (builtins.toXML x) x;
-   traceXMLValMarked = str: x: trace (str + builtins.toXML x) x;
- 
-@@ -44,9 +45,11 @@ rec {
-                (modify depth snip x)) y;
- 
-   /* `traceSeq`, but the same value is traced and returned */
--  traceValSeq = v: traceVal (builtins.deepSeq v v);
-+  traceValSeqFn = f: v: traceVal f (builtins.deepSeq v v);
-+  traceValSeq = traceValSeqFn id;
-   /* `traceValSeq` but with fixed depth */
--  traceValSeqN = depth: v: traceSeqN depth v v;
-+  traceValSeqNFn = f: depth: v: traceSeqN depth (f v) v;
-+  traceValSeqN = traceValSeqNFn id;
- 
- 
-   # this can help debug your code as well - designed to not produce thousands of lines
+-  strict = v:
+-    trace "Warning: strict is deprecated and will be removed in the next release"
+-      (builtins.seq v v);
+-
+   # example: (traceCallXml "myfun" id 3) will output something like
+   # calling myfun arg 1: 3 result: 3
+   # this forces deep evaluation of all arguments and the result!
+@@ -119,10 +115,10 @@ rec {
+       in (str: expr:
+           if isFunction expr then
+             (arg:
+-              traceCallXml (builtins.add 1 nr) "${str}\n arg ${builtins.toString nr} is \n ${builtins.toXML (strict arg)}" (expr arg)
++              traceCallXml (builtins.add 1 nr) "${str}\n arg ${builtins.toString nr} is \n ${builtins.toXML (builtins.seq arg arg)}" (expr arg)
+             )
+           else
+-            let r = strict expr;
++            let r = builtins.seq expr expr;
+             in trace "${str}\n result:\n${builtins.toXML r}" r
+       );
+ }
 diff --git a/lib/default.nix b/lib/default.nix
-index c292ed33e1da..23e276732db6 100644
+index 23e276732db6..b3c4fdc0e59a 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -115,11 +115,12 @@ let
-       unknownModule mkOption;
-     inherit (types) isType setType defaultTypeMerge defaultFunctor
-       isOptionType mkOptionType;
--    inherit (debug) addErrorContextToAttrs traceIf traceVal
-+    inherit (debug) addErrorContextToAttrs traceIf traceVal traceValFn
+@@ -119,7 +119,7 @@ let
        traceXMLVal traceXMLValMarked traceSeq traceSeqN traceValSeq
--      traceValSeqN traceShowVal traceShowValMarked
--      showVal traceCall traceCall2 traceCall3 traceValIfNot runTests
--      testAllTrue strict traceCallXml attrNamesToStr;
-+      traceValSeqFn traceValSeqN traceValSeqNFn traceShowVal
-+      traceShowValMarked showVal traceCall traceCall2 traceCall3
-+      traceValIfNot runTests testAllTrue strict traceCallXml
-+      attrNamesToStr;
+       traceValSeqFn traceValSeqN traceValSeqNFn traceShowVal
+       traceShowValMarked showVal traceCall traceCall2 traceCall3
+-      traceValIfNot runTests testAllTrue strict traceCallXml
++      traceValIfNot runTests testAllTrue traceCallXml
+       attrNamesToStr;
      inherit (misc) maybeEnv defaultMergeArg defaultMerge foldArgs
        defaultOverridableDelayableArgs composedArgsAndFun
-       maybeAttrNullable maybeAttr ifEnable checkFlag getValue
