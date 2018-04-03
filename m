@@ -1,33 +1,31 @@
-From: "nyanloutre" <paul.trehiou@protonmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission: settings doc location changed
-Date: Tue, 03 Apr 2018 20:37:20 +0000
-Message-ID: <38407.patch.172ca5884be6@nixpkgs.nixlore.dev>
-In-Reply-To: <38407@nixpkgs.nixlore.dev>
-References: <38407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
+Date: Tue, 03 Apr 2018 20:38:51 +0000
+Message-ID: <38408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38407/commits/172ca5884be674452c105285cbd2308ca6ca31e6
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Use official release
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 4911a64c95d0..1cf85af2a06c 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -59,8 +59,8 @@ in
-           time the service starts). String values must be quoted, integer and
-           boolean values must not.
- 
--          See https://trac.transmissionbt.com/wiki/EditConfigFiles for
--          documentation.
-+          See https://github.com/transmission/transmission/wiki/Editing-Configuration-Files
-+          for documentation.
-         '';
-       };
- 
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38408
+base-commit: cc1d4addc541746aad69fa7e035c2b3566f5b4fa
