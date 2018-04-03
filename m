@@ -1,37 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "jiri-one" <jiri-one@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs.tcltls doesn't seem to work / add tcl.withPackages
-Date: Tue, 03 Apr 2018 20:23:46 +0000
-Message-ID: <38406@nixpkgs.nixlore.dev>
+Subject: Re: Containers: private networking broken with linux 4.14 and systemd 238
+Date: Tue, 03 Apr 2018 20:28:16 +0000
+Message-ID: <38341.c378386755@nixpkgs.nixlore.dev>
+In-Reply-To: <38341@nixpkgs.nixlore.dev>
+References: <38341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38406
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341#issuecomment-378386755
+X-GitHub-Login: jiri-one
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I can't see how to get the `nixpkgs.tcltls` package to work. It doesn't seem to be available to Tcl.
-
-### Steps to reproduce
-
-```
-> nix run nixpkgs.tcl nixpkgs.tcltls
-bash-3.2$ tclsh
-% package require tls
-can't find package tls
-```
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixpkgs-18.09pre133932.ee28e35ba37"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38406
+I can confirm it on Arch Linux - this bug is same with kernel 4.14 and systemd 238. With kernel 4.15 all works normaly.
