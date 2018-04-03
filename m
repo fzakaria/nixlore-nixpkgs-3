@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
-Date: Tue, 03 Apr 2018 21:04:56 +0000
-Message-ID: <38408.c378398895@nixpkgs.nixlore.dev>
-In-Reply-To: <38408@nixpkgs.nixlore.dev>
-References: <38408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libqtxdg: fix pkgconfig files
+Date: Tue, 03 Apr 2018 21:10:51 +0000
+Message-ID: <38410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408#issuecomment-378398895
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38410
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38408&attempt_id=85ab4ed4-1e0e-4e24-99da-a508a3b6d4f8)
+###### Motivation for this change
 
-Attempted: monero-gui
+Tried to build an out of tree package that depends on libqtxdg and it couldn't find the library using pkgconfig because of some incorrect paths in the pkgconfig files, see the commit message for details.
+I admit I'm not quite sure if this is correct way to fix this but worked for my specific use case and doesn't seem to affect compilation of in-tree packages that depend on this library.
 
-Partial log (click to expand)
-```
-[ 86%] Linking CXX executable ../../bin/monero-blockchain-import
-clang-5.0: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
-ld: framework not found PCSC
-clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [src/blockchain_utilities/CMakeFiles/blockchain_import.dir/build.make:189: bin/monero-blockchain-import] Error 1
-make[1]: *** [CMakeFiles/Makefile2:3126: src/blockchain_utilities/CMakeFiles/blockchain_import.dir/all] Error 2
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/kfh8znhdz79xka2h262128i5dmhwxwqq-monero-0.12.0.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/4y1j9nfq8ch7yg2cmwacjl5igxp6wnym-monero-gui-0.12.0.0.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/4y1j9nfq8ch7yg2cmwacjl5igxp6wnym-monero-gui-0.12.0.0.drv' failed
-```
+/cc @romildo
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38410
+base-commit: b705ac629f4ac3f4c5bfc8f8bf2f550511e3eeb6
