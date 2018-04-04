@@ -1,82 +1,76 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] pythonPackages.carrot: Move to own file
-Date: Wed, 04 Apr 2018 17:54:21 +0000
-Message-ID: <38439.patch.788cdea3c939@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pythonPackages.case: Move to own file
+Date: Wed, 04 Apr 2018 17:54:22 +0000
+Message-ID: <38439.patch.743b229c867d@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/788cdea3c93993955460de949fa3e9c2699bc0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/743b229c867d958061d8355b816f105a0a7521a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/carrot/default.nix         | 22 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +------------------
- 2 files changed, 23 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/carrot/default.nix
+ .../python-modules/case/default.nix           | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-----------------
+ 2 files changed, 21 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/case/default.nix
 
-diff --git a/pkgs/development/python-modules/carrot/default.nix b/pkgs/development/python-modules/carrot/default.nix
+diff --git a/pkgs/development/python-modules/case/default.nix b/pkgs/development/python-modules/case/default.nix
 new file mode 100644
-index 000000000000..3b976fb7ad9a
+index 000000000000..7b90b1561c0d
 --- /dev/null
-+++ b/pkgs/development/python-modules/carrot/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/case/default.nix
+@@ -0,0 +1,20 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, nose, amqplib, anyjson }:
++, six, nose, unittest2, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "carrot";
-+  version = "0.10.7";
++  pname = "case";
++  version = "1.5.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0s14rs2fgp1s2qa0avn8gj33lwc3k1hd4y9a2h6mhg487i7kfinb";
++    sha256 = "1zbhbw87izcxj9rvqg432a7r69ps2ks20mqq3g3hgd42sckcy3ca";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ amqplib anyjson ];
-+
-+  doCheck = false; # depends on the network
++  propagatedBuildInputs = [ six nose unittest2 mock ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/carrot;
-+    description = "AMQP Messaging Framework for Python";
++    homepage = https://github.com/celery/case;
++    description = "unittests utilities";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ad9259740e2..f16e32436c62 100644
+index f16e32436c62..751d427ecfd0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1438,28 +1438,7 @@ in {
+@@ -1440,24 +1440,7 @@ in {
  
-   cairosvg = callPackage ../development/python-modules/cairosvg {};
+   carrot = callPackage ../development/python-modules/carrot {};
  
--  carrot = buildPythonPackage rec {
--    name = "carrot-0.10.7";
+-  case = buildPythonPackage rec {
+-    name = "case-${version}";
+-    version = "1.5.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/carrot/${name}.tar.gz";
--      sha256 = "cb46374f3c883c580d142a79d2609883713a867cc86e0514163adce784ce2468";
+-      url = "mirror://pypi/c/case/${name}.tar.gz";
+-      sha256 = "1zbhbw87izcxj9rvqg432a7r69ps2ks20mqq3g3hgd42sckcy3ca";
 -    };
 -
--    buildInputs = with self; [ self.nose ];
--
--    propagatedBuildInputs =
--      [ self.amqplib
--        self.anyjson
--      ];
--
--    doCheck = false; # depends on the network
+-    propagatedBuildInputs = with self; [ six nose unittest2 mock ];
 -
 -    meta = {
--      homepage = https://pypi.python.org/pypi/carrot;
--      description = "AMQP Messaging Framework for Python";
+-      homepage = https://github.com/celery/case;
+-      description = "unittests utilities";
+-      license = licenses.bsd3;
 -    };
+-
 -  };
-+  carrot = callPackage ../development/python-modules/carrot {};
++  case = callPackage ../development/python-modules/case {};
  
-   case = buildPythonPackage rec {
-     name = "case-${version}";
+   cassandra-driver = buildPythonPackage rec {
+     name = "cassandra-driver-3.6.0";
