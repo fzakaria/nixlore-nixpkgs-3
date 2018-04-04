@@ -1,79 +1,76 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] pythonPackages.click_5: Move to own file
-Date: Wed, 04 Apr 2018 17:54:27 +0000
-Message-ID: <38439.patch.54c4b0408505@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] pythonPackages.click-log: Move to own file
+Date: Wed, 04 Apr 2018 17:54:28 +0000
+Message-ID: <38439.patch.0ac0cf46ec3f@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/54c4b040850580a520de7f54ce1a106d3e9fb40d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/0ac0cf46ec3f9df06b8b5d3783ef4375f94caf82
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/click/5_1.nix | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------------
- 2 files changed, 23 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/click/5_1.nix
+ .../python-modules/click-log/default.nix      | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-----------------
+ 2 files changed, 21 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/click-log/default.nix
 
-diff --git a/pkgs/development/python-modules/click/5_1.nix b/pkgs/development/python-modules/click/5_1.nix
+diff --git a/pkgs/development/python-modules/click-log/default.nix b/pkgs/development/python-modules/click-log/default.nix
 new file mode 100644
-index 000000000000..d1c39cc5d2c1
+index 000000000000..7229488a700f
 --- /dev/null
-+++ b/pkgs/development/python-modules/click/5_1.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/click-log/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, click }:
 +
 +buildPythonPackage rec {
-+  pname = "click";
-+  version = "5.1";
++  pname = "click-log";
++  version = "0.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0njsm0wn31l21bi118g5825ma5sa3rwn7v2x4wjd7yiiahkri337";
++    sha256 = "1r1x85023cslb2pwldd089jjk573mk3w78cnashs77wrx7yz8fj9";
 +  };
 +
++  propagatedBuildInputs = [ click ];
++
 +  meta = with stdenv.lib; {
-+    homepage = http://click.pocoo.org/;
-+    description = "Create beautiful command line interfaces in Python";
-+    longDescription = ''
-+      A Python package for creating beautiful command line interfaces in a
-+      composable way, with as little code as necessary.
-+    '';
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mog ];
++    homepage = https://github.com/click-contrib/click-log/;
++    description = "Logging integration for Click";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5bc4432c9d71..d68f0db7e245 100644
+index d68f0db7e245..122e9947928d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1540,25 +1540,7 @@ in {
+@@ -1542,24 +1542,7 @@ in {
  
-   click = callPackage ../development/python-modules/click {};
+   click_5 = callPackage ../development/python-modules/click/5_1.nix {};
  
--  click_5 = buildPythonPackage rec {
--    name = "click-5.1";
+-  click-log = buildPythonPackage rec {
+-    version = "0.2.1";
+-    name = "click-log-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/click/${name}.tar.gz";
--      sha256 = "0njsm0wn31l21bi118g5825ma5sa3rwn7v2x4wjd7yiiahkri337";
+-      url = "mirror://pypi/c/click-log/${name}.tar.gz";
+-      sha256 = "1r1x85023cslb2pwldd089jjk573mk3w78cnashs77wrx7yz8fj9";
 -    };
 -
+-    propagatedBuildInputs = with self; [ click ];
+-
 -    meta = {
--      homepage = http://click.pocoo.org/;
--      description = "Create beautiful command line interfaces in Python";
--      longDescription = ''
--        A Python package for creating beautiful command line interfaces in a
--        composable way, with as little code as necessary.
--      '';
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ mog ];
+-      homepage = https://github.com/click-contrib/click-log/;
+-      description = "Logging integration for Click";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ ];
 -    };
 -  };
-+  click_5 = callPackage ../development/python-modules/click/5_1.nix {};
++  click-log = callPackage ../development/python-modules/click-log {};
  
-   click-log = buildPythonPackage rec {
-     version = "0.2.1";
+   click-plugins = callPackage ../development/python-modules/click-plugins {};
+ 
