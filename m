@@ -1,24 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_custom: fix missing argument and add test
-Date: Wed, 04 Apr 2018 18:40:54 +0000
-Message-ID: <38034.rc179243424@nixpkgs.nixlore.dev>
-In-Reply-To: <38034.rc179206816@nixpkgs.nixlore.dev>
-References: <38034@nixpkgs.nixlore.dev> <38034.rc179206816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hdbscan: init at 0.8.12
+Date: Wed, 04 Apr 2018 19:38:03 +0000
+Message-ID: <37762.rc179259113@nixpkgs.nixlore.dev>
+In-Reply-To: <37762.rc178758753@nixpkgs.nixlore.dev>
+References: <37762@nixpkgs.nixlore.dev> <37762.rc178758753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38034#discussion_r179243424
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37762#discussion_r179259113
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -35,6 +35,8 @@ in {
->    extraMeta ? {},
->    # Whether to utilize the controversial import-from-derivation feature to parse the config
->    allowImportFromDerivation ? false,
-> +  # ignored
-> +  features ? null,
+> diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "hdbscan";
+> +  version = "0.8.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "scikit-learn-contrib";
+> +    repo = "hdbscan";
+> +    rev = "51fd5ed225d971daa7658d94814c8237a75a03e4";
 
-`features` has become a mandatory argument for kernels. I don't remember where it is passed as an argument, but without it evaluation fails because some other code expects to be able to pass a `features` argument. I'm not sure where that is, as I said, but this [override](https://github.com/roberth/nixpkgs/blob/b5d54b04b5e2fe3463f14c09226a351f7df9e6d4/pkgs/top-level/all-packages.nix#L13618) supports the idea.
-This ignores the `features` parameter entirely, which kind of seems appropriate for a custom kernel. Of course someone could write the code to validate the custom configuration against it and expose it via `passthru` but that's not going to be part of this bugfix.
+Hmm I have always been taking the latest revision instead of the tags; I'll keep an eye for it now. Should be fixed now.
