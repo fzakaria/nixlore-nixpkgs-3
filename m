@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-shell: init at 0.0.1
-Date: Wed, 04 Apr 2018 16:11:10 +0000
-Message-ID: <38433.c378656957@nixpkgs.nixlore.dev>
-In-Reply-To: <38433@nixpkgs.nixlore.dev>
-References: <38433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.zfsUnstable: 2018-02-02 -> 2018-04-04
+Date: Wed, 04 Apr 2018 16:11:18 +0000
+Message-ID: <38434.c378657008@nixpkgs.nixlore.dev>
+In-Reply-To: <38434@nixpkgs.nixlore.dev>
+References: <38434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38433#issuecomment-378656957
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38434#issuecomment-378657008
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-shell also respects overlays for building VMs and the current user profile/shell environment: https://github.com/Mic92/nixos-shell/blob/master/share/nixos-shell/nixos-shell.nix#L5
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38434&attempt_id=4e210dd7-2ff4-44ec-99cf-fc98a376c206)
+
+Attempted: linuxPackages.splUnstable, linuxPackages.zfsUnstable
+
+Partial log (click to expand)
+```
+/nix/store/w78mkd53sj69g0rp6yjx8ah6gmxrp7k3-spl-2018-03-09-4.14.32
+/nix/store/7amisrv8336v0r0g1khzy2xzmgw6l003-zfs-kernel-2018-04-04-4.14.32
+```
