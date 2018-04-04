@@ -1,17 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clementine requires unfree libspotify to build
-Date: Wed, 04 Apr 2018 18:33:18 +0000
-Message-ID: <38315.c378700875@nixpkgs.nixlore.dev>
-In-Reply-To: <38315@nixpkgs.nixlore.dev>
-References: <38315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3b: fix build inputs and library/binary paths
+Date: Wed, 04 Apr 2018 18:35:34 +0000
+Message-ID: <38437.c378701586@nixpkgs.nixlore.dev>
+In-Reply-To: <38437@nixpkgs.nixlore.dev>
+References: <38437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38315#issuecomment-378700875
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38437#issuecomment-378701586
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh am I missing something?
+Made the following fixes:
 
-As mentioned above it seems as the free celementine build requires libspotify, so my suggestion would be to make clementineFree the default and rename clementine to clementineUnfree and then we wouldn’t actually have to mess around with config.allowUnfree conditionals, right? :)
+- cdparanoia into library path
+- flac into bin path
+- propagated build inputs to build inputs
+
+At least the original issue is fixed. It's possible that there are some other packages that should be still added to library or binary path but don't know about those.
