@@ -1,33 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monthly update for Gambit and Gerbil
-Date: Wed, 04 Apr 2018 13:05:31 +0000
-Message-ID: <38365.c378592669@nixpkgs.nixlore.dev>
-In-Reply-To: <38365@nixpkgs.nixlore.dev>
-References: <38365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add documentation for weechat
+Date: Wed, 04 Apr 2018 13:06:07 +0000
+Message-ID: <38428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38365#issuecomment-378592669
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38428
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38365&attempt_id=51d2eebd-1b24-452e-9eae-9c5b9f1d3d85)
+###### Motivation for this change
 
-Attempted: gambit, gambit-unstable, gerbil-unstable
+It took me quite some time to understand there actually was documentation for `weechat`, so here are a few more pointers to the right place.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: garbil
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03/lib/gerbil/compiler/optimize-ann__0.o1
-shrinking /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03/lib/gerbil/compiler/optimize-ann__rt.o1
-shrinking /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03/lib/gerbil/compiler/driver__rt.o1
-shrinking /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03/lib/gerbil/core$_expander-runtime___rt.o1
-shrinking /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03/lib/gerbil/core$_sugar_$_sugar_1___rt.o1
-patching script interpreter paths in /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03
-checking for references to /tmp/nix-build-gerbil-unstable-2018-04-03.drv-0 in /nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03...
-/nix/store/bgw6s7sb75av0af2fh7xxzsq3zricn2n-gambit-4.8.9
-/nix/store/2ax53lahij9pmiwscq1ndc5b4i6mxkwb-gambit-unstable-2018-03-26
-/nix/store/38pa6ljzhx3n66br3vss039v9ydqfhl5-gerbil-unstable-2018-04-03
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38428
+base-commit: ed92418b96662e6e203ae7ddbeb1572160877816
