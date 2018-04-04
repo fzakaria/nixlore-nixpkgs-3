@@ -1,77 +1,75 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pythonPackages.EasyProcess: Move to own file
-Date: Wed, 04 Apr 2018 17:55:23 +0000
-Message-ID: <38439.patch.ef4a84007ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] pythonPackages.requests-mock: 1.3.0 -> 1.4.0
+Date: Wed, 04 Apr 2018 17:55:24 +0000
+Message-ID: <38439.patch.a67741983642@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/ef4a84007ed752f4214f4bcab3c501ddd10c184a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/a6774198364239267e418d98c7094830010c31c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/easyprocess/default.nix    | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/easyprocess/default.nix
+ .../python-modules/requests-mock/default.nix  | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +--------------
+ 2 files changed, 22 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/requests-mock/default.nix
 
-diff --git a/pkgs/development/python-modules/easyprocess/default.nix b/pkgs/development/python-modules/easyprocess/default.nix
+diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
 new file mode 100644
-index 000000000000..dc5784aafb7e
+index 000000000000..ef87c4f10195
 --- /dev/null
-+++ b/pkgs/development/python-modules/easyprocess/default.nix
++++ b/pkgs/development/python-modules/requests-mock/default.nix
 @@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchPypi, python
++, mock, testrepository, testtools
++, requests, six }:
 +
 +buildPythonPackage rec {
-+  pname = "EasyProcess";
-+  version = "0.2.3";
++  pname = "requests-mock";
++  version = "1.4.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "07z6485bjxkmx26mp1p1ww19d10qavw0s006bidzailsvk543qll";
++    sha256 = "2931887853c42e1d73879983d5bf03041109472991c5b4b8dba5d11ed23b9d0b";
 +  };
 +
-+  # No tests
-+  doCheck = false;
++  patchPhase = ''
++    sed -i 's@python@${python.interpreter}@' .testr.conf
++  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Easy to use python subprocess interface";
-+    homepage = https://github.com/ponty/EasyProcess;
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ layus ];
-+  };
++  checkInputs = [ mock testrepository testtools ];
++
++  propagatedBuildInputs = [ requests six ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb26a1c870d9..1fde0b383d73 100644
+index 1fde0b383d73..bd24d8a185da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2213,24 +2213,7 @@ in {
+@@ -9567,22 +9567,7 @@ in {
  
-   easydict = callPackage ../development/python-modules/easydict { };
+   olefile = callPackage ../development/python-modules/olefile { };
  
--  EasyProcess = buildPythonPackage rec {
--    name = "EasyProcess-0.2.3";
+-  requests-mock = buildPythonPackage rec {
+-    name = "requests-mock-${version}";
+-    version = "1.3.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/E/EasyProcess/${name}.tar.gz";
--      sha256 = "94e241cadc9a46f55b5c06000df85618849602e7e1865b8de87576b90a22e61f";
+-      url = "mirror://pypi/r/requests-mock/${name}.tar.gz";
+-      sha256 = "0jr997dvk6zbmhvbpcv3rajrgag69mcsm1ai3w3rgk2jdh6rg1mx";
 -    };
 -
--    # No tests
--    doCheck = false;
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
+-    '';
 -
--    meta = {
--      description = "Easy to use python subprocess interface";
--      homepage = "https://github.com/ponty/EasyProcess";
--      license = licenses.bsdOriginal;
--      maintainers = with maintainers; [ layus ];
--    };
+-    buildInputs = with self; [ pbr testtools testrepository mock ];
+-    propagatedBuildInputs = with self; [ six requests ];
 -  };
-+  EasyProcess = callPackage ../development/python-modules/easyprocess { };
++  requests-mock = callPackage ../development/python-modules/requests-mock { };
  
-   easy-thumbnails = callPackage ../development/python-modules/easy-thumbnails { };
- 
+   mox3 = buildPythonPackage rec {
+     name = "mox3-${version}";
