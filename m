@@ -1,71 +1,78 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pythonPackages.pbkdf2: Move to own file
-Date: Wed, 04 Apr 2018 17:54:46 +0000
-Message-ID: <38439.patch.e72e47c666b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.pycontracts: Move to own file
+Date: Wed, 04 Apr 2018 17:54:47 +0000
+Message-ID: <38439.patch.1c69fccc81d5@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/e72e47c666b2af85312299b2b5cbdedf3a523323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/1c69fccc81d55ab134aeb61b277506321ee3808a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pbkdf2/default.nix          | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             | 16 +---------------
- 2 files changed, 19 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/pbkdf2/default.nix
+ .../python-modules/pycontracts/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycontracts/default.nix
 
-diff --git a/pkgs/development/python-modules/pbkdf2/default.nix b/pkgs/development/python-modules/pbkdf2/default.nix
+diff --git a/pkgs/development/python-modules/pycontracts/default.nix b/pkgs/development/python-modules/pycontracts/default.nix
 new file mode 100644
-index 000000000000..c83cada08f2e
+index 000000000000..bd933b872ab5
 --- /dev/null
-+++ b/pkgs/development/python-modules/pbkdf2/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pycontracts/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, nose, pyparsing, decorator, six }:
 +
 +buildPythonPackage rec {
-+  pname = "pbkdf2";
-+  version = "1.3";
++  pname = "PyContracts";
++  version = "1.7.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0yb99rl2mbsaamj571s1mf6vgniqh23v98k4632150hjkwv9fqxc";
++    sha256 = "0rdc9pz08885vqkazjc3lyrrghmf3jzxnlsgpn8akl808x1qrfqf";
 +  };
 +
-+  # ImportError: No module named test
-+  doCheck = false;
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ pyparsing decorator six ];
 +
 +  meta = with stdenv.lib; {
-+    maintainers = with maintainers; [ domenkozar ];
++    description = "Allows to declare constraints on function parameters and return values";
++    homepage = https://pypi.python.org/pypi/PyContracts;
++    license = licenses.lgpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 361d62676d8b..c76d963fe930 100644
+index c76d963fe930..7605f7fe028b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1832,21 +1832,7 @@ in {
+@@ -1840,25 +1840,7 @@ in {
  
-   detox = callPackage ../development/python-modules/detox { };
+   pycollada = callPackage ../development/python-modules/pycollada { };
  
--  pbkdf2 = buildPythonPackage rec {
--    name = "pbkdf2-1.3";
+-  pycontracts = buildPythonPackage rec {
+-    version = "1.7.9";
+-    name = "PyContracts-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pbkdf2/${name}.tar.gz";
--      sha256 = "ac6397369f128212c43064a2b4878038dab78dab41875364554aaf2a684e6979";
+-      url = "mirror://pypi/P/PyContracts/${name}.tar.gz";
+-      sha256 = "0rdc9pz08885vqkazjc3lyrrghmf3jzxnlsgpn8akl808x1qrfqf";
 -    };
 -
--    # ImportError: No module named test
--    doCheck = false;
+-    buildInputs = with self; [ nose ];
+-
+-    propagatedBuildInputs = with self; [ pyparsing decorator six ];
 -
 -    meta = {
--      maintainers = with maintainers; [ domenkozar ];
+-      description = "Allows to declare constraints on function parameters and return values";
+-      homepage = https://pypi.python.org/pypi/PyContracts;
+-      license = licenses.lgpl2;
 -    };
 -  };
-+  pbkdf2 = callPackage ../development/python-modules/pbkdf2 { };
++  pycontracts = callPackage ../development/python-modules/pycontracts { };
  
-   bcrypt = callPackage ../development/python-modules/bcrypt { };
- 
+   pycparser = buildPythonPackage rec {
+     name = "pycparser-${version}";
