@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocksdb_lite: Fix
-Date: Wed, 04 Apr 2018 01:39:02 +0000
-Message-ID: <38415.c378452207@nixpkgs.nixlore.dev>
+Date: Wed, 04 Apr 2018 01:40:11 +0000
+Message-ID: <38415.c378452407@nixpkgs.nixlore.dev>
 In-Reply-To: <38415@nixpkgs.nixlore.dev>
 References: <38415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378452207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378452407
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=2193a82e-25d3-4283-aa2c-3217c8c83aca)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=7887ba60-b3a6-4398-bc54-7e1601b2a4ed)
 
 Attempted: rocksdb_lite
 
 Partial log (click to expand)
 ```
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h0bbb3prljsrsk58miq50xrn0b2y178m-rocksdb-5.10.3/lib
-patching script interpreter paths in /nix/store/h0bbb3prljsrsk58miq50xrn0b2y178m-rocksdb-5.10.3
-checking for references to /tmp/nix-build-rocksdb-5.10.3.drv-0 in /nix/store/h0bbb3prljsrsk58miq50xrn0b2y178m-rocksdb-5.10.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/720ahgsfxjxqsmr9nd7v9h9fhqg5m4mj-rocksdb-5.10.3-static
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/720ahgsfxjxqsmr9nd7v9h9fhqg5m4mj-rocksdb-5.10.3-static/lib
-patching script interpreter paths in /nix/store/720ahgsfxjxqsmr9nd7v9h9fhqg5m4mj-rocksdb-5.10.3-static
-checking for references to /tmp/nix-build-rocksdb-5.10.3.drv-0 in /nix/store/720ahgsfxjxqsmr9nd7v9h9fhqg5m4mj-rocksdb-5.10.3-static...
-/nix/store/lkgb53pxif3x3sc0wmznfzc78h40m2xz-rocksdb-5.10.3-dev
+./util/coding.h: In function 'uint64_t rocksdb::DecodeFixed64(const char*)':
+./util/coding.h:114:1: warning: control reaches end of non-void function [-Wreturn-type]
+ }
+ ^
+make: *** [Makefile:1835: table/block_based_table_builder.o] Error 1
+make: *** [Makefile:1835: db/db_impl_files.o] Error 1
+make: *** [Makefile:1835: db/db_impl_readonly.o] Error 1
+make: *** [Makefile:1835: db/db_impl_compaction_flush.o] Error 1
+builder for '/nix/store/x7w593dyg5cwq0gdfxcfq11bzjhsac8p-rocksdb-5.10.3.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/x7w593dyg5cwq0gdfxcfq11bzjhsac8p-rocksdb-5.10.3.drv' failed
 ```
