@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20171029 -> 1.20180328
-Date: Wed, 04 Apr 2018 11:05:22 +0000
-Message-ID: <38400.c378562919@nixpkgs.nixlore.dev>
-In-Reply-To: <38400@nixpkgs.nixlore.dev>
-References: <38400@nixpkgs.nixlore.dev>
+Subject: Re: Wrong permissions for /nix/var/nix/profiles/per-user with Nix 2.0
+Date: Wed, 04 Apr 2018 11:08:00 +0000
+Message-ID: <38421.closed.1522840080@nixpkgs.nixlore.dev>
+In-Reply-To: <38421@nixpkgs.nixlore.dev>
+References: <38421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38400#issuecomment-378562919
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38421
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg ohh nice, did not know that! Maybe we should then drop the stuff in `hardfp/opt/vc` in the firmware package. And `raspberry-tools` should maybe be split up into `tools` and `libs`. I wanted to compile `https://github.com/thaytan/gst-rpicamsrc` and that requires the `libmmal` and other stuff from the raspberry pi libraries. However, I did not know that the `raspberry-tools` contains these libraries.
+Closed.
