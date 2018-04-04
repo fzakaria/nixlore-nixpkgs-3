@@ -1,23 +1,48 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_custom: fix missing argument and add test
-Date: Wed, 04 Apr 2018 20:16:23 +0000
-Message-ID: <38034.rc179268853@nixpkgs.nixlore.dev>
-In-Reply-To: <38034.rc179206816@nixpkgs.nixlore.dev>
-References: <38034@nixpkgs.nixlore.dev> <38034.rc179206816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.wordfreq and dependencies
+Date: Wed, 04 Apr 2018 21:02:55 +0000
+Message-ID: <37784.c378744268@nixpkgs.nixlore.dev>
+In-Reply-To: <37784@nixpkgs.nixlore.dev>
+References: <37784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38034#discussion_r179268853
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37784#issuecomment-378744268
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -35,6 +35,8 @@ in {
->    extraMeta ? {},
->    # Whether to utilize the controversial import-from-derivation feature to parse the config
->    allowImportFromDerivation ? false,
-> +  # ignored
-> +  features ? null,
+@dotlambda I think I managed to address all your concerns but one: I tried to get wordfreq's tests going by switching to `fetchFromGitHub` and triggering nose tests like you instructed me to do for `hdbscan`. However the tests fail:
 
-Ah, thanks for the follow up! (I reviewed it a bit 'out of context' since I was busy earlier and hadn't looked deeper). This otherwise looks good to me; I'll merge this (and the backport) soon...
+    OSError: Couldn't find the MeCab dictionary named 'mecab-ko-dic'.
+    You should download or use your system's package manager to install
+    the 'mecab-ko-dic' package.
+
+    We looked in the following locations:
+        /homeless-shelter/.local/lib/mecab/dic/mecab-ko-dic
+        /homeless-shelter/.local/lib/mecab/dic/ko-dic
+        /var/lib/mecab/dic/mecab-ko-dic
+        /var/lib/mecab/dic/ko-dic
+        /var/local/lib/mecab/dic/mecab-ko-dic
+        /var/local/lib/mecab/dic/ko-dic
+        /usr/lib/mecab/dic/mecab-ko-dic
+        /usr/lib/mecab/dic/ko-dic
+        /usr/local/lib/mecab/dic/mecab-ko-dic
+        /usr/local/lib/mecab/dic/ko-dic
+
+    Name                        Stmts   Miss  Cover
+    -----------------------------------------------
+    wordfreq/__init__.py          116     11    91%
+    wordfreq/language_info.py      32      0   100%
+    wordfreq/mecab.py              33      9    73%
+    wordfreq/preprocess.py         35      0   100%
+    wordfreq/tokens.py             50      7    86%
+    wordfreq/transliterate.py       9      1    89%
+    -----------------------------------------------
+    TOTAL                         275     28    90%
+    ----------------------------------------------------------------------
+    Ran 31 tests in 5.301s
+
+[The first hit on Google](https://bitbucket.org/eunjeon/mecab-ko-dic) is all in Korean, which makes sense for a Korean dictionary package. I guess since `wordfreq` looks for this inside `mecab`'s install directory, I guess it may be some sort of plugin or extension to the main package, but I am uncertain. 
+
+I am not sure how to proceed at the moment, perhaps you have an idea?
