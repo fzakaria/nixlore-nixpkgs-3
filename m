@@ -1,31 +1,21 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] weechat: forward metadata to wrapper
-Date: Wed, 04 Apr 2018 13:06:10 +0000
-Message-ID: <38428.patch.fe2179098982@nixpkgs.nixlore.dev>
-In-Reply-To: <38428@nixpkgs.nixlore.dev>
-References: <38428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypifw: 1.20171029 -> 1.20180328
+Date: Wed, 04 Apr 2018 13:08:15 +0000
+Message-ID: <38400.c378593406@nixpkgs.nixlore.dev>
+In-Reply-To: <38400@nixpkgs.nixlore.dev>
+References: <38400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38428/commits/fe21790989824ae60e625e5116d00543f808cbc1
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38400#issuecomment-378593406
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/weechat/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> Maybe we should then drop the stuff in hardfp/opt/vc in the firmware package.
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 7439454489a9..b2ea28f0cf85 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -122,4 +122,7 @@ in if configure == null then weechat else
-     export WEECHAT_EXTRA_LIBDIR=${pluginsDir}
-     ${lib.concatMapStringsSep "\n" (p: lib.optionalString (p ? extraEnv) p.extraEnv) plugins}
-     exec ${weechat}/bin/weechat "$@"
--  '') // { unwrapped = weechat; }
-+  '') // {
-+    unwrapped = weechat;
-+    meta = weechat.meta;
-+  }
+It is dropped on master.
+
+> And raspberry-tools should maybe be split up into tools and libs.
+
+That is probably not feasible given that it's one CMake project that builds both of them. But if you do know a better name than `raspberrypi-tools` (or a name that some other distro uses for them) we can still rename the package.
