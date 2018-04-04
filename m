@@ -1,27 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: enable darwin build
-Date: Wed, 04 Apr 2018 08:28:29 +0000
-Message-ID: <38337.rc179061876@nixpkgs.nixlore.dev>
-In-Reply-To: <38337.rc179043188@nixpkgs.nixlore.dev>
-References: <38337@nixpkgs.nixlore.dev> <38337.rc179043188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Monthly update for Gambit and Gerbil
+Date: Wed, 04 Apr 2018 08:33:33 +0000
+Message-ID: <38365.c378523545@nixpkgs.nixlore.dev>
+In-Reply-To: <38365@nixpkgs.nixlore.dev>
+References: <38365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38337#discussion_r179061876
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38365#issuecomment-378523545
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ngrok-2/default.nix b/pkgs/tools/networking/ngrok-2/default.nix
-> @@ -1,31 +1,38 @@
-> [...]
-> -  } else if stdenv.system == "x86_64-linux" then fetchurl {
-> +  } else if stdenv.isLinux && stdenv.isx86_64 then fetchurl {
->      url = "https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-linux-amd64.tgz";
->      sha256 = "1mn9iwgy6xzrjihikwc2k2j59igqmph0cwx17qp0ziap9lp5xxad";
-> +  } else if stdenv.isDarwin then fetchurl {
-> +    url = "https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-darwin-386.zip";
-> +    sha256 = "0yfd250b55wcpgqd00rqfaa7a82f35fmybb31q5xwdbgc2i47pbh";
->    } else throw "platform ${stdenv.system} not supported!";
-
-you mean `stdenv.system == "x86_64-darwin"`?
+@marsam does this mean that you have tested it on Darwin, or does that mean you want to use ofborg for such a test? (Given there is a merge conflict here and that the platform change is not likely to be a merge conflict, feel free to ping me if you open a PR for such a platform set change)
