@@ -1,76 +1,73 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] pythonPackages.dateutil_1_5: Move to own file
-Date: Wed, 04 Apr 2018 17:55:14 +0000
-Message-ID: <38439.patch.7ebc5dfad2dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] pythonPackages.derpconf: Move to own file
+Date: Wed, 04 Apr 2018 17:55:15 +0000
+Message-ID: <38439.patch.1be2158445fe@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/7ebc5dfad2dd878e8e7952a05816230bb2e4427e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/1be2158445fec685b56e11c08b0af097700fa5d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dateutil/1_5.nix           | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-----------------
- 2 files changed, 21 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/dateutil/1_5.nix
+ .../python-modules/derpconf/default.nix       | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +----------------
+ 2 files changed, 20 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/derpconf/default.nix
 
-diff --git a/pkgs/development/python-modules/dateutil/1_5.nix b/pkgs/development/python-modules/dateutil/1_5.nix
+diff --git a/pkgs/development/python-modules/derpconf/default.nix b/pkgs/development/python-modules/derpconf/default.nix
 new file mode 100644
-index 000000000000..6580b0e10070
+index 000000000000..9968ab044af2
 --- /dev/null
-+++ b/pkgs/development/python-modules/dateutil/1_5.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six }:
++++ b/pkgs/development/python-modules/derpconf/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, six }:
 +
 +buildPythonPackage rec {
-+  pname = "python-dateutil";
-+  version = "1.5";
-+  disabled = isPy3k;
++  pname = "derpconf";
++  version = "0.4.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "02dhw57jf5kjcp7ng1if7vdrbnlpb9yjmz7wygwwvf3gni4766bg";
++    sha256 = "0si3xnhyjk8dykr377v35bldsjv1ikgx4ff3crizwxv47ag42aci";
 +  };
 +
 +  propagatedBuildInputs = [ six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Powerful extensions to the standard datetime module";
-+    homepage = https://pypi.python.org/pypi/python-dateutil;
-+    license = "BSD-style";
++    description = "derpconf abstracts loading configuration files for your app";
++    homepage = https://github.com/globocom/derpconf;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8af3054e7db4..d0159a61c6da 100644
+index d0159a61c6da..5ecbea55122b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2077,24 +2077,7 @@ in {
-   dateutil = self.python-dateutil;
+@@ -2085,22 +2085,7 @@ in {
  
-   # Buildbot 0.8.7p1 needs dateutil==1.5
--  dateutil_1_5 = buildPythonPackage (rec {
--    name = "dateutil-1.5";
+   demjson = callPackage ../development/python-modules/demjson { };
+ 
+-  derpconf = self.buildPythonPackage rec {
+-    name = "derpconf-0.4.9";
 -
--    disabled = isPy3k;
+-    propagatedBuildInputs = with self; [ six ];
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
--      sha256 = "02dhw57jf5kjcp7ng1if7vdrbnlpb9yjmz7wygwwvf3gni4766bg";
+-      url = "mirror://pypi/d/derpconf/${name}.tar.gz";
+-      sha256 = "9129419e3a6477fe6366c339d2df8c614bdde82a639f33f2f40d4de9a1ed236a";
 -    };
--
--    propagatedBuildInputs = with self; [ self.six ];
 -
 -    meta = {
--      description = "Powerful extensions to the standard datetime module";
--      homepage = https://pypi.python.org/pypi/python-dateutil;
--      license = "BSD-style";
+-      description = "derpconf abstracts loading configuration files for your app";
+-      homepage = https://github.com/globocom/derpconf;
+-      license = licenses.mit;
 -    };
--  });
-+  dateutil_1_5 = callPackage ../development/python-modules/dateutil/1_5.nix { };
+-  };
++  derpconf = callPackage ../development/python-modules/derpconf { };
  
-   decorator = callPackage ../development/python-modules/decorator { };
- 
+   deskcon = self.buildPythonPackage rec {
+     name = "deskcon-0.3";
