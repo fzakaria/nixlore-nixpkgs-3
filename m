@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Add Rtree library
-Date: Wed, 04 Apr 2018 16:39:02 +0000
-Message-ID: <36760.merged.1522859942@nixpkgs.nixlore.dev>
-In-Reply-To: <36760@nixpkgs.nixlore.dev>
-References: <36760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_client: use qt56
+Date: Wed, 04 Apr 2018 16:56:19 +0000
+Message-ID: <37004.c378670782@nixpkgs.nixlore.dev>
+In-Reply-To: <37004@nixpkgs.nixlore.dev>
+References: <37004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36760
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37004#issuecomment-378670782
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9484875bcc1918945d373e0ea46ffff938adb05.
+ping @nathanielbaxter
