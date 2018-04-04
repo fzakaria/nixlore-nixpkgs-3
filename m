@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set changes
-Date: Wed, 04 Apr 2018 19:29:39 +0000
-Message-ID: <38439.merged.1522870179@nixpkgs.nixlore.dev>
-In-Reply-To: <38439@nixpkgs.nixlore.dev>
-References: <38439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
+Date: Wed, 04 Apr 2018 19:36:46 +0000
+Message-ID: <38408.c378719829@nixpkgs.nixlore.dev>
+In-Reply-To: <38408@nixpkgs.nixlore.dev>
+References: <38408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408#issuecomment-378719829
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b4a517841b73e16cbc2e5390e7bff210684c82de.
+@Mic92 ^ it's in darwin.frameworks
