@@ -1,80 +1,89 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] pythonPackages.pycparser: Move to own file
-Date: Wed, 04 Apr 2018 17:54:48 +0000
-Message-ID: <38439.patch.8fab23d694c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pythonPackages.pytestcache: Move to own file
+Date: Wed, 04 Apr 2018 17:54:49 +0000
+Message-ID: <38439.patch.e805ce8d5c50@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/8fab23d694c58e3c63b3ab1431d9090b50c88a07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/e805ce8d5c50953cddf261959d7525a8c6e6740d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycparser/default.nix      | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +-----------------
- 2 files changed, 23 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pycparser/default.nix
+ .../python-modules/pytestcache/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +---------------
+ 2 files changed, 29 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytestcache/default.nix
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
+diff --git a/pkgs/development/python-modules/pytestcache/default.nix b/pkgs/development/python-modules/pytestcache/default.nix
 new file mode 100644
-index 000000000000..afc3bc42dc2a
+index 000000000000..2875bf88340f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, python }:
++++ b/pkgs/development/python-modules/pytestcache/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, pytest, execnet }:
 +
 +buildPythonPackage rec {
-+  pname = "pycparser";
-+  version = "2.14";
++  pname = "pytest-cache";
++  version = "1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0wvzyb6rxsfj3xcnpa4ynbh9qc7rrbk2277d5wqpphmx9akv8nbr";
++    sha256 = "1a873fihw4rhshc722j4h6j7g3nj7xpgsna9hhg3zn6ksknnhx5y";
 +  };
 +
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ execnet ];
++
 +  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s tests
++    py.test
 +  '';
 +
++  # Too many failing tests. Are they maintained?
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "C parser in Python";
-+    homepage = https://github.com/eliben/pycparser;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ domenkozar ];
++    license = licenses.mit;
++    homepage = https://pypi.python.org/pypi/pytest-cache/;
++    description = "pytest plugin with mechanisms for caching across test runs";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7605f7fe028b..dd9d9d42ed8b 100644
+index dd9d9d42ed8b..28bd69d55272 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1842,26 +1842,7 @@ in {
+@@ -1914,29 +1914,7 @@ in {
  
-   pycontracts = callPackage ../development/python-modules/pycontracts { };
+   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
  
--  pycparser = buildPythonPackage rec {
--    name = "pycparser-${version}";
--    version = "2.14";
--
+-  pytestcache = buildPythonPackage rec {
+-    name = "pytest-cache-1.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pycparser/${name}.tar.gz";
--      sha256 = "7959b4a74abdc27b312fed1c21e6caf9309ce0b29ea86b591fd2e99ecdf27f73";
+-      url = "mirror://pypi/p/pytest-cache/pytest-cache-1.0.tar.gz";
+-      sha256 = "1a873fihw4rhshc722j4h6j7g3nj7xpgsna9hhg3zn6ksknnhx5y";
 -    };
+-
+-    buildInputs = with self; [ pytest];
+-    propagatedBuildInputs = with self ; [ execnet ];
 -
 -    checkPhase = ''
--      ${python.interpreter} -m unittest discover -s tests
+-      py.test
 -    '';
 -
+-    # Too many failing tests. Are they maintained?
+-    doCheck = false;
+-
 -    meta = {
--      description = "C parser in Python";
--      homepage = https://github.com/eliben/pycparser;
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ domenkozar ];
+-      license = licenses.mit;
+-      homepage = "https://pypi.python.org/pypi/pytest-cache/";
+-      description = "pytest plugin with mechanisms for caching across test runs";
 -    };
 -  };
-+  pycparser = callPackage ../development/python-modules/pycparser { };
++  pytestcache = callPackage ../development/python-modules/pytestcache { };
  
-   pydub = callPackage ../development/python-modules/pydub {};
- 
+   pytest-catchlog = buildPythonPackage rec {
+     name = "pytest-catchlog-1.2.2";
