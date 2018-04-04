@@ -1,15 +1,15 @@
-From: "ddevault" <ddevault@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove wlroots and rootston
-Date: Wed, 04 Apr 2018 01:54:35 +0000
-Message-ID: <38344.c378454728@nixpkgs.nixlore.dev>
-In-Reply-To: <38344@nixpkgs.nixlore.dev>
-References: <38344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbursttools: Fix build
+Date: Wed, 04 Apr 2018 01:56:20 +0000
+Message-ID: <38412.c378455123@nixpkgs.nixlore.dev>
+In-Reply-To: <38412@nixpkgs.nixlore.dev>
+References: <38412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38344#issuecomment-378454728
-X-GitHub-Login: ddevault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38412#issuecomment-378455123
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg build xbursttools
