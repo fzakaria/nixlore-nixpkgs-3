@@ -1,28 +1,35 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsibreak: init at 0.12.8
-Date: Wed, 04 Apr 2018 17:30:01 +0000
-Message-ID: <38340.rc179222167@nixpkgs.nixlore.dev>
-In-Reply-To: <38340.patch.c656648d7971@nixpkgs.nixlore.dev>
-References: <38340@nixpkgs.nixlore.dev> <38340.patch.c656648d7971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ocsigen_deriving: 0.7.1 -> 0.8.1
+Date: Wed, 04 Apr 2018 17:36:41 +0000
+Message-ID: <38438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38340#discussion_r179222167
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38438
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rsibreak/default.nix b/pkgs/applications/misc/rsibreak/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  name = "rsibreak-${version}${revision}";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.kde.org/stable/${pname}/${version}/${name}.tar.xz";
-> +    sha256 = "1qn9xdjx9zzw47jsj7f4nkqmrangfhdgafm2jxm7cm6z6kcvzr28";
-> +  };
-> +
-> +  meta = with lib; {
+###### Motivation for this change
 
-Could you move this attribute at the end of the derivation?
-Otherwise, LGTM
+Fix build with OCaml 4.06.
+
+Also fixes `optcomp` and its build system.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38438
+base-commit: 6423bdf98039460a30c2b371d0c28c5eae04794d
