@@ -1,71 +1,73 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] pythonPackages.atomicwrites: Move to own file
-Date: Wed, 04 Apr 2018 17:53:49 +0000
-Message-ID: <38439.patch.db6d615e6e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] pythonPackages.attrdict: Move to own file
+Date: Wed, 04 Apr 2018 17:53:50 +0000
+Message-ID: <38439.patch.4e2d86cf7fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/db6d615e6e0c01a62b7d48ca0e2b33cb5587b2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/4e2d86cf7fc4b6b0452d3f256d7349868c5bf199
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atomicwrites/default.nix     | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              | 17 +----------------
- 2 files changed, 18 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/atomicwrites/default.nix
+ .../python-modules/attrdict/default.nix       | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +----------------
+ 2 files changed, 20 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/attrdict/default.nix
 
-diff --git a/pkgs/development/python-modules/atomicwrites/default.nix b/pkgs/development/python-modules/atomicwrites/default.nix
+diff --git a/pkgs/development/python-modules/attrdict/default.nix b/pkgs/development/python-modules/attrdict/default.nix
 new file mode 100644
-index 000000000000..724f662e5d3c
+index 000000000000..c6a9151d9111
 --- /dev/null
-+++ b/pkgs/development/python-modules/atomicwrites/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/attrdict/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, coverage, nose, six }:
 +
 +buildPythonPackage rec {
-+  pname = "atomicwrites";
-+  version = "0.1.9";
++  pname = "attrdict";
++  version = "2.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
++    sha256 = "1lrailzxy40dx6sn1hbpnpqfbg7ar75dfj41kx0480wyh39vdbl6";
 +  };
 +
++  propagatedBuildInputs = [ coverage nose six ];
++
 +  meta = with stdenv.lib; {
-+    description = "Atomic file writes on POSIX";
-+    homepage = https://pypi.python.org/pypi/atomicwrites;
-+    maintainers = with maintainers; [ matthiasbeyer ];
++    description = "A dict with attribute-style access";
++    homepage = https://github.com/bcj/AttrDict;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de5c441cc46a..9da99a4b8add 100644
+index 9da99a4b8add..6753c0aaab81 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -557,22 +557,7 @@ in {
+@@ -564,22 +564,7 @@ in {
  
-   atomiclong = callPackage ../development/python-modules/atomiclong { };
+   astroid = callPackage ../development/python-modules/astroid { };
  
--  atomicwrites = buildPythonPackage rec {
--    version = "0.1.9";
--    name = "atomicwrites-${version}";
+-  attrdict = buildPythonPackage (rec {
+-    name = "attrdict-2.0.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/atomicwrites/atomicwrites-${version}.tar.gz";
--      sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
+-      url = "mirror://pypi/a/attrdict/${name}.tar.gz";
+-      sha256 = "86aeb6d3809e0344409f8148d7cac9eabce5f0b577c160b5e90d10df3f8d2ad3";
 -    };
+-
+-    propagatedBuildInputs = with self; [ coverage nose six ];
 -
 -    meta = {
--      description = "Atomic file writes on POSIX";
--      homepage = https://pypi.python.org/pypi/atomicwrites/0.1.0;
--      maintainers = with maintainers; [ matthiasbeyer ];
+-      description = "A dict with attribute-style access";
+-      homepage = https://github.com/bcj/AttrDict;
+-      license = licenses.mit;
 -    };
--
--  };
-+  atomicwrites = callPackage ../development/python-modules/atomicwrites { };
+-  });
++  attrdict = callPackage ../development/python-modules/attrdict { };
  
-   # argparse is part of stdlib in 2.7 and 3.2+
-   argparse = null;
+   attrs = callPackage ../development/python-modules/attrs { };
+ 
