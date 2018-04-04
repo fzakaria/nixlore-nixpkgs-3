@@ -1,25 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable libtorrent and xmlrpc-c on darwin
-Date: Wed, 04 Apr 2018 08:07:07 +0000
-Message-ID: <38417.c378516509@nixpkgs.nixlore.dev>
-In-Reply-To: <38417@nixpkgs.nixlore.dev>
-References: <38417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocksdb_lite: Fix
+Date: Wed, 04 Apr 2018 08:09:58 +0000
+Message-ID: <38415.c378517227@nixpkgs.nixlore.dev>
+In-Reply-To: <38415@nixpkgs.nixlore.dev>
+References: <38415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38417#issuecomment-378516509
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378517227
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also backported:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=756abad2-75f1-4db5-8c9d-20692baf13d3)
 
-git backport eb6a85e03dcb513c48e9ae05d78b2f48d3002c34 88bb01481e2a12505b6c04bd451b3d956e25ffee
-[detached HEAD 1a7464ea49c] xmlrpc-c: enable darwin build
- Author: Mario Rodas <marsam@users.noreply.github.com>
- Date: Tue Apr 3 20:30:51 2018 -0500
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[detached HEAD e8982eb4b13] libtorrent: enable darwin build
- Author: Mario Rodas <marsam@users.noreply.github.com>
- Date: Tue Apr 3 20:31:13 2018 -0500
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: rocksdb
+
+Partial log (click to expand)
+```
+                 from ./db/builder.h:13,
+                 from db/repair.cc:68:
+./util/coding.h: In function 'uint64_t rocksdb::DecodeFixed64(const char*)':
+./util/coding.h:114:1: warning: control reaches end of non-void function [-Wreturn-type]
+ }
+ ^
+make: *** [Makefile:1835: db/repair.o] Error 1
+make: *** [Makefile:1835: db/internal_stats.o] Error 1
+builder for '/nix/store/b43n768844vp2v1ib60wsyxf5lvfagjp-rocksdb-5.10.3.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/b43n768844vp2v1ib60wsyxf5lvfagjp-rocksdb-5.10.3.drv' failed
+```
