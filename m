@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksdb_lite: Fix
-Date: Wed, 04 Apr 2018 15:33:59 +0000
-Message-ID: <38415.c378643894@nixpkgs.nixlore.dev>
-In-Reply-To: <38415@nixpkgs.nixlore.dev>
-References: <38415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.face_recognition: 1.2.1 -> 1.2.2
+Date: Wed, 04 Apr 2018 15:42:06 +0000
+Message-ID: <38361.c378646653@nixpkgs.nixlore.dev>
+In-Reply-To: <38361@nixpkgs.nixlore.dev>
+References: <38361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378643894
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38361#issuecomment-378646653
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is a backport required here?
+No progress, I don't have time right now. Would you mind opening an upstream issue about this? Maybe they can help out.
+I'll merge this for now and hope we can eventually update to something like 19.11 which fixes this.
