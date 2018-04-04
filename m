@@ -1,75 +1,77 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pythonPackages.colour: Move to own file
-Date: Wed, 04 Apr 2018 17:54:02 +0000
-Message-ID: <38439.patch.921934f45800@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] pythonPackages.datadog: Move to own file
+Date: Wed, 04 Apr 2018 17:54:03 +0000
+Message-ID: <38439.patch.15ae9cfeca57@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/921934f458008cab518c2c8f0370f37d8896654b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/15ae9cfeca571e1a9d0f468c7a1d927d9b677a09
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colour/default.nix         | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------------
- 2 files changed, 20 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/colour/default.nix
+ .../python-modules/datadog/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +----------------
+ 2 files changed, 22 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/datadog/default.nix
 
-diff --git a/pkgs/development/python-modules/colour/default.nix b/pkgs/development/python-modules/colour/default.nix
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
 new file mode 100644
-index 000000000000..527696622831
+index 000000000000..20d6db20404a
 --- /dev/null
-+++ b/pkgs/development/python-modules/colour/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, buildPythonPackage, fetchPypi, d2to1 }:
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, pillow, tox, mock, six, nose, requests, decorator, simplejson }:
 +
 +buildPythonPackage rec {
-+  pname = "colour";
-+  version = "0.1.2";
++  pname = "datadog";
++  version = "0.10.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0w1j43l76zw10dvs2kk7jz7kqj2ss7gfgfdxyls27pckwin89gxb";
++    sha256 = "0y2if4jj43n5jis20imragvhhyhr840w4m1g7j7fxh9bn7h273zp";
 +  };
 +
-+  buildInputs = [ d2to1 ];
++  buildInputs = [ pillow tox mock six nose ];
++  propagatedBuildInputs = [ requests decorator simplejson ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Converts and manipulates common color representation (RGB, HSV, web, ...)";
-+    homepage = https://github.com/vaab/colour;
-+    license = licenses.bsd2;
++    description = "The Datadog Python library";
++    license = licenses.bsd3;
++    homepage = https://github.com/DataDog/datadogpy;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41bf23998077..c32dd5ad9e77 100644
+index c32dd5ad9e77..1cf28276c23e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1123,24 +1123,7 @@ in {
+@@ -1193,24 +1193,7 @@ in {
+     checkInputs = with self; [ pytest ];
+   };
  
-   colorlog = callPackage ../development/python-modules/colorlog { };
- 
--  colour = buildPythonPackage rec {
+-  datadog = buildPythonPackage rec {
 -    name = "${pname}-${version}";
--    pname = "colour";
--    version = "0.1.2";
--
+-    pname = "datadog";
+-    version = "0.10.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/${pname}/${name}.tar.gz";
--      sha256 = "0w1j43l76zw10dvs2kk7jz7kqj2ss7gfgfdxyls27pckwin89gxb";
+-      url = "mirror://pypi/d/${pname}/${name}.tar.gz";
+-      sha256 = "0y2if4jj43n5jis20imragvhhyhr840w4m1g7j7fxh9bn7h273zp";
 -    };
 -
--    buildInputs = with self; [ d2to1 ];
+-    buildInputs = with self; [ pillow tox mock six nose ];
+-    propagatedBuildInputs = with self; [ requests decorator simplejson ];
 -
 -    meta = {
--      description = "Converts and manipulates common color representation (RGB, HSV, web, ...)";
--      homepage = https://github.com/vaab/colour;
--      license = licenses.bsd2;
+-      description = "The Datadog Python library ";
+-      license = licenses.bsd3;
+-      homepage = https://github.com/DataDog/datadogpy;
 -    };
 -  };
-+  colour = callPackage ../development/python-modules/colour {};
++  datadog = callPackage ../development/python-modules/datadog {};
  
-   constantly = callPackage ../development/python-modules/constantly { };
- 
+   debian = buildPythonPackage rec {
+     name = "${pname}-${version}";
