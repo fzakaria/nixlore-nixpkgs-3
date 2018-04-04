@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
-Date: Wed, 04 Apr 2018 10:17:53 +0000
-Message-ID: <38408.c378551722@nixpkgs.nixlore.dev>
-In-Reply-To: <38408@nixpkgs.nixlore.dev>
-References: <38408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: add kubectl zsh completion
+Date: Wed, 04 Apr 2018 10:19:44 +0000
+Message-ID: <38228.c378552149@nixpkgs.nixlore.dev>
+In-Reply-To: <38228@nixpkgs.nixlore.dev>
+References: <38228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408#issuecomment-378551722
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38228#issuecomment-378552149
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38408&attempt_id=4b1ff509-6e2c-4cfe-8a74-7a3261069d32)
-
-Attempted: monero-gui
-
-Partial log (click to expand)
-```
-/nix/store/wba23w76rjs8ql1mmmv8d55cprmf6zip-monero-gui-0.12.0.0
-```
+@GrahamcOfBorg build kubernetes
