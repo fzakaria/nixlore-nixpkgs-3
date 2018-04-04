@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix permanent redirct issues detected by Repology
-Date: Tue, 03 Apr 2018 06:56:34 +0000
-Message-ID: <36107.c378147698@nixpkgs.nixlore.dev>
-In-Reply-To: <36107@nixpkgs.nixlore.dev>
-References: <36107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin-frameworks: cleanup
+Date: Wed, 04 Apr 2018 13:38:28 +0000
+Message-ID: <36441.merged.1522849108@nixpkgs.nixlore.dev>
+In-Reply-To: <36441@nixpkgs.nixlore.dev>
+References: <36441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36107#issuecomment-378147698
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36441
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mt-caret if you rebase, squash the commits, and ping me, then I'll merge it.
+Merged into master as fcbe4afe184b4cd137848a775decc420571b745a.
