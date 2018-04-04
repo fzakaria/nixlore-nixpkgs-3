@@ -1,17 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20171029 -> 1.20180328
-Date: Wed, 04 Apr 2018 13:16:23 +0000
-Message-ID: <38400.c378595830@nixpkgs.nixlore.dev>
-In-Reply-To: <38400@nixpkgs.nixlore.dev>
-References: <38400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add documentation for weechat
+Date: Wed, 04 Apr 2018 13:16:43 +0000
+Message-ID: <38428.r109320538@nixpkgs.nixlore.dev>
+In-Reply-To: <38428@nixpkgs.nixlore.dev>
+References: <38428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38400#issuecomment-378595830
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38428#pullrequestreview-109320538
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That is probably not feasible given that it's one CMake project that builds both of them. But if you do know a better name than raspberrypi-tools (or a name that some other distro uses for them) we can still rename the package.
+Approved.
 
-Hmm okay, I see. Yeah I will think about that.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
