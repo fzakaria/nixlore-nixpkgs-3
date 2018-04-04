@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbursttools: Fix build
-Date: Wed, 04 Apr 2018 01:57:01 +0000
-Message-ID: <38412.c378455221@nixpkgs.nixlore.dev>
-In-Reply-To: <38412@nixpkgs.nixlore.dev>
-References: <38412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Enable libtorrent and xmlrpc-c on darwin
+Date: Wed, 04 Apr 2018 02:02:18 +0000
+Message-ID: <38417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38412#issuecomment-378455221
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38417
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38412&attempt_id=d5b3e797-a6e2-4bd0-8449-fc72cbf33a65)
+###### Motivation for this change
 
-Attempted: xbursttools
+libtorrent and xmlrpc-c can be build on darwin, this change moves out rtorrent from broken packages in darwin
 
-Partial log (click to expand)
-```
-shrinking /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26/bin/xbboot
-shrinking /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26/bin/usbboot
-shrinking /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26/bin/jzboot
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26/bin
-mipsel-unknown-linux-gnu-strip is /nix/store/sds6qf0am8xsmmnhjlng3nc74dbydd91-mipsel-unknown-linux-gnu-binutils-2.28.1/bin/mipsel-unknown-linux-gnu-strip
-stripping (with command mipsel-unknown-linux-gnu-strip and flags -S) in /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26/bin
-patching script interpreter paths in /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26
-checking for references to /tmp/nix-build-xburst-tools-2011-12-26.drv-0 in /nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26...
-/nix/store/a2sv925zdr4nnqjrjw1mwkvbs7dw10s2-xburst-tools-2011-12-26
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38417
+base-commit: 5a53b98248d76ad2ec5a6457f208af8890e308f6
