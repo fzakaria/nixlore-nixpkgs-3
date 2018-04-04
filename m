@@ -1,15 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: 3.4 -> 3.5
-Date: Wed, 04 Apr 2018 15:16:14 +0000
-Message-ID: <38308.c378637637@nixpkgs.nixlore.dev>
-In-Reply-To: <38308@nixpkgs.nixlore.dev>
-References: <38308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocksdb_lite: Fix
+Date: Wed, 04 Apr 2018 15:29:32 +0000
+Message-ID: <38415.c378642377@nixpkgs.nixlore.dev>
+In-Reply-To: <38415@nixpkgs.nixlore.dev>
+References: <38415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38308#issuecomment-378637637
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378642377
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ikervagyok I'm honestly not even sure why rustc gets rebuilt for this at all. Because the normal rustc build is succeeding. Imo trying to figure out what's wrong would be better and only disable the not working parts if we really have no idea what to do anymore. (I personally don't feel like messing with wine right now though)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=a1ec1e0f-a753-471a-a487-31c5c4c1ced6)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: rocksdb, rocksdb_lite
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
