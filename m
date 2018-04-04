@@ -1,50 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.zfsUnstable: 2018-02-02 -> 2018-04-04
-Date: Wed, 04 Apr 2018 14:20:15 +0000
-Message-ID: <38434.patch.41958e5d2b78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.zfsUnstable: 2018-02-02 -> 2018-04-04
+Date: Wed, 04 Apr 2018 14:22:47 +0000
+Message-ID: <38434.c378617552@nixpkgs.nixlore.dev>
 In-Reply-To: <38434@nixpkgs.nixlore.dev>
 References: <38434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38434/commits/41958e5d2b78caeff49201b5182c9106507cb7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38434#issuecomment-378617552
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index aac1576261d4..bf02044a8c45 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -161,21 +161,21 @@ in {
-     inherit spl;
-   };
- 
--  zfsUnstable = common {
-+  zfsUnstable = common rec {
-     # comment/uncomment if breaking kernel versions are known
-     incompatibleKernelVersion = null;
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "2018-02-02";
-+    version = "2018-04-04";
- 
--    rev = "fbd42542686af053f0d162ec4630ffd4fff1cc30";
--    sha256 = "0qzkwnnk7kz1hwvcaqlpzi5yspfhhmd2alklc07k056ddzbx52qb";
-+    rev = "1724eb62debfaa48f5861660615d49a994945d94";
-+    sha256 = "1adnmpn7b8zi5rq9r71flwx237vbysss1wywbck8407mcnrfaxzf";
-     isUnstable = true;
- 
-     extraPatches = [
-       (fetchpatch {
--        url = "https://github.com/Mic92/zfs/compare/fbd42542686af053f0d162ec4630ffd4fff1cc30...nixos-zfs-2018-02-02.patch";
--        sha256 = "05wqwjm9648x60vkwxbp8l6z1q73r2a5l2ni28i2f4pla8s3ahln";
-+        url = "https://github.com/Mic92/zfs/compare/${rev}...nixos-zfs-2018-02-02.patch";
-+        sha256 = "1gqmgqi39qhk5kbbvidh8f2xqq25vj58i9x0wjqvcx6a71qj49ch";
-       })
-     ];
- 
+```
+@GrahamcOfBorg build linuxPackages_4_16.zfsUnstable linuxPackages_latest_xen_dom0_hardened.splUnstable linuxPackages_hardened.splUnstable linuxPackages.zfsUnstable linuxPackages_latest_xen_dom0.splUnstable linuxPackages_latest_xen_dom0.zfsUnstable linuxPackages_4_4.zfsUnstable linuxPackages_samus_4_12.splUnstable linuxPackages_4_15.splUnstable linuxPackages_copperhead_hardened.splUnstable linuxPackages_4_16.splUnstable linuxPackages_testing_bcachefs.splUnstable linuxPackages_xen_dom0.zfsUnstable linuxPackages_copperhead_hardened.zfsUnstable linuxPackages_xen_dom0_hardened.zfsUnstable linuxPackages.splUnstable linuxPackages_4_4.splUnstable linuxPackages_samus_4_12.zfsUnstable linuxPackages_latest_hardened.splUnstable linuxPackages_latest_xen_dom0_hardened.zfsUnstable linuxPackages_testing_bcachefs.zfsUnstable linuxPackages_4_15.zfsUnstable linuxPackages_hardened.zfsUnstable linuxPackages_xen_dom0.splUnstable linuxPackages_4_9.splUnstable linuxPackages_xen_dom0_hardened.splUnstable linuxPackages_4_9.zfsUnstable zfsUnstable linuxPackages_latest_hardened.zfsUnstable
+```
