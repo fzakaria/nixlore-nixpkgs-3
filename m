@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
-Date: Wed, 04 Apr 2018 10:08:49 +0000
-Message-ID: <38408.c378549382@nixpkgs.nixlore.dev>
-In-Reply-To: <38408@nixpkgs.nixlore.dev>
-References: <38408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: `compose` and `pipe` functions
+Date: Wed, 04 Apr 2018 10:09:43 +0000
+Message-ID: <38422.rc179088801@nixpkgs.nixlore.dev>
+In-Reply-To: <38422.rc179084627@nixpkgs.nixlore.dev>
+References: <38422@nixpkgs.nixlore.dev> <38422.rc179084627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408#issuecomment-378549382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38422#discussion_r179088801
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38408&attempt_id=5b87b540-47ce-422b-8a8e-f951e385fd5d)
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -3,7 +3,7 @@
+>  let
+>    inherit (args) stdenv makeWrapper;
+>    inherit (stdenv) lib isDarwin;
+> -  inherit (lib) overrideDerivation;
+> +  inherit (lib) overrideDerivation compose;
 
-Attempted: monero-gui
-
-Partial log (click to expand)
-```
-/nix/store/qcqg98023xzrzxikrh1aglkir9ikipyp-monero-gui-0.12.0.0
-```
+Hmmm... you're right - it doesn't looks like that expression was actually in use there. I'll drop the inherit.
