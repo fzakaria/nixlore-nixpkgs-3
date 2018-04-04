@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-review: init at 0.1.0
-Date: Wed, 04 Apr 2018 19:15:50 +0000
-Message-ID: <38430.merged.1522869350@nixpkgs.nixlore.dev>
-In-Reply-To: <38430@nixpkgs.nixlore.dev>
-References: <38430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set changes
+Date: Wed, 04 Apr 2018 19:29:33 +0000
+Message-ID: <38439.c378717839@nixpkgs.nixlore.dev>
+In-Reply-To: <38439@nixpkgs.nixlore.dev>
+References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38430
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439#issuecomment-378717839
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f00c380f5dfa93a9d121eda570b85d95fbd000a.
+Moinmoin, for example, is not running any tests for me locally (`Ran 0 tests in 0.000s`). I have no idea why that's different from the Hydra build.
