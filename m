@@ -1,70 +1,73 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.cerberus: Move to own file
-Date: Wed, 04 Apr 2018 17:54:23 +0000
-Message-ID: <38439.patch.6565c7cf7a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pythonPackages.cjson: Move to own file
+Date: Wed, 04 Apr 2018 17:54:24 +0000
+Message-ID: <38439.patch.3c991104a0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/6565c7cf7a852c384d1756f81628e7e1f8670764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/3c991104a0d29bbdb5c79cc10a8be8dc95952fae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cerberus/default.nix         | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              | 16 +---------------
- 2 files changed, 18 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/cerberus/default.nix
+ .../python-modules/cjson/default.nix           | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             | 18 +-----------------
+ 2 files changed, 19 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cjson/default.nix
 
-diff --git a/pkgs/development/python-modules/cerberus/default.nix b/pkgs/development/python-modules/cerberus/default.nix
+diff --git a/pkgs/development/python-modules/cjson/default.nix b/pkgs/development/python-modules/cjson/default.nix
 new file mode 100644
-index 000000000000..6b3128cac9c3
+index 000000000000..60f38e4e0907
 --- /dev/null
-+++ b/pkgs/development/python-modules/cerberus/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/cjson/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, isPyPy }:
 +
 +buildPythonPackage rec {
-+  pname = "Cerberus";
-+  version = "0.9.2";
++  pname = "python-cjson";
++  version = "1.1.0";
++  disabled = isPy3k || isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1km7hvns1snrmcwz58bssi4wv3gwd34zm1z1hwjylmpqrfrcf8mi";
++    sha256 = "1cz87pd411h1fj5am99i19jp53yizcz9mkg1a7cc6a1pb6vsn7x0";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://python-cerberus.org/;
-+    description = "Lightweight, extensible schema and data validation tool for Python dictionaries";
-+    license = licenses.mit;
++    description = "A very fast JSON encoder/decoder for Python";
++    homepage = http://ag-projects.com/;
++    license = licenses.lgpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 751d427ecfd0..6d970abc6acc 100644
+index 6d970abc6acc..c5dd913d7386 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1522,21 +1522,7 @@ in {
+@@ -1532,23 +1532,7 @@ in {
  
-   celery = callPackage ../development/python-modules/celery { pytest = self.pytest_32; };
+   cherrypy = callPackage ../development/python-modules/cherrypy {};
  
--  cerberus = buildPythonPackage rec {
--    name = "Cerberus-${version}";
--    version = "0.9.2";
+-  cjson = buildPythonPackage rec {
+-    name = "python-cjson-${version}";
+-    version = "1.1.0";
+-    disabled = isPy3k || isPyPy;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/C/Cerberus/${name}.tar.gz";
--      sha256 = "1km7hvns1snrmcwz58bssi4wv3gwd34zm1z1hwjylmpqrfrcf8mi";
+-      url = "mirror://pypi/p/python-cjson/${name}.tar.gz";
+-      sha256 = "a01fabb7593728c3d851e1cd9a3efbd18f72650a31a5aa8a74018640da3de8b3";
 -    };
 -
 -    meta = {
--      homepage = http://python-cerberus.org/;
--      description = "Lightweight, extensible schema and data validation tool for Python dictionaries";
--      license = licenses.mit;
+-      description = "A very fast JSON encoder/decoder for Python";
+-      homepage    = "http://ag-projects.com/";
+-      license     = licenses.lgpl2;
+-      platforms   = platforms.all;
 -    };
 -  };
-+  cerberus = callPackage ../development/python-modules/cerberus { };
++  cjson = callPackage ../development/python-modules/cjson { };
  
-   certifi = callPackage ../development/python-modules/certifi { };
+   cld2-cffi = callPackage ../development/python-modules/cld2-cffi {};
  
