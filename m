@@ -1,94 +1,80 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.pytestcov: Move to own file
-Date: Wed, 04 Apr 2018 17:54:57 +0000
-Message-ID: <38439.patch.f1a83151df32@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pythonPackages.pytest-virtualenv: Move to own file
+Date: Wed, 04 Apr 2018 17:54:58 +0000
+Message-ID: <38439.patch.17f96f382d91@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/f1a83151df32262e420d85de2eaa0ae17b7c0c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/17f96f382d9137ad31ebe98f8797a9374d95b9d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-cov/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +----------------
- 2 files changed, 31 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytest-cov/default.nix
+ .../pytest-virtualenv/default.nix             | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +---------------
+ 2 files changed, 24 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-virtualenv/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
+diff --git a/pkgs/development/python-modules/pytest-virtualenv/default.nix b/pkgs/development/python-modules/pytest-virtualenv/default.nix
 new file mode 100644
-index 000000000000..1bb47c3c9dfb
+index 000000000000..1338cbb153f3
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pytest-virtualenv/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, pytest, pytest_xdist, virtualenv, process-tests, coverage }:
++, pytest, pytestcov, mock, cmdline, pytest-fixture-config, pytest-shutil }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-cov";
-+  version = "2.4.0";
++  pname = "pytest-virtualenv";
++  version = "1.2.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "03c2qc42r4bczyw93gd7n0qi1h1jfhw7fnbhi33c3vp1hs81gm2k";
++    sha256 = "0mb76zhlak4qjjq2h7kaxbihk1b9plmimbzcb8qv4906cxl69ysi";
 +  };
 +
-+  buildInputs = [ pytest pytest_xdist virtualenv process-tests ];
-+  propagatedBuildInputs = [ coverage ];
-+
-+  # xdist related tests fail with the following error
-+  # OSError: [Errno 13] Permission denied: 'py/_code'
-+  doCheck = false;
-+  checkPhase = ''
-+    # allow to find the module helper during the test run
-+    export PYTHONPATH=$PYTHONPATH:$PWD/tests
-+    py.test tests
-+  '';
++  buildInputs = [ pytest pytestcov mock cmdline ];
++  propagatedBuildInputs = [ pytest-fixture-config pytest-shutil ];
++  checkPhase = '' py.test tests/unit '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Plugin for coverage reporting with support for both centralised and distributed testing, including subprocesses and multiprocessing";
-+    homepage = https://github.com/pytest-dev/pytest-cov;
++    description = "Create a Python virtual environment in your test that cleans up on teardown. The fixture has utility methods to install packages and list what’s installed.";
++    homepage = https://github.com/manahl/pytest-plugins;
 +    license = licenses.mit;
++    maintainers = with maintainers; [ ryansydnor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f11440e789a..b033f3e30939 100644
+index b033f3e30939..4cdaa7ffb466 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1954,32 +1954,7 @@ in {
- 
-   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
- 
--  pytestcov = buildPythonPackage rec {
--    name = "pytest-cov-2.4.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pytest-cov/${name}.tar.gz";
--      sha256 = "03c2qc42r4bczyw93gd7n0qi1h1jfhw7fnbhi33c3vp1hs81gm2k";
--    };
--
--   buildInputs = with self; [ pytest pytest_xdist virtualenv process-tests ];
--   propagatedBuildInputs = with self; [ coverage ];
--
--   # xdist related tests fail with the following error
--   # OSError: [Errno 13] Permission denied: 'py/_code'
--   doCheck = false;
--   checkPhase = ''
--     # allow to find the module helper during the test run
--     export PYTHONPATH=$PYTHONPATH:$PWD/tests
--     py.test tests
--   '';
--
--    meta = {
--      description = "Plugin for coverage reporting with support for both centralised and distributed testing, including subprocesses and multiprocessing";
--      homepage = https://github.com/pytest-dev/pytest-cov;
--      license = licenses.mit;
--    };
--  };
-+  pytestcov = callPackage ../development/python-modules/pytest-cov { };
+@@ -1958,25 +1958,7 @@ in {
  
    pytest-expect = callPackage ../development/python-modules/pytest-expect { };
+ 
+-  pytest-virtualenv = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "pytest-virtualenv";
+-    version = "1.2.7";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "51fb6468670624b2315aecaf1a2bbd698509e3ea6a1e28b094984c45e1376755";
+-    };
+-    buildInputs = with self; [ pytest pytestcov mock cmdline ];
+-    propagatedBuildInputs = with self; [ pytest-fixture-config pytest-shutil ];
+-    checkPhase = '' py.test tests/unit '';
+-    meta = {
+-      description = "Create a Python virtual environment in your test that cleans up on teardown. The fixture has utility methods to install packages and list what’s installed.";
+-      homepage = https://github.com/manahl/pytest-plugins;
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ ryansydnor ];
+-      platforms   = platforms.all;
+-    };
+-  };
++  pytest-virtualenv = callPackage ../development/python-modules/pytest-virtualenv { };
+ 
+   pytest_xdist = callPackage ../development/python-modules/pytest-xdist { };
  
