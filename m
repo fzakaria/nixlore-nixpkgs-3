@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocksdb_lite: Fix
-Date: Wed, 04 Apr 2018 08:09:58 +0000
-Message-ID: <38415.c378517227@nixpkgs.nixlore.dev>
+Date: Wed, 04 Apr 2018 08:10:12 +0000
+Message-ID: <38415.c378517271@nixpkgs.nixlore.dev>
 In-Reply-To: <38415@nixpkgs.nixlore.dev>
 References: <38415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378517227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415#issuecomment-378517271
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=756abad2-75f1-4db5-8c9d-20692baf13d3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38415&attempt_id=33b396e7-d775-4fbf-9206-f592bf0c058c)
 
 Attempted: rocksdb
 
 Partial log (click to expand)
 ```
-                 from ./db/builder.h:13,
-                 from db/repair.cc:68:
-./util/coding.h: In function 'uint64_t rocksdb::DecodeFixed64(const char*)':
-./util/coding.h:114:1: warning: control reaches end of non-void function [-Wreturn-type]
- }
- ^
-make: *** [Makefile:1835: db/repair.o] Error 1
-make: *** [Makefile:1835: db/internal_stats.o] Error 1
-builder for '/nix/store/b43n768844vp2v1ib60wsyxf5lvfagjp-rocksdb-5.10.3.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/b43n768844vp2v1ib60wsyxf5lvfagjp-rocksdb-5.10.3.drv' failed
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bqrq3r48ihg1n7xd1vs14wcx46r72jab-rocksdb-5.10.3/lib
+patching script interpreter paths in /nix/store/bqrq3r48ihg1n7xd1vs14wcx46r72jab-rocksdb-5.10.3
+checking for references to /tmp/nix-build-rocksdb-5.10.3.drv-0 in /nix/store/bqrq3r48ihg1n7xd1vs14wcx46r72jab-rocksdb-5.10.3...
+shrinking RPATHs of ELF executables and libraries in /nix/store/f0ijqhq7fywhlv884v6dihdkx4jb6wpx-rocksdb-5.10.3-static
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f0ijqhq7fywhlv884v6dihdkx4jb6wpx-rocksdb-5.10.3-static/lib
+patching script interpreter paths in /nix/store/f0ijqhq7fywhlv884v6dihdkx4jb6wpx-rocksdb-5.10.3-static
+checking for references to /tmp/nix-build-rocksdb-5.10.3.drv-0 in /nix/store/f0ijqhq7fywhlv884v6dihdkx4jb6wpx-rocksdb-5.10.3-static...
+/nix/store/w3xbrcbrvb0127l8y983q56hyayx02h2-rocksdb-5.10.3-dev
 ```
