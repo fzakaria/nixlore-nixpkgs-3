@@ -1,73 +1,81 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.dockerpty: Move to own file
-Date: Wed, 04 Apr 2018 17:55:16 +0000
-Message-ID: <38439.patch.a919c28d0ab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.docker_pycreds: Move to own file
+Date: Wed, 04 Apr 2018 17:55:17 +0000
+Message-ID: <38439.patch.f6bfb10c7f53@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/a919c28d0ab0c6ba7b5d6e47ff07f782029569ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/f6bfb10c7f53554e3084a400af640748d8140467
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dockerpty/default.nix      | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +----------------
- 2 files changed, 20 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/dockerpty/default.nix
+ .../python-modules/docker-pycreds/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------------
+ 2 files changed, 23 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/docker-pycreds/default.nix
 
-diff --git a/pkgs/development/python-modules/dockerpty/default.nix b/pkgs/development/python-modules/dockerpty/default.nix
+diff --git a/pkgs/development/python-modules/docker-pycreds/default.nix b/pkgs/development/python-modules/docker-pycreds/default.nix
 new file mode 100644
-index 000000000000..f7a64481c663
+index 000000000000..a19b9876e811
 --- /dev/null
-+++ b/pkgs/development/python-modules/dockerpty/default.nix
-@@ -0,0 +1,19 @@
++++ b/pkgs/development/python-modules/docker-pycreds/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, buildPythonPackage, fetchPypi, six }:
 +
 +buildPythonPackage rec {
-+  pname = "dockerpty";
-+  version = "0.4.1";
++  pname = "docker-pycreds";
++  version = "0.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1kjn64wx23jmr8dcc6g7bwlmrhfmxr77gh6iphqsl39sayfxdab9";
++    sha256 = "0j3k5wk3bww5y0f2rvgzsin0q98k0i9j308vpsmxidw0y8n3m0wk";
 +  };
++
++  # require docker-credential-helpers binaries
++  doCheck = false;
 +
 +  propagatedBuildInputs = [ six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Functionality needed to operate the pseudo-tty (PTY) allocated to a docker container";
-+    homepage = https://github.com/d11wtq/dockerpty;
++    description = "Python bindings for the docker credentials store API.";
++    homepage = https://github.com/shin-/dockerpy-creds;
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ecbea55122b..fa521895ff0d 100644
+index fa521895ff0d..667123ba8f30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2132,22 +2132,7 @@ in {
+@@ -2134,27 +2134,7 @@ in {
  
-   docker = callPackage ../development/python-modules/docker {};
+   dockerpty = callPackage ../development/python-modules/dockerpty {};
  
--  dockerpty = buildPythonPackage rec {
--    name = "dockerpty-0.4.1";
+-  docker_pycreds = buildPythonPackage rec {
+-    name = "docker-pycreds-${version}";
+-    version = "0.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/dockerpty/${name}.tar.gz";
--      sha256 = "1kjn64wx23jmr8dcc6g7bwlmrhfmxr77gh6iphqsl39sayfxdab9";
+-      url = "mirror://pypi/d/docker-pycreds/${name}.tar.gz";
+-      sha256 = "0j3k5wk3bww5y0f2rvgzsin0q98k0i9j308vpsmxidw0y8n3m0wk";
 -    };
 -
--    propagatedBuildInputs = with self; [ six ];
+-    doCheck = false; # require docker-credential-helpers binaries
+-
+-    propagatedBuildInputs = with self; [
+-      six
+-    ];
 -
 -    meta = {
--      description = "Functionality needed to operate the pseudo-tty (PTY) allocated to a docker container";
--      homepage = https://github.com/d11wtq/dockerpty;
+-      description = "Python bindings for the docker credentials store API.";
+-      homepage = https://github.com/shin-/dockerpy-creds;
 -      license = licenses.asl20;
 -    };
 -  };
-+  dockerpty = callPackage ../development/python-modules/dockerpty {};
++  docker_pycreds = callPackage ../development/python-modules/docker-pycreds {};
  
-   docker_pycreds = buildPythonPackage rec {
-     name = "docker-pycreds-${version}";
+   docker_registry_core = buildPythonPackage rec {
+     name = "docker-registry-core-2.0.3";
