@@ -1,27 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rootston: Use an attribute set and the new keyboard configuration format
-Date: Wed, 04 Apr 2018 06:33:54 +0000
-Message-ID: <38401.rc179038466@nixpkgs.nixlore.dev>
-In-Reply-To: <38401.rc179038328@nixpkgs.nixlore.dev>
-References: <38401@nixpkgs.nixlore.dev> <38401.rc179038328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.9.0.2018-01-15 -> 0.9.0.2018-03-31
+Date: Wed, 04 Apr 2018 06:45:26 +0000
+Message-ID: <38419.c378497574@nixpkgs.nixlore.dev>
+In-Reply-To: <38419@nixpkgs.nixlore.dev>
+References: <38419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38401#discussion_r179038466
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38419#issuecomment-378497574
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rootston.nix b/nixos/modules/programs/rootston.nix
-> @@ -53,32 +49,50 @@ in {
-> [...]
->        description = ''
->          Default configuration for rootston (used when called without any
->          parameters).
->        '';
->      };
->  
-> +    extraConfig = mkOption {
-> +      type = types.attrs;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38419&attempt_id=a7bcfaa7-2d8f-441b-94ef-884d901c0dd4)
 
-Or even better would be an `ini` type that only accepts stuff `toINI` also accepts, but I haven’t thought that through.
+Attempted: i3status-rust
+
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/native'
+cp: -r not specified; omitting directory 'target/release/examples'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31
+shrinking /nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31/bin/i3status-rs
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31/bin
+patching script interpreter paths in /nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31
+checking for references to /tmp/nix-build-i3status-rust-0.9.0.2018-03-31.drv-0 in /nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31...
+/nix/store/3z2ikrbzial96jmy2x7f1k0sam2l0i2d-i3status-rust-0.9.0.2018-03-31
+```
