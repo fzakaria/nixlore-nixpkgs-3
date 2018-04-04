@@ -1,33 +1,42 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: add application metadata and man page to share
-Date: Wed, 04 Apr 2018 23:41:57 +0000
-Message-ID: <38444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: add application metadata and man page to share.
+Date: Wed, 04 Apr 2018 23:41:58 +0000
+Message-ID: <38444.patch.39db8ac1d87b@nixpkgs.nixlore.dev>
+In-Reply-To: <38444@nixpkgs.nixlore.dev>
+References: <38444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444/commits/39db8ac1d87b90a51e53f95b831e7fc140148e30
 X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. missing "Godot" in desktop application menu.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/godot/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38444
-base-commit: 5c066e2bba13c8272a8fa477b82c09ff484967e5
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index e89b2f62b152..89cc7eb1bfee 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -42,6 +42,19 @@ in stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     cp bin/godot.x11.tools.* $out/bin/godot
++
++    mkdir -p "$out/share/applications"
++    cp misc/dist/linux/godot.desktop "$out/share/applications/"
++    substituteInPlace "$out/share/applications/godot.desktop" \
++                      --replace "Exec=godot" \
++                      "Exec=$out/bin/godot"
++
++    mkdir -p "$out/share/icons/hicolor/scalable/apps/"
++    cp icon.svg "$out/share/icons/hicolor/scalable/apps/godot.svg"
++    cp icon.png "$out/share/icons/godot.png"
++
++    mkdir -p "$out/share/man/man6"
++    cp misc/dist/linux/godot.6 "$out/share/man/man6/"
+   '';
+ 
+   meta = {
