@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Oni (react based IDE)
-Date: Wed, 04 Apr 2018 04:48:47 +0000
-Message-ID: <38231.c378479260@nixpkgs.nixlore.dev>
-In-Reply-To: <38231@nixpkgs.nixlore.dev>
-References: <38231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Socket6: fix sv_undef compilation error
+Date: Wed, 04 Apr 2018 06:08:48 +0000
+Message-ID: <38292.c378490875@nixpkgs.nixlore.dev>
+In-Reply-To: <38292@nixpkgs.nixlore.dev>
+References: <38292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-378479260
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38292#issuecomment-378490875
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what do you mean seems to work :) ? thanks for taking into account the request, I am not familiar with the latest web technologies, even less with that part of nixpkgs sry xD
+@shlevy this fixes what I was asking you on IRC few days ago.
