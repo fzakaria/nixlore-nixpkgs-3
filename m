@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] monero-gui: 2018-03-31 -> 0.12.0.0
-Date: Wed, 04 Apr 2018 20:15:22 +0000
-Message-ID: <38408.c378730622@nixpkgs.nixlore.dev>
-In-Reply-To: <38408@nixpkgs.nixlore.dev>
-References: <38408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Wed, 04 Apr 2018 20:32:12 +0000
+Message-ID: <38149.c378735485@nixpkgs.nixlore.dev>
+In-Reply-To: <38149@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38408#issuecomment-378730622
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#issuecomment-378735485
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for the help!
+@FRidh I rebased `staging` onto my branch and locally and that worked without any merge conflicts?
