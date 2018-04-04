@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
-Date: Wed, 04 Apr 2018 18:58:11 +0000
-Message-ID: <37196.c378708531@nixpkgs.nixlore.dev>
-In-Reply-To: <37196@nixpkgs.nixlore.dev>
-References: <37196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Experimenting with submodules in nixpkgs
+Date: Wed, 04 Apr 2018 19:01:01 +0000
+Message-ID: <37527.c378709464@nixpkgs.nixlore.dev>
+In-Reply-To: <37527@nixpkgs.nixlore.dev>
+References: <37527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-378708531
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37527#issuecomment-378709464
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=c3564241-f5cc-4bc8-896d-7fd1db9b5fed)
+> If we would move not just the source but an expression in a submodule, we get the added benefit of being able to set up different permissions, although it also has a clear disadvantage: not being able to see all expressions directly.
 
-Attempted: arrow-cpp, parquet-cpp, rapidjson
+Yes, I think that with regard to putting package expressions in the "same place" as package sources, submodules-in-nixpkgs has all the same issues as tarballs. Getting the package expression out of the submodule will have the same advantages and the same disadvantages as getting a package expression out of a tarball.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0
-shrinking /nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0/lib/libparquet.so.1.4.0
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0/lib
-patching script interpreter paths in /nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0
-checking for references to /tmp/nix-build-parquet-cpp-1.4.0.drv-0 in /nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0...
-/nix/store/k0jhnzfqyi9yhqccrqq4rrcg3csnjlai-arrow-cpp-0.9.0
-/nix/store/k5dxw8l8xnj5xik85ybjmldrxv0bf953-parquet-cpp-1.4.0
-/nix/store/460rrd4ibivcwnqjbgym9kx29mhp04yr-rapidjson-1.1.0
-```
+I think submodules might reduce the need to move package expressions to the "same place" as package sources, though. If the package source is a submodule of the nixpkgs repo, the package expressions and package source are already conceptually a lot "closer together", and maybe that obsoletes some of the reasons for putting expressions next to sources. (Sorry, super vague I know :))
+
+On the other hand, Nix expressions in submodules could be really interesting for another use case: An overlay repo (or even an individual project) could put _Nixpkgs_ in a submodule, rather than doing pinning by other means. Or to reverse it: maybe you could modularize Nixpkgs into multiple overlays, pulled in as submodules, which themselves have submodules pointing to the source code for their packages. Of course, then you'd have nested submodules, which sounds like a nightmare, but maybe with sufficient tooling could actually be very cool.
