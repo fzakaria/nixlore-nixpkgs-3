@@ -1,78 +1,67 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pythonPackages.amqp: Move to own file
-Date: Wed, 04 Apr 2018 17:53:45 +0000
-Message-ID: <38439.patch.4623b2d349a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] pythonPackages.application: Move to own file
+Date: Wed, 04 Apr 2018 17:53:46 +0000
+Message-ID: <38439.patch.1943bf73a42e@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/4623b2d349a6702dfdc05d56f0a2cad4c90023fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/1943bf73a42eb6ad73e1e20aefb157eaaa805076
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amqp/default.nix           | 20 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +------------------
- 2 files changed, 21 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/amqp/default.nix
+ .../python-modules/application/default.nix        | 15 +++++++++++++++
+ pkgs/top-level/python-packages.nix                | 15 +--------------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/application/default.nix
 
-diff --git a/pkgs/development/python-modules/amqp/default.nix b/pkgs/development/python-modules/amqp/default.nix
+diff --git a/pkgs/development/python-modules/application/default.nix b/pkgs/development/python-modules/application/default.nix
 new file mode 100644
-index 000000000000..eb2b6a8058ae
+index 000000000000..32314b81edca
 --- /dev/null
-+++ b/pkgs/development/python-modules/amqp/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, case, vine }:
++++ b/pkgs/development/python-modules/application/default.nix
+@@ -0,0 +1,15 @@
++{ stdenv, buildPythonPackage, fetchdarcs, zope_interface, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "amqp";
-+  version = "2.1.4";
++  pname = "python-application";
++  version = "2.0.2";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ybywzkd840v1qvb1p2bs08js260vq1jscjg8182hv7bmwacqy0k";
++  src = fetchdarcs {
++    url = "http://devel.ag-projects.com/repositories/${pname}";
++    rev = "release-${version}";
++    sha256 = "19dszv44py8qrq0jcjdycxpa7z2p8hi3ijq9gnqdsazbbjzf9svn";
 +  };
 +
-+  buildInputs = [ pytest case ];
-+  propagatedBuildInputs = [ vine ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/celery/py-amqp;
-+    description = "Python client for the Advanced Message Queuing Procotol (AMQP). This is a fork of amqplib which is maintained by the Celery project";
-+    license = licenses.lgpl21;
-+  };
++  buildInputs = [ zope_interface ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 044444a8c713..e339ccbcc8ac 100644
+index e339ccbcc8ac..63a24c9eae87 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -484,26 +484,7 @@ in {
+@@ -494,20 +494,7 @@ in {
  
-   anyjson = callPackage ../development/python-modules/anyjson {};
+   appdirs = callPackage ../development/python-modules/appdirs { };
  
--  amqp = buildPythonPackage rec {
--    name = "amqp-${version}";
--    version = "2.1.4";
--    disabled = pythonOlder "2.6";
+-  application = buildPythonPackage rec {
+-    pname = "python-application";
+-    name = "${pname}-${version}";
+-    version = "2.0.2";
+-    disabled = isPy3k;
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/amqp/${name}.tar.gz";
--      sha256 = "1ybywzkd840v1qvb1p2bs08js260vq1jscjg8182hv7bmwacqy0k";
+-    src = pkgs.fetchdarcs {
+-      url = "http://devel.ag-projects.com/repositories/${pname}";
+-      rev = "release-${version}";
+-      sha256 = "19dszv44py8qrq0jcjdycxpa7z2p8hi3ijq9gnqdsazbbjzf9svn";
 -    };
+-    buildInputs = with self; [ zope_interface ];
 -
--    buildInputs = with self; [ pytest case ];
--    propagatedBuildInputs = with self; [ vine ];
--
--    meta = {
--      homepage = https://github.com/celery/py-amqp;
--      description = "Python client for the Advanced Message Queuing Procotol (AMQP). This is a fork of amqplib which is maintained by the Celery project";
--      license = licenses.lgpl21;
--    };
 -  };
--
-+  amqp = callPackage ../development/python-modules/amqp {};
++  application = callPackage ../development/python-modules/application { };
  
-   amqplib = callPackage ../development/python-modules/amqplib {};
- 
+   appnope = buildPythonPackage rec {
+     version = "0.1.0";
