@@ -1,27 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monthly update for Gambit and Gerbil
-Date: Wed, 04 Apr 2018 01:23:25 +0000
-Message-ID: <38365.rc179005335@nixpkgs.nixlore.dev>
-In-Reply-To: <38365.patch.a48bfdc26079@nixpkgs.nixlore.dev>
-References: <38365@nixpkgs.nixlore.dev> <38365.patch.a48bfdc26079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocksdb_lite: Fix
+Date: Wed, 04 Apr 2018 01:25:10 +0000
+Message-ID: <38415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38365#discussion_r179005335
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38415
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  dontStrip = true;
-> +
-> +  meta = {
-> +    description = "Gerbil Scheme";
-> +    homepage    = "https://github.com/vyzo/gerbil";
-> +    license     = stdenv.lib.licenses.lgpl2;
-> +    platforms   = stdenv.lib.platforms.linux;
+###### Motivation for this change
+Didn't build before.
 
-please use `stdenv.lib.platforms.unix` to also consider darwin
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38415
+base-commit: 5a53b98248d76ad2ec5a6457f208af8890e308f6
