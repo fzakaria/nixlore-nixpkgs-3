@@ -1,65 +1,75 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] pythonPackages.bunch: Move to own file
-Date: Wed, 04 Apr 2018 17:54:19 +0000
-Message-ID: <38439.patch.007525282b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] pythonPackages.cairosvg: Move to own file
+Date: Wed, 04 Apr 2018 17:54:20 +0000
+Message-ID: <38439.patch.a8327fe5b458@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/007525282b6dded8152ceebe5e7f81ecd785aff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/a8327fe5b458a8204aa8cc0b591989674a198614
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bunch/default.nix            | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              | 11 +----------
- 2 files changed, 18 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/python-modules/bunch/default.nix
+ .../python-modules/cairosvg/default.nix       | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------------------
+ 2 files changed, 20 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cairosvg/default.nix
 
-diff --git a/pkgs/development/python-modules/bunch/default.nix b/pkgs/development/python-modules/bunch/default.nix
+diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
 new file mode 100644
-index 000000000000..42918f023398
+index 000000000000..73e648378f5f
 --- /dev/null
-+++ b/pkgs/development/python-modules/bunch/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/cairosvg/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, cairocffi }:
 +
 +buildPythonPackage rec {
-+  pname = "bunch";
-+  version = "1.0.1";
++  pname = "cairosvg";
++  version = "1.0.18";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1akalx2pd1fjlvrq69plvcx783ppslvikqdm93z2sdybq07pmish";
++    sha256 = "01lpm38qp7xlnv8jv7qg48j44p5088dwfsrcllgs5fz355lrfds1";
 +  };
 +
-+  doCheck = false;
++  propagatedBuildInputs = [ cairocffi ];
 +
 +  meta = with stdenv.lib; {
-+    maintainers = with maintainers; [ ];
++    homepage = https://cairosvg.org;
++    license = licenses.lgpl3;
++    description = "SVG converter based on Cairo";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e587af2cb9c7..e5d406d47f68 100644
+index e5d406d47f68..5ad9259740e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1426,16 +1426,7 @@ in {
+@@ -1436,24 +1436,7 @@ in {
  
-   zc_buildout221 = callPackage ../development/python-modules/buildout { };
+   cairocffi = callPackage ../development/python-modules/cairocffi {};
  
--  bunch = buildPythonPackage (rec {
--    name = "bunch-1.0.1";
--    meta.maintainers = with maintainers; [ ];
+-  cairosvg = buildPythonPackage rec {
+-    version = "1.0.18";
+-    name = "cairosvg-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bunch/${name}.tar.gz";
--      sha256 = "1akalx2pd1fjlvrq69plvcx783ppslvikqdm93z2sdybq07pmish";
+-      url = "mirror://pypi/C/CairoSVG/CairoSVG-${version}.tar.gz";
+-      sha256 = "01lpm38qp7xlnv8jv7qg48j44p5088dwfsrcllgs5fz355lrfds1";
 -    };
--    doCheck = false;
--  });
-+  bunch = callPackage ../development/python-modules/bunch { };
+-
+-    propagatedBuildInputs = with self; [ cairocffi ];
+-
+-    meta = {
+-      homepage = https://cairosvg.org;
+-      license = licenses.lgpl3;
+-      description = "SVG converter based on Cairo";
+-    };
+-  };
+-
++  cairosvg = callPackage ../development/python-modules/cairosvg {};
  
-   can = callPackage ../development/python-modules/can {};
- 
+   carrot = buildPythonPackage rec {
+     name = "carrot-0.10.7";
