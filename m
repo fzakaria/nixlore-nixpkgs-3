@@ -1,85 +1,89 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] pythonPackages.pytestflakes: Move to own file
-Date: Wed, 04 Apr 2018 17:54:52 +0000
-Message-ID: <38439.patch.e346024ce92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] pythonPackages.pytestpep8: Move to own file and add version
+Date: Wed, 04 Apr 2018 17:54:53 +0000
+Message-ID: <38439.patch.f9beba2c06dd@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/e346024ce92b789428780652f3facbe4cdc45d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/f9beba2c06dd1df0bf5802d23197ddc876f75009
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-flakes/default.nix  | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +----------------
- 2 files changed, 26 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytest-flakes/default.nix
+ .../python-modules/pytest-pep8/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +---------------
+ 2 files changed, 29 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-pep8/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-flakes/default.nix b/pkgs/development/python-modules/pytest-flakes/default.nix
+diff --git a/pkgs/development/python-modules/pytest-pep8/default.nix b/pkgs/development/python-modules/pytest-pep8/default.nix
 new file mode 100644
-index 000000000000..ce6ed5b110b9
+index 000000000000..1fcb99574b2a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-flakes/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/pytest-pep8/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, pytestpep8, pytest, pyflakes, pytestcache }:
++, pytest, pytestcache, pep8 }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-flakes";
-+  version = "1.0.1";
++  pname = "pytest-pep8";
++  version = "1.0.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0flag3n33kbhyjrhzmq990rvg4yb8hhhl0i48q9hw0ll89jp28lw";
++    sha256 = "06032agzhw1i9d9qlhfblnl3dw5hcyxhagn7b120zhrszbjzfbh3";
 +  };
 +
-+  buildInputs = [ pytestpep8 pytest ];
-+  propagatedBuildInputs = [ pyflakes pytestcache ];
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ pytestcache pep8 ];
 +
 +  checkPhase = ''
-+    py.test test_flakes.py
++    py.test
 +  '';
++
++  # Fails
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
 +    license = licenses.mit;
-+    homepage = https://pypi.python.org/pypi/pytest-flakes;
-+    description = "pytest plugin to check source code with pyflakes";
++    homepage = https://pypi.python.org/pypi/pytest-pep8;
++    description = "pytest plugin to check PEP8 requirements";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b8e13d0288d..47691529ef2b 100644
+index 47691529ef2b..a6e09ba9ff40 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1932,28 +1932,7 @@ in {
+@@ -1940,29 +1940,7 @@ in {
  
-   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
  
--  pytestflakes = buildPythonPackage rec {
--    name = "pytest-flakes-${version}";
--    version = "1.0.1";
--
+-  pytestpep8 = buildPythonPackage rec {
+-    name = "pytest-pep8";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pytest-flakes/${name}.tar.gz";
--      sha256 = "9c2271654294020e134624020a2144cb93b7334809d70fb3f470cd31ec788a3a";
+-      url = "mirror://pypi/p/pytest-pep8/pytest-pep8-1.0.6.tar.gz";
+-      sha256 = "06032agzhw1i9d9qlhfblnl3dw5hcyxhagn7b120zhrszbjzfbh3";
 -    };
 -
--    buildInputs = with self; [ pytestpep8 pytest ];
--    propagatedBuildInputs = with self; [ pyflakes pytestcache ];
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ pytestcache pep8 ];
 -
 -    checkPhase = ''
--      py.test test_flakes.py
+-      py.test
 -    '';
+-
+-    # Fails
+-    doCheck = false;
 -
 -    meta = {
 -      license = licenses.mit;
--      homepage = "https://pypi.python.org/pypi/pytest-flakes";
--      description = "pytest plugin to check source code with pyflakes";
+-      homepage = "https://pypi.python.org/pypi/pytest-pep8";
+-      description = "pytest plugin to check PEP8 requirements";
 -    };
 -  };
-+  pytestflakes = callPackage ../development/python-modules/pytest-flakes { };
++  pytestpep8 = callPackage ../development/python-modules/pytest-pep8 { };
  
-   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
+   pytest-pep257 = callPackage ../development/python-modules/pytest-pep257 { };
  
