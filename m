@@ -1,87 +1,88 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.pytest-raisesregexp: Move to own file
-Date: Wed, 04 Apr 2018 17:54:54 +0000
-Message-ID: <38439.patch.9fc3f7f12dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pythonPackages.pytest-server-fixtures: Move to own file
+Date: Wed, 04 Apr 2018 17:54:55 +0000
+Message-ID: <38439.patch.1a5ad29c4822@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/9fc3f7f12dfd0885129b898038338804e8d29732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/1a5ad29c48223cb9796f72b16440bcc08f0d101c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-raisesregexp/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +----------------
- 2 files changed, 27 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytest-raisesregexp/default.nix
+ .../pytest-server-fixtures/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +-----------------
+ 2 files changed, 27 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-server-fixtures/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-raisesregexp/default.nix b/pkgs/development/python-modules/pytest-raisesregexp/default.nix
+diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
 new file mode 100644
-index 000000000000..485729364331
+index 000000000000..a6e5f45c5d99
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-raisesregexp/default.nix
++++ b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
 @@ -0,0 +1,26 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, py, pytest }:
++, pytest, setuptools-git, pytest-shutil, pytest-fixture-config, psutil
++, requests}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-raisesregexp";
-+  version = "2.0";
++  pname = "pytest-server-fixtures";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0q8yby4g3il86rp7rhk89792wm17cykzsqcwbxpbbyal3an8mphg";
++    sha256 = "1gs9qimcn8q6xi9d6i5624l0dziwvn6nj2rda07fg15g1cq66s8l";
 +  };
 +
-+  buildInputs = [ py pytest ];
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ setuptools-git pytest-shutil pytest-fixture-config psutil requests ];
 +
-+  # https://github.com/kissgyorgy/pytest-raisesregexp/pull/3
-+  prePatch = ''
-+    sed -i '3i\import io' setup.py
-+    substituteInPlace setup.py --replace "long_description=open('README.rst').read()," "long_description=io.open('README.rst', encoding='utf-8').read(),"
-+  '';
++  # RuntimeError: Unable to find a free server number to start Xvfb
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple pytest plugin to look for regex in Exceptions";
-+    homepage = https://github.com/Walkman/pytest_raisesregexp;
-+    license = with licenses; [ mit ];
++    description = "Extensible server fixures for py.test";
++    homepage  = "https://github.com/manahl/pytest-plugins";
++    license = licenses.mit;
++    maintainers = with maintainers; [ nand0p ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6e09ba9ff40..1082faa838de 100644
+index 1082faa838de..0b99b69b15d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1944,29 +1944,7 @@ in {
+@@ -1950,30 +1950,7 @@ in {
  
-   pytest-pep257 = callPackage ../development/python-modules/pytest-pep257 { };
+   pytestquickcheck = callPackage ../development/python-modules/pytest-quickcheck { };
  
--  pytest-raisesregexp = buildPythonPackage rec {
--    name = "pytest-raisesregexp-${version}";
--    version = "2.0";
+-  pytest-server-fixtures = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "pytest-server-fixtures";
+-    version = "1.1.0";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pytest-raisesregexp/${name}.tar.gz";
--      sha256 = "0fde8aac1a54f9b56e5f9c61fda76727542ed24968c27c6e3688c6f1885f1e61";
--    };
--
--    buildInputs = with self; [ py pytest ];
--
--    # https://github.com/kissgyorgy/pytest-raisesregexp/pull/3
--    prePatch = ''
--      sed -i '3i\import io' setup.py
--      substituteInPlace setup.py --replace "long_description=open('README.rst').read()," "long_description=io.open('README.rst', encoding='utf-8').read(),"
--    '';
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ setuptools-git pytest-shutil pytest-fixture-config psutil requests ];
 -
 -    meta = {
--      description = "Simple pytest plugin to look for regex in Exceptions";
--      homepage = https://github.com/Walkman/pytest_raisesregexp;
--      license = with licenses; [ mit ];
+-      description = "Extensible server fixures for py.test";
+-      homepage    = "https://github.com/manahl/pytest-plugins";
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ nand0p ];
+-      platforms   = platforms.all;
+-    };
+-
+-    doCheck = false;
+-    # RuntimeError: Unable to find a free server number to start Xvfb
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "1gs9qimcn8q6xi9d6i5624l0dziwvn6nj2rda07fg15g1cq66s8l";
 -    };
 -  };
-+  pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
++  pytest-server-fixtures = callPackage ../development/python-modules/pytest-server-fixtures { };
  
-   pytestrunner = callPackage ../development/python-modules/pytestrunner { };
- 
+   pytest-shutil = buildPythonPackage rec {
+     name = "pytest-shutil-${version}";
