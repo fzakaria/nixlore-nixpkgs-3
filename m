@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need ABI for macOS
-Date: Wed, 04 Apr 2018 18:56:25 +0000
-Message-ID: <38402.c378707958@nixpkgs.nixlore.dev>
-In-Reply-To: <38402@nixpkgs.nixlore.dev>
-References: <38402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set changes
+Date: Wed, 04 Apr 2018 19:09:30 +0000
+Message-ID: <38439.c378712213@nixpkgs.nixlore.dev>
+In-Reply-To: <38439@nixpkgs.nixlore.dev>
+References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38402#issuecomment-378707958
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439#issuecomment-378712213
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really.... It just has some ad-hoc synnonyms for macos. It could be better :).
+`cryptacular` also seems to break because of Python 3.6.5:
+```
+crypt_blowfish-1.2/crypt.h:17:10: fatal error: gnu-crypt.h: No such file or directory
+```
+Do you know of a change that could be causing this?
