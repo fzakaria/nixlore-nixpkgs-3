@@ -1,81 +1,82 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] pythonPackages.bitbucket_api: Move to own file
-Date: Wed, 04 Apr 2018 17:54:11 +0000
-Message-ID: <38439.patch.9ae3047c2f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] pythonPackages.bitbucket-cli: Move to own file
+Date: Wed, 04 Apr 2018 17:54:12 +0000
+Message-ID: <38439.patch.03fa93875c02@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/9ae3047c2f4c7925e0df12ba13ef5fbf242880f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/03fa93875c02cedeaec6e091da0652d629dff1a3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bitbucket-api/default.nix  | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +----------------
- 2 files changed, 24 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/bitbucket-api/default.nix
+ .../python-modules/bitbucket-cli/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-----------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bitbucket-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/bitbucket-api/default.nix b/pkgs/development/python-modules/bitbucket-api/default.nix
+diff --git a/pkgs/development/python-modules/bitbucket-cli/default.nix b/pkgs/development/python-modules/bitbucket-cli/default.nix
 new file mode 100644
-index 000000000000..86ce1262f6c7
+index 000000000000..b5d115f4d0bb
 --- /dev/null
-+++ b/pkgs/development/python-modules/bitbucket-api/default.nix
++++ b/pkgs/development/python-modules/bitbucket-cli/default.nix
 @@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, requests_oauthlib, nose, sh }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, requests }:
 +
 +buildPythonPackage rec {
-+  pname = "bitbucket-api";
-+  version = "0.4.4";
++  pname = "bitbucket-cli";
++  version = "0.5.1";
 +  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1cl5xa55ijjd23xs8znsd4w4vb3q1vkbmchy7hh6z6nmjcwbr478";
++    sha256 = "1xmn73x6jirnwfwcdy380ncmkai9f9dhmld6zin01ypbqwgf50fq";
 +  };
 +
-+  propagatedBuildInputs = [ requests_oauthlib nose sh ];
++  propagatedBuildInputs = [ requests ];
 +
++  # No tests
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/Sheeprider/BitBucket-api;
-+    description = "Python library to interact with BitBucket REST API";
-+    license = licenses.mit;
++    description = "Bitbucket command line interface";
++    homepage = https://bitbucket.org/zhemao/bitbucket-cli;
++    maintainers = with maintainers; [ refnil ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 335c7c9e1994..15375faa1505 100644
+index 15375faa1505..9bb2408f2acf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1240,26 +1240,7 @@ in {
+@@ -1242,27 +1242,7 @@ in {
  
-   binaryornot = callPackage ../development/python-modules/binaryornot { };
+   bitbucket_api = callPackage ../development/python-modules/bitbucket-api { };
  
--  bitbucket_api = buildPythonPackage rec {
--    name = "bitbucket-api-0.4.4";
--    # python3 does not support relative imports
--    disabled = isPy3k;
--
+-  # Should be moved out of python-packages.nix
+-  bitbucket-cli = buildPythonPackage rec {
+-    name = "bitbucket-cli-0.5.1";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bitbucket-api/${name}.tar.gz";
--      sha256 = "e890bc3893d59a6f203c1eb2bae60e78ac4d3869da7ea4fb104dca588aea85b2";
+-       url = "mirror://pypi/b/bitbucket-cli/${name}.tar.gz";
+-       sha256 = "d881e21ec7ebfa006cfca6d10a5b7229aa59990568f8c6b8e3364769fa38b6f6";
 -    };
 -
--    propagatedBuildInputs = with self; [ requests_oauthlib nose sh ];
+-    propagatedBuildInputs = [ self.requests ];
 -
+-    # No tests
 -    doCheck = false;
 -
+-    disabled = isPy3k;
+-
 -    meta = {
--      homepage = https://github.com/Sheeprider/BitBucket-api;
--      description = "Python library to interact with BitBucket REST API";
--      license = licenses.mit;
+-      description = "Bitbucket command line interface";
+-      homepage = "https://bitbucket.org/zhemao/bitbucket-cli";
+-      maintainers = with maintainers; [ refnil ];
 -    };
 -  };
-+  bitbucket_api = callPackage ../development/python-modules/bitbucket-api { };
++  bitbucket-cli = callPackage ../development/python-modules/bitbucket-cli { };
  
-   # Should be moved out of python-packages.nix
-   bitbucket-cli = buildPythonPackage rec {
+   bitstring = callPackage ../development/python-modules/bitstring { };
+ 
