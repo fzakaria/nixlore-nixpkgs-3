@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] lib: Fix #30902 on 18.03
-Date: Wed, 04 Apr 2018 19:53:01 +0000
-Message-ID: <37337.c378724462@nixpkgs.nixlore.dev>
-In-Reply-To: <37337@nixpkgs.nixlore.dev>
-References: <37337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: init at 0.8.0
+Date: Wed, 04 Apr 2018 20:15:13 +0000
+Message-ID: <37196.c378730569@nixpkgs.nixlore.dev>
+In-Reply-To: <37196@nixpkgs.nixlore.dev>
+References: <37196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37337#issuecomment-378724462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37196#issuecomment-378730569
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37337&attempt_id=1cca2fca-ce7d-4156-b236-6104f57076a0)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37196&attempt_id=55328115-dbea-402b-98da-433fb66ef54c)
 
-Attempted: ceph, dvdisaster, libatomic_ops, nethack, pond, stdenv
-
-The following builds were skipped because they don't evaluate on aarch64-linux: pharo, robo3t
+Attempted: python2Packages.pyarrow
 
 Partial log (click to expand)
 ```
-SKIP [1] cherrypy/test/test_static.py:192: Windows only
-SKIP [1] /build/CherryPy-14.0.0/cherrypy/test/helper.py:330: memcached not reachable
-SKIP [1] /build/CherryPy-14.0.0/cherrypy/test/test_static.py:31: File system encoding (ANSI_X3.4-1968) cannot support unicode filenames
-SKIP [1] /build/CherryPy-14.0.0/cherrypy/test/helper.py:330: skipped (not running HTTPS)...
-SKIP [2] /build/CherryPy-14.0.0/cherrypy/test/helper.py:330: skipped (Python 3 only)
-======== 285 passed, 6 skipped, 1 xfailed, 4 xpassed in 173.50 seconds =========
-building '/nix/store/s0hjivjcmi5g2mr2q8j4yh9y57fsry2r-python-2.7.14-env.drv'...
-created 906 symlinks in user environment
-cannot build derivation '/nix/store/a2yjl5n01jdp1zk5q6k0gbn04syzkv7d-ceph-12.2.2.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/a2yjl5n01jdp1zk5q6k0gbn04syzkv7d-ceph-12.2.2.drv', '/nix/store/xjvg06kri5zwxsijs4zi4ncbk5k4dfa6-pond-20150830-bce6e0d.drv' failed
+ssssssssssssssssssssssssssssssssssss................s................... [ 64%]
+.................s................s.................................ssss [ 65%]
+ssssss                                                                   [ 65%]
+../../nix/store/v67mrh16nc6169icwhivb2b98l742lqc-python2.7-pandas-0.22.0/lib/python2.7/site-packages/pandas/tests/io/test_stata.py . [ 65%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 66%]
+building of '/nix/store/qaan05bxk57cz3gcqn1ykld9v4884p22-python2.7-pandas-0.22.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/2kzg9brzawbcb3ckc8awvc79m8w68qqy-python2.7-pyarrow-0.9.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/2kzg9brzawbcb3ckc8awvc79m8w68qqy-python2.7-pyarrow-0.9.0.drv' failed
 ```
