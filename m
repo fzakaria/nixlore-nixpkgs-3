@@ -1,15 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Machine.pm: tweak to look for graphical target in waitForX
-Date: Wed, 04 Apr 2018 02:08:20 +0000
-Message-ID: <38174.merged.1522807700@nixpkgs.nixlore.dev>
-In-Reply-To: <38174@nixpkgs.nixlore.dev>
-References: <38174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scheherazade: init at 2.100
+Date: Wed, 04 Apr 2018 02:36:39 +0000
+Message-ID: <38418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38174
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38418
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 374d7cfb8ea9677870efa969b678d80f3fcc4b41.
+###### Motivation for this change
+
+Add the Scheherazade Arabic font made by SIL.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38418
+base-commit: 5a53b98248d76ad2ec5a6457f208af8890e308f6
