@@ -1,34 +1,32 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firmware-linux-nonfree: Update SHA and add rev to prevent breakage
-Date: Wed, 04 Apr 2018 14:44:46 +0000
-Message-ID: <38436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firmware-linux-nonfree: Update SHA and add rev to prevent breakage on future commits.
+Date: Wed, 04 Apr 2018 14:44:47 +0000
+Message-ID: <38436.patch.fccddb25560f@nixpkgs.nixlore.dev>
+In-Reply-To: <38436@nixpkgs.nixlore.dev>
+References: <38436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38436/commits/fccddb25560fa3e35a0cd9e921a212d651ba19a5
 X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-1. recent push to linux firmware git broke build of this package. Without the rev attribute the HEAD of master is used which will result in a broken build every upstream commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/firmware/firmware-linux-nonfree/default.nix          | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38436
-base-commit: b6ec6fd52531a3f3f4dd0ee63df758beadd91cb5
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index 206787ecb8b7..724498b960c0 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -6,7 +6,8 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+-    sha256 = "1gh5a2km33jj151j3q7mgkjzzhaaxlqxbb53n4ff46q658gv0wma";
++    rev = "8c1e439c967a50f0698d61aafdba3841aff10db0";
++    sha256 = "110vxgahyx5dvylqrxsm5cmx4a32cl2zchvm6cgc270jz75fg7wd";
+   };
+ 
+   preInstall = ''
