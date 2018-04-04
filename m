@@ -1,36 +1,58 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "Kim Burgess" <kim@acaprojects.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib: `compose` and `pipe` functions
-Date: Wed, 04 Apr 2018 09:22:39 +0000
-Message-ID: <38422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib: implement `compose` and `pipe`
+Date: Wed, 04 Apr 2018 09:22:40 +0000
+Message-ID: <38422.patch.906db63057b3@nixpkgs.nixlore.dev>
+In-Reply-To: <38422@nixpkgs.nixlore.dev>
+References: <38422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38422/commits/906db63057b34e1b02f149bc4ffea863957534f9
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Provide base functions for function composition.
-
-###### Motivation for this change
-Just a couple of low level primitives that are likely useful across various modules / packages.
-
-Rather than implementing these everywhere they're needed, it probably makes sense to include them here. I had a quick grep through the repo and could only find a single current implementation, which I've redirected back to this.
-
-###### Things done
-
-- [ ] Tested using sandboxicomposeng ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/default.nix |  4 ++--
+ lib/trivial.nix | 12 ++++++++++++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38422
-base-commit: d0b98f73cdc95e1458559b86bb9a85c6f33dfa55
+diff --git a/lib/default.nix b/lib/default.nix
+index cbe0a0ba21b5..c52706e3d30c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -54,8 +54,8 @@ let
+       getAttr hasAttr head isAttrs isBool isInt isList
+       isString length lessThan listToAttrs pathExists readFile
+       replaceStrings seq stringLength sub substring tail;
+-    inherit (trivial) id const concat or and boolToString mergeAttrs
+-      flip mapNullable inNixShell min max importJSON warn info
++    inherit (trivial) id const compose pipe concat or and boolToString
++      mergeAttrs flip mapNullable inNixShell min max importJSON warn info
+       nixpkgsVersion mod compare splitByAndCompare
+       functionArgs setFunctionArgs isFunction;
+ 
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index a928e1dbca98..a140e4d1c23a 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -19,6 +19,18 @@ rec {
+   */
+   const = x: y: x;
+ 
++  /* Right-to-left composition of a pair of unary functions.
++
++     Type: compose :: (b -> c) -> (a -> b) -> a -> c
++  */
++  compose = f: g: x: f (g x);
++
++  /* Perform a left-to-right composition across a list of functions.
++
++     Type: pipe :: [(a -> b), (b -> c), ..., (y -> z)] -> a -> z
++  */
++  pipe = builtins.foldl' (flip compose) id;
++
+ 
+   ## Named versions corresponding to some builtin operators.
+ 
