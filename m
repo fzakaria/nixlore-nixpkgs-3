@@ -1,89 +1,85 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] pythonPackages.pytest-fixture-config: Move to own file
-Date: Wed, 04 Apr 2018 17:54:51 +0000
-Message-ID: <38439.patch.f648930a0b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] pythonPackages.pytestflakes: Move to own file
+Date: Wed, 04 Apr 2018 17:54:52 +0000
+Message-ID: <38439.patch.e346024ce92b@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/f648930a0b3ad1afe9242fa1b342c6991d6c6367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/e346024ce92b789428780652f3facbe4cdc45d69
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-fixture-config/default.nix         | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +------------------
- 2 files changed, 27 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytest-fixture-config/default.nix
+ .../python-modules/pytest-flakes/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +----------------
+ 2 files changed, 26 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-flakes/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-fixture-config/default.nix b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+diff --git a/pkgs/development/python-modules/pytest-flakes/default.nix b/pkgs/development/python-modules/pytest-flakes/default.nix
 new file mode 100644
-index 000000000000..db2e1768afa7
+index 000000000000..ce6ed5b110b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-fixture-config/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/pytest-flakes/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, pytest, coverage, virtualenv, pytestcov, six }:
++, pytestpep8, pytest, pyflakes, pytestcache }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-fixture-config";
++  pname = "pytest-flakes";
 +  version = "1.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1dpdf36hpkfhgmca4rwmf0vnzz7xqbiw479v11zp12pq4p5w2z3x";
++    sha256 = "0flag3n33kbhyjrhzmq990rvg4yb8hhhl0i48q9hw0ll89jp28lw";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ coverage virtualenv pytestcov six ];
++  buildInputs = [ pytestpep8 pytest ];
++  propagatedBuildInputs = [ pyflakes pytestcache ];
 +
 +  checkPhase = ''
-+    py.test -k "not test_yield_requires_config_doesnt_skip and not test_yield_requires_config_skips"
++    py.test test_flakes.py
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple configuration objects for Py.test fixtures. Allows you to skip tests when their required config variables aren’t set.";
-+    homepage = https://github.com/manahl/pytest-plugins;
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ ryansydnor ];
++    homepage = https://pypi.python.org/pypi/pytest-flakes;
++    description = "pytest plugin to check source code with pyflakes";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08c36236c633..9b8e13d0288d 100644
+index 9b8e13d0288d..47691529ef2b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1924,31 +1924,7 @@ in {
+@@ -1932,28 +1932,7 @@ in {
  
-   pytest-django = callPackage ../development/python-modules/pytest-django { };
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
  
--  pytest-fixture-config = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "pytest-fixture-config";
+-  pytestflakes = buildPythonPackage rec {
+-    name = "pytest-flakes-${version}";
 -    version = "1.0.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "7d7cc1cb25f88a707f083b1dc2e3c2fdfc6f37709567a2587dd0cd0bcd70edb6";
+-      url = "mirror://pypi/p/pytest-flakes/${name}.tar.gz";
+-      sha256 = "9c2271654294020e134624020a2144cb93b7334809d70fb3f470cd31ec788a3a";
 -    };
 -
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ coverage virtualenv pytestcov six ];
+-    buildInputs = with self; [ pytestpep8 pytest ];
+-    propagatedBuildInputs = with self; [ pyflakes pytestcache ];
 -
 -    checkPhase = ''
--      py.test -k "not test_yield_requires_config_doesnt_skip and not test_yield_requires_config_skips"
+-      py.test test_flakes.py
 -    '';
 -
 -    meta = {
--      description = "Simple configuration objects for Py.test fixtures. Allows you to skip tests when their required config variables aren’t set.";
--      homepage = https://github.com/manahl/pytest-plugins;
 -      license = licenses.mit;
--      maintainers = with maintainers; [ ryansydnor ];
--      platforms   = platforms.all;
+-      homepage = "https://pypi.python.org/pypi/pytest-flakes";
+-      description = "pytest plugin to check source code with pyflakes";
 -    };
 -  };
-+  pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
++  pytestflakes = callPackage ../development/python-modules/pytest-flakes { };
  
-   pytest-forked = callPackage ../development/python-modules/pytest-forked { };
+   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
  
