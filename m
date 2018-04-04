@@ -1,33 +1,47 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add documentation for weechat
-Date: Wed, 04 Apr 2018 13:06:07 +0000
-Message-ID: <38428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] weechat: add hint in documentation
+Date: Wed, 04 Apr 2018 13:06:08 +0000
+Message-ID: <38428.patch.f57fb2ee26bd@nixpkgs.nixlore.dev>
+In-Reply-To: <38428@nixpkgs.nixlore.dev>
+References: <38428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38428/commits/f57fb2ee26bd3df7e094a9bfcce9c1103baee455
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It took me quite some time to understand there actually was documentation for `weechat`, so here are a few more pointers to the right place.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/package-notes.xml | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38428
-base-commit: ed92418b96662e6e203ae7ddbeb1572160877816
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+index 2d6c87c3d07a..1fccfd5d329d 100644
+--- a/doc/package-notes.xml
++++ b/doc/package-notes.xml
+@@ -713,7 +713,7 @@ the <literal>inotify.py</literal> script in weechat-scripts requires
+ D-Bus or libnotify, and the <literal>fish.py</literal> script requires
+ pycrypto. To use these scripts, use the <literal>python</literal>
+ plugin's <literal>withPackages</literal> attribute:
+-<programlisting>weechat.override {configure = {availablePlugins, ...}: {
++<programlisting>weechat.override { configure = {availablePlugins, ...}: {
+     plugins = with availablePlugins; [
+             (python.withPackages (ps: with ps; [ pycrypto python-dbus ]))
+         ];
+@@ -721,5 +721,15 @@ plugin's <literal>withPackages</literal> attribute:
+ }
+ </programlisting>
+ </para>
++<para>
++In order to also keep all default plugins installed, it is possible to use
++the following method:
++<programlisting>weechat.override { configure = { availablePlugins, ... }: {
++  plugins = builtins.attrValues (availablePlugins // {
++    python = availablePlugins.python.withPackages (ps: with ps; [ pycrypto python-dbus ]);
++  });
++}; }
++</programlisting>
++</para>
+ </section>
+ </chapter>
