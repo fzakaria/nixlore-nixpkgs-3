@@ -1,70 +1,33 @@
-From: "joseph-long" <joseph-long@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: EmojiOne color font appears black and white in IBus emoji chooser
-Date: Wed, 04 Apr 2018 00:20:16 +0000
-Message-ID: <38413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abella: 2.0.4 -> 2.0.5
+Date: Wed, 04 Apr 2018 00:39:11 +0000
+Message-ID: <38414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38413
-X-GitHub-Login: joseph-long
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38414
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After enabling IBus and emojione in my NixOS config, I selected EmojiOne Color Regular as my emoji font. However in the font picker it shows up in black-and-white:
+trivial update.
 
-![image](https://user-images.githubusercontent.com/31168267/38281855-aa13bcbc-3761-11e8-93e3-45901180e863.png)
+###### Things done
 
-And when I use `Ctrl+Shift+e` to enter an emoji, the picker interface shows these emoji
-
-![image](https://user-images.githubusercontent.com/31168267/38282022-958a1dd0-3762-11e8-8f34-2af553c6e233.png)
-
-which appears to be a mix of emoji designs (possibly related to the [deja vu fonts](https://askubuntu.com/questions/722562/where-does-these-emojis-come-from)?)
-
-### Steps to reproduce
-
-In `configuration.nix` I have
-
-```
-  # Select internationalisation properties.
-  i18n = {
-    consoleFont = "Lat2-Terminus16";
-    consoleKeyMap = "us";
-    defaultLocale = "en_US.UTF-8";
-    # Configure niche input methods
-    inputMethod = {
-      enabled = "ibus";
-    };
-  };
-  # Fonts
-  fonts.fonts = with pkgs; [
-    noto-fonts-cjk
-    emojione 
-  ];
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-  services.xserver.layout = "us";
-
-  # Enable touchpad support.
-  services.xserver.libinput.enable = true;
-
-  # Enable the KDE Desktop Environment.
-  services.xserver.displayManager.sddm.enable = true;
-  services.xserver.desktopManager.plasma5.enable = true;
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3222.21693048d72 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.3222.21693048d72"`
- - channels(jdl): `"nixos-18.03-18.03pre131740.09bca91e3b5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38413
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38414
+base-commit: 5a53b98248d76ad2ec5a6457f208af8890e308f6
