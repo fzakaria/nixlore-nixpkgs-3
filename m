@@ -1,32 +1,66 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pythonPackages.cgroup-utils: Remove postPatch that seems to have been forgotten to be moved
-Date: Wed, 04 Apr 2018 17:53:59 +0000
-Message-ID: <38439.patch.04da3ea5fbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.circus: Move to own file
+Date: Wed, 04 Apr 2018 17:54:00 +0000
+Message-ID: <38439.patch.cbc5202c1b90@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/04da3ea5fbdecccaaae04de880e5267dcb2aa9d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/cbc5202c1b90899006c226f57d1381997a250943
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../python-modules/circus/default.nix            | 16 ++++++++++++++++
+ pkgs/top-level/python-packages.nix               | 13 +------------
+ 2 files changed, 17 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/circus/default.nix
 
+diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
+new file mode 100644
+index 000000000000..93350a60b7db
+--- /dev/null
++++ b/pkgs/development/python-modules/circus/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, iowait, psutil, pyzmq, tornado, mock }:
++
++buildPythonPackage rec {
++  pname = "circus";
++  version = "0.11.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ip87wlq864k2rhk2r0rqq12ard1iggb61r6dsga4gh7lm538mrp";
++  };
++
++  doCheck = false; # weird error
++
++  propagatedBuildInputs = [ iowait psutil pyzmq tornado mock ];
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e4f4317eea0..d0f337de7f0b 100644
+index d0f337de7f0b..77c8fc86208d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1108,9 +1108,6 @@ in {
-   cement = callPackage ../development/python-modules/cement {};
+@@ -1117,18 +1117,7 @@ in {
  
-   cgroup-utils = callPackage ../development/python-modules/cgroup-utils {};
--    postPatch = ''
--      substituteInPlace setup.py --replace "argparse" ""
--    '';
+   cheroot = callPackage ../development/python-modules/cheroot {};
  
-   chainer = callPackage ../development/python-modules/chainer {
-     cudaSupport = pkgs.config.cudaSupport or false;
+-  circus = buildPythonPackage rec {
+-    name = "circus-0.11.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/c/circus/${name}.tar.gz";
+-      sha256 = "3757344aa5073ea29e6e2607b3de8ba1652502c61964316116931884293fe846";
+-    };
+-
+-    doCheck = false; # weird error
+-
+-    propagatedBuildInputs = with self; [ iowait psutil pyzmq tornado mock ];
+-  };
++  circus = callPackage ../development/python-modules/circus {};
+ 
+   colorclass = buildPythonPackage rec {
+     pname = "colorclass";
