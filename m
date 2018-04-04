@@ -1,55 +1,15 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3b: fix build inputs, library path and binary path
-Date: Wed, 04 Apr 2018 16:16:33 +0000
-Message-ID: <38437.patch.ccbf3c895503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3b: fix build inputs and library/binary paths
+Date: Wed, 04 Apr 2018 16:21:05 +0000
+Message-ID: <38437.c378659972@nixpkgs.nixlore.dev>
 In-Reply-To: <38437@nixpkgs.nixlore.dev>
 References: <38437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38437/commits/ccbf3c89550342fba1ebac9d4d3cdfb161bf207b
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38437#issuecomment-378659972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #38325
----
- pkgs/applications/kde/k3b.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
-index 89bc171d2953..9b16485cfa77 100644
---- a/pkgs/applications/kde/k3b.nix
-+++ b/pkgs/applications/kde/k3b.nix
-@@ -16,7 +16,7 @@ mkDerivation {
-     platforms = platforms.linux;
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
--  propagatedBuildInputs = [
-+  buildInputs = [
-     # qt
-     qtwebkit
-     # kde
-@@ -32,11 +32,17 @@ mkDerivation {
-   ];
-   propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
-   postFixup =
--    let k3bPath = lib.makeBinPath [
--          cdrdao cdrtools dvdplusrwtools libburn normalize sox transcode
--          vcdimager
--        ];
-+    let
-+      binPath = lib.makeBinPath [
-+        cdrdao cdrtools dvdplusrwtools libburn normalize sox transcode
-+        vcdimager flac
-+      ];
-+      libraryPath = lib.makeLibraryPath [
-+        cdparanoia
-+      ];
-     in ''
--      wrapProgram "$out/bin/k3b" --prefix PATH : "${k3bPath}"
-+      wrapProgram "$out/bin/k3b"     \
-+        --prefix PATH : "${binPath}" \
-+        --prefix LD_LIBRARY_PATH : ${libraryPath}
-     '';
- }
+`propagedBuildInputs` will not work for anything but propagating build input from from package to a different one. Sometimes it make things work by accident if a `nix-shell` is used, which also downloads `propagatedBuildInputs`. However it seems not the case that `k3b` is a dependency for anything, therefore all libraries should be moved to `buildInputs` and everything that is a runtime dependency and is not linked should be added to environment variables such as PATH/LD_LIBRARY_PATH (depending if it is a library or command line tool).
