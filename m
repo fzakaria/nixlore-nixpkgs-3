@@ -1,90 +1,78 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.cloudpickle: Move to own file
-Date: Wed, 04 Apr 2018 17:54:29 +0000
-Message-ID: <38439.patch.66a578aa23b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.cmdline: Move to own file
+Date: Wed, 04 Apr 2018 17:54:30 +0000
+Message-ID: <38439.patch.8635a1074935@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/66a578aa23b3a15378aef230feddf6979dcd05f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/8635a1074935e2b58668fbed04a26dd33dce2bac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloudpickle/default.nix    | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +-----------------
- 2 files changed, 28 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/cloudpickle/default.nix
+ .../python-modules/cmdline/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cmdline/default.nix
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
+diff --git a/pkgs/development/python-modules/cmdline/default.nix b/pkgs/development/python-modules/cmdline/default.nix
 new file mode 100644
-index 000000000000..b7c79bbc2827
+index 000000000000..4c53126cf5c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, mock }:
++++ b/pkgs/development/python-modules/cmdline/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi, pyyaml }:
 +
 +buildPythonPackage rec {
-+  pname = "cloudpickle";
-+  version = "0.2.2";
++  pname = "cmdline";
++  version = "0.1.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0x4fbycipkhfax7lydaxcnc14g42g274qba17j51shr5gbq6m8lx";
++    sha256 = "0sjkcfp4w3rxy2lm2n60dbfkc33kdb3f6254hrrvn4ci3rqv8b5y";
 +  };
 +
-+  buildInputs = [ pytest mock ];
-+
-+  # See README for tests invocation
-+  checkPhase = ''
-+    PYTHONPATH=$PYTHONPATH:'.:tests' py.test
-+  '';
-+
-+  # TypeError: cannot serialize '_io.FileIO' object
++  # No tests, https://github.com/rca/cmdline/issues/1
 +  doCheck = false;
++  propagatedBuildInputs = [ pyyaml ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Extended pickling support for Python objects";
-+    homepage = https://github.com/cloudpipe/cloudpickle;
-+    license = with licenses; [ bsd3 ];
++    description = "Utilities for consistent command line tools";
++    homepage = https://github.com/rca/cmdline;
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 122e9947928d..404555430cbd 100644
+index 404555430cbd..c4909bc40043 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1574,31 +1574,7 @@ in {
-     };
-   };
+@@ -1576,25 +1576,7 @@ in {
  
--  cloudpickle = buildPythonPackage rec {
--    name = "cloudpickle-${version}";
--    version = "0.2.2";
+   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
+ 
+-  cmdline = buildPythonPackage rec {
+-    pname = "cmdline";
+-    version = "0.1.6";
+-    name = "${pname}-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/cloudpickle/${name}.tar.gz";
--      sha256 = "0x4fbycipkhfax7lydaxcnc14g42g274qba17j51shr5gbq6m8lx";
+-      url = "mirror://pypi/c/${pname}/${name}.tar.gz";
+-      sha256 = "be2cb4711e9111bb7386a408e3c66a730c36dd6ac05851a9f03d0f4eae63536a";
 -    };
 -
--    buildInputs = with self; [ pytest mock ];
--
--    # See README for tests invocation
--    checkPhase = ''
--      PYTHONPATH=$PYTHONPATH:'.:tests' py.test
--    '';
--
--    # TypeError: cannot serialize '_io.FileIO' object
+-    # No tests, https://github.com/rca/cmdline/issues/1
 -    doCheck = false;
--
+-    propagatedBuildInputs = with self; [ pyyaml ];
 -    meta = {
--      description = "Extended pickling support for Python objects";
--      homepage = https://github.com/cloudpipe/cloudpickle;
--      license = with licenses; [ bsd3 ];
+-      description = "Utilities for consistent command line tools";
+-      homepage = https://github.com/rca/cmdline;
+-      license = licenses.asl20;
 -    };
 -  };
-+  cloudpickle = callPackage ../development/python-modules/cloudpickle { };
++  cmdline = callPackage ../development/python-modules/cmdline { };
  
-   cmdline = buildPythonPackage rec {
-     pname = "cmdline";
+   codecov = callPackage ../development/python-modules/codecov {};
+ 
