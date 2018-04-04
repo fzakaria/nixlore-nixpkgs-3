@@ -1,73 +1,66 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pythonPackages.cookies: Move to own file
-Date: Wed, 04 Apr 2018 17:54:38 +0000
-Message-ID: <38439.patch.9b0e26624971@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pythonPackages.covCore: Move to own file
+Date: Wed, 04 Apr 2018 17:54:39 +0000
+Message-ID: <38439.patch.a7b6d5c96067@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/9b0e26624971085519bad2db86da50e4bf2c009a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/a7b6d5c9606799bec0e5cb6dcb4295a4575f1f14
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cookies/default.nix        | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +----------------
- 2 files changed, 20 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/cookies/default.nix
+ .../python-modules/cov-core/default.nix         | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              | 12 +-----------
+ 2 files changed, 18 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cov-core/default.nix
 
-diff --git a/pkgs/development/python-modules/cookies/default.nix b/pkgs/development/python-modules/cookies/default.nix
+diff --git a/pkgs/development/python-modules/cov-core/default.nix b/pkgs/development/python-modules/cov-core/default.nix
 new file mode 100644
-index 000000000000..1b8e5b6061d7
+index 000000000000..ad85218709e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/cookies/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/cov-core/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPythonPackage, fetchPypi, coverage }:
 +
 +buildPythonPackage rec {
-+  pname = "cookies";
-+  version = "2.2.1";
++  pname = "cov-core";
++  version = "1.15.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "13pfndz8vbk4p2a44cfbjsypjarkrall71pgc97glk5fiiw9idnn";
++    sha256 = "0k3np9ymh06yv1ib96sb6wfsxjkqhmik8qfsn119vnhga9ywc52a";
 +  };
 +
-+  doCheck = false;
++  propagatedBuildInputs = [ coverage ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Friendlier RFC 6265-compliant cookie parser/renderer";
-+    homepage = https://github.com/sashahart/cookies;
-+    license = licenses.mit;
++    description = "Plugin core for use by pytest-cov, nose-cov and nose2-cov";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60d529709315..3bbdd68c7fec 100644
+index 3bbdd68c7fec..6be44b18c098 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1647,22 +1647,7 @@ in {
+@@ -1653,17 +1653,7 @@ in {
  
-   cookiecutter = callPackage ../development/python-modules/cookiecutter { };
+   coverage = callPackage ../development/python-modules/coverage { };
  
--  cookies = buildPythonPackage rec {
--    name = "cookies-2.2.1";
--
+-  covCore = buildPythonPackage rec {
+-    name = "cov-core-1.15.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/cookies/${name}.tar.gz";
--      sha256 = "13pfndz8vbk4p2a44cfbjsypjarkrall71pgc97glk5fiiw9idnn";
+-      url = "mirror://pypi/c/cov-core/${name}.tar.gz";
+-      sha256 = "4a14c67d520fda9d42b0da6134638578caae1d374b9bb462d8de00587dba764c";
 -    };
--
--    doCheck = false;
--
 -    meta = {
--      description = "Friendlier RFC 6265-compliant cookie parser/renderer";
--      homepage = https://github.com/sashahart/cookies;
--      license = licenses.mit;
+-      description = "Plugin core for use by pytest-cov, nose-cov and nose2-cov";
 -    };
+-    propagatedBuildInputs = with self; [ self.coverage ];
 -  };
-+  cookies = callPackage ../development/python-modules/cookies { };
++  covCore = callPackage ../development/python-modules/cov-core { };
  
-   coveralls = callPackage ../development/python-modules/coveralls { };
- 
+   crcmod = buildPythonPackage rec {
+     name = "crcmod-1.7";
