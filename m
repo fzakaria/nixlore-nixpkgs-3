@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: settings doc location changed
-Date: Wed, 04 Apr 2018 11:05:20 +0000
-Message-ID: <38407.c378562907@nixpkgs.nixlore.dev>
-In-Reply-To: <38407@nixpkgs.nixlore.dev>
-References: <38407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypifw: 1.20171029 -> 1.20180328
+Date: Wed, 04 Apr 2018 11:05:22 +0000
+Message-ID: <38400.c378562919@nixpkgs.nixlore.dev>
+In-Reply-To: <38400@nixpkgs.nixlore.dev>
+References: <38400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38407#issuecomment-378562907
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38400#issuecomment-378562919
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
-Also backported to 18.03:
-
-[detached HEAD fa4759862e4] transmission: settings doc location changed
- Author: nyanloutre <paul.trehiou@protonmail.com>
- Date: Tue Apr 3 22:32:36 2018 +0200
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@dezgeg ohh nice, did not know that! Maybe we should then drop the stuff in `hardfp/opt/vc` in the firmware package. And `raspberry-tools` should maybe be split up into `tools` and `libs`. I wanted to compile `https://github.com/thaytan/gst-rpicamsrc` and that requires the `libmmal` and other stuff from the raspberry pi libraries. However, I did not know that the `raspberry-tools` contains these libraries.
