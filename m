@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need ABI for macOS
-Date: Wed, 04 Apr 2018 17:38:59 +0000
-Message-ID: <38402.closed.1522863539@nixpkgs.nixlore.dev>
-In-Reply-To: <38402@nixpkgs.nixlore.dev>
-References: <38402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: 3.6.4 -> 3.6.5
+Date: Wed, 04 Apr 2018 17:45:10 +0000
+Message-ID: <38108.c378686029@nixpkgs.nixlore.dev>
+In-Reply-To: <38108@nixpkgs.nixlore.dev>
+References: <38108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38402
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38108#issuecomment-378686029
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vcunat which branch should be used? Is this the right one?
