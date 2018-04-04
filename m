@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rofi: add `theme` option
-Date: Wed, 04 Apr 2018 13:28:51 +0000
-Message-ID: <36785.c378599769@nixpkgs.nixlore.dev>
+Date: Wed, 04 Apr 2018 13:37:14 +0000
+Message-ID: <36785.c378602433@nixpkgs.nixlore.dev>
 In-Reply-To: <36785@nixpkgs.nixlore.dev>
 References: <36785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36785#issuecomment-378599769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36785#issuecomment-378602433
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36785&attempt_id=304ee03b-79cf-4e34-82e0-eb38ab82dc74)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36785&attempt_id=478a78f5-7bb7-4a79-862c-c7c9b547024f)
 
 Attempted: rofi
 
 Partial log (click to expand)
 ```
-   Compiling backtrace v0.3.4
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_const_math)
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.24.0-src/src/libproc_macro)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
-building of '/nix/store/whsyh46wr0zfkw420xcc8ffgahszsd80-rustc-1.24.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/nfjkyviyyy9ly6hq1pj5wzy6qxmd491n-cargo-0.24.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bbqaq71xj30lggbbbf6calm3g7g56c02-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/wmpykl7jd0kpks3sja70vxcszkvv6vr7-rofi-unwrapped-1.5.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/4phknv692asnjxaprlplwxs0if4xw59h-rofi-1.5.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/4phknv692asnjxaprlplwxs0if4xw59h-rofi-1.5.1.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1
+shrinking /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1/bin/rofi
+gzipping man pages under /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1/lib  /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1/bin
+patching script interpreter paths in /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1
+checking for references to /tmp/nix-build-rofi-unwrapped-1.5.1.drv-0 in /nix/store/fl2bvqz8py85ii97ihmxp1kk2hsw5p9d-rofi-unwrapped-1.5.1...
+building path(s) ‘/nix/store/qfa2jadqqbqvqafcnsaf13nn4588rjl9-rofi-1.5.1’
+/nix/store/qfa2jadqqbqvqafcnsaf13nn4588rjl9-rofi-1.5.1
 ```
