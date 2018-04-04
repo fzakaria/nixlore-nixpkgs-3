@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.zfsUnstable: 2018-02-02 -> 2018-04-04
-Date: Wed, 04 Apr 2018 14:26:48 +0000
-Message-ID: <38434.c378619006@nixpkgs.nixlore.dev>
-In-Reply-To: <38434@nixpkgs.nixlore.dev>
-References: <38434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-shell: init at 0.0.1
+Date: Wed, 04 Apr 2018 14:29:29 +0000
+Message-ID: <38433.c378619950@nixpkgs.nixlore.dev>
+In-Reply-To: <38433@nixpkgs.nixlore.dev>
+References: <38433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38434#issuecomment-378619006
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38433#issuecomment-378619950
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit messages should be fixed as well.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38433&attempt_id=40af26a2-556a-4c5e-8097-ca6b7db4b8f3)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: nixos-shell
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
