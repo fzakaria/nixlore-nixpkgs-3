@@ -1,32 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: Strip bonus libraries
-Date: Tue, 03 Apr 2018 18:02:10 +0000
-Message-ID: <37056.c378342091@nixpkgs.nixlore.dev>
-In-Reply-To: <37056@nixpkgs.nixlore.dev>
-References: <37056@nixpkgs.nixlore.dev>
+Subject: Re: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
+Date: Wed, 04 Apr 2018 10:31:48 +0000
+Message-ID: <37314.c378555098@nixpkgs.nixlore.dev>
+In-Reply-To: <37314@nixpkgs.nixlore.dev>
+References: <37314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37056#issuecomment-378342091
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314#issuecomment-378555098
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's recent Nixpkgs-musl:
+OK, the Chromium behaviour is just crazy.
 
-```console
-$ nix run -f channel:nixos-unstable --arg localSystem '{config="x86_64-unknown-linux-musl";}' stdenv.cc -c cc test.c -o test
-/tmp/ccbfeaJi.o: In function `main':
-test.c:(.text.startup+0x3b): undefined reference to `si_search_module_set_flags'
-test.c:(.text.startup+0x40): undefined reference to `has_colors'
-test.c:(.text.startup+0x45): undefined reference to `res_close'
-collect2: error: ld returned 1 exit status
-$ nix run -f channel:nixos-unstable --arg localSystem '{config="x86_64-unknown-linux-musl";}' stdenv.cc -c cc test.c -o test -lm -liconv -lintl -lpthread -linfo -lcurses -lresolv -lrt -lcrypt -lxnet -ldl -lutil
-/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -liconv
-/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -lintl
-/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -linfo
-/nix/store/nkqpf3p6hl255dnx459ap27lwn407jiz-binutils-2.28.1/bin/ld: cannot find -lcurses
-collect2: error: ld returned 1 exit status
-```
+Updated the test to actually fail in that case (argh… NixOS tests have a painful amount of overhead).
 
-LMK if there's anything more I can do to help!
+No idea which difference causes the crash, though…
