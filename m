@@ -1,58 +1,62 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] pythonPackages.defusedxml: Move to own file
-Date: Wed, 04 Apr 2018 17:54:05 +0000
-Message-ID: <38439.patch.b21f68f0c08e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] pythonPackages.dugong: Move to own file
+Date: Wed, 04 Apr 2018 17:54:06 +0000
+Message-ID: <38439.patch.8958b5132e44@nixpkgs.nixlore.dev>
 In-Reply-To: <38439@nixpkgs.nixlore.dev>
 References: <38439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/b21f68f0c08ed4627ee89b95a41e6318f1f43c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38439/commits/8958b5132e4463a7ce7b49ee47b80b2375d38d9b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/defusedxml/default.nix | 11 +++++++++++
- pkgs/top-level/python-packages.nix                    | 10 +---------
- 2 files changed, 12 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/python-modules/defusedxml/default.nix
+ pkgs/development/python-modules/dugong/default.nix | 13 +++++++++++++
+ pkgs/top-level/python-packages.nix                 | 12 +-----------
+ 2 files changed, 14 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dugong/default.nix
 
-diff --git a/pkgs/development/python-modules/defusedxml/default.nix b/pkgs/development/python-modules/defusedxml/default.nix
+diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
 new file mode 100644
-index 000000000000..6426333ed26a
+index 000000000000..27b1a3e6122c
 --- /dev/null
-+++ b/pkgs/development/python-modules/defusedxml/default.nix
-@@ -0,0 +1,11 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/dugong/default.nix
+@@ -0,0 +1,13 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder }:
 +
 +buildPythonPackage rec {
-+  pname = "defusedxml";
-+  version = "0.5.0";
++  pname = "dugong";
++  version = "3.5";
++
++  disabled = pythonOlder "3.3"; # Library does not support versions older than 3.3
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1x54n0h8hl92vvwyymx883fbqpqjwn2mc8fb383bcg3z9zwz5mr4";
++    sha256 = "0y0rdxbiwm03zv6vpvapqilrird3h8ijz7xmb0j7ds5j4p6q3g24";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac1066f811ea..98b58d335587 100644
+index 98b58d335587..35190ba97d27 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1197,15 +1197,7 @@ in {
+@@ -1222,17 +1222,7 @@ in {
+     };
+   };
  
-   debian = callPackage ../development/python-modules/debian {};
- 
--  defusedxml = buildPythonPackage rec {
+-  dugong = buildPythonPackage rec {
 -    name = "${pname}-${version}";
--    pname = "defusedxml";
--    version = "0.5.0";
+-    pname = "dugong";
+-    version = "3.5";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/${pname}/${name}.tar.gz";
--      sha256 = "1x54n0h8hl92vvwyymx883fbqpqjwn2mc8fb383bcg3z9zwz5mr4";
+-      url = "mirror://pypi/d/${pname}/${name}.tar.bz2";
+-      sha256 = "0y0rdxbiwm03zv6vpvapqilrird3h8ijz7xmb0j7ds5j4p6q3g24";
 -    };
+-
+-    disabled = pythonOlder "3.3"; # Library does not support versions older than 3.3
 -  };
-+  defusedxml = callPackage ../development/python-modules/defusedxml {};
++  dugong = callPackage ../development/python-modules/dugong {};
  
-   dosage = buildPythonPackage rec {
-     name = "${pname}-${version}";
+   iowait = buildPythonPackage rec {
+     name = "iowait-0.2";
