@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yad: 0.37.0 -> 0.40.0
-Date: Thu, 05 Apr 2018 14:53:16 +0000
-Message-ID: <38467.c378964308@nixpkgs.nixlore.dev>
-In-Reply-To: <38467@nixpkgs.nixlore.dev>
-References: <38467@nixpkgs.nixlore.dev>
+Subject: Re: TimescaleDB-0.9.1 fails on NixOS 17.09 with PostgreSQL10
+Date: Thu, 05 Apr 2018 14:54:31 +0000
+Message-ID: <38469.c378964736@nixpkgs.nixlore.dev>
+In-Reply-To: <38469@nixpkgs.nixlore.dev>
+References: <38469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38467#issuecomment-378964308
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38469#issuecomment-378964736
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38467&attempt_id=fc35b4fa-eee3-41b2-b72f-398d97638baa)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: yad
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+untested fix:
+```diff
+nixpkgs.config.packageOverrides = with pkgs; {
+-  timescaledb = callPackage <nixpkgs/timescaledb.nix>;
++  timescaledb = callPackage <nixpkgs/timescaledb.nix> {};
+};
 
 ```
