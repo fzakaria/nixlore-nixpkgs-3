@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Thu, 05 Apr 2018 21:40:02 +0000
-Message-ID: <38483.c379085216@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernelPatches: Adds bcm2835_mmal_v4l2_camera_driver
+Date: Thu, 05 Apr 2018 21:40:25 +0000
+Message-ID: <38490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379085216
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38490
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=7809ac6d-c676-46ce-b570-3d9f893396b5)
+The kernel patch is required for raspberry pi, to enable the camera
+module.
 
-Attempted: beancount, python
+###### Motivation for this change
+The patch is only required for raspberry pi, but enabling it for all platforms should not harm anyone.
 
-Partial log (click to expand)
-```
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-report'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-price'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-identify'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/treeify'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-doctor'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-example'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-web'...
-wrapping `/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0/bin/bean-file'...
-/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0
-/nix/store/1x069g63p15s0mi8av2d0zqpj6hgdssx-python-2.7.14
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38490
+base-commit: 2b6bae5699450e1cf764e02fd70f75822d3d8079
