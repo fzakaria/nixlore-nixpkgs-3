@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python: multipledispatch: 0.4.9 -> 0.5.0
-Date: Thu, 05 Apr 2018 19:00:48 +0000
-Message-ID: <38483.patch.aebaf3b286b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python: nilearn: 0.4.0 -> 0.4.1
+Date: Thu, 05 Apr 2018 19:00:49 +0000
+Message-ID: <38483.patch.e5f1688a2156@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/aebaf3b286b01eae570f9b376e8acd31b7edc73c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/e5f1688a215634465cb317dc76f62df30edf6baf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multipledispatch/default.nix | 4 ++--
+ pkgs/development/python-modules/nilearn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multipledispatch/default.nix b/pkgs/development/python-modules/multipledispatch/default.nix
-index 73d0f5a2dbe3..8edd8429d0d4 100644
---- a/pkgs/development/python-modules/multipledispatch/default.nix
-+++ b/pkgs/development/python-modules/multipledispatch/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 6133abac7052..ef4473e4066f 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -3,12 +3,12 @@
  
  buildPythonPackage rec {
-   pname = "multipledispatch";
--  version = "0.4.9";
-+  version = "0.5.0";
-   name = "${pname}-${version}";
+   pname = "nilearn";
+-  version = "0.4.0";
++  version = "0.4.1";
+   name = pname + "-" + version;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bda6abb8188d9abb429bd17ed15bc7433f77f1b05a78cfff761711ed81daa7a2";
-+    sha256 = "9e92d63efad2c9b68562175d9148d8cb32d04bf5557991190e643749bf4ed954";
+-    sha256 = "bb692254bde35d7e1d3d1534d9b3117810b35a744724625f150fbbc64d519c02";
++    sha256 = "c2ef16d357d24699abced07e89a50d465c8fbaa8537f1a9d4d5cb8a612926dbc";
    };
  
-   # No tests in archive
+   checkPhase = "nosetests --exclude with_expand_user nilearn/tests";
