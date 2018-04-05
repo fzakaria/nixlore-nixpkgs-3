@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python: dogpile.cache: 0.6.4 -> 0.6.5
-Date: Thu, 05 Apr 2018 19:00:12 +0000
-Message-ID: <38483.patch.79adc25b2c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python: dropbox: 8.0.0 -> 8.7.1
+Date: Thu, 05 Apr 2018 19:00:13 +0000
+Message-ID: <38483.patch.973a60a4c2da@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/79adc25b2c3fac095face68a891c08f01dfafa1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/973a60a4c2dab938fed2c2773d03f934e997ef16
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dogpile.cache/default.nix | 4 ++--
+ pkgs/development/python-modules/dropbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dogpile.cache/default.nix b/pkgs/development/python-modules/dogpile.cache/default.nix
-index 657a4db41159..bb9bc62d9405 100644
---- a/pkgs/development/python-modules/dogpile.cache/default.nix
-+++ b/pkgs/development/python-modules/dogpile.cache/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
+index bdb406ffd6d5..1be9e34ec18f 100644
+--- a/pkgs/development/python-modules/dropbox/default.nix
++++ b/pkgs/development/python-modules/dropbox/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "dogpile.cache";
--  version = "0.6.4";
-+  version = "0.6.5";
-   name = "${pname}-${version}";
+   pname = "dropbox";
+-  version = "8.0.0";
++  version = "8.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a73aa3049cd88d7ec57a1c2e8946abdf4f14188d429c1023943fcc55c4568da1";
-+    sha256 = "631197e78b4471bb0e93d0a86264c45736bc9ae43b4205d581dcc34fbe9b5f31";
+-    sha256 = "0bixx80zjq0286dwm4zhg8bdhc8pqlrqy4n2jg7i6m6a4gv4gak5";
++    sha256 = "019f1529631d335f2b57ffd65a4545406bd3d139d0a9611cb6ca8c66c4ae7309";
    };
  
-   # Disable concurrency tests that often fail,
+   # Set DROPBOX_TOKEN environment variable to a valid token.
