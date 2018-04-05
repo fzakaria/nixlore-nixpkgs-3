@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.black: init at 18.4a0
-Date: Thu, 05 Apr 2018 07:10:16 +0000
-Message-ID: <38386.c378840998@nixpkgs.nixlore.dev>
-In-Reply-To: <38386@nixpkgs.nixlore.dev>
-References: <38386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.js_of_ocaml-camlp4: add deriving support
+Date: Thu, 05 Apr 2018 07:11:20 +0000
+Message-ID: <38447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38386#issuecomment-378840998
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38447
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38386&attempt_id=3e635397-e80d-4599-9381-480290d13d11)
+###### Motivation for this change
 
-Attempted: python3.pkgs.black
+Needed to update `ocsigen-start`.
 
-Partial log (click to expand)
-```
-test_report (tests.test_black.BlackTestCase) ... ok
-test_self (tests.test_black.BlackTestCase) ... ok
-test_setup (tests.test_black.BlackTestCase) ... ok
-test_string_quotes (tests.test_black.BlackTestCase) ... ok
+###### Things done
 
-----------------------------------------------------------------------
-Ran 27 tests in 39.698s
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-/nix/store/slq1glxq1lxidcsncgh3zgnfs4pi9q9s-python3.6-black-18.4a0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38447
+base-commit: b07ce1fb74b90604a711ee545ca820ed38c66b2c
