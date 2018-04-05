@@ -1,27 +1,21 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
-Date: Wed, 04 Apr 2018 19:45:27 +0000
-Message-ID: <32045.rc179261052@nixpkgs.nixlore.dev>
-In-Reply-To: <32045.rc178743162@nixpkgs.nixlore.dev>
-References: <32045@nixpkgs.nixlore.dev> <32045.rc178743162@nixpkgs.nixlore.dev>
+Date: Thu, 05 Apr 2018 03:39:26 +0000
+Message-ID: <32045.c378811609@nixpkgs.nixlore.dev>
+In-Reply-To: <32045@nixpkgs.nixlore.dev>
+References: <32045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#discussion_r179261052
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#issuecomment-378811609
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    in {
-> +      description = "LIRC daemon service";
-> +      after = [ "network.target" ];
-> +
-> +      unitConfig.Documentation = [ "man:lircd(8)" ];
-> +
-> +      serviceConfig = {
-> +        ExecStartPre = "${pkgs.coreutils}/bin/install -o lirc -g lirc -m 750 -d /run/lirc";
+I have been converting a number of services to use ```DynamicUser = true;``` instead of statically allocated users and I think this would be a good candidate. Unfortunately I don't have the required hardware to test this out but it would be awesome if we could work together on this here. What is required:
 
-Thanks, it fits perfectly. I updated PR.
+1. get rid of the static allocations in ids.nix
+2. don't create any users
+3. set ```serviceConfig.DynamicUser = true;```
+
+Does this still work on your side? It should be perfectly fine with socket activation ref http://0pointer.net/blog/dynamic-users-with-systemd.html
