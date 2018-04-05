@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
-Date: Thu, 05 Apr 2018 07:54:52 +0000
-Message-ID: <37401.c378850940@nixpkgs.nixlore.dev>
-In-Reply-To: <37401@nixpkgs.nixlore.dev>
-References: <37401@nixpkgs.nixlore.dev>
+Subject: Re: checkMeta works in strange ways?
+Date: Thu, 05 Apr 2018 11:55:16 +0000
+Message-ID: <37350.c378911009@nixpkgs.nixlore.dev>
+In-Reply-To: <37350@nixpkgs.nixlore.dev>
+References: <37350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#issuecomment-378850940
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37350#issuecomment-378911009
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good arguments on both sides, but I must say that getting rid of isArm gets rid of a potential source of confusion. :+1:
+@pbogdan Without trying to reproduce on my machine, I can imagine you need `--strict` or similar. I don’t use `nix-env` personally, so I don’t know its command line semantics, sorry.
