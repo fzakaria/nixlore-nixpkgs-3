@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python: plotly: 2.4.1 -> 2.5.1
-Date: Thu, 05 Apr 2018 19:01:04 +0000
-Message-ID: <38483.patch.40f4f814e6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python: polib: 1.0.4 -> 1.1.0
+Date: Thu, 05 Apr 2018 19:01:05 +0000
+Message-ID: <38483.patch.4f44b42647f4@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/40f4f814e6b3b2db5332569cf1822432b42ae461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/4f44b42647f42cb59b6c5e27bdc31a60029b3210
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ pkgs/development/python-modules/polib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index fb5a5c93a12f..09a465b96d7c 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/polib/default.nix b/pkgs/development/python-modules/polib/default.nix
+index 3b2ee20c8251..2e3928b742c1 100644
+--- a/pkgs/development/python-modules/polib/default.nix
++++ b/pkgs/development/python-modules/polib/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "2.4.1";
-+  version = "2.5.1";
-   name = "${pname}-${version}";
+   pname = "polib";
+-  version = "1.0.4";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f588991dce15437debd825eca935c8cfbabf438cdc0dcd2ce7a88f429d982f69";
-+    sha256 = "9dd816c36271cf81d82c854fba866c743cbd8cc71f1c95384195307def859a69";
+-    sha256 = "16klwlswfbgmkzrra80fgzhic9447pk3mnr75r2fkz72bkvpcclb";
++    sha256 = "fad87d13696127ffb27ea0882d6182f1a9cf8a5e2b37a587751166c51e5a332a";
    };
  
-   propagatedBuildInputs = [
+   # error: invalid command 'test'
