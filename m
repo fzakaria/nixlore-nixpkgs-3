@@ -1,35 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: gensim: 3.3.0 -> 3.4.0
-Date: Thu, 05 Apr 2018 19:00:23 +0000
-Message-ID: <38483.patch.8ab60b2210ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: google-api-core: 0.1.4 -> 1.1.0
+Date: Thu, 05 Apr 2018 19:00:24 +0000
+Message-ID: <38483.patch.3497b8ee4a89@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/8ab60b2210ae0930a01d0802921dab5c764d3612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/3497b8ee4a8948d21e10819ca2b107c65acfce27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gensim/default.nix | 4 ++--
+ pkgs/development/python-modules/google_api_core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
-index 0c1ffacd827b..5186f7b25ea5 100644
---- a/pkgs/development/python-modules/gensim/default.nix
-+++ b/pkgs/development/python-modules/gensim/default.nix
-@@ -13,10 +13,10 @@
+diff --git a/pkgs/development/python-modules/google_api_core/default.nix b/pkgs/development/python-modules/google_api_core/default.nix
+index df148b1ede34..34e0e6ca7933 100644
+--- a/pkgs/development/python-modules/google_api_core/default.nix
++++ b/pkgs/development/python-modules/google_api_core/default.nix
+@@ -3,11 +3,11 @@
+ 
  buildPythonPackage rec {
-   pname = "gensim";
-   name = "${pname}-${version}";
--  version = "3.3.0";
-+  version = "3.4.0";
+   pname = "google-api-core";
+-  version = "0.1.4";
++  version = "1.1.0";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6b2a813887583e63c8cedd26a91782e5f1e416a11f85394a92ae3ff908e0be03";
-+    sha256 = "05844c82c7c176449218fd3fc31e55e5d8b3fae460f261b11231f4c8ef2ed5e0";
+-    sha256 = "0144d467083ed54d2e8ccb4212d42c3724fe0b844b7d3a0ff85aea54b7ae8347";
++    sha256 = "b4f103de6bd38ab346f7d17236f6098a51ebdff733ff69956a0f1e29cb35f10b";
    };
  
-   propagatedBuildInputs = [ smart_open numpy six scipy
+   propagatedBuildInputs = [ google_auth protobuf3_5 googleapis_common_protos requests grpcio ];
