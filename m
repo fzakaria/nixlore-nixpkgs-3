@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python: CoilMQ: 1.0.0 -> 1.0.1
-Date: Thu, 05 Apr 2018 18:59:44 +0000
-Message-ID: <38483.patch.7b13b402c6ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python: colour: 0.1.2 -> 0.1.5
+Date: Thu, 05 Apr 2018 18:59:45 +0000
+Message-ID: <38483.patch.755a217d3d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/7b13b402c6ab6375cae8ec71f44557d6f8fc17ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/755a217d3d4da283a7ae276a132d2beef17e8e18
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coilmq/default.nix | 4 ++--
+ pkgs/development/python-modules/colour/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coilmq/default.nix b/pkgs/development/python-modules/coilmq/default.nix
-index ea008e46631d..11d39e411ce5 100644
---- a/pkgs/development/python-modules/coilmq/default.nix
-+++ b/pkgs/development/python-modules/coilmq/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/colour/default.nix b/pkgs/development/python-modules/colour/default.nix
+index 527696622831..a162b21b083d 100644
+--- a/pkgs/development/python-modules/colour/default.nix
++++ b/pkgs/development/python-modules/colour/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "CoilMQ";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "colour";
+-  version = "0.1.2";
++  version = "0.1.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0wwa6fsqw1mxsryvgp0yrdjil8axyj0kslzi7lr45cnhgp5ab375";
-+    sha256 = "4cbfeb5ed2459df14902c1380157be6267702b1271682924cd316ccad8a29d1d";
+-    sha256 = "0w1j43l76zw10dvs2kk7jz7kqj2ss7gfgfdxyls27pckwin89gxb";
++    sha256 = "af20120fefd2afede8b001fbef2ea9da70ad7d49fafdb6489025dae8745c3aee";
    };
  
-   propagatedBuildInputs = [ stompclient pythondaemon redis pid ];
+   buildInputs = [ d2to1 ];
