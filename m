@@ -1,30 +1,21 @@
-From: "xeji" <xeji@cat3.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tome4: aarch64 not supported
-Date: Thu, 05 Apr 2018 12:18:50 +0000
-Message-ID: <38462.patch.6a49d533926c@nixpkgs.nixlore.dev>
-In-Reply-To: <38462@nixpkgs.nixlore.dev>
-References: <38462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Update my packages
+Date: Thu, 05 Apr 2018 12:21:59 +0000
+Message-ID: <38456.rc179443265@nixpkgs.nixlore.dev>
+In-Reply-To: <38456.patch.956b31a8a547@nixpkgs.nixlore.dev>
+References: <38456@nixpkgs.nixlore.dev> <38456.patch.956b31a8a547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38462/commits/6a49d533926c6cc0ed75a4d761a6f05d9d062a55
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456#discussion_r179443265
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tome4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -16721,12 +16703,12 @@ in {
+>    update_checker = callPackage ../development/python-modules/update_checker {};
+>  
+>    uritemplate = buildPythonPackage rec {
 
-diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
-index 70d618a9d6a3..19cf026933e4 100644
---- a/pkgs/games/tome4/default.nix
-+++ b/pkgs/games/tome4/default.nix
-@@ -82,6 +82,6 @@ in stdenv.mkDerivation rec {
-     homepage = https://te4.org/;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ chattered peterhoeg ];
--    platforms = platforms.linux;
-+    platforms = subtractLists ["aarch64-linux"] platforms.linux;
-   };
- }
+This should best be moved to its own file as well.
