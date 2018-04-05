@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osrm-backend: 5.16.3 -> 5.16.4
-Date: Thu, 05 Apr 2018 08:03:28 +0000
-Message-ID: <38191.merged.1522915408@nixpkgs.nixlore.dev>
-In-Reply-To: <38191@nixpkgs.nixlore.dev>
-References: <38191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.0.28 -> 7.0.29, 7.1.15 -> 7.1.16, 5.6.34 -> 5.6.35
+Date: Thu, 05 Apr 2018 08:06:17 +0000
+Message-ID: <38195.c378853681@nixpkgs.nixlore.dev>
+In-Reply-To: <38195@nixpkgs.nixlore.dev>
+References: <38195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38195#issuecomment-378853681
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a94e8e0ba026ffb96781288737cacc0f6612aa7c.
+@GrahamcOfBorg build php70 php71 php56
