@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_xorg.xf86inputlibinput:_0.26.0_=E2=86=92_0.27.0?=
-Date: Thu, 05 Apr 2018 13:27:46 +0000
-Message-ID: <38465@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_xorg.xf86inputlibinput:_0.26.0_=E2=86=92_0.27.0?=
+Date: Thu, 05 Apr 2018 13:27:47 +0000
+Message-ID: <38465.patch.852324ebee4c@nixpkgs.nixlore.dev>
+In-Reply-To: <38465@nixpkgs.nixlore.dev>
+References: <38465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38465/commits/852324ebee4c48f154fed34e3b6787ee0e44809e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +20,24 @@ These checks were done:
 
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)- found 0.27.0 with grep in /nix/store/n4lzgsixbm0g9bqmi9vr6i90gaigpqqy-xf86-input-libinput-0.27.0- directory tree listing: https://gist.github.com/1b08df701cff98865733e02352922b23
-- WARNING: Package has meta.broken=true; Please manually test this package update and remove the broken attribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38465
-base-commit: ae4184d7fa472bb75db755c496881adb97843f86
+ pkgs/servers/x11/xorg/overrides.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 13fbf7b6791f..703f89c9d978 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -335,10 +335,10 @@ in
+   };
+ 
+   xf86inputlibinput = attrs: attrs // rec {
+-    name = "xf86-input-libinput-0.26.0";
++    name = "xf86-input-libinput-0.27.0";
+     src = args.fetchurl {
+       url = "mirror://xorg/individual/driver/${name}.tar.bz2";
+-      sha256 = "0yrqs88b7yn9nljwlxzn76jfmvf0sh939kzij5b2jvr2qa7mbjmb";
++      sha256 = "18v8qry7493k37bcfbfwdr4xrygyjivpzvgsj7s1dxmzn1n53c3p";
+     };
+     outputs = [ "out" "dev" ];
+     buildInputs = attrs.buildInputs ++ [ args.libinput ];
