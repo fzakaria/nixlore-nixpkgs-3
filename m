@@ -1,33 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] glib: add bin output for gvfs executables
-Date: Thu, 05 Apr 2018 20:20:44 +0000
-Message-ID: <38486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] glib: bin/gio is required by gvfs executables
+Date: Thu, 05 Apr 2018 20:20:45 +0000
+Message-ID: <38486.patch.9d6ac12f3935@nixpkgs.nixlore.dev>
+In-Reply-To: <38486@nixpkgs.nixlore.dev>
+References: <38486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486/commits/9d6ac12f3935db5fedf530efa6aed8c3913924e3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes gvfs in caja (mate desktop)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this fixes gvfs in caia (mate desktop)
 ---
+ pkgs/development/libraries/glib/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38486
-base-commit: 2a391742555c2fea413289f31f1308d12ebdb454
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 2c070ff3fa8c..4f347f3e15d0 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     ++ optional doCheck ./skip-timer-test.patch
+     ++ [ ./schema-override-variable.patch ];
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "bin" "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   setupHook = ./setup-hook.sh;
+@@ -106,12 +106,16 @@ stdenv.mkDerivation rec {
+   DETERMINISTIC_BUILD = 1;
+ 
+   postInstall = ''
++    mkdir -p $bin/bin
++    for app in gapplication gdbus gio gsettings; do
++      mv "$dev/bin/$app" "$bin/bin"
++    done
++
+     moveToOutput "share/glib-2.0" "$dev"
+     substituteInPlace "$dev/bin/gdbus-codegen" --replace "$out" "$dev"
+     sed -i "$dev/bin/glib-gettextize" -e "s|^gettext_dir=.*|gettext_dir=$dev/share/glib-2.0/gettext|"
+-  ''
+-  # This file is *included* in gtk3 and would introduce runtime reference via __FILE__.
+-  + ''
++
++    # This file is *included* in gtk3 and would introduce runtime reference via __FILE__.
+     sed '1i#line 1 "${name}/include/glib-2.0/gobject/gobjectnotifyqueue.c"' \
+       -i "$dev"/include/glib-2.0/gobject/gobjectnotifyqueue.c
+   '';
