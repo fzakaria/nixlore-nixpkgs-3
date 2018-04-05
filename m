@@ -1,31 +1,37 @@
-From: "konimex" <konimex@users.noreply.github.com>
+From: "Muhammad Herdiansyah" <herdiansyah@netc.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neofetch: 3.3.0 -> 3.4.0
-Date: Thu, 05 Apr 2018 23:33:37 +0000
-Message-ID: <38491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neofetch: 3.3.0 -> 3.4.0
+Date: Thu, 05 Apr 2018 23:33:38 +0000
+Message-ID: <38491.patch.632e3817cceb@nixpkgs.nixlore.dev>
+In-Reply-To: <38491@nixpkgs.nixlore.dev>
+References: <38491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38491/commits/632e3817cceb4d1f3b846a6d521d2ce002170b2b
 X-GitHub-Login: konimex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/neofetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38491
-base-commit: 583a85129c336036554908f3fe044b4e85b86bf8
+diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
+index de4a22ee9e47..097eb2408f85 100644
+--- a/pkgs/tools/misc/neofetch/default.nix
++++ b/pkgs/tools/misc/neofetch/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "neofetch-${version}";
+-  version = "3.3.0";
++  version = "3.4.0";
+   src = fetchFromGitHub {
+     owner = "dylanaraps";
+     repo = "neofetch";
+     rev = version;
+-    sha256 = "1f1hvd635wv81qg802jdi0yggi4631w9nlznipaxkvk4y1zpdq5j";
++    sha256 = "10h4f7n6bllbq459nm9wppvk65n81zzv556njfqplzw3mpdrbiyx";
+   };
+ 
+   dontBuild = true;
