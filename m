@@ -1,49 +1,37 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing dependencies for gramps
-Date: Thu, 05 Apr 2018 12:54:53 +0000
-Message-ID: <38463@nixpkgs.nixlore.dev>
+Subject: chromium crashes on copy (ctrl + c)
+Date: Thu, 05 Apr 2018 12:57:42 +0000
+Message-ID: <38464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38463
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38464
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-At launch, `gramps` complains that
-
-```
-Gdk, Gtk, Pango or PangoCairo typelib not installed.
-Install Gnome Introspection, and pygobject version 3.12 or later.
-Then install introspection data for Gdk, Gtk, Pango and PangoCairo
-
-Gramps will terminate now.
-```
-
-…and terminates.
+chromium crashes when copying text
 
 ### Steps to reproduce
 
-```
-nix-shell -p gramps --run gramps
-```
-or
-```
-nix run -f channel:nixpkgs-unstable gramps -c gramps
-```
+select some text
+hit ctrl + c or right click + copy
+tab crashes with: Aw, Snap!
 
 ## Technical details
 
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131792.becbe4dbe16 (Impala)`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3222.21693048d72 (Hummingbird)`
  - multi-user?: `yes`
  - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03.131792.becbe4dbe16"`
- - channels(ivan): `"nixpkgs-unstable"`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(gui): `""`
+ - channels(root): `"nixos-17.09.3222.21693048d72"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
+Chromium: Version 65.0.3325.162 (Developer Build) (64-bit)
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38463
+GitHub: https://github.com/NixOS/nixpkgs/issues/38464
