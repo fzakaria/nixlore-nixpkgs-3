@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: derpconf: 0.4.9 -> 0.8.2
-Date: Thu, 05 Apr 2018 19:00:03 +0000
-Message-ID: <38483.patch.051d649b23d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: detox: 0.10.0 -> 0.11
+Date: Thu, 05 Apr 2018 19:00:04 +0000
+Message-ID: <38483.patch.abc588a9af9a@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/051d649b23d9fd2158e8e8fcfe5c4dabc0b2d6f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/abc588a9af9af193b835e810020a6b00489eb08d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/derpconf/default.nix | 4 ++--
+ pkgs/development/python-modules/detox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/derpconf/default.nix b/pkgs/development/python-modules/derpconf/default.nix
-index 9968ab044af2..3a0ecffe526a 100644
---- a/pkgs/development/python-modules/derpconf/default.nix
-+++ b/pkgs/development/python-modules/derpconf/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/detox/default.nix b/pkgs/development/python-modules/detox/default.nix
+index faf59978fdc0..ea50eebb38cb 100644
+--- a/pkgs/development/python-modules/detox/default.nix
++++ b/pkgs/development/python-modules/detox/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "derpconf";
--  version = "0.4.9";
-+  version = "0.8.2";
+   pname = "detox";
+-  version = "0.10.0";
++  version = "0.11";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0si3xnhyjk8dykr377v35bldsjv1ikgx4ff3crizwxv47ag42aci";
-+    sha256 = "ce4f0cd55d367a3357538a18422c916dced0617a00056b4ebabe775059eace4f";
+-    sha256 = "1v5sq3ak1b6388k1q31cd4pds56z76l2myvj022ncwv5lp109drk";
++    sha256 = "4719ca48c4ea5ffd908b1bc3d5d1b593b41e71dee17180d58d8a3e7e8f588d45";
    };
  
-   propagatedBuildInputs = [ six ];
+   buildInputs = [ pytest ];
