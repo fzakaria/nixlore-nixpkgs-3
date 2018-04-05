@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: dulwich: 0.18.6 -> 0.19.0
-Date: Thu, 05 Apr 2018 19:00:14 +0000
-Message-ID: <38483.patch.62cbe9f0d08d@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: ECPy: 0.8.3 -> 0.9.0
+Date: Thu, 05 Apr 2018 19:00:15 +0000
+Message-ID: <38483.patch.3529e1dd74d8@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/62cbe9f0d08db8214682e5cedf58f162d0878893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/3529e1dd74d878ac70fdc727d7b7e25f126effe3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ pkgs/development/python-modules/ecpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 13bcb6471869..0053e9259dca 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -3,13 +3,13 @@
- , git, glibcLocales }:
+diff --git a/pkgs/development/python-modules/ecpy/default.nix b/pkgs/development/python-modules/ecpy/default.nix
+index 277a5cece567..334778c93aab 100644
+--- a/pkgs/development/python-modules/ecpy/default.nix
++++ b/pkgs/development/python-modules/ecpy/default.nix
+@@ -4,13 +4,13 @@
  
  buildPythonPackage rec {
--  version = "0.18.6";
-+  version = "0.19.0";
-   pname = "dulwich";
-   name = "${pname}-${version}";
+   pname = "ECPy";
+-  version = "0.8.3";
++  version = "0.9.0";
  
-   src = fetchurl {
-     url = "mirror://pypi/d/dulwich/${name}.tar.gz";
--    sha256 = "38a04406bc68315794c3bab37c7d4ed137fb8a839482d8894e72b0d9b3eb41a9";
-+    sha256 = "91aad98f37a5494c6eabf08c78ed2b6e1b1ce6e7a5556406245d8763a352b99e";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ef3d95419d53368f52fb7d4b883b8df0dfc2dd19a76243422d24981c3e5f27bd";
++    sha256 = "ef41346ae24789699f3bc3ddefbfac03ad6b73b7d3d19b998ba9ce47b67c7277";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   buildInputs = [ hidapi pycrypto pillow protobuf future ];
