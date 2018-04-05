@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beluga: init at 20180403
-Date: Thu, 05 Apr 2018 23:34:47 +0000
-Message-ID: <38416.merged.1522971287@nixpkgs.nixlore.dev>
-In-Reply-To: <38416@nixpkgs.nixlore.dev>
-References: <38416@nixpkgs.nixlore.dev>
+Subject: Re: amd legacy catalyst-hd234k
+Date: Thu, 05 Apr 2018 23:40:21 +0000
+Message-ID: <38460.c379107998@nixpkgs.nixlore.dev>
+In-Reply-To: <38460@nixpkgs.nixlore.dev>
+References: <38460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38416
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38460#issuecomment-379107998
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d307ab5ca3bff5609db8c942a40961278371bea4.
+Yes, there is. The driver is called "ati_unfree", so try setting:
+```
+services.xserver.videoDrivers = [ "ati_unfree" ];
+nixpkgs.config.allowUnfree = true;
+```
+
+As you have probably noted there is no way to discover which video drivers are available, see issue https://github.com/NixOS/nixpkgs/issues/24801
