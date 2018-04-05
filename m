@@ -1,31 +1,59 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.28.2 -> 1.28.3
-Date: Thu, 05 Apr 2018 17:29:13 +0000
-Message-ID: <38480.c379014568@nixpkgs.nixlore.dev>
-In-Reply-To: <38480@nixpkgs.nixlore.dev>
-References: <38480@nixpkgs.nixlore.dev>
+Subject: Keyboard layout defaults to QWERTY in display managers
+Date: Thu, 05 Apr 2018 17:29:25 +0000
+Message-ID: <38481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38480#issuecomment-379014568
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38480&attempt_id=ea189d3f-a13d-4c91-9ccf-caf5a9b507da)
+## Issue description
+In spite of #32203 at least the following display managers still use the US keyboard layout by default, ignoring ```services.xserver.layout```:
 
-Attempted: busybox
+- [ ] SDDM
+- [ ] SLiM
+- [ ] LightDM
 
-Partial log (click to expand)
-```
+This means that one has to use the US keyboard layout during login and the one actually configured afterwards. (at least with Plasma)
 
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3
-shrinking /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3/bin/busybox
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3/bin  /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3/sbin
-patching script interpreter paths in /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3
-checking for references to /build in /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3...
-moving /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3/sbin/* to /nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3/bin
-/nix/store/7f2w71nfivsfga54vhj7jd4bpjnwmgnh-busybox-1.28.3
-```
+### Steps to reproduce
+Set ```services.xserver.layout``` to a different keyboard layout than US. Use one of the display managers mentioned above.
+
+## Technical details
+<pre>
+$ localectl status
+   System Locale: LANG=en_US.UTF-8
+       VC Keymap: de
+      X11 Layout: de
+       X11 Model: pc104
+     X11 Options: terminate:ctrl_alt_bksp
+</pre>
+<pre>
+$ more /etc/X11/xorg.conf.d/00-keyboard.conf
+Section "InputClass"
+  Identifier "Keyboard catchall"
+  MatchIsKeyboard "on"
+  Option "XkbModel" "pc104"
+  Option "XkbLayout" "de"
+  Option "XkbOptions" "terminate:ctrl_alt_bksp"
+  Option "XkbVariant" ""
+EndSection
+</pre>
+<pre>
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.15, NixOS, 18.03.131800.ac3437aa061 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03, old-17.09.3222.21693048d72, nixos-unstable-18.03pre130932.cc4677c36ee"`
+ - channels(val): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`</pre>
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38481
