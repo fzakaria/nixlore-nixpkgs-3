@@ -1,15 +1,23 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xorg.xf86inputlibinput:_0.26.0_=E2=86=92_0.27.0?=
-Date: Thu, 05 Apr 2018 13:30:49 +0000
-Message-ID: <38465.closed.1522935049@nixpkgs.nixlore.dev>
-In-Reply-To: <38465@nixpkgs.nixlore.dev>
-References: <38465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal: init at 2.0.5
+Date: Thu, 05 Apr 2018 13:30:54 +0000
+Message-ID: <38443.rc179462126@nixpkgs.nixlore.dev>
+In-Reply-To: <38443.r109708294@nixpkgs.nixlore.dev>
+References: <38443@nixpkgs.nixlore.dev> <38443.r109708294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38465
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38443#discussion_r179462126
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/misc/pywal/default.nix b/pkgs/misc/pywal/default.nix
+> @@ -0,0 +1,18 @@
+> +{ pkgs ? import <nixpkgs> {} }:
+> +let
+> +  py = pkgs.python36Packages;
+> +in py.buildPythonPackage rec {
+> +  name = "pywal";
+
+~`name = "pyval-${version}";`~
