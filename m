@@ -1,32 +1,31 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using postgis & postgresql inside a nix-shell
-Date: Thu, 05 Apr 2018 00:48:31 +0000
-Message-ID: <38369.c378788842@nixpkgs.nixlore.dev>
-In-Reply-To: <38369@nixpkgs.nixlore.dev>
-References: <38369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.10
+Date: Thu, 05 Apr 2018 01:03:20 +0000
+Message-ID: <38445.c378790833@nixpkgs.nixlore.dev>
+In-Reply-To: <38445@nixpkgs.nixlore.dev>
+References: <38445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38369#issuecomment-378788842
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445#issuecomment-378790833
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so I found out the problem. Within the nix shell. Postgresql 9.6.6 is being accessed for some reason:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38445&attempt_id=a72c29f2-3996-4b7b-a806-b3b51a6f506b)
 
+Attempted: kubernetes
+
+Partial log (click to expand)
 ```
-> which postgres
-/nix/store/2bx59fxqmygincx79k3kk2bxc0ngc0zp-postgresql-9.6.6/bin/postgres
-> which pg_receivewal
-/nix/store/68zmm91j2sa7pvnmjpjj6x0pk9pwsfdj-postgresql-and-plugins-10.1/bin/pg_receivewal
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/imw8pp0hy7s96p8isysx6a9m0b5nq3hy-kubernetes-1.10.0-man
+checking for references to /tmp/nix-build-kubernetes-1.10.0.drv-0 in /nix/store/imw8pp0hy7s96p8isysx6a9m0b5nq3hy-kubernetes-1.10.0-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/w12zjqh89jjgi88ylgypj1q99l64l0mh-kubernetes-1.10.0-pause
+shrinking /nix/store/w12zjqh89jjgi88ylgypj1q99l64l0mh-kubernetes-1.10.0-pause/bin/pause
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w12zjqh89jjgi88ylgypj1q99l64l0mh-kubernetes-1.10.0-pause/bin
+patching script interpreter paths in /nix/store/w12zjqh89jjgi88ylgypj1q99l64l0mh-kubernetes-1.10.0-pause
+checking for references to /tmp/nix-build-kubernetes-1.10.0.drv-0 in /nix/store/w12zjqh89jjgi88ylgypj1q99l64l0mh-kubernetes-1.10.0-pause...
+/nix/store/qpgj30za0bxjj0fmph69zgxrvyays02s-kubernetes-1.10.0
 ```
-
-I'm using `postgresql100` now. And all those commands should not be pointing at postgresql 9.6.6. It should be pointing at the custom build environment `postgresql-and-plugins-10.1`.
-
-But I noticed only some commands such as `pg_receivewal` are being symlinked to the current build environment. Doing tab on `pg_` shows most commands as not symlinks (suffixed with `@`).
-
-This is quite confusing. Why are some commands still pointing to 9.6.6 and other commands are pointing to the custom buildenv? I don't even have postgresql installed outside of the nix-shell. What is brining in the 9.6.6 postgresql?
-
-Also I checked that the custom buildenv does in fact have the extension control file.
-
-@FRidh
