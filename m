@@ -1,36 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: PyContracts: 1.7.9 -> 1.8.3
-Date: Thu, 05 Apr 2018 19:01:11 +0000
-Message-ID: <38483.patch.eefcf0e2c748@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesos: fix on darwin by disabling java interface
+Date: Thu, 05 Apr 2018 19:06:13 +0000
+Message-ID: <38468.c379044113@nixpkgs.nixlore.dev>
+In-Reply-To: <38468@nixpkgs.nixlore.dev>
+References: <38468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/eefcf0e2c748931ea88ada4781aacd5184134053
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468#issuecomment-379044113
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycontracts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38468&attempt_id=4910d1df-d316-49ef-937b-6163154a1a26)
 
-diff --git a/pkgs/development/python-modules/pycontracts/default.nix b/pkgs/development/python-modules/pycontracts/default.nix
-index bd933b872ab5..23633ce248db 100644
---- a/pkgs/development/python-modules/pycontracts/default.nix
-+++ b/pkgs/development/python-modules/pycontracts/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "PyContracts";
--  version = "1.7.9";
-+  version = "1.8.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rdc9pz08885vqkazjc3lyrrghmf3jzxnlsgpn8akl808x1qrfqf";
-+    sha256 = "8e52c4ddbc015b56cc672b7c005c11f3df4fe407b832964099836fa3cccb8b9d";
-   };
- 
-   buildInputs = [ nose ];
+Attempted: leveldb, mesos
+
+Partial log (click to expand)
+```
+post-installation fixup
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/lib  /nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/libexec  /nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/bin
+patching script interpreter paths in /nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1
+/nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/bin/mesos-cat: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
+/nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/bin/mesos-ps: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
+/nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/bin/mesos-scp: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
+/nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1/bin/mesos-tail: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
+/nix/store/q97g87rch4yi647p7s6q5iafg4fxc6cc-leveldb-1.18
+/nix/store/7nff5fcq58s90z37dkaibnx5ykxy7p2c-mesos-1.4.1
+```
