@@ -1,37 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] Revert "pythonPackages.uritemplate: 0.6 -> 3.0.0"
-Date: Thu, 05 Apr 2018 10:24:09 +0000
-Message-ID: <38456.patch.203663db74fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] pythonPackages.Babel: 2.3.4 -> 2.5.3
+Date: Thu, 05 Apr 2018 10:24:10 +0000
+Message-ID: <38456.patch.a70c7f28889e@nixpkgs.nixlore.dev>
 In-Reply-To: <38456@nixpkgs.nixlore.dev>
 References: <38456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/203663db74fa57ce459fe961bd5b611b660eb997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/a70c7f28889e382ca6d3c380c870afcc4616d8c6
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e50f34e2825f9a4be388e823e6b145f238dab4a0.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 591e1637e220..c6982df62d83 100644
+index c6982df62d83..c96119da0d52 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16722,11 +16722,11 @@ in {
+@@ -12381,14 +12381,14 @@ in {
+   pygit2 = callPackage ../development/python-modules/pygit2 { };
  
-   uritemplate = buildPythonPackage rec {
-     name = "uritemplate-${version}";
--    version = "3.0.0";
-+    version = "0.6";
+   Babel = buildPythonPackage (rec {
+-    name = "Babel-2.3.4";
++    name = "Babel-2.5.3";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/u/uritemplate/${name}.tar.gz";
--      sha256 = "0781gm9g34wa0asc19dx81ng0nqq07igzv3bbvdqmz13pv7469n0";
-+      sha256 = "1zapwg406vkwsirnzc6mwq9fac4az8brm6d9bp5xpgkyxc5263m3";
+       url = "mirror://pypi/B/Babel/${name}.tar.gz";
+-      sha256 = "0x98qqqw35xllpcama013a9788ly84z8dm1w2wwfpxh2710c8df5";
++      sha256 = "050zyi300wsyqq1cj0ajrskb5kkv0wxblz124g9yv4s3vmpwpr4c";
      };
  
-     # No tests in archive
+-    buildInputs = with self; [ pytest ];
++    buildInputs = with self; [ pytest freezegun ];
+     propagatedBuildInputs = with self; [ pytz ];
+ 
+     meta = {
