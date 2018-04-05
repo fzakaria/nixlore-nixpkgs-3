@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weka: 3.8.2 -> 3.9.2
-Date: Thu, 05 Apr 2018 16:08:33 +0000
-Message-ID: <38478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weka: 3.8.2 -> 3.9.2
+Date: Thu, 05 Apr 2018 16:08:34 +0000
+Message-ID: <38478.patch.05bffb5a0dff@nixpkgs.nixlore.dev>
+In-Reply-To: <38478@nixpkgs.nixlore.dev>
+References: <38478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38478/commits/05bffb5a0dff8567d75e59e04bed94af78c9d495
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.9.2 with grep in /nix/store/rv6aq5p1qacvpvaw9vszawzidsh8xdl9-weka-3.9.2
 - directory tree listing: https://gist.github.com/c1ee16794a22549147d4d292cad986e5
-
-
-
-cc @mimadrid for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38478
-base-commit: 9049f8a418b1d29f8066baec681684677fce28c7
+ pkgs/applications/science/math/weka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/weka/default.nix b/pkgs/applications/science/math/weka/default.nix
+index 6a692e07c433..a59746dcaeba 100644
+--- a/pkgs/applications/science/math/weka/default.nix
++++ b/pkgs/applications/science/math/weka/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "weka-${version}";
+-  version = "3.8.2";
++  version = "3.9.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/weka/${stdenv.lib.replaceChars ["."]["-"] name}.zip";
+-    sha256 = "0p353lhhcv3swwn1bl64vkyjk480vv9ghhlyqjxiar4p3xifjayb";
++    sha256 = "0zwmhspmqb0a7cm6k6i0s6q3w19ws1g9dx3cp2v3g3vsif6cdh31";
+   };
+ 
+   buildInputs = [ unzip ];
