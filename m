@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: python-digitalocean: 1.10.1 -> 1.13.2
-Date: Thu, 05 Apr 2018 19:00:05 +0000
-Message-ID: <38483.patch.886048fdff39@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: Django: 2.0.2 -> 2.0.4
+Date: Thu, 05 Apr 2018 19:00:06 +0000
+Message-ID: <38483.patch.46d4af064095@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/886048fdff39963ec6ba89a650954c4c641a93e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/46d4af0640950cff762780c7dfe5ce2a40229b83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/digitalocean/default.nix | 4 ++--
+ pkgs/development/python-modules/django/2_0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-index 0e4bb15fe18f..1d36f7b5486e 100644
---- a/pkgs/development/python-modules/digitalocean/default.nix
-+++ b/pkgs/development/python-modules/digitalocean/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
+index 907d2ba6e000..89bd0407ca00 100644
+--- a/pkgs/development/python-modules/django/2_0.nix
++++ b/pkgs/development/python-modules/django/2_0.nix
+@@ -7,13 +7,13 @@
  buildPythonPackage rec {
-   pname = "python-digitalocean";
--  version = "1.10.1";
-+  version = "1.13.2";
+   pname = "Django";
+   name = "${pname}-${version}";
+-  version = "2.0.2";
++  version = "2.0.4";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "12qybflfnl08acspz7rpaprmlabgrzimacbd7gm9qs5537hl3qnp";
-+    sha256 = "06391cf0b253c8b4a5a10b3a4b7b7808b890a1d1e3b43d5ce3b5293a9c77af6b";
+-    sha256 = "dc3b61d054f1bced64628c62025d480f655303aea9f408e5996c339a543b45f0";
++    sha256 = "d81a1652963c81488e709729a80b510394050e312f386037f26b54912a3a10d0";
    };
  
-   propagatedBuildInputs = [ requests ];
+   patches = stdenv.lib.optionals withGdal [
