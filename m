@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update my packages
-Date: Thu, 05 Apr 2018 15:05:05 +0000
-Message-ID: <38456.rc179495370@nixpkgs.nixlore.dev>
-In-Reply-To: <38456.rc179443265@nixpkgs.nixlore.dev>
-References: <38456@nixpkgs.nixlore.dev> <38456.rc179443265@nixpkgs.nixlore.dev>
+Subject: Re: OpenJump should depend on Java
+Date: Thu, 05 Apr 2018 15:05:28 +0000
+Message-ID: <38452.c378968600@nixpkgs.nixlore.dev>
+In-Reply-To: <38452@nixpkgs.nixlore.dev>
+References: <38452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456#discussion_r179495370
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38452#issuecomment-378968600
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -16721,12 +16703,12 @@ in {
->    update_checker = callPackage ../development/python-modules/update_checker {};
->  
->    uritemplate = buildPythonPackage rec {
-
-No, I just checked again.
+This needs to be wrapped with `wrapProgram` as described in the manual: https://nixos.org/nixpkgs/manual/#sec-language-java
