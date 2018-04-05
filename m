@@ -1,15 +1,27 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: remove unnecessary patch
-Date: Thu, 05 Apr 2018 06:58:04 +0000
-Message-ID: <38066.c378838618@nixpkgs.nixlore.dev>
-In-Reply-To: <38066@nixpkgs.nixlore.dev>
-References: <38066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbstripout: fix tests
+Date: Thu, 05 Apr 2018 07:03:17 +0000
+Message-ID: <38370.rc179366568@nixpkgs.nixlore.dev>
+In-Reply-To: <38370.rc179237521@nixpkgs.nixlore.dev>
+References: <38370@nixpkgs.nixlore.dev> <38370.rc179237521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38066#issuecomment-378838618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#discussion_r179366568
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres I would erase only that part that I've erased in this pull request. The remaining part of that patch disables the update checker by default and offers a command line switch to enable it. That's good. (Normally Calibre does the other way around.)
+> diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
+> @@ -12,11 +12,30 @@ buildPythonApplication rec {
+> [...]
+> +    (
+> +      # Fix git diff tests by using --no-index.
+> +      # See: https://github.com/kynan/nbstripout/issues/74
+> +      #
+> +      # Remove this patch once the pull request has been merged and a new
+> +      # release made.
+> +      fetchurl {
+> +        url = "https://github.com/kynan/nbstripout/compare/1056b101a0ecf40d7c8722f95632f8c37c9c7fb4...03e28424fb788dd09a95e99814977b0d0846c0b4.patch";
+
+Done
