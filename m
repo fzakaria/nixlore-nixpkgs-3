@@ -1,50 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python: ipython: 6.2.1 -> 6.3.0
-Date: Thu, 05 Apr 2018 19:00:28 +0000
-Message-ID: <38483.patch.0ce3f99ad9fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python: ipywidgets: 7.1.2 -> 7.2.0
+Date: Thu, 05 Apr 2018 19:00:29 +0000
+Message-ID: <38483.patch.b560534df656@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/0ce3f99ad9fea3282a573d00d4f05f70a7884c76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/b560534df6562cdd95b83a463828972099c213c6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 64139f5d9050..af39872e2695 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -18,16 +18,16 @@
- , pexpect
- , appnope
- , typing
-+, backcall
- }:
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index c504062cba61..af7ebfb1c432 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -14,12 +14,12 @@
  
  buildPythonPackage rec {
-   pname = "ipython";
--  version = "6.2.1";
--  name = "${pname}-${version}";
-+  version = "6.3.0";
+   pname = "ipywidgets";
+-  version = "7.1.2";
++  version = "7.2.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "51c158a6c8b899898d1c91c6b51a34110196815cc905f9be0fa5878e19355608";
-+    sha256 = "c785ab502b1a63624baeb89fedb873a118d4da6c9a796ae06e4f4aaef74e9ea0";
+-    sha256 = "4263ce721a1e5b53a84c4595a5e296d270ae0dc534401b536f4dda64e0b0ca02";
++    sha256 = "f23aac2447f593dbdc89a86833a2d59666ed44af42b23c267de380c324599507";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
-@@ -46,6 +46,7 @@ buildPythonPackage rec {
-     traitlets
-     prompt_toolkit
-     pexpect
-+    backcall
-   ] ++ lib.optionals stdenv.isDarwin [appnope]
-     ++ lib.optionals (pythonOlder "3.5") [ typing ];
- 
+   # Tests are not distributed
