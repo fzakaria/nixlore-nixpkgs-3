@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yad: 0.37.0 -> 0.40.0
-Date: Thu, 05 Apr 2018 14:06:46 +0000
-Message-ID: <38467.c378948384@nixpkgs.nixlore.dev>
-In-Reply-To: <38467@nixpkgs.nixlore.dev>
-References: <38467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mesos: fix on darwin by disabling java interface
+Date: Thu, 05 Apr 2018 14:26:25 +0000
+Message-ID: <38468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38467#issuecomment-378948384
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38467&attempt_id=b12b2ced-5077-4bd8-88a9-1801a484822c)
+###### Motivation for this change
 
-Attempted: yad
+Provide spark on darwin (pyspark works).
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad-icon-browser
-Wrapping program /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad
-shrinking RPATHs of ELF executables and libraries in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0
-shrinking /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/.yad-wrapped
-shrinking /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/.yad-icon-browser-wrapped
-gzipping man pages under /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin
-patching script interpreter paths in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0
-checking for references to /tmp/nix-build-yad-0.40.0.drv-0 in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0...
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38468
+base-commit: 48d4cef9d317eaae8c47962111d75a3a162441db
