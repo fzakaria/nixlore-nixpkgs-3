@@ -1,32 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psc-package: 0.3.2-pre -> 0.3.2
-Date: Thu, 05 Apr 2018 20:03:53 +0000
-Message-ID: <38484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psc-package: 0.3.2-pre -> 0.3.2
+Date: Thu, 05 Apr 2018 20:03:54 +0000
+Message-ID: <38484.patch.9f307f8f277e@nixpkgs.nixlore.dev>
+In-Reply-To: <38484@nixpkgs.nixlore.dev>
+References: <38484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38484/commits/9f307f8f277e37f83535e1c368f66687bc31259b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update psc-package to [v0.3.2](https://github.com/purescript/psc-package/releases/tag/v0.3.2), this should close https://github.com/NixOS/nixpkgs/issues/37374
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/purescript/psc-package/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38484
-base-commit: f55a6ab844b59879ba1874a0c3bf3f14cca21ba5
+diff --git a/pkgs/development/compilers/purescript/psc-package/default.nix b/pkgs/development/compilers/purescript/psc-package/default.nix
+index 2d8a051a811e..d94179e16fe9 100644
+--- a/pkgs/development/compilers/purescript/psc-package/default.nix
++++ b/pkgs/development/compilers/purescript/psc-package/default.nix
+@@ -4,13 +4,13 @@ with lib;
+ 
+ mkDerivation rec {
+   pname = "psc-package";
+-  version = "0.3.2-pre";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "purescript";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0vriyvq0mad3px4lhbqg6xrym2z6wnhr81101mx8cg1lgql1wgwk";
++    sha256 = "1zpzcyh82xl0grvgcj8b7yzh053i9z94kbym5qrv413pcx7w50cm";
+   };
+ 
+   isLibrary = false;
