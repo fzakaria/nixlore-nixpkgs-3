@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Shkiv" <Shkiv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: fix on darwin by disabling java interface
-Date: Thu, 05 Apr 2018 15:55:18 +0000
-Message-ID: <38468.c378985167@nixpkgs.nixlore.dev>
-In-Reply-To: <38468@nixpkgs.nixlore.dev>
-References: <38468@nixpkgs.nixlore.dev>
+Subject: Re: TimescaleDB-0.9.1 fails on NixOS 17.09 with PostgreSQL10
+Date: Thu, 05 Apr 2018 15:56:29 +0000
+Message-ID: <38469.c378985588@nixpkgs.nixlore.dev>
+In-Reply-To: <38469@nixpkgs.nixlore.dev>
+References: <38469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468#issuecomment-378985167
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38469#issuecomment-378985588
+X-GitHub-Login: Shkiv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38468&attempt_id=a50f6b35-04c4-4225-9a16-6f51aa92f938)
-
-Attempted: mesos
-
-Partial log (click to expand)
-```
-/private/tmp/nix-build-mesos-1.4.1.drv-0/mesos-1.4.1
-post-installation fixup
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/lib  /nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/libexec  /nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/bin
-patching script interpreter paths in /nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1
-/nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/bin/mesos-cat: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
-/nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/bin/mesos-ps: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
-/nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/bin/mesos-scp: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
-/nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1/bin/mesos-tail: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fqsrb5whxc3w7cvvk4yw6z8pralx2q5l-python-2.7.14/bin/python"
-/nix/store/xaz104cwapc04dbx3yjq07imzxrxzm43-mesos-1.4.1
+still the same `rm: cannot remove`
+steps to prepare patch:
+1. touch `fleet/nixpkgs/patch-timescaledb`
+2. paste the diff from above
+3. Insert
+```diff
+diff -r e996faf62eaa fleet/nixpkgs/default.nix
+--- a/fleet/nixpkgs/default.nix Thu Apr 05 11:59:04 2018 +0000
++++ b/fleet/nixpkgs/default.nix Thu Apr 05 16:05:34 2018 +0000
+@@ -26,6 +26,9 @@
+       url = "https://github.com/NixOS/nixpkgs/commit/5eed14303630499386c391da8fcb8de887ff2200.patch";
+       sha256 = "0frsv3kdlmwgzh3pdayjislqc61jcvycw4hfsckvp8a6njk7q6kd";
+     }
++    { meta.description = "TimescaleDB";
++      src = ./patch-timescaledb;
++    }
+   ];
 ```
