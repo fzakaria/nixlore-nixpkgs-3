@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python: nilearn: 0.4.0 -> 0.4.1
-Date: Thu, 05 Apr 2018 19:00:49 +0000
-Message-ID: <38483.patch.e5f1688a2156@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python: nipype: 1.0.1 -> 1.0.2
+Date: Thu, 05 Apr 2018 19:00:50 +0000
+Message-ID: <38483.patch.60e656c69246@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/e5f1688a215634465cb317dc76f62df30edf6baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/60e656c692462b44f53b6484beceda62a281302e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nilearn/default.nix | 4 ++--
+ pkgs/development/python-modules/nipype/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index 6133abac7052..ef4473e4066f 100644
---- a/pkgs/development/python-modules/nilearn/default.nix
-+++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 668e34a22476..39fc0995b43d 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -33,11 +33,11 @@ assert !isPy3k -> configparser != null;
  
  buildPythonPackage rec {
-   pname = "nilearn";
--  version = "0.4.0";
-+  version = "0.4.1";
-   name = pname + "-" + version;
+   pname = "nipype";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bb692254bde35d7e1d3d1534d9b3117810b35a744724625f150fbbc64d519c02";
-+    sha256 = "c2ef16d357d24699abced07e89a50d465c8fbaa8537f1a9d4d5cb8a612926dbc";
+-    sha256 = "47f62fda3d6b9a37aa407a6b78c80e91240aa71e61191ed00da68b02839fe258";
++    sha256 = "1ed65f3e97fd0f82c418ad48af2107050e86d9e39eea4d22381ad7df932bf1ec";
    };
  
-   checkPhase = "nosetests --exclude with_expand_user nilearn/tests";
+   # see https://github.com/nipy/nipype/issues/2240
