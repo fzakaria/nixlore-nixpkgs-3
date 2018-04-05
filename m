@@ -1,17 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell cannot find installed dictionaries when using nix-shell
-Date: Tue, 03 Apr 2018 13:37:34 +0000
-Message-ID: <34308.c378252762@nixpkgs.nixlore.dev>
-In-Reply-To: <34308@nixpkgs.nixlore.dev>
-References: <34308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: 1.3.1 -> 1.4.1
+Date: Thu, 05 Apr 2018 12:00:20 +0000
+Message-ID: <34420.closed.1522929620@nixpkgs.nixlore.dev>
+In-Reply-To: <34420@nixpkgs.nixlore.dev>
+References: <34420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-378252762
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34420
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegle please see https://github.com/NixOS/nixpkgs/pull/38393
-
-If you could try it out and see if it works for you that would be really helpful!
+Closed without merging.
