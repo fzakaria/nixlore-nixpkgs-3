@@ -1,18 +1,31 @@
-From: "Shkiv" <Shkiv@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TimescaleDB-0.9.1 fails on NixOS 17.09 with PostgreSQL10
-Date: Thu, 05 Apr 2018 18:26:46 +0000
-Message-ID: <38469.c379032667@nixpkgs.nixlore.dev>
-In-Reply-To: <38469@nixpkgs.nixlore.dev>
-References: <38469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesos: fix on darwin by disabling java interface
+Date: Thu, 05 Apr 2018 18:27:28 +0000
+Message-ID: <38468.c379032868@nixpkgs.nixlore.dev>
+In-Reply-To: <38468@nixpkgs.nixlore.dev>
+References: <38468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38469#issuecomment-379032667
-X-GitHub-Login: Shkiv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468#issuecomment-379032868
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fleet` is a name of deployment profile, just a folder.
-`fleet/nixpkgs/default.nix`
-`amazon/nixpkgs/default.nix`
-`kyivstar/nixpkgs/default.nix` etc
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38468&attempt_id=e13ee982-5808-414f-a350-18d260bde1b9)
+
+Attempted: leveldb, mesos
+
+Partial log (click to expand)
+```
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/lib  /nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/libexec  /nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/bin
+patching script interpreter paths in /nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1
+/nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/bin/mesos-ps: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/bin/mesos-cat: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/bin/mesos-scp: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1/bin/mesos-tail: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+checking for references to /tmp/nix-build-mesos-1.4.1.drv-0 in /nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1...
+/nix/store/f6zjs4ir7z5jhf4sn3w4yb47ajjjlsws-leveldb-1.18
+/nix/store/fyadb45byx6y86idvwg2b4cs2g9hqc5h-mesos-1.4.1
+```
