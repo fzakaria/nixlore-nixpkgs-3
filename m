@@ -1,26 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal: init at 2.0.5
+Subject: Re: [PATCH 0/5] glib: add bin output for gvfs executables
 Date: Thu, 05 Apr 2018 20:49:42 +0000
-Message-ID: <38443.rc179596450@nixpkgs.nixlore.dev>
-In-Reply-To: <38443.rc179557030@nixpkgs.nixlore.dev>
-References: <38443@nixpkgs.nixlore.dev> <38443.rc179557030@nixpkgs.nixlore.dev>
+Message-ID: <38486.r109872273@nixpkgs.nixlore.dev>
+In-Reply-To: <38486@nixpkgs.nixlore.dev>
+References: <38486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38443#discussion_r179596450
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486#pullrequestreview-109872273
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/pywal/default.nix b/pkgs/misc/pywal/default.nix
-> @@ -0,0 +1,24 @@
-> +{ imagemagick, feh, python36Packages, fetchFromGitHub, makeWrapper, stdenv }:
-> +python36Packages.buildPythonApplication rec {
-> +  pname = "pywal";
-> +  version = "2.0.5";
-> +  meta = {
-> +    description = "Generate and change colorschemes on the fly. A 'wal' rewrite in Python 3.";
-> +    license = stdenv.lib.licenses.mit;
-> +    platforms = stdenv.lib.platforms.unix;
-
-https://nixos.wiki/wiki/Nixpkgs#Becoming_a_Nixpkgs_maintainer
+Changes requested.
