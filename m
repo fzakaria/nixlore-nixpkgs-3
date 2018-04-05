@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python: dask: 0.17.1 -> 0.17.2
-Date: Thu, 05 Apr 2018 18:59:58 +0000
-Message-ID: <38483.patch.94ee86539d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python: datadog: 0.10.0 -> 0.20.0
+Date: Thu, 05 Apr 2018 18:59:59 +0000
+Message-ID: <38483.patch.6956ddfe6814@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/94ee86539d697aa800043fe7cf69385366fa3736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/6956ddfe6814f3948cd1293e5a7c921887af672f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/datadog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 70b4b55f5c6e..5527e4617e7c 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+index 20d6db20404a..7b07f343d21f 100644
+--- a/pkgs/development/python-modules/datadog/default.nix
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "0.17.1";
-+  version = "0.17.2";
-   name = "${pname}-${version}";
+   pname = "datadog";
+-  version = "0.10.0";
++  version = "0.20.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0a6aec8b3489419c97486afd46e30b63caafc642205726a884b7fe488906d359";
-+    sha256 = "27e470b8cfdd0516189e641b1213fceec0ddc4f37ead1fbce733d3381134fccd";
+-    sha256 = "0y2if4jj43n5jis20imragvhhyhr840w4m1g7j7fxh9bn7h273zp";
++    sha256 = "7bb4af836d7422a6138f983b81c16acd56c2d608913982602856cc273ae74768";
    };
  
-   checkInputs = [ pytest ];
+   buildInputs = [ pillow tox mock six nose ];
