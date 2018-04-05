@@ -1,26 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal: init at 2.0.5
-Date: Thu, 05 Apr 2018 18:22:26 +0000
-Message-ID: <38443.rc179557030@nixpkgs.nixlore.dev>
-In-Reply-To: <38443@nixpkgs.nixlore.dev>
-References: <38443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: 3.3.12 -> 3.3.13
+Date: Thu, 05 Apr 2018 18:25:54 +0000
+Message-ID: <38482.r109825446@nixpkgs.nixlore.dev>
+In-Reply-To: <38482@nixpkgs.nixlore.dev>
+References: <38482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38443#discussion_r179557030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38482#pullrequestreview-109825446
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/pywal/default.nix b/pkgs/misc/pywal/default.nix
-> @@ -0,0 +1,24 @@
-> +{ imagemagick, feh, python36Packages, fetchFromGitHub, makeWrapper, stdenv }:
-> +python36Packages.buildPythonApplication rec {
-> +  pname = "pywal";
-> +  version = "2.0.5";
-> +  meta = {
-> +    description = "Generate and change colorschemes on the fly. A 'wal' rewrite in Python 3.";
-> +    license = stdenv.lib.licenses.mit;
-> +    platforms = stdenv.lib.platforms.unix;
+Approved.
 
-Do you want maintain this package?
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
