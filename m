@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Type coercion error in make-package-set while building
-Date: Thu, 05 Apr 2018 20:53:49 +0000
-Message-ID: <38487.c379073279@nixpkgs.nixlore.dev>
-In-Reply-To: <38487@nixpkgs.nixlore.dev>
-References: <38487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: add application metadata and man page to share
+Date: Thu, 05 Apr 2018 20:57:44 +0000
+Message-ID: <38444.c379074372@nixpkgs.nixlore.dev>
+In-Reply-To: <38444@nixpkgs.nixlore.dev>
+References: <38444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38487#issuecomment-379073279
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444#issuecomment-379074372
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use `hoogle-local` anymore, not since `ghcWithHoogle` became a standard part of `haskellPackages`. I'd encourage building a nix environment (with `nix-shell` or `myEnvFun`) based on that instead.
+@GrahamcOfBorg build godot
