@@ -1,36 +1,58 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: contexter: 0.1.3 -> 0.1.4
-Date: Thu, 05 Apr 2018 18:59:47 +0000
-Message-ID: <38483.patch.68bc584f5f25@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: cookiecutter: 1.4.0 -> 1.6.0
+Date: Thu, 05 Apr 2018 18:59:48 +0000
+Message-ID: <38483.patch.3a18d042f2b7@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/68bc584f5f25762dd95720be6594e4154e634dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/3a18d042f2b7765ad6c2d9ec7d3478627eed971d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/contexter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cookiecutter/default.nix    | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/contexter/default.nix b/pkgs/development/python-modules/contexter/default.nix
-index c5d35087eaad..0fa72dfa687d 100644
---- a/pkgs/development/python-modules/contexter/default.nix
-+++ b/pkgs/development/python-modules/contexter/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
+index bcbda3653273..abccd1e136d8 100644
+--- a/pkgs/development/python-modules/cookiecutter/default.nix
++++ b/pkgs/development/python-modules/cookiecutter/default.nix
+@@ -1,23 +1,29 @@
+ { stdenv, buildPythonPackage, fetchPypi, isPyPy
+-, itsdangerous, pytest, freezegun, docutils, jinja2, future, binaryornot, click
+-, whichcraft, poyo, jinja2_time }:
++, pytest, pytestcov, pytest-mock, freezegun
++, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests }:
  
  buildPythonPackage rec {
-   pname = "contexter";
--  version = "0.1.3";
-+  version = "0.1.4";
+   pname = "cookiecutter";
+-  version = "1.4.0";
++  version = "1.6.0";
+ 
+   # not sure why this is broken
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0xrnkjya29ya0hkj8y4k9ni2mnr58i6r0xfqlj7wk07v4jfrkc8n";
-+    sha256 = "c730890b1a915051414a6350d8ea1cddca7d01d8f756badedb30b9bf305ea0a8";
+-    sha256 = "1clxnabmc5s4b519r1sxyj1163x833ir8xcypmdfpf6r9kbb35vn";
++    sha256 = "1316a52e1c1f08db0c9efbf7d876dbc01463a74b155a0d83e722be88beda9a3e";
    };
  
+-  buildInputs = [ itsdangerous pytest freezegun docutils ];
++  checkInputs = [ pytest pytestcov pytest-mock freezegun ];
+   propagatedBuildInputs = [
+-    jinja2 future binaryornot click whichcraft poyo jinja2_time
++    jinja2 future binaryornot click whichcraft poyo jinja2_time requests
+   ];
++  
++  # requires network access for cloning git repos
++  doCheck = false;
++  checkPhase = ''
++    pytest
++  '';
+ 
    meta = with stdenv.lib; {
+     homepage = https://github.com/audreyr/cookiecutter;
