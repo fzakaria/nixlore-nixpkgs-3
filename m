@@ -1,17 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Shkiv" <Shkiv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps-ng: 3.3.12 -> 3.3.13
-Date: Thu, 05 Apr 2018 18:25:54 +0000
-Message-ID: <38482.r109825446@nixpkgs.nixlore.dev>
-In-Reply-To: <38482@nixpkgs.nixlore.dev>
-References: <38482@nixpkgs.nixlore.dev>
+Subject: Re: TimescaleDB-0.9.1 fails on NixOS 17.09 with PostgreSQL10
+Date: Thu, 05 Apr 2018 18:26:46 +0000
+Message-ID: <38469.c379032667@nixpkgs.nixlore.dev>
+In-Reply-To: <38469@nixpkgs.nixlore.dev>
+References: <38469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38482#pullrequestreview-109825446
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38469#issuecomment-379032667
+X-GitHub-Login: Shkiv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+`fleet` is a name of deployment profile, just a folder.
+`fleet/nixpkgs/default.nix`
+`amazon/nixpkgs/default.nix`
+`kyivstar/nixpkgs/default.nix` etc
