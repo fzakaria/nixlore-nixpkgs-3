@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add application metadata and man page to share
-Date: Thu, 05 Apr 2018 23:15:52 +0000
-Message-ID: <38444.merged.1522970152@nixpkgs.nixlore.dev>
-In-Reply-To: <38444@nixpkgs.nixlore.dev>
-References: <38444@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: add support for selecting the package / introduce latest variant
+Date: Thu, 05 Apr 2018 23:17:45 +0000
+Message-ID: <38363.c379104423@nixpkgs.nixlore.dev>
+In-Reply-To: <38363@nixpkgs.nixlore.dev>
+References: <38363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38363#issuecomment-379104423
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 583a85129c336036554908f3fe044b4e85b86bf8.
+Thanks for the input guys.
