@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update my packages
-Date: Thu, 05 Apr 2018 11:42:07 +0000
-Message-ID: <38456.rc179433651@nixpkgs.nixlore.dev>
-In-Reply-To: <38456.patch.956b31a8a547@nixpkgs.nixlore.dev>
-References: <38456@nixpkgs.nixlore.dev> <38456.patch.956b31a8a547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcp: fix permissions of statedir
+Date: Thu, 05 Apr 2018 11:42:26 +0000
+Message-ID: <38425.c378907991@nixpkgs.nixlore.dev>
+In-Reply-To: <38425@nixpkgs.nixlore.dev>
+References: <38425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456#discussion_r179433651
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38425#issuecomment-378907991
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -623,12 +623,12 @@ in {
->    };
->  
->    atomicwrites = buildPythonPackage rec {
-> -    version = "0.1.9";
-> +    version = "1.1.5";
-
-As `atomicwrites` was moved to a dedicated directory in #38439, it probably makes sense to rebase on staging.
+@qknight Before backporting could you address https://github.com/NixOS/nixpkgs/commit/7be79f22f2c5876af26466902862f323c21e7209#commitcomment-28415075? I'm not sure I see an actual problem so wanted a comment.
