@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: fix on darwin by disabling java interface
-Date: Thu, 05 Apr 2018 15:36:07 +0000
-Message-ID: <38468.c378978742@nixpkgs.nixlore.dev>
-In-Reply-To: <38468@nixpkgs.nixlore.dev>
-References: <38468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raspberrypi-uboot: Init
+Date: Thu, 05 Apr 2018 15:36:55 +0000
+Message-ID: <38342.c378979034@nixpkgs.nixlore.dev>
+In-Reply-To: <38342@nixpkgs.nixlore.dev>
+References: <38342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468#issuecomment-378978742
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38342#issuecomment-378979034
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38468&attempt_id=efe9a46a-e907-4440-89e1-fee1c0dd5fb7)
+I moved the stuff back into the original `raspberrypi` bootloader. I would like to have `uboot` mounting the `/root` filesystem, to directly load the kernels and prevent copying them to `/boot`. But, I don't know if we could get to this point with `uboot` while still be able to select which kernel/configuration-version to boot.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mesos
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I'm also still planing to integrate modification of the `config.txt` via the bootloader options.
