@@ -1,40 +1,41 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] Revert "pythonPackages.atomicwrites: 0.1.9 -> 1.1.5"
-Date: Thu, 05 Apr 2018 10:24:13 +0000
-Message-ID: <38456.patch.15c09625c86e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] fixup! pythonPackages.Babel: 2.3.4 -> 2.5.3
+Date: Thu, 05 Apr 2018 10:24:14 +0000
+Message-ID: <38456.patch.79cc1c72d7e0@nixpkgs.nixlore.dev>
 In-Reply-To: <38456@nixpkgs.nixlore.dev>
 References: <38456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/15c09625c86e242a9acd8a2a521f2baa86712100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/79cc1c72d7e00019a0a61f9ca8fd2ba3fffc0a4a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted because this file moved in staging
-
-This reverts commit 67b916642da547c38613ac47af4509f234a2dd30.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c96119da0d52..1a9e87b96258 100644
+index 1a9e87b96258..9b820299b28e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -623,12 +623,12 @@ in {
-   };
+@@ -8811,7 +8811,7 @@ in {
+   keyutils = callPackage ../development/python-modules/keyutils { };
  
-   atomicwrites = buildPythonPackage rec {
--    version = "1.1.5";
-+    version = "0.1.9";
-     name = "atomicwrites-${version}";
+   klein = callPackage ../development/python-modules/klein { };
+- 
++
+   koji = callPackage ../development/python-modules/koji { };
+ 
+   kombu = buildPythonPackage rec {
+@@ -12381,7 +12381,8 @@ in {
+   pygit2 = callPackage ../development/python-modules/pygit2 { };
+ 
+   Babel = buildPythonPackage (rec {
+-    name = "Babel-2.5.3";
++    pname = "Babel";
++    version = "2.5.3";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/a/atomicwrites/atomicwrites-${version}.tar.gz";
--      sha256 = "11bm90fwm2avvf4f3ib8g925w7jr4m11vcsinn1bi6ns4bm32214";
-+      sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
-     };
- 
-     meta = {
+       url = "mirror://pypi/B/Babel/${name}.tar.gz";
