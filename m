@@ -1,37 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python: py: 1.5.2 -> 1.5.3
-Date: Thu, 05 Apr 2018 19:01:07 +0000
-Message-ID: <38483.patch.597af7df9ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python: pybase64: 0.2.1 -> 0.3.1
+Date: Thu, 05 Apr 2018 19:01:08 +0000
+Message-ID: <38483.patch.ffe7db68b30f@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/597af7df9ba92538abd25b656d1b1652bc5d61a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/ffe7db68b30f607fe2ac1198ba104b6b5a203a2c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pybase64/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py/default.nix b/pkgs/development/python-modules/py/default.nix
-index cd945f7bfc61..efe4e9df6724 100644
---- a/pkgs/development/python-modules/py/default.nix
-+++ b/pkgs/development/python-modules/py/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/pybase64/default.nix b/pkgs/development/python-modules/pybase64/default.nix
+index c81d60ced4df..0547a5d3ba04 100644
+--- a/pkgs/development/python-modules/pybase64/default.nix
++++ b/pkgs/development/python-modules/pybase64/default.nix
+@@ -1,19 +1,19 @@
+-{ buildPythonPackage, stdenv, fetchPypi, parameterized, six, nose }:
++{ buildPythonPackage, stdenv, fetchPypi, six, pytest }:
+ 
  buildPythonPackage rec {
-   pname = "py";
--  version = "1.5.2";
-+  version = "1.5.3";
-   name = "${pname}-${version}";
+   pname = "pybase64";
+-  version = "0.2.1";
++  version = "0.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ca18943e28235417756316bfada6cd96b23ce60dd532642690dcfdaba988a76d";
-+    sha256 = "29c9fab495d7528e80ba1e343b958684f4ace687327e6f789a94bf3d1915f881";
+-    sha256 = "1hggg69s5r8jyqdwyzri5sn3f19p7ayl0fjhjma0qzgfp7bk6zjc";
++    sha256 = "c974bff394e16817596fab686a0c7deb4995a468b035b02a788b6dbfd1e6bdeb";
    };
  
-   # Circular dependency on pytest
+   propagatedBuildInputs = [ six ];
+-  checkInputs = [ parameterized nose ];
++  checkInputs = [ pytest ];
+ 
+   checkPhase = ''
+-    nosetests
++    py.test
+   '';
+ 
+   meta = with stdenv.lib; {
