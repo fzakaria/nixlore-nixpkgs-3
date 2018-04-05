@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python: phonenumbers: 8.9.0 -> 8.9.2
-Date: Thu, 05 Apr 2018 19:01:00 +0000
-Message-ID: <38483.patch.36c78e8345b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python: Pillow: 5.0.0 -> 5.1.0
+Date: Thu, 05 Apr 2018 19:01:01 +0000
+Message-ID: <38483.patch.87bb866a7e93@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/36c78e8345b947c3e0bf8a5057f4168c3e18e619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/87bb866a7e936b26cdc1576ea365fe634a126376
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index e00aeb5d70de..750ec25190f3 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index cb6008ea9a2b..e9a0acac1cba 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -6,12 +6,12 @@
+ }:
  buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.9.0";
-+  version = "8.9.2";
+   pname = "Pillow";
+-  version = "5.0.0";
++  version = "5.1.0";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2cb4822ba895200b06f46a788e852d6ae8200fdc97e1d7c86b0ee10c99d4ff3a";
-+    sha256 = "9c60423cdd0eee3a65dd2d8280fab08e4d9fa4675dce1651c164a6408fecacfc";
+-    sha256 = "12f29d6c23424f704c66b5b68c02fe0b571504459605cfe36ab8158359b0e1bb";
++    sha256 = "cee9bc75bff455d317b6947081df0824a8f118de2786dc3d74a3503fd631f4ef";
    };
  
-   meta = {
+   doCheck = !stdenv.isDarwin && !isPyPy;
