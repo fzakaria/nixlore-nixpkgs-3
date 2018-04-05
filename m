@@ -1,47 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: pybase64: 0.2.1 -> 0.3.1
-Date: Thu, 05 Apr 2018 19:01:08 +0000
-Message-ID: <38483.patch.ffe7db68b30f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: pyblake2: 1.1.0 -> 1.1.1
+Date: Thu, 05 Apr 2018 19:01:09 +0000
+Message-ID: <38483.patch.ab52140c728e@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/ffe7db68b30f607fe2ac1198ba104b6b5a203a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/ab52140c728e0131b2ea95bd748a0fe1fdd1f788
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybase64/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyblake2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybase64/default.nix b/pkgs/development/python-modules/pybase64/default.nix
-index c81d60ced4df..0547a5d3ba04 100644
---- a/pkgs/development/python-modules/pybase64/default.nix
-+++ b/pkgs/development/python-modules/pybase64/default.nix
-@@ -1,19 +1,19 @@
--{ buildPythonPackage, stdenv, fetchPypi, parameterized, six, nose }:
-+{ buildPythonPackage, stdenv, fetchPypi, six, pytest }:
+diff --git a/pkgs/development/python-modules/pyblake2/default.nix b/pkgs/development/python-modules/pyblake2/default.nix
+index c2f4e7db43fc..7d70fd30a254 100644
+--- a/pkgs/development/python-modules/pyblake2/default.nix
++++ b/pkgs/development/python-modules/pyblake2/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "pybase64";
--  version = "0.2.1";
-+  version = "0.3.1";
+   pname = "pyblake2";
+-  version = "1.1.0";
++  version = "1.1.1";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1hggg69s5r8jyqdwyzri5sn3f19p7ayl0fjhjma0qzgfp7bk6zjc";
-+    sha256 = "c974bff394e16817596fab686a0c7deb4995a468b035b02a788b6dbfd1e6bdeb";
+-    sha256 = "3a850036bf42053c74bfc52c063323ca78e40ba1f326b01777da5750a143631a";
++    sha256 = "8ec8e9087d13c99b354ab6d8b4cadb1758633db5946ff95a6bc7ac538b6d7b3d";
    };
  
-   propagatedBuildInputs = [ six ];
--  checkInputs = [ parameterized nose ];
-+  checkInputs = [ pytest ];
- 
-   checkPhase = ''
--    nosetests
-+    py.test
-   '';
- 
-   meta = with stdenv.lib; {
+   # requires setting up sphinx doctest
