@@ -1,30 +1,31 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apg: Widen meta.platforms from linux to unix
-Date: Thu, 05 Apr 2018 13:39:51 +0000
-Message-ID: <38466.patch.b206311c808e@nixpkgs.nixlore.dev>
-In-Reply-To: <38466@nixpkgs.nixlore.dev>
-References: <38466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xorg.xf86inputlibinput:_0.26.0_=E2=86=92_0.27.0?=
+Date: Thu, 05 Apr 2018 13:40:00 +0000
+Message-ID: <38465.c378939465@nixpkgs.nixlore.dev>
+In-Reply-To: <38465@nixpkgs.nixlore.dev>
+References: <38465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38466/commits/b206311c808e5e76313e60ae7e70c5ec4e7fae52
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38465#issuecomment-378939465
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/apg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38465&attempt_id=3c3b4587-e725-4f93-b2b4-b569776407e7)
 
-diff --git a/pkgs/tools/security/apg/default.nix b/pkgs/tools/security/apg/default.nix
-index f63629c66674..db490c7822f8 100644
---- a/pkgs/tools/security/apg/default.nix
-+++ b/pkgs/tools/security/apg/default.nix
-@@ -67,6 +67,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.adel.nursat.kz/apg/;
-     license = stdenv.lib.licenses.bsd3;
-     maintainers = with stdenv.lib.maintainers; [ astsmtl ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: xorg.xf86inputlibinput
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
