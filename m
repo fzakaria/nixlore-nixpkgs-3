@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python: numpy-stl: 2.3.2 -> 2.4.1
-Date: Thu, 05 Apr 2018 19:00:51 +0000
-Message-ID: <38483.patch.baa6d42177c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python: numpydoc: 0.7.0 -> 0.8.0
+Date: Thu, 05 Apr 2018 19:00:52 +0000
+Message-ID: <38483.patch.a0819c95e580@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/baa6d42177c4c056f07e7adf8f68f3f2a5b3b903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/a0819c95e580ab2b1ebcf1a365fda00b245d59c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
+ pkgs/development/python-modules/numpydoc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
-index 835e39cc43e1..d05284b62dd4 100644
---- a/pkgs/development/python-modules/numpy-stl/default.nix
-+++ b/pkgs/development/python-modules/numpy-stl/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/numpydoc/default.nix b/pkgs/development/python-modules/numpydoc/default.nix
+index 3af324c87652..0e6fa25bd537 100644
+--- a/pkgs/development/python-modules/numpydoc/default.nix
++++ b/pkgs/development/python-modules/numpydoc/default.nix
+@@ -8,12 +8,12 @@
+ 
  buildPythonPackage rec {
-   pname = "numpy-stl";
-   name = "${pname}-${version}";
--  version = "2.3.2";
-+  version = "2.4.1";
+   pname = "numpydoc";
+-  version = "0.7.0";
++  version = "0.8.0";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "0w3f9yhw4mg88drqnn17gaqxbx941p3hg0rn8fsqrf5ry56h93k2";
-+    sha256 = "33e88013ed2f4f9ec45598f0e0930a0d602ab3c49aa19e92703a867f37ffe520";
+     inherit pname;
+     inherit version;
+-    sha256 = "2dc7b2c4e3914745e38e370946fa4c109817331e6d450806285c08bce5cd575a";
++    sha256 = "61f4bf030937b60daa3262e421775838c945dcdd671f37b69e8e4854c7eb5ffd";
    };
  
-   checkInputs = [ pytest pytestrunner ];
+   checkInputs = [ nose ];
