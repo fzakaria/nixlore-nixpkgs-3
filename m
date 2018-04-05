@@ -1,33 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: fix on darwin by disabling java interface
-Date: Thu, 05 Apr 2018 22:03:56 +0000
-Message-ID: <38468.c379090746@nixpkgs.nixlore.dev>
-In-Reply-To: <38468@nixpkgs.nixlore.dev>
-References: <38468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: init
+Date: Thu, 05 Apr 2018 22:10:43 +0000
+Message-ID: <38489.rc179614945@nixpkgs.nixlore.dev>
+In-Reply-To: <38489.patch.add9f5cf4a7a@nixpkgs.nixlore.dev>
+References: <38489@nixpkgs.nixlore.dev> <38489.patch.add9f5cf4a7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38468#issuecomment-379090746
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38489#discussion_r179614945
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38468&attempt_id=609f0892-f39d-4908-921d-a2939d5e6734)
+> diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    sha256 = "1dmdhyz27bh74qmvncfd3kw7zqwnd05bhxcfjjav98z5qrxdygj4";
+> +  };
+> +
+> +  preConfigurePhases = "autoconfPhase";
+> +
+> +  autoconfPhase = "./autogen.sh";
+> +
+> +  buildInputs = [ autoconf automake pkgconfig gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav libupnp makeWrapper ];
 
-Attempted: leveldb, libevent
-
-The following builds were skipped because they don't evaluate on aarch64-linux: mesos
-
-Partial log (click to expand)
-```
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/pjfjyyc2334yznd45xn5gikn586fln3m-leveldb-1.18
-/nix/store/chpc4cl16l7gxchc69q666sgx7szzm73-libevent-2.1.8
-```
+Could you move the programs required to build (`autoconf`, `automake`, `pkgconfig`, `makeWrapper`) to `nativeBuildInputs`
