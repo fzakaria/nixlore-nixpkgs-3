@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: jsonpatch: 1.21 -> 1.23
-Date: Thu, 05 Apr 2018 19:00:31 +0000
-Message-ID: <38483.patch.84aa1ddfa550@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: jsonrpc-websocket: 0.5 -> 0.6
+Date: Thu, 05 Apr 2018 19:00:32 +0000
+Message-ID: <38483.patch.db44ac32b982@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/84aa1ddfa550614c3bb309d1879fb51e7e37ab58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/db44ac32b982c6b6f8bf27525210c95f49a14d27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonpatch/default.nix | 4 ++--
+ pkgs/development/python-modules/jsonrpc-websocket/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpatch/default.nix b/pkgs/development/python-modules/jsonpatch/default.nix
-index 8d238b4746df..ceb697adcaf8 100644
---- a/pkgs/development/python-modules/jsonpatch/default.nix
-+++ b/pkgs/development/python-modules/jsonpatch/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/jsonrpc-websocket/default.nix b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
+index b8a0c07d5a5d..0914100b5aa6 100644
+--- a/pkgs/development/python-modules/jsonrpc-websocket/default.nix
++++ b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "jsonpatch";
--  version = "1.21";
-+  version = "1.23";
-   name = "${pname}-${version}";
+   pname = "jsonrpc-websocket";
+-  version = "0.5";
++  version = "0.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "11f5ffdf543a83047a2f54ac28f8caad7f34724cb1ea26b27547fd974f1a2153";
-+    sha256 = "49f29cab70e9068db3b1dc6b656cbe2ee4edf7dfe9bf5a0055f17a4b6804a4b9";
+-    sha256 = "0cijqb8fvv9iq5ds9y5sj0gd6lapi90mgqvpkczp28fxz440ihq4";
++    sha256 = "cf349bee4ab96db2e457b6a71a45380e1a9cf3e1ceb08260ecfd9928040ebe71";
    };
  
-   # test files are missing
+   propagatedBuildInputs = [ aiohttp jsonrpc-base ];
