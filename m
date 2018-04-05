@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python: nipype: 1.0.1 -> 1.0.2
-Date: Thu, 05 Apr 2018 19:00:50 +0000
-Message-ID: <38483.patch.60e656c69246@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python: numpy-stl: 2.3.2 -> 2.4.1
+Date: Thu, 05 Apr 2018 19:00:51 +0000
+Message-ID: <38483.patch.baa6d42177c4@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/60e656c692462b44f53b6484beceda62a281302e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/baa6d42177c4c056f07e7adf8f68f3f2a5b3b903
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nipype/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 668e34a22476..39fc0995b43d 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -33,11 +33,11 @@ assert !isPy3k -> configparser != null;
- 
+diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
+index 835e39cc43e1..d05284b62dd4 100644
+--- a/pkgs/development/python-modules/numpy-stl/default.nix
++++ b/pkgs/development/python-modules/numpy-stl/default.nix
+@@ -3,11 +3,11 @@
  buildPythonPackage rec {
-   pname = "nipype";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "numpy-stl";
+   name = "${pname}-${version}";
+-  version = "2.3.2";
++  version = "2.4.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "47f62fda3d6b9a37aa407a6b78c80e91240aa71e61191ed00da68b02839fe258";
-+    sha256 = "1ed65f3e97fd0f82c418ad48af2107050e86d9e39eea4d22381ad7df932bf1ec";
+-    sha256 = "0w3f9yhw4mg88drqnn17gaqxbx941p3hg0rn8fsqrf5ry56h93k2";
++    sha256 = "33e88013ed2f4f9ec45598f0e0930a0d602ab3c49aa19e92703a867f37ffe520";
    };
  
-   # see https://github.com/nipy/nipype/issues/2240
+   checkInputs = [ pytest pytestrunner ];
