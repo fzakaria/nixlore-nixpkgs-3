@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yad: 0.37.0 -> 0.40.0
-Date: Thu, 05 Apr 2018 13:53:10 +0000
-Message-ID: <38467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yad: 0.37.0 -> 0.40.0
+Date: Thu, 05 Apr 2018 13:53:11 +0000
+Message-ID: <38467.patch.70675de9cb68@nixpkgs.nixlore.dev>
+In-Reply-To: <38467@nixpkgs.nixlore.dev>
+References: <38467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38467/commits/70675de9cb68ef57f3539bb072938f24ba190f8c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +19,31 @@ This update was made based on information from https://repology.org/metapackage/
 These checks were done:
 
 - built on NixOS
-- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad-icon-browser -h’ got 0 exit code- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad-icon-browser --help’ got 0 exit code
+- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad-icon-browser -h’ got 0 exit code
+- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/yad-icon-browser --help’ got 0 exit code
 - ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/.yad-icon-browser-wrapped -h’ got 0 exit code
-- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/.yad-icon-browser-wrapped --help’ got 0 exit code- found 0.40.0 with grep in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0
-- directory tree listing: https://gist.github.com/c49bed23b42e276c3f35734240e17f53
-
-cc @grwlf for review
-
+- ran ‘/nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0/bin/.yad-icon-browser-wrapped --help’ got 0 exit code
+- found 0.40.0 with grep in /nix/store/qiw8cbdki0gylr19ryi6204ybp66zni4-yad-0.40.0
+- directory tree listing: https://gist.github.com/0a4215eabbdbe78cf2ad8560c88f7b9c
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38467
-base-commit: 9049f8a418b1d29f8066baec681684677fce28c7
+ pkgs/tools/misc/yad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
+index 31b8d673a988..2c5a2b808a57 100644
+--- a/pkgs/tools/misc/yad/default.nix
++++ b/pkgs/tools/misc/yad/default.nix
+@@ -2,11 +2,11 @@
+ , wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "yad-0.37.0";
++  name = "yad-0.40.0";
+ 
+   src = fetchurl {
+     url = "http://sourceforge.net/projects/yad-dialog/files/${name}.tar.xz";
+-    sha256 = "0fhqsgml1axaa9avd0hbam5wm77c2c7q1bz4hs7fvyvdnljazvwi";
++    sha256 = "1x0fsv8nfkm8lchdawnf3zw79jaqbnvhv87sk5r8g86knv8vgl62";
+   };
+ 
+   configureFlags = [
