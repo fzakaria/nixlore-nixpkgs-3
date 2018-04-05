@@ -1,20 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: generate updateMicrocode
-Date: Wed, 04 Apr 2018 10:22:40 +0000
-Message-ID: <33018.c378552854@nixpkgs.nixlore.dev>
-In-Reply-To: <33018@nixpkgs.nixlore.dev>
-References: <33018@nixpkgs.nixlore.dev>
+Subject: Re: Target suffix added to source file names when cross-compiling breaks unzip setupHook
+Date: Thu, 05 Apr 2018 02:46:08 +0000
+Message-ID: <32986.c378804745@nixpkgs.nixlore.dev>
+In-Reply-To: <32986@nixpkgs.nixlore.dev>
+References: <32986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-378552854
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32986#issuecomment-378804745
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am pretty sure that the reason why Libreboot supports less hardware has to do purely with acceptance criteria for how tainted ("blackboxed") the firmware is [...]
-
-It has to do with blobs for the most part. See:
-
-* https://www.coreboot.org/Binary_situation
-* https://libreboot.org/faq.html#microcode
+Just was hit by this myself, @Ericson2314 is this still the preferred workaround?
