@@ -1,37 +1,15 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium crashes on copy (ctrl + c)
-Date: Thu, 05 Apr 2018 12:57:42 +0000
-Message-ID: <38464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r17.09: aws-auth: unstable-2017-07-24 -> unstable-2018-04-04
+Date: Thu, 05 Apr 2018 13:00:11 +0000
+Message-ID: <38457.merged.1522933211@nixpkgs.nixlore.dev>
+In-Reply-To: <38457@nixpkgs.nixlore.dev>
+References: <38457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38464
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38457
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-chromium crashes when copying text
-
-### Steps to reproduce
-
-select some text
-hit ctrl + c or right click + copy
-tab crashes with: Aw, Snap!
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3222.21693048d72 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(gui): `""`
- - channels(root): `"nixos-17.09.3222.21693048d72"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-Chromium: Version 65.0.3325.162 (Developer Build) (64-bit)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38464
+Merged into release-17.09 as a611ddf96e6d4f7d454fe1ee63c4b83067300d7b.
