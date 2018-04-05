@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python: cupy: 2.4.0 -> 2.5.0
-Date: Thu, 05 Apr 2018 18:59:55 +0000
-Message-ID: <38483.patch.6b9f16cb0542@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python: cx_Oracle: 6.1 -> 6.2.1
+Date: Thu, 05 Apr 2018 18:59:56 +0000
+Message-ID: <38483.patch.c1932f5156b3@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/6b9f16cb0542563c0c377392564b9bd7da527d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483/commits/c1932f5156b3adc81bbee872608fb898fd49cb7a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cupy/default.nix | 4 ++--
+ pkgs/development/python-modules/cx_oracle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index bfb296470cf4..44d258a3de55 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
+index e63c4107e091..f2e10caad726 100644
+--- a/pkgs/development/python-modules/cx_oracle/default.nix
++++ b/pkgs/development/python-modules/cx_oracle/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "cupy";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "cx_Oracle";
+-  version = "6.1";
++  version = "6.2.1";
+ 
+   buildInputs = [
+     oracle-instantclient
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "96ac44dface1a73673e9c0549fc897f8fa31a7648ff9963dff799ddabd67fde2";
-+    sha256 = "60e36add95b0bc15f0863e7b4a425c00111dab0985075a96ede689510a9c56be";
+-    sha256 = "80545fc7acbdda917dd2b1604c938141256bdfed3ad464a44586c9c2f09c3004";
++    sha256 = "01970bc843b3c699a7fd98af19e0401fe69abfbd2acdf464e0bf2ae06ea372b9";
    };
  
-   checkInputs = [
+   # Check need an Oracle database to run  
