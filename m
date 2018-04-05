@@ -1,35 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tome4: disable parallel build
-Date: Thu, 05 Apr 2018 12:18:48 +0000
-Message-ID: <38462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tome4: disable parallel build
+Date: Thu, 05 Apr 2018 12:18:49 +0000
+Message-ID: <38462.patch.8a65d19e21a9@nixpkgs.nixlore.dev>
+In-Reply-To: <38462@nixpkgs.nixlore.dev>
+References: <38462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38462/commits/8a65d19e21a97100111c3c5b2ac52e6711adec96
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tome4 has had sporadic, hydra build failures like [this](https://hydra.nixos.org/build/72378255) that I could not reproduce locally. Comparing build logs shows that these are likely caused by parallel building with underspecified internal dependencies .
-
-/cc ZHF #36453
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+... it caused sporadic build failures
 ---
+ pkgs/games/tome4/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38462
-base-commit: 59ddb3ebfbe43625a36d4863739280cedf88c404
+diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
+index 83f34f5b04af..70d618a9d6a3 100644
+--- a/pkgs/games/tome4/default.nix
++++ b/pkgs/games/tome4/default.nix
+@@ -32,7 +32,8 @@ in stdenv.mkDerivation rec {
+     libGLU openal libpng libvorbis SDL2 SDL2_ttf SDL2_image
+   ];
+ 
+-  enableParallelBuilding = true;
++  # disable parallel building as it caused sporadic build failures
++  enableParallelBuilding = false;
+ 
+   NIX_CFLAGS_COMPILE = [
+     "-I${SDL2_image}/include/SDL2"
