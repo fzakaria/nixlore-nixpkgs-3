@@ -1,30 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] fixup! fava: 1.6 -> 1.7
-Date: Thu, 05 Apr 2018 10:24:12 +0000
-Message-ID: <38456.patch.f0240366d49e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] Revert "pythonPackages.atomicwrites: 0.1.9 -> 1.1.5"
+Date: Thu, 05 Apr 2018 10:24:13 +0000
+Message-ID: <38456.patch.15c09625c86e@nixpkgs.nixlore.dev>
 In-Reply-To: <38456@nixpkgs.nixlore.dev>
 References: <38456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/f0240366d49e015868c0cc146cbc781bf0b6b267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38456/commits/15c09625c86e242a9acd8a2a521f2baa86712100
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/fava/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Reverted because this file moved in staging
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index 7640d156737d..047211110574 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -6,7 +6,6 @@ in
- buildPythonApplication rec {
-   pname = "fava";
-   version = "1.7";
--  name = "${pname}-${version}";
+This reverts commit 67b916642da547c38613ac47af4509f234a2dd30.
+---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c96119da0d52..1a9e87b96258 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -623,12 +623,12 @@ in {
+   };
  
-   src = fetchPypi {
-     inherit pname version;
+   atomicwrites = buildPythonPackage rec {
+-    version = "1.1.5";
++    version = "0.1.9";
+     name = "atomicwrites-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/a/atomicwrites/atomicwrites-${version}.tar.gz";
+-      sha256 = "11bm90fwm2avvf4f3ib8g925w7jr4m11vcsinn1bi6ns4bm32214";
++      sha256 = "08s05h211r07vs66r4din3swrbzb344vli041fihpg34q3lcxpvw";
+     };
+ 
+     meta = {
