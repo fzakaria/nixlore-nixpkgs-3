@@ -1,52 +1,57 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] glib: bin/gio is required by gvfs executables
-Date: Thu, 05 Apr 2018 20:20:45 +0000
-Message-ID: <38486.patch.9d6ac12f3935@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] gtkd: correct glib output
+Date: Thu, 05 Apr 2018 20:20:46 +0000
+Message-ID: <38486.patch.4b7c52e010b0@nixpkgs.nixlore.dev>
 In-Reply-To: <38486@nixpkgs.nixlore.dev>
 References: <38486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486/commits/9d6ac12f3935db5fedf530efa6aed8c3913924e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486/commits/4b7c52e010b0aba3bada8f2bce85818475c6dfb1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes gvfs in caia (mate desktop)
 ---
- pkgs/development/libraries/glib/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/gtkd/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 2c070ff3fa8c..4f347f3e15d0 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     ++ optional doCheck ./skip-timer-test.patch
-     ++ [ ./schema-override-variable.patch ];
- 
--  outputs = [ "out" "dev" "devdoc" ];
-+  outputs = [ "bin" "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
-   setupHook = ./setup-hook.sh;
-@@ -106,12 +106,16 @@ stdenv.mkDerivation rec {
-   DETERMINISTIC_BUILD = 1;
- 
-   postInstall = ''
-+    mkdir -p $bin/bin
-+    for app in gapplication gdbus gio gsettings; do
-+      mv "$dev/bin/$app" "$bin/bin"
-+    done
-+
-     moveToOutput "share/glib-2.0" "$dev"
-     substituteInPlace "$dev/bin/gdbus-codegen" --replace "$out" "$dev"
-     sed -i "$dev/bin/glib-gettextize" -e "s|^gettext_dir=.*|gettext_dir=$dev/share/glib-2.0/gettext|"
--  ''
--  # This file is *included* in gtk3 and would introduce runtime reference via __FILE__.
--  + ''
-+
-+    # This file is *included* in gtk3 and would introduce runtime reference via __FILE__.
-     sed '1i#line 1 "${name}/include/glib-2.0/gobject/gobjectnotifyqueue.c"' \
-       -i "$dev"/include/glib-2.0/gobject/gobjectnotifyqueue.c
-   '';
+diff --git a/pkgs/development/libraries/gtkd/default.nix b/pkgs/development/libraries/gtkd/default.nix
+index 5a4cf75048f7..125bf7a8c25e 100644
+--- a/pkgs/development/libraries/gtkd/default.nix
++++ b/pkgs/development/libraries/gtkd/default.nix
+@@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
+       --replace libpango-1.0.0.dylib ${pango.out}/lib/libpango-1.0.0.dylib \
+       --replace libpangocairo-1.0.0.dylib ${pango.out}/lib/libpangocairo-1.0.0.dylib
+     substituteInPlace generated/gtkd/gtkc/gobject.d \
+-      --replace libgobject-2.0.so.0 ${glib}/lib/libgobject-2.0.so.0 \
+-      --replace libgobject-2.0.0.dylib ${glib}/lib/libgobject-2.0.0.dylib
++      --replace libgobject-2.0.so.0 ${glib.out}/lib/libgobject-2.0.so.0 \
++      --replace libgobject-2.0.0.dylib ${glib.out}/lib/libgobject-2.0.0.dylib
+     substituteInPlace generated/gtkd/gtkc/rsvg.d \
+       --replace librsvg-2.so.2 ${librsvg}/lib/librsvg-2.so.2 \
+       --replace librsvg-2.2.dylib ${librsvg}/lib/librsvg-2.2.dylib
+@@ -63,15 +63,15 @@ stdenv.mkDerivation rec {
+       --replace libgtksourceview-3.0.so.1 ${gtksourceview}/lib/libgtksourceview-3.0.so.1 \
+       --replace libgtksourceview-3.0.1.dylib ${gtksourceview}/lib/libgtksourceview-3.0.1.dylib
+     substituteInPlace generated/gtkd/gtkc/glib.d \
+-      --replace libglib-2.0.so.0 ${glib}/lib/libglib-2.0.so.0 \
+-      --replace libgmodule-2.0.so.0 ${glib}/lib/libgmodule-2.0.so.0 \
+-      --replace libgobject-2.0.so.0 ${glib}/lib/libgobject-2.0.so.0 \
+-      --replace libglib-2.0.0.dylib ${glib}/lib/libglib-2.0.0.dylib \
+-      --replace libgmodule-2.0.0.dylib ${glib}/lib/libgmodule-2.0.0.dylib \
+-      --replace libgobject-2.0.0.dylib ${glib}/lib/libgobject-2.0.0.dylib
++      --replace libglib-2.0.so.0 ${glib.out}/lib/libglib-2.0.so.0 \
++      --replace libgmodule-2.0.so.0 ${glib.out}/lib/libgmodule-2.0.so.0 \
++      --replace libgobject-2.0.so.0 ${glib.out}/lib/libgobject-2.0.so.0 \
++      --replace libglib-2.0.0.dylib ${glib.out}/lib/libglib-2.0.0.dylib \
++      --replace libgmodule-2.0.0.dylib ${glib.out}/lib/libgmodule-2.0.0.dylib \
++      --replace libgobject-2.0.0.dylib ${glib.out}/lib/libgobject-2.0.0.dylib
+     substituteInPlace generated/gtkd/gtkc/gio.d \
+-      --replace libgio-2.0.so.0 ${glib}/lib/libgio-2.0.so.0 \
+-      --replace libgio-2.0.0.dylib ${glib}/lib/libgio-2.0.0.dylib
++      --replace libgio-2.0.so.0 ${glib.out}/lib/libgio-2.0.so.0 \
++      --replace libgio-2.0.0.dylib ${glib.out}/lib/libgio-2.0.0.dylib
+     substituteInPlace generated/gstreamer/gstreamerc/gstreamer.d \
+       --replace libgstreamer-1.0.so.0 ${gstreamer}/lib/libgstreamer-1.0.so.0 \
+       --replace libgstreamer-1.0.0.dylib ${gstreamer}/lib/libgstreamer-1.0.0.dylib
