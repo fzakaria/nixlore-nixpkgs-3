@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot: add application metadata and man page to share
-Date: Thu, 05 Apr 2018 20:58:14 +0000
-Message-ID: <38444.c379074517@nixpkgs.nixlore.dev>
+Date: Thu, 05 Apr 2018 20:58:16 +0000
+Message-ID: <38444.c379074527@nixpkgs.nixlore.dev>
 In-Reply-To: <38444@nixpkgs.nixlore.dev>
 References: <38444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444#issuecomment-379074517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38444#issuecomment-379074527
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38444&attempt_id=240d2f9e-ab53-4013-b39b-f1b6d568ed52)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38444&attempt_id=fbaf9cdb-949e-4e33-a80f-7dc72f5ad547)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: godot
+The following builds were skipped because they don't evaluate on aarch64-linux: godot
 
 Partial log (click to expand)
 ```
