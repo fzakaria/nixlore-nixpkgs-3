@@ -1,43 +1,56 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pytorch: Compile with the same GCC version used by CUDA if cudaSupport
-Date: Fri, 06 Apr 2018 21:28:40 +0000
-Message-ID: <38530.patch.44a579c43e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pytorch: Build with joined cudatoolkit
+Date: Fri, 06 Apr 2018 21:28:41 +0000
+Message-ID: <38530.patch.90456d7629d1@nixpkgs.nixlore.dev>
 In-Reply-To: <38530@nixpkgs.nixlore.dev>
 References: <38530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530/commits/44a579c43e5f3800116d1daf4b1c640c655a9acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530/commits/90456d7629d13612edeaf9a845c1162192b6c6fb
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this error:
-
-In file included from /nix/store/gv7w3c71jg627cpcff04yi6kwzpzjyap-cudatoolkit-9.1.85.1/include/host_config.h:50:0,
-                 from /nix/store/gv7w3c71jg627cpcff04yi6kwzpzjyap-cudatoolkit-9.1.85.1/include/cuda_runtime.h:78,
-                 from <command-line>:0:
-/nix/store/gv7w3c71jg627cpcff04yi6kwzpzjyap-cudatoolkit-9.1.85.1/include/crt/host_config.h:121:2: error: #error -- unsupported GNU version! gcc versions later than 6 are not supported!
- #error -- unsupported GNU version! gcc versions later than 6 are not supported!
-  ^~~~~
+Similar to #30058 for TensorFlow.
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/development/python-modules/pytorch/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pytorch/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 695ee2be6189..6a9d943494c5 100644
+index 6a9d943494c5..c67d9696a696 100644
 --- a/pkgs/development/python-modules/pytorch/default.nix
 +++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -20,7 +20,9 @@ buildPythonPackage rec {
-     sha256 = "0zbndardq3fpvxfa9qamkms0x7kxla4657lccrpyymydn97n888a";
-   };
+@@ -1,13 +1,19 @@
+ { buildPythonPackage,
+   cudaSupport ? false, cudatoolkit ? null, cudnn ? null,
+   fetchFromGitHub, lib, numpy, pyyaml, cffi, cmake,
+-  git, stdenv,
++  git, stdenv, symlinkJoin,
+   utillinux, which }:
  
--  preConfigure = lib.optionalString (cudaSupport && cudnn != null) ''
-+  preConfigure = lib.optionalString cudaSupport ''
-+    export CC=${cudatoolkit.cc}/bin/gcc
-+  '' + lib.optionalString (cudaSupport && cudnn != null) ''
-     export CUDNN_INCLUDE_DIR=${cudnn}/include
-   '';
+ assert cudnn == null || cudatoolkit != null;
+ assert !cudaSupport || cudatoolkit != null;
  
+-buildPythonPackage rec {
++let
++  cudatoolkit_joined = symlinkJoin {
++    name = "${cudatoolkit.name}-unsplit";
++    paths = [ cudatoolkit.out cudatoolkit.lib ];
++  };
++
++in buildPythonPackage rec {
+   version = "0.3.0";
+   pname = "pytorch";
+   name = "${pname}-${version}";
+@@ -32,7 +38,7 @@ buildPythonPackage rec {
+      numpy.blas
+      utillinux
+      which
+-  ] ++ lib.optionals cudaSupport [cudatoolkit cudnn];
++  ] ++ lib.optionals cudaSupport [cudatoolkit_joined cudnn];
+ 
+   propagatedBuildInputs = [
+     cffi
