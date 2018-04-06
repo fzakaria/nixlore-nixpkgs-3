@@ -1,75 +1,31 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: make extensible
-Date: Fri, 06 Apr 2018 17:22:06 +0000
-Message-ID: <38522.patch.bbb20324012a@nixpkgs.nixlore.dev>
-In-Reply-To: <38522@nixpkgs.nixlore.dev>
-References: <38522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Fri, 06 Apr 2018 17:22:56 +0000
+Message-ID: <38483.c379320319@nixpkgs.nixlore.dev>
+In-Reply-To: <38483@nixpkgs.nixlore.dev>
+References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522/commits/bbb20324012a19e93f09ddd4cbb18557af5512df
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379320319
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the lib fixed point to be extended with
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=d3abc33c-d9a2-46bb-9792-a0a00de24b98)
 
-  myLib = lib.extend (self: super: {
-    foo = "foo";
-  })
+Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, mkdocs, octoprint, pubs, python
 
-With this it's possible to have the new modified lib attrset available to all
-modules when using evalModules
+Partial log (click to expand)
+```
 
-  myLib.evalModules {
-    modules = [ ({ lib, ... }: {
-      options.bar = lib.mkOption {
-	default = lib.foo;
-      };
-    }) ];
-  }
+test_junit_classname.py .                                                [100%]
 
-  => { config = { bar = "foo"; ... }; options = ...; }
----
- lib/default.nix | 8 +++++---
- lib/modules.nix | 2 +-
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/lib/default.nix b/lib/default.nix
-index cbe0a0ba21b5..59b3d2159daa 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -5,9 +5,11 @@
-  */
- let
- 
--  callLibs = file: import file { inherit lib; };
-+  inherit (import ./fixed-points.nix {}) makeExtensible;
- 
--  lib = rec {
-+  lib = makeExtensible (self: let
-+    callLibs = file: import file { lib = self; };
-+  in with self; {
- 
-     # often used, or depending on very little
-     trivial = callLibs ./trivial.nix;
-@@ -128,5 +130,5 @@ let
-       mergeAttrsNoOverride mergeAttrByFunc mergeAttrsByFuncDefaults
-       mergeAttrsByFuncDefaultsClean mergeAttrBy
-       prepareDerivationArgs nixType imap overridableDelayableArgs;
--  };
-+  });
- in lib
-diff --git a/lib/modules.nix b/lib/modules.nix
-index acd07f732bdb..4ef982c7ec96 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -59,7 +59,7 @@ rec {
-         };
-       };
- 
--      closed = closeModules (modules ++ [ internalModule ]) ({ inherit config options; lib = import ./.; } // specialArgs);
-+      closed = closeModules (modules ++ [ internalModule ]) ({ inherit config options lib; } // specialArgs);
- 
-       options = mergeModules prefix (reverseList (filterModules (specialArgs.modulesPath or "") closed));
- 
+ generated xml file: /build/pytest-of-nixbld/pytest-0/test_junit_classname0/TEST.xml
+=========================== 1 passed in 0.12 seconds ===========================
+================ 1 failed, 13 passed, 1 xfailed in 2.16 seconds ================
+builder for '/nix/store/ci99ifkj05qchycdkgc027w27w79gf91-python3.6-pytest-flake8-1.0.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/zackmkiqg9s2irs7hyqx6s82c6415q82-python3.6-keyring-12.0.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/38m2zca50rkjim776rdwjpxxsdg7nrj3-bonfire-unstable-2017-01-19.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/38m2zca50rkjim776rdwjpxxsdg7nrj3-bonfire-unstable-2017-01-19.drv' failed
+```
