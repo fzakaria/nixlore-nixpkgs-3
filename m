@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireshark-gtk: 2.4.5 -> newVersion
-Date: Fri, 06 Apr 2018 02:15:15 +0000
-Message-ID: <38497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark-gtk: 2.4.5 -> newVersion
+Date: Fri, 06 Apr 2018 02:15:16 +0000
+Message-ID: <38497.patch.7ee9cd6fc84e@nixpkgs.nixlore.dev>
+In-Reply-To: <38497@nixpkgs.nixlore.dev>
+References: <38497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38497/commits/7ee9cd6fc84e044e59da97b6953aebeee1216770
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -77,11 +79,29 @@ These checks were done:
 - ran ‘/nix/store/4ir513hd62f2xyqdgapzzl7ksf4k6znq-wireshark-gtk-2.4.6/bin/.dumpcap-wrapped --help’ got 0 exit code
 - found 2.4.6 with grep in /nix/store/4ir513hd62f2xyqdgapzzl7ksf4k6znq-wireshark-gtk-2.4.6
 - directory tree listing: https://gist.github.com/494eb3574b908de400b87d31e877cd37
-
-
-
-cc @bjornfor @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38497
-base-commit: d307ab5ca3bff5609db8c942a40961278371bea4
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 424c1926f35a..d8ff5f3100ac 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -12,7 +12,7 @@ assert withQt  -> !withGtk && qt5  != null;
+ with stdenv.lib;
+ 
+ let
+-  version = "2.4.5";
++  version = "2.4.6";
+   variant = if withGtk then "gtk" else if withQt then "qt" else "cli";
+ 
+ in stdenv.mkDerivation {
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "1mvgy67rvnwj2kbc43s4il81jvz5ai0bx2j3j2js7x50zclyrcmk";
++    sha256 = "1znmjg40pf81ks9lnm6ilx0cy32xan5g19gbqkkhj35whb95z5lf";
+   };
+ 
+   cmakeFlags = [
