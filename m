@@ -1,15 +1,19 @@
-From: "oparkins" <oparkins@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox-cli refuses to sync
-Date: Thu, 05 Apr 2018 02:13:38 +0000
-Message-ID: <35303.c378800559@nixpkgs.nixlore.dev>
-In-Reply-To: <35303@nixpkgs.nixlore.dev>
-References: <35303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meson: fix rpath fixup
+Date: Fri, 06 Apr 2018 23:11:10 +0000
+Message-ID: <35513.c379407560@nixpkgs.nixlore.dev>
+In-Reply-To: <35513@nixpkgs.nixlore.dev>
+References: <35513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35303#issuecomment-378800559
-X-GitHub-Login: oparkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#issuecomment-379407560
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another workaround that I have found is using plain old "dropbox" in your pkgs section in your configuration.nix file. I am running Gnome3 and I do not know how it will integrate with other setups, but it allows me to run dropbox without docker.
+This belive this broke the [systemd-cryptsetup-generator](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix)
+
+The binary is no longer able to find `libsystemd-shared-237.so`.
+
+@jtojnar Any idea how to fix this?
