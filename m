@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openttd: 1.7.2 -> 1.8.0
-Date: Fri, 06 Apr 2018 16:47:14 +0000
-Message-ID: <38517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openttd: 1.7.2 -> 1.8.0
+Date: Fri, 06 Apr 2018 16:47:15 +0000
+Message-ID: <38517.patch.2e905fb4cd02@nixpkgs.nixlore.dev>
+In-Reply-To: <38517@nixpkgs.nixlore.dev>
+References: <38517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38517/commits/2e905fb4cd0283c368d38d18d763b9a398a407e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0/bin/.openttd-wrapped help’ got 0 exit code
 - found 1.8.0 with grep in /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0
 - directory tree listing: https://gist.github.com/8f8e59bc7bf394685911bd755a16c0a9
-
-
-
-cc @the-kenny @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38517
-base-commit: 15a2dca15c25279843374003c8ae553e3b4af385
+ pkgs/games/openttd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+index d0a8469dd1d1..78fdb32b4360 100644
+--- a/pkgs/games/openttd/default.nix
++++ b/pkgs/games/openttd/default.nix
+@@ -29,11 +29,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "openttd-${version}";
+-  version = "1.7.2";
++  version = "1.8.0";
+ 
+   src = fetchurl {
+     url = "http://binaries.openttd.org/releases/${version}/${name}-source.tar.xz";
+-    sha256 = "1m29s6shnp7c9qh7pzdbvhy7i5awyzn1hr39xkinrpwgvsxa0lgy";
++    sha256 = "0zq8xdg0k92p3s4j9x76591zaqz7k9ra69q008m209vdfffjvly2";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
