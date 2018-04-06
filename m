@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling for mingw doesn't find gcc DLLs
-Date: Fri, 06 Apr 2018 18:40:02 +0000
-Message-ID: <38451.c379341004@nixpkgs.nixlore.dev>
-In-Reply-To: <38451@nixpkgs.nixlore.dev>
-References: <38451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: correct missing icons for wrapped firefox-bin packages.
+Date: Fri, 06 Apr 2018 18:40:28 +0000
+Message-ID: <38523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38451#issuecomment-379341004
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38523
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I talked a bit on #msys and making the script traverse more directories seems like the right approach. Libraries still be "installed" in `lib/`, but be put in `bin/` for each use.
+###### Motivation for this change
+
+1. symbolic links to icons are invalid. Resulting in an ugly default icon for firefox dev edition.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38523
+base-commit: 92a36cf63b4c7720ac3b4135eab56f49e144a2ee
