@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pwndbg: init at 2018-04-06
-Date: Fri, 06 Apr 2018 10:24:30 +0000
-Message-ID: <38502.rc179717648@nixpkgs.nixlore.dev>
+Date: Fri, 06 Apr 2018 10:26:49 +0000
+Message-ID: <38502.rc179718125@nixpkgs.nixlore.dev>
 In-Reply-To: <38502.rc179715423@nixpkgs.nixlore.dev>
 References: <38502@nixpkgs.nixlore.dev> <38502.rc179715423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38502#discussion_r179717648
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38502#discussion_r179718125
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preFixup = ''
 > +    sed -i "/import sys/a import sys; sys.path.insert(0, '$PYTHONPATH'.split(':'))" \
 
-The weird thing seems, that it seems not to make a difference.
+For me, it doesn't work with the insert. Maybe you have the packages already installed in your global python env? I'll push the fix.
