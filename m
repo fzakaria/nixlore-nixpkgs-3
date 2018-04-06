@@ -1,31 +1,23 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gtksourceview: fix build on Darwin
-Date: Fri, 06 Apr 2018 15:07:08 +0000
-Message-ID: <38512.patch.426dbdee233c@nixpkgs.nixlore.dev>
-In-Reply-To: <38512@nixpkgs.nixlore.dev>
-References: <38512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs module: Clean up platform options
+Date: Fri, 06 Apr 2018 15:13:29 +0000
+Message-ID: <38485.c379284635@nixpkgs.nixlore.dev>
+In-Reply-To: <38485@nixpkgs.nixlore.dev>
+References: <38485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38512/commits/426dbdee233cbab176f3d017b256ac62b1c44c56
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38485#issuecomment-379284635
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtksourceview/3.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@edolstra I've removed the deprecation part for a separate PR.
 
-diff --git a/pkgs/development/libraries/gtksourceview/3.x.nix b/pkgs/development/libraries/gtksourceview/3.x.nix
-index 608c6e7eacd2..673eb1e52c44 100644
---- a/pkgs/development/libraries/gtksourceview/3.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/3.x.nix
-@@ -32,6 +32,8 @@ in stdenv.mkDerivation rec {
- 
-   patches = [ ./3.x-nix_share_path.patch ];
- 
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
-+
-   enableParallelBuilding = true;
- 
-   doCheck = stdenv.isLinux;
+This isn't just for cross compilation. If you want to do one of
+  1. Specify alternative libc
+  2. Specify exact ARM version
+
+or many other such things for *native* builds it is necessary too.
+
+I choose `localSystem` without much feedback one way or another a year ago. It's been the name in nixpkgs for 3 releases but probably little used. I wouldn't mind changing it as long as that doesn't slow down what I hope is a deprecation of `system`.
