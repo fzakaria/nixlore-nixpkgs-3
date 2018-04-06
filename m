@@ -1,25 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard layout defaults to QWERTY in display managers
-Date: Fri, 06 Apr 2018 11:38:30 +0000
-Message-ID: <38481.c379228062@nixpkgs.nixlore.dev>
-In-Reply-To: <38481@nixpkgs.nixlore.dev>
-References: <38481@nixpkgs.nixlore.dev>
+Subject: nix-shell -A pkgs.binutils pull unwanted bootstrap parts
+Date: Fri, 06 Apr 2018 11:56:22 +0000
+Message-ID: <38507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481#issuecomment-379228062
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38507
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me even in ligthdm:
+## Issue description
 
-![screenshot from 2018-04-06 13-29-46](https://user-images.githubusercontent.com/705123/38418945-a816f4f8-399e-11e8-9b16-93afbf809919.png)
+```
+[avn@bulldozer:pts/12]~/nixos/nixpkgs1% nix-shell -A pkgs.binutils                                                                                                             
+these paths will be fetched (10.69 MiB download, 22.98 MiB unpacked):
+  /nix/store/3r23q3p2v7k5aahxicf8rjlcylmaaq6p-patchelf-0.9
+  /nix/store/6s5g9aaidr5ngqvrv1dpwxrn817fdg88-glibc-2.26-131-static
+  /nix/store/74pyz5vmj84pabb3cgickq32cjhcib1j-glibc-2.26-131-debug
+  /nix/store/9hhckfqihkn5izlqk605kfzjlqmi1m4s-xz-5.2.3
+  /nix/store/cwy1gn20kp8ysw2p8qdyn6pfqsrnd5ls-xz-5.2.3-bin
+  /nix/store/dnsdzwg90mfpqd777wkdb8bma0ffph38-bootstrap-stage4-stdenv-linux
+  /nix/store/fx00n1d1s16rrlir6n7pb3ip7wkqxx0f-bootstrap-stage0-glibc
+  /nix/store/ixi9nmygvqr8hqkxx3kq29w1ll09kajk-gnugrep-3.1-info
+  /nix/store/yfmdphia352d32xrmhg8hnq84incyifq-coreutils-8.29-info
+copying path '/nix/store/yfmdphia352d32xrmhg8hnq84incyifq-coreutils-8.29-info' from 'http://cache.nixos.org'...
+copying path '/nix/store/fx00n1d1s16rrlir6n7pb3ip7wkqxx0f-bootstrap-stage0-glibc' from 'http://cache.nixos.org'...
+copying path '/nix/store/74pyz5vmj84pabb3cgickq32cjhcib1j-glibc-2.26-131-debug' from 'http://cache.nixos.org'...
+copying path '/nix/store/6s5g9aaidr5ngqvrv1dpwxrn817fdg88-glibc-2.26-131-static' from 'http://cache.nixos.org'...
+copying path '/nix/store/ixi9nmygvqr8hqkxx3kq29w1ll09kajk-gnugrep-3.1-info' from 'http://cache.nixos.org'...
+copying path '/nix/store/3r23q3p2v7k5aahxicf8rjlcylmaaq6p-patchelf-0.9' from 'http://cache.nixos.org'...
+copying path '/nix/store/9hhckfqihkn5izlqk605kfzjlqmi1m4s-xz-5.2.3' from 'http://cache.nixos.org'...
+copying path '/nix/store/cwy1gn20kp8ysw2p8qdyn6pfqsrnd5ls-xz-5.2.3-bin' from 'http://cache.nixos.org'...
+copying path '/nix/store/dnsdzwg90mfpqd777wkdb8bma0ffph38-bootstrap-stage4-stdenv-linux' from 'http://cache.nixos.org'...
+```
 
-SLIM does not seem to support non-ASCII characters but the layout is still cz, not us.
+### Steps to reproduce
 
-SDDM showed only US flag when it started, but once I pressed any key, the flag was immediately replaced with the correct one:
+```
+    nix-shell -A pkgs.binutils
+```
 
-![screenshot from 2018-04-06 13-35-24](https://user-images.githubusercontent.com/705123/38419159-a1632a7c-399f-11e8-9084-8c02300ad8dc.png)
+## Technical details
 
-I nuked the VM drive each time; using nixpkgs 56fb68dcef494b7cdb3e09362d67836b8137019c.
+```
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.0, channels(root): "nixos-15.05pre58357.a869c83", nixpkgs: /home/avn/nixos/nixpkgs
+```
+Just as side-note:  channels never used on this system, nix-path was set to git checkout from beginning.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38507
