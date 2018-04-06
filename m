@@ -1,32 +1,34 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "Benjamin Andresen" <bandresen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.ewmh: init at 0.1.6
-Date: Fri, 06 Apr 2018 21:58:19 +0000
-Message-ID: <38532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bandresen
+Date: Fri, 06 Apr 2018 21:58:20 +0000
+Message-ID: <38532.patch.5e7e762b67bc@nixpkgs.nixlore.dev>
+In-Reply-To: <38532@nixpkgs.nixlore.dev>
+References: <38532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38532/commits/5e7e762b67bcaad1803f281041685f78ef8c95c4
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Include pyewmh library.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38532
-base-commit: b25153a2983bc8b7fbfdc3b505f98a3c9b9d5072
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f881f07e5b26..6169959367ad 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -517,6 +517,11 @@
+     email = "sivaraman.balaji@gmail.com";
+     name = "Balaji Sivaraman";
+   };
++  bandresen = {
++    email = "bandresen@gmail.com";
++    github = "bandresen";
++    name = "Benjamin Andresen";
++  };
+   barrucadu = {
+     email = "mike@barrucadu.co.uk";
+     github = "barrucadu";
