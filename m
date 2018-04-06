@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 06 Apr 2018 08:11:49 +0000
-Message-ID: <38483.c379181276@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: Re: Bazel can't find ar
+Date: Fri, 06 Apr 2018 08:15:51 +0000
+Message-ID: <38471.c379182183@nixpkgs.nixlore.dev>
+In-Reply-To: <38471@nixpkgs.nixlore.dev>
+References: <38471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379181276
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38471#issuecomment-379182183
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Did you intentionally update python packages that are not located in `pkgs/development/python-modules` such as fava or home-assistant-frontend?
+This starts working again on a system that has have `nix-env -i binutils` run...
+
+Is this just a case of adding binutils to the inputs of `bazel/default.nix`? If so I can submit a patch.
