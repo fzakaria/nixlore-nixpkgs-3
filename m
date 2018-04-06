@@ -1,62 +1,32 @@
-From: "Benjamin Andresen" <bandresen@gmail.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.ewmh: init at 0.1.6
-Date: Fri, 06 Apr 2018 21:58:21 +0000
-Message-ID: <38532.patch.1d0bff83d9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <38532@nixpkgs.nixlore.dev>
-References: <38532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] duplicati: init at 2.0.3.3
+Date: Fri, 06 Apr 2018 22:08:20 +0000
+Message-ID: <38533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38532/commits/1d0bff83d9f87535f2f1861cae53c18226794795
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ewmh/default.nix           | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/ewmh/default.nix
+###### Motivation for this change
+Creation of a Duplicati package, a very nice backup tool that I use regularly.
+This is my first package pull request so I might have forgotten some things.
+###### Things done
 
-diff --git a/pkgs/development/python-modules/ewmh/default.nix b/pkgs/development/python-modules/ewmh/default.nix
-new file mode 100644
-index 000000000000..a24d049fc229
---- /dev/null
-+++ b/pkgs/development/python-modules/ewmh/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, xlib }:
-+
-+buildPythonPackage rec {
-+  pname = "ewmh";
-+  version = "0.1.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0g9l14my3v8zlgq1yd8wh5gpara0qcapsfmvg7lq2lapglzhjsy5";
-+  };
-+
-+  propagatedBuildInputs = [ xlib ];
-+
-+  # No tests included
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = https://github.com/parkouss/pyewmh;
-+    description = "An implementation of EWMH (Extended Window Manager Hints), based on Xlib";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ bandresen ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11edd50672f3..c5211a1a3143 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -233,6 +233,8 @@ in {
- 
-   email_validator = callPackage ../development/python-modules/email-validator { };
- 
-+  ewmh = callPackage ../development/python-modules/ewmh { };
-+
-   dbus-python = callPackage ../development/python-modules/dbus {
-     dbus = pkgs.dbus;
-   };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38533
+base-commit: e1dee4efcbffc72260025078bf8297a3b732509c
