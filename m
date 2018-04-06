@@ -1,144 +1,110 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libffado: refactor lib-prefixed package
-Date: Fri, 06 Apr 2018 01:31:49 +0000
-Message-ID: <38494.patch.d09772eb6d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] jack2: Refactor lib-prefixed to multi-output
+Date: Fri, 06 Apr 2018 01:31:50 +0000
+Message-ID: <38494.patch.1596d7f3f6b0@nixpkgs.nixlore.dev>
 In-Reply-To: <38494@nixpkgs.nixlore.dev>
 References: <38494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494/commits/d09772eb6d7ea61499004cccf5c62c911cb871ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494/commits/1596d7f3f6b040cb38dacc6f095fffc9ac76b3f0
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't say final farewell for it, due ffado-mixer, which give us
-nice build-loop, so postpone it until I (or someone other) write
-separate derivation for mixer-only (because is just python script,
-with dependencies in PyQT/PyDbus)
 ---
- pkgs/os-specific/linux/ffado/default.nix | 60 +++++++++++++-----------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 34 insertions(+), 28 deletions(-)
+ pkgs/misc/jackaudio/default.nix | 29 +++++++++++++++--------------
+ pkgs/top-level/all-packages.nix |  5 +++--
+ 2 files changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-index 4e3e373d244c..dc6be48cabf6 100644
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ b/pkgs/os-specific/linux/ffado/default.nix
-@@ -1,30 +1,42 @@
- { stdenv, fetchurl, scons, pkgconfig, which, makeWrapper, python
--, expat, libraw1394, libconfig, libavc1394, libiec61883, libxmlxx, glibmm
-+, expat, libraw1394, libconfig, libavc1394, libiec61883, libxmlxx
-+, alsaLib, dbus, dbus_cplusplus
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index 52b0abc48a7a..5502e77a02ca 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -1,11 +1,10 @@
+ { stdenv, fetchFromGitHub, pkgconfig, python2Packages, makeWrapper
+ , bash, libsamplerate, libsndfile, readline, eigen, celt
++, dbus, libffado, alsaLib, libopus
+ # Darwin Dependencies
+ , aften, AudioToolbox, CoreAudio, CoreFoundation
  
- # Optional dependencies
--, libjack2 ? null, dbus ? null, dbus_cplusplus ? null, alsaLib ? null
- , pyqt4 ? null, dbus-python ? null, xdg_utils ? null
+ # Optional Dependencies
+-, dbus ? null, libffado ? null, alsaLib ? null
+-, libopus ? null
+ , darwin
  
- # Other Flags
--, prefix ? ""
-+, libOnly ? false
- }:
- 
- let
- 
+ # Extra options
+@@ -17,12 +16,10 @@ let
+   inherit (python2Packages) python dbus-python;
    shouldUsePkg = pkg: if pkg != null && pkg.meta.available then pkg else null;
  
 -  libOnly = prefix == "lib";
 -
--  optLibjack2 = shouldUsePkg libjack2;
--  optDbus = shouldUsePkg dbus;
--  optDbus_cplusplus = shouldUsePkg dbus_cplusplus;
--  optAlsaLib = shouldUsePkg alsaLib;
-+# Mixer/tools dependencies
-+# FIXME: can we build mixer separately? Then we can farewell `libOnly` mode
-+# (otherwise we have perfect loop via qt -> pulseaudio -> jack -> ffado -> qt)
-+# FIXME: it should work with pyqt5 as well (so we can farewell `qt4` sometimes)
-   optPyqt4 = shouldUsePkg pyqt4;
-   optPythonDBus = shouldUsePkg dbus-python;
-   optXdg_utils = shouldUsePkg xdg_utils;
-+
-+  PYDIR="$out/lib/${python.libPrefix}/site-packages";
-+  SCONS_OPTIONS = ''
-+      PREFIX=$out \
-+      PYPKGDIR=${PYDIR} \
-+      DEBUG=False \
-+      ENABLE_ALL=True \
-+      SERIALIZE_USE_EXPAT=True \
-+      BUILD_TESTS=False \
-+      UDEVDIR=$out/lib/udev/rules.d \
-+      BINDIR=$bin/bin \
-+      INCLUDEDIR=$dev/include \
-+      BUILD_MIXER=${if libOnly then "False" else "True"} \
-+  '';
+   optDbus = if stdenv.isDarwin then null else shouldUsePkg dbus;
+-  optPythonDBus = if libOnly then null else shouldUsePkg dbus-python;
+-  optLibffado = if libOnly then null else shouldUsePkg libffado;
+-  optAlsaLib = if libOnly then null else shouldUsePkg alsaLib;
++  optPythonDBus = shouldUsePkg dbus-python;
++  optLibffado = shouldUsePkg libffado;
++  optAlsaLib =  shouldUsePkg alsaLib;
+   optLibopus = shouldUsePkg libopus;
  in
  stdenv.mkDerivation rec {
--  name = "${prefix}ffado-${version}";
-+  name = "ffado-${version}";
-   version = "2.4.0";
- 
-   src = fetchurl {
-@@ -32,13 +44,14 @@ stdenv.mkDerivation rec {
-     sha256 = "14rprlcd0gpvg9kljh0zzjzd2rc9hbqqpjidshxxjvvfh4r00f4f";
+@@ -36,6 +33,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0ynpyn0l77m94b50g7ysl795nvam3ra65wx5zb46nxspgbf6wnkh";
    };
  
-+  outputs = [ "out" "bin" "dev" ];
++  outputs = [ "out" "bin" "dev"];
 +
-   nativeBuildInputs = [ scons pkgconfig which makeWrapper python ];
+   nativeBuildInputs = [ pkgconfig python makeWrapper ];
+   buildInputs = [ libsamplerate libsndfile readline eigen celt
+     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
+@@ -59,7 +58,8 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     runHook preConfigure
  
-   buildInputs = [
--    expat libraw1394 libconfig libavc1394 libiec61883
-+    expat libraw1394 libconfig libavc1394 libiec61883 dbus dbus_cplusplus libxmlxx
-   ] ++ stdenv.lib.optionals (!libOnly) [
--    optLibjack2 optDbus optDbus_cplusplus optAlsaLib optPyqt4
--    optXdg_utils libxmlxx glibmm
-+    optXdg_utils
-   ];
+-    python waf configure --prefix=$out \
++    python waf configure --prefix=$bin \
++      --libdir=$out/lib \
+       ${optionalString (optDbus != null) "--dbus"} \
+       --classic \
+       ${optionalString (optLibffado != null) "--firewire"} \
+@@ -75,12 +75,13 @@ stdenv.mkDerivation rec {
  
-   postPatch = ''
-@@ -62,25 +75,18 @@ stdenv.mkDerivation rec {
- 
-   # TODO fix ffado-diag, it doesn't seem to use PYPKGDIR
-   buildPhase = ''
--    export PYDIR=$out/lib/${python.libPrefix}/site-packages
--
--    scons PYPKGDIR=$PYDIR DEBUG=False \
--      ENABLE_ALL=True \
--      SERIALIZE_USE_EXPAT=True \
-+    scons ${SCONS_OPTIONS}
-   '';
- 
--  installPhase = if libOnly then ''
--    scons PREFIX=$TMPDIR UDEVDIR=$TMPDIR \
--      LIBDIR=$out/lib INCLUDEDIR=$out/include install
+   installPhase = ''
+     python waf install
+-  '' + (if libOnly then ''
+-    rm -rf $out/{bin,share}
+-    rm -rf $out/lib/{jack,libjacknet*,libjackserver*}
 -  '' else ''
--    scons PREFIX=$out PYPKGDIR=$PYDIR UDEVDIR=$out/lib/udev/rules.d install
--  '' + stdenv.lib.optionalString (optPyqt4 != null && optPythonDBus != null) ''
-+  installPhase = ''
-+    scons ${SCONS_OPTIONS} install
-+  '' + stdenv.lib.optionalString (!libOnly && optPyqt4 != null && optPythonDBus != null) ''
-     wrapProgram $out/bin/ffado-mixer --prefix PYTHONPATH : \
--      $PYTHONPATH:$PYDIR:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
-+      $PYTHONPATH:${PYDIR}:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
+-    wrapProgram $out/bin/jack_control --set PYTHONPATH $PYTHONPATH
+-  '');
++    
++    # Move drivers from $out to $bin
++    mkdir -p $bin/lib/jack && mv $out/lib/jack $bin/lib/jack
++    wrapProgram $bin/bin/jackd --set JACK_DRIVER_DIR $bin/lib/jack
++    wrapProgram $bin/bin/jackdbus --set JACK_DRIVER_DIR $bin/lib/jack
++    wrapProgram $bin/bin/jack_control --set PYTHONPATH $PYTHONPATH
++  '';
  
-     wrapProgram $out/bin/ffado-diag --prefix PYTHONPATH : \
--      $PYTHONPATH:$PYDIR:$out/share/libffado/python:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
--  '';
-+      $PYTHONPATH:${PYDIR}:$out/share/libffado/python:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
-+   '';
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.ffado.org;
+   meta = {
+     description = "JACK audio connection kit, version 2 with jackdbus";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58ff40e508be..c28ad42c4fb4 100644
+index c28ad42c4fb4..4e0d590f648c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13127,7 +13127,7 @@ with pkgs;
-   ffadoFull = callPackage ../os-specific/linux/ffado {
-     inherit (python2Packages) python pyqt4 dbus-python;
-   };
--  libffado = ffadoFull.override { prefix = "lib"; };
-+  libffado = ffadoFull.override { libOnly = true; };
+@@ -20480,11 +20480,12 @@ with pkgs;
+   # using the new configuration style proposal which is unstable
+   jack1 = callPackage ../misc/jackaudio/jack1.nix { };
  
-   fbterm = callPackage ../os-specific/linux/fbterm { };
+-  jack2Full = callPackage ../misc/jackaudio {
++  jack2 = callPackage ../misc/jackaudio {
+     libopus = libopus.override { withCustomModes = true; };
+     inherit (darwin.apple_sdk.frameworks) AudioToolbox CoreAudio CoreFoundation;
+   };
+-  libjack2 = jack2Full.override { prefix = "lib"; };
++  libjack2 = jack2;
++  jack2Full = jack2;
+ 
+   keynav = callPackage ../tools/X11/keynav { };
  
