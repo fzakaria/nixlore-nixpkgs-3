@@ -1,38 +1,31 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh_hpn: 7.5p1 -> 7.6p1
-Date: Fri, 06 Apr 2018 22:34:46 +0000
-Message-ID: <38534.patch.734bae203676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 7.5p1 -> 7.6p1
+Date: Fri, 06 Apr 2018 22:46:02 +0000
+Message-ID: <38534.c379404044@nixpkgs.nixlore.dev>
 In-Reply-To: <38534@nixpkgs.nixlore.dev>
 References: <38534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38534/commits/734bae203676e2ec4d9a4f3cf0a51c026579bab0
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38534#issuecomment-379404044
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openssh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38534&attempt_id=2c6b2807-9cab-484f-8493-8cd1066180f3)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 1c135cd36f48..42fcc842ad55 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -21,12 +21,12 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "openssh-${version}";
--  version = if hpnSupport then "7.5p1" else "7.6p1";
-+  version = if hpnSupport then "7.6p1" else "7.6p1";
- 
-   src = if hpnSupport then
-       fetchurl {
--        url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-7_5_P1.tar.gz";
--        sha256 = "1hasdcfjl6xf5nbbbvqyyq5v7ad10nywrq89j7naxz9wln58nhnn";
-+        url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-7_6_P1.tar.gz";
-+        sha256 = "15b1zjk9f3jlxji1vpqfla40cnzy8hv2clk925cvpgz7lqgv4a1d";
-       }
-     else
-       fetchurl {
+Attempted: openssh_hpn
+
+Partial log (click to expand)
+```
+shrinking /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/libexec/ssh-keysign
+shrinking /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/libexec/ssh-pkcs11-helper
+shrinking /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/libexec/sftp-server
+gzipping man pages under /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/libexec  /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/bin
+patching script interpreter paths in /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1
+/nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1/bin/ssh-copy-id: interpreter directive changed from "/bin/sh" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1...
+/nix/store/ysyg6046217p9xd4c0inaf1x16gqf1gi-openssh-7.6p1
+```
