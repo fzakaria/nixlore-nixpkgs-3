@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.26 -> 0.26.1
-Date: Fri, 06 Apr 2018 16:41:02 +0000
-Message-ID: <38516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.26 -> 0.26.1
+Date: Fri, 06 Apr 2018 16:41:03 +0000
+Message-ID: <38516.patch.4f0d234d53a7@nixpkgs.nixlore.dev>
+In-Reply-To: <38516@nixpkgs.nixlore.dev>
+References: <38516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38516/commits/4f0d234d53a79a178744b0d2fdbb64c13f14ef90
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,29 @@ These checks were done:
 - ran ‘/nix/store/05v4k89ni4phwyxvqskr0hji49b5fmck-notmuch-0.26.1/bin/notmuch --version’ and found version 0.26.1
 - found 0.26.1 with grep in /nix/store/05v4k89ni4phwyxvqskr0hji49b5fmck-notmuch-0.26.1
 - directory tree listing: https://gist.github.com/adeae189f9ac416571a7c0e3beca712f
-
-
-
-cc @chaoflow @flokli @garbas @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38516
-base-commit: 15a2dca15c25279843374003c8ae553e3b4af385
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index a3de728ce415..20e8071b1211 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.26";
++  version = "0.26.1";
+   name = "notmuch-${version}";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://notmuchmail.org/releases/${name}.tar.gz";
+-    sha256 = "1pvn1n7giv8n3xlazi3wpscdqhd2yak0fgv68aj23myr5bnr9s6k";
++    sha256 = "0dx8nhdmkaqabxcgxfa757m99fi395y76h9ynx8539yh9m7y9xyk";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
