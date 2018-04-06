@@ -1,31 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <philhorst@science.ru.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom : 1.25.0 -> 1.25.1
-Date: Fri, 06 Apr 2018 10:20:17 +0000
-Message-ID: <38505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom : 1.25.0 -> 1.25.1
+Date: Fri, 06 Apr 2018 10:20:18 +0000
+Message-ID: <38505.patch.e7a352f96f16@nixpkgs.nixlore.dev>
+In-Reply-To: <38505@nixpkgs.nixlore.dev>
+References: <38505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38505/commits/e7a352f96f1621be3432385871f00348cf9e1657
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/atom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38505
-base-commit: 315f06df28263cd8266a4c4eea8655f468b3d4c1
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 8c7ff7b5eae6..9fbf4431f602 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+-  version = "1.25.0";
++  version = "1.25.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "04iiw0qzl9025l4lasz42w5nfnvsmc7vwcf4a9c2hvl9xsyckajh";
++    sha256 = "0h0kr4w26c6i89rb9y4aw4l8f63al42i2cy3ddk16m1irzij9fk4";
+     name = "${name}.deb";
+   };
+ 
