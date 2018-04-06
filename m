@@ -1,71 +1,104 @@
 From: "Samuel Leathers" <samuel.leathers@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grafana-reporter: init at 2.0.1
-Date: Fri, 06 Apr 2018 15:26:54 +0000
-Message-ID: <38514.patch.5573795901f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/grafana_reporter: initial service
+Date: Fri, 06 Apr 2018 15:26:55 +0000
+Message-ID: <38514.patch.5b30cd77db41@nixpkgs.nixlore.dev>
 In-Reply-To: <38514@nixpkgs.nixlore.dev>
 References: <38514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38514/commits/5573795901f2d0fb29c6f1f9e7dc765f2d4158ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38514/commits/5b30cd77db41a5ef96cca35ff2f4fa10a1577d20
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/grafana-reporter/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana-reporter/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/monitoring/grafana-reporter.nix  | 66 +++++++++++++++++++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/grafana-reporter.nix
 
-diff --git a/pkgs/servers/monitoring/grafana-reporter/default.nix b/pkgs/servers/monitoring/grafana-reporter/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fb6b4262568e..5090533e1c7c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -427,6 +427,7 @@
+   ./services/monitoring/dd-agent/dd-agent.nix
+   ./services/monitoring/fusion-inventory.nix
+   ./services/monitoring/grafana.nix
++  ./services/monitoring/grafana-reporter.nix
+   ./services/monitoring/graphite.nix
+   ./services/monitoring/hdaps.nix
+   ./services/monitoring/heapster.nix
+diff --git a/nixos/modules/services/monitoring/grafana-reporter.nix b/nixos/modules/services/monitoring/grafana-reporter.nix
 new file mode 100644
-index 000000000000..03ed37b8b3f5
+index 000000000000..149026d20188
 --- /dev/null
-+++ b/pkgs/servers/monitoring/grafana-reporter/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub, tetex, makeWrapper }:
++++ b/nixos/modules/services/monitoring/grafana-reporter.nix
+@@ -0,0 +1,66 @@
++{ options, config, lib, pkgs, ... }:
 +
-+with stdenv.lib;
++with lib;
 +
-+buildGoPackage rec {
-+  name = "reporter-${version}";
-+  version = "2.0.1";
-+  rev = "v${version}";
++let
++  cfg = config.services.grafana_reporter;
 +
-+  goPackagePath = "github.com/IzakMarais/reporter";
++in {
++  options.services.grafana_reporter = {
++    enable = mkEnableOption "grafana_reporter";
 +
-+  nativeBuildInputs = [ makeWrapper ];
++    grafana = {
++      protocol = mkOption {
++        description = "Grafana protocol.";
++        default = "http";
++        type = types.enum ["http" "https"];
++      };
++      addr = mkOption {
++        description = "Grafana address.";
++        default = "127.0.0.1";
++        type = types.str;
++      };
++      port = mkOption {
++        description = "Grafana port.";
++        default = 3000;
++        type = types.int;
++      };
 +
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "IzakMarais";
-+    repo = "reporter";
-+    sha256 = "0yi7nx8ig5xgkwizddl0gdicnmcdp4qgg1fdxyq04l2y3qs176sg";
++    };
++    addr = mkOption {
++      description = "Listening address.";
++      default = "127.0.0.1";
++      type = types.str;
++    };
++
++    port = mkOption {
++      description = "Listening port.";
++      default = 8686;
++      type = types.int;
++    };
++
++    templateDir = mkOption {
++      description = "Optional template directory to use custom tex templates";
++      default = "${pkgs.grafana_reporter}";
++      type = types.str;
++    };
 +  };
 +
-+  postInstall = ''
-+    wrapProgram $bin/bin/grafana-reporter \
-+      --prefix PATH : ${makeBinPath [ tetex ]}
-+  '';
-+
-+  meta = {
-+    description = "PDF report generator from a Grafana dashboard";
-+    homepage = https://github.com/IzakMarais/reporter;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ disassembler ];
++  config = mkIf cfg.enable {
++    systemd.services.grafana_reporter = {
++      description = "Grafana Reporter Service Daemon";
++      wantedBy = ["multi-user.target"];
++      after = ["network.target"];
++      serviceConfig = let
++        args = lib.concatSepString " " [
++          "-proto ${cfg.grafana.protocol}://"
++          "-ip ${cfg.grafana.addr}:${toString cfg.grafana.port}"
++          "-port :${toString cfg.port}"
++          "-templates ${cfg.templateDir}"
++        ];
++      in {
++        ExecStart = "${pkgs.grafana_reporter.bin}/bin/grafana-reporter ${args}";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a43ccf0f929..a866e967a985 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13240,6 +13240,8 @@ with pkgs;
- 
-   grafana = callPackage ../servers/monitoring/grafana { };
- 
-+  grafana_reporter = callPackage ../servers/monitoring/grafana-reporter { };
-+
-   h2o = callPackage ../servers/http/h2o { };
- 
-   haka = callPackage ../tools/security/haka { };
