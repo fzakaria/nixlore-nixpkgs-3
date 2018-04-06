@@ -1,31 +1,51 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark-gtk: 2.4.5 -> 2.4.6
-Date: Fri, 06 Apr 2018 17:20:55 +0000
-Message-ID: <38498.c379319758@nixpkgs.nixlore.dev>
-In-Reply-To: <38498@nixpkgs.nixlore.dev>
-References: <38498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: make extensible
+Date: Fri, 06 Apr 2018 17:22:05 +0000
+Message-ID: <38522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38498#issuecomment-379319758
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38498&attempt_id=362b7bec-6298-4b5c-b6a8-959b93b5aa28)
+This allows the lib fixed point to be extended with
 
-Attempted: wireshark-qt, wireshark-cli
+```nix
+myLib = lib.extend (self: super: {
+  foo = "foo";
+})
+```
 
-Partial log (click to expand)
+With this it's possible to have the new modified lib attrset available to all
+modules when using evalModules
+
+```nix
+myLib.evalModules {
+  modules = [ ({ lib, ... }: {
+    options.bar = lib.mkOption {
+      default = lib.foo;
+    };
+  }) ];
+}
 ```
-shrinking /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin/tshark
-shrinking /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin/wireshark
-gzipping man pages under /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/lib  /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin
-patching script interpreter paths in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6
-checking for references to /build in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6...
-postPatchMkspecs
-/nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6
-/nix/store/s9k24r6hljr5ip7s4l8sr5pfvb8ik913-wireshark-cli-2.4.6
+=>
+```nix
+{ config = { bar = "foo"; ... }; options = ...; }
 ```
+
+###### Motivation for this change
+This will be useful for projects like @rycee [home-manager](https://github.com/rycee/home-manager) that use the module system themselves without the ability to modify `nixpkgs/lib` directly. Currently home-manager needs to [use](https://github.com/rycee/home-manager/blob/7c9278bd92a067832c421e79f25401a9791aaddd/modules/modules.nix#L93) the [prone to infinite recursion](https://github.com/rycee/home-manager/pull/160) lib module that just adds a `lib` option. Stuff like `with config.lib;` at the top of the file will give you infinite recursion in general though.
+
+Another instance is @LnL7's [nix-darwin](https://github.com/LnL7/nix-darwin) which currently [imports its lib directly](https://github.com/LnL7/nix-darwin/blob/master/modules/launchd/default.nix#L3) in every file that needs it (which is what home-manager used previously).
+
+@LnL7 @rycee @Profpatsch @edolstra @shlevy 
+
+###### Things done
+
+Other than running a few very basic commands like the one above I haven't tested this very well. But I'm 99% sure this can't break anything and is fully backwards compatible. Will test it more in a bit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38522
+base-commit: 95ece9efe5104522ed024e3858d46f17bc6aaf16
