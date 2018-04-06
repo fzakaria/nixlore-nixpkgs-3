@@ -1,27 +1,36 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwndbg: init at 2018-04-06
-Date: Fri, 06 Apr 2018 10:26:49 +0000
-Message-ID: <38502.rc179718125@nixpkgs.nixlore.dev>
-In-Reply-To: <38502.rc179715423@nixpkgs.nixlore.dev>
-References: <38502@nixpkgs.nixlore.dev> <38502.rc179715423@nixpkgs.nixlore.dev>
+Subject: Re: XFCE: "lock screen before sleep" not working
+Date: Fri, 06 Apr 2018 10:28:11 +0000
+Message-ID: <38492.c379214082@nixpkgs.nixlore.dev>
+In-Reply-To: <38492@nixpkgs.nixlore.dev>
+References: <38492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38502#discussion_r179718125
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38492#issuecomment-379214082
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pwndbg/default.nix b/pkgs/development/tools/misc/pwndbg/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    mkdir -p $out/share/pwndbg
-> +    cp -r *.py pwndbg $out/share/pwndbg
-> +    makeWrapper ${gdb}/bin/gdb $out/bin/pwndbg \
-> +      --add-flags "-q -x $out/share/pwndbg/gdbinit.py"
-> +  '';
-> +
-> +  preFixup = ''
-> +    sed -i "/import sys/a import sys; sys.path.insert(0, '$PYTHONPATH'.split(':'))" \
+The setting uses `xflock4`.
 
-For me, it doesn't work with the insert. Maybe you have the packages already installed in your global python env? I'll push the fix.
+```
+[davidak@X230:~]$ xflock4 
+Property "/general/LockCommand" does not exist on channel "xfce4-session".
+```
+
+The problem is described here: https://unix.stackexchange.com/questions/101806/why-doesnt-my-screen-lock-in-xfce
+
+You get to this page: https://wiki.archlinux.org/index.php/Xfce#Lock_the_screen
+
+>xflock4 is the reference Bash script which is used to lock an Xfce session . It tries consecutively four screen lockers or exits with return code 1 if it fails to find any. Therefore, for xflock4 to succeed, either xscreensaver, gnome-screensaver, slock or xlockmore needs to be installed.
+
+>In particular the light-locker session locker integrates well with xfce4-power-manager:
+
+```
+[davidak@X230:~]$ light-locker-command -l
+The program ‘light-locker-command’ is currently not installed. You can install it by typing:
+  nix-env -iA nixos.lightlocker
+```
+
+I think the best method to solve this is to install this package when enabling xfce.
