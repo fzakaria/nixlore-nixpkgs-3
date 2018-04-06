@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: 1.7.2 -> 1.8.0
-Date: Fri, 06 Apr 2018 17:48:04 +0000
-Message-ID: <38517.c379327250@nixpkgs.nixlore.dev>
-In-Reply-To: <38517@nixpkgs.nixlore.dev>
-References: <38517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Fri, 06 Apr 2018 17:53:07 +0000
+Message-ID: <38483.c379328505@nixpkgs.nixlore.dev>
+In-Reply-To: <38483@nixpkgs.nixlore.dev>
+References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38517#issuecomment-379327250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379328505
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38517&attempt_id=718b4b2d-6457-4946-98ac-f9adf49dbcf4)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=5893b008-8679-4b27-a5b3-b19e535a6fb7)
 
-Attempted: openttd
+Attempted: beancount, home-assistant, mitmproxy, mkdocs, octoprint, pubs, python
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: bonfire, buku
 
 Partial log (click to expand)
 ```
-[INSTALL] Installing OpenTTD
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0
-shrinking /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0/bin/.openttd-wrapped
-gzipping man pages under /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0/bin
-patching script interpreter paths in /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0
-checking for references to /build in /nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0...
-/nix/store/m11nsq51szvkzqnlsb3k7skqzh2781jp-openttd-1.8.0
+tests.test_script.TestScript.test_parse_templates
+Test the --parse-templates option. ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.268s
+
+OK
+building of '/nix/store/xl7sf65zyyrwmn55jsamxkvi6f35mmfk-python2.7-pyserial-3.4.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/izq3r5awacij6pi39rwkdp79wla2c6h8-OctoPrint-1.3.6.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/izq3r5awacij6pi39rwkdp79wla2c6h8-OctoPrint-1.3.6.drv' failed
 ```
