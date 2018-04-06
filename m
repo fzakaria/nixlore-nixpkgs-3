@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Thu, 05 Apr 2018 23:50:47 +0000
-Message-ID: <33903.rc179630620@nixpkgs.nixlore.dev>
-In-Reply-To: <33903@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev>
+Date: Fri, 06 Apr 2018 02:40:53 +0000
+Message-ID: <33903.rc179648562@nixpkgs.nixlore.dev>
+In-Reply-To: <33903.rc179630620@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev> <33903.rc179630620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r179630620
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r179648562
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "3.3.1";
 > +  pname = "pytest";
 
-That one should be replaced by a proper lua example.
+thanks for looking at it. I pushed a fix. Note that I will improve the commit message once all reviews are adressed (rebase + autosquash sometimes trigger conflicts so I end up prefering to soft reset and copy/rewrite commit messages).
