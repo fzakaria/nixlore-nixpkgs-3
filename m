@@ -1,15 +1,15 @@
-From: "a9tm" <a9tm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can NixOS be easier to install into baremetal?
-Date: Fri, 06 Apr 2018 07:56:58 +0000
-Message-ID: <38499.c379177889@nixpkgs.nixlore.dev>
-In-Reply-To: <38499@nixpkgs.nixlore.dev>
-References: <38499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal: init at 2.0.5
+Date: Fri, 06 Apr 2018 07:57:21 +0000
+Message-ID: <38443.merged.1523001441@nixpkgs.nixlore.dev>
+In-Reply-To: <38443@nixpkgs.nixlore.dev>
+References: <38443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38499#issuecomment-379177889
-X-GitHub-Login: a9tm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's too manual and no installer. Am I asking too much?
+Merged into master as ff5baea979b81cd3324580a6e182a8019337fe7e.
