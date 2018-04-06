@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] innoextract: support extraction of multi-file archives
-Date: Fri, 06 Apr 2018 10:23:28 +0000
-Message-ID: <33999.c379213090@nixpkgs.nixlore.dev>
+Date: Fri, 06 Apr 2018 10:23:57 +0000
+Message-ID: <33999.c379213187@nixpkgs.nixlore.dev>
 In-Reply-To: <33999@nixpkgs.nixlore.dev>
 References: <33999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33999#issuecomment-379213090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33999#issuecomment-379213187
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33999&attempt_id=88ff8eec-8307-42c9-848f-3d769c6ce492)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33999&attempt_id=dc92ce1d-26e9-450f-beb8-4a0fc5eb1f7a)
 
 Attempted: innoextract
 
 Partial log (click to expand)
 ```
-[100%] Linking C executable PropertyIntrospectionTest2_optimised
-[100%] Built target PropertyIntrospectionTest2
-[100%] Built target PropertyIntrospectionTest2_optimised
-make: *** [Makefile:163: all] Error 2
-builder for '/nix/store/0f2nm4xy8asn6j6wxmxffp48w2m14h8v-libobjc2-1.8.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/3g1p81b5hmk602znqjw0h88vxjybybas-gnustep-make-2.6.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/rawhpp6pjn6lqkm2hjgn25xq08h7dykm-gnustep-base-1.25.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/0h137km1is67vpkz6k6373m9j3gsj2sc-unar-1.10.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/51wnly60nkzwhb5haq5p6lamly15dn79-innoextract-1.6.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/51wnly60nkzwhb5haq5p6lamly15dn79-innoextract-1.6.drv' failed
+-- Installing: /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6/share/man/man1/innoextract.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6
+shrinking /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6/bin/innoextract
+gzipping man pages under /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6/share/man/
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6/bin
+patching script interpreter paths in /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6
+checking for references to /tmp/nix-build-innoextract-1.6.drv-0 in /nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6...
+/nix/store/hkvj3ncbc7x3akfavhmj107ny303hwjk-innoextract-1.6
 ```
