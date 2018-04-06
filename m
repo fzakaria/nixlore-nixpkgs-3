@@ -1,93 +1,99 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duplicati: init at 2.0.3.3
-Date: Fri, 06 Apr 2018 22:08:21 +0000
-Message-ID: <38533.patch.20f18c7d16f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] duplicati: create service
+Date: Fri, 06 Apr 2018 22:08:22 +0000
+Message-ID: <38533.patch.b3aa9ecdf896@nixpkgs.nixlore.dev>
 In-Reply-To: <38533@nixpkgs.nixlore.dev>
 References: <38533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533/commits/20f18c7d16f31addc5e874d1ca809d14421f412d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533/commits/b3aa9ecdf8963e38d2e0a7ea0cb90b44da7de9a8
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix         |  5 ++++
- pkgs/tools/backup/duplicati/default.nix | 37 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/backup/duplicati/default.nix
+ nixos/modules/misc/ids.nix                  |  2 ++
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/backup/duplicati.nix | 40 +++++++++++++++++++++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/services/backup/duplicati.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f881f07e5b26..e548c7e50013 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2639,6 +2639,11 @@
-     github = "nthorne";
-     name = "Niklas Thörne";
-   };
-+  nyanloutre = {
-+    email = "paul@nyanlout.re";
-+    github = "nyanloutre";
-+    name = "Paul Trehiou";
-+  };
-   nyarly = {
-     email = "nyarly@gmail.com";
-     github = "nyarly";
-diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index c5dee2ca97af..3594f57595c7 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -305,6 +305,7 @@
+       hass = 286;
+       monero = 287;
+       ceph = 288;
++      duplicati = 289;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -578,6 +579,7 @@
+       hass = 286;
+       monero = 287;
+       ceph = 288;
++      duplicati = 289;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3a8b1014553c..44a15239bb07 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -159,6 +159,7 @@
+   ./services/audio/ympd.nix
+   ./services/backup/bacula.nix
+   ./services/backup/borgbackup.nix
++  ./services/backup/duplicati.nix
+   ./services/backup/crashplan.nix
+   ./services/backup/crashplan-small-business.nix
+   ./services/backup/mysql-backup.nix
+diff --git a/nixos/modules/services/backup/duplicati.nix b/nixos/modules/services/backup/duplicati.nix
 new file mode 100644
-index 000000000000..d36ef7ea64fb
+index 000000000000..9772ca4d20a7
 --- /dev/null
-+++ b/pkgs/tools/backup/duplicati/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchzip, mono, sqlite, makeWrapper }:
++++ b/nixos/modules/services/backup/duplicati.nix
+@@ -0,0 +1,40 @@
++{ config, pkgs, lib, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "duplicati-${version}";
-+  version = "2.0.3.3";
-+  channel = "beta";
-+  build_date = "2018-04-02";
++with lib;
 +
-+  src = fetchzip {
-+    url = "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
-+    sha256 = "0hwdpsgrvm3gq648mg9g0z0rk49g71dd8r5i1a8w83pwdqv0hn9c";
-+    stripRoot = false;
++let
++  cfg = config.services.duplicati;
++in
++{
++  options = {
++    services.duplicati = {
++      enable = mkEnableOption "Duplicati";
++    };
 +  };
 +
-+  buildInputs = [ makeWrapper ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.duplicati ];
 +
-+  installPhase = ''
-+    mkdir -p $out/{bin,share/${name}}
-+    cp -r * $out/share/${name}
-+    makeWrapper "${mono}/bin/mono" $out/bin/duplicati-cli \
-+      --add-flags "$out/share/${name}/Duplicati.CommandLine.exe" \
-+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [
-+          sqlite ]}
-+    makeWrapper "${mono}/bin/mono" $out/bin/duplicati-server \
-+      --add-flags "$out/share/${name}/Duplicati.Server.exe" \
-+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [
-+          sqlite ]}
-+  '';
++    systemd.services.duplicati = {
++      description = "Duplicati backup";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        User = "duplicati";
++        Group = "duplicati";
++        ExecStart = "${pkgs.duplicati}/bin/duplicati-server --webservice-interface=any --webservice-port=8200 --server-datafolder=/var/lib/duplicati";
++        Restart = "on-failure";
++      };
++    };
 +
-+  meta = with stdenv.lib; {
-+    description = "A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers";
-+    homepage = https://www.duplicati.com/;
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ nyanloutre ];
-+    platforms = platforms.all;
++    users.extraUsers.duplicati = {
++      uid = config.ids.uids.duplicati;
++      home = "/var/lib/duplicati";
++      createHome = true;
++      group = "duplicati";
++    };
++    users.extraGroups.duplicati.gid = config.ids.gids.duplicati;
++
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73800bf0f62a..fcf4c28274a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2035,6 +2035,8 @@ with pkgs;
- 
-   duo-unix = callPackage ../tools/security/duo-unix { };
- 
-+  duplicati = callPackage ../tools/backup/duplicati { };
 +
-   duplicity = callPackage ../tools/backup/duplicity {
-     gnupg = gnupg1;
-   };
