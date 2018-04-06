@@ -1,40 +1,31 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.39 -> 1.40
-Date: Fri, 06 Apr 2018 17:20:27 +0000
-Message-ID: <38521.patch.9f3cfef6198a@nixpkgs.nixlore.dev>
-In-Reply-To: <38521@nixpkgs.nixlore.dev>
-References: <38521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark-gtk: 2.4.5 -> 2.4.6
+Date: Fri, 06 Apr 2018 17:20:55 +0000
+Message-ID: <38498.c379319758@nixpkgs.nixlore.dev>
+In-Reply-To: <38498@nixpkgs.nixlore.dev>
+References: <38498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38521/commits/9f3cfef6198abc3d6eb096807cca755d226557e2
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38498#issuecomment-379319758
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38498&attempt_id=362b7bec-6298-4b5c-b6a8-959b93b5aa28)
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 71df7a0fb1e7..aa2a971b15f6 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "rclone-${version}";
--  version = "1.39";
-+  version = "1.40";
- 
-   goPackagePath = "github.com/ncw/rclone";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "ncw";
-     repo = "rclone";
-     rev = "v${version}";
--    sha256 = "1x9qxhqkbyd7kd52ai9p996ppslh73xarn5w4ljaa97wwm5vwwsg";
-+    sha256 = "01q9g5g4va1s91xzvxpq8lj9jcrbl66cik383cpxwmcv04qcqgw9";
-   };
- 
-   outputs = [ "bin" "out" "man" ];
+Attempted: wireshark-qt, wireshark-cli
+
+Partial log (click to expand)
+```
+shrinking /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin/tshark
+shrinking /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin/wireshark
+gzipping man pages under /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/lib  /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6/bin
+patching script interpreter paths in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6
+checking for references to /build in /nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6...
+postPatchMkspecs
+/nix/store/wj2ncbc08sb1g8m2dy4jc83ini7k2b79-wireshark-qt-2.4.6
+/nix/store/s9k24r6hljr5ip7s4l8sr5pfvb8ik913-wireshark-cli-2.4.6
+```
