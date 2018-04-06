@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxc: 2.1.1 -> 3.0.0
-Date: Fri, 06 Apr 2018 18:45:48 +0000
-Message-ID: <38524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxc: 2.1.1 -> 3.0.0
+Date: Fri, 06 Apr 2018 18:45:49 +0000
+Message-ID: <38524.patch.33fdfac2fa11@nixpkgs.nixlore.dev>
+In-Reply-To: <38524@nixpkgs.nixlore.dev>
+References: <38524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38524/commits/33fdfac2fa117a3cd107b32ed8973c570e746b47
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -91,11 +93,25 @@ These checks were done:
 - ran ‘/nix/store/mvaxvwlslyaiksjrwcm2rmmnnf8z02w3-lxc-3.0.0/bin/init.lxc --version’ and found version 3.0.0
 - found 3.0.0 with grep in /nix/store/mvaxvwlslyaiksjrwcm2rmmnnf8z02w3-lxc-3.0.0
 - directory tree listing: https://gist.github.com/a0534e4d403fd56527c3c04558911af3
-
-
-
-cc @wkennington @globin @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38524
-base-commit: 92a36cf63b4c7720ac3b4135eab56f49e144a2ee
+ pkgs/os-specific/linux/lxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+index 2e2ef610de6a..62c9e60bbdd1 100644
+--- a/pkgs/os-specific/linux/lxc/default.nix
++++ b/pkgs/os-specific/linux/lxc/default.nix
+@@ -12,11 +12,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "lxc-${version}";
+-  version = "2.1.1";
++  version = "3.0.0";
+ 
+   src = fetchurl {
+     url = "https://linuxcontainers.org/downloads/lxc/lxc-${version}.tar.gz";
+-    sha256 = "1xpghrinxhm2072fwmn42pxhjwh7qx6cbsipw4s6g38a8mkklrk8";
++    sha256 = "12ldpkd17cy6fg7z1icr91cfs86jkkrsj61b6wdj0l7h4x624c32";
+   };
+ 
+   nativeBuildInputs = [
