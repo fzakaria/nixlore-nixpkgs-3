@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hamlib: 1.2.15.3 -> 3.2
-Date: Fri, 06 Apr 2018 21:12:26 +0000
-Message-ID: <38529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hamlib: 1.2.15.3 -> 3.2
+Date: Fri, 06 Apr 2018 21:12:27 +0000
+Message-ID: <38529.patch.fdbd53e97c98@nixpkgs.nixlore.dev>
+In-Reply-To: <38529@nixpkgs.nixlore.dev>
+References: <38529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38529/commits/fdbd53e97c9821420a14cd814d92f5f0ca1947b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,11 +37,26 @@ These checks were done:
 - ran ‘/nix/store/aa53dqx342j0ix0dxhkcmp5sqcjvggnp-hamlib-3.2/bin/rotctld --help’ got 0 exit code
 - found 3.2 with grep in /nix/store/aa53dqx342j0ix0dxhkcmp5sqcjvggnp-hamlib-3.2
 - directory tree listing: https://gist.github.com/af20bb24f2d2a1b901f88663a7966181
-
-
-
-cc @relrod for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38529
-base-commit: e1da086e75b9c4d6676e61b60f730e82d6f3416b
+ pkgs/development/libraries/hamlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
+index 3ea70fd49908..9825d6ed64a9 100644
+--- a/pkgs/development/libraries/hamlib/default.nix
++++ b/pkgs/development/libraries/hamlib/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hamlib";
+-  version = "1.2.15.3";
++  version = "3.2";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+-    sha256 = "0ppp6fc2h9d8p30j2s9wlqd620kmnny4wd8fc3jxd6gxwi4lbjm2";
++    sha256 = "07ddsykbliiv0p717z1h5vzmvsx6lm75j32rhvmwqxp8m3kbap5m";
+   };
+ 
+   buildInputs = [ perl perlPackages.ExtUtilsMakeMaker python2 swig gd libxml2
