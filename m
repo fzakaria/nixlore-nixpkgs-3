@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.19.2 -> 1.20.0
-Date: Fri, 06 Apr 2018 17:18:27 +0000
-Message-ID: <38520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.19.2 -> 1.20.0
+Date: Fri, 06 Apr 2018 17:18:28 +0000
+Message-ID: <38520.patch.4292c633b438@nixpkgs.nixlore.dev>
+In-Reply-To: <38520@nixpkgs.nixlore.dev>
+References: <38520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38520/commits/4292c633b438c10ad45030fa656b40cf3dfd6e44
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.20.0 with grep in /nix/store/r6j9x782s7pl6a5055icynmzk1991imw-libuv-1.20.0
 - directory tree listing: https://gist.github.com/cff77ff2c13f732c2027bb680a833c5e
-
-
-
-cc @cstrahan for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38520
-base-commit: 8c2b80290a41044fad48870aa58036c0b055547f
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index e8877c7f54b6..e6b29a6c36be 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -2,14 +2,14 @@
+ , ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.19.2";
++  version = "1.20.0";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "118r8wigm65107fm7kzfz7gc4awy8xxg0knvwnshx1j40ks08x9z";
++    sha256 = "0bjxny5bjl0qy978i9n2b96vd72h9dd7ghylvhfsi1aqfwc0s1qz";
+   };
+ 
+   postPatch = let
