@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fix wrapper to make proper symlink to icon
-Date: Fri, 06 Apr 2018 17:03:25 +0000
-Message-ID: <38515.c379315210@nixpkgs.nixlore.dev>
-In-Reply-To: <38515@nixpkgs.nixlore.dev>
-References: <38515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs module: Clean up platform options
+Date: Fri, 06 Apr 2018 17:08:03 +0000
+Message-ID: <38485.c379316383@nixpkgs.nixlore.dev>
+In-Reply-To: <38485@nixpkgs.nixlore.dev>
+References: <38485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38515#issuecomment-379315210
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38485#issuecomment-379316383
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... `firefox` uses the `lib/firefox` prefix, but `firefox-bin` appends the version. Great.
+Also, concretely, there is more in https://github.com/NixOS/nixpkgs/blob/master/lib/systems/default.nix#L20-L46 here than `system` and `platform`. We need to allow specifying that stuff in `NixOS` *somehow*.
