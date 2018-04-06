@@ -1,17 +1,31 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling for mingw doesn't find gcc DLLs
-Date: Fri, 06 Apr 2018 07:22:31 +0000
-Message-ID: <38451.c379170328@nixpkgs.nixlore.dev>
-In-Reply-To: <38451@nixpkgs.nixlore.dev>
-References: <38451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwndbg: init at 2018-04-06
+Date: Fri, 06 Apr 2018 07:27:12 +0000
+Message-ID: <38502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38451#issuecomment-379170328
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38502
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libssp-0.dll`, is the stack-protecting logic. I'd suggest to just set `hardeningDisable = [ "stackprotector" ];`. See also: [nix-hs-hello-windows/config.nix#L9-L22](https://github.com/input-output-hk/nix-hs-hello-windows/blob/8006efc59713898d37e68a4b6ff750a1d96c6eaf/config.nix#L9-L22).
+###### Motivation for this change
 
-In general, I think for cross compilation we really want fully static, and stay out of the dynamic mess. For windows, in general you likely want to fetch the referenced `dll`s and ship them alongside the binary (copy).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38502
+base-commit: e76825a9cf8aa237208c8d47150ea9bf62b64935
