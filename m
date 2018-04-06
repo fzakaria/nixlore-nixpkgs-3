@@ -1,22 +1,35 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs module: Clean up platform options
-Date: Fri, 06 Apr 2018 16:49:05 +0000
-Message-ID: <38485.c379311357@nixpkgs.nixlore.dev>
-In-Reply-To: <38485@nixpkgs.nixlore.dev>
-References: <38485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FileTouch: init at 0.11
+Date: Fri, 06 Apr 2018 16:57:00 +0000
+Message-ID: <38519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38485#issuecomment-379311357
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38519
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This isn't just for cross compilation. If you want to do one of 1) Specify alternative libc 2)Specify exact ARM version
+###### Motivation for this change
 
-Renaming stuff is not at all necessary for doing that. Setting ARM version is already possible by doing `nixpkgs.system = "armv6l-linux";` or `nixpkgs.system = "armv7l-linux";`. And fine-tuning the platform options was already possible a long ago like this: 
-https://github.com/NixOS/nixpkgs/blob/16.03/nixos/modules/installer/cd-dvd/system-tarball-fuloong2f.nix#L159
+Add File::Touch module from CPAN.
 
-> what I hope is a deprecation of system.
+###### Things done
 
-I consider this a bad idea.
+Also corrected alphabetization for the FileTemp and FileType packages.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38519
+base-commit: 15a2dca15c25279843374003c8ae553e3b4af385
