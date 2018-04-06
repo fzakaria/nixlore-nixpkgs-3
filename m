@@ -1,31 +1,31 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: fix wrapper to make proper symlink to icon
-Date: Fri, 06 Apr 2018 16:07:01 +0000
-Message-ID: <38515.patch.9fca9244687a@nixpkgs.nixlore.dev>
-In-Reply-To: <38515@nixpkgs.nixlore.dev>
-References: <38515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: provide free derivation by default
+Date: Fri, 06 Apr 2018 16:20:36 +0000
+Message-ID: <38513.c379304014@nixpkgs.nixlore.dev>
+In-Reply-To: <38513@nixpkgs.nixlore.dev>
+References: <38513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38515/commits/9fca9244687a0f203d9836d7b8a624671b4a2d99
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513#issuecomment-379304014
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38513&attempt_id=09462290-29c4-4066-a302-93cf7ec12db5)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 078fa0885b78..8f07415db5f2 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -132,7 +132,7 @@ let
-         else
-             for res in 16 32 48 64 128; do
-             mkdir -p "$out/share/icons/hicolor/''${res}x''${res}/apps"
--            ln -s "${browser}/lib/${browserName}/browser/chrome/icons/default/default''${res}.png" \
-+            ln -s "${browser}/lib/"*"/browser/chrome/icons/default/default''${res}.png" \
-                 "$out/share/icons/hicolor/''${res}x''${res}/apps/${browserName}.png"
-             done
-         fi
+Attempted: clementine
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1
+shrinking /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1/bin/clementine
+shrinking /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1/bin/clementine-tagreader
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1/bin
+patching script interpreter paths in /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1
+checking for references to /build in /nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1...
+/nix/store/r7m7rnsp0dmpx24p5yjz6cbwq5kpf6z5-clementine-free-1.3.1
+```
