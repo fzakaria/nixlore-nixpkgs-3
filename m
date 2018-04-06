@@ -1,33 +1,41 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openorienteering-mapper: 0.8.1 -> 0.8.1.2 and fix templates
-Date: Fri, 06 Apr 2018 19:22:03 +0000
-Message-ID: <38526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openorienteering-mapper: 0.8.1 -> 0.8.1.2
+Date: Fri, 06 Apr 2018 19:22:04 +0000
+Message-ID: <38526.patch.4c7db1c77a50@nixpkgs.nixlore.dev>
+In-Reply-To: <38526@nixpkgs.nixlore.dev>
+References: <38526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38526/commits/4c7db1c77a50f074cd758a12fb54afe5d62e08c6
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump and fix an issue with reading template files.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes crashes on darwin
 ---
+ pkgs/applications/gis/openorienteering-mapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38526
-base-commit: e1da086e75b9c4d6676e61b60f730e82d6f3416b
+diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
+index 6eb7fba646cb..7401d98168d1 100644
+--- a/pkgs/applications/gis/openorienteering-mapper/default.nix
++++ b/pkgs/applications/gis/openorienteering-mapper/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "OpenOrienteering-Mapper-${version}";
+-  version = "0.8.1";
++  version = "0.8.1.2";
+ 
+   buildInputs = [ gdal qtbase qttools qtlocation qtsensors clipper zlib proj doxygen cups];
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     owner = "OpenOrienteering";
+     repo = "mapper";
+     rev = "v${version}";
+-    sha256 = "10viw8bddl76mc2gh84jsl7h237yzvh4nim61pbd63vg1hlqisi6";
++    sha256 = "0f7zxzl2n46qy86k6n3f6a7l1nhba58i28l8ngp3drf74qffaa33";
+   };
+ 
+   cmakeFlags =
