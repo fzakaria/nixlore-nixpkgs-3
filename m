@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysbench: 1.0.13 -> 1.0.14
-Date: Fri, 06 Apr 2018 03:54:11 +0000
-Message-ID: <38500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysbench: 1.0.13 -> 1.0.14
+Date: Fri, 06 Apr 2018 03:54:12 +0000
+Message-ID: <38500.patch.d7d2ac0af28f@nixpkgs.nixlore.dev>
+In-Reply-To: <38500@nixpkgs.nixlore.dev>
+References: <38500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38500/commits/d7d2ac0af28fff330f5931ca5ee744edd0a476f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,31 @@ These checks were done:
 - ran ‘/nix/store/d3633p13b97v5r5xswf85v9fxql1jv72-sysbench-1.0.14/bin/sysbench --version’ and found version 1.0.14
 - found 1.0.14 with grep in /nix/store/d3633p13b97v5r5xswf85v9fxql1jv72-sysbench-1.0.14
 - directory tree listing: https://gist.github.com/56c18be2af370efb1c887dd27074fd4e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38500
-base-commit: d307ab5ca3bff5609db8c942a40961278371bea4
+ pkgs/development/tools/misc/sysbench/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+index d72fc86d7ee5..dbd036d03fdf 100644
+--- a/pkgs/development/tools/misc/sysbench/default.nix
++++ b/pkgs/development/tools/misc/sysbench/default.nix
+@@ -2,7 +2,7 @@
+ , libaio }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sysbench-1.0.13";
++  name = "sysbench-1.0.14";
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ vim mysql.connector-c libaio ];
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "akopytov";
+     repo = "sysbench";
+-    rev = "1.0.13";
+-    sha256 = "1inxyjpcyv2ag3k5riwlaq91362y16yks75vs2crmhjxlxdspy8c";
++    rev = "1.0.14";
++    sha256 = "0mp1wqdm87zqyn55z23qf1izqz7ijgcbsysdwqndd98w6m5d86rp";
+   };
+ 
+   meta = {
