@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub: terminal_output console
-Date: Fri, 06 Apr 2018 12:02:08 +0000
-Message-ID: <37013.closed.1523016128@nixpkgs.nixlore.dev>
-In-Reply-To: <37013@nixpkgs.nixlore.dev>
-References: <37013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] user/group assertion to not exceed the 32/16 character limit
+Date: Fri, 06 Apr 2018 12:22:52 +0000
+Message-ID: <36556.c379236985@nixpkgs.nixlore.dev>
+In-Reply-To: <36556@nixpkgs.nixlore.dev>
+References: <36556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37013
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36556#issuecomment-379236985
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@aszlig sounds great, do you want to implement that change?
