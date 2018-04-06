@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syslog-ng: enable SMTP destination
-Date: Thu, 05 Apr 2018 22:58:48 +0000
-Message-ID: <37674.merged.1522969128@nixpkgs.nixlore.dev>
-In-Reply-To: <37674@nixpkgs.nixlore.dev>
-References: <37674@nixpkgs.nixlore.dev>
+Subject: Re: Add systemd tgtd service
+Date: Fri, 06 Apr 2018 07:55:26 +0000
+Message-ID: <38012.c379177527@nixpkgs.nixlore.dev>
+In-Reply-To: <38012@nixpkgs.nixlore.dev>
+References: <38012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37674
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38012#issuecomment-379177527
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4eeafd82a2591fee680718abdc551a894dc25dc.
+If the service is installed into `$out/etc/systemd/system`, it can be added in a nixos module like that: 
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/plymouth.nix#L86
