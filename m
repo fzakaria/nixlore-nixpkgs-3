@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: 2.1.1 -> 3.0.0
-Date: Fri, 06 Apr 2018 19:20:46 +0000
-Message-ID: <38524.c379352039@nixpkgs.nixlore.dev>
-In-Reply-To: <38524@nixpkgs.nixlore.dev>
-References: <38524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openorienteering-mapper: 0.8.1 -> 0.8.1.2 and fix templates
+Date: Fri, 06 Apr 2018 19:22:03 +0000
+Message-ID: <38526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38524#issuecomment-379352039
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38526
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38524&attempt_id=991e4b0b-e7c8-45c9-b356-e50c781ab92d)
+###### Motivation for this change
 
-Attempted: lxc
+Version bump and fix an issue with reading template files.
 
-Partial log (click to expand)
-```
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/hooks/ubuntu-cloud-prep: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/hooks/mountecryptfsroot: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/hooks/clonehostname: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/templates/lxc-oci: interpreter directive changed from "/bin/bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/templates/lxc-local: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/templates/lxc-download: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/share/lxc/templates/lxc-busybox: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0...
-moving /nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/sbin/* to /nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0/bin
-/nix/store/qwmn35r16pzx9cs55r65hb886gngvs7z-lxc-3.0.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38526
+base-commit: e1da086e75b9c4d6676e61b60f730e82d6f3416b
