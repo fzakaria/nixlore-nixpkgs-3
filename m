@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libedit: 20160903-3.1 -> 20170329-3.1
-Date: Fri, 06 Apr 2018 20:01:13 +0000
-Message-ID: <38528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libedit: 20160903-3.1 -> 20170329-3.1
+Date: Fri, 06 Apr 2018 20:01:14 +0000
+Message-ID: <38528.patch.13b36b8f98b2@nixpkgs.nixlore.dev>
+In-Reply-To: <38528@nixpkgs.nixlore.dev>
+References: <38528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38528/commits/13b36b8f98b2809c4a27a27163da8a25b7b95c5c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 20170329-3.1 with grep in /nix/store/ypc37byfr7pqh02h1wwmlxn0qxfqm1rc-libedit-20170329-3.1
 - directory tree listing: https://gist.github.com/f77554015e717beead00f8cfe7d57d8e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38528
-base-commit: 8c2b80290a41044fad48870aa58036c0b055547f
+ pkgs/development/libraries/libedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+index bd230c61028f..154128144201 100644
+--- a/pkgs/development/libraries/libedit/default.nix
++++ b/pkgs/development/libraries/libedit/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses, groff }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libedit-20160903-3.1";
++  name = "libedit-20170329-3.1";
+ 
+   src = fetchurl {
+     url = "http://thrysoee.dk/editline/${name}.tar.gz";
+-    sha256 = "0rvmm8z6hal5bbp5pljp7yvkpqi4pkas1amizhvg35v0skkx5jqc";
++    sha256 = "1gnlgl0x8g9ky59s70nriy5gv47676d1s4ypvbv8y11apl7xkwli";
+   };
+ 
+   outputs = [ "out" "dev" ];
