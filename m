@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gtksourceview: fix build on Darwin
-Date: Fri, 06 Apr 2018 15:20:36 +0000
-Message-ID: <38512.c379286743@nixpkgs.nixlore.dev>
-In-Reply-To: <38512@nixpkgs.nixlore.dev>
-References: <38512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.24.0 -> 1.25.0
+Date: Fri, 06 Apr 2018 15:20:44 +0000
+Message-ID: <38511.c379286792@nixpkgs.nixlore.dev>
+In-Reply-To: <38511@nixpkgs.nixlore.dev>
+References: <38511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38512#issuecomment-379286743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38511#issuecomment-379286792
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
