@@ -1,42 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clementine: provide free derivation by default
-Date: Fri, 06 Apr 2018 15:24:06 +0000
-Message-ID: <38513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "chromaprint: 1.3.2 -> 1.4.3"
+Date: Fri, 06 Apr 2018 15:24:07 +0000
+Message-ID: <38513.patch.c1f1d8634b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <38513@nixpkgs.nixlore.dev>
+References: <38513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513/commits/c1f1d8634b2f681c70e153fa76eb4e9d2f223c63
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `clementine` package is actually released under Apache license, but
-requires the unfree `libspotify` package to build.
-
-Now `nixpkgs.clementine` points to the free derivation and
-`nixpkgs.clementineUnfree` has been introduced for the package bundled
-with spotify support.
-
-Fixes #38315
-
-__Note:__ I had to revert commit ca54d50 as it broke `clementine` previously (see the Hydra logs at https://hydra.nixos.org/build/72403466)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit ca54d5070451d27abd4f518c4b678e41b007bf66.
 ---
+ pkgs/development/libraries/chromaprint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38513
-base-commit: b25153a2983bc8b7fbfdc3b505f98a3c9b9d5072
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 158ae2539d3a..4e7488f7eb37 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chromaprint-${version}";
+-  version = "1.4.3";
++  version = "1.3.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/acoustid/chromaprint/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "10kz8lncal4s2rp2rqpgc6xyjp0jzcrihgkx7chf127vfs5n067a";
++    url = "http://bitbucket.org/acoustid/chromaprint/downloads/${name}.tar.gz";
++    sha256 = "0lln8dh33gslb9cbmd1hcv33pr6jxdwipd8m8gbsyhksiq6r1by3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
