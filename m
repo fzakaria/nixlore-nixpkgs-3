@@ -1,22 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 06 Apr 2018 10:58:01 +0000
-Message-ID: <38483.c379220015@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: Remove enchant1
+Date: Fri, 06 Apr 2018 11:19:28 +0000
+Message-ID: <38506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379220015
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38506
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it would be nice to stabilize the listed changes
+Enchant 2 (now the default) is long supported by most packages.
 
-I don't get what you mean.
-The updated `pygit2` version requires an updated `libgit2`. Therefore I think the easiest thing to do is putting the `pygit2` update into a seperate PR.
+The following packages need to be updated or removed:
 
-> I suppose the home-assistant ones should be excluded?
+- [x] gtkspell2 (dead): https://github.com/NixOS/nixpkgs/pull/211182
+- [x] xiphos: https://github.com/NixOS/nixpkgs/pull/154796
+- [x] subtitleeditor: #154146
+- [x] xneur: https://github.com/NixOS/nixpkgs/pull/211086 (contains the removal of enchant1)
+- [x] gnome2.gtkhtml (dead): https://github.com/NixOS/nixpkgs/pull/210822
+- [x] gnome2.gtkhtml4 (dead): https://github.com/NixOS/nixpkgs/pull/154796
+- [x] gnome.gtkhtml (dead?): https://github.com/NixOS/nixpkgs/pull/210822
+- [x] php.extensions.enchant: https://github.com/NixOS/nixpkgs/pull/211192
 
-Not necessarily. I usually update the frontend when I updae Home Assistant, but it doesn't hurt if it is updated seperately.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38506
