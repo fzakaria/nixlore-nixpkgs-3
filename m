@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Taffybar 1.0.0 broken in master
-Date: Fri, 06 Apr 2018 23:43:56 +0000
-Message-ID: <38531.c379412495@nixpkgs.nixlore.dev>
-In-Reply-To: <38531@nixpkgs.nixlore.dev>
-References: <38531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: make extensible
+Date: Fri, 06 Apr 2018 23:56:18 +0000
+Message-ID: <38522.rc179899393@nixpkgs.nixlore.dev>
+In-Reply-To: <38522.rc179868017@nixpkgs.nixlore.dev>
+References: <38522@nixpkgs.nixlore.dev> <38522.rc179868017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38531#issuecomment-379412495
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522#discussion_r179899393
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do something like
+> diff --git a/lib/default.nix b/lib/default.nix
+> @@ -5,13 +5,16 @@
+> [...]
+>  let
+>  
+> -  callLibs = file: import file { inherit lib; };
+> +  fixedPoints = import ./fixed-points.nix {};
+> +
+> +  lib = fixedPoints.makeExtensible (self: let
+> +    callLibs = file: import file { lib = self; };
+> +  in rec {
 
-```nix
-  taffybar = ((overrideCabal super.taffybar (drv: {
-    libraryPkgconfigDepends = [ pkgs.gtk3 ];
-  })).overrideScope (self: super: {
-    dbus = self.dbus_1_0_1;
-  }));
-```
-
-in `pkgs/development/haskell-modules/configuration-common.nix`. Maybe keep the `doJailbreak`.
-
-It would be also nice to open an issue upstream so they could fix the package on Hackage.
+How would you format it?
