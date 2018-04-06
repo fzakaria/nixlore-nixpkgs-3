@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 06 Apr 2018 13:31:50 +0000
-Message-ID: <38483.c379254102@nixpkgs.nixlore.dev>
+Date: Fri, 06 Apr 2018 14:07:47 +0000
+Message-ID: <38483.c379264394@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379254102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379264394
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=c33f7f27-837e-40c9-b50b-eaefc78c3d41)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=85571acc-9df5-4772-a238-c25baab16a62)
 
-Attempted: beancount, home-assistant, mitmproxy, python
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: bonfire, buku
+Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, python
 
 Partial log (click to expand)
 ```
-test/pathod/language/test_http2.py ........................[36m                    [0m
-test/pathod/language/test_websockets.py ..........[36m                             [0m
-test/pathod/language/test_writer.py ......[36m                                     [0m
-test/pathod/protocols/test_http2.py ...........................
+tests/components/test_init.py ................                           [ 72%]
+tests/components/test_introduction.py .                                  [ 73%]
+tests/components/test_logger.py ....                                     [ 75%]
+tests/components/test_script.py .....                                    [ 78%]
+tests/components/test_shell_command.py ......                            [ 82%]
+tests/components/test_system_log.py ...............                      [ 91%]
+tests/components/test_websocket_api.py ..............                    [100%]
 
-[32m[1m================= 1337 passed, 15 deselected in 64.47 seconds ==================[0m
-/nix/store/927lil17z0h12lvbziw4dsrin3rllxna-python3.6-beancount-2.0.0
-/nix/store/gnh4386ljgxgqm1ygcfk5dwrgdb0b0b4-homeassistant-0.65.5
-/nix/store/6n9zlh1rdhsmmh4jv5zvpnl5qir8d451-python3.6-mitmproxy-3.0.4
-/nix/store/1x069g63p15s0mi8av2d0zqpj6hgdssx-python-2.7.14
+========================= 163 passed in 28.28 seconds ==========================
+[31;1merror:[0m build of '/nix/store/7bq6jngcvwhj4v61x7nks3s3j035khji-bonfire-unstable-2017-01-19.drv' failed
 ```
