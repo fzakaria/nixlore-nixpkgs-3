@@ -1,23 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs module: Clean up platform options
-Date: Fri, 06 Apr 2018 00:28:35 +0000
-Message-ID: <38485.rc179635115@nixpkgs.nixlore.dev>
-In-Reply-To: <38485.patch.c6f7d4367894@nixpkgs.nixlore.dev>
-References: <38485@nixpkgs.nixlore.dev> <38485.patch.c6f7d4367894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glib: add bin output for gvfs executables
+Date: Fri, 06 Apr 2018 00:42:00 +0000
+Message-ID: <38486.c379116898@nixpkgs.nixlore.dev>
+In-Reply-To: <38486@nixpkgs.nixlore.dev>
+References: <38486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38485#discussion_r179635115
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38486#issuecomment-379116898
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-> @@ -36,7 +36,7 @@ let
->      _file = ./eval-config.nix;
->      key = _file;
->      config = {
-> -      nixpkgs.system = lib.mkDefault system_;
-> +      nixpkgs.localSystem = lib.mkDefault { inherit system; };
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38486&attempt_id=f8ce1a28-0c6f-4411-9c2e-bff0b377357f)
 
-The ` ? builtins.currentSystem` fallback above is no longer needed. At some future point I'll make this work with an `// optionalAttrs (args ? system) { .. }` instead.
+Attempted: glib, gtkd
+
+Partial log (click to expand)
+```
+peas/Engine.d
+install -m 644 peasd-3.pc /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5/share/pkgconfig
+install -m 644 libpeasd-3.a /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5/lib/
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5/lib
+patching script interpreter paths in /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5
+checking for references to /build in /nix/store/dyvjm17f7jsrvfgk4gvsyh69s974vbzw-gtkd-3.6.5...
+```
