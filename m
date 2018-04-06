@@ -1,36 +1,29 @@
-From: "Patrick Hilhorst" <philhorst@science.ru.nl>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom : 1.25.0 -> 1.25.1
-Date: Fri, 06 Apr 2018 10:20:18 +0000
-Message-ID: <38505.patch.e7a352f96f16@nixpkgs.nixlore.dev>
-In-Reply-To: <38505@nixpkgs.nixlore.dev>
-References: <38505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager-qt: 0.52.80 -> 0.57.86.
+Date: Fri, 06 Apr 2018 10:21:14 +0000
+Message-ID: <38501.c379212630@nixpkgs.nixlore.dev>
+In-Reply-To: <38501@nixpkgs.nixlore.dev>
+References: <38501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38505/commits/e7a352f96f1621be3432385871f00348cf9e1657
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38501#issuecomment-379212630
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+incorrect checksum:
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 8c7ff7b5eae6..9fbf4431f602 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atom-${version}";
--  version = "1.25.0";
-+  version = "1.25.1";
- 
-   src = fetchurl {
-     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
--    sha256 = "04iiw0qzl9025l4lasz42w5nfnvsmc7vwcf4a9c2hvl9xsyckajh";
-+    sha256 = "0h0kr4w26c6i89rb9y4aw4l8f63al42i2cy3ddk16m1irzij9fk4";
-     name = "${name}.deb";
-   };
- 
+```
+trying https://github.com/F1ash/qt-virt-manager/archive/ecd1612927a45c97e518ec83ad16f1a2ec158d6d.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   163    0   163    0     0    358      0 --:--:-- --:--:-- --:--:--   357
+100 2460k    0 2460k    0     0   792k      0 --:--:--  0:00:03 --:--:-- 1253k
+unpacking source archive /build/ecd1612927a45c97e518ec83ad16f1a2ec158d6d.tar.gz
+fixed-output derivation produced path '/nix/store/yqr65sq2niny1w1sqa9r3s4swfcflml2-source' with sha256 hash '05yqq20vhdf6k423xhkbk035v94ah0il4m2jdw608kd0bny9885p' instead of the expected hash '12ajc7z2sd5rdfcklxl7hpcm29zwam0ag93948w49infzrrcnk6k'
+cannot build derivation '/nix/store/q05xplrk21kp8gllf2m9dg2sn0i7mqkg-virt-manager-qt-0.57.86.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/q05xplrk21kp8gllf2m9dg2sn0i7mqkg-virt-manager-qt-0.57.86.drv' failed
+The invocation of 'nix-shell --no-out-link --keep-going --max-jobs 4 --option build-use-sandbox true --run true -p virtmanager-qt' failed
+Your NIX_PATH still points to the merged pull requests, so you can make attempts to fix it and rerun the command above
+```
