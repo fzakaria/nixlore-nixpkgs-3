@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamlib: 1.2.15.3 -> 3.2
-Date: Fri, 06 Apr 2018 21:30:57 +0000
-Message-ID: <38529.c379387462@nixpkgs.nixlore.dev>
-In-Reply-To: <38529@nixpkgs.nixlore.dev>
-References: <38529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libedit: 20160903-3.1 -> 20170329-3.1
+Date: Fri, 06 Apr 2018 21:36:28 +0000
+Message-ID: <38528.c379389341@nixpkgs.nixlore.dev>
+In-Reply-To: <38528@nixpkgs.nixlore.dev>
+References: <38528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38529#issuecomment-379387462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38528#issuecomment-379389341
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38529&attempt_id=16739c03-7bc8-4ef5-86e4-f6fe885abbad)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38528&attempt_id=2198b371-645f-44d9-ac9f-401544a6b9bf)
 
-Attempted: hamlib
+Attempted: libedit
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/lib/python2.7/site-packages/_Hamlib.so
-shrinking /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/lib/perl5/site_perl/5.24.3/aarch64-linux-thread-multi/auto/Hamlib/Hamlib.so
-shrinking /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/lib/libhamlib++.so.2.1.2
-shrinking /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/lib/libhamlib.so.2.1.2
-gzipping man pages under /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/lib  /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2/bin
-patching script interpreter paths in /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2
-checking for references to /build in /nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2...
-/nix/store/6rcf93kh1fy64xapi5xjvn65x87vbrin-hamlib-3.2
+[ 56%] Building CXX object lib/CodeGen/CMakeFiles/clangCodeGen.dir/MicrosoftCXXABI.cpp.o
+[ 56%] Building CXX object lib/StaticAnalyzer/Core/CMakeFiles/clangStaticAnalyzerCore.dir/CheckerRegistry.cpp.o
+[ 56%] Building CXX object lib/Sema/CMakeFiles/clangSema.dir/SemaTemplateDeduction.cpp.o
+[ 56%] Building CXX object lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/CastToStructChecker.cpp.o
+[ 56%] Building CXX object lib/StaticAnalyzer/Core/CMakeFiles/clangStaticAnalyzerCore.dir/CommonBugCategories.cpp.o
+building of '/nix/store/zzsgfcnng1lrafi5sygb560a68r2l0h3-clang-5.0.1.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/7kz2h4b2l475bbyiq1xmzr7xgf15cjqf-clang-wrapper-5.0.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/k523khxslphd5kw3bmp5f2r9hg3h6lwd-stdenv-darwin.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/3yc5sn2fm87ydcnm96cpqyav733l49p7-libedit-20170329-3.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/3yc5sn2fm87ydcnm96cpqyav733l49p7-libedit-20170329-3.1.drv' failed
 ```
