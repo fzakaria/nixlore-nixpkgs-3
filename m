@@ -1,110 +1,154 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] jack2: Refactor lib-prefixed to multi-output
-Date: Fri, 06 Apr 2018 01:31:50 +0000
-Message-ID: <38494.patch.1596d7f3f6b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] heimdal: refactor lib-prefixed packages to multi-output
+Date: Fri, 06 Apr 2018 01:31:51 +0000
+Message-ID: <38494.patch.19bf7c68b7f5@nixpkgs.nixlore.dev>
 In-Reply-To: <38494@nixpkgs.nixlore.dev>
 References: <38494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494/commits/1596d7f3f6b040cb38dacc6f095fffc9ac76b3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494/commits/19bf7c68b7f5883bd6e432985128c0af5a7bc9d5
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/jackaudio/default.nix | 29 +++++++++++++++--------------
- pkgs/top-level/all-packages.nix |  5 +++--
- 2 files changed, 18 insertions(+), 16 deletions(-)
+ .../libraries/kerberos/heimdal.nix            | 64 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 34 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index 52b0abc48a7a..5502e77a02ca 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -1,11 +1,10 @@
- { stdenv, fetchFromGitHub, pkgconfig, python2Packages, makeWrapper
- , bash, libsamplerate, libsndfile, readline, eigen, celt
-+, dbus, libffado, alsaLib, libopus
- # Darwin Dependencies
- , aften, AudioToolbox, CoreAudio, CoreFoundation
- 
- # Optional Dependencies
--, dbus ? null, libffado ? null, alsaLib ? null
--, libopus ? null
- , darwin
- 
- # Extra options
-@@ -17,12 +16,10 @@ let
-   inherit (python2Packages) python dbus-python;
-   shouldUsePkg = pkg: if pkg != null && pkg.meta.available then pkg else null;
- 
--  libOnly = prefix == "lib";
+diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+index b72a00d242e9..74e9264b79ea 100644
+--- a/pkgs/development/libraries/kerberos/heimdal.nix
++++ b/pkgs/development/libraries/kerberos/heimdal.nix
+@@ -1,17 +1,11 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, python2, perl, yacc, flex
+ , texinfo, perlPackages
+ , openldap, libcap_ng, sqlite, openssl, db, libedit, pam
 -
-   optDbus = if stdenv.isDarwin then null else shouldUsePkg dbus;
--  optPythonDBus = if libOnly then null else shouldUsePkg dbus-python;
--  optLibffado = if libOnly then null else shouldUsePkg libffado;
--  optAlsaLib = if libOnly then null else shouldUsePkg alsaLib;
-+  optPythonDBus = shouldUsePkg dbus-python;
-+  optLibffado = shouldUsePkg libffado;
-+  optAlsaLib =  shouldUsePkg alsaLib;
-   optLibopus = shouldUsePkg libopus;
- in
+-# Extra Args
+-, type ? ""
+ }:
+ 
+-let
+-  libOnly = type == "lib";
+-in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
-@@ -36,6 +33,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0ynpyn0l77m94b50g7ysl795nvam3ra65wx5zb46nxspgbf6wnkh";
+-  name = "${type}heimdal-${version}";
++  name = "heimdal-${version}";
+   version = "7.5.0";
+ 
+   src = fetchFromGitHub {
+@@ -21,14 +15,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1j38wjj4k0q8vx168k3d3k0fwa8j1q5q8f2688nnx1b9qgjd6w1d";
    };
  
-+  outputs = [ "out" "bin" "dev"];
++  outputs = [ "out" "bin" "dev" "man" ];
 +
-   nativeBuildInputs = [ pkgconfig python makeWrapper ];
-   buildInputs = [ libsamplerate libsndfile readline eigen celt
-     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
-@@ -59,7 +58,8 @@ stdenv.mkDerivation rec {
-   configurePhase = ''
-     runHook preConfigure
+   patches = [ ./heimdal-make-missing-headers.patch ];
  
--    python waf configure --prefix=$out \
-+    python waf configure --prefix=$bin \
-+      --libdir=$out/lib \
-       ${optionalString (optDbus != null) "--dbus"} \
-       --classic \
-       ${optionalString (optLibffado != null) "--firewire"} \
-@@ -75,12 +75,13 @@ stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ autoreconfHook pkgconfig python2 perl yacc flex ]
+-    ++ (with perlPackages; [ JSON ])
+-    ++ optional (!libOnly) texinfo;
++  nativeBuildInputs = [ autoreconfHook pkgconfig python2 perl yacc flex texinfo ]
++    ++ (with perlPackages; [ JSON ]);
+   buildInputs = optionals (!stdenv.isFreeBSD) [ libcap_ng db ]
+-    ++ [ sqlite openssl libedit ]
+-    ++ optionals (!libOnly) [ openldap pam ];
++    ++ [ sqlite openssl libedit openldap pam ];
  
-   installPhase = ''
-     python waf install
--  '' + (if libOnly then ''
--    rm -rf $out/{bin,share}
--    rm -rf $out/lib/{jack,libjacknet*,libjackserver*}
--  '' else ''
--    wrapProgram $out/bin/jack_control --set PYTHONPATH $PYTHONPATH
--  '');
-+    
-+    # Move drivers from $out to $bin
-+    mkdir -p $bin/lib/jack && mv $out/lib/jack $bin/lib/jack
-+    wrapProgram $bin/bin/jackd --set JACK_DRIVER_DIR $bin/lib/jack
-+    wrapProgram $bin/bin/jackdbus --set JACK_DRIVER_DIR $bin/lib/jack
-+    wrapProgram $bin/bin/jack_control --set PYTHONPATH $PYTHONPATH
-+  '';
+   ## ugly, X should be made an option
+   configureFlags = [
+@@ -36,11 +30,13 @@ stdenv.mkDerivation rec {
+     "--localstatedir=/var"
+     "--enable-hdb-openldap-module"
+     "--with-sqlite3=${sqlite.dev}"
+-    "--with-libedit=${libedit}"
++
++  # ugly, --with-libedit is not enought, it fall back to bundled libedit
++    "--with-libedit-include=${libedit.dev}/include"
++    "--with-libedit-lib=${libedit}/lib"
+     "--with-openssl=${openssl.dev}"
+     "--without-x"
+     "--with-berkeley-db=${db}"
+-  ] ++ optionals (!libOnly) [
+     "--with-openldap=${openldap.dev}"
+   ] ++ optionals (!stdenv.isFreeBSD) [
+     "--with-capng"
+@@ -48,24 +44,17 @@ stdenv.mkDerivation rec {
  
-   meta = {
-     description = "JACK audio connection kit, version 2 with jackdbus";
+   postUnpack = ''
+     sed -i '/^DEFAULT_INCLUDES/ s,$, -I..,' source/cf/Makefile.am.common
++    sed -i -e 's/date/date --date="@$SOURCE_DATE_EPOCH"/' source/configure.ac 
+   '';
+ 
+-  buildPhase = optionalString libOnly ''
+-    (cd include; make -j $NIX_BUILD_CORES)
+-    (cd lib; make -j $NIX_BUILD_CORES)
+-    (cd tools; make -j $NIX_BUILD_CORES)
+-    (cd include/hcrypto; make -j $NIX_BUILD_CORES)
+-    (cd lib/hcrypto; make -j $NIX_BUILD_CORES)
+-  '';
+-
+-  installPhase = optionalString libOnly ''
+-    (cd include; make -j $NIX_BUILD_CORES install)
+-    (cd lib; make -j $NIX_BUILD_CORES install)
+-    (cd tools; make -j $NIX_BUILD_CORES install)
+-    (cd include/hcrypto; make -j $NIX_BUILD_CORES install)
+-    (cd lib/hcrypto; make -j $NIX_BUILD_CORES install)
+-    rm -rf $out/{libexec,sbin,share}
+-    find $out/bin -type f | grep -v 'krb5-config' | xargs rm
++  preConfigure = ''
++    configureFlagsArray+=(
++      "--bindir=$out/bin" # Put binaries to $out, then move them to $bin,
++                          # otherwise we go a cyclic dependecny
++      "--sbindir=$out/sbin"
++      "--mandir=$man/share/man"
++      "--infodir=$man/share/info"
++      "--includedir=$dev/include")
+   '';
+ 
+   # We need to build hcrypt for applications like samba
+@@ -74,14 +63,27 @@ stdenv.mkDerivation rec {
+     (cd lib/hcrypto; make -j $NIX_BUILD_CORES)
+   '';
+ 
++  # FIXME: share/info hits $bin, IDK why, but I decide is to minor to block
+   postInstall = ''
+     # Install hcrypto
+     (cd include/hcrypto; make -j $NIX_BUILD_CORES install)
+     (cd lib/hcrypto; make -j $NIX_BUILD_CORES install)
+ 
++    # Do we need it?
++    rm $out/bin/su
++
+     # Doesn't succeed with --libexec=$out/sbin, so
+-    mv "$out/libexec/"* $out/sbin/
++    mkdir -p $dev/bin
++    mkdir -p $bin/{,s}bin
++    mv "$out/libexec/heimdal/"* $dev/bin/
++    rmdir $out/libexec/heimdal
++    mv "$out/libexec/"* $bin/sbin/
+     rmdir $out/libexec
++
++    mkdir -p $dev/bin && mv $out/bin/krb5-config $dev/bin/
++
++    # Move remaining binaries to $bin
++    mv $out/bin/* $bin/bin/
+   '';
+ 
+   # Issues with hydra
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c28ad42c4fb4..4e0d590f648c 100644
+index 4e0d590f648c..2b88de749aec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20480,11 +20480,12 @@ with pkgs;
-   # using the new configuration style proposal which is unstable
-   jack1 = callPackage ../misc/jackaudio/jack1.nix { };
+@@ -9302,7 +9302,7 @@ with pkgs;
+   kerberos = libkrb5;
  
--  jack2Full = callPackage ../misc/jackaudio {
-+  jack2 = callPackage ../misc/jackaudio {
-     libopus = libopus.override { withCustomModes = true; };
-     inherit (darwin.apple_sdk.frameworks) AudioToolbox CoreAudio CoreFoundation;
-   };
--  libjack2 = jack2Full.override { prefix = "lib"; };
-+  libjack2 = jack2;
-+  jack2Full = jack2;
+   heimdalFull = callPackage ../development/libraries/kerberos/heimdal.nix { };
+-  libheimdal = heimdalFull.override { type = "lib"; };
++  libheimdal = heimdalFull;
  
-   keynav = callPackage ../tools/X11/keynav { };
- 
+   harfbuzz = callPackage ../development/libraries/harfbuzz { };
+   harfbuzz-icu = callPackage ../development/libraries/harfbuzz {
