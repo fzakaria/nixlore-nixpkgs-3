@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 06 Apr 2018 14:22:51 +0000
-Message-ID: <38483.c379268868@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard layout defaults to QWERTY in display managers
+Date: Fri, 06 Apr 2018 14:25:53 +0000
+Message-ID: <38481.c379269746@nixpkgs.nixlore.dev>
+In-Reply-To: <38481@nixpkgs.nixlore.dev>
+References: <38481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379268868
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481#issuecomment-379269746
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=dd9d2eed-9b72-4b70-87eb-c25416e48b26)
+I was able to narrow this down a bit further.
 
-Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, python
+When I use GDM/SLiM together with Gnome3, they use the correct keyboard layout. SDDM crashed and could not start Gnome3 but I assume that the login worked and it used the correct keyboard layout aswell because of that.
 
-Partial log (click to expand)
-```
+I switched back to SLiM +  Plasma5 afterwards and the problem was there again. So it seems to have something to do with the desktop manager.
 
-test_junit_classname.py .                                                [100%]
+This is also interesting because Gnome3 itself used the US layout. I know that one has to configure the layout in Gnome3 settings, separately from `services.xserver.layout`.
 
- generated xml file: /build/pytest-of-nixbld/pytest-0/test_junit_classname0/TEST.xml
-=========================== 1 passed in 0.91 seconds ===========================
-=============== 1 failed, 13 passed, 1 xfailed in 17.04 seconds ================
-builder for '/nix/store/ib1jyskpla8417z8gc7rxp7l072zm083-python3.6-pytest-flake8-1.0.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/wvrs1i6a78j3wcmvs9z2rwila18lrv9r-python3.6-keyring-12.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7bq6jngcvwhj4v61x7nks3s3j035khji-bonfire-unstable-2017-01-19.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/7bq6jngcvwhj4v61x7nks3s3j035khji-bonfire-unstable-2017-01-19.drv' failed
-```
+@jtojnar did you do your tests with Gnome3 configured? If so, do you mind testing SLiM and SDDM with Plasma5? GDM didn't work with Plasma5 for me, dropped to a shell immediately.
