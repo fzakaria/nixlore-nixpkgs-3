@@ -1,29 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager-qt: 0.52.80 -> 0.57.86.
-Date: Fri, 06 Apr 2018 10:21:14 +0000
-Message-ID: <38501.c379212630@nixpkgs.nixlore.dev>
-In-Reply-To: <38501@nixpkgs.nixlore.dev>
-References: <38501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwndbg: init at 2018-04-06
+Date: Fri, 06 Apr 2018 10:21:55 +0000
+Message-ID: <38502.c379212787@nixpkgs.nixlore.dev>
+In-Reply-To: <38502@nixpkgs.nixlore.dev>
+References: <38502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38501#issuecomment-379212630
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38502#issuecomment-379212787
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-incorrect checksum:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38502&attempt_id=42da4887-2143-45e6-a9d7-732d4752de1b)
 
+Attempted: pwndbg
+
+Partial log (click to expand)
 ```
-trying https://github.com/F1ash/qt-virt-manager/archive/ecd1612927a45c97e518ec83ad16f1a2ec158d6d.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   163    0   163    0     0    358      0 --:--:-- --:--:-- --:--:--   357
-100 2460k    0 2460k    0     0   792k      0 --:--:--  0:00:03 --:--:-- 1253k
-unpacking source archive /build/ecd1612927a45c97e518ec83ad16f1a2ec158d6d.tar.gz
-fixed-output derivation produced path '/nix/store/yqr65sq2niny1w1sqa9r3s4swfcflml2-source' with sha256 hash '05yqq20vhdf6k423xhkbk035v94ah0il4m2jdw608kd0bny9885p' instead of the expected hash '12ajc7z2sd5rdfcklxl7hpcm29zwam0ag93948w49infzrrcnk6k'
-cannot build derivation '/nix/store/q05xplrk21kp8gllf2m9dg2sn0i7mqkg-virt-manager-qt-0.57.86.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/q05xplrk21kp8gllf2m9dg2sn0i7mqkg-virt-manager-qt-0.57.86.drv' failed
-The invocation of 'nix-shell --no-out-link --keep-going --max-jobs 4 --option build-use-sandbox true --run true -p virtmanager-qt' failed
-Your NIX_PATH still points to the merged pull requests, so you can make attempts to fix it and rerun the command above
+stripping (with command strip and flags -S) in /nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/bin
+patching script interpreter paths in /nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/__init__.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/chain.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/commands/checksec.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/commands/elf.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/commands/heap.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06/share/pwndbg/pwndbg/file.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/sz9x7gpmlpk05q952b9vq87hbgn26hkc-python-2.7.14/bin/python"
+checking for references to /build in /nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06...
+/nix/store/5nv6a5nd85xhw0h58vzdjsnj8a7f6x9r-pwndbg-2018-04-06
 ```
