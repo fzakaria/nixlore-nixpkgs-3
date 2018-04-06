@@ -1,10 +1,10 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XFCE: "lock screen before sleep" not working
-Date: Fri, 06 Apr 2018 00:08:28 +0000
-Message-ID: <38492@nixpkgs.nixlore.dev>
+Subject: XFCE: "Lock screen" not working
+Date: Fri, 06 Apr 2018 00:09:52 +0000
+Message-ID: <38493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38493
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 this is a security issue
 
-might be related to https://github.com/NixOS/nixpkgs/issues/38493
-
-cc @yegortimoshenko
+see behavior in this video: https://youtu.be/cyklxyVZ_iw
 
 ### Steps to reproduce
 
-1. enable "lock screen before sleep" in settings
-
-![screenshot_2018-04-06_02-03-14](https://user-images.githubusercontent.com/91113/38397590-d54667ca-393e-11e8-91a8-ef27f9a1858d.png)
-
-2. suspend or hibernate
-3. hit start button
-4. you are logged in directly
+1. click on "Lock screen" in menu
+2. nothing happens
 
 ## Technical details
 
@@ -40,4 +33,4 @@ cc @yegortimoshenko
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38492
+GitHub: https://github.com/NixOS/nixpkgs/issues/38493
