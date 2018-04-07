@@ -1,29 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Fixes in-text callouts and screen callouts.
-Date: Sat, 07 Apr 2018 20:24:29 +0000
-Message-ID: <38569.patch.d807aa1c8d62@nixpkgs.nixlore.dev>
-In-Reply-To: <38569@nixpkgs.nixlore.dev>
-References: <38569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: 4.15.0 -> 4.16.0
+Date: Sat, 07 Apr 2018 20:33:07 +0000
+Message-ID: <38556.c379497287@nixpkgs.nixlore.dev>
+In-Reply-To: <38556@nixpkgs.nixlore.dev>
+References: <38556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38569/commits/d807aa1c8d621912af2dfd05be4ab388a4db926a
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38556#issuecomment-379497287
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/overrides.css | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38556&attempt_id=8ec8e938-6ef8-42a6-be21-33d505876a70)
 
-diff --git a/doc/overrides.css b/doc/overrides.css
-index dd11eab82a8a..4c7d4a31be2d 100644
---- a/doc/overrides.css
-+++ b/doc/overrides.css
-@@ -1,4 +1,5 @@
--
-+.docbook .xref img[src^=images\/callouts\/],
-+.screen img,
- .programlisting img {
-     width: 1em;
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: iproute
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
