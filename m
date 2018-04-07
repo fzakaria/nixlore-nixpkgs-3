@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freewheeling: 0.6.2 -> 0.6.4
-Date: Sat, 07 Apr 2018 16:42:49 +0000
-Message-ID: <38560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freewheeling: 0.6.2 -> 0.6.4
+Date: Sat, 07 Apr 2018 16:42:50 +0000
+Message-ID: <38560.patch.53a2a47c623c@nixpkgs.nixlore.dev>
+In-Reply-To: <38560@nixpkgs.nixlore.dev>
+References: <38560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38560/commits/53a2a47c623c62444a6114c9259653162d1ac412
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.6.4 with grep in /nix/store/qghkfd9jdwr48g1jjgxrmih3465z2zs8-freewheeling-0.6.4
 - directory tree listing: https://gist.github.com/8096c1ffb038059894be62a355461c42
-
-
-
-cc @sepi for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38560
-base-commit: 95ece9efe5104522ed024e3858d46f17bc6aaf16
+ pkgs/applications/audio/freewheeling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
+index 25704d262801..4266b8c69bb8 100644
+--- a/pkgs/applications/audio/freewheeling/default.nix
++++ b/pkgs/applications/audio/freewheeling/default.nix
+@@ -8,13 +8,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "freewheeling-${version}";
+-  version = "0.6.2";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "free-wheeling";
+     repo = "freewheeling";
+     rev = "v${version}";
+-    sha256 = "01hmp0jxzxpb5sl0x91hdlwmbw9n4yffrpra4f89s4n8cixrz3d9";
++    sha256 = "1xflbbnjdibjmyxb1zq8liylaw5k03nnl1z3272jh204pqh17ri9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook libtool ];
