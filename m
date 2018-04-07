@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balsa: init at 2.5.5
-Date: Sat, 07 Apr 2018 11:44:52 +0000
-Message-ID: <38546.c379463551@nixpkgs.nixlore.dev>
-In-Reply-To: <38546@nixpkgs.nixlore.dev>
-References: <38546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Sat, 07 Apr 2018 12:12:34 +0000
+Message-ID: <38483.c379464987@nixpkgs.nixlore.dev>
+In-Reply-To: <38483@nixpkgs.nixlore.dev>
+References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38546#issuecomment-379463551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379464987
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38546&attempt_id=75bd8315-9ec6-4593-85b9-de133faf9f2d)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=46390746-2166-4599-8a62-6fa68f29aa28)
 
-Attempted: balsa
+Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, mkdocs, octoprint, pubs, python
 
 Partial log (click to expand)
 ```
-Wrapping program /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/bin/balsa-ab
-Wrapping program /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/bin/balsa
-shrinking RPATHs of ELF executables and libraries in /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5
-shrinking /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/bin/.balsa-ab-wrapped
-shrinking /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/bin/.balsa-wrapped
-gzipping man pages under /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/share/man/
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5/bin
-patching script interpreter paths in /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5
-checking for references to /tmp/nix-build-balsa-2.5.5.drv-0 in /nix/store/q03g20b98acmj45hiry8b45h1ad5rcrk-balsa-2.5.5...
+
+ generated xml file: /tmp/nix-build-python3.6-pytest-flake8-1.0.0.drv-0/pytest-of-nixbld/pytest-0/test_junit_classname0/TEST.xml 
+=========================== 1 passed in 0.12 seconds ===========================
+
+================ 1 failed, 13 passed, 1 xfailed in 2.29 seconds ================
+
+builder for ‘/nix/store/pbm9hvl116kla8pl4r8rkhrzn2nm34xs-python3.6-pytest-flake8-1.0.0.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/yqxk9dgzjw2377fq0cq6v8zahy4120mv-python3.6-keyring-12.0.1.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/1cz1casdbbfddyndg8qa4z419rdc15a5-bonfire-unstable-2017-01-19.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/1cz1casdbbfddyndg8qa4z419rdc15a5-bonfire-unstable-2017-01-19.drv’ failed
 ```
