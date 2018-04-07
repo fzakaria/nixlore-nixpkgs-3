@@ -1,17 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Graphical installer for NixOS
-Date: Sat, 07 Apr 2018 00:00:13 +0000
-Message-ID: <21662.c379414671@nixpkgs.nixlore.dev>
-In-Reply-To: <21662@nixpkgs.nixlore.dev>
-References: <21662@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Sat, 07 Apr 2018 08:58:38 +0000
+Message-ID: <22014.c379453529@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-379414671
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-379453529
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something i was also planning on with my idea was a `configuration.nix` editor that is aware of the syntax and the available options: https://www.youtube.com/watch?v=rIdPKzYTN-w
-
-and also to be able to run the gui over http, so you could remotely configure a server
+@makefu I added it to the wiki :) https://nixos.wiki/wiki/NixOS_on_ARM/Raspberry_Pi#Camera
