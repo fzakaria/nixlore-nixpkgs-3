@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Sat, 07 Apr 2018 13:12:21 +0000
-Message-ID: <38483.c379468340@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 13:12:23 +0000
+Message-ID: <38483.c379468341@nixpkgs.nixlore.dev>
 In-Reply-To: <38483@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379468340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379468341
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=02cb919e-7a9d-4bc7-b2bc-c9a3488b9b4b)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=b088a962-20fe-40a7-8769-cc73fefed14c)
 
 Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, mkdocs, octoprint, pubs, python
 
@@ -26,6 +26,6 @@ tests/components/test_shell_command.py ......                            [ 82%]
 tests/components/test_system_log.py ...............                      [ 91%]
 tests/components/test_websocket_api.py ..............                    [100%]
 
-========================= 163 passed in 28.64 seconds ==========================
+========================= 163 passed in 28.55 seconds ==========================
 [31;1merror:[0m build of '/nix/store/7bq6jngcvwhj4v61x7nks3s3j035khji-bonfire-unstable-2017-01-19.drv' failed
 ```
