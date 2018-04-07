@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geos: 3.6.1 -> 3.6.2
-Date: Sat, 07 Apr 2018 17:40:15 +0000
-Message-ID: <38565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geos: 3.6.1 -> 3.6.2
+Date: Sat, 07 Apr 2018 17:40:16 +0000
+Message-ID: <38565.patch.a2c1a90f76ee@nixpkgs.nixlore.dev>
+In-Reply-To: <38565@nixpkgs.nixlore.dev>
+References: <38565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38565/commits/a2c1a90f76ee6c1f8570168b63b3f9c505dad070
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - ran ‘/nix/store/17821mvnx0ilvicbzxvli6jq58fg7yy6-geos-3.6.2/bin/geos-config --version’ and found version 3.6.2
 - found 3.6.2 with grep in /nix/store/17821mvnx0ilvicbzxvli6jq58fg7yy6-geos-3.6.2
 - directory tree listing: https://gist.github.com/bf03d4beea8e52684689747456f95948
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38565
-base-commit: e1dee4efcbffc72260025078bf8297a3b732509c
+ pkgs/development/libraries/geos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index de7111f6be36..24e3b4842faf 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, fetchpatch, python }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "geos-3.6.1";
++  name = "geos-3.6.2";
+ 
+   src = fetchurl {
+     url = "http://download.osgeo.org/geos/${name}.tar.bz2";
+-    sha256 = "1icz31kd5sml2kdxhjznvmv33zfr6nig9l0i6bdcz9q9g8x4wbja";
++    sha256 = "0ak5szby29l9l0vy43dm5z2g92xzdky20q1gc1kah1fnhkgi6nh4";
+   };
+ 
+   enableParallelBuilding = true;
