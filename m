@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Sat, 07 Apr 2018 13:12:23 +0000
-Message-ID: <38483.c379468341@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/iftop: add module
+Date: Sat, 07 Apr 2018 13:12:53 +0000
+Message-ID: <38547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379468341
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38547
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38483&attempt_id=b088a962-20fe-40a7-8769-cc73fefed14c)
+###### Motivation for this change
 
-Attempted: beancount, bonfire, buku, home-assistant, mitmproxy, mkdocs, octoprint, pubs, python
+This patch is heavily inspired by bd0d8ed807d29faa3deee96bafcbbd76c8fa4060 which added
+a setcap wrapper for `mtr` in order to allow running `mtr` without
+`sudo`. The need for the capability `cap_net_raw` that can be registered using
+`setcap` has been documented in the Arch Wiki: https://wiki.archlinux.org/index.php/Capabilities#iftop
 
-Partial log (click to expand)
-```
-tests/components/test_init.py ................                           [ 72%]
-tests/components/test_introduction.py .                                  [ 73%]
-tests/components/test_logger.py ....                                     [ 75%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 82%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
+A simple testcase has been added which starts two machines, one with a
+setcap wrapper for `iftop`, one without. Both testcases monitor the
+bandwidth usage of the machine using the options `-t -s 1` once, the
+machine with setcap wrapper is expected to succeed, the `iftop` on the
+machine without setcap wrapper is expected to return a non-zero exit
+code.
 
-========================= 163 passed in 28.55 seconds ==========================
-[31;1merror:[0m build of '/nix/store/7bq6jngcvwhj4v61x7nks3s3j035khji-bonfire-unstable-2017-01-19.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38547
+base-commit: d55e830982f3e24b4f6be8103b1da656301b9741
