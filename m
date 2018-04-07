@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
-Date: Sat, 07 Apr 2018 19:26:37 +0000
-Message-ID: <38533.r110264856@nixpkgs.nixlore.dev>
-In-Reply-To: <38533@nixpkgs.nixlore.dev>
-References: <38533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openorienteering-mapper: 0.8.1 -> 0.8.1.2 and fix templates
+Date: Sat, 07 Apr 2018 19:39:19 +0000
+Message-ID: <38526.c379494064@nixpkgs.nixlore.dev>
+In-Reply-To: <38526@nixpkgs.nixlore.dev>
+References: <38526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#pullrequestreview-110264856
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38526#issuecomment-379494064
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+The QT error is recurring issue, not anything to do with this PR. See for example https://github.com/NixOS/nixpkgs/issues/17448
