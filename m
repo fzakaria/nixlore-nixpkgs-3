@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 1.7.5 -> 1.7.6
-Date: Sat, 07 Apr 2018 16:16:19 +0000
-Message-ID: <38555.c379480948@nixpkgs.nixlore.dev>
-In-Reply-To: <38555@nixpkgs.nixlore.dev>
-References: <38555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
+Date: Sat, 07 Apr 2018 16:16:35 +0000
+Message-ID: <38533.rc179920853@nixpkgs.nixlore.dev>
+In-Reply-To: <38533.patch.20f18c7d16f3@nixpkgs.nixlore.dev>
+References: <38533@nixpkgs.nixlore.dev> <38533.patch.20f18c7d16f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38555#issuecomment-379480948
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#discussion_r179920853
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38555&attempt_id=a8589468-973b-49c6-966b-ecd53c78358f)
+> diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/${name}}
+> +    cp -r * $out/share/${name}/.
+> +    makeWrapper "${mono}/bin/mono" $out/bin/Duplicati \
 
-Attempted: harfbuzz
-
-Partial log (click to expand)
-```
-/nix/store/qhnj5y32pxj42q7q9wzp0ck8i3af2kf6-harfbuzz-1.7.6
-```
+From [the manual](https://duplicati.readthedocs.io/en/latest/04-using-duplicati-from-the-command-line/) I see that the normal command name is `duplicati-cli`, I don't really care about the -cli suffix, but it would be nice for it to be lowercased. (I just struggled trying to run it for 5 minutes before realizing it's upper case in the current version).
