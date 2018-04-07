@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute: 4.15.0 -> 4.16.0
-Date: Sat, 07 Apr 2018 15:55:01 +0000
-Message-ID: <38556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute: 4.15.0 -> 4.16.0
+Date: Sat, 07 Apr 2018 15:55:02 +0000
+Message-ID: <38556.patch.e1f79fdea8b6@nixpkgs.nixlore.dev>
+In-Reply-To: <38556@nixpkgs.nixlore.dev>
+References: <38556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38556/commits/e1f79fdea8b6b6b6c73849359b0e7aa717d4fac0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,11 +41,25 @@ These checks were done:
 - ran ‘/nix/store/m3b8yhqabqfzamhgnrxy1nffy7dmf4zy-iproute2-4.16.0/bin/tc help’ got 0 exit code
 - found 4.16.0 with grep in /nix/store/m3b8yhqabqfzamhgnrxy1nffy7dmf4zy-iproute2-4.16.0
 - directory tree listing: https://gist.github.com/3cbeb932502256cc3c7505200003d620
-
-
-
-cc @edolstra @wkennington @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38556
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 269c59f5e6fe..7d412d7e15d0 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iproute2-${version}";
+-  version = "4.15.0";
++  version = "4.16.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
+-    sha256 = "0mc3g4kj7h3jhwz2b2gdf41gp6bhqn7axh4mnyvhkdnpk5m63m28";
++    sha256 = "02pfalg319jpbjz273ph725br8dnkzpfvi98azi9yd6p1w128p0c";
+   };
+ 
+   preConfigure = ''
