@@ -1,23 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: platformio needs some cleanup
-Date: Sat, 07 Apr 2018 21:20:29 +0000
-Message-ID: <38571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enyo-doom: init at 1.05
+Date: Sat, 07 Apr 2018 21:32:44 +0000
+Message-ID: <38572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38571
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38572
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #38483, `pythonPackages.platformio` was moved in order to be able to pin the `click` version.
-However, some further work is required to make the `platformio` packaging situation better:
-- consider using `buildPythonApplication`
-- consider using `python.withPackages`
-- More like a question: For what are `python`, `pip` and `bottle` needed? Maybe add an inline comment.
-- Add a version to the `chrottenv.nix` expression. This is especially important for people who install it using `nix-env -i`. This version should be taken from the platformio python package.
+###### Things done
 
-/cc @mogorman @makefu
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38571
+
+[`enyo-doom`](https://gitlab.com/sdcofer70/enyo-doom) is a convenient frontend for various Doom engines.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38572
+base-commit: e1dee4efcbffc72260025078bf8297a3b732509c
