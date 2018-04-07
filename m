@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "smaximov" <smaximov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freewheeling: 0.6.2 -> 0.6.4
-Date: Sat, 07 Apr 2018 17:29:44 +0000
-Message-ID: <38560.c379485924@nixpkgs.nixlore.dev>
-In-Reply-To: <38560@nixpkgs.nixlore.dev>
-References: <38560@nixpkgs.nixlore.dev>
+Subject: `nixos-generate-config` generates duplicate `boot.initrd.luks.devices...` entries which causes installation to fail
+Date: Sat, 07 Apr 2018 17:36:39 +0000
+Message-ID: <38564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38560#issuecomment-379485924
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38564
+X-GitHub-Login: smaximov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38560&attempt_id=6eebcf1e-912c-4711-b5d5-35c579495bb0)
+## Issue description
 
-Attempted: freewheeling
+`nixos-generate-config` generates duplicate `boot.initrd.luks.devices...` entries in `hardware-configuration.nix` if a LUKS-encrypted Btrfs partition contains multiple subvolumes.
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4
-shrinking /nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4/bin/fweelin
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4/bin
-patching script interpreter paths in /nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4
-checking for references to /build in /nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4...
-/nix/store/qd05ii5n964wmzkf71mj76g23dxg9ycj-freewheeling-0.6.4
-```
+### Steps to reproduce
+
+1. Encrypt a partition using LUKS and create a Btrfs filesystem, as [described](https://nixos.org/nixos/manual/index.html#sec-luks-file-systems) in the manual.
+
+2. Create two Btrfs subvolumes in the Btrfs filesystem, named `root` and `home`, and mount them as `/mnt` and `/mnt/home`, respectively.
+
+3. Run `nixos-generate-config --root /mnt` and inspect `/mnt/etc/nixos/hardware-configuration.nix`. There should be two identical entries which set `boot.initrd.luks.devices."crypted".device`.
+
+4. Run `nixos-install`. It should complain that `boot.initrd.luks.devices."crypted".device` is set multiple times and abort installation.
+
+## Workaround
+
+Edit `/mnt/etc/nixos/hardware-configuration.nix` and remove duplicate entries.
+
+## Technical details
+
+Graphical live CD, 64-bit Intel/AMD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38564
