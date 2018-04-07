@@ -1,15 +1,28 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_pytorch:_0.2.0_=E2=86=92_0.3.1_with_CUDA_and_cu?= =?utf-8?q?DNN?=
-Date: Sat, 07 Apr 2018 05:42:29 +0000
-Message-ID: <38530.c379434292@nixpkgs.nixlore.dev>
-In-Reply-To: <38530@nixpkgs.nixlore.dev>
-References: <38530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: fix gitweb submodule
+Date: Sat, 07 Apr 2018 05:49:26 +0000
+Message-ID: <38527.rc179909339@nixpkgs.nixlore.dev>
+In-Reply-To: <38527.rc179909158@nixpkgs.nixlore.dev>
+References: <38527@nixpkgs.nixlore.dev> <38527.rc179909158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530#issuecomment-379434292
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38527#discussion_r179909339
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I patched out the test in question. Also, I found that the stub libcuda.so from cudatoolkit is sufficient to get the remaining tests running in the `cudaSupport` case, so I turned that back on.
+> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
+> @@ -22,36 +22,31 @@ in
+> [...]
+> +          tryFiles = "$uri @gitweb";
+> +        };
+> +        locations."@gitweb" = {
+>            extraConfig = ''
+>              include ${pkgs.nginx}/conf/fastcgi_params;
+>              fastcgi_param GITWEB_CONFIG ${cfg.gitwebConfigFile};
+> -            fastcgi_pass unix:/run/gitweb.sock;
+> +            fastcgi_pass unix:/run/gitweb/gitweb.sock;
+
+@wmertens Before this PR systemd does socket magic, after this PR gitweb does it itself (I didn't know its able to do that - its not part of gitweb docs but part of `CGI::Fast` library docs which gitweb uses for fastcgi mode).
+Socket is still owned by nginx, since gitweb is run under nginx user. And with `RuntimeDirectory` systemd creates `/run/gitweb` folder with nginx owner, so gitweb is allowed to write socket there.
