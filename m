@@ -1,37 +1,55 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcmanx-gtk2: fix build
-Date: Sat, 07 Apr 2018 07:12:41 +0000
-Message-ID: <38541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcmanx-gtk2: fix build
+Date: Sat, 07 Apr 2018 07:12:42 +0000
+Message-ID: <38541.patch.209d455583c3@nixpkgs.nixlore.dev>
+In-Reply-To: <38541@nixpkgs.nixlore.dev>
+References: <38541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38541/commits/209d455583c33756ea5c56148985b8e038c6b0af
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It fails to build after automake updates to 1.16.
-
-The reason is, libtoolize generated configure script have am__api_version hardcoded to version 1.15, so we need to run autoreconf to correct it.
-
-Also uses `fetchFromGitHub` instead of `fetchurl`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It fails to build after automake updates to 1.16
+because libtoolize generates hardcoded configure script
+which uses automake 1.15
 ---
+ pkgs/applications/misc/pcmanx-gtk2/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38541
-base-commit: d017bc3965bea7cfd20253e6048b6a2f01245df9
+diff --git a/pkgs/applications/misc/pcmanx-gtk2/default.nix b/pkgs/applications/misc/pcmanx-gtk2/default.nix
+index 060d4899f4c7..7448b8e6648b 100644
+--- a/pkgs/applications/misc/pcmanx-gtk2/default.nix
++++ b/pkgs/applications/misc/pcmanx-gtk2/default.nix
+@@ -1,10 +1,14 @@
+-{ stdenv, fetchurl, gtk2, libXft, intltool, automake, autoconf, libtool, pkgconfig }:
++{ stdenv, fetchFromGitHub, gtk2, libXft, intltool, automake, autoconf, libtool, pkgconfig }:
+ 
+-stdenv.mkDerivation {
+-  name = "pcmanx-gtk2-1.3";
+-  src = fetchurl {
+-    url = "https://github.com/pcman-bbs/pcmanx/archive/1.3.tar.gz";
+-    sha256 = "2e5c59f6b568036f2ad6ac67ca2a41dfeeafa185451e507f9fb987d4ed9c4302";
++stdenv.mkDerivation rec {
++  name = "pcmanx-gtk2-${version}";
++  version = "1.3";
++
++  src = fetchFromGitHub {
++    owner = "pcman-bbs";
++    repo = "pcmanx";
++    rev = version;
++    sha256 = "0fbwd149wny67rfhczz4cbh713a1qnswjiz7b6c2bxfcwh51f9rc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -12,6 +16,8 @@ stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     ./autogen.sh
++    # libtoolize generates configure script which uses older version of automake, we need to autoreconf it
++    cd libltdl; autoreconf; cd ..
+   '';
+ 
+   meta = with stdenv.lib; {
