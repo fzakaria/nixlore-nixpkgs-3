@@ -1,31 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Fixes repeated callout in 15.1
-Date: Sat, 07 Apr 2018 20:00:02 +0000
-Message-ID: <38568.patch.e675ae456c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <38568@nixpkgs.nixlore.dev>
-References: <38568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iasl: 20170303 -> 20180313
+Date: Sat, 07 Apr 2018 20:08:23 +0000
+Message-ID: <38557.c379495839@nixpkgs.nixlore.dev>
+In-Reply-To: <38557@nixpkgs.nixlore.dev>
+References: <38557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38568/commits/e675ae456c9f2c447c1583656441b226eed65f34
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38557#issuecomment-379495839
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/reviewing-contributions.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38557&attempt_id=06f811ee-0406-46e9-ad1f-81552f01738e)
 
-diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
-index c4bd6c57ffdb..d6f33ccd1cdb 100644
---- a/doc/reviewing-contributions.xml
-+++ b/doc/reviewing-contributions.xml
-@@ -112,7 +112,7 @@ $ git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD <co
-               <varname>BASEBRANCH</varname> the base branch of the
-               pull-request.</para>
-           </callout>
--          <callout arearefs='reviewing-rebase-3'>
-+          <callout arearefs='reviewing-rebase-4'>
-             <para>Rebasing the pull-request changes to the nixos-unstable
-               branch.</para>
-           </callout>
+The following builds were skipped because they don't evaluate on x86_64-darwin: iasl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
