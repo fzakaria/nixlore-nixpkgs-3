@@ -1,36 +1,32 @@
-From: "Augustin Borsu" <a.borsu@gmail.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 13.0.0 -> 13.0.1
-Date: Sat, 07 Apr 2018 15:13:47 +0000
-Message-ID: <38550.patch.a7c6990e1f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <38550@nixpkgs.nixlore.dev>
-References: <38550@nixpkgs.nixlore.dev>
+Subject: firefox: PNG favicons show up as white square
+Date: Sat, 07 Apr 2018 15:22:45 +0000
+Message-ID: <38551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38550/commits/a7c6990e1f0cb3335396e7ec968c5ae0a31e4545
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38551
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 2e423246c515..895f6be574d7 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name= "nextcloud-${version}";
--  version = "13.0.0";
-+  version = "13.0.1";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "38e6064432a2d1a044f219028d3fd46cb7a943a47e11eef346810bd289705aec";
-+    sha256 = "5743314a71e972ae46a14b36b37394d4545915aa5f32d9e12ba786d04c1f1d11";
-   };
- 
-   installPhase = ''
+![screenshot_2018-04-07_15-18-06](https://user-images.githubusercontent.com/1643293/38456720-5e0216e8-3a77-11e8-84be-47cd7781571e.png)
+
+### Steps to reproduce
+
+See: https://glowingbear.org/, or try installing Mailpile. This seems to only happen on sites that serve PNG favicons.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.29, NixOS, 18.09pre133640.ea145b68a01 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-overlay, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38551
