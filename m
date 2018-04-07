@@ -1,28 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: fix gitweb submodule
-Date: Sat, 07 Apr 2018 05:49:26 +0000
-Message-ID: <38527.rc179909339@nixpkgs.nixlore.dev>
-In-Reply-To: <38527.rc179909158@nixpkgs.nixlore.dev>
-References: <38527@nixpkgs.nixlore.dev> <38527.rc179909158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: provide free derivation by default
+Date: Sat, 07 Apr 2018 05:49:49 +0000
+Message-ID: <38513.rc179909343@nixpkgs.nixlore.dev>
+In-Reply-To: <38513.patch.ef5e212d2095@nixpkgs.nixlore.dev>
+References: <38513@nixpkgs.nixlore.dev> <38513.patch.ef5e212d2095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38527#discussion_r179909339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513#discussion_r179909343
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
-> @@ -22,36 +22,31 @@ in
+> diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+> @@ -104,46 +106,26 @@ let
 > [...]
-> +          tryFiles = "$uri @gitweb";
-> +        };
-> +        locations."@gitweb" = {
->            extraConfig = ''
->              include ${pkgs.nginx}/conf/fastcgi_params;
->              fastcgi_param GITWEB_CONFIG ${cfg.gitwebConfigFile};
-> -            fastcgi_pass unix:/run/gitweb.sock;
-> +            fastcgi_pass unix:/run/gitweb/gitweb.sock;
+>      enableParallelBuilding = true;
+>      meta = with stdenv.lib; {
+>        homepage = http://www.clementine-player.org;
+>        description = "Spotify integration for Clementine";
+>        # The blob itself is Apache-licensed, although libspotify is unfree.
+> -      license = licenses.asl20;
+> +      # Therefore the license will be marked as `unfree` because of its dependencies.
+> +      license = licenses.unfree;
 
-@wmertens Before this PR systemd does socket magic, after this PR gitweb does it itself (I didn't know its able to do that - its not part of gitweb docs but part of `CGI::Fast` library docs which gitweb uses for fastcgi mode).
-Socket is still owned by nginx, since gitweb is run under nginx user. And with `RuntimeDirectory` systemd creates `/run/gitweb` folder with nginx owner, so gitweb is allowed to write socket there.
+Not sure whether that is needed. Because of its dependency on `libspotify` the leaf will be unfree and thus this package would fail to build or install because it requires unfree software.
