@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
-Date: Sat, 07 Apr 2018 16:21:55 +0000
-Message-ID: <38533.r110259009@nixpkgs.nixlore.dev>
-In-Reply-To: <38533@nixpkgs.nixlore.dev>
-References: <38533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 5.14.9 -> 5.15.0
+Date: Sat, 07 Apr 2018 16:37:32 +0000
+Message-ID: <38554.c379482459@nixpkgs.nixlore.dev>
+In-Reply-To: <38554@nixpkgs.nixlore.dev>
+References: <38554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#pullrequestreview-110259009
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38554#issuecomment-379482459
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-A couple minor things
-
-Now I enabled this service on my machine, but how do you actually use it? Going to http://localhost:8200 doesn't give me anything.
+LGTM
