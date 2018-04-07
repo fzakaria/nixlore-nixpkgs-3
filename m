@@ -1,22 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enyo-doom: init at 1.05
-Date: Sat, 07 Apr 2018 22:48:15 +0000
-Message-ID: <38572.c379504613@nixpkgs.nixlore.dev>
-In-Reply-To: <38572@nixpkgs.nixlore.dev>
-References: <38572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
+Date: Sat, 07 Apr 2018 22:48:30 +0000
+Message-ID: <38577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38572#issuecomment-379504613
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38572&attempt_id=d8aea0f0-3b52-4b91-99b4-a9bafc70c027)
+###### Motivation for this change
+OpenZWave can be used with a wide range of USB-Sticks used to controll Z-Wave devices.
 
-Attempted: enyo-doom
+Python_OpenZWave can be used with homeassistant that is already packaged to be able to control and script Z-Wave devices.
 
-Partial log (click to expand)
-```
-/nix/store/b09jjm9a7pvdnl1mp0h04vj9z2ryfy41-enyo-doom-1.05
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38577
+base-commit: b39f53989738523a0d574b7f87d05e9cb342ca84
