@@ -1,15 +1,15 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: correct missing icons for wrapped firefox-bin packages.
-Date: Sat, 07 Apr 2018 14:23:29 +0000
-Message-ID: <38523.c379473032@nixpkgs.nixlore.dev>
-In-Reply-To: <38523@nixpkgs.nixlore.dev>
-References: <38523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: make extensible
+Date: Sat, 07 Apr 2018 14:38:51 +0000
+Message-ID: <38522.c379474081@nixpkgs.nixlore.dev>
+In-Reply-To: <38522@nixpkgs.nixlore.dev>
+References: <38522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38523#issuecomment-379473032
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522#issuecomment-379474081
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #37636.
+Changed it to `with self;`
