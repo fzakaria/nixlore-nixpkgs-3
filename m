@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "steven-a-wilson" <steven-a-wilson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Sat, 07 Apr 2018 22:11:42 +0000
-Message-ID: <38483.c379502773@nixpkgs.nixlore.dev>
-In-Reply-To: <38483@nixpkgs.nixlore.dev>
-References: <38483@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 18.03 minimal fails fresh install (systemd-boot-builder)
+Date: Sat, 07 Apr 2018 22:21:59 +0000
+Message-ID: <38477.c379503282@nixpkgs.nixlore.dev>
+In-Reply-To: <38477@nixpkgs.nixlore.dev>
+References: <38477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379502773
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38477#issuecomment-379503282
+X-GitHub-Login: steven-a-wilson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Do you think it's better to make 3.5 the default global protobuf version or is it okay to make it the default for `pythonPackages` only?
+I saw this as well, on an AsRock Z77 Extreme4. LSLeary's workaround was fine for me since I prefer to boot via rEFInd anyway. I was able to manually touch or cp another boot entry to the destination (per strace) without any error, so it doesn't seem that the firmware is preventing the creation of the variable.
