@@ -1,29 +1,21 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
-Date: Sat, 07 Apr 2018 16:59:36 +0000
-Message-ID: <38533.rc179922215@nixpkgs.nixlore.dev>
-In-Reply-To: <38533.rc179920853@nixpkgs.nixlore.dev>
-References: <38533@nixpkgs.nixlore.dev> <38533.rc179920853@nixpkgs.nixlore.dev>
+Subject: Re: Can NixOS be easier to install into baremetal?
+Date: Sat, 07 Apr 2018 17:04:59 +0000
+Message-ID: <38499.c379484295@nixpkgs.nixlore.dev>
+In-Reply-To: <38499@nixpkgs.nixlore.dev>
+References: <38499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#discussion_r179922215
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38499#issuecomment-379484295
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/${name}}
-> +    cp -r * $out/share/${name}/.
-> +    makeWrapper "${mono}/bin/mono" $out/bin/Duplicati \
+@cx405 well, who I am to even _try_ to ask someone not to participate in a discussion.
 
-The idea was to make it work like the [AUR package](https://aur.archlinux.org/packages/duplicati-latest/), which means a service run in a systemd unit and listen on port 8200. All the configuration is then made in the web UI.
+I think a point can be made that a good and familiar editor is better than a poor editor for editing configuration.nix, and that a context-aware completion is a good thing (if only someone would implement it), and a lot of configurations sufficient for real use do not use anything beyond literal-value assignments. And then you cannot distinguish the actual use of a well-configured editor from a specialised configuration-editing UI that happens to allow direct Nix code entry for the rare cases when you need to actually enter a function (and some support for `with`).
 
-But you are right, I should add the duplicati-cli
+And people have different learning curves.
+
+I generally agree that if editing a `configuration.nix` file is actually a problem (I personally consider Nix-based «partition/mount/write expression/run a script» installation — be it precisely NixOS or not — _easier_ to do than navigating one more installation UI), using NixOS will probably not be comfortable.
