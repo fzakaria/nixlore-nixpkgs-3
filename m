@@ -1,15 +1,15 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mongodb: Add authentication support
-Date: Thu, 05 Apr 2018 06:18:26 +0000
-Message-ID: <36421.c378831534@nixpkgs.nixlore.dev>
-In-Reply-To: <36421@nixpkgs.nixlore.dev>
-References: <36421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Updating android sdk and related tools to version 26.
+Date: Sat, 07 Apr 2018 14:26:55 +0000
+Message-ID: <36112.c379473269@nixpkgs.nixlore.dev>
+In-Reply-To: <36112@nixpkgs.nixlore.dev>
+References: <36112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36421#issuecomment-378831534
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36112#issuecomment-379473269
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+@svanderburg do you have a solution for the EULA problem? Are there any other blockers?
