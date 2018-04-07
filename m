@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: 2.1.1 -> 3.0.0
-Date: Sat, 07 Apr 2018 07:15:29 +0000
-Message-ID: <38524.c379441138@nixpkgs.nixlore.dev>
-In-Reply-To: <38524@nixpkgs.nixlore.dev>
-References: <38524@nixpkgs.nixlore.dev>
+Subject: Re: Yakuake: fails to launch when installed as user and as part of system configuration
+Date: Sat, 07 Apr 2018 07:22:10 +0000
+Message-ID: <38455.c379442015@nixpkgs.nixlore.dev>
+In-Reply-To: <38455@nixpkgs.nixlore.dev>
+References: <38455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38524#issuecomment-379441138
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38455#issuecomment-379442015
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When this is updated, it should be merged together with the lxcfs upgrade:
-https://github.com/NixOS/nixpkgs/pull/37985
-Maybe we also want to keep lxc 2.0 for a while?
+Ah I didn't build it with nix-build... I was working on NixOS 18.03 where I was installin' the ol' fashion way with either nix-env (which is what I did when I installed it as user), or system rebuilds (which is what I did with that configuration file I linked...). I think that's what I said I did from the start, but maybe somehow doing this is actually running nix-build in the background and that's what you're thinking?
