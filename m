@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcraw: 9.26.0 -> 9.27.0
-Date: Sat, 07 Apr 2018 23:38:05 +0000
-Message-ID: <38579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcraw: 9.26.0 -> 9.27.0
+Date: Sat, 07 Apr 2018 23:38:06 +0000
+Message-ID: <38579.patch.bdb945ce35c0@nixpkgs.nixlore.dev>
+In-Reply-To: <38579@nixpkgs.nixlore.dev>
+References: <38579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38579/commits/bdb945ce35c039cab126830a8f55e2f7888ea35b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 9.27.0 with grep in /nix/store/l6b0pk32npx23k5qpdi5n8zcfq9sahx4-dcraw-9.27.0
 - directory tree listing: https://gist.github.com/4c120255f84b102eb8cf19d2ee4bd491
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38579
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/tools/graphics/dcraw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
+index 30546865bcc1..0223375a0884 100644
+--- a/pkgs/tools/graphics/dcraw/default.nix
++++ b/pkgs/tools/graphics/dcraw/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, libjpeg, lcms2, gettext, jasper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dcraw-9.26.0";
++  name = "dcraw-9.27.0";
+ 
+   src = fetchurl {
+     url = "http://www.cybercom.net/~dcoffin/dcraw/archive/${name}.tar.gz";
+-    sha256 = "18zvzaxjq1yaj90xm8bwb30lqbjyjyp002bp175dayh3kr91syc5";
++    sha256 = "16bhk3pl5kb9ikv367szl8m92nx85rqypz5im8x3sakm357wrn61";
+   };
+ 
+   buildInputs = [ libjpeg lcms2 gettext jasper ];
