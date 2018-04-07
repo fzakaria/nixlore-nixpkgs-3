@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] getmail: 5.5 -> 5.6
-Date: Sat, 07 Apr 2018 21:48:16 +0000
-Message-ID: <38570.c379501596@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 21:48:39 +0000
+Message-ID: <38570.c379501623@nixpkgs.nixlore.dev>
 In-Reply-To: <38570@nixpkgs.nixlore.dev>
 References: <38570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38570#issuecomment-379501596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38570#issuecomment-379501623
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38570&attempt_id=20daff1b-59a6-4914-9347-4668174e11a1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38570&attempt_id=c51f7c7f-4927-4f22-bcfe-1dbc79b8caab)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: getmail
+Attempted: getmail
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/lib  /nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin
+patching script interpreter paths in /nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6
+checking for references to /build in /nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6...
+wrapping `/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin/getmail'...
+wrapping `/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin/getmail-gmail-xoauth-tokens'...
+wrapping `/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin/getmail_fetch'...
+wrapping `/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin/getmail_maildir'...
+wrapping `/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6/bin/getmail_mbox'...
+/nix/store/axlsvr7i6rhgmxgh8sk2w7yj0ksxy3ds-getmail-5.6
 ```
