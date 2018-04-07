@@ -1,31 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: treat extraComponents with multiple requirements correctly
-Date: Sat, 07 Apr 2018 22:48:34 +0000
-Message-ID: <38577.patch.a292149c8bea@nixpkgs.nixlore.dev>
-In-Reply-To: <38577@nixpkgs.nixlore.dev>
-References: <38577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enyo-doom: init at 1.05
+Date: Sat, 07 Apr 2018 22:48:44 +0000
+Message-ID: <38572.c379504636@nixpkgs.nixlore.dev>
+In-Reply-To: <38572@nixpkgs.nixlore.dev>
+References: <38572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577/commits/a292149c8beaea603051febd20428860ad73f0ce
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38572#issuecomment-379504636
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38572&attempt_id=1fc74cbb-fa85-4160-b51a-2c11a7fe0a40)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 75f8b309a406..944edc35176c 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -45,7 +45,7 @@ let
- 
-   getPackages = component: builtins.getAttr component componentPackages.components;
- 
--  componentBuildInputs = map (component: getPackages component py.pkgs) extraComponents;
-+  componentBuildInputs = lib.concatMap (component: getPackages component py.pkgs) extraComponents;
- 
-   # Ensure that we are using a consistent package set
-   extraBuildInputs = extraPackages py.pkgs;
+Attempted: enyo-doom
+
+Partial log (click to expand)
+```
+/nix/store/5fpg8fnhbdayzdcld053ilb579q5q5f2-enyo-doom-1.05
+```
