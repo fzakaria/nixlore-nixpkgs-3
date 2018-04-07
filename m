@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "enterprisey" <enterprisey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: support initrd secrets
-Date: Sat, 07 Apr 2018 03:52:47 +0000
-Message-ID: <38263.c379429883@nixpkgs.nixlore.dev>
-In-Reply-To: <38263@nixpkgs.nixlore.dev>
-References: <38263@nixpkgs.nixlore.dev>
+Subject: Re: Type coercion error in make-package-set while building
+Date: Sat, 07 Apr 2018 04:42:34 +0000
+Message-ID: <38487.c379431935@nixpkgs.nixlore.dev>
+In-Reply-To: <38487@nixpkgs.nixlore.dev>
+References: <38487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38263#issuecomment-379429883
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38487#issuecomment-379431935
+X-GitHub-Login: enterprisey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There doesn't seem to be a single maintainer for grub so I'll just cc @joachifm. Let me know if someone else would be better to review this.
+> Should this not be an issue in hoogle-local instead of here?
+
+That's a good point, my bad.
