@@ -1,27 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Jupyterlab 0.31.12
-Date: Sat, 07 Apr 2018 21:10:11 +0000
-Message-ID: <38566.rc179927959@nixpkgs.nixlore.dev>
-In-Reply-To: <38566.rc179925248@nixpkgs.nixlore.dev>
-References: <38566@nixpkgs.nixlore.dev> <38566.rc179925248@nixpkgs.nixlore.dev>
+Subject: platformio needs some cleanup
+Date: Sat, 07 Apr 2018 21:20:29 +0000
+Message-ID: <38571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38566#discussion_r179927959
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38571
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  # No tests in archive
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Jupyter lab environment notebook server extension.";
-> +    license = with licenses; [ bsd3 ];
-> +    homepage = "http://jupyter.org/";
+In #38483, `pythonPackages.platformio` was moved in order to be able to pin the `click` version.
+However, some further work is required to make the `platformio` packaging situation better:
+- consider using `buildPythonApplication`
+- consider using `python.withPackages`
+- More like a question: For what are `python`, `pip` and `bottle` needed? Maybe add an inline comment.
+- Add a version to the `chrottenv.nix` expression. This is especially important for people who install it using `nix-env -i`. This version should be taken from the platformio python package.
 
-There is no consensus on that in nixpkgs. URL literals get transformed into strings so it doesn't make any practical difference. This is unlike path literals which do have a different type.
+/cc @mogorman @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38571
