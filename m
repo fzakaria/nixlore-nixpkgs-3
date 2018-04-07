@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.14 -> 1.14.1
-Date: Sat, 07 Apr 2018 17:53:33 +0000
-Message-ID: <38563.c379487428@nixpkgs.nixlore.dev>
-In-Reply-To: <38563@nixpkgs.nixlore.dev>
-References: <38563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Jupyterlab 0.31.12
+Date: Sat, 07 Apr 2018 18:08:53 +0000
+Message-ID: <38566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38563#issuecomment-379487428
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38566
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38563&attempt_id=24013082-64ad-495e-889a-2ffac8ef2d30)
+###### Motivation for this change
 
-Attempted: gdbm
+updates and ofborg sanity check
 
-Partial log (click to expand)
-```
-shrinking /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/bin/gdbm_load
-shrinking /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/bin/gdbmtool
-shrinking /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/lib/libgdbm_compat.so.4.0.0
-shrinking /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/lib/libgdbm.so.5.0.0
-gzipping man pages under /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/lib  /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1/bin
-patching script interpreter paths in /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1
-checking for references to /build in /nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1...
-/nix/store/3lcs8ncppjyvkps853v6bk4q0y6nnia5-gdbm-1.14.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38566
+base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
