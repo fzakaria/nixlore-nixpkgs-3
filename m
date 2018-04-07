@@ -1,17 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: consistent type for genericBuild phases
-Date: Fri, 06 Apr 2018 07:32:29 +0000
-Message-ID: <31682.c379172522@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 06:39:32 +0000
+Message-ID: <31682.c379436739@nixpkgs.nixlore.dev>
 In-Reply-To: <31682@nixpkgs.nixlore.dev>
 References: <31682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31682#issuecomment-379172522
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31682#issuecomment-379436739
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also it would allow to plug in third party tools such as neomake so that it would just have to run "buildPhase" (relevant discussion https://github.com/neomake/neomake/issues/1594)
+Yeah, we should collect all issues when build behavior isn't matched with building inside nix-shell
 
-I commented on the mailing list too: https://groups.google.com/forum/#!topic/nix-devel/FdrsuYeQk6Q
+I know of two other things:
+1. unpackPhase in builder makes `cd ..` into unpacked folder, while in nix-shell it doesn't
+2. nix-shell doesn't set all build hooks. So `configurePhase` or even `eval "$configurePhase"` doesn't work for some build systems (CMake, I think)
