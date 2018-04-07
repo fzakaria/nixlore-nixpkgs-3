@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytorch-0.3 with cuda and cudnn
-Date: Sat, 07 Apr 2018 05:44:14 +0000
-Message-ID: <32438.closed.1523079854@nixpkgs.nixlore.dev>
-In-Reply-To: <32438@nixpkgs.nixlore.dev>
-References: <32438@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Daedalus wallet
+Date: Sat, 07 Apr 2018 19:05:02 +0000
+Message-ID: <32516.c379491801@nixpkgs.nixlore.dev>
+In-Reply-To: <32516@nixpkgs.nixlore.dev>
+References: <32516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32516#issuecomment-379491801
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Does the recent official release of daedalus for linux change the way we should integrate it in nixos? What is your recommendation @domenkozar, @cleverca22?
