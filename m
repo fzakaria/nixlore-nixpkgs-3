@@ -1,15 +1,21 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spin: fix build
-Date: Sat, 07 Apr 2018 10:29:41 +0000
-Message-ID: <38542.c379459646@nixpkgs.nixlore.dev>
-In-Reply-To: <38542@nixpkgs.nixlore.dev>
-References: <38542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
+Date: Sat, 07 Apr 2018 10:50:16 +0000
+Message-ID: <38533.rc179914117@nixpkgs.nixlore.dev>
+In-Reply-To: <38533.rc179905293@nixpkgs.nixlore.dev>
+References: <38533@nixpkgs.nixlore.dev> <38533.rc179905293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38542#issuecomment-379459646
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#discussion_r179914117
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, I tried to download the archive, using multiple servers located in different Asia countries, and I got the same file (never experienced reCaptcha).
+> diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchurl, mono, sqlite, makeWrapper, unzip }:
+> +
+> +stdenv.mkDerivation rec {
+
+Yes, I want to do this in a following update to the package. Since it is my first attempt to create a package I wanted to start simple and improve later on.
