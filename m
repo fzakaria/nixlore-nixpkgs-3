@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Sat, 07 Apr 2018 05:55:30 +0000
-Message-ID: <38483.rc179909448@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 06:01:11 +0000
+Message-ID: <38483.rc179909536@nixpkgs.nixlore.dev>
 In-Reply-To: <38483.rc179871796@nixpkgs.nixlore.dev>
 References: <38483@nixpkgs.nixlore.dev> <38483.rc179871796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#discussion_r179909448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#discussion_r179909536
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    # packages that use ftfy are spacy and textacy which both support
 >    # python 2 and 3, they have pinned ftfy to the v4 branch.
 
-Ah, right. This commit needs to be removed. I've accidentally merged this one before.
+Done. I've force-pushed to the branch.
