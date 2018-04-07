@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.ewmh: init at 0.1.6
-Date: Sat, 07 Apr 2018 10:10:18 +0000
-Message-ID: <38532.c379458644@nixpkgs.nixlore.dev>
-In-Reply-To: <38532@nixpkgs.nixlore.dev>
-References: <38532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: provide free derivation by default
+Date: Sat, 07 Apr 2018 10:11:33 +0000
+Message-ID: <38513.c379458702@nixpkgs.nixlore.dev>
+In-Reply-To: <38513@nixpkgs.nixlore.dev>
+References: <38513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38532#issuecomment-379458644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513#issuecomment-379458702
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38532&attempt_id=546b52ae-5aea-466e-92cc-8a5bf2aa3993)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38513&attempt_id=d4076ef4-900b-41c0-813c-0ad2443ee626)
 
-Attempted: python2.pkgs.ewmh, python3.pkgs.ewmh
+Attempted: clementine
 
 Partial log (click to expand)
 ```
-Successfully installed ewmh-0.1.6
-/build/ewmh-0.1.6
+glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/459rhvda7gxnq9j5997imndld7qw0ac1-python2.7-ewmh-0.1.6
+shrinking RPATHs of ELF executables and libraries in /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1
+shrinking /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1/bin/clementine-tagreader
+shrinking /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1/bin/clementine
 strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/459rhvda7gxnq9j5997imndld7qw0ac1-python2.7-ewmh-0.1.6/lib
-patching script interpreter paths in /nix/store/459rhvda7gxnq9j5997imndld7qw0ac1-python2.7-ewmh-0.1.6
-checking for references to /build in /nix/store/459rhvda7gxnq9j5997imndld7qw0ac1-python2.7-ewmh-0.1.6...
-/nix/store/459rhvda7gxnq9j5997imndld7qw0ac1-python2.7-ewmh-0.1.6
-/nix/store/0abdmkapnbcq3zjz3qnal13bariar8v1-python3.6-ewmh-0.1.6
+stripping (with command strip and flags -S) in /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1/bin
+patching script interpreter paths in /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1
+checking for references to /build in /nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1...
+/nix/store/xcr05zy9xr94ggsn1vvlfl4srn6sifmx-clementine-free-1.3.1
 ```
