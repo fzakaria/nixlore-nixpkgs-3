@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iasl: 20170303 -> 20180313
-Date: Sat, 07 Apr 2018 15:56:12 +0000
-Message-ID: <38557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iasl: 20170303 -> 20180313
+Date: Sat, 07 Apr 2018 15:56:13 +0000
+Message-ID: <38557.patch.6961b585d370@nixpkgs.nixlore.dev>
+In-Reply-To: <38557@nixpkgs.nixlore.dev>
+References: <38557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38557/commits/6961b585d3705bee5b1d22ddf4c3ce2b7923bb81
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - ran ‘/nix/store/hqhn3nlmqm58nkh71a97sd5s60yd2fdd-iasl-20180313/bin/iasl -h’ got 0 exit code
 - directory tree listing: https://gist.github.com/15e34bd3c2286ed995ac1e3040a1e568
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38557
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 5e0970ea12f4..22f80ae559f7 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iasl-${version}";
+-  version = "20170303";
++  version = "20180313";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "1dc933rr11gv1nlaf5j8ih1chdakbjbjkn34jgbm330zppmck4y0";
++    sha256 = "05ab2xfv9wqwbzjaa9xqgrvvan87rxv29hw48h1gcckpc5smp2wm";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
