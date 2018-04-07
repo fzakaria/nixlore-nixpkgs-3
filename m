@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
-Date: Sat, 07 Apr 2018 16:43:47 +0000
-Message-ID: <37401.c379482911@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 17:04:31 +0000
+Message-ID: <37401.c379484268@nixpkgs.nixlore.dev>
 In-Reply-To: <37401@nixpkgs.nixlore.dev>
 References: <37401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#issuecomment-379482911
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#issuecomment-379484268
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A more to-the-point question: Is there a significant body of that code that wouldn't be likely to be broken by the other work ongoing to improve and clean up cross-compilation anyway?
+We can add a deprecated `isArm` for a while, it's no big deal.
