@@ -1,19 +1,31 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 7.5p1 -> 7.6p1
-Date: Sat, 07 Apr 2018 11:37:50 +0000
-Message-ID: <38534.r110253464@nixpkgs.nixlore.dev>
-In-Reply-To: <38534@nixpkgs.nixlore.dev>
-References: <38534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balsa: init at 2.5.5
+Date: Sat, 07 Apr 2018 11:44:02 +0000
+Message-ID: <38546.c379463505@nixpkgs.nixlore.dev>
+In-Reply-To: <38546@nixpkgs.nixlore.dev>
+References: <38546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38534#pullrequestreview-110253464
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38546#issuecomment-379463505
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38546&attempt_id=68883205-5477-43b6-ad0b-d3d2faa738ca)
 
-LGTM but I am currently not using openssh_hpn so I can not do proper tests at the moment.
+The following builds were skipped because they don't evaluate on x86_64-darwin: balsa
 
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
