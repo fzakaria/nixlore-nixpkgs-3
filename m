@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: introduce meta.supported
-Date: Sat, 07 Apr 2018 10:02:39 +0000
-Message-ID: <38544.c379458284@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 10:06:13 +0000
+Message-ID: <38544.c379458463@nixpkgs.nixlore.dev>
 In-Reply-To: <38544@nixpkgs.nixlore.dev>
 References: <38544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38544#issuecomment-379458284
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38544#issuecomment-379458463
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38544&attempt_id=88ebf109-f81a-41d2-ad63-6cdde933b0ce)
-
-Attempted: stdenv
-
-Partial log (click to expand)
-```
-/nix/store/yq16vcdl95kfqjzq23lxhin38i3whlyj-stdenv-linux
-```
+Hrm, this shouldn't rebuild anything...
