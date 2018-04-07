@@ -1,44 +1,27 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Google compute engine image uses wrong MTU for eth0
-Date: Sat, 07 Apr 2018 09:24:49 +0000
-Message-ID: <38543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: provide free derivation by default
+Date: Sat, 07 Apr 2018 09:34:45 +0000
+Message-ID: <38513.rc179912876@nixpkgs.nixlore.dev>
+In-Reply-To: <38513.rc179909343@nixpkgs.nixlore.dev>
+References: <38513@nixpkgs.nixlore.dev> <38513.rc179909343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38543
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513#discussion_r179912876
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+> @@ -104,46 +106,26 @@ let
+> [...]
+>      enableParallelBuilding = true;
+>      meta = with stdenv.lib; {
+>        homepage = http://www.clementine-player.org;
+>        description = "Spotify integration for Clementine";
+>        # The blob itself is Apache-licensed, although libspotify is unfree.
+> -      license = licenses.asl20;
+> +      # Therefore the license will be marked as `unfree` because of its dependencies.
+> +      license = licenses.unfree;
 
-The MTU of the ethernet should be set to 1460 on google cloud platform, but it is set to 1500. For me this has occasionally, but not always caused the ssh terminal to hang when lots of data is being printed, and I assume could be causing other people issues. 
-
-from https://cloud.google.com/compute/docs/troubleshooting/general-tips -
-```
-The VPC network has a maximum transmission unit (MTU) of 1460 bytes for Linux images 
-...
- For custom images, set the MTU to 1460 for custom Linux images and Windows Server images to avoid the increased latency and packet overhead caused by fragmentation.
-```
-
-### Steps to reproduce
-
-Create a google compute engine nixos image from https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/google-compute-image.nix
-
-observe the mtu on eth0 is 1500.
-
-Set the following:
-```networking.interfaces.eth0.mtu = 1460;```  to fix the issue.
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131807.489a14add9a (Impala)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38543
+I'll change that for now. The original issue was filed because of the package shipped with a free license, but `libspotify` broke the evaluation on systems which disallow unfree packages. However the affected package is now named `clementineUnfree`, so I guess that it should be sufficiently obvious :)
