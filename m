@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetds: 1.00.70 -> 1.00.80
-Date: Sat, 07 Apr 2018 16:46:21 +0000
-Message-ID: <38561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetds: 1.00.70 -> 1.00.80
+Date: Sat, 07 Apr 2018 16:46:22 +0000
+Message-ID: <38561.patch.f236c4d3ff8d@nixpkgs.nixlore.dev>
+In-Reply-To: <38561@nixpkgs.nixlore.dev>
+References: <38561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38561/commits/f236c4d3ff8d7a886b5d5cd98935e748fe8fa4ea
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.00.80 with grep in /nix/store/wznadivgkf087g4rn7hnaxs9d7p3ni6v-freetds-1.00.80
 - directory tree listing: https://gist.github.com/12294dc828716a83c0071c5ce265a1ba
-
-
-
-cc @peterhoeg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38561
-base-commit: 95ece9efe5104522ed024e3858d46f17bc6aaf16
+ pkgs/development/libraries/freetds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/freetds/default.nix b/pkgs/development/libraries/freetds/default.nix
+index d764121e8d6b..b097e5cbb64c 100644
+--- a/pkgs/development/libraries/freetds/default.nix
++++ b/pkgs/development/libraries/freetds/default.nix
+@@ -6,11 +6,11 @@ assert odbcSupport -> unixODBC != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "freetds-${version}";
+-  version = "1.00.70";
++  version = "1.00.80";
+ 
+   src = fetchurl {
+     url    = "http://www.freetds.org/files/stable/${name}.tar.bz2";
+-    sha256 = "1ydh0c89nb6wh6wakbkqad7mdwpymygvgbcrk8c2mp7abgv1jqzp";
++    sha256 = "17s15avxcyhfk0zsj8rggizhpd2j2sa41w5xlnshzd2r3piqyl6k";
+   };
+ 
+   configureFlags = [
