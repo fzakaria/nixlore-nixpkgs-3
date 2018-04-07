@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harfbuzz: 1.7.5 -> 1.7.6
-Date: Sat, 07 Apr 2018 15:53:27 +0000
-Message-ID: <38555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz: 1.7.5 -> 1.7.6
+Date: Sat, 07 Apr 2018 15:53:28 +0000
+Message-ID: <38555.patch.1a59c8d09cd5@nixpkgs.nixlore.dev>
+In-Reply-To: <38555@nixpkgs.nixlore.dev>
+References: <38555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38555/commits/1a59c8d09cd5e30e14dd9a8bc8e59ad9e4fc3d19
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.7.6 with grep in /nix/store/q29jj339iyq46gh6dx7zrpbgx07b7826-harfbuzz-1.7.6
 - directory tree listing: https://gist.github.com/ea2a4f299a574853f5fa5137ff8505ca
-
-
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38555
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index bb68ae94a7f0..2c59fb3f9ea6 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "1.7.5";
++  version = "1.7.6";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
+-    sha256 = "84574e1b1f65ca694cb8fb6905309665c0368af18a312357f8ff886ee2f29563";
++    sha256 = "16rf7qwgy1gza74v2ws79zdwwb1lpvgz2abwwm8ws9j82cwysyys";
+   };
+ 
+   outputs = [ "out" "dev" ];
