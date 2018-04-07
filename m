@@ -1,27 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_pytorch:_0.2.0_=E2=86=92_0.3.1_with_CUDA_and_cu?= =?utf-8?q?DNN?=
-Date: Sat, 07 Apr 2018 19:52:11 +0000
-Message-ID: <38530.rc179926316@nixpkgs.nixlore.dev>
-In-Reply-To: <38530.rc179924919@nixpkgs.nixlore.dev>
-References: <38530@nixpkgs.nixlore.dev> <38530.rc179924919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: introduce meta.supported
+Date: Sat, 07 Apr 2018 20:01:33 +0000
+Message-ID: <38544.c379495419@nixpkgs.nixlore.dev>
+In-Reply-To: <38544@nixpkgs.nixlore.dev>
+References: <38544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530#discussion_r179926316
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38544#issuecomment-379495419
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8469,7 +8469,17 @@ in {
-> [...]
-> +  };
-> +
-> +  pytorchWithCuda = self.pytorch.override {
-> +    cudaSupport = true;
-> +  };
-> +
-> +  pytorchWithoutCuda = self.pytorch.override {
-> +    cudaSupport = false;
-
-You need to merge with master or release-18.03 or something.
+My main goal here is to fix the nix build, I'm fine with closing or reverting this if somebody implements the allowBroken changes.
