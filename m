@@ -1,38 +1,44 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easytag: add opus support
-Date: Sat, 07 Apr 2018 14:08:54 +0000
-Message-ID: <38549.patch.04b592e0fa18@nixpkgs.nixlore.dev>
-In-Reply-To: <38549@nixpkgs.nixlore.dev>
-References: <38549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spin: fix build
+Date: Sat, 07 Apr 2018 14:09:33 +0000
+Message-ID: <38542.c379472083@nixpkgs.nixlore.dev>
+In-Reply-To: <38542@nixpkgs.nixlore.dev>
+References: <38542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38549/commits/04b592e0fa18b530287bff8c69db2b5d1112bed4
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38542#issuecomment-379472083
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/easytag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is strange. I've also tried to download the archive from different locations (all in Germany, where I live). However I'm always confronted with reCaptcha:
 
-diff --git a/pkgs/applications/audio/easytag/default.nix b/pkgs/applications/audio/easytag/default.nix
-index 1ca2570fd4bd..e3263c944f45 100644
---- a/pkgs/applications/audio/easytag/default.nix
-+++ b/pkgs/applications/audio/easytag/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, intltool, gtk3, glib, libid3tag, id3lib, taglib
--, libvorbis, libogg, flac, itstool, libxml2, gsettings-desktop-schemas
-+, libvorbis, libogg, opusfile, flac, itstool, libxml2, gsettings-desktop-schemas
- , gnome3, wrapGAppsHook
- }:
- 
-@@ -18,7 +18,7 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig intltool itstool libxml2 wrapGAppsHook ];
-   buildInputs = [
--    gtk3 glib libid3tag id3lib taglib libvorbis libogg flac
-+    gtk3 glib libid3tag id3lib taglib libvorbis libogg opusfile flac
-     gsettings-desktop-schemas gnome3.defaultIconTheme
-   ];
- 
+```
+$ wget http://spinroot.com/spin/Src/spin648.tar.gz                 ~
+--2018-04-07 15:59:10--  http://spinroot.com/spin/Src/spin648.tar.gz
+Resolving spinroot.com (spinroot.com)... 104.28.11.21, 104.28.10.21, 2400:cb00:2048:1::681c:a15, ...
+Connecting to spinroot.com (spinroot.com)|104.28.11.21|:80... connected.
+HTTP request sent, awaiting response... 403 Forbidden
+2018-04-07 15:59:10 ERROR 403: Forbidden.
+```
+After solving the captcha in a browser and downloading the archive I have an other archive then you. 
+
+```
+$ sha256sum spin648.tar.gz                    
+f092e880f31ff7e0cb12888a6e3ad851d5ebbb2b281fcb8208e21ce94afceae6  spin648.tar.gz
+```
+```
+$ du -b spin648.tar.gz                                                      
+544579	spin648.tar.gz
+```
+
+I'm really confused. We resolve the domain name to the same IP address and should therefore be connected to the same webserver (assuming there is no sort of cluster involved).
+
+After unzipping the first layer I have the same archive as you.
+
+```
+$ gunzip -c spin648.tar.gz > spin.tar.gz                                               
+$ sha256sum spin.tar.gz                                                                
+0035bb114157a759e047c7f94ede0a3d7149003893914c9bbdff45e074ab6ae7  spin.tar.gz
+```
