@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getmail: 5.5 -> 5.6
-Date: Sat, 07 Apr 2018 20:59:11 +0000
-Message-ID: <38570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getmail: 5.5 -> 5.6
+Date: Sat, 07 Apr 2018 20:59:12 +0000
+Message-ID: <38570.patch.27c9bd664775@nixpkgs.nixlore.dev>
+In-Reply-To: <38570@nixpkgs.nixlore.dev>
+References: <38570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38570/commits/27c9bd664775685b6186d32b62095df3435bc240
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,11 +45,27 @@ These checks were done:
 - ran ‘/nix/store/m5b7cgi58ahzp7n1j6x7gjxjm77fsj9i-getmail-5.6/bin/getmail_mbox --help’ got 0 exit code
 - found 5.6 with grep in /nix/store/m5b7cgi58ahzp7n1j6x7gjxjm77fsj9i-getmail-5.6
 - directory tree listing: https://gist.github.com/05a73027c43a157053c33c4886d466f8
-
-
-
-cc @7c6f434c @domenkozar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38570
-base-commit: e1dee4efcbffc72260025078bf8297a3b732509c
+ pkgs/tools/networking/getmail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/getmail/default.nix b/pkgs/tools/networking/getmail/default.nix
+index 4a358255b10c..224c7a4ab484 100644
+--- a/pkgs/tools/networking/getmail/default.nix
++++ b/pkgs/tools/networking/getmail/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, python2Packages }:
+ 
+ python2Packages.buildPythonApplication rec {
+-  version = "5.5";
++  version = "5.6";
+   name = "getmail-${version}";
+   namePrefix = "";
+ 
+   src = fetchurl {
+     url = "http://pyropus.ca/software/getmail/old-versions/${name}.tar.gz";
+-    sha256 = "0l43lbnrnyyrq8mlnw37saq6v0mh3nkirdq1dwnsrihykzjjwf70";
++    sha256 = "16nmvj80szr6yvcxxgmxn2lxqpjqqj4xg5a0b66zhvck6j42q3a6";
+   };
+ 
+   doCheck = false;
