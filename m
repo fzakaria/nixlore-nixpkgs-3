@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: include numpy in python environment
-Date: Sat, 07 Apr 2018 09:06:40 +0000
-Message-ID: <37595.r110250802@nixpkgs.nixlore.dev>
-In-Reply-To: <37595@nixpkgs.nixlore.dev>
-References: <37595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFirefox: update icon location
+Date: Sat, 07 Apr 2018 14:18:59 +0000
+Message-ID: <37636.c379472735@nixpkgs.nixlore.dev>
+In-Reply-To: <37636@nixpkgs.nixlore.dev>
+References: <37636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37595#pullrequestreview-110250802
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37636#issuecomment-379472735
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-@FRidh I'll let you merge this one.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@ttuegel Needs backporting to 18.03, please see #38536
