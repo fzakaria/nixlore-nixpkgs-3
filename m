@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5-threadsafe: 1.10.1 -> 1.10.2
-Date: Sat, 07 Apr 2018 15:36:11 +0000
-Message-ID: <38553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5-threadsafe: 1.10.1 -> 1.10.2
+Date: Sat, 07 Apr 2018 15:36:12 +0000
+Message-ID: <38553.patch.e9dbe1a2a31c@nixpkgs.nixlore.dev>
+In-Reply-To: <38553@nixpkgs.nixlore.dev>
+References: <38553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38553/commits/e9dbe1a2a31c4ad02ff6118449c2b476b706a094
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -65,7 +67,25 @@ These checks were done:
 - ran ‘/nix/store/29yg9dx5p3ppcvyz7fk2lb14hmmy2slj-hdf5-1.10.2/bin/h5cc --help’ got 0 exit code
 - found 1.10.2 with grep in /nix/store/29yg9dx5p3ppcvyz7fk2lb14hmmy2slj-hdf5-1.10.2
 - directory tree listing: https://gist.github.com/aedb29e367d0b709b77bbdc794b96dd6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38553
-base-commit: 3e37d2e2a65d076c0855517f782d0b5ca8f88c02
+ pkgs/tools/misc/hdf5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 2c1ba43a5587..494616d2b485 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -17,11 +17,11 @@ assert !cpp || mpi == null;
+ let inherit (stdenv.lib) optional optionals; in
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.10.1";
++  version = "1.10.2";
+   name = "hdf5-${version}";
+   src = fetchurl {
+     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/${name}/src/${name}.tar.bz2";
+-    sha256 = "1wpbi15za7kbsvih88kfcxblw412pjndl16x88dgnqr47piy2p4w";
++    sha256 = "0wfb3w6dzi6zr2g1sdswqy9lxbp7yr4blvyi7k2xya7izmxmpb8w";
+  };
+ 
+   passthru = {
