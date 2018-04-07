@@ -1,45 +1,37 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 0.26.1 -> 0.27.2
-Date: Sat, 07 Apr 2018 02:40:13 +0000
-Message-ID: <38538.patch.29473c5208c8@nixpkgs.nixlore.dev>
-In-Reply-To: <38538@nixpkgs.nixlore.dev>
-References: <38538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: allow basic auth passwords to be specified in a file
+Date: Sat, 07 Apr 2018 03:38:45 +0000
+Message-ID: <38539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38538/commits/29473c5208c8db7856f2d23971b2a4441cc9f711
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38539
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 4c7d1649832e..3cf460539699 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -26,20 +26,16 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.26.1";
-+  version = "0.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "1rm15qj743k376skjxyyfmzwajx3rb8z2inzc4309kl98jfw3cw0";
-+    sha256 = "00hcjs5hbayamckcsfd92s7f3da9jv5nm5ygvwinyc7ml7gn66i3";
-   };
- 
-   patches = [
--    (fetchpatch { # Update pynacl dependency
--      url = "https://github.com/matrix-org/synapse/pull/2888.patch";
--      sha256 = "0gr9vwv02ps17d6pzassp9xmj1qbdgxwn1z4kckx4x964zzhyn4f";
--    })
-     ./matrix-synapse.patch
-   ];
- 
+Currently, basic auth passwords must be stored in plain text in the Nix store, which is insecure.
+
+###### Things done
+
+Adds an option to specify a htpasswd file for basic auth, which may be stored outside of the Nix store. Ideally, we would remove the ability to specify plain text basic auth passwords, and only allow hashed passwords or an external htpasswd, but this PR fixes the biggest issue. This will also check one of the boxes in #24288.
+
+cc @globin
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38539
+base-commit: 1d129ed65f473adffce894825d9bd410ebd91e26
