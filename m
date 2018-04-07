@@ -1,21 +1,15 @@
 From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: init at 2.0.3.3
-Date: Sat, 07 Apr 2018 10:50:16 +0000
-Message-ID: <38533.rc179914117@nixpkgs.nixlore.dev>
-In-Reply-To: <38533.rc179905293@nixpkgs.nixlore.dev>
-References: <38533@nixpkgs.nixlore.dev> <38533.rc179905293@nixpkgs.nixlore.dev>
+Date: Sat, 07 Apr 2018 10:54:25 +0000
+Message-ID: <38533.c379460918@nixpkgs.nixlore.dev>
+In-Reply-To: <38533@nixpkgs.nixlore.dev>
+References: <38533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#discussion_r179914117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38533#issuecomment-379460918
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchurl, mono, sqlite, makeWrapper, unzip }:
-> +
-> +stdenv.mkDerivation rec {
-
-Yes, I want to do this in a following update to the package. Since it is my first attempt to create a package I wanted to start simple and improve later on.
+@Infinisil I think I completed all your requests !
