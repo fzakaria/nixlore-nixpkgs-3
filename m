@@ -1,37 +1,32 @@
-From: "xeji" <xeji@cat3.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] itk: 4.11.0 -> 4.12.2, fix build
-Date: Sun, 08 Apr 2018 01:05:11 +0000
-Message-ID: <38586.patch.dc4521371a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Merge #37267: libvorbis, tremor: CVE-2018-5146 updates + SDL build impurity.
+Date: Sun, 08 Apr 2018 01:05:12 +0000
+Message-ID: <38586.patch.ca5ee61eaa33@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/dc4521371a177ccc6ca1fed77c310aa0a1aadb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/ca5ee61eaa33d036fe75778b89e0ca0368ecc818
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 65cf33571557af2574289f504176745512389717)
 ---
- pkgs/development/libraries/itk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/tremor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
-index 10c160eacc6e..bb90ec4831ac 100644
---- a/pkgs/development/libraries/itk/default.nix
-+++ b/pkgs/development/libraries/itk/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, fetchpatch, cmake, libX11, libuuid, xz, vtk }:
+diff --git a/pkgs/development/libraries/tremor/default.nix b/pkgs/development/libraries/tremor/default.nix
+index 5609f1d67d17..6c6d144f9942 100644
+--- a/pkgs/development/libraries/tremor/default.nix
++++ b/pkgs/development/libraries/tremor/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchgit, autoreconfHook, pkgconfig, libogg }:
  
  stdenv.mkDerivation rec {
--  name = "itk-4.13.0";
-+  name = "itk-4.12.2";
+-  name = "tremor-unstable-2018-03-16";
++  name = "tremor-git-${src.rev}";
  
-   src = fetchurl {
--    url = mirror://sourceforge/itk/InsightToolkit-4.13.0.tar.xz;
--    sha256 = "09d1gmqx3wbdfgwf7r91r12m2vknviv0i8wxwh2q9w1vrpizrczy";
-+    url = mirror://sourceforge/itk/InsightToolkit-4.12.2.tar.xz;
-+    sha256 = "1qw9mxbh083siljygahl4gdfv91xvfd8hfl7ghwii19f60xrvn2w";
-   };
- 
-   cmakeFlags = [
+   src = fetchgit {
+     url = https://git.xiph.org/tremor.git;
