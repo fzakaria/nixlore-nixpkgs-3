@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cheat: 2.2.2 -> 2.2.3
-Date: Sun, 08 Apr 2018 02:31:03 +0000
-Message-ID: <38590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cheat: 2.2.2 -> 2.2.3
+Date: Sun, 08 Apr 2018 02:31:04 +0000
+Message-ID: <38590.patch.d824354badd0@nixpkgs.nixlore.dev>
+In-Reply-To: <38590@nixpkgs.nixlore.dev>
+References: <38590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38590/commits/d824354badd02626b7234569209ad34da465e4d9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,29 @@ These checks were done:
 - ran ‘/nix/store/m8yp4ml3jvxhbci1fjg34b27pvpzq9pr-cheat-2.2.3/bin/cheat --version’ and found version 2.2.3
 - found 2.2.3 with grep in /nix/store/m8yp4ml3jvxhbci1fjg34b27pvpzq9pr-cheat-2.2.3
 - directory tree listing: https://gist.github.com/661cfb129e250e70cce3e717f95e1ca9
-
-
-
-cc @mic92 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38590
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/applications/misc/cheat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cheat/default.nix b/pkgs/applications/misc/cheat/default.nix
+index 4ef1adb8e6cc..ad3f65346593 100644
+--- a/pkgs/applications/misc/cheat/default.nix
++++ b/pkgs/applications/misc/cheat/default.nix
+@@ -4,7 +4,7 @@ with python3Packages;
+ buildPythonApplication rec {
+   name = "${pname}-${version}";
+   pname = "cheat";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   propagatedBuildInputs = [ docopt pygments ];
+ 
+@@ -12,7 +12,7 @@ buildPythonApplication rec {
+     owner = "chrisallenlane";
+     repo = "cheat";
+     rev = version;
+-    sha256 = "1da4m4n6nivjakpll6jj0aszrv24g2zax74034lzpv3pbh84fvas";
++    sha256 = "1p9a54fax3b1ilqcwdlccy08ww3igwsyzcyikqivaxj5p6mqq6wl";
+   };
+   # no tests available
+   doCheck = false;
