@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: 1.10.24 -> 1.12.6
-Date: Sun, 08 Apr 2018 02:45:57 +0000
-Message-ID: <38581.c379515006@nixpkgs.nixlore.dev>
-In-Reply-To: <38581@nixpkgs.nixlore.dev>
-References: <38581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-glib: 0.108 -> 0.110
+Date: Sun, 08 Apr 2018 02:46:53 +0000
+Message-ID: <38582.c379515044@nixpkgs.nixlore.dev>
+In-Reply-To: <38582@nixpkgs.nixlore.dev>
+References: <38582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38581#issuecomment-379515006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582#issuecomment-379515044
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38581&attempt_id=ef0fab63-6440-4ddb-8d60-17fe6c0d8a1a)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38582&attempt_id=e2d3f18d-0d2a-4155-8026-5148a4e5f37a)
 
-Attempted: dbus
+Attempted: dbus-glib
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/8h536p4s9cnvpcp5av6c7r5j821y0pdg-dbus-1.12.6-lib/lib
-patching script interpreter paths in /nix/store/8h536p4s9cnvpcp5av6c7r5j821y0pdg-dbus-1.12.6-lib
-checking for references to /build in /nix/store/8h536p4s9cnvpcp5av6c7r5j821y0pdg-dbus-1.12.6-lib...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fkch3zi2jinkxf44akifqgx360nnh9fi-dbus-1.12.6-doc
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fkch3zi2jinkxf44akifqgx360nnh9fi-dbus-1.12.6-doc
-checking for references to /build in /nix/store/fkch3zi2jinkxf44akifqgx360nnh9fi-dbus-1.12.6-doc...
-Moving /nix/store/pin15j13czabhrrsi3336q24npsk4l51-dbus-1.12.6/bin/dbus-launch to /nix/store/8h536p4s9cnvpcp5av6c7r5j821y0pdg-dbus-1.12.6-lib/bin/dbus-launch
-rmdir: failed to remove '/nix/store/pin15j13czabhrrsi3336q24npsk4l51-dbus-1.12.6/bin': Directory not empty
-/nix/store/pin15j13czabhrrsi3336q24npsk4l51-dbus-1.12.6
+============================================================================
+make[3]: *** [Makefile:833: test-suite.log] Error 1
+make[3]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make[2]: *** [Makefile:941: check-TESTS] Error 2
+make[2]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make[1]: *** [Makefile:1011: check-am] Error 2
+make[1]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make: *** [Makefile:524: check-recursive] Error 1
+builder for '/nix/store/l9wxzl3ajg0hkg4bij28w14176j03ld6-dbus-glib-0.110.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/l9wxzl3ajg0hkg4bij28w14176j03ld6-dbus-glib-0.110.drv' failed
 ```
