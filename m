@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confclerk: 0.6.1 -> 0.6.4
-Date: Sun, 08 Apr 2018 00:42:14 +0000
-Message-ID: <38584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confclerk: 0.6.1 -> 0.6.4
+Date: Sun, 08 Apr 2018 00:42:15 +0000
+Message-ID: <38584.patch.a4275197eec4@nixpkgs.nixlore.dev>
+In-Reply-To: <38584@nixpkgs.nixlore.dev>
+References: <38584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38584/commits/a4275197eec4838f6534a5f2b0f4e30deef8825f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.6.4 with grep in /nix/store/r8p6g80aawh16ixw0f29k3y88z3gjwkh-confclerk-0.6.4
 - directory tree listing: https://gist.github.com/bc73c35c3cf2429de20668a18ae13885
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38584
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/applications/misc/confclerk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/confclerk/default.nix b/pkgs/applications/misc/confclerk/default.nix
+index 7781f0df853a..661a00a06616 100644
+--- a/pkgs/applications/misc/confclerk/default.nix
++++ b/pkgs/applications/misc/confclerk/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, qt4, qmake4Hook }:
+ 
+-let version = "0.6.1"; in
++let version = "0.6.4"; in
+ stdenv.mkDerivation {
+   name = "confclerk-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.toastfreeware.priv.at/tarballs/confclerk/confclerk-${version}.tar.gz";
+-    sha256 = "1wprndshmc7k1919n7k93c4ha2jp171q31gx7xsbzx7g4sw6432g";
++    sha256 = "10rhg44px4nvbkd3p341cmp2ds43jn8r4rvgladda9v8zmsgr2b3";
+   };
+ 
+   buildInputs = [ qt4 ];
