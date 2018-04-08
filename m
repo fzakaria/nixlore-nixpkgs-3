@@ -1,28 +1,29 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.03] Freeorion : Multiple issues with loading the game.
-Date: Sun, 08 Apr 2018 23:42:24 +0000
-Message-ID: <38615.c379592206@nixpkgs.nixlore.dev>
-In-Reply-To: <38615@nixpkgs.nixlore.dev>
-References: <38615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add `stubby` DNS-over-TLS service module
+Date: Sun, 08 Apr 2018 23:44:41 +0000
+Message-ID: <38586.rc179966422@nixpkgs.nixlore.dev>
+In-Reply-To: <38586.rc179947983@nixpkgs.nixlore.dev>
+References: <38586@nixpkgs.nixlore.dev> <38586.rc179947983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38615#issuecomment-379592206
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179966422
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is crazy.. After disabling the autosave and playing through 3 turns, I am thrown back at Menu with the same message as in OP "Disconnected from server", and I am thrown back into menu if I try to load the game.
+> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +    idle_timeout: ${cfg.idleTimeout}
+> +    listen_addresses:
+> +      ${listeners}
+> +    round_robin_upstreams: ${cfg.roundRobinUpstreams}
+> +    ${cfg.extraConfig}
+> +    upstream_recursive_servers:
+> +    ${cfg.upstreamServers}
+> +  '';
 
-However, I can quit freeorion and then load the game, I can proceed...
+Oh god, they're rolling their own YAML parser and it doesn't even work correctly :/ (yes YAML parsers are hard but JSON compatibility is the least they could do)
 
-The console spills the (almost) same error message, when I am thrown back to menu:
-```
-terminate called after throwing an instance of 'boost::archive::archive_exception'
-  what():  input stream error-Resource temporarily unavailable
-```
-The difference now is "Resource temporary unavailable" instead of "Success".
-
-I set the "Other" -> "Effects processing" to 1 for client UI and server. Lets see if this fixes anything.
-
-Edit: No, as soon as I load 3rd turn save and then hit next turn, I get to turn 4 and immediately thrown back to menu...
+Can you file an issue at their repo for this? If they don't fix this soon this module will just have to roll with the inflexible configuration method. I don't think adjusting our `toYAML` function for this is reasonable, as it does indeed work correctly (and since it outputs JSON, Nix can easily parse it again with `builtins.fromJSON`).
