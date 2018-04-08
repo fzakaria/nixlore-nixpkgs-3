@@ -1,95 +1,115 @@
 From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tlaps: init at 1.4.3
-Date: Sun, 08 Apr 2018 01:48:04 +0000
-Message-ID: <38589.patch.d14a4760541d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tlaplusToolbox: init at 1.5.6
+Date: Sun, 08 Apr 2018 01:48:05 +0000
+Message-ID: <38589.patch.c4ef846c924c@nixpkgs.nixlore.dev>
 In-Reply-To: <38589@nixpkgs.nixlore.dev>
 References: <38589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38589/commits/d14a4760541d59f37ea6397e7616a2e6f9697779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38589/commits/c4ef846c924ce35567386f7de6753511948118d9
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/tlaplus/tlaps.nix           | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/science/logic/tlaplus/tlaps.nix
+ .../science/logic/tlaplus/toolbox.nix         | 77 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/tlaplus/toolbox.nix
 
-diff --git a/pkgs/applications/science/logic/tlaplus/tlaps.nix b/pkgs/applications/science/logic/tlaplus/tlaps.nix
+diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
 new file mode 100644
-index 000000000000..9a78c1df8b17
+index 000000000000..5ce359dea0ec
 --- /dev/null
-+++ b/pkgs/applications/science/logic/tlaplus/tlaps.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, fetchurl
-+, makeWrapper
-+, stdenv
-+, ocaml, gawk, isabelle, cvc3, perl, wget, which
++++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
+@@ -0,0 +1,77 @@
++{ lib, fetchzip, makeWrapper, makeDesktopItem, stdenv
++, jre, swt, gtk, libXtst, glib
 +}:
 +
-+stdenv.mkDerivation rec {
-+  name = "tlaps-${version}";
-+  version = "1.4.3";
-+  src = fetchurl {
-+    url = "https://tla.msr-inria.inria.fr/tlaps/dist/current/tlaps-${version}.tar.gz";
-+    sha256 = "1w5z3ns5xxmhmp8r4x2kjmy3clqam935gmvx82imyxrr1bamx6gf";
++let
++  version = "1.5.6";
++  arch = "x86_64";
++
++  desktopItem = makeDesktopItem rec {
++    name = "TLA+Toolbox";
++    exec = "tla-toolbox";
++    icon = "tla-toolbox";
++    comment = "IDE for TLA+";
++    desktopName = name;
++    genericName = comment;
++    categories = "Application;Development";
++    extraEntries = ''
++      StartupWMClass=TLA+ Toolbox
++    '';
 +  };
 +
-+  buildInputs = [ ocaml isabelle cvc3 perl wget which ];
 +
-+  phases = [ "unpackPhase" "installPhase" ];
++in stdenv.mkDerivation {
++  name = "tla-toolbox-${version}";
++  src = fetchzip {
++    url = "https://tla.msr-inria.inria.fr/tlatoolbox/products/TLAToolbox-${version}-linux.gtk.${arch}.zip";
++    sha256 = "1h63mcbrkf4jcg6qncpqffdi0x665z0wlfdq43d67p411xcqmbw9";
++  };
++
++  buildInputs = [ makeWrapper  ];
++
++  phases = [ "installPhase" ];
 +
 +  installPhase = ''
-+    mkdir -pv "$out"
-+    export HOME="$out"
-+    export PATH=$out/bin:$PATH
++    mkdir -p "$out/bin"
++    cp -r "$src" "$out/toolbox"
++    chmod +w "$out/toolbox" "$out/toolbox/toolbox"
 +
-+    pushd zenon
-+    ./configure --prefix $out
-+    make
-+    make install
++    patchelf \
++      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
++      "$out/toolbox/toolbox"
++
++    makeWrapper $out/toolbox/toolbox $out/bin/tla-toolbox \
++      --run "set -x; cd $out/toolbox" \
++      --add-flags "-data ~/.tla-toolbox" \
++      --prefix PATH : "${jre}/bin" \
++      --prefix LD_LIBRARY_PATH : "${swt}/lib:${gtk}/lib:${libXtst}/lib:${glib}/lib"
++
++    echo -e "\nCreating TLA Toolbox icons..."
++    pushd "$src"
++    for icon_in in $(find . -path "./plugins/*/icons/full/etool16/tla_launch_check_wiz_*.png")
++    do
++      icon_size=$(echo $icon_in | grep -Po "wiz_\K[0-9]+")
++      icon_out="$out/share/icons/hicolor/$icon_size""x$icon_size/apps/tla-toolbox.png"
++      mkdir -p "$(dirname $icon_out)"
++      cp "$icon_in" "$icon_out"
++    done
 +    popd
 +
-+    pushd isabelle
-+    isabelle build -b Pure
-+    popd
-+
-+    pushd tlapm
-+    ./configure --prefix $out
-+    make all
-+    make install
++    echo -e "\nCreating TLA Toolbox desktop entry..."
++    cp -r "${desktopItem}/share/applications"* "$out/share/applications"
 +  '';
 +
 +  meta = {
-+    description = "Mechanically check TLA+ proofs";
++    homepage = http://research.microsoft.com/en-us/um/people/lamport/tla/toolbox.html;
++    description = "IDE for the TLA+ tools";
 +    longDescription = ''
-+      TLA+ is a general-purpose formal specification language that is
-+      particularly useful for describing concurrent and distributed
-+      systems. The TLA+ proof language is declarative, hierarchical,
-+      and scalable to large system specifications. It provides a
-+      consistent abstraction over the various “backend” verifiers.
++      Integrated development environment for the TLA+ tools, based on Eclipse. You can use it
++      to create and edit your specs, run the PlusCal translator, view the pretty-printed
++      versions of your modules, run the TLC model checker, and run TLAPS, the TLA+ proof system.
 +    '';
-+    homepage    = https://tla.msr-inria.inria.fr/tlaps/content/Home.html;
-+    license     = stdenv.lib.licenses.bsd2;
-+    platforms   = stdenv.lib.platforms.unix;
++    # http://lamport.azurewebsites.net/tla/license.html
++    license = with lib.licenses; [ mit ];
++    platforms = stdenv.lib.platforms.linux;
 +    maintainers = [ stdenv.lib.maintainers.badi ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb07c9b5ea36..67b3a2ec5c80 100644
+index 67b3a2ec5c80..04b8e1fa0d0a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20029,6 +20029,8 @@ with pkgs;
-   z3 = callPackage ../applications/science/logic/z3 { python = python2; };
+@@ -20030,6 +20030,7 @@ with pkgs;
  
    tlaplus = callPackage ../applications/science/logic/tlaplus {};
-+  tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {};
-+
+   tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {};
++  tlaplusToolbox = callPackage ../applications/science/logic/tlaplus/toolbox.nix {gtk = gtk2;};
+ 
  
    aiger = callPackage ../applications/science/logic/aiger {};
- 
