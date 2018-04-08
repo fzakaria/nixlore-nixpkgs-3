@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google compute engine image uses wrong MTU for eth0
-Date: Sun, 08 Apr 2018 06:51:23 +0000
-Message-ID: <38543.c379525630@nixpkgs.nixlore.dev>
-In-Reply-To: <38543@nixpkgs.nixlore.dev>
-References: <38543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Sun, 08 Apr 2018 06:56:56 +0000
+Message-ID: <38483.c379525903@nixpkgs.nixlore.dev>
+In-Reply-To: <38483@nixpkgs.nixlore.dev>
+References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38543#issuecomment-379525630
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483#issuecomment-379525903
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created #38605 based on what you wrote but didn't test it.
+As mentioned in https://github.com/NixOS/nixpkgs/pull/38483/commits/d64839183c2a280d348598eb01960e697b080918, cairosvg should not be updated.
