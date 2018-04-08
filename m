@@ -1,115 +1,31 @@
-From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tlaplusToolbox: init at 1.5.6
-Date: Sun, 08 Apr 2018 01:48:05 +0000
-Message-ID: <38589.patch.c4ef846c924c@nixpkgs.nixlore.dev>
-In-Reply-To: <38589@nixpkgs.nixlore.dev>
-References: <38589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: 1.10.24 -> 1.12.6
+Date: Sun, 08 Apr 2018 01:54:31 +0000
+Message-ID: <38581.c379512695@nixpkgs.nixlore.dev>
+In-Reply-To: <38581@nixpkgs.nixlore.dev>
+References: <38581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38589/commits/c4ef846c924ce35567386f7de6753511948118d9
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38581#issuecomment-379512695
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/tlaplus/toolbox.nix         | 77 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/applications/science/logic/tlaplus/toolbox.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38581&attempt_id=0d8d1ce1-7611-47f0-bc52-6d00e00ffb50)
 
-diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-new file mode 100644
-index 000000000000..5ce359dea0ec
---- /dev/null
-+++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-@@ -0,0 +1,77 @@
-+{ lib, fetchzip, makeWrapper, makeDesktopItem, stdenv
-+, jre, swt, gtk, libXtst, glib
-+}:
-+
-+let
-+  version = "1.5.6";
-+  arch = "x86_64";
-+
-+  desktopItem = makeDesktopItem rec {
-+    name = "TLA+Toolbox";
-+    exec = "tla-toolbox";
-+    icon = "tla-toolbox";
-+    comment = "IDE for TLA+";
-+    desktopName = name;
-+    genericName = comment;
-+    categories = "Application;Development";
-+    extraEntries = ''
-+      StartupWMClass=TLA+ Toolbox
-+    '';
-+  };
-+
-+
-+in stdenv.mkDerivation {
-+  name = "tla-toolbox-${version}";
-+  src = fetchzip {
-+    url = "https://tla.msr-inria.inria.fr/tlatoolbox/products/TLAToolbox-${version}-linux.gtk.${arch}.zip";
-+    sha256 = "1h63mcbrkf4jcg6qncpqffdi0x665z0wlfdq43d67p411xcqmbw9";
-+  };
-+
-+  buildInputs = [ makeWrapper  ];
-+
-+  phases = [ "installPhase" ];
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp -r "$src" "$out/toolbox"
-+    chmod +w "$out/toolbox" "$out/toolbox/toolbox"
-+
-+    patchelf \
-+      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+      "$out/toolbox/toolbox"
-+
-+    makeWrapper $out/toolbox/toolbox $out/bin/tla-toolbox \
-+      --run "set -x; cd $out/toolbox" \
-+      --add-flags "-data ~/.tla-toolbox" \
-+      --prefix PATH : "${jre}/bin" \
-+      --prefix LD_LIBRARY_PATH : "${swt}/lib:${gtk}/lib:${libXtst}/lib:${glib}/lib"
-+
-+    echo -e "\nCreating TLA Toolbox icons..."
-+    pushd "$src"
-+    for icon_in in $(find . -path "./plugins/*/icons/full/etool16/tla_launch_check_wiz_*.png")
-+    do
-+      icon_size=$(echo $icon_in | grep -Po "wiz_\K[0-9]+")
-+      icon_out="$out/share/icons/hicolor/$icon_size""x$icon_size/apps/tla-toolbox.png"
-+      mkdir -p "$(dirname $icon_out)"
-+      cp "$icon_in" "$icon_out"
-+    done
-+    popd
-+
-+    echo -e "\nCreating TLA Toolbox desktop entry..."
-+    cp -r "${desktopItem}/share/applications"* "$out/share/applications"
-+  '';
-+
-+  meta = {
-+    homepage = http://research.microsoft.com/en-us/um/people/lamport/tla/toolbox.html;
-+    description = "IDE for the TLA+ tools";
-+    longDescription = ''
-+      Integrated development environment for the TLA+ tools, based on Eclipse. You can use it
-+      to create and edit your specs, run the PlusCal translator, view the pretty-printed
-+      versions of your modules, run the TLC model checker, and run TLAPS, the TLA+ proof system.
-+    '';
-+    # http://lamport.azurewebsites.net/tla/license.html
-+    license = with lib.licenses; [ mit ];
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.badi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67b3a2ec5c80..04b8e1fa0d0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20030,6 +20030,7 @@ with pkgs;
- 
-   tlaplus = callPackage ../applications/science/logic/tlaplus {};
-   tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {};
-+  tlaplusToolbox = callPackage ../applications/science/logic/tlaplus/toolbox.nix {gtk = gtk2;};
- 
- 
-   aiger = callPackage ../applications/science/logic/aiger {};
+Attempted: dbus
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ahv6l7ki1yvf7py52vw48qslj4rw2yjk-dbus-1.12.6-lib/lib
+patching script interpreter paths in /nix/store/ahv6l7ki1yvf7py52vw48qslj4rw2yjk-dbus-1.12.6-lib
+checking for references to /build in /nix/store/ahv6l7ki1yvf7py52vw48qslj4rw2yjk-dbus-1.12.6-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/a0bmbrj2w2yv1d1m7nqnda3kgm1gabwr-dbus-1.12.6-doc
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/a0bmbrj2w2yv1d1m7nqnda3kgm1gabwr-dbus-1.12.6-doc
+checking for references to /build in /nix/store/a0bmbrj2w2yv1d1m7nqnda3kgm1gabwr-dbus-1.12.6-doc...
+Moving /nix/store/hhjczq774zj3r82vbz8np271474wy45k-dbus-1.12.6/bin/dbus-launch to /nix/store/ahv6l7ki1yvf7py52vw48qslj4rw2yjk-dbus-1.12.6-lib/bin/dbus-launch
+rmdir: failed to remove '/nix/store/hhjczq774zj3r82vbz8np271474wy45k-dbus-1.12.6/bin': Directory not empty
+```
