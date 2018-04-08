@@ -1,17 +1,25 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard layout defaults to QWERTY in display managers
-Date: Sun, 08 Apr 2018 20:10:06 +0000
-Message-ID: <38481.c379578708@nixpkgs.nixlore.dev>
-In-Reply-To: <38481@nixpkgs.nixlore.dev>
-References: <38481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.kmsxx: fix build
+Date: Sun, 08 Apr 2018 20:39:46 +0000
+Message-ID: <38147.rc179960580@nixpkgs.nixlore.dev>
+In-Reply-To: <38147.rc179938276@nixpkgs.nixlore.dev>
+References: <38147@nixpkgs.nixlore.dev> <38147.rc179938276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481#issuecomment-379578708
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38147#discussion_r179960580
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Thanks for your suggestion, unfortunately I am still learning. I would patch it immediately, if only I could - I still learn nix. Please don't see it as a call for action, I can actually live with it until I learn myself how to fix it. I'll crosslink your suggestion to sddm bugreport with this problem though #37741.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11918,7 +11918,10 @@ in {
+>    pika-pool = callPackage ../development/python-modules/pika-pool { };
+>    platformio = callPackage ../development/python-modules/platformio { };
+>  
+> -  kmsxx = callPackage ../development/libraries/kmsxx { };
+> +  kmsxx = callPackage ../development/libraries/kmsxx {
+> +    # overrideCC isn't defined here, let's do without it
+> +    stdenv = stdenv.override { allowedRequisites = null; cc = pkgs.gcc6; };
 
-Keyboard works fine for me in sddm, so I guess I am not affected by this exact bug.
+Thank you. I tried your second suggestion but did not get it to work (the package is built using cmake, not setuptools), so let's go with your first suggestion instead.
