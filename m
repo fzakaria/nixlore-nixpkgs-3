@@ -1,42 +1,32 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] workrave: fix alert sounds by including the right GST plugins
-Date: Sun, 08 Apr 2018 01:05:16 +0000
-Message-ID: <38586.patch.0f22e75e55f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pythonPackages.pushover: init at 0.3
+Date: Sun, 08 Apr 2018 01:05:17 +0000
+Message-ID: <38586.patch.320f03f489fb@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/0f22e75e55f41dadc9105682c2d422b594a33b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/320f03f489fb272652754d093e216eacd5e7f96a
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b0985d05518cc9a8043e00af7c01b663a8bb062)
+(cherry picked from commit 1b129b0b542d4834fea35a78c85ccd1da2b2d4f5)
 ---
- pkgs/applications/misc/workrave/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pushover/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
-index 7378a8cb4760..6e92e98481ea 100644
---- a/pkgs/applications/misc/workrave/default.nix
-+++ b/pkgs/applications/misc/workrave/default.nix
-@@ -2,7 +2,8 @@
- , autoconf, autoconf-archive, automake, gettext, intltool, libtool, pkgconfig
- , libICE, libSM, libXScrnSaver, libXtst, cheetah
- , gobjectIntrospection, glib, glibmm, gtkmm3, atk, pango, pangomm, cairo
--, cairomm , dbus, dbus-glib, gdome2, gstreamer, libsigcxx }:
-+, cairomm , dbus, dbus-glib, gdome2, gstreamer, gst-plugins-base
-+, gst-plugins-good, libsigcxx }:
+diff --git a/pkgs/development/python-modules/pushover/default.nix b/pkgs/development/python-modules/pushover/default.nix
+index f5d1a9568c3e..11596716a66b 100644
+--- a/pkgs/development/python-modules/pushover/default.nix
++++ b/pkgs/development/python-modules/pushover/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
  
- stdenv.mkDerivation rec {
-   name = "workrave-${version}";
-@@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libICE libSM libXScrnSaver libXtst cheetah
-     gobjectIntrospection glib glibmm gtkmm3 atk pango pangomm cairo cairomm
--    dbus dbus-glib gdome2 gstreamer libsigcxx
-+    dbus dbus-glib gdome2 gstreamer gst-plugins-base gst-plugins-good libsigcxx
-   ];
+   propagatedBuildInputs = [ requests ];
  
-   preConfigure = "./autogen.sh";
+-  # tests require network
++  # checks crash
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
