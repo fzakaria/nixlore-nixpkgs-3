@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.PkgConfig: init at 0.19026
-Date: Sat, 07 Apr 2018 08:16:03 +0000
-Message-ID: <36859.c379448159@nixpkgs.nixlore.dev>
-In-Reply-To: <36859@nixpkgs.nixlore.dev>
-References: <36859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mal: init at 2018-03-01
+Date: Sun, 08 Apr 2018 14:04:27 +0000
+Message-ID: <36762.r110288528@nixpkgs.nixlore.dev>
+In-Reply-To: <36762@nixpkgs.nixlore.dev>
+References: <36762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36859#issuecomment-379448159
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36762#pullrequestreview-110288528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I've been traveling and was short on time. I've had a look at the PRs and they all looked good. Thanks for the reminder!
+Changes requested.
+
+`mal` is not a library and should therefore use `buildPythonApplication` and be moved out of `pythonPackages`.
