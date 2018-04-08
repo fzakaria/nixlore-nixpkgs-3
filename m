@@ -1,51 +1,61 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] dtrace: patch impurities
-Date: Sun, 08 Apr 2018 23:55:40 +0000
-Message-ID: <38624.patch.4cfb96350703@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] all-packages: add codesigning!
+Date: Sun, 08 Apr 2018 23:55:41 +0000
+Message-ID: <38624.patch.461317a8c91d@nixpkgs.nixlore.dev>
 In-Reply-To: <38624@nixpkgs.nixlore.dev>
 References: <38624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624/commits/4cfb96350703acaea45571e06d54abef118ec6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624/commits/461317a8c91d5acdec5c8b1576a6c5cbb00b6074
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/dtrace/xcode.nix    | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-index 3fb31fda166e..dd193f2c07dc 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-@@ -1,4 +1,4 @@
--{ appleDerivation, xcbuild, CoreSymbolication, xnu, bison, flex, darling }:
-+{ appleDerivation, xcbuild, CoreSymbolication, xnu, bison, flex, darling, stdenv }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 83e282d1002a..c2b5345889ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -111,6 +111,9 @@ with pkgs;
  
- appleDerivation {
-   buildInputs = [ xcbuild CoreSymbolication xnu bison flex darling ];
-@@ -6,6 +6,14 @@ appleDerivation {
-   NIX_LDFLAGS = "-L./Products/Release";
-   xcbuildFlags = "-target dtrace";
+   buildMaven = callPackage ../build-support/build-maven.nix {};
  
-+  patchPhase = ''
-+    substituteInPlace dtrace.xcodeproj/project.pbxproj --replace "/usr/sbin" ""
-+    substituteInPlace libdtrace/dt_open.c \
-+      --replace "/usr/bin/clang" "${stdenv.cc}/bin/cpp" \
-+      --replace "/usr/bin/ld" "${stdenv.cc}/bin/ld" \
-+      --replace "/usr/bin/dtrace" $out/lib/dtrace
-+  '';
++  codesign = drv: if stdenv.isDarwin then darwin.codesign drv
++                  else drv;
 +
-   # hack to handle xcbuild's broken lex handling
-   preBuild = ''
-     cd libdtrace
-@@ -31,5 +39,7 @@ appleDerivation {
+   castxml = callPackage ../development/tools/castxml { };
  
-     mkdir $out/bin
-     cp Products/Release/dtrace $out/bin
-+
-+    mkdir -p $out/lib/dtrace
-   '';
- }
+   cmark = callPackage ../development/libraries/cmark { };
+@@ -6551,10 +6554,10 @@ with pkgs;
+   lld_5 = llvmPackages_5.lld;
+   lld_6 = llvmPackages_6.lld;
+ 
+-  lldb = llvmPackages.lldb;
+-  lldb_4 = llvmPackages_4.lldb;
+-  lldb_5 = llvmPackages_5.lldb;
+-  lldb_6 = llvmPackages_6.lldb;
++  lldb = codesign llvmPackages.lldb;
++  lldb_4 = codesign llvmPackages_4.lldb;
++  lldb_5 = codesign llvmPackages_5.lldb;
++  lldb_6 = codesign llvmPackages_6.lldb;
+ 
+   llvm = llvmPackages.llvm;
+ 
+@@ -8291,11 +8294,11 @@ with pkgs;
+ 
+   bashdb = callPackage ../development/tools/misc/bashdb { };
+ 
+-  gdb = callPackage ../development/tools/misc/gdb {
++  gdb = codesign (callPackage ../development/tools/misc/gdb {
+     guile = null;
+     hurd = gnu.hurdCross;
+     inherit (gnu) mig;
+-  };
++  });
+ 
+   jhiccup = callPackage ../development/tools/java/jhiccup { };
+ 
