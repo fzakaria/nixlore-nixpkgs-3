@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check: 0.11.0 -> 0.12.0
-Date: Sun, 08 Apr 2018 04:20:16 +0000
-Message-ID: <38598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check: 0.11.0 -> 0.12.0
+Date: Sun, 08 Apr 2018 04:20:17 +0000
+Message-ID: <38598.patch.016f9d67c82d@nixpkgs.nixlore.dev>
+In-Reply-To: <38598@nixpkgs.nixlore.dev>
+References: <38598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38598/commits/016f9d67c82d97436a150dd93d7cbc431044d5f2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/884zd0n1kqjfm8gkk2ql8rzwshr6ldhl-check-0.12.0/bin/checkmk --help’ got 0 exit code
 - found 0.12.0 with grep in /nix/store/884zd0n1kqjfm8gkk2ql8rzwshr6ldhl-check-0.12.0
 - directory tree listing: https://gist.github.com/96299205c5d86d2f1eda8b58f2c95588
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38598
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/development/libraries/check/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
+index 1db991f63fee..ddaf022edfd4 100644
+--- a/pkgs/development/libraries/check/default.nix
++++ b/pkgs/development/libraries/check/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "check-${version}";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/libcheck/check/releases/download/${version}/check-${version}.tar.gz";
+-    sha256 = "05jn1pgb7hqb937xky2147nnq3r4qy5wwr79rddpax3bms5a9xr4";
++    sha256 = "0d22h8xshmbpl9hba9ch3xj8vb9ybm5akpsbbh7yj07fic4h2hj6";
+   };
+ 
+   # Test can randomly fail: http://hydra.nixos.org/build/7243912
