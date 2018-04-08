@@ -1,38 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.pycurl: fix darwin build
-Date: Sun, 08 Apr 2018 01:05:46 +0000
-Message-ID: <38586.patch.923180bc3d64@nixpkgs.nixlore.dev>
-In-Reply-To: <38586@nixpkgs.nixlore.dev>
-References: <38586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-glib: 0.108 -> 0.110
+Date: Sun, 08 Apr 2018 01:06:00 +0000
+Message-ID: <38582.c379510612@nixpkgs.nixlore.dev>
+In-Reply-To: <38582@nixpkgs.nixlore.dev>
+References: <38582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/923180bc3d64ce267ed625b7b5094597f5050d4c
-X-GitHub-Login: baroncharlus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582#issuecomment-379510612
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd836b7761a495e6c48979b728fa279a42241a03)
----
- pkgs/top-level/python-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38582&attempt_id=e7902845-13e1-416d-a844-e6d7c6ce370b)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 345ac052be5a..9e1b099314f5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12565,7 +12565,13 @@ in {
- 
-     checkInputs = with self; [ bottle pytest nose ];
-     checkPhase = ''
--      py.test -k "not test_ssl_in_static_libs" tests
-+      py.test -k "not ssh_key_cb_test \
-+                  and not test_libcurl_ssl_gnutls \
-+                  and not test_libcurl_ssl_nss \
-+                  and not test_libcurl_ssl_openssl \
-+                  and not test_libcurl_ssl_unrecognized \
-+                  and not test_request_with_verifypeer \
-+                  and not test_ssl_in_static_libs" tests
-     '';
- 
-     preConfigure = ''
+Attempted: dbus-glib
+
+Partial log (click to expand)
+```
+============================================================================
+make[3]: *** [Makefile:833: test-suite.log] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-dbus-glib-0.110.drv-0/dbus-glib-0.110/dbus-gmain'
+make[2]: *** [Makefile:941: check-TESTS] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-dbus-glib-0.110.drv-0/dbus-glib-0.110/dbus-gmain'
+make[1]: *** [Makefile:1011: check-am] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-dbus-glib-0.110.drv-0/dbus-glib-0.110/dbus-gmain'
+make: *** [Makefile:524: check-recursive] Error 1
+builder for '/nix/store/8xlfdlwiabhq11l0y27iwkgc7m100d96-dbus-glib-0.110.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/8xlfdlwiabhq11l0y27iwkgc7m100d96-dbus-glib-0.110.drv' failed
+```
