@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.FileMimeInfo: 0.27 -> 0.28
-Date: Sun, 08 Apr 2018 09:44:21 +0000
-Message-ID: <38610.closed.1523180661@nixpkgs.nixlore.dev>
-In-Reply-To: <38610@nixpkgs.nixlore.dev>
-References: <38610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipgrab: 3.6.2 -> 3.6.8
+Date: Sun, 08 Apr 2018 09:45:54 +0000
+Message-ID: <38587.merged.1523180754@nixpkgs.nixlore.dev>
+In-Reply-To: <38587@nixpkgs.nixlore.dev>
+References: <38587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38610
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38587
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0aeabd0fde20c49d6ad12d48d44b7514489f89ab.
