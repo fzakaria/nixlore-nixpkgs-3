@@ -1,19 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: add uriPrefix option
-Date: Sun, 08 Apr 2018 14:23:24 +0000
-Message-ID: <38324.r110289101@nixpkgs.nixlore.dev>
-In-Reply-To: <38324@nixpkgs.nixlore.dev>
-References: <38324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_pytorch:_0.2.0_=E2=86=92_0.3.1_with_CUDA_and_cu?= =?utf-8?q?DNN?=
+Date: Sun, 08 Apr 2018 15:43:14 +0000
+Message-ID: <38530.rc179951748@nixpkgs.nixlore.dev>
+In-Reply-To: <38530.rc179924919@nixpkgs.nixlore.dev>
+References: <38530@nixpkgs.nixlore.dev> <38530.rc179924919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38324#pullrequestreview-110289101
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530#discussion_r179951748
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8469,7 +8469,17 @@ in {
+> [...]
+> +  };
+> +
+> +  pytorchWithCuda = self.pytorch.override {
+> +    cudaSupport = true;
+> +  };
+> +
+> +  pytorchWithoutCuda = self.pytorch.override {
+> +    cudaSupport = false;
 
-LGTM. I also have a couple patches to the ZNC module in my own nixpkgs. I think eventually this module should be rewritten such that you can customize it arbitrarily. The current one is super limited :/
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+ok. Builts with and without cuda on a more recent hardware.
