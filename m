@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: 1.10.24 -> 1.12.6
-Date: Sun, 08 Apr 2018 00:07:46 +0000
-Message-ID: <38581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: 1.10.24 -> 1.12.6
+Date: Sun, 08 Apr 2018 00:07:47 +0000
+Message-ID: <38581.patch.e49759735469@nixpkgs.nixlore.dev>
+In-Reply-To: <38581@nixpkgs.nixlore.dev>
+References: <38581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38581/commits/e4975973546912ce2d4dbc8469194364f4c2bbe6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +30,22 @@ These checks were done:
 - ran ‘/nix/store/2fb87ah2lsvnzlah1mkdiwsrv8p01yh6-dbus-1.12.6/bin/dbus-launch --help’ got 0 exit code
 - found 1.12.6 with grep in /nix/store/2fb87ah2lsvnzlah1mkdiwsrv8p01yh6-dbus-1.12.6
 - directory tree listing: https://gist.github.com/f7926c86c6572ac1a02dab3468dbbb95
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38581
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/development/libraries/dbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index aa2af9a2ebc3..55484b85a8e6 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -6,8 +6,8 @@ assert x11Support -> libX11 != null
+                   && libSM != null;
+ 
+ let
+-  version = "1.10.24";
+-  sha256 = "06ydmrg76l1kwl3190d72zpiy3qxy248x6gskxbj9qiqfsr4w63i";
++  version = "1.12.6";
++  sha256 = "05picaq8j60wlwyi84qvw5liw3nd0cws9va3krnc3pms0wm906v2";
+ 
+ self = stdenv.mkDerivation {
+     name = "dbus-${version}";
