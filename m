@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
-Date: Sun, 08 Apr 2018 10:00:41 +0000
-Message-ID: <38577.c379537547@nixpkgs.nixlore.dev>
-In-Reply-To: <38577@nixpkgs.nixlore.dev>
-References: <38577@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 10:04:05 +0000
+Message-ID: <38577.rc179942490@nixpkgs.nixlore.dev>
+In-Reply-To: <38577.patch.51d1aad9f3a1@nixpkgs.nixlore.dev>
+References: <38577@nixpkgs.nixlore.dev> <38577.patch.51d1aad9f3a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379537547
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#discussion_r179942490
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu I added a commit which should fix `extraComponents = [ "zwave" ];`.
+> diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+> @@ -64,9 +63,11 @@ def name_to_attr_path(req):
+> [...]
+>      # E.g. python-mpd2 is actually called python3.6-mpd2
+>      # instead of python-3.6-python-mpd2 inside Nixpkgs
+> -    if req.startswith('python-'):
+> +    if req.startswith('python-') or req.startswith('python_'):
+>          names.append(req[len('python-'):])
+>      for name in names:
+> +        # treat "-" and "_" equally
+> +        name = re.sub('[-_]', '[-_]', name)
+
+replacement is a regex as well?
