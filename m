@@ -1,15 +1,15 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google compute engine image uses wrong MTU for eth0
-Date: Sun, 08 Apr 2018 07:15:27 +0000
-Message-ID: <38543.c379526947@nixpkgs.nixlore.dev>
-In-Reply-To: <38543@nixpkgs.nixlore.dev>
-References: <38543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivemount: 0.8.9 -> 0.8.12
+Date: Sun, 08 Apr 2018 07:23:50 +0000
+Message-ID: <38276.merged.1523172230@nixpkgs.nixlore.dev>
+In-Reply-To: <38276@nixpkgs.nixlore.dev>
+References: <38276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38543#issuecomment-379526947
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that fix was enough for me, though I don't know if it works in all situations, or if DHCP is not picking up some parameter like it is supposed to. I don't really know how to proceed with a fix for sure, but I thought I would document the issue.
+Merged into master as 922fcbb310c25adb66530316f6851df7142314f0.
