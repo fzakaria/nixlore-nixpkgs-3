@@ -1,29 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Jupyterlab 0.31.12
-Date: Sun, 08 Apr 2018 13:34:16 +0000
-Message-ID: <38566.rc179947946@nixpkgs.nixlore.dev>
-In-Reply-To: <38566.rc179925248@nixpkgs.nixlore.dev>
-References: <38566@nixpkgs.nixlore.dev> <38566.rc179925248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add `stubby` DNS-over-TLS service module
+Date: Sun, 08 Apr 2018 13:35:40 +0000
+Message-ID: <38586.rc179947983@nixpkgs.nixlore.dev>
+In-Reply-To: <38586.r110286890@nixpkgs.nixlore.dev>
+References: <38586@nixpkgs.nixlore.dev> <38586.r110286890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38566#discussion_r179947946
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179947983
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
+> @@ -0,0 +1,195 @@
 > [...]
-> +
-> +  # No tests in archive
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Jupyter lab environment notebook server extension.";
-> +    license = with licenses; [ bsd3 ];
-> +    homepage = "http://jupyter.org/";
+> +    idle_timeout: ${cfg.idleTimeout}
+> +    listen_addresses:
+> +      ${listeners}
+> +    round_robin_upstreams: ${cfg.roundRobinUpstreams}
+> +    ${cfg.extraConfig}
+> +    upstream_recursive_servers:
+> +    ${cfg.upstreamServers}
+> +  '';
 
-I agree that we should have the discussion at some point.
-
-nixpkgs is already incoherent so going one way or another doesn't make much difference for new packages. In either case we can write a script that converts existing packages once the above discussion has been resolved.
+This might be a good case to use the [toYAML](https://github.com/NixOS/nixpkgs/blob/master/lib/generators.nix#L129-L134) function in lib. You could have a single option `services.stubby.config` of type `attrsOf unspecified`, set a default value of `{ resolution_type = "GETDNS_RESOLUTION_STUB"; ... }` and then users can override this config with their own values without removing all others (not 100% sure about that though). Then you can use `toYAML` to generate the config. This has the benefit of not messing up string formatting in any, being easier to enter in Nix, and also being able to override all default settings (the `edns_client_subnet_private: 1` can't be overridden here, and every overridable option would need its own option). `extraConfig` also becomes irrelevant.
