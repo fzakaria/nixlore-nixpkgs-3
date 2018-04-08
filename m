@@ -1,84 +1,41 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_pytorch:_0.2.0_=E2=86=92_0.3.1_with_CUDA_and_cu?= =?utf-8?q?DNN?=
-Date: Sun, 08 Apr 2018 16:28:41 +0000
-Message-ID: <38530.rc179953094@nixpkgs.nixlore.dev>
-In-Reply-To: <38530.rc179924919@nixpkgs.nixlore.dev>
-References: <38530@nixpkgs.nixlore.dev> <38530.rc179924919@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard layout defaults to QWERTY in display managers
+Date: Sun, 08 Apr 2018 16:35:49 +0000
+Message-ID: <38481.c379563491@nixpkgs.nixlore.dev>
+In-Reply-To: <38481@nixpkgs.nixlore.dev>
+References: <38481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38530#discussion_r179953094
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481#issuecomment-379563491
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8469,7 +8469,17 @@ in {
-> [...]
-> +  };
-> +
-> +  pytorchWithCuda = self.pytorch.override {
-> +    cudaSupport = true;
-> +  };
-> +
-> +  pytorchWithoutCuda = self.pytorch.override {
-> +    cudaSupport = false;
+Well, for whats worth, SDDM does not respect the locale setting at all and uses en_US locale.
 
-What does this section of your build log look like on your P6200?
-
+My locale settings in `configuration.nix`:
 ```
--- Performing Test C_HAS_SSE1_1
--- Performing Test C_HAS_SSE1_1 - Success
--- Performing Test C_HAS_SSE2_1
--- Performing Test C_HAS_SSE2_1 - Success
--- Performing Test C_HAS_SSE3_1
--- Performing Test C_HAS_SSE3_1 - Failed
--- Performing Test C_HAS_SSE3_2
--- Performing Test C_HAS_SSE3_2 - Success
--- Performing Test C_HAS_SSE4_1_1
--- Performing Test C_HAS_SSE4_1_1 - Failed
--- Performing Test C_HAS_SSE4_1_2
--- Performing Test C_HAS_SSE4_1_2 - Success
--- Performing Test C_HAS_SSE4_2_1
--- Performing Test C_HAS_SSE4_2_1 - Failed
--- Performing Test C_HAS_SSE4_2_2
--- Performing Test C_HAS_SSE4_2_2 - Success
--- Performing Test C_HAS_AVX_1
--- Performing Test C_HAS_AVX_1 - Failed
--- Performing Test C_HAS_AVX_2
--- Performing Test C_HAS_AVX_2 - Success
--- Performing Test C_HAS_AVX2_1
--- Performing Test C_HAS_AVX2_1 - Failed
--- Performing Test C_HAS_AVX2_2
--- Performing Test C_HAS_AVX2_2 - Success
--- Performing Test CXX_HAS_SSE1_1
--- Performing Test CXX_HAS_SSE1_1 - Success
--- Performing Test CXX_HAS_SSE2_1
--- Performing Test CXX_HAS_SSE2_1 - Success
--- Performing Test CXX_HAS_SSE3_1
--- Performing Test CXX_HAS_SSE3_1 - Failed
--- Performing Test CXX_HAS_SSE3_2
--- Performing Test CXX_HAS_SSE3_2 - Success
--- Performing Test CXX_HAS_SSE4_1_1
--- Performing Test CXX_HAS_SSE4_1_1 - Failed
--- Performing Test CXX_HAS_SSE4_1_2
--- Performing Test CXX_HAS_SSE4_1_2 - Success
--- Performing Test CXX_HAS_SSE4_2_1
--- Performing Test CXX_HAS_SSE4_2_1 - Failed
--- Performing Test CXX_HAS_SSE4_2_2
--- Performing Test CXX_HAS_SSE4_2_2 - Success
--- Performing Test CXX_HAS_AVX_1
--- Performing Test CXX_HAS_AVX_1 - Failed
--- Performing Test CXX_HAS_AVX_2
--- Performing Test CXX_HAS_AVX_2 - Success
--- Performing Test CXX_HAS_AVX2_1
--- Performing Test CXX_HAS_AVX2_1 - Failed
--- Performing Test CXX_HAS_AVX2_2
--- Performing Test CXX_HAS_AVX2_2 - Success
--- SSE2 Found
--- SSE3 Found
--- AVX Found
--- AVX2 Found
+environment.systemPackages = with pkgs; [
+...
+kdeFrameworks.ki18n
+...
+];
+...
+i18n.consoleFont = "Lat2-Terminus16";
+i18n.consoleKeyMap = "de";
+  ##^ was "us"
+i18n.defaultLocale = "ru_RU.UTF-8";
+  ##^ was "en_US.UTF-8";
+i18n.supportedLocales = [ "en_US.UTF-8/UTF-8" "ru_RU.UTF-8/UTF-8" "de_DE.UTF-8/UTF-8" ];
+time.timeZone = "Europe/Berlin";
 ```
 
-Should we add `sse2Support`, `sse3Support`, `avxSupport`, `avx2Support` flags for better determinism?
+```
+# localectl status
+   System Locale: LANG=ru_RU.UTF-8
+       VC Keymap: de
+      X11 Layout: gb,de,ru
+       X11 Model: pc104
+     X11 Options: eurosign:e,variant:de
+```
