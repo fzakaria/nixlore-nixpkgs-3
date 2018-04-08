@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psc-package: 0.3.2-pre -> 0.3.2
-Date: Sun, 08 Apr 2018 12:38:01 +0000
-Message-ID: <38484.closed.1523191081@nixpkgs.nixlore.dev>
-In-Reply-To: <38484@nixpkgs.nixlore.dev>
-References: <38484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iftop: add module
+Date: Sun, 08 Apr 2018 13:05:21 +0000
+Message-ID: <38547.merged.1523192721@nixpkgs.nixlore.dev>
+In-Reply-To: <38547@nixpkgs.nixlore.dev>
+References: <38547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38484
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38547
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6fd1520e452556315520ff1e197348d293e0ca6d.
