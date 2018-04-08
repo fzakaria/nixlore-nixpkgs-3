@@ -1,27 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raspberrypi-uboot: Init
-Date: Sun, 08 Apr 2018 10:55:27 +0000
-Message-ID: <38342.rc179943662@nixpkgs.nixlore.dev>
-In-Reply-To: <38342.patch.0bdd1b9c11d1@nixpkgs.nixlore.dev>
-References: <38342@nixpkgs.nixlore.dev> <38342.patch.0bdd1b9c11d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Sun, 08 Apr 2018 11:06:04 +0000
+Message-ID: <38483.merged.1523185564@nixpkgs.nixlore.dev>
+In-Reply-To: <38483@nixpkgs.nixlore.dev>
+References: <38483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38342#discussion_r179943662
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38483
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/raspberrypi/builder_uboot.nix b/nixos/modules/system/boot/loader/raspberrypi/builder_uboot.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +let
-> +  is64bit = pkgs.stdenv.is64bit;
-> +  optional = pkgs.stdenv.lib.optionalString;
-> +
-> +  cfg = config.boot.loader.raspberryPi;
-> +
-> +  uboot =
-> +    if cfg.version == 2 then
-
-What about version 1?
+Merged into staging as 6961f7a654c8b5f9356a144d112cf828dcc6e090.
