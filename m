@@ -1,33 +1,34 @@
-From: "andreivolt" <andreivolt@users.noreply.github.com>
+From: "Andrei Vladescu-Olt" <andrei@avolt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lumo: init at 1.8
-Date: Sun, 08 Apr 2018 18:33:25 +0000
-Message-ID: <38619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add andreivolt
+Date: Sun, 08 Apr 2018 18:33:26 +0000
+Message-ID: <38619.patch.38a311bac7fb@nixpkgs.nixlore.dev>
+In-Reply-To: <38619@nixpkgs.nixlore.dev>
+References: <38619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38619/commits/38a311bac7fbc4094161d9b1e9efb73b6a8b90ee
 X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgertm had a [previous attempt](https://github.com/NixOS/nixpkgs/pull/33691) at packaging lumo (a ClojureScript runtime) using the release binary and patchElf.
-
-Unfortunately, that approach gives errors, so I went with a local build and it works perfectly, albeit with some hacks...
-
-While the build requirements are pretty heavy (JDK + all project deps), this approach works and has no runtime deps.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38619
-base-commit: 2b6bae5699450e1cf764e02fd70f75822d3d8079
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ea0c0d9159bf..f52a9c645fcd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28,6 +28,11 @@
+     github = "AndersonTorres";
+     name = "Anderson Torres";
+   };
++  andreivolt = {
++    email = "andrei@avolt.net";
++    github = "andreivolt";
++    name = "Andrei Vladescu-Olt";
++  };
+   Baughn = {
+     email = "sveina@gmail.com";
+     github = "Baughn";
