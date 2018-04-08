@@ -1,56 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pythonPackages.ftputil: 3.3 -> 3.4 and fix tests
-Date: Sun, 08 Apr 2018 01:04:37 +0000
-Message-ID: <38586.patch.83d9c1c76cf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Merge #36936: libsemanage: fixup build with gcc7
+Date: Sun, 08 Apr 2018 01:04:38 +0000
+Message-ID: <38586.patch.e4a7320a29ab@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/83d9c1c76cf057009e050b838105b83b09806c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/e4a7320a29ab598418e3c2e1b9f68dfab38e5988
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62bb869309e165dadecfbe19a83e8ef7e76e52b7)
+(cherry picked from commit 527ff9c5fd417c73074ded0b41b89fa071689062)
 ---
- .../python-modules/ftputil/default.nix         | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/libsemanage/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ftputil/default.nix b/pkgs/development/python-modules/ftputil/default.nix
-index 8d9daa154e2e..d3d338a2c8d3 100644
---- a/pkgs/development/python-modules/ftputil/default.nix
-+++ b/pkgs/development/python-modules/ftputil/default.nix
-@@ -1,19 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k }:
-+{ lib, buildPythonPackage, fetchPypi, pytest }:
- 
- buildPythonPackage rec {
--  version = "3.3";
-+  version = "3.4";
-   pname = "ftputil";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1714w0v6icw2xjx5m54yv2qgkq49qwxwllq4gdb7wkz25iiapr8b";
-+    sha256 = "374b01e174079e91babe2a462fbd6f6c00dbfbfa299dec04239ca4229fbf8762";
+diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
+index 45222bee6b00..c24194c561ba 100644
+--- a/pkgs/os-specific/linux/libsemanage/default.nix
++++ b/pkgs/os-specific/linux/libsemanage/default.nix
+@@ -14,9 +14,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0xnlp1yg8b1aqc6kq3pss1i1nl06rfj4x4pyl5blasnf2ivlgs87";
    };
  
--  disabled = isPy3k;
-+  checkInputs = [ pytest ];
+-  nativeBuildInputs = [ bison flex pkgconfig ];
+-  buildInputs = [ libsepol libselinux bzip2 libaudit ]
+-    ++ optionals enablePython [ swig python ];
++  nativeBuildInputs = [ bison flex ];
++  buildInputs = [ libsepol libselinux ustr bzip2 libaudit ];
 +
-+  checkPhase = ''
-+    touch Makefile
-+    # Disable tests that require network access or access /home
-+    py.test test \
-+      -k "not test_public_servers and not test_real_ftp \
-+          and not test_set_parser and not test_repr"
-+  '';
++  NIX_CFLAGS_COMPILE = [
++    "-fstack-protector-all"
++    "-std=gnu89"
++    # these were added to fix build with gcc7. review on update
++    "-Wno-error=format-truncation"
++    "-Wno-error=implicit-fallthrough"
++  ];
  
-   meta = with lib; {
-     description = "High-level FTP client library (virtual file system and more)";
--    homepage    = https://pypi.python.org/pypi/ftputil;
-+    homepage    = http://ftputil.sschwarzer.net/;
-     license     = licenses.bsd2; # "Modified BSD license, says pypi"
-   };
- }
+   preBuild = ''
+     makeFlagsArray+=("PREFIX=$out")
