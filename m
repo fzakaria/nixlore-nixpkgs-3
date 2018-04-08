@@ -1,44 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] pythonPackages.virtual-display: 0.1.5 -> 0.2.1 and disable tests
-Date: Sun, 08 Apr 2018 01:04:28 +0000
-Message-ID: <38586.patch.c40be14236a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.BlinkStick: move expression
+Date: Sun, 08 Apr 2018 01:04:29 +0000
+Message-ID: <38586.patch.5984ed317e76@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/c40be14236a06a5a5c35e902a9b7c70bada80fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/5984ed317e7693ca2cef8db04a672f2aa5326352
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d7f24e8b5be46ff4cccb7e5954d9cf27cea907a)
+(cherry picked from commit 250aa352c4b88af694abf6588acadcf02dfa8f62)
 ---
- .../development/python-modules/virtual-display/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/blinkstick/default.nix           | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtual-display/default.nix b/pkgs/development/python-modules/virtual-display/default.nix
-index 0d559c8c88a0..262d2a5d33a0 100644
---- a/pkgs/development/python-modules/virtual-display/default.nix
-+++ b/pkgs/development/python-modules/virtual-display/default.nix
-@@ -2,15 +2,18 @@
+diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
+index 96f7bfebdeb8..f3c06f8330ca 100644
+--- a/pkgs/development/python-modules/blinkstick/default.nix
++++ b/pkgs/development/python-modules/blinkstick/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, fetchpatch, pyusb }:
++{ lib, buildPythonPackage, fetchPypi, pyusb }:
  
  buildPythonPackage rec {
-   pname = "PyVirtualDisplay";
--  version = "0.1.5";
-+  version = "0.2.1";
- 
-   propagatedBuildInputs = [ EasyProcess ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "aa6aef08995e14c20cc670d933bfa6e70d736d0b555af309b2e989e2faa9ee53";
-+    sha256 = "012883851a992f9c53f0dc6a512765a95cf241bdb734af79e6bdfef95c6e9982";
+   pname = "BlinkStick";
+@@ -9,17 +9,6 @@ buildPythonPackage rec {
+     sha256 = "3edf4b83a3fa1a7bd953b452b76542d54285ff6f1145b6e19f9b5438120fa408";
    };
  
-+  # requires X server
-+  doCheck = false;
-+
+-  patches = [
+-    (fetchpatch {
+-      url = https://github.com/arvydas/blinkstick-python/commit/a9227d0.patch;
+-      sha256 = "1mcmxlnkbfxwp84qz32l5rlc7r9anh9yhnqaj1y8rny5s13jb01f";
+-    })
+-    (fetchpatch {
+-      url = https://github.com/arvydas/blinkstick-python/pull/54.patch;
+-      sha256 = "1gjq6xbai794bbdyrv82i96l1a7qkwvlhzd6sa937dy5ivv6s6hl";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [ pyusb ];
+ 
    meta = with lib; {
-     description = "Python wrapper for Xvfb, Xephyr and Xvnc";
-     homepage = "https://github.com/ponty/pyvirtualdisplay";
