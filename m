@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcp: 4.3.6-P1 -> 4.4.1
-Date: Sun, 08 Apr 2018 04:36:11 +0000
-Message-ID: <38588.c379519653@nixpkgs.nixlore.dev>
-In-Reply-To: <38588@nixpkgs.nixlore.dev>
-References: <38588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: 1.12.0 -> 1.14.0
+Date: Sun, 08 Apr 2018 04:45:33 +0000
+Message-ID: <38596.c379519993@nixpkgs.nixlore.dev>
+In-Reply-To: <38596@nixpkgs.nixlore.dev>
+References: <38596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38588#issuecomment-379519653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38596#issuecomment-379519993
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38588&attempt_id=85873596-b8fa-41c0-b97e-63a946ec4462)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38596&attempt_id=ee129e1a-4a3f-4a8b-9176-debdb42afa38)
 
-Attempted: dhcp
+Attempted: ceres-solver
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/sbin/dhclient
-shrinking /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/bin/omshell
-gzipping man pages under /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/lib  /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/bin  /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/sbin
-patching script interpreter paths in /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1
-/nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/sbin/.dhclient-script-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1...
-moving /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/sbin/* to /nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1/bin
-/nix/store/2n4938clws3937g66b9ji8b8h84xnb1r-dhcp-4.4.1
+unpacking sources
+unpacking source archive /nix/store/2vnkjvzzjck6h82hz2l990isg6san8m5-ceres-solver-1.14.0.tar.gz
+source root is ceres-solver-1.14.0
+setting SOURCE_DATE_EPOCH to timestamp 1521816284 of file ceres-solver-1.14.0/docs/html/version_history.html
+patching sources
+configuring
+fixing cmake files...
+mkdir: cannot create directory 'build': File exists
+builder for '/nix/store/zbbbwypx09n399y725lxpm9mgvhx27f2-ceres-solver-1.14.0.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/zbbbwypx09n399y725lxpm9mgvhx27f2-ceres-solver-1.14.0.drv' failed
 ```
