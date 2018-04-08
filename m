@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcftools: 1.7 -> 1.8
-Date: Sun, 08 Apr 2018 03:46:11 +0000
-Message-ID: <38595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcftools: 1.7 -> 1.8
+Date: Sun, 08 Apr 2018 03:46:12 +0000
+Message-ID: <38595.patch.7b75bc79efa9@nixpkgs.nixlore.dev>
+In-Reply-To: <38595@nixpkgs.nixlore.dev>
+References: <38595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38595/commits/7b75bc79efa99e985e7786aed991f8cfecac6747
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/5nqh165r343n7954gm49wbsdwf9iic3l-bcftools-1.8/bin/bcftools help’ got 0 exit code
 - found 1.8 with grep in /nix/store/5nqh165r343n7954gm49wbsdwf9iic3l-bcftools-1.8
 - directory tree listing: https://gist.github.com/c9ddd760c0c740dabaabeb604fbb8a5a
-
-
-
-cc @mimadrid for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38595
-base-commit: 4b7f2dd6223eee408181a1136068b2eda129d905
+ pkgs/applications/science/biology/bcftools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/bcftools/default.nix b/pkgs/applications/science/biology/bcftools/default.nix
+index 5e899568a7df..1459f5b29a72 100644
+--- a/pkgs/applications/science/biology/bcftools/default.nix
++++ b/pkgs/applications/science/biology/bcftools/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "bcftools";
+-  version = "1.7";
++  version = "1.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/samtools/bcftools/releases/download/${version}/${name}.tar.bz2";
+-    sha256 = "1l82sgw86l1626b7kxv3h0696lbj7317bb48rvqb1zqd3gcn6kyx";
++    sha256 = "1vgw2mwngq20c530zim52zvgmw1lci8rzl33pvh44xqk3xlzvjsa";
+   };
+ 
+   nativeBuildInputs = [ perl ];
