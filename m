@@ -1,37 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pythonPackages.text-unidecode: init at 1.1
-Date: Sun, 08 Apr 2018 01:04:44 +0000
-Message-ID: <38586.patch.0eef4b7d5b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] pythonPackages.konfig: move expression
+Date: Sun, 08 Apr 2018 01:04:45 +0000
+Message-ID: <38586.patch.c45899ec14d7@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/0eef4b7d5b3732b034950b969b48fcc7b1495bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/c45899ec14d77b74f7d693b19da2ca5e063d96fb
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35ee24f9665489c61b5196296c4e3c96454de1e8)
+(cherry picked from commit c7a6483309c5ba08a6fccbfe1d211f98a9061b24)
 ---
- pkgs/development/python-modules/text-unidecode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/konfig/default.nix           | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/text-unidecode/default.nix b/pkgs/development/python-modules/text-unidecode/default.nix
-index 94aebc595123..79ee34c733bc 100644
---- a/pkgs/development/python-modules/text-unidecode/default.nix
-+++ b/pkgs/development/python-modules/text-unidecode/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/konfig/default.nix b/pkgs/development/python-modules/konfig/default.nix
+index e7062bad5ee7..aba97c7204e3 100644
+--- a/pkgs/development/python-modules/konfig/default.nix
++++ b/pkgs/development/python-modules/konfig/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, writeText, configparser, six, pytest, glibcLocales }:
++{ lib, buildPythonPackage, fetchPypi, isPy3k, writeText, configparser, six }:
  
  buildPythonPackage rec {
-   pname = "text-unidecode";
--  version = "1.2";
-+  version = "1.1";
+   pname = "konfig";
+@@ -8,12 +8,9 @@ buildPythonPackage rec {
+   # the standard library in python 3.2 or above.
+   disabled = isPy3k;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5a1375bb2ba7968740508ae38d92e1f889a0832913cb1c447d5e2046061a396d";
-+    sha256 = "1l081m1w8ibbx684ca71ibdy68iwqsivy6rf6yqvysdclzldbbyh";
+-  # PyPI tarball is missing utf8.ini, required for tests
+-  src = fetchFromGitHub {
+-    owner = "mozilla-services";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1h780fbrv275dcik4cs3rincza805z6q726b48r4a0qmh5d8160c";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "7aa4c6463d6c13f4c98c02a998cbef4729da9ad69b676627acc8d3b3efb02b57";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ configparser six ];
+@@ -34,12 +31,6 @@ buildPythonPackage rec {
+            classifiers=classifiers,
+   '') ];
+ 
+-  checkInputs = [ pytest glibcLocales ];
+-
+-  checkPhase = ''
+-    LC_ALL=en_US.utf8 pytest -v konfig/tests
+-  '';
+-
+   meta = with lib; {
+     description = "Yet Another Config Parser";
+     homepage    = "https://github.com/mozilla-services/konfig";
