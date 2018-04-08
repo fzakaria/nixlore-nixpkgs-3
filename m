@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: 4.3.6-P1 -> 4.4.1
-Date: Sun, 08 Apr 2018 01:41:39 +0000
-Message-ID: <38588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: 4.3.6-P1 -> 4.4.1
+Date: Sun, 08 Apr 2018 01:41:40 +0000
+Message-ID: <38588.patch.80cd26375e7e@nixpkgs.nixlore.dev>
+In-Reply-To: <38588@nixpkgs.nixlore.dev>
+References: <38588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38588/commits/80cd26375e7e28a0a9dc5100198b644f166369c2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,11 +36,25 @@ These checks were done:
 - ran ‘/nix/store/b2fh17aq0cjj7yrwxs1vgjpas8v3pr9s-dhcp-4.4.1/bin/dhcrelay --version’ and found version 4.4.1
 - found 4.4.1 with grep in /nix/store/b2fh17aq0cjj7yrwxs1vgjpas8v3pr9s-dhcp-4.4.1
 - directory tree listing: https://gist.github.com/3f68e1eba2f701473b249d35042cc502
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38588
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/tools/networking/dhcp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 8b1ac864a434..1ebf57997d00 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dhcp-${version}";
+-  version = "4.3.6-P1";
++  version = "4.4.1";
+ 
+   src = fetchurl {
+     url = "http://ftp.isc.org/isc/dhcp/${version}/${name}.tar.gz";
+-    sha256 = "1hx3az6ckvgvybr1ag4k9kqr8zfcpzcww4vpw5gz0mi8y2z7gl9g";
++    sha256 = "025nfqx4zwdgv4b3rkw26ihcj312vir08jk6yi57ndmb4a4m08ia";
+   };
+ 
+   patches =
