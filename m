@@ -1,44 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] pythonPackages.paypalrestsdk: 0.7.0 -> 1.13.1
-Date: Sun, 08 Apr 2018 01:05:28 +0000
-Message-ID: <38586.patch.c00030045b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] pythonPackages.hvac: move expression
+Date: Sun, 08 Apr 2018 01:05:29 +0000
+Message-ID: <38586.patch.2285a4412159@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/c00030045b724dd98bcd4a5bfc785438789e6fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/2285a441215986d6861f7e89d5ddedcad4e64851
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ec4b9d8190fa31052c536051a1291e4d005297c)
+(cherry picked from commit 3394feaeeffdcff4f142d44bdda113e989714ad7)
 ---
- .../development/python-modules/paypalrestsdk/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/hvac/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paypalrestsdk/default.nix b/pkgs/development/python-modules/paypalrestsdk/default.nix
-index 9c050ff9e1e9..dbc918e6c0dc 100644
---- a/pkgs/development/python-modules/paypalrestsdk/default.nix
-+++ b/pkgs/development/python-modules/paypalrestsdk/default.nix
-@@ -1,15 +1,16 @@
--{ buildPythonPackage, fetchPypi, httplib2 }:
-+{ buildPythonPackage, fetchPypi
-+, requests, six, pyopenssl }:
+diff --git a/pkgs/development/python-modules/hvac/default.nix b/pkgs/development/python-modules/hvac/default.nix
+index 8bc54e9226cf..067b816d58ea 100644
+--- a/pkgs/development/python-modules/hvac/default.nix
++++ b/pkgs/development/python-modules/hvac/default.nix
+@@ -2,18 +2,15 @@
  
  buildPythonPackage rec {
-   pname = "paypalrestsdk";
--  version = "0.7.0";
-+  version = "1.13.1";
+   pname = "hvac";
+-  version = "0.5.0";
++  version = "0.2.15";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "117kfipzfahf9ysv414bh1mmm5cc9ck5zb6rhpslx1f8gk3frvd6";
-+    sha256 = "238713208031e8981bf70b3350b3d7f85ed64d34e0f21e4c1184444a546fee7f";
+-    sha256 = "2c9308334301daee3b5c6d56a032ca2c81eeb97d2777b73d795e201e8d037687";
++    sha256 = "0qxa4g1ij1bj27mbp8l54lcr7d5krkb2rayisc6shkpf2b51ip4c";
    };
  
--  propagatedBuildInputs = [ httplib2 ];
-+  propagatedBuildInputs = [ requests six pyopenssl ];
+   propagatedBuildInputs = [ requests ];
  
-   meta = {
-     homepage = https://developer.paypal.com/;
+-  # Requires running a Vault server
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "HashiCorp Vault API client";
+     homepage = https://github.com/ianunruh/hvac;
