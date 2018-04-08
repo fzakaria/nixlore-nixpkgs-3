@@ -1,34 +1,32 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "Jude Taylor" <me@jude.bio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] kubernetes: use go 1.9 instead of 1.10
-Date: Sun, 08 Apr 2018 01:05:05 +0000
-Message-ID: <38586.patch.13e681d361f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] fix whois build
+Date: Sun, 08 Apr 2018 01:05:06 +0000
+Message-ID: <38586.patch.039f0cf8a086@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/13e681d361f8614bfd26127569767da6d43e7de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/039f0cf8a0861850916bf380a67c376d8c5e06a3
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build using go 1.10 fails due to an error in a vendored dependency
-[Upstream Issue](https://github.com/kubernetes/kubernetes/pull/60373)
-
-(cherry picked from commit 29be8dd70c25316395cf97a65936eb3e13d079c7)
+(cherry picked from commit a34479850ec5bf2277b78478914c390e27e18b35)
 ---
- pkgs/applications/networking/cluster/kubernetes/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/networking/whois/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 2b5554353270..f82cd044f8fb 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1dmq2g138h7fsswmq4l47b44gsl9anmm3ywqyi7y48f1rkvc11mk";
-   };
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index 48a3d1591fc9..2b77184f3c9a 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     for i in Makefile po/Makefile; do
+       substituteInPlace $i --replace "prefix = /usr" "prefix = $out"
+     done
+-  '' + stdenv.lib.optionalString (stdenv.isDarwin || stdenv.hostPlatform.isMusl) ''
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     echo "whois_LDADD += -liconv" >> Makefile
+   '';
  
--  # go > 1.10 should be fixed by https://github.com/kubernetes/kubernetes/pull/60373
-   buildInputs = [ removeReferencesTo makeWrapper which go_1_9 rsync go-bindata ];
- 
-   outputs = ["out" "man" "pause"];
