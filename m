@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaLib: 1.1.5 -> 1.1.6
-Date: Sun, 08 Apr 2018 06:25:54 +0000
-Message-ID: <38591.c379524397@nixpkgs.nixlore.dev>
-In-Reply-To: <38591@nixpkgs.nixlore.dev>
-References: <38591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check: 0.11.0 -> 0.12.0
+Date: Sun, 08 Apr 2018 06:36:38 +0000
+Message-ID: <38598.c379524931@nixpkgs.nixlore.dev>
+In-Reply-To: <38598@nixpkgs.nixlore.dev>
+References: <38598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38591#issuecomment-379524397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38598#issuecomment-379524931
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38591&attempt_id=220f6d52-f44a-4863-90e7-78d19dc88f2f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38598&attempt_id=2d47d1bf-62da-4e42-a3f2-5bd229c7cf72)
 
-Attempted: alsaLib
+Attempted: check
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/d4d49hypg6k738izpsqx9315v8lih8ax-alsa-lib-1.1.6/lib/libasound.so.2.0.0
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d4d49hypg6k738izpsqx9315v8lih8ax-alsa-lib-1.1.6/lib  /nix/store/d4d49hypg6k738izpsqx9315v8lih8ax-alsa-lib-1.1.6/bin
-patching script interpreter paths in /nix/store/d4d49hypg6k738izpsqx9315v8lih8ax-alsa-lib-1.1.6
-checking for references to /build in /nix/store/d4d49hypg6k738izpsqx9315v8lih8ax-alsa-lib-1.1.6...
-shrinking RPATHs of ELF executables and libraries in /nix/store/34lajzpv71m9acb4yrn8x4qhzh8i3rhn-alsa-lib-1.1.6-dev
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/34lajzpv71m9acb4yrn8x4qhzh8i3rhn-alsa-lib-1.1.6-dev/lib
-patching script interpreter paths in /nix/store/34lajzpv71m9acb4yrn8x4qhzh8i3rhn-alsa-lib-1.1.6-dev
-checking for references to /build in /nix/store/34lajzpv71m9acb4yrn8x4qhzh8i3rhn-alsa-lib-1.1.6-dev...
+make[1]: Leaving directory '/build/check-0.12.0/tests'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0
+shrinking /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0/lib/libcheck.so.0.0.0
+gzipping man pages under /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0/lib  /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0/bin
+patching script interpreter paths in /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0
+checking for references to /build in /nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0...
+/nix/store/09a7y46v09hy7yn51m8p83hr6gsp0x8a-check-0.12.0
 ```
