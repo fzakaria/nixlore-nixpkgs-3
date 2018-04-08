@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nbstripout: fix tests
-Date: Sun, 08 Apr 2018 13:11:11 +0000
-Message-ID: <38370.c379549498@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 13:12:14 +0000
+Message-ID: <38370.c379549554@nixpkgs.nixlore.dev>
 In-Reply-To: <38370@nixpkgs.nixlore.dev>
 References: <38370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#issuecomment-379549498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#issuecomment-379549554
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38370&attempt_id=63a66b19-cfb4-46ad-a588-4a6dda4ecf03)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38370&attempt_id=043cd8a0-f04f-411b-b031-dc54e07f7e9a)
 
 Attempted: nbstripout
 
@@ -26,6 +26,6 @@ tests/test-metadata.t .                                                  [ 81%]
 tests/test-unicode.t .                                                   [ 90%]
 tests/test-widgets.t .                                                   [100%]
 
-========================== 11 passed in 48.16 seconds ==========================
-/nix/store/061ja6v1daszrpij7q6prgcc65g1i7nb-nbstripout-0.3.1
+========================== 11 passed in 11.56 seconds ==========================
+/nix/store/kbasnza4zjns6b6bffaykpk51g90q9a6-nbstripout-0.3.1
 ```
