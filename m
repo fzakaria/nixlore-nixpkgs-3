@@ -1,28 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autorandr: 1.4 -> 1.5
-Date: Sun, 08 Apr 2018 07:15:27 +0000
-Message-ID: <38604.c379526945@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 07:15:34 +0000
+Message-ID: <38604.c379526953@nixpkgs.nixlore.dev>
 In-Reply-To: <38604@nixpkgs.nixlore.dev>
 References: <38604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38604#issuecomment-379526945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38604#issuecomment-379526953
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38604&attempt_id=c259c93f-e424-4710-8994-1a93645395ef)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38604&attempt_id=d3ac380e-caf6-4010-9f37-ed2e8aa4ad81)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: autorandr
+Attempted: autorandr
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `autorandr' because:
-[31;1merror:[0m while evaluating the attribute 'installPhase' of the derivation 'autorandr-1.5' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
-while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13983:13:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/systemd/default.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/systemd/default.nix[0m:16:1
+    udevadm control --reload-rules
 
+/nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5/lib  /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5/bin
+patching script interpreter paths in /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5
+/nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5/bin/autorandr: interpreter directive changed from "/usr/bin/env python" to "/nix/store/azw9ys2m2fpfzf730xjcxja890gpyp58-python3-3.6.4/bin/python"
+checking for references to /tmp/nix-build-autorandr-1.5.drv-0 in /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5...
 ```
