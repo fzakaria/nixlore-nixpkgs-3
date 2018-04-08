@@ -1,24 +1,31 @@
-From: "fkorotkov" <fkorotkov@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mktemp from coreutils doesn't work on darwin
-Date: Sun, 08 Apr 2018 02:27:54 +0000
-Message-ID: <38578.c379514154@nixpkgs.nixlore.dev>
-In-Reply-To: <38578@nixpkgs.nixlore.dev>
-References: <38578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcp: 4.3.6-P1 -> 4.4.1
+Date: Sun, 08 Apr 2018 02:30:19 +0000
+Message-ID: <38588.c379514264@nixpkgs.nixlore.dev>
+In-Reply-To: <38588@nixpkgs.nixlore.dev>
+References: <38588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38578#issuecomment-379514154
-X-GitHub-Login: fkorotkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38588#issuecomment-379514264
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer yeah, that will work, but `mktemp` is invoked by `xcodebuild` which I don't have control of. I'm trying to run `xcodebuild` within `nix` for CI purposes.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38588&attempt_id=e6d9cf2f-865f-4da2-b15e-45abd54b16ef)
 
-I probably should add "as expected" to the title of the issue, since darwin's mktemp works differently:
+The following builds were skipped because they don't evaluate on x86_64-darwin: dhcp
 
-```
-fedor-mbp $: nix-shell --packages coreutils --run "/usr/bin/mktemp -d -t foo"
-/var/folders/_r/wmcjfw296f56jrysrxtrx7sc0000gn/T/foo.2gpdXjVm
+Partial log (click to expand)
 ```
 
-That was particularly surprising for me since `coreutils` is in the path by default and it took me a while to figure out that the error that I've seen was caused by a different `mktemp`. I'm not sure what is the right thing to do here 🤷‍♂️  At least there should be a workaround or maybe a package with darwin's `mktemp` so people can use it.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
