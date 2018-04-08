@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard layout defaults to QWERTY in display managers
-Date: Sun, 08 Apr 2018 18:48:55 +0000
-Message-ID: <38481.c379572855@nixpkgs.nixlore.dev>
-In-Reply-To: <38481@nixpkgs.nixlore.dev>
-References: <38481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: make extensible
+Date: Sun, 08 Apr 2018 20:06:12 +0000
+Message-ID: <38522.c379578435@nixpkgs.nixlore.dev>
+In-Reply-To: <38522@nixpkgs.nixlore.dev>
+References: <38522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38481#issuecomment-379572855
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522#issuecomment-379578435
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cx405 Oh, right sorry. There is `$out/share/sddm/translations/ru.qm` so that should work. I have no idea how QT searches for translations, perhaps sddm needs to be wrapped with `--prefix XDG_DATA_DIRS : "$out/share"`.
+Since this (apparently) has no negative impact on today's use in NixOS and Nixpkgs I'd say that its an interesting change that might be well worth experimenting with in non-Nixpkgs projects that use the NixOS module system. Of course, I'm personally thinking about Home Manager here.
+
+I'm also liking nbp's idea of adding a new attribute for the library set but would like the ability to test both variants.
+
+I should also add that I'm partial to this change also on purely esthetic grounds; the symmetry it adds is quite nice :-)
