@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccnet: 6.1.0 -> 6.1.7
-Date: Sun, 08 Apr 2018 03:08:06 +0000
-Message-ID: <38593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccnet: 6.1.0 -> 6.1.7
+Date: Sun, 08 Apr 2018 03:08:07 +0000
+Message-ID: <38593.patch.e0ce0cb02bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <38593@nixpkgs.nixlore.dev>
+References: <38593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38593/commits/e0ce0cb02bcf065f764becb309086a8d716411c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,28 @@ These checks were done:
 - ran ‘/nix/store/pjhaffj25vr662q3xvxxqjdddny0r0rn-ccnet-6.1.7/bin/ccnet --help’ got 0 exit code
 - found 6.1.7 with grep in /nix/store/pjhaffj25vr662q3xvxxqjdddny0r0rn-ccnet-6.1.7
 - directory tree listing: https://gist.github.com/b89fd3d2ea82f0d5a57dcfb186e1904d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38593
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/tools/networking/ccnet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/ccnet/default.nix b/pkgs/tools/networking/ccnet/default.nix
+index d4a279bcc424..408fd0f8c8fe 100644
+--- a/pkgs/tools/networking/ccnet/default.nix
++++ b/pkgs/tools/networking/ccnet/default.nix
+@@ -1,13 +1,13 @@
+ {stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.1.0";
+-  seafileVersion = "6.1.0";
++  version = "6.1.7";
++  seafileVersion = "6.1.7";
+   name = "ccnet-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/haiwen/ccnet/archive/v${version}.tar.gz";
+-    sha256 = "0q4a102xlcsxlr53h4jr4w8qzkbzvm2f3nk9fsha48h6l2hw34bb";
++    sha256 = "1kkzdxa9r7sw1niwniznfkvilgvb7q039wq07cfk73qs3231bj7r";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which autoreconfHook vala python ];
