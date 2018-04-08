@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd 238: bump revision for upstream bugfixes
-Date: Sun, 08 Apr 2018 13:20:13 +0000
-Message-ID: <38475.merged.1523193613@nixpkgs.nixlore.dev>
-In-Reply-To: <38475@nixpkgs.nixlore.dev>
-References: <38475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocamlify: fix build with OCaml 4.06
+Date: Sun, 08 Apr 2018 13:27:14 +0000
+Message-ID: <38373.merged.1523194034@nixpkgs.nixlore.dev>
+In-Reply-To: <38373@nixpkgs.nixlore.dev>
+References: <38373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38373
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2cf343fc96b82772b9ab3700fe43eb142d100179.
+Merged into master as b897bf4f3cd3bb4a1077c096043e20b4fceaef0c.
