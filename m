@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cppcheck: 1.82 -> 1.83
-Date: Sun, 08 Apr 2018 00:31:11 +0000
-Message-ID: <38583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cppcheck: 1.82 -> 1.83
+Date: Sun, 08 Apr 2018 00:31:12 +0000
+Message-ID: <38583.patch.001275ca613e@nixpkgs.nixlore.dev>
+In-Reply-To: <38583@nixpkgs.nixlore.dev>
+References: <38583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38583/commits/001275ca613ed6e88a5bc74e9c72bbfbe240bbe0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,26 @@ These checks were done:
 - ran ‘/nix/store/y9shqxbgyq6g7v5vx76f69901yb8sj06-cppcheck-1.83/bin/cppcheck --version’ and found version 1.83
 - found 1.83 with grep in /nix/store/y9shqxbgyq6g7v5vx76f69901yb8sj06-cppcheck-1.83
 - directory tree listing: https://gist.github.com/49acebba8d7d9e3af647133ae23bd1cb
-
-
-
-cc @joachifm for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38583
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/development/tools/analysis/cppcheck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
+index 02f44f4bf704..6019235c47b9 100644
+--- a/pkgs/development/tools/analysis/cppcheck/default.nix
++++ b/pkgs/development/tools/analysis/cppcheck/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cppcheck";
+-  version = "1.82";
++  version = "1.83";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${name}.tar.bz2";
+-    sha256 = "0kk9injrxbv4mmmjswrh1kidal6l0sdzbp40kv8vwf5aiv8jjaz0";
++    sha256 = "14d4afjz0jshwpqryvwvzrs3rrqnd7cgg3x19awgy116591ibd83";
+   };
+ 
+   buildInputs = [ pcre ];
