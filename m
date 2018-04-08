@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaLib: 1.1.5 -> 1.1.6
-Date: Sun, 08 Apr 2018 02:43:31 +0000
-Message-ID: <38591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaLib: 1.1.5 -> 1.1.6
+Date: Sun, 08 Apr 2018 02:43:32 +0000
+Message-ID: <38591.patch.b3cbb2414b63@nixpkgs.nixlore.dev>
+In-Reply-To: <38591@nixpkgs.nixlore.dev>
+References: <38591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38591/commits/b3cbb2414b63a2efb12d32d442cf27e62a9a4073
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,28 @@ These checks were done:
 - ran ‘/nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6/bin/aserver --help’ got 0 exit code
 - found 1.1.6 with grep in /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6
 - directory tree listing: https://gist.github.com/9d2e30dc8cb0e3b643b48b4ddbe3a418
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38591
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/os-specific/linux/alsa-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
+index 5b0d404faaf0..c2c612db5422 100644
+--- a/pkgs/os-specific/linux/alsa-lib/default.nix
++++ b/pkgs/os-specific/linux/alsa-lib/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "alsa-lib-1.1.5";
++  name = "alsa-lib-1.1.6";
+ 
+   src = fetchurl {
+     urls = [
+      "ftp://ftp.alsa-project.org/pub/lib/${name}.tar.bz2"
+      "http://alsa.cybermirror.org/lib/${name}.tar.bz2"
+     ];
+-    sha256 = "1rhacnlj0grvfagjx5qzsnbhw7m7lyccghqs4jsv0dnsqv9qmxpl";
++    sha256 = "096pwrnhj36yndldvs2pj4r871zhcgisks0is78f1jkjn9sd4b2z";
+   };
+ 
+   patches = [
