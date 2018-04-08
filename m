@@ -1,15 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivemount: 0.8.9 -> 0.8.12
-Date: Sun, 08 Apr 2018 07:23:50 +0000
-Message-ID: <38276.merged.1523172230@nixpkgs.nixlore.dev>
-In-Reply-To: <38276@nixpkgs.nixlore.dev>
-References: <38276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.kmsxx: fix build
+Date: Sun, 08 Apr 2018 07:30:03 +0000
+Message-ID: <38147.rc179938276@nixpkgs.nixlore.dev>
+In-Reply-To: <38147.patch.2c84e347eeaf@nixpkgs.nixlore.dev>
+References: <38147@nixpkgs.nixlore.dev> <38147.patch.2c84e347eeaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38147#discussion_r179938276
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 922fcbb310c25adb66530316f6851df7142314f0.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11918,7 +11918,10 @@ in {
+>    pika-pool = callPackage ../development/python-modules/pika-pool { };
+>    platformio = callPackage ../development/python-modules/platformio { };
+>  
+> -  kmsxx = callPackage ../development/libraries/kmsxx { };
+> +  kmsxx = callPackage ../development/libraries/kmsxx {
+> +    # overrideCC isn't defined here, let's do without it
+> +    stdenv = stdenv.override { allowedRequisites = null; cc = pkgs.gcc6; };
+
+You can use
+```
+stdenv = pkgs.overrideCC stdenv pkgs.gcc6;
+```
