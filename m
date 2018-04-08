@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add `stubby` DNS-over-TLS service module
-Date: Sun, 08 Apr 2018 21:46:57 +0000
-Message-ID: <38586.rc179962476@nixpkgs.nixlore.dev>
-In-Reply-To: <38586.rc179947464@nixpkgs.nixlore.dev>
-References: <38586@nixpkgs.nixlore.dev> <38586.rc179947464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patchutils: fix and 0.3.3 -> 0.3.4
+Date: Sun, 08 Apr 2018 21:49:39 +0000
+Message-ID: <38618.c379585533@nixpkgs.nixlore.dev>
+In-Reply-To: <38618@nixpkgs.nixlore.dev>
+References: <38618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179962476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38618#issuecomment-379585533
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +       description = "stubby daemon user";
-> +       isSystemUser = true;
-> +       group = "root";
-> +     };
-> +
-> +    systemd.services.stubby = {
-> +      description = "Stubby local DNS resolver";
-> +      wantedBy = [ "multi-user.target" ];
-
-network.target is correct, since there might be static ip addresses, the service should bind to.
+Please re-open this pull request against the staging git branch, since it causes stdenv rebuilds on macOS.
