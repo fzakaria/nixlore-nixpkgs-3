@@ -1,43 +1,51 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] android-studio: fix GTK LaF
-Date: Sun, 08 Apr 2018 01:04:08 +0000
-Message-ID: <38586.patch.e7061b6f8618@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] androidStudioPackages.beta: 3.1.0.12 -> 3.1.0.14
+Date: Sun, 08 Apr 2018 01:04:09 +0000
+Message-ID: <38586.patch.d744266d6662@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/e7061b6f8618832ae14021dfddadad25b6d85ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/d744266d66621c74ef045b1374e3b07673a50d0e
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #36887.
-
-(cherry picked from commit d7470c1f1e401cd3265a511871dafef4f8cafad5)
+(cherry picked from commit 310a665b98d480b6d8b01f1b32efcc9b41c86197)
 ---
- pkgs/applications/editors/android-studio/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/applications/editors/android-studio/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 72794df5fdef..4c3ce82595c8 100644
+index 4c3ce82595c8..710a6497f56f 100644
 --- a/pkgs/applications/editors/android-studio/default.nix
 +++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -1,5 +1,4 @@
- { stdenv, callPackage, fetchurl, makeFontsConf, gnome2 }:
--
- let
-   mkStudio = opts: callPackage (import ./common.nix opts) {
-     fontsConf = makeFontsConf {
-@@ -7,11 +6,6 @@ let
-     };
-     inherit (gnome2) GConf gnome_vfs;
-   };
--  latestVersion = {
--    version = "3.2.0.8"; # "Android Studio 3.2 Canary 9"
--    build = "173.4688006";
--    sha256Hash = "13kln5s45qzdi54gca0bvdiwl2mi6lg8zgp7f36a24zbmvdmnslv";
--  };
- in rec {
+@@ -10,8 +10,9 @@ in rec {
    # Old alias
    preview = beta;
+ 
+-  # Attributes are named by the corresponding release channels
++  # Attributes are named by the channels
+ 
++  # linux-bundle
+   stable = mkStudio {
+     pname = "android-studio";
+     #pname = "android-studio-stable"; # TODO: Rename and provide symlink
+@@ -32,12 +33,12 @@ in rec {
+     };
+   };
+ 
++  # linux-beta-bundle
+   beta = mkStudio {
+     pname = "android-studio-preview";
+-    #pname = "android-studio-beta"; # TODO: Rename and provide symlink
+-    version = "3.1.0.16"; # "Android Studio 3.1"
+-    build = "173.4670197";
+-    sha256Hash = "1i0ldyadrcyy5pl9vjpm2k755mf08xi9x5qz8655qsbiajzqf9fy";
++    version = "3.1.0.14"; # "Android Studio 3.1 RC 2"
++    build = "173.4640767";
++    sha256Hash = "00v8qbis4jm31v1g9989f9y15av6p3ywj8mmfxcsc3hjlpzdgid8";
+ 
+     meta = stable.meta // {
+       description = "The Official IDE for Android (beta channel)";
