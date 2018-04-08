@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-glib: 0.108 -> 0.110
-Date: Sun, 08 Apr 2018 00:18:57 +0000
-Message-ID: <38582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus-glib: 0.108 -> 0.110
+Date: Sun, 08 Apr 2018 00:18:58 +0000
+Message-ID: <38582.patch.2dac22719b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <38582@nixpkgs.nixlore.dev>
+References: <38582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582/commits/2dac22719b9d14c0bd761d6609653d2584d53f79
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.110 with grep in /nix/store/745gjl73bz311i35h57d3slqd320bvjr-dbus-glib-0.110
 - directory tree listing: https://gist.github.com/67635c95fed84872248291f96f1c4e51
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38582
-base-commit: 1d87af68c1d9c7bbb6f026ab2873dc524d86efcf
+ pkgs/development/libraries/dbus-glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus-glib/default.nix b/pkgs/development/libraries/dbus-glib/default.nix
+index 4d27552d7351..5d78e084e983 100644
+--- a/pkgs/development/libraries/dbus-glib/default.nix
++++ b/pkgs/development/libraries/dbus-glib/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, expat, gettext, libiconv, dbus, glib }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dbus-glib-0.108";
++  name = "dbus-glib-0.110";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/releases/dbus-glib/${name}.tar.gz";
+-    sha256 = "0b307hw9j41npzr6niw1bs6ryp87m5yafg492gqwvsaj4dz0qd4z";
++    sha256 = "09g8swvc95bk1z6j8sw463p2v0dqmgm2zjfndf7i8sbcyq67dr3w";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" ];
