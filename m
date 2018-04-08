@@ -1,39 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcftools: python/perl is needed for shebangs
-Date: Sun, 08 Apr 2018 03:46:13 +0000
-Message-ID: <38595.patch.18fa54032aef@nixpkgs.nixlore.dev>
-In-Reply-To: <38595@nixpkgs.nixlore.dev>
-References: <38595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccnet: 6.1.0 -> 6.1.7
+Date: Sun, 08 Apr 2018 03:58:21 +0000
+Message-ID: <38593.c379518236@nixpkgs.nixlore.dev>
+In-Reply-To: <38593@nixpkgs.nixlore.dev>
+References: <38593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38595/commits/18fa54032aef11e2250b4eb5c076ef893604eab0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38593#issuecomment-379518236
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/bcftools/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38593&attempt_id=bdbaf96d-1cfe-40b4-80ef-179a1078dda4)
 
-diff --git a/pkgs/applications/science/biology/bcftools/default.nix b/pkgs/applications/science/biology/bcftools/default.nix
-index 1459f5b29a72..1ad1647c70e5 100644
---- a/pkgs/applications/science/biology/bcftools/default.nix
-+++ b/pkgs/applications/science/biology/bcftools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, htslib, zlib, bzip2, lzma, curl, perl, bash }:
-+{ stdenv, fetchurl, htslib, zlib, bzip2, lzma, curl, perl, python, bash }:
- 
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-@@ -10,9 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1vgw2mwngq20c530zim52zvgmw1lci8rzl33pvh44xqk3xlzvjsa";
-   };
- 
--  nativeBuildInputs = [ perl ];
--
--  buildInputs = [ htslib zlib bzip2 lzma curl ];
-+  buildInputs = [ htslib zlib bzip2 lzma curl perl python ];
- 
-   makeFlags = [
-     "HSTDIR=${htslib}"
+The following builds were skipped because they don't evaluate on x86_64-darwin: ccnet
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
