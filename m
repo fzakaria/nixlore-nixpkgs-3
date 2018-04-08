@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asymptote: 2.41 -> 2.42
-Date: Sun, 08 Apr 2018 05:21:35 +0000
-Message-ID: <38601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asymptote: 2.41 -> 2.42
+Date: Sun, 08 Apr 2018 05:21:36 +0000
+Message-ID: <38601.patch.dbffe147eaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <38601@nixpkgs.nixlore.dev>
+References: <38601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38601/commits/dbffe147eaaf8b73932b9e585595890593ee05dd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/2qw7zf6brwdbj56dbrn9342s3l51j2d1-asymptote-2.42/bin/asy --help’ got 0 exit code
 - found 2.42 with grep in /nix/store/2qw7zf6brwdbj56dbrn9342s3l51j2d1-asymptote-2.42
 - directory tree listing: https://gist.github.com/ea517431d1ae476366452121c7871132
-
-
-
-cc @7c6f434c @peti for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38601
-base-commit: 4b7f2dd6223eee408181a1136068b2eda129d905
+ pkgs/tools/graphics/asymptote/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index 04863d6ce625..ce66402d09fc 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -9,11 +9,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="asymptote";
+-    version="2.41";
++    version="2.42";
+     name="${baseName}-${version}";
+-    hash="1w7fbq6gy65g0mxg6wdxi7v178c5yxvh9yrnv3bzm4sjzf4pwvhx";
+-    url="https://freefr.dl.sourceforge.net/project/asymptote/2.41/asymptote-2.41.src.tgz";
+-    sha256="1w7fbq6gy65g0mxg6wdxi7v178c5yxvh9yrnv3bzm4sjzf4pwvhx";
++    hash="0dprc4shzdpvp87kc97ggh5ay2zmskjjaciay7mnblx63rhk1d95";
++    url="https://freefr.dl.sourceforge.net/project/asymptote/2.42/asymptote-2.42.src.tgz";
++    sha256="0dprc4shzdpvp87kc97ggh5ay2zmskjjaciay7mnblx63rhk1d95";
+   };
+   buildInputs = [
+    ghostscriptX imagemagick fftw
