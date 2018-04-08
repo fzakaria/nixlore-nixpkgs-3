@@ -1,15 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.hdbscan: init at 0.8.12
-Date: Sun, 08 Apr 2018 08:37:27 +0000
-Message-ID: <37762.c379531864@nixpkgs.nixlore.dev>
-In-Reply-To: <37762@nixpkgs.nixlore.dev>
-References: <37762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/docker-registry: add configuration options to support image deletions
+Date: Sun, 08 Apr 2018 17:17:43 +0000
+Message-ID: <37871.c379566389@nixpkgs.nixlore.dev>
+In-Reply-To: <37871@nixpkgs.nixlore.dev>
+References: <37871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37762#issuecomment-379531864
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37871#issuecomment-379566389
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda well I did think it was weird when I replaced the `rev` with `version` and it built without need to alter the hash; I guess there was a caching issue? Anyway I will check it out.
+@fpletz @globin: @ironpinguin and I implemented basic support for garbage collection (including an enhanced testcase, would be cool if you could have a look at it) :)
