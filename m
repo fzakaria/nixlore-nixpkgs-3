@@ -1,51 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Jupyterlab 0.31.12
-Date: Sun, 08 Apr 2018 23:07:06 +0000
-Message-ID: <38566.c379590201@nixpkgs.nixlore.dev>
-In-Reply-To: <38566@nixpkgs.nixlore.dev>
-References: <38566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minidlna: add loglevel config
+Date: Sun, 08 Apr 2018 23:18:37 +0000
+Message-ID: <38622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38566#issuecomment-379590201
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38622
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this on macOS. There was a problem with launching ```jupyter-lab```:
-```
-[I 18:51:45.038 LabApp] JupyterLab beta preview extension loaded from /nix/store/9wck59c4s6jnf1hiln23mw57qlvd4wj2-python3.6-jupyterlab-0.31.12/lib/python3.6/site-packages/jupyterlab
-[I 18:51:45.038 LabApp] JupyterLab application directory is /nix/store/mxrl6zan6h63cwl62bd91bgaghz2d94y-python3-3.6.4/share/jupyter/lab
-```
-It can not determine application directory correctly and that breaks the web GUI. There is also missing (seemingly optional) dependency on nodejs.
+###### Motivation for this change
 
-Would you mind applying a following fix:
-```diff
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, isPy3k, fetchPypi, ipython_genutils, jupyterlab_launcher, notebook }:
-+{ lib, buildPythonPackage, isPy3k, fetchPypi, ipython_genutils, jupyterlab_launcher, nodejs, notebook }:
- buildPythonPackage rec {
-   pname = "jupyterlab";
-   version = "0.31.12";
-@@ -12,12 +12,17 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     ipython_genutils
-     jupyterlab_launcher
-+    nodejs
-     notebook
-   ];
- 
-   # Depends on npm
-   doCheck = false;
- 
-+  makeWrapperArgs = [
-+    "--set" "JUPYTERLAB_DIR" "$out/share/jupyter/lab"
-+  ];
-+
-   meta = with lib; {
-     description = "Jupyter lab environment notebook server extension.";
-     license = with licenses; [ bsd3 ];
-```
-Thank you!
+Adds ability to control loglevel on minidlna
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38622
+base-commit: c1e1690f629d2fc5c99fbbb1fd81856b02d3cc7d
