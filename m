@@ -1,27 +1,34 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add TLAPS and TLA+ Toolbox
-Date: Sun, 08 Apr 2018 14:12:23 +0000
-Message-ID: <38589.rc179949062@nixpkgs.nixlore.dev>
-In-Reply-To: <38589.rc179943317@nixpkgs.nixlore.dev>
-References: <38589@nixpkgs.nixlore.dev> <38589.rc179943317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sigal: add ffmpeg to PATH
+Date: Sun, 08 Apr 2018 14:37:36 +0000
+Message-ID: <38614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38589#discussion_r179949062
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38614
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/tlaplus/tla-toolbox.desktop b/pkgs/applications/science/logic/tlaplus/tla-toolbox.desktop
-> @@ -0,0 +1,9 @@
-> [...]
-> +Type=Application
-> +Exec=tla-toolbox
-> +Icon=tla-toolbox
-> +Comment=IDE for TLA+
-> +Terminal=false
-> +Name=TLA Toolbox
-> +Categories=Application;Development;
-> +StartupWMClass=TLA+ Toolbox
+###### Motivation for this change
+ffmpeg is needed for video conversion
 
-ooh that's useful. I'll do that. Thanks for the pointer!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38614
+base-commit: fea4270c116d89b74b51fb8d47b8824a7bb238a0
