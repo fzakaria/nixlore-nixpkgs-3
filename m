@@ -1,32 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python.pkgs.pushover: tests exists, but require network
-Date: Sun, 08 Apr 2018 01:05:19 +0000
-Message-ID: <38586.patch.62708d086ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] matrix-synapse: 0.26.0 -> 0.26.1
+Date: Sun, 08 Apr 2018 01:05:20 +0000
+Message-ID: <38586.patch.df553d2d0ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/62708d086ec732539ef1f2b23b7442fd86a0533b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/df553d2d0ba7942915efc51a87cb60b1da8caad8
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3535901c3b64e244604be89b144a0e3330525f9)
----
- pkgs/development/python-modules/pushover/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Security hotfix
 
-diff --git a/pkgs/development/python-modules/pushover/default.nix b/pkgs/development/python-modules/pushover/default.nix
-index e9c5d938101d..f5d1a9568c3e 100644
---- a/pkgs/development/python-modules/pushover/default.nix
-+++ b/pkgs/development/python-modules/pushover/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
+(cherry picked from commit cef5ed1bc271aaae850f762aa09fb8d08a1a5167)
+---
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 3cf460539699..3255d2818b47 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -26,13 +26,13 @@ let
+   };
+ in pythonPackages.buildPythonApplication rec {
+   name = "matrix-synapse-${version}";
+-  version = "0.27.2";
++  version = "0.26.1";
  
-   propagatedBuildInputs = [ requests ];
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    sha256 = "00hcjs5hbayamckcsfd92s7f3da9jv5nm5ygvwinyc7ml7gn66i3";
++    sha256 = "1rm15qj743k376skjxyyfmzwajx3rb8z2inzc4309kl98jfw3cw0";
+   };
  
--  # there are no tests
-+  # tests require network
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
+   patches = [
