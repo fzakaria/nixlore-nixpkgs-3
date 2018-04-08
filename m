@@ -1,27 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crip: init at 3.9; perlPackages.CDDB_get: init at 2.28
-Date: Sun, 08 Apr 2018 10:28:56 +0000
-Message-ID: <38594.rc179943018@nixpkgs.nixlore.dev>
-In-Reply-To: <38594.rc179941934@nixpkgs.nixlore.dev>
-References: <38594@nixpkgs.nixlore.dev> <38594.rc179941934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: 1.10.24 -> 1.12.6
+Date: Sun, 08 Apr 2018 10:31:11 +0000
+Message-ID: <38581.merged.1523183471@nixpkgs.nixlore.dev>
+In-Reply-To: <38581@nixpkgs.nixlore.dev>
+References: <38581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38594#discussion_r179943018
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38581
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/crip/default.nix b/pkgs/applications/audio/crip/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  meta = {
-> +    homepage = http://bach.dynet.com/crip/;
-> +    description = "Terminal-based ripper/encoder/tagger tool for creating Ogg Vorbis/FLAC files";
-> +    license = stdenv.lib.licenses.gpl1;
-> +    platforms = stdenv.lib.platforms.linux;
-
-Yeah ok.
+Merged into staging as 857bf71655823b1e5140e11d1046afa89eca1634.
