@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceres-solver: 1.12.0 -> 1.14.0
-Date: Sun, 08 Apr 2018 03:59:09 +0000
-Message-ID: <38596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceres-solver: 1.12.0 -> 1.14.0
+Date: Sun, 08 Apr 2018 03:59:10 +0000
+Message-ID: <38596.patch.51dc7f3b9011@nixpkgs.nixlore.dev>
+In-Reply-To: <38596@nixpkgs.nixlore.dev>
+References: <38596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38596/commits/51dc7f3b9011fc01caf0b1312793f3d7c386af5b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.14.0 with grep in /nix/store/mvj86dhnflivspnsg5j28bvvxs3cqxb2-ceres-solver-1.14.0
 - directory tree listing: https://gist.github.com/12d57ed67687bd3c67a7d582ae34e41d
-
-
-
-cc @giogadi for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38596
-base-commit: 4b7f2dd6223eee408181a1136068b2eda129d905
+ pkgs/development/libraries/ceres-solver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
+index 77e0cb7735d9..1e2017ef0e7f 100644
+--- a/pkgs/development/libraries/ceres-solver/default.nix
++++ b/pkgs/development/libraries/ceres-solver/default.nix
+@@ -12,11 +12,11 @@ assert runTests -> google-gflags != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "ceres-solver-${version}";
+-  version = "1.12.0";
++  version = "1.14.0";
+ 
+   src = fetchurl {
+     url = "http://ceres-solver.org/ceres-solver-${version}.tar.gz";
+-    sha256 = "15f8mwhcy9f5qggcc9dqwl5y687ykvmlidr686aqdq0ia7azwnvl";
++    sha256 = "13lfxy8x58w8vprr0nkbzziaijlh0vvqshgahvcgw0mrqdgh0i27";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
