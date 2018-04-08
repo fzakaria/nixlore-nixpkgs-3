@@ -1,13 +1,13 @@
-From: "baroncharlus" <baroncharlus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add `stubby` DNS-over-TLS service module
-Date: Sun, 08 Apr 2018 18:38:53 +0000
-Message-ID: <38586.rc179956971@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 18:51:32 +0000
+Message-ID: <38586.rc179957317@nixpkgs.nixlore.dev>
 In-Reply-To: <38586.rc179947983@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev> <38586.rc179947983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179956971
-X-GitHub-Login: baroncharlus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179957317
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ${cfg.upstreamServers}
 > +  '';
 
-Hmm, I seem to be having some trouble using `toYAML` for this. Right now, `toYAML` just calls `builtin.toJSON`, which produces a JSON configuration file. The trouble is, `stubby` has an altogether different (and more complex) JSON format that it also accepts, and so they don't line up quite right. It also seems to expect a complete configuration file in the JSON case, rather than merging explicitly set values with the defaults the way it does with YAML.
+Well that's not good what they're doing.. Because YAML is a superset of JSON, every JSON is also a valid YAML.
 
-I will keep experimenting. It's possible I'm still doing something wrong. Are there plans to produce proper YAML with `toYAML` in the future?
+From their source I found that they use the YAML processing when the file ends with `.yml` or `.yaml` though (see https://github.com/getdnsapi/stubby/blob/4b9b0362f97d8db61cd0294c57f583437a5f47b4/src/stubby.c#L280-L281), so I think it should work if you do that.
