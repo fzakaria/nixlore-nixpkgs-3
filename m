@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cb2bib: 1.9.2 -> 1.9.7
-Date: Sun, 08 Apr 2018 05:09:59 +0000
-Message-ID: <38600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cb2bib: 1.9.2 -> 1.9.7
+Date: Sun, 08 Apr 2018 05:10:00 +0000
+Message-ID: <38600.patch.d39cb9da43dc@nixpkgs.nixlore.dev>
+In-Reply-To: <38600@nixpkgs.nixlore.dev>
+References: <38600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38600/commits/d39cb9da43dca633ae2666348b1ceff24fff72eb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.9.7 with grep in /nix/store/hvx77c2sm156llkibz4hdizn7syszvgl-cb2bib-1.9.7
 - directory tree listing: https://gist.github.com/ddafa78f4e3eb99a2d1689e87e89d3ba
-
-
-
-cc @edwtjo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38600
-base-commit: 4b7f2dd6223eee408181a1136068b2eda129d905
+ pkgs/applications/office/cb2bib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/cb2bib/default.nix b/pkgs/applications/office/cb2bib/default.nix
+index 1004733a18b5..813608a386a4 100644
+--- a/pkgs/applications/office/cb2bib/default.nix
++++ b/pkgs/applications/office/cb2bib/default.nix
+@@ -3,10 +3,10 @@
+ stdenv.mkDerivation rec {
+   name = pname + "-" + version;
+   pname = "cb2bib";
+-  version = "1.9.2";
++  version = "1.9.7";
+   src = fetchurl {
+     url = "http://www.molspaces.com/dl/progs/${name}.tar.gz";
+-    sha256 = "0yz79v023w1229wzck3gij0iqah1xg8rg4a352q8idvg7bdmyfin";
++    sha256 = "0gr8vmlz1ikw0jiwwac2ays20z26cdv3bjdx9m1nc450hl6m5s7s";
+   };
+   buildInputs = [ qtbase qtwebkit qtx11extras lzo libX11 ];
+   nativeBuildInputs = [ qmake ];
