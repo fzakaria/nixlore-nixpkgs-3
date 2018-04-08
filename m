@@ -1,42 +1,38 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Fix cross-compilation builds of several Haskell packages some more.
-Date: Sun, 08 Apr 2018 01:04:53 +0000
-Message-ID: <38586.patch.287604e55899@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] haskell-SHA: fix compiler crash while trying to build the test suite on i686
+Date: Sun, 08 Apr 2018 01:04:54 +0000
+Message-ID: <38586.patch.eea110d8fbc6@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/287604e55899c1f9683a35631feffff50ff0ea57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/eea110d8fbc64a2e3f22519f77443859d146ae7b
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f2ad74369d2f516786ca02e2dff37e7713629a8)
+Fixes https://github.com/NixOS/nixpkgs/issues/36949.
+
+(cherry picked from commit 1583cc6449f0d5c05c27963e17a9db38236b9768)
 ---
- .../haskell-modules/configuration-common.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 25dfec396fa0..89b05c0d3711 100644
+index 89b05c0d3711..3bf6ed0516de 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -950,12 +950,12 @@ self: super: {
-   # https://github.com/Twinside/Juicy.Pixels/issues/149
-   JuicyPixels = dontHaddock super.JuicyPixels;
+@@ -1023,6 +1023,12 @@ self: super: {
+   # Needs turtle >=1.5.0, which we use by default in lts-10.x.
+   changelogged = super.changelogged.override { turtle = self.turtle_1_5_4; };
  
--  # armv7l fixes.
--  happy = if pkgs.stdenv.hostPlatform.isArm then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
--  hashable = if pkgs.stdenv.hostPlatform.isArm then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
--  servant-docs = if pkgs.stdenv.hostPlatform.isArm then dontCheck super.servant-docs else super.servant-docs;
--  servant-swagger = if pkgs.stdenv.hostPlatform.isArm then dontCheck super.servant-swagger else super.servant-swagger;
--  swagger2 = if pkgs.stdenv.hostPlatform.isArm then dontHaddock (dontCheck super.swagger2) else super.swagger2;
-+  # aarch64 and armv7l fixes.
-+  happy = if (pkgs.stdenv.hostPlatform.isArm || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
-+  hashable = if (pkgs.stdenv.hostPlatform.isArm || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
-+  servant-docs = if (pkgs.stdenv.hostPlatform.isArm || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.servant-docs else super.servant-docs;
-+  servant-swagger = if (pkgs.stdenv.hostPlatform.isArm || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.servant-swagger else super.servant-swagger;
-+  swagger2 = if (pkgs.stdenv.hostPlatform.isArm || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
++  # Avoid GHC compiler crash a la https://ghc.haskell.org/trac/ghc/ticket/5361.
++  SHA = appendPatch super.SHA (pkgs.fetchpatch {
++    url = https://github.com/GaloisInc/SHA/commit/c258350e953c3de2f98c5625ac3857f1a6863afc.patch;
++    sha256 = "1485bbjca1wqbh3c9yqj85kmq8j7zxq79y5isxypy3r6wjpr3g6b";
++  });
++
+ }
  
-   # Tries to read a file it is not allowed to in the test suite
-   load-env = dontCheck super.load-env;
+ //
