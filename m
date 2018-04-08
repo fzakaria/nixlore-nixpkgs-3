@@ -1,37 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pythonPackages.colander: move expression
-Date: Sun, 08 Apr 2018 01:05:32 +0000
-Message-ID: <38586.patch.dcf4b03c8691@nixpkgs.nixlore.dev>
-In-Reply-To: <38586@nixpkgs.nixlore.dev>
-References: <38586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-glib: 0.108 -> 0.110
+Date: Sun, 08 Apr 2018 01:05:33 +0000
+Message-ID: <38582.c379510595@nixpkgs.nixlore.dev>
+In-Reply-To: <38582@nixpkgs.nixlore.dev>
+References: <38582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/dcf4b03c8691833bf1b90a3af3e6ed57cd88ee5b
-X-GitHub-Login: baroncharlus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582#issuecomment-379510595
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6cbdeaef3b29c3d83c5524c1143b92c998f6927)
----
- pkgs/development/python-modules/colander/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38582&attempt_id=43e4d6aa-7c9f-42cb-9f9a-4a4e925a3f99)
 
-diff --git a/pkgs/development/python-modules/colander/default.nix b/pkgs/development/python-modules/colander/default.nix
-index ed27464d1fe0..f286d1a99508 100644
---- a/pkgs/development/python-modules/colander/default.nix
-+++ b/pkgs/development/python-modules/colander/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "colander";
--  version = "1.4";
-+  version = "1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e20e9acf190e5711cf96aa65a5405dac04b6e841028fc361d953a9923dbc4e72";
-+    sha256 = "7389413266b9e680c9529c16d56284edf87e0d5de557948e75f41d65683c23b3";
-   };
- 
-   propagatedBuildInputs = [ translationstring iso8601 ];
+Attempted: dbus-glib
+
+Partial log (click to expand)
+```
+============================================================================
+make[3]: *** [Makefile:833: test-suite.log] Error 1
+make[3]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make[2]: *** [Makefile:941: check-TESTS] Error 2
+make[2]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make[1]: *** [Makefile:1011: check-am] Error 2
+make[1]: Leaving directory '/build/dbus-glib-0.110/dbus-gmain'
+make: *** [Makefile:524: check-recursive] Error 1
+builder for '/nix/store/kg68xlybqkwf0r75bhhjcbxcg9h4ivpv-dbus-glib-0.110.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/kg68xlybqkwf0r75bhhjcbxcg9h4ivpv-dbus-glib-0.110.drv' failed
+```
