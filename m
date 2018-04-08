@@ -1,25 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.kmsxx: fix build
-Date: Sun, 08 Apr 2018 20:39:46 +0000
-Message-ID: <38147.rc179960580@nixpkgs.nixlore.dev>
-In-Reply-To: <38147.rc179938276@nixpkgs.nixlore.dev>
-References: <38147@nixpkgs.nixlore.dev> <38147.rc179938276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: make extensible
+Date: Sun, 08 Apr 2018 20:42:19 +0000
+Message-ID: <38522.c379580937@nixpkgs.nixlore.dev>
+In-Reply-To: <38522@nixpkgs.nixlore.dev>
+References: <38522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38147#discussion_r179960580
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522#issuecomment-379580937
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -11918,7 +11918,10 @@ in {
->    pika-pool = callPackage ../development/python-modules/pika-pool { };
->    platformio = callPackage ../development/python-modules/platformio { };
->  
-> -  kmsxx = callPackage ../development/libraries/kmsxx { };
-> +  kmsxx = callPackage ../development/libraries/kmsxx {
-> +    # overrideCC isn't defined here, let's do without it
-> +    stdenv = stdenv.override { allowedRequisites = null; cc = pkgs.gcc6; };
-
-Thank you. I tried your second suggestion but did not get it to work (the package is built using cmake, not setuptools), so let's go with your first suggestion instead.
+Also, this change allows the module system itself to be modified/extended, which would've not been possible without forking nixpkgs before. And I think it makes sense to enable users of nixpkgs (Edit: I mean nixpkgs users that can't modify it directly) to do that. And as said by @rycee, I don't see any negative impact on nixpkgs/NixOS with this.
