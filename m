@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alsaLib: 1.1.5 -> 1.1.6
-Date: Sun, 08 Apr 2018 03:32:51 +0000
-Message-ID: <38591.c379517162@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 03:33:12 +0000
+Message-ID: <38591.c379517168@nixpkgs.nixlore.dev>
 In-Reply-To: <38591@nixpkgs.nixlore.dev>
 References: <38591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38591#issuecomment-379517162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38591#issuecomment-379517168
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38591&attempt_id=2791cb6a-5db6-4e6e-84ee-aa450ef28ed1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38591&attempt_id=b41a2e1f-7728-4041-ab61-986ec52a8f36)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: alsaLib
+Attempted: alsaLib
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6/bin/aserver
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6/lib  /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6/bin
+patching script interpreter paths in /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6
+checking for references to /build in /nix/store/37xgjr2ij3mvfrncywd23q2csnpbc1id-alsa-lib-1.1.6...
+shrinking RPATHs of ELF executables and libraries in /nix/store/wf543bqik7yaf3akkd3pqi6iawzdnwf3-alsa-lib-1.1.6-dev
+strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wf543bqik7yaf3akkd3pqi6iawzdnwf3-alsa-lib-1.1.6-dev/lib
+patching script interpreter paths in /nix/store/wf543bqik7yaf3akkd3pqi6iawzdnwf3-alsa-lib-1.1.6-dev
+checking for references to /build in /nix/store/wf543bqik7yaf3akkd3pqi6iawzdnwf3-alsa-lib-1.1.6-dev...
 ```
