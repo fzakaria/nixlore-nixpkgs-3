@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipgrab: 3.6.2 -> 3.6.8
-Date: Sun, 08 Apr 2018 01:29:58 +0000
-Message-ID: <38587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipgrab: 3.6.2 -> 3.6.8
+Date: Sun, 08 Apr 2018 01:29:59 +0000
+Message-ID: <38587.patch.a536d80cdbdb@nixpkgs.nixlore.dev>
+In-Reply-To: <38587@nixpkgs.nixlore.dev>
+References: <38587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38587/commits/a536d80cdbdbbc33def98c73a2a77c82d40efa61
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.6.8 with grep in /nix/store/1y989g5la7p05gizhmkbiq8k7c93yv27-clipgrab-3.6.8
 - directory tree listing: https://gist.github.com/b319063218d7e4f46c8b6dccf8c9b79a
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38587
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/applications/video/clipgrab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/clipgrab/default.nix b/pkgs/applications/video/clipgrab/default.nix
+index e9f172aad76e..031202ad646c 100644
+--- a/pkgs/applications/video/clipgrab/default.nix
++++ b/pkgs/applications/video/clipgrab/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "clipgrab-${version}";
+-  version = "3.6.2";
++  version = "3.6.8";
+ 
+   src = fetchurl {
+-    sha256 = "0n7bhwkzknjpp54h54hxv1s8nsmmb7cwwf1aqpbcsnd7y6cv28nm";
++    sha256 = "0agp97g79mlqcwfz2xk5rdxw4kx0hm92xikdspbpxlfji1mkh10p";
+     # The .tar.bz2 "Download" link is a binary blob, the source is the .tar.gz!
+     url = "https://download.clipgrab.org/${name}.tar.gz";
+   };
