@@ -1,32 +1,32 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] i3: 4.14.1 -> 4.15
-Date: Sun, 08 Apr 2018 01:04:11 +0000
-Message-ID: <38586.patch.a03fd8d4f941@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] metrics: fixup sed expr to work with Nix 2
+Date: Sun, 08 Apr 2018 01:04:12 +0000
+Message-ID: <38586.patch.d139b0de0254@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/a03fd8d4f9414f1d615fba7aac8ce21df5ef1ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/d139b0de02541fe1f5b40631d8e24d54ae09c3ea
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfa4c065d9af56dee79c9ba417c702e51cf19a45)
+(cherry picked from commit 5eb07e23966aa1d1a835fe1b913a0214235cd5f8)
 ---
- pkgs/applications/window-managers/i3/default.nix | 2 +-
+ pkgs/top-level/metrics.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 46c87b0b189e..9c24df004f39 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-   version = "4.15";
+diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
+index 77f620da7249..eeacb59b64b3 100644
+--- a/pkgs/top-level/metrics.nix
++++ b/pkgs/top-level/metrics.nix
+@@ -35,7 +35,7 @@ runCommand "nixpkgs-metrics"
+       [[ -n $x ]] || exit 1
+       echo "$name.allocations $x B" >> $out/nix-support/hydra-metrics
  
-   src = fetchurl {
--    url = "https://i3wm.org/downloads/${name}.tar.bz2";
-+    url = "http://i3wm.org/downloads/${name}.tar.bz2";
-     sha256 = "09jk70hsdxab24lqvj2f30ijrkbv3f6q9xi5dcsax1dw3x6m4z91";
-   };
- 
+-      x=$(sed -e 's/.*values allocated count: \([0-9]\+\).*/\1/ ; t ; d' stats)
++      x=$(sed -e 's/.*values allocated bytes: \([0-9]\+\).*/\1/ ; t ; d' stats)
+       [[ -n $x ]] || exit 1
+       echo "$name.values $x" >> $out/nix-support/hydra-metrics
+     }
