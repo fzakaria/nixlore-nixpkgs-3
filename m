@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmark: 0.27.1 -> 0.28.3
-Date: Sun, 08 Apr 2018 00:52:57 +0000
-Message-ID: <38585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmark: 0.27.1 -> 0.28.3
+Date: Sun, 08 Apr 2018 00:52:58 +0000
+Message-ID: <38585.patch.f406a0475dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <38585@nixpkgs.nixlore.dev>
+References: <38585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38585/commits/f406a0475dcca63e23588940acb573baf46acd2e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,28 @@ These checks were done:
 - ran ‘/nix/store/ws8c9r62c7wsas7kj1v0svfs57d53dvv-cmark-0.28.3/bin/cmark --help’ got 0 exit code
 - found 0.28.3 with grep in /nix/store/ws8c9r62c7wsas7kj1v0svfs57d53dvv-cmark-0.28.3
 - directory tree listing: https://gist.github.com/890d356ed9766b2fca77baebee346a0e
-
-
-
-cc @michelk for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38585
-base-commit: 584270e39743020d8aa056b40eea00fcaa2b595f
+ pkgs/development/libraries/cmark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cmark/default.nix b/pkgs/development/libraries/cmark/default.nix
+index 6c73bd016031..81df7e863193 100644
+--- a/pkgs/development/libraries/cmark/default.nix
++++ b/pkgs/development/libraries/cmark/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.27.1";
++  version = "0.28.3";
+   name = "cmark-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "jgm";
+     repo = "cmark";
+     rev = version;
+-    sha256 = "06miwq3rl2bighkn6iq7bdwzmvcqa53qwpa0pqjqa8yn44j8ijj8";
++    sha256 = "1lal6n6q7l84njgdcq1xbfxan56qlvr8xaw9m2jbd0jk4y2wkczg";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
