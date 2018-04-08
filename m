@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: 2.41 -> 2.42
-Date: Sun, 08 Apr 2018 06:41:44 +0000
-Message-ID: <38601.merged.1523169704@nixpkgs.nixlore.dev>
-In-Reply-To: <38601@nixpkgs.nixlore.dev>
-References: <38601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-compute-image: provide correct MTU
+Date: Sun, 08 Apr 2018 06:50:15 +0000
+Message-ID: <38605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38601
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38605
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d52adb5baebe56c49bf388ae62210573efc09d.
+Hopefully fixes #38543 but I don't know if eth0 is the correct name; there might also be extra interfaces that would also need this setting?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38605
+base-commit: d1d52adb5baebe56c49bf388ae62210573efc09d
