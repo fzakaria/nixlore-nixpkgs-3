@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
-Date: Sun, 08 Apr 2018 09:24:56 +0000
-Message-ID: <38577.c379535221@nixpkgs.nixlore.dev>
+Date: Sun, 08 Apr 2018 09:29:46 +0000
+Message-ID: <38577.c379535563@nixpkgs.nixlore.dev>
 In-Reply-To: <38577@nixpkgs.nixlore.dev>
 References: <38577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379535221
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379535563
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to copy exactly that: `extraPackages = ps: with ps; [ python_openzwave pydispatcher ];`
+Oh, yeah, that did work :)
