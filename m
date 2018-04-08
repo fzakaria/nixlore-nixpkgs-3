@@ -1,35 +1,37 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] linux-copperhead: 4.15.9.a -> 4.15.10.a
-Date: Sun, 08 Apr 2018 01:05:00 +0000
-Message-ID: <38586.patch.9f502a955dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] atom: 1.24.1 -> 1.25.0
+Date: Sun, 08 Apr 2018 01:05:01 +0000
+Message-ID: <38586.patch.4982ff69ed43@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/9f502a955dbd2dc0b26dcda15beefee27e2dd0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/4982ff69ed43cab0da8e5834256a57465d705e8a
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff9db1ffc478be9e9ff466ae584472903a8491f3)
+(cherry picked from commit eed77950a9196ccb299e8af5da8f5388b63582f7)
 ---
- pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix | 4 ++--
+ pkgs/applications/editors/atom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
-index 9b1552fc90f0..f59106746fef 100644
---- a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
-@@ -3,9 +3,9 @@
- with stdenv.lib;
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index aa3c92da1f7c..8c7ff7b5eae6 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -2,11 +2,11 @@
  
- let
--  version = "4.15.9";
-+  version = "4.15.10";
-   revision = "a";
--  sha256 = "0nnim0ziibrg6ihipnkgmy0ssmwgjy5lyzfj78snvw5fmp5a9k74";
-+  sha256 = "02plwrj6d7wzwf6w8q2cxspy2q58i3v46clm2vf8m9x6mm88jrzx";
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+-  version = "1.24.1";
++  version = "1.25.0";
  
-   # modVersion needs to be x.y.z, will automatically add .0 if needed
-   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "0llg2q1hn2wmhi80ddwwb2lir2xwwmrw19i2c1y3qmfb0apynhw3";
++    sha256 = "04iiw0qzl9025l4lasz42w5nfnvsmc7vwcf4a9c2hvl9xsyckajh";
+     name = "${name}.deb";
+   };
+ 
