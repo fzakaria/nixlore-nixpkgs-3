@@ -1,60 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] home-assistant: 0.63.3 -> 0.65.5
-Date: Sun, 08 Apr 2018 01:04:57 +0000
-Message-ID: <38586.patch.df8d413b5544@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] linux: 4.14.26 -> 4.14.27
+Date: Sun, 08 Apr 2018 01:04:58 +0000
+Message-ID: <38586.patch.c5c92b9fc8a1@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/df8d413b55443226c022e619a5f40672be581d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/c5c92b9fc8a1d96bef172a49402af16f7f9b8257
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 306ee199a77132ee432c9e14823e2a60c29c58fc)
+(cherry picked from commit cad9fabfc26a6c2e31f61966b2e6a24e3f3acf16)
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
- pkgs/servers/home-assistant/default.nix            | 7 -------
- 2 files changed, 2 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5372b577e335..7af95d2cb002 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -99,7 +99,7 @@
-     "envisalink" = ps: with ps; [  ];
-     "fan.xiaomi_miio" = ps: with ps; [  ];
-     "feedreader" = ps: with ps; [ feedparser ];
--    "ffmpeg" = ps: with ps; [ ha-ffmpeg ];
-+    "ffmpeg" = ps: with ps; [  ];
-     "frontend" = ps: with ps; [  ];
-     "gc100" = ps: with ps; [  ];
-     "goalfeed" = ps: with ps; [  ];
-@@ -376,7 +376,7 @@
-     "sensor.xbox_live" = ps: with ps; [  ];
-     "sensor.yahoo_finance" = ps: with ps; [  ];
-     "sensor.yr" = ps: with ps; [ xmltodict ];
--    "sensor.yweather" = ps: with ps; [ yahooweather ];
-+    "sensor.yweather" = ps: with ps; [  ];
-     "sensor.zestimate" = ps: with ps; [ xmltodict ];
-     "shiftr" = ps: with ps; [ paho-mqtt ];
-     "skybell" = ps: with ps; [  ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 75f8b309a406..bfdfd4a15483 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -28,13 +28,6 @@ let
-           sha256 = "af7315c9fa99e0bfd195a21106c82c81619b42f0bd9b6e287b797c6b6b6a9918";
-         };
-       });
--      astral = super.astral.overridePythonAttrs (oldAttrs: rec {
--        version = "1.5";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "527628fbfe90c1596c3950ff84ebd07ecc10c8fb1044c903a0519b5057700cb6";
--        };
--      });
-       hass-frontend = super.callPackage ./frontend.nix { };
-     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index cb292092f60d..3d950252e1cf 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,13 +3,13 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.26";
++  version = "4.14.27";
+ 
+   # branchVersion needs to be x.y
+   extraMeta.branch = concatStrings (intersperse "." (take 2 (splitString "." version)));
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0n3ckh77n81jfgrivhxz17fm2l3mi5yicjg19sc7n0318b2nd94r";
++    sha256 = "1si8l3clpkyhwawrjxz6yzx7xl0v0k6dy1yf5qiwf1hsqx4s8489";
    };
+ } // (args.argsOverride or {}))
