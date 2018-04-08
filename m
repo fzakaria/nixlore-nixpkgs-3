@@ -1,16 +1,31 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.03] Freeorion : Multiple issues with loading the game.
-Date: Sun, 08 Apr 2018 20:02:33 +0000
-Message-ID: <38615.c379578179@nixpkgs.nixlore.dev>
-In-Reply-To: <38615@nixpkgs.nixlore.dev>
-References: <38615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: use https instead of git:// as source
+Date: Sun, 08 Apr 2018 21:16:37 +0000
+Message-ID: <38620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38615#issuecomment-379578179
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38620
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging contributors of Freeorion for awareness:  @rardiol @abbradar @peterhoeg @Ma27 @Infinisil 
-@avnik
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38620
+base-commit: 2b6bae5699450e1cf764e02fd70f75822d3d8079
