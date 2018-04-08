@@ -1,37 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pythonPackages.colander: 1.0 -> 1.4
-Date: Sun, 08 Apr 2018 01:05:33 +0000
-Message-ID: <38586.patch.9e1465723b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] pythonPackages.thumbor: 6.3.2 -> 6.4.2; fix build
+Date: Sun, 08 Apr 2018 01:05:34 +0000
+Message-ID: <38586.patch.39e4d9642e42@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/9e1465723b645e90291ded96a01e0e4476956af9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/39e4d9642e42d930139ae4fb8a0f5be4438f814b
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93b10cd879f41ff2913acf20c969e450384b3582)
----
- pkgs/development/python-modules/colander/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Origianlly the package was broken as bumping `pythonPackages.pillow` to
+5.x broke `thumbor`. The latest upstream version `6.4.2` solved this
+issue, so a simple package bump was sufficient.
 
-diff --git a/pkgs/development/python-modules/colander/default.nix b/pkgs/development/python-modules/colander/default.nix
-index f286d1a99508..ed27464d1fe0 100644
---- a/pkgs/development/python-modules/colander/default.nix
-+++ b/pkgs/development/python-modules/colander/default.nix
-@@ -3,11 +3,11 @@
+Furthermore the following changes were made:
+
+- moved the expression into its own file
+- added myself as maintainer in case of any further breackage
+- re-enabled python3 build: 6.4.2 is fine with python3, however the
+  `futures` dependency can't be satisfied anymore as it's part of
+  Python3. Therefore a patch for `setup.py` will be applied for Python3
+  buildsto drop the dependency
+
+Note: the testsuite is disabled for now as several impure tests are done
+and our testing environment seems to be unable to work the with the
+natively compiled python modules properly.
+
+Therefore I tested the module using the following expression:
+
+``` nix
+with import ./. {};
+
+stdenv.mkDerivation {
+  name = "thumbor-test";
+  src = null;
+  buildInputs = [ python pythonPackages.thumbor ];
+}
+```
+
+Inside this nix shell `thumbor` works fine and the native modules can be
+imported.
+
+See https://hydra.nixos.org/build/71062729/log
+See ticket #36453
+
+(cherry picked from commit 23e6689578d8d4dbc498d70874546512df7c656c)
+---
+ pkgs/development/python-modules/thumbor/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
+index 94261b10e3d0..21b391b8e758 100644
+--- a/pkgs/development/python-modules/thumbor/default.nix
++++ b/pkgs/development/python-modules/thumbor/default.nix
+@@ -7,8 +7,6 @@ buildPythonPackage rec {
+   pname = "thumbor";
+   version = "6.4.2";
  
- buildPythonPackage rec {
-   pname = "colander";
--  version = "1.0";
-+  version = "1.4";
- 
+-  disabled = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
+-
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7389413266b9e680c9529c16d56284edf87e0d5de557948e75f41d65683c23b3";
-+    sha256 = "e20e9acf190e5711cf96aa65a5405dac04b6e841028fc361d953a9923dbc4e72";
-   };
- 
-   propagatedBuildInputs = [ translationstring iso8601 ];
+     sha256 = "0y9mf78j80vjh4y0xvgnybc1wqfcwm5s19xhsfgkn12hh8pmh14d";
