@@ -1,41 +1,43 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] matrix-synapse: 0.26.0 -> 0.26.1
-Date: Sun, 08 Apr 2018 01:05:20 +0000
-Message-ID: <38586.patch.df553d2d0ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pythonPackages.tmdb3: move expression
+Date: Sun, 08 Apr 2018 01:05:21 +0000
+Message-ID: <38586.patch.e97ba2ae3a75@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/df553d2d0ba7942915efc51a87cb60b1da8caad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/e97ba2ae3a752ad6096268a2fe7d8ef9bb2e2510
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security hotfix
-
-(cherry picked from commit cef5ed1bc271aaae850f762aa09fb8d08a1a5167)
+(cherry picked from commit 9e29b4b2691f4521680909a30915ec4eadbb2c39)
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tmdb3/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 3cf460539699..3255d2818b47 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -26,13 +26,13 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.27.2";
-+  version = "0.26.1";
+diff --git a/pkgs/development/python-modules/tmdb3/default.nix b/pkgs/development/python-modules/tmdb3/default.nix
+index 87b62cd78ac1..0c71b9b69526 100644
+--- a/pkgs/development/python-modules/tmdb3/default.nix
++++ b/pkgs/development/python-modules/tmdb3/default.nix
+@@ -2,16 +2,14 @@
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "00hcjs5hbayamckcsfd92s7f3da9jv5nm5ygvwinyc7ml7gn66i3";
-+    sha256 = "1rm15qj743k376skjxyyfmzwajx3rb8z2inzc4309kl98jfw3cw0";
+ buildPythonPackage rec {
+   pname = "tmdb3";
+-  version = "0.7.2";
++  version = "0.6.17";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9b6e043b8a65d159e7fc8f720badc7ffee5109296e38676c107454e03a895983";
++    extension = "zip";
++    sha256 = "64a6c3f1a60a9d8bf18f96a5403f3735b334040345ac3646064931c209720972";
    };
  
-   patches = [
+-  # no tests implemented
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "Python implementation of the v3 API for TheMovieDB.org, allowing access to movie and cast information";
+     homepage = https://pypi.python.org/pypi/tmdb3;
