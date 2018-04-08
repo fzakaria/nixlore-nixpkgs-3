@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark: 0.27.1 -> 0.28.3
-Date: Sun, 08 Apr 2018 01:42:32 +0000
-Message-ID: <38585.c379512173@nixpkgs.nixlore.dev>
-In-Reply-To: <38585@nixpkgs.nixlore.dev>
-References: <38585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add TLAPS and TLA+ Toolbox
+Date: Sun, 08 Apr 2018 01:48:03 +0000
+Message-ID: <38589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38585#issuecomment-379512173
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38589
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38585&attempt_id=c7c55cea-1b90-4799-aa8e-0a67500a4163)
+###### Motivation for this change
+This attempts to address #18640.
 
-Attempted: cmark
+Testing:
+- `tlaplusToolbox`: I've been using this without unexpected issues (pdf generation needs `pdflatex` in the `PATH`).
+- `tlaps`: Both `tlapm` and `zenon` run and produce their usage information.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3
-shrinking /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3/lib/libcmark.so.0.28.3
-shrinking /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3/bin/cmark
-gzipping man pages under /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3/share/man/
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3/lib  /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3/bin
-patching script interpreter paths in /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3
-checking for references to /build in /nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3...
-/nix/store/maar5mhmzhrnip1jv9w421wijmwlbh0x-cmark-0.28.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38589
+base-commit: 85422c0f51e322c75b14fbf1cb9e3851eaad7123
