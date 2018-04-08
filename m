@@ -1,48 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Echo Nolan" <echo@echonolan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] curl: 7.58.0 -> 7.59.0
-Date: Sun, 08 Apr 2018 01:05:14 +0000
-Message-ID: <38586.patch.b59495634002@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] workrave: 1.10.7 -> 1.10.20
+Date: Sun, 08 Apr 2018 01:05:15 +0000
+Message-ID: <38586.patch.bef88576ddc0@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/b5949563400223bb8f075e98398b85056d6ac281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/bef88576ddc0426ce22b5ea75a3683f0cf53ea9f
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 837ecc2f6a1d48c579f6a9cc8d19104d49f429d3)
-It fixes three vulnerabilities.
+Also: switch to GTK-3, fix GSettings by using wrapGAppsHook.
+(cherry picked from commit 250c19c7467d616abf5d645832f75b04c31fc6e8)
 ---
- pkgs/tools/networking/curl/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/workrave/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index dbe2a6639352..32a8a7888484 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, perl
-+{ stdenv, lib, fetchurl, pkgconfig, perl
- , http2Support ? true, nghttp2
- , idnSupport ? false, libidn ? null
- , ldapSupport ? false, openldap ? null
-@@ -24,11 +24,14 @@ assert brotliSupport -> brotli != null;
- assert gssSupport -> kerberos != null;
+diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
+index 6e92e98481ea..7378a8cb4760 100644
+--- a/pkgs/applications/misc/workrave/default.nix
++++ b/pkgs/applications/misc/workrave/default.nix
+@@ -2,8 +2,7 @@
+ , autoconf, autoconf-archive, automake, gettext, intltool, libtool, pkgconfig
+ , libICE, libSM, libXScrnSaver, libXtst, cheetah
+ , gobjectIntrospection, glib, glibmm, gtkmm3, atk, pango, pangomm, cairo
+-, cairomm , dbus, dbus-glib, gdome2, gstreamer, gst-plugins-base
+-, gst-plugins-good, libsigcxx }:
++, cairomm , dbus, dbus-glib, gdome2, gstreamer, libsigcxx }:
  
  stdenv.mkDerivation rec {
--  name = "curl-7.58.0";
-+  name = "curl-7.59.0";
+   name = "workrave-${version}";
+@@ -24,7 +23,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libICE libSM libXScrnSaver libXtst cheetah
+     gobjectIntrospection glib glibmm gtkmm3 atk pango pangomm cairo cairomm
+-    dbus dbus-glib gdome2 gstreamer gst-plugins-base gst-plugins-good libsigcxx
++    dbus dbus-glib gdome2 gstreamer libsigcxx
+   ];
  
-   src = fetchurl {
--    url = "https://curl.haxx.se/download/${name}.tar.bz2";
--    sha256 = "0cg7klhf1ksnbw5wvwa802qir877zv4y3dj7swz1xh07g3wq3c0w";
-+    urls = [
-+      "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-+      "https://curl.haxx.se/download/${name}.tar.bz2"
-+    ];
-+    sha256 = "185mazhi4bc5mc6rvhrmnc67j8l3sg7f0w2hp5gmi5ccdbyhz4mm";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   preConfigure = "./autogen.sh";
