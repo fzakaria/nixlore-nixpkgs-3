@@ -1,43 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] flexget: add disclaimer
-Date: Sun, 08 Apr 2018 01:05:10 +0000
-Message-ID: <38586.patch.fb3e5b896802@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] itk: 4.11.0 -> 4.12.2, fix build
+Date: Sun, 08 Apr 2018 01:05:11 +0000
+Message-ID: <38586.patch.dc4521371a17@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/fb3e5b896802dea6bac4e73f4062a6e11c07204b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/dc4521371a177ccc6ca1fed77c310aa0a1aadb94
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c680e1f3940e296969a9c8a87dfbe8781c6a83e)
 ---
- pkgs/applications/networking/flexget/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/itk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index b828a49c0646..9a71f8911c25 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -4,6 +4,11 @@
+diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
+index 10c160eacc6e..bb90ec4831ac 100644
+--- a/pkgs/development/libraries/itk/default.nix
++++ b/pkgs/development/libraries/itk/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, fetchpatch, cmake, libX11, libuuid, xz, vtk }:
  
- assert delugeSupport -> deluge != null;
+ stdenv.mkDerivation rec {
+-  name = "itk-4.13.0";
++  name = "itk-4.12.2";
  
-+# Flexget have been a trouble maker in the past,
-+# if you see flexget breaking when updating packages, don't worry.
-+# The current state is that we have no active maintainers for this package.
-+# -- Mic92
-+
- let
-   python' = python.override { inherit packageOverrides; };
- 
-@@ -62,6 +67,6 @@ buildPythonApplication rec {
-     homepage    = https://flexget.com/;
-     description = "Multipurpose automation tool for content like torrents";
-     license     = licenses.mit;
--    maintainers = with maintainers; [ domenkozar tari ];
-+    maintainers = with maintainers; [ ];
+   src = fetchurl {
+-    url = mirror://sourceforge/itk/InsightToolkit-4.13.0.tar.xz;
+-    sha256 = "09d1gmqx3wbdfgwf7r91r12m2vknviv0i8wxwh2q9w1vrpizrczy";
++    url = mirror://sourceforge/itk/InsightToolkit-4.12.2.tar.xz;
++    sha256 = "1qw9mxbh083siljygahl4gdfv91xvfd8hfl7ghwii19f60xrvn2w";
    };
- }
+ 
+   cmakeFlags = [
