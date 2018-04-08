@@ -1,15 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: allow basic auth passwords to be specified in a file
-Date: Sun, 08 Apr 2018 14:01:45 +0000
-Message-ID: <38539.r110288438@nixpkgs.nixlore.dev>
-In-Reply-To: <38539@nixpkgs.nixlore.dev>
-References: <38539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana-reporter: init at 2.0.1
+Date: Sun, 08 Apr 2018 14:08:29 +0000
+Message-ID: <38514.rc179948979@nixpkgs.nixlore.dev>
+In-Reply-To: <38514.patch.5b30cd77db41@nixpkgs.nixlore.dev>
+References: <38514@nixpkgs.nixlore.dev> <38514.patch.5b30cd77db41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38539#pullrequestreview-110288438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38514#discussion_r179948979
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/grafana-reporter.nix b/nixos/modules/services/monitoring/grafana-reporter.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.grafana_reporter = {
+> +      description = "Grafana Reporter Service Daemon";
+> +      wantedBy = ["multi-user.target"];
+> +      after = ["networking.target"];
+
+I'm pretty sure it's `network.target`, I can't find a `networking.target` unit in my `systemctl`. The grafana and openfire services are the only ones using `networking.target`, so that should be fixed too at some point.
