@@ -1,19 +1,28 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL extension packaging could be improved
-Date: Sun, 08 Apr 2018 16:58:04 +0000
-Message-ID: <38616.c379565047@nixpkgs.nixlore.dev>
-In-Reply-To: <38616@nixpkgs.nixlore.dev>
-References: <38616@nixpkgs.nixlore.dev>
+Subject: Waterfox added to nixpkgs
+Date: Sun, 08 Apr 2018 17:01:28 +0000
+Message-ID: <38617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38616#issuecomment-379565047
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38617
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd also like to throw out there that `postgresql100` is actually a total misnomer as an attribute name, too.
+## Issue description
+The whole firefox shebang is a little too complicated for me.
+I would really appreciate it if someone could add waterfox to the repository.
+Especially since Mozilla has some very unsavory defaults in terms of tracking.
 
-In the past, PostgreSQL had a `supermajor.major.minor` versioning system. Nixpkgs reflects this only using the naming scheme of `postgresql<supermajor><major>`. Point releases are not considered, as they have compatible on-disk formats and are simply bugfixes. Starting with v10, however, this changed to a `major.minor` versioning scheme. This means that 10.0 is the first release, 10.1 is the first patch release, 10.2 is the second patch release, etc... And `11.0` will be the next major release, and the first of the `11.x` series.
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0, NixOS, 18.03.git.d306aba (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.131807.489a14add9a, nixos-unstable-18.09pre133640.ea145b68a01"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
-Thus, the set of PostgreSQL packages for version 10 and beyond should have the naming convention `postgresql<major>` and nothing else. So we should really rename `postgresql100` to `postgresql10`, and make sure for 11 it's only ever `postgresql11`...
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38617
