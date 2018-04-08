@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling for mingw doesn't find gcc DLLs
-Date: Sun, 08 Apr 2018 09:44:29 +0000
-Message-ID: <38451.c379536533@nixpkgs.nixlore.dev>
-In-Reply-To: <38451@nixpkgs.nixlore.dev>
-References: <38451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openorienteering-mapper: 0.8.1 -> 0.8.1.2 and fix templates
+Date: Sun, 08 Apr 2018 09:49:07 +0000
+Message-ID: <38526.c379536831@nixpkgs.nixlore.dev>
+In-Reply-To: <38526@nixpkgs.nixlore.dev>
+References: <38526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38451#issuecomment-379536533
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38526#issuecomment-379536831
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't know any conventions; I'm really dumb around Win-specific dev stuff.  This was just a quick hack I made up a couple years ago, but I haven't really used mingw (or cygwin) since that time...
+The package should work fine with NixOS but I haven't tested it hence why the attribute is not set.
