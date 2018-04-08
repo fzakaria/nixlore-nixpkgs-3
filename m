@@ -1,24 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing a lot of translation in plasma5-based system.
-Date: Sun, 08 Apr 2018 21:19:40 +0000
-Message-ID: <37741.c379583484@nixpkgs.nixlore.dev>
-In-Reply-To: <37741@nixpkgs.nixlore.dev>
-References: <37741@nixpkgs.nixlore.dev>
+Subject: Re: printing hplip: - hp-toolbox (HP Device Manager) broken, needs pkg depends
+Date: Sun, 08 Apr 2018 21:38:30 +0000
+Message-ID: <37857.c379584758@nixpkgs.nixlore.dev>
+In-Reply-To: <37857@nixpkgs.nixlore.dev>
+References: <37857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37741#issuecomment-379583484
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37857#issuecomment-379584758
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how QT handles translations but you can try adding something like the following to SSDM package expression:
-
-```
-  postFixup = ''
-    wrapProgram "$out/bin/sddm" \
-      --prefix XDG_DATA_DIRS : "$out/share"
-  '';
-```
-
-You will also need `makeWrapper` in `nativeBuildInputs`.
+@bkchr  This is strange. `hp-setup` worked for printer installation. I removed the printer from CUPS, then ran hp-setup and it added printer and fax.  
+Flushed iptables - but no success with scanner. `hp-toolbox` still complains about missing Dbus libraries. I can access device over IP/browser.
