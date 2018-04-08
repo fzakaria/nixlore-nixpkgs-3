@@ -1,18 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
-Date: Sun, 08 Apr 2018 09:11:35 +0000
-Message-ID: <38577.c379534290@nixpkgs.nixlore.dev>
-In-Reply-To: <38577@nixpkgs.nixlore.dev>
-References: <38577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FileMimeInfo: 0.27 -> 0.28
+Date: Sun, 08 Apr 2018 09:22:02 +0000
+Message-ID: <38610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379534290
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38610
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `extraPackages = ps: [ pkgs.python36Packages.python_openzwave ];`
+###### Things done
 
-That shoud be `extraPackages = ps: with ps; [ python_openzwave pydispatcher ];`.
-However, after running `pkgs/servers/home-assistant/parse-requirements.py`, these dependencies will be added automatically when using the `services.home-assistant.config` option or `extraComponents = [ "zwave" ]`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38610
+base-commit: 62dc989963c67fe5564b30a2b4bf21ba49446eee
