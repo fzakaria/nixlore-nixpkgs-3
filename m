@@ -2,14 +2,14 @@ From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Containers: private networking broken with linux 4.14 and systemd 238
 Date: Sun, 08 Apr 2018 20:48:02 +0000
-Message-ID: <38341.c379581346@nixpkgs.nixlore.dev>
+Message-ID: <38341.closed.1523220482@nixpkgs.nixlore.dev>
 In-Reply-To: <38341@nixpkgs.nixlore.dev>
 References: <38341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341#issuecomment-379581346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38341
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed in #38475
+Closed.
