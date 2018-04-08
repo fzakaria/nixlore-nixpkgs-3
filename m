@@ -1,33 +1,32 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Eli Flanagan" <eflanagan@innovu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] metrics: fix "values" to be count not bytes, to match prev behavior
-Date: Sun, 08 Apr 2018 01:04:19 +0000
-Message-ID: <38586.patch.d24afae63d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] timewarrior: enable for darwin
+Date: Sun, 08 Apr 2018 01:04:20 +0000
+Message-ID: <38586.patch.ede9c0b2b135@nixpkgs.nixlore.dev>
 In-Reply-To: <38586@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/d24afae63d213978235652028611b3964c89ec52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586/commits/ede9c0b2b13582582dfcbab4256fad6b0be15c40
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/36896#discussion_r174163744
-(cherry picked from commit 29d46471e0ee2d21b359819bc38e8649d1180de5)
+(cherry picked from commit e0bf8113bf05f66077db96ae6d31609dd12e8f1a)
 ---
- pkgs/top-level/metrics.nix | 2 +-
+ pkgs/applications/misc/timewarrior/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index eeacb59b64b3..77f620da7249 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -35,7 +35,7 @@ runCommand "nixpkgs-metrics"
-       [[ -n $x ]] || exit 1
-       echo "$name.allocations $x B" >> $out/nix-support/hydra-metrics
- 
--      x=$(sed -e 's/.*values allocated bytes: \([0-9]\+\).*/\1/ ; t ; d' stats)
-+      x=$(sed -e 's/.*values allocated count: \([0-9]\+\).*/\1/ ; t ; d' stats)
-       [[ -n $x ]] || exit 1
-       echo "$name.values $x" >> $out/nix-support/hydra-metrics
-     }
+diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
+index 9aca45264af3..42f3d1646c57 100644
+--- a/pkgs/applications/misc/timewarrior/default.nix
++++ b/pkgs/applications/misc/timewarrior/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     description = "A command-line time tracker";
+     homepage = https://tasktools.org/projects/timewarrior.html;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mrVanDalo ];
++    maintainers = with maintainers; [ matthiasbeyer mrVanDalo ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
