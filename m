@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: 1.4 -> 1.5
-Date: Sun, 08 Apr 2018 06:23:21 +0000
-Message-ID: <38604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autorandr: 1.4 -> 1.5
+Date: Sun, 08 Apr 2018 06:23:22 +0000
+Message-ID: <38604.patch.147153042392@nixpkgs.nixlore.dev>
+In-Reply-To: <38604@nixpkgs.nixlore.dev>
+References: <38604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38604/commits/147153042392eb15cab468a3a208b74e61203968
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,29 @@ These checks were done:
 - ran ‘/nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5/bin/autorandr --version’ and found version 1.5
 - found 1.5 with grep in /nix/store/vjiasvrsgwrpyqcy437jjk56r62m7w4c-autorandr-1.5
 - directory tree listing: https://gist.github.com/ca1a736eb6be03089d56d2e50bef2cfd
-
-
-
-cc @coroa for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38604
-base-commit: e42ae4e586cc7e1e76387d5c6b14382a83ee1c64
+ pkgs/tools/misc/autorandr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index db2e1fc622fa..9a51553ae43a 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   python = python3Packages.python;
+-  version = "1.4";
++  version = "1.5";
+ in
+   stdenv.mkDerivation {
+     name = "autorandr-${version}";
+@@ -48,7 +48,7 @@ in
+       owner = "phillipberndt";
+       repo = "autorandr";
+       rev = "${version}";
+-      sha256 = "08i71r221ilc8k1c59w89g3iq5m7zwhnjjzapavhqxlr8y9dcpf5";
++      sha256 = "01pij2r73f190qk7q3cgf5cmk0w59g9l9v4vah5vf4ddn7nnk7yq";
+     };
+ 
+     meta = {
