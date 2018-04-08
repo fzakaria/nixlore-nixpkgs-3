@@ -1,34 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigal: add ffmpeg to PATH
-Date: Sun, 08 Apr 2018 14:37:36 +0000
-Message-ID: <38614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigal: add ffmpeg to PATH
+Date: Sun, 08 Apr 2018 14:37:37 +0000
+Message-ID: <38614.patch.6d8a587017a9@nixpkgs.nixlore.dev>
+In-Reply-To: <38614@nixpkgs.nixlore.dev>
+References: <38614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38614/commits/6d8a587017a9fbb9581c3fefac5c9d48043c7896
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ffmpeg is needed for video conversion
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/sigal/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-/cc @domenkozar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38614
-base-commit: fea4270c116d89b74b51fb8d47b8824a7bb238a0
+diff --git a/pkgs/applications/misc/sigal/default.nix b/pkgs/applications/misc/sigal/default.nix
+index 411fd7565791..936b1a389f1e 100644
+--- a/pkgs/applications/misc/sigal/default.nix
++++ b/pkgs/applications/misc/sigal/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonApplication, fetchPypi, pythonPackages }:
++{ lib, buildPythonApplication, fetchPypi, pythonPackages, ffmpeg }:
+ 
+ buildPythonApplication rec {
+   version = "1.4.0";
+@@ -20,6 +20,8 @@ buildPythonApplication rec {
+     blinker
+   ];
+ 
++  makeWrapperArgs = [ "--prefix PATH : ${ffmpeg}/bin" ];
++
+   # No tests included
+   doCheck = false;
+ 
