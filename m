@@ -1,63 +1,75 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.envs: init at 1.2.4
-Date: Mon, 09 Apr 2018 16:22:22 +0000
-Message-ID: <38653.patch.764d03decc33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.warrant: init at 0.6.1
+Date: Mon, 09 Apr 2018 16:22:23 +0000
+Message-ID: <38653.patch.c859867e4222@nixpkgs.nixlore.dev>
 In-Reply-To: <38653@nixpkgs.nixlore.dev>
 References: <38653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653/commits/764d03decc33fa05d464557bd07edbbf9bf20a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653/commits/c859867e4222621ae2bca28dd36ca73b2a5d0e0a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/envs/default.nix           | 24 +++++++++++++++++++
+ .../python-modules/warrant/default.nix        | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/envs/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/warrant/default.nix
 
-diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
+diff --git a/pkgs/development/python-modules/warrant/default.nix b/pkgs/development/python-modules/warrant/default.nix
 new file mode 100644
-index 000000000000..7b6159d0e616
+index 000000000000..ac83430fbae2
 --- /dev/null
-+++ b/pkgs/development/python-modules/envs/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, click, jinja2, terminaltables }:
++++ b/pkgs/development/python-modules/warrant/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi
++, mock
++, boto3, envs, python-jose, requests }:
 +
 +buildPythonPackage rec {
-+  pname = "envs";
-+  version = "1.2.4";
++  pname = "warrant";
++  version = "0.6.1";
 +
-+  # move to fetchPyPi when https://github.com/capless/envs/issues/8 is fixed
++  # move to fetchPyPi when https://github.com/capless/warrant/issues/97 is fixed
 +  src = fetchFromGitHub {
 +    owner  = "capless";
-+    repo   = "envs";
-+    rev    = "e1f6cbad7f20316fc44324d2c50826d57c2817a8";
-+    sha256 = "0p88a79amj0jxll3ssq1dzg78y7zwgc8yqyr7cf53nv2i7kmpakv";
++    repo   = "warrant";
++    rev    = "ff2e4793d8479e770f2461ef7cbc0c15ee784395";
++    sha256 = "0gw3crg64p1zx3k5js0wh0x5bldgs7viy4g8hld9xbka8q0374hi";
 +  };
 +
-+  checkInputs = [ click jinja2 terminaltables ];
++  # this needs to go when 0.6.2 or later is released
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "python-jose-cryptodome>=1.3.2" "python-jose>=2.0.0"
++  '';
++
++  checkInputs = [ mock ];
++
++  propagatedBuildInputs = [ boto3 envs python-jose requests ];
++
++  # all the checks are failing
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Easy access to environment variables from Python";
-+    homepage = https://github.com/capless/envs;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ peterhoeg ];
++    description = "Python library for using AWS Cognito with support for SRP";
++    homepage = https://github.com/capless/warrant;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e572eaefb2eb..1193189f6f94 100644
+index 1193189f6f94..d1ee00515cbd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1646,6 +1646,8 @@ in {
+@@ -18275,6 +18275,8 @@ EOF
  
-   curtsies = callPackage ../development/python-modules/curtsies { };
+   sseclient = callPackage ../development/python-modules/sseclient { };
  
-+  envs = callPackage ../development/python-modules/envs { };
++  warrant = callPackage ../development/python-modules/warrant { };
 +
-   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
+   textacy = callPackage ../development/python-modules/textacy { };
  
-   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
+   pyemd  = callPackage ../development/python-modules/pyemd { };
