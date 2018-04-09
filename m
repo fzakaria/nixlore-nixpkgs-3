@@ -1,23 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Mon, 09 Apr 2018 17:21:25 +0000
-Message-ID: <38624.c379828223@nixpkgs.nixlore.dev>
-In-Reply-To: <38624@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: pipenv: 10.1.2 -> 11.9.0
+Date: Mon, 09 Apr 2018 17:21:35 +0000
+Message-ID: <38655.c379828270@nixpkgs.nixlore.dev>
+In-Reply-To: <38655@nixpkgs.nixlore.dev>
+References: <38655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#issuecomment-379828223
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38655#issuecomment-379828270
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless you see this purely as a "we give Hydra signing keys and you only get signatures if you get your binaries from the binary cache" deal
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38655&attempt_id=b34ab99f-1a3f-4c06-be6f-6a3c24afa5ec)
 
-That's mostly what I want. Everything should be done in config options though so you could also self-sign everything. Basically we want to be able to do something like:
+Attempted: pipenv
 
+Partial log (click to expand)
 ```
-nix-build --arg config "{ keychain = { file = /Users/user/nixpkgs.keychain; password = "secret"; identity = "nixpkgs"; }; }" -A gdb
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9lyp1k7xgzhv01bhn7z7jwjlmz9pjn07-pipenv-11.9.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9lyp1k7xgzhv01bhn7z7jwjlmz9pjn07-pipenv-11.9.0/bin
+patching script interpreter paths in /nix/store/9lyp1k7xgzhv01bhn7z7jwjlmz9pjn07-pipenv-11.9.0
+checking for references to /build in /nix/store/9lyp1k7xgzhv01bhn7z7jwjlmz9pjn07-pipenv-11.9.0...
+/nix/store/9lyp1k7xgzhv01bhn7z7jwjlmz9pjn07-pipenv-11.9.0
 ```
-
-And automatically have a signed GDB. I believe this is actually fairly similar to how binary cache signatures work.
