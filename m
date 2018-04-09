@@ -1,13 +1,13 @@
-From: "baroncharlus" <baroncharlus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add `stubby` DNS-over-TLS service module
-Date: Mon, 09 Apr 2018 02:24:08 +0000
-Message-ID: <38586.rc179975133@nixpkgs.nixlore.dev>
+Date: Mon, 09 Apr 2018 02:43:57 +0000
+Message-ID: <38586.rc179976699@nixpkgs.nixlore.dev>
 In-Reply-To: <38586.rc179967582@nixpkgs.nixlore.dev>
 References: <38586@nixpkgs.nixlore.dev> <38586.rc179967582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179975133
-X-GitHub-Login: baroncharlus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38586#discussion_r179976699
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = "128";
 > +        type = types.str;
 
-this results in a coercion error, because these values are interpolated into the configuration file string. Does it make more sense to coerce them beforehand in the `let` expression, or should we just declare them as `types.str`?
+you can use the function `toString` to convert them: `tls_query_padding_blocksize: ${toString cfg.queryPaddingBlocksize}`
