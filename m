@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Mon, 09 Apr 2018 23:48:53 +0000
-Message-ID: <38624.c379927931@nixpkgs.nixlore.dev>
-In-Reply-To: <38624@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev>
+Date: Mon, 09 Apr 2018 23:51:57 +0000
+Message-ID: <38624.rc180263112@nixpkgs.nixlore.dev>
+In-Reply-To: <38624.patch.16ccc784d58e@nixpkgs.nixlore.dev>
+References: <38624@nixpkgs.nixlore.dev> <38624.patch.16ccc784d58e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#issuecomment-379927931
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#discussion_r180263112
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38624&attempt_id=77f1e2b4-b63f-4b93-8b75-11d7c406ad72)
+> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+> @@ -57,12 +57,46 @@ in
+> [...]
+> +    } ''
+> +    IDENTITY=${config.keychain.identity}
+> +    PASS=${config.keychain.password}
+> +    export HOME=$PWD
+> +    mkdir -p $PWD/Library/Keychains
+> +    cp ${config.keychain.file} $PWD/Library/Keychains
+> +    KEYCHAIN=$(basename $PWD/Library/Keychains/*)
+> +    security unlock-keychain -p $PASS $KEYCHAIN
 
-Attempted: antlr, gdb, lldb, pbzx, xcbuild
-
-Partial log (click to expand)
-```
-post-installation fixup
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d33rq2isnn060hhvm1d09kyczrvkiydn-pbzx-1.0.2/bin
-patching script interpreter paths in /nix/store/d33rq2isnn060hhvm1d09kyczrvkiydn-pbzx-1.0.2
-copying path '/nix/store/4rk52w4kpnivna3xx7mygp8ghac28g2i-lldb-5.0.1' from 'https://cache.nixos.org'...
-/nix/store/cp4m9h5r7y0npzgsizah0q4p94k5xmix-antlr-2.7.7
-/nix/store/42p7z9i09qxk5d94rd6lwm06wd61l2ap-gdb-8.1
-/nix/store/4rk52w4kpnivna3xx7mygp8ghac28g2i-lldb-5.0.1
-/nix/store/d33rq2isnn060hhvm1d09kyczrvkiydn-pbzx-1.0.2
-/nix/store/fxsvbmnr7zd7vbd7h9cm4wzj0z7pa36a-xcbuild-wrapper-0.1.2-pre
-```
+I think I'm in the same camp as @LnL7 that the core signing logic makes more sense to build into Nix (sort of like how signed binary caches work). But if for some reason we decide to keep it this way, do you have any idea how keychain access interacts with the sandbox?
