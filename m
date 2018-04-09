@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] i3-wk-switch: init at 484f840
-Date: Mon, 09 Apr 2018 19:13:59 +0000
-Message-ID: <36363.merged.1523301239@nixpkgs.nixlore.dev>
-In-Reply-To: <36363@nixpkgs.nixlore.dev>
-References: <36363@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vala=5F0=5F38:_0.38.4_=E2=86=92_0.38.8?=
+Date: Mon, 09 Apr 2018 20:30:37 +0000
+Message-ID: <36469.c379884207@nixpkgs.nixlore.dev>
+In-Reply-To: <36469@nixpkgs.nixlore.dev>
+References: <36469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36363
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36469#issuecomment-379884207
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9416d802750fb43eb393712b740addfd7818ca36.
+@GrahamcOfBorg eval
