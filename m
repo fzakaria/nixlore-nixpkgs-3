@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbstripout: fix tests
-Date: Mon, 09 Apr 2018 17:53:37 +0000
-Message-ID: <38370.c379838012@nixpkgs.nixlore.dev>
-In-Reply-To: <38370@nixpkgs.nixlore.dev>
-References: <38370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bepasty: make it a package again
+Date: Mon, 09 Apr 2018 20:21:56 +0000
+Message-ID: <38300.c379881732@nixpkgs.nixlore.dev>
+In-Reply-To: <38300@nixpkgs.nixlore.dev>
+References: <38300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#issuecomment-379838012
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38300#issuecomment-379881732
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that on 18.03, nbstripout is still an older version which builds fine. So there is no need to backport this if the upgrade from 0.3.0 to 0.3.1 isn't backported either.
+@FRidh like this? I'm not sure I got what you mean
