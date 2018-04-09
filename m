@@ -1,15 +1,15 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild does not have documented verbosity options.
-Date: Mon, 09 Apr 2018 22:31:51 +0000
-Message-ID: <38355.closed.1523313111@nixpkgs.nixlore.dev>
-In-Reply-To: <38355@nixpkgs.nixlore.dev>
-References: <38355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: introduce meta.supported
+Date: Mon, 09 Apr 2018 22:55:09 +0000
+Message-ID: <38544.c379918994@nixpkgs.nixlore.dev>
+In-Reply-To: <38544@nixpkgs.nixlore.dev>
+References: <38544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38355
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38544#issuecomment-379918994
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favour of #38639.
