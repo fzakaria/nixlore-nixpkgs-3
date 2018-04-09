@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.blank-canvas: disable tests
-Date: Mon, 09 Apr 2018 14:21:58 +0000
-Message-ID: <38613.merged.1523283718@nixpkgs.nixlore.dev>
-In-Reply-To: <38613@nixpkgs.nixlore.dev>
-References: <38613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
+Date: Mon, 09 Apr 2018 14:22:44 +0000
+Message-ID: <38639.r110474161@nixpkgs.nixlore.dev>
+In-Reply-To: <38639@nixpkgs.nixlore.dev>
+References: <38639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38613
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#pullrequestreview-110474161
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62e06d98a7a0f2c389f4e52518a71366d7df9973.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
