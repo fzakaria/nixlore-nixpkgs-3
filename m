@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
-Date: Mon, 09 Apr 2018 16:42:56 +0000
-Message-ID: <38653.rc180157782@nixpkgs.nixlore.dev>
-In-Reply-To: <38653.r110529762@nixpkgs.nixlore.dev>
-References: <38653@nixpkgs.nixlore.dev> <38653.r110529762@nixpkgs.nixlore.dev>
+Subject: Re: PostgreSQL extension packaging could be improved
+Date: Mon, 09 Apr 2018 16:43:04 +0000
+Message-ID: <38616.c379816951@nixpkgs.nixlore.dev>
+In-Reply-To: <38616@nixpkgs.nixlore.dev>
+References: <38616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r180157782
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38616#issuecomment-379816951
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-jose-cryptodome/default.nix b/pkgs/development/python-modules/python-jose-cryptodome/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "1.3.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0vl22411k394biizkjqg1ydclbf6fw5hxixzm1g7jlpzx4z6j9lj";
-> +  };
-> +
-> +  propagatedBuildInputs = [ cryptography ecdsa future pycryptodome_3_3 six ];
+> They might have to be changes to always use the latest available client library (10.x instead of 9.6), even if the running server is 9.x
 
-You can probably just patch `requirements.txt` in `postPatch`.
+I personally don't see this as much of an issue. Picking a stable variant (more or less arbitrarily, I admit) and setting it as the default `postgres` attribute and letting libraries link against its chosen `libpq` is fine, IMO. AFAIK, the PostgreSQL protocol is very stable, and while not all clients support every feature, it doesn't just go and break things randomly. Unless a package *explicitly* requires a newer version, or it requires it for a feature that cannot be worked around (which would be an issue *anyway* since if the feature was mandatory, it wouldn't work against older postgres, e.g. SCRAM authoentication), I see no need to override all uses of `postgresql` (or whatever) to the latest version.
+
+> If #22653 is not relevant as of today, then it might be closed and "mkdir -p $out/bin" removed from other extensions too
+
+There is this and the related #38469 I want to look into... The extension is in a state of some disarray and it's rather surprising it's gone on this long. (My indications seem to tell me almost nobody uses anything except postgis, honestly, or at least they always use it, which has masked related issues)
