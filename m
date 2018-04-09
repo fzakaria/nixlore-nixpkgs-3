@@ -1,34 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: pipenv: 10.1.2 -> 11.9.0
-Date: Mon, 09 Apr 2018 17:09:29 +0000
-Message-ID: <38655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xalanc: /usr -> /
+Date: Mon, 09 Apr 2018 17:09:30 +0000
+Message-ID: <38655.patch.2e0dfb49f7a9@nixpkgs.nixlore.dev>
+In-Reply-To: <38655@nixpkgs.nixlore.dev>
+References: <38655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38655/commits/2e0dfb49f7a973e8701e00c88c4e97340fa6c623
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also avoid propagating python libraries to keep nix-shell environments
-clean.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/xalanc/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38655
-base-commit: 0aa59a08d65461149552f68c638655ed2b474510
+diff --git a/pkgs/development/libraries/xalanc/default.nix b/pkgs/development/libraries/xalanc/default.nix
+index 28575f4c5d5e..aeb741dbae7b 100644
+--- a/pkgs/development/libraries/xalanc/default.nix
++++ b/pkgs/development/libraries/xalanc/default.nix
+@@ -13,12 +13,11 @@ in stdenv.mkDerivation rec {
+     sha256 = "0a3a2b15vpacnqgpp6fiy1pwyc8q6ywzvyb5445f6wixfdspypjg";
+   };
+ 
+-  # TODO: should we really be putting outputs in $out/usr? I'd expect -P$out below
+   configurePhase = ''
+     export XALANCROOT=`pwd`/c
+     cd `pwd`/c
+-    mkdir -p $out/usr
+-    ./runConfigure -p ${platform} -c cc -x c++ -P$out/usr
++    mkdir -p $out
++    ./runConfigure -p ${platform} -c cc -x c++ -P$out
+   '';
+ 
+   buildInputs = [ xercesc getopt ];
