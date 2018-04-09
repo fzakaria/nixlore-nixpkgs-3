@@ -1,15 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: nixos/nginx certificate location
-Date: Mon, 09 Apr 2018 08:03:26 +0000
-Message-ID: <38362.c379668498@nixpkgs.nixlore.dev>
-In-Reply-To: <38362@nixpkgs.nixlore.dev>
-References: <38362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/debug.nix overhaul
+Date: Mon, 09 Apr 2018 08:05:12 +0000
+Message-ID: <38368.rc180015028@nixpkgs.nixlore.dev>
+In-Reply-To: <38368.patch.b57752947a08@nixpkgs.nixlore.dev>
+References: <38368@nixpkgs.nixlore.dev> <38368.patch.b57752947a08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38362#issuecomment-379668498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368#discussion_r180015028
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is a backport required here?
+> diff --git a/doc/functions.xml b/doc/functions.xml
+> @@ -294,6 +294,22 @@ merge:"diff3"
+> 
+>  </section>
+> 
+> +<section xml:id="sec-debug">
+> +  <title>Debugging Nix Expressions</title>
+> +
+> +  <para>Nix is a unityped, dynamic language, this means every value can
+
+unityped or untyped?
