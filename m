@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
-Date: Mon, 09 Apr 2018 18:48:16 +0000
-Message-ID: <38639.c379854822@nixpkgs.nixlore.dev>
-In-Reply-To: <38639@nixpkgs.nixlore.dev>
-References: <38639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsdist: init at 1.3.0
+Date: Mon, 09 Apr 2018 19:06:27 +0000
+Message-ID: <38658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-379854822
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38658
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed. We could add `meta.broken = !stdenv.isLinux` to packages like libseccomp for now, then allowing unsupported systems will mostly work as desired.
+###### Motivation for this change
+
+nix(os) was lacking dnsdist
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38658
+base-commit: bfda2d470c47b586fe2a2196dd61462a2a824574
