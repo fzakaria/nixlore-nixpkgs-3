@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.2 -> 2.17.0
-Date: Mon, 09 Apr 2018 11:45:37 +0000
-Message-ID: <38636.c379724158@nixpkgs.nixlore.dev>
-In-Reply-To: <38636@nixpkgs.nixlore.dev>
-References: <38636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
+Date: Mon, 09 Apr 2018 11:50:20 +0000
+Message-ID: <38639.c379725220@nixpkgs.nixlore.dev>
+In-Reply-To: <38639@nixpkgs.nixlore.dev>
+References: <38639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38636#issuecomment-379724158
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-379725220
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38636&attempt_id=1c4a19a1-a4b3-4645-8c6d-85698a3216dd)
+As far as I know the primary use case is for Mac users to test if some package they want to use but depends on packages marked Linux-only happens to work by chance. Sounds pretty useful to me.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: gitAndTools.git-annex
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Also I personally do stuff like `NIXPKGS_ALLOW_BROKEN=1 nix-build -A linux_rpi.src` to compute source hashes of RPi-specific stuff on my main machine, but apparently that doesn't need `NIXPKGS_ALLOW_BROKEN`, I thought it did...
