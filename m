@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux kernel generic: use passAsFile for kernelConfig
-Date: Mon, 09 Apr 2018 15:26:19 +0000
-Message-ID: <38626.c379791909@nixpkgs.nixlore.dev>
-In-Reply-To: <38626@nixpkgs.nixlore.dev>
-References: <38626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: 5.4.2 -> 5.5
+Date: Mon, 09 Apr 2018 15:26:32 +0000
+Message-ID: <38652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38626#issuecomment-379791909
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38652
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kernel configuration in nixpkgs is a mess...
+###### Motivation for this change
+
+New stable release of ZSH: https://sourceforge.net/p/zsh/code/ci/master/tree/
+
+###### Things done
+
+Using it on my NixOS setup now without any obvious problems.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38652
+base-commit: 2206adb4cda8fbd25ca56312ae75c6012fec111a
