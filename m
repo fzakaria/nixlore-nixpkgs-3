@@ -1,15 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor is too tiny on HiDPI displays
-Date: Thu, 05 Apr 2018 23:18:13 +0000
-Message-ID: <34603.c379104493@nixpkgs.nixlore.dev>
-In-Reply-To: <34603@nixpkgs.nixlore.dev>
-References: <34603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graph-tool: 2.16 -> 2.26
+Date: Mon, 09 Apr 2018 19:24:08 +0000
+Message-ID: <34864.merged.1523301848@nixpkgs.nixlore.dev>
+In-Reply-To: <34864@nixpkgs.nixlore.dev>
+References: <34864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34603#issuecomment-379104493
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34864
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW upgrading to NixOS 18.03 *and* enabling `desktopManager.plasma5` (you don't have to use KDE) somehow resolved this issue for me. No problems on a 5k 27" display.
+Merged into master as db8d8ac31e1b8fb74e13ea03f98914746c7b7227.
