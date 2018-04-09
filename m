@@ -1,33 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Mon, 09 Apr 2018 23:48:24 +0000
-Message-ID: <38624.c379927860@nixpkgs.nixlore.dev>
-In-Reply-To: <38624@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cockroachdb: 1.1.5 -> 2.0.0
+Date: Mon, 09 Apr 2018 23:48:45 +0000
+Message-ID: <38662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#issuecomment-379927860
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38662
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38624&attempt_id=49a9c036-ca31-4b31-9f4d-6d638b2696e3)
+###### Motivation for this change
 
-Attempted: gdb, lldb, pbzx, xcbuild
+Lots of shiny new features: https://www.cockroachlabs.com/docs/releases/v2.0.0.html#core-features
 
-The following builds were skipped because they don't evaluate on aarch64-linux: antlr
+###### Things done
 
-Partial log (click to expand)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
+One of the dependencies failed to build without `-ltinfo`, so I've added `ncurses6` to the `buildInputs`.
 
-/nix/store/9wp8kivp1yp8x9gkzx7r4mry9gksn0ak-gdb-8.1
-/nix/store/pi9bxcsx5m2jfgn2q2m6zkvijw7dfsb6-lldb-5.0.1
-/nix/store/apdz1inay8js5lir4n0iwypvvvxq6nhp-pbzx-1.0.2
-/nix/store/w38vaa3rhn0ikq5g2s1dvr7cxp3c09ci-xcbuild-wrapper-0.1.2-pre
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38662
+base-commit: 1034aa8e9cb88dc21e5ab646f2e72a45a9294038
