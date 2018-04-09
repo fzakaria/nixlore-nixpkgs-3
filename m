@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea, nix.allowedUsers to @wheel in the hardened profile?
-Date: Mon, 09 Apr 2018 18:14:07 +0000
-Message-ID: <38645.c379844355@nixpkgs.nixlore.dev>
-In-Reply-To: <38645@nixpkgs.nixlore.dev>
-References: <38645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 2.9.5-3 -> 2.9.5-4
+Date: Mon, 09 Apr 2018 18:16:26 +0000
+Message-ID: <38654.merged.1523297786@nixpkgs.nixlore.dev>
+In-Reply-To: <38654@nixpkgs.nixlore.dev>
+References: <38654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38645#issuecomment-379844355
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38654
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related, I think it would make sense to set it to `@users` by default (so that e.g. system daemons can't run Nix operations).
+Merged into master as 43a3cfe0c2b94dc5c0bd936079eb8f90af3d103b.
