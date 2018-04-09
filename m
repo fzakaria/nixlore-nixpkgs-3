@@ -1,31 +1,21 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] asciidoctor: Only run patchelf on Linux
-Date: Mon, 09 Apr 2018 10:52:15 +0000
-Message-ID: <38640.patch.dea879f8df47@nixpkgs.nixlore.dev>
-In-Reply-To: <38640@nixpkgs.nixlore.dev>
-References: <38640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux kernel generic: use passAsFile for kernelConfig
+Date: Mon, 09 Apr 2018 10:52:38 +0000
+Message-ID: <38626.c379712518@nixpkgs.nixlore.dev>
+In-Reply-To: <38626@nixpkgs.nixlore.dev>
+References: <38626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38640/commits/dea879f8df4778387dc88eb11f6ea0976fa82c27
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38626#issuecomment-379712518
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/asciidoctor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Aye, I found that file/function/derivation(?) but I haven't the faintest idea of how to use it.
+I found a lot of deprecated examples (stuff that no longer work with generic build trying to override the stdenv.platform.kernelExtraConfig, one that finally worked with that but forced me to set a specific kernel version, someone that pointed me to boot.kernelPatches instead... a 404 wiki page about kernel configuration in nix.. But really not much about manual config)
 
-diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
-index 90ef7d4e0e60..f8cfe44cbd73 100644
---- a/pkgs/tools/typesetting/asciidoctor/default.nix
-+++ b/pkgs/tools/typesetting/asciidoctor/default.nix
-@@ -37,7 +37,7 @@ bundlerApp {
-       dontUseCmakeConfigure = true;
- 
-       # For some reason 'mathematical.so' is missing cairo and glib in its RPATH, add them explicitly here
--      postFixup = ''
-+      postFixup = lib.optionalString stdenv.isLinux ''
-         soPath="$out/lib/ruby/gems/2.4.0/gems/mathematical-${attrs.version}/lib/mathematical/mathematical.so"
-         ${patchelf}/bin/patchelf \
-           --set-rpath "${lib.makeLibraryPath [ glib cairo ]}:$(${patchelf}/bin/patchelf --print-rpath "$soPath")" \
+I'm somewhat new to nix but had no problem whatsoever tweaking other packages or the config in general, partly because I've been doing what nix does with my /opt manually for ages so it feels great to have this automated, but I've really been struggling with the kernel these past few days.
+Even this ultimately isn't working well enough for me - nix is trying to build two kernels with both the default config and with the config + kernelPatches' config merged in, and I have no idea why, but since my reason for doing this was that I can't rebuild the default config easily (doesn't fit in my tmpfs /tmp) I'm a bit screwed.
+
+Anyway, I'm just mostly venting out at this point but it's been quite frustrating, these kernel packages could use some documentation love eventually and I'll get back to it .... later.
