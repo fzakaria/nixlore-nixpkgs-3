@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tahoe-lafs: install documentation, run tests
-Date: Mon, 09 Apr 2018 02:27:25 +0000
-Message-ID: <38110.merged.1523240845@nixpkgs.nixlore.dev>
-In-Reply-To: <38110@nixpkgs.nixlore.dev>
-References: <38110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo-gui: 17.12 -> 18.03.1
+Date: Mon, 09 Apr 2018 02:27:45 +0000
+Message-ID: <38074.merged.1523240865@nixpkgs.nixlore.dev>
+In-Reply-To: <38074@nixpkgs.nixlore.dev>
+References: <38074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38074
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0528e1870050becf9806ae52fe20b68a830cd6da.
+Merged into master as 89bbbf9718b2cad7369865066bcdab79e2b211d5.
