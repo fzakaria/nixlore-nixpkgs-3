@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tachyon: Add support for jpeg, png, more platforms
-Date: Mon, 09 Apr 2018 09:17:09 +0000
-Message-ID: <38119.rc180032656@nixpkgs.nixlore.dev>
-In-Reply-To: <38119.rc179996303@nixpkgs.nixlore.dev>
-References: <38119@nixpkgs.nixlore.dev> <38119.rc179996303@nixpkgs.nixlore.dev>
+Subject: Re: Taffybar 1.0.0 broken in master
+Date: Mon, 09 Apr 2018 09:20:53 +0000
+Message-ID: <38531.c379689322@nixpkgs.nixlore.dev>
+In-Reply-To: <38531@nixpkgs.nixlore.dev>
+References: <38531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38119#discussion_r180032656
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38531#issuecomment-379689322
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tachyon/enable-jpeg.patch b/pkgs/development/libraries/tachyon/enable-jpeg.patch
-> @@ -0,0 +1,23 @@
-> [...]
-> + 
-> + # Uncomment the following lines to enable JPEG support
-> +-#USEJPEG= -DUSEJPEG
-> +-#JPEGINC= -I/usr/local/include
-> +-#JPEGLIB= -L/usr/local/lib -ljpeg
-> ++USEJPEG= -DUSEJPEG
-> ++JPEGINC= -I/usr/include
-> ++JPEGLIB= -L/usr/lib -ljpeg
-
-I think `-ljpeg` is still needed, though
+I have no plans for a PR, the packages have already been fixed on hackage, no patching is necessary. Versions have to be bumped to 1.0.1 for each. So maybe all that is required, is waiting for the next hackage-packages update (and probably the gtk3/dbus overrides).
