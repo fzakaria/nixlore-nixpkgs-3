@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tachyon: Add support for jpeg, png, more platforms
-Date: Mon, 09 Apr 2018 09:56:31 +0000
-Message-ID: <38119.c379699071@nixpkgs.nixlore.dev>
-In-Reply-To: <38119@nixpkgs.nixlore.dev>
-References: <38119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbstripout: fix tests
+Date: Mon, 09 Apr 2018 10:21:29 +0000
+Message-ID: <38370.c379705469@nixpkgs.nixlore.dev>
+In-Reply-To: <38370@nixpkgs.nixlore.dev>
+References: <38370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38119#issuecomment-379699071
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#issuecomment-379705469
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch doesn't apply
+I was asking if this package also builds on 18.03, in which case I would backport this package.
