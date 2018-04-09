@@ -1,36 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: add Mic92/LnL7 for rustc
-Date: Mon, 09 Apr 2018 13:48:50 +0000
-Message-ID: <38648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: add Mic92/LnL7 for rustc
+Date: Mon, 09 Apr 2018 13:48:51 +0000
+Message-ID: <38648.patch.ed453ccb9c57@nixpkgs.nixlore.dev>
+In-Reply-To: <38648@nixpkgs.nixlore.dev>
+References: <38648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38648/commits/ed453ccb9c572fffe2b0f22e6bcca2aa3899051c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Mic92: linux-x86_64, linux-aarch64
 LnL7: for macOS-x86_64
-
-Rust gets too important, let's improve QA here.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .github/CODEOWNERS | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38648
-base-commit: 2e0dfb49f7a973e8701e00c88c4e97340fa6c623
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 01a24d64988c..4e508d739e6a 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -64,6 +64,9 @@
+ /pkgs/development/interpreters/ruby @zimbatm
+ /pkgs/development/ruby-modules      @zimbatm
+ 
++# Rust
++/pkgs/development/compilers/rust @Mic92 @LnL7
++
+ # Darwin-related
+ /pkgs/stdenv/darwin         @NixOS/darwin-maintainers
+ /pkgs/os-specific/darwin    @NixOS/darwin-maintainers
