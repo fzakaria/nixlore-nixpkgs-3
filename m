@@ -1,75 +1,31 @@
-From: "Andrei-Pozolotin" <Andrei-Pozolotin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchzip does not set ownership / permissions on $out
-Date: Mon, 09 Apr 2018 13:53:07 +0000
-Message-ID: <38649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asciidoctor: 1.5.6.1 -> 1.5.6.2, also add mathematical and coderay
+Date: Mon, 09 Apr 2018 13:53:14 +0000
+Message-ID: <38640.c379759879@nixpkgs.nixlore.dev>
+In-Reply-To: <38640@nixpkgs.nixlore.dev>
+References: <38640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38649
-X-GitHub-Login: Andrei-Pozolotin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38640#issuecomment-379759879
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nix/issues/2054
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38640&attempt_id=204eb474-1ab9-445a-ab8d-0264053cd382)
 
-## Issue description
+Attempted: asciidoctor
 
-1. the following `nix` snippet:
-```nix
-    src = fetchzip {
-      stripRoot = true;
-      url = "http://download.scala-ide.org/sdk/lithium/e47/scala212/dev/update-site.zip" ;
-      sha256 = "1kn9s0wl75i4372srdajcvaqwy723lbvlaad904f4i7r75w0w3si";
-    };
+Partial log (click to expand)
 ```
-2. produces error:
-```bash
-suspicious ownership or permission on '/nix/store/1mh4hzphspcm6qmn5wljg8r8q78i19ca-source'; rejecting this build output
+Successfully installed asciidoctor-mathematical-0.2.2
+1 gem installed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/h35pw8afvjb1bjwhdgp0rm7mwph8hah1-ruby2.4.3-asciidoctor-mathematical-0.2.2
+patching script interpreter paths in /nix/store/h35pw8afvjb1bjwhdgp0rm7mwph8hah1-ruby2.4.3-asciidoctor-mathematical-0.2.2
+checking for references to /build in /nix/store/h35pw8afvjb1bjwhdgp0rm7mwph8hah1-ruby2.4.3-asciidoctor-mathematical-0.2.2...
+building '/nix/store/xr4avk6pfhfgg9qar3f8nrmrpfccjwwm-asciidoctor-1.5.6.2.drv'...
+created 149 symlinks in user environment
+building '/nix/store/j6n1slh33g4blqrss7hf7cf88akmzb80-asciidoctor-1.5.6.2.drv'...
+/nix/store/vf4i7fipghlr2vkdlyw9jgirbhcifv4b-asciidoctor-1.5.6.2
 ```
-
-3. inside the validation here:
-https://github.com/NixOS/nix/blob/master/src/libstore/build.cc#L3059
-
-4. due to `fetchzip does not set ownership / permissions  on $out` here:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchzip/default.nix#L46
-
-5. and indeed, `*-source` has `rwx` for group `nixbld` as shown:
-```bash
- ls -las /nix/store/1mh4hzphspcm6qmn5wljg8r8q78i19ca-source
-total 556
-  4 drwxrwxr-x   4 nixbld1 nixbld   4096 Jan  3 02:05 .
-516 drwxrwxr-t 515 root    nixbld 524288 Apr  7 17:45 ..
-  4 -rw-rw-r--   1 nixbld1 nixbld   2701 Jan  3 02:05 artifacts.jar
- 20 -rw-rw-r--   1 nixbld1 nixbld  18952 Jan  3 02:05 content.jar
-  4 drwxrwxr-x   2 nixbld1 nixbld   4096 Jan  3 02:05 features
-  4 drwxrwxr-x   2 nixbld1 nixbld   4096 Jan  3 02:05 plugins
-  4 -rw-rw-r--   1 nixbld1 nixbld   2304 Jan  3 02:05 site.xml
-```
-6. the following replacement `nix` is a `extraPostFetch/chmod` hack to make it work:
-```nix
-    src = fetchzip {
-      stripRoot = true;
-      url = "http://download.scala-ide.org/sdk/lithium/e47/scala212/dev/update-site.zip" ;
-      sha256 = "1gdi95m14vjiwz76z0jq3bm340lsfzfnb1gjnviisi9dp7xvk81i";
-      extraPostFetch = ''
-        chmod go-w $out
-      '';
-    };
-```
-### Steps to reproduce
-
-use `nix-shell`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.15-1-ARCH, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre133640.ea145b68a01, nixpkgs-18.09pre134746.9430efbe49d"`
- - channels(user0): `"nixos, nixpkgs"`
- - nixpkgs: `/home/user0/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38649
