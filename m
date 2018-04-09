@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clementine: provide free derivation by default
-Date: Mon, 09 Apr 2018 17:22:38 +0000
-Message-ID: <38513.c379828588@nixpkgs.nixlore.dev>
-In-Reply-To: <38513@nixpkgs.nixlore.dev>
-References: <38513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.39 -> 1.40
+Date: Mon, 09 Apr 2018 17:25:44 +0000
+Message-ID: <38521.c379829568@nixpkgs.nixlore.dev>
+In-Reply-To: <38521@nixpkgs.nixlore.dev>
+References: <38521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38513#issuecomment-379828588
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38521#issuecomment-379829568
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A flag is fine as well, as long as the unfree parts are off by default.
-
-> I may be misunderstanding you, but why would you want to solve this with override parameters only?
-
-We can't have top-level attributes for every combination of parameters.
+Any written directions or guidelines on backporting, what should and what can go into the current released stable would be appreciated. I've looked before but not found anything.
