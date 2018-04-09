@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocamlify: fix build with OCaml 4.06
-Date: Mon, 09 Apr 2018 17:47:24 +0000
-Message-ID: <38373.c379836060@nixpkgs.nixlore.dev>
-In-Reply-To: <38373@nixpkgs.nixlore.dev>
-References: <38373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbstripout: fix tests
+Date: Mon, 09 Apr 2018 17:53:37 +0000
+Message-ID: <38370.c379838012@nixpkgs.nixlore.dev>
+In-Reply-To: <38370@nixpkgs.nixlore.dev>
+References: <38370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38373#issuecomment-379836060
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38370#issuecomment-379838012
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification. Then it might be back-ported since 1. it does not break anything (AFAICT); and 2. it may benefit users using OCaml 4.06 on released channels (are there any such users? I don’t know).
+It seems that on 18.03, nbstripout is still an older version which builds fine. So there is no need to backport this if the upgrade from 0.3.0 to 0.3.1 isn't backported either.
