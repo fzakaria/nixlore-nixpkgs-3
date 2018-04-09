@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.10.1 -> 0.11.1
-Date: Mon, 09 Apr 2018 04:04:22 +0000
-Message-ID: <37624.c379624243@nixpkgs.nixlore.dev>
-In-Reply-To: <37624@nixpkgs.nixlore.dev>
-References: <37624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 2.2.3 -> 2.2.4
+Date: Mon, 09 Apr 2018 04:05:40 +0000
+Message-ID: <37630.merged.1523246740@nixpkgs.nixlore.dev>
+In-Reply-To: <37630@nixpkgs.nixlore.dev>
+References: <37630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37624#issuecomment-379624243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37630
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already updated in 09b16a92aff4e62379371672c3d521022a912b53
+Merged into master as 1eb2904d486b680b15dfe3b3787b3b788f7449ba.
