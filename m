@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
-Date: Mon, 09 Apr 2018 14:39:51 +0000
-Message-ID: <38642.c379775449@nixpkgs.nixlore.dev>
-In-Reply-To: <38642@nixpkgs.nixlore.dev>
-References: <38642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
+Date: Mon, 09 Apr 2018 14:48:50 +0000
+Message-ID: <38577.c379778667@nixpkgs.nixlore.dev>
+In-Reply-To: <38577@nixpkgs.nixlore.dev>
+References: <38577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-379775449
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379778667
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You forgot to add it as parameter to the function, see the change of the line 1.
+@peterhoeg I've rebased and squashed your changed. And I'll fixed some dependency issues for the CLI tools for the python library and have pushed it. I hope it looks good now :)
