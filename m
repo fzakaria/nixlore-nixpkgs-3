@@ -1,21 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL extension packaging could be improved
-Date: Mon, 09 Apr 2018 16:43:04 +0000
-Message-ID: <38616.c379816951@nixpkgs.nixlore.dev>
-In-Reply-To: <38616@nixpkgs.nixlore.dev>
-References: <38616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
+Date: Mon, 09 Apr 2018 16:44:10 +0000
+Message-ID: <38653.rc180158135@nixpkgs.nixlore.dev>
+In-Reply-To: <38653.patch.c859867e4222@nixpkgs.nixlore.dev>
+References: <38653@nixpkgs.nixlore.dev> <38653.patch.c859867e4222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38616#issuecomment-379816951
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r180158135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They might have to be changes to always use the latest available client library (10.x instead of 9.6), even if the running server is 9.x
+> diff --git a/pkgs/development/python-modules/warrant/default.nix b/pkgs/development/python-modules/warrant/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "capless";
+> +    repo   = "warrant";
+> +    rev    = "ff2e4793d8479e770f2461ef7cbc0c15ee784395";
+> +    sha256 = "0gw3crg64p1zx3k5js0wh0x5bldgs7viy4g8hld9xbka8q0374hi";
+> +  };
+> +
+> +  propagatedBuildInputs = [ boto3 envs python-jose-cryptodome requests ];
 
-I personally don't see this as much of an issue. Picking a stable variant (more or less arbitrarily, I admit) and setting it as the default `postgres` attribute and letting libraries link against its chosen `libpq` is fine, IMO. AFAIK, the PostgreSQL protocol is very stable, and while not all clients support every feature, it doesn't just go and break things randomly. Unless a package *explicitly* requires a newer version, or it requires it for a feature that cannot be worked around (which would be an issue *anyway* since if the feature was mandatory, it wouldn't work against older postgres, e.g. SCRAM authoentication), I see no need to override all uses of `postgresql` (or whatever) to the latest version.
-
-> If #22653 is not relevant as of today, then it might be closed and "mkdir -p $out/bin" removed from other extensions too
-
-There is this and the related #38469 I want to look into... The extension is in a state of some disarray and it's rather surprising it's gone on this long. (My indications seem to tell me almost nobody uses anything except postgis, honestly, or at least they always use it, which has masked related issues)
+I opened https://github.com/capless/warrant/pull/98 for using python-jose instead.
