@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gsmartcontrol 0.8.7 -> 1.1.3 version bump needed, current package broken.
-Date: Mon, 09 Apr 2018 14:11:39 +0000
-Message-ID: <37444.c379765918@nixpkgs.nixlore.dev>
-In-Reply-To: <37444@nixpkgs.nixlore.dev>
-References: <37444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcelog: 154 -> 156
+Date: Mon, 09 Apr 2018 19:03:48 +0000
+Message-ID: <37066.merged.1523300628@nixpkgs.nixlore.dev>
+In-Reply-To: <37066@nixpkgs.nixlore.dev>
+References: <37066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37444#issuecomment-379765918
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37066
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Merged into master as 2729fcf52aa6550d5d7a924e8d5f8602058094df.
