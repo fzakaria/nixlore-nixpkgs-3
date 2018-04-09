@@ -1,31 +1,45 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faust: add more faust2appl scripts
-Date: Mon, 09 Apr 2018 12:39:41 +0000
-Message-ID: <38644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faust: add more faust2appl scripts
+Date: Mon, 09 Apr 2018 12:39:42 +0000
+Message-ID: <38644.patch.156dfd6eaef3@nixpkgs.nixlore.dev>
+In-Reply-To: <38644@nixpkgs.nixlore.dev>
+References: <38644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38644/commits/156dfd6eaef34489543da69a4d512ae36281d52a
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/faust/faust1.nix | 2 +-
+ pkgs/applications/audio/faust/faust2.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38644
-base-commit: 1cdcc19218a45f460d9e13bc930f271ed81b5fa7
+diff --git a/pkgs/applications/audio/faust/faust1.nix b/pkgs/applications/audio/faust/faust1.nix
+index 4875ee8b57da..bf5bb7815856 100644
+--- a/pkgs/applications/audio/faust/faust1.nix
++++ b/pkgs/applications/audio/faust/faust1.nix
+@@ -49,7 +49,7 @@ let
+     # faust.wrapWithBuildEnv.
+     postInstall = ''
+       # syntax error when eval'd directly
+-      pattern="faust2!(svg)"
++      pattern="faust2!(*@(atomsnippets|graph|graphviewer|md|plot|sig|sigviewer|svg))"
+       (shopt -s extglob; rm "$out"/bin/$pattern)
+     '';
+ 
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index f0564f37d6b1..db5433cc35fc 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -78,7 +78,7 @@ let
+     # faust.wrapWithBuildEnv.
+     postInstall = ''
+       # syntax error when eval'd directly
+-      pattern="faust2!(svg)"
++      pattern="faust2!(*@(atomsnippets|graph|graphviewer|md|plot|sig|sigviewer|svg))"
+       (shopt -s extglob; rm "$out"/bin/$pattern)
+     '';
+ 
