@@ -1,27 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docker-registry: add configuration options to support image deletions
-Date: Mon, 09 Apr 2018 07:00:16 +0000
-Message-ID: <37871.rc180002403@nixpkgs.nixlore.dev>
-In-Reply-To: <37871.rc179998762@nixpkgs.nixlore.dev>
-References: <37871@nixpkgs.nixlore.dev> <37871.rc179998762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxcfs: 2.0.8 -> 3.0.0
+Date: Mon, 09 Apr 2018 07:15:49 +0000
+Message-ID: <37985.c379657331@nixpkgs.nixlore.dev>
+In-Reply-To: <37985@nixpkgs.nixlore.dev>
+References: <37985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37871#discussion_r180002403
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37985#issuecomment-379657331
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-registry.nix b/nixos/tests/docker-registry.nix
-> @@ -43,7 +44,20 @@ import ./make-test.nix ({ pkgs, ...} : {
-> [...]
-> +    $registry->waitUntilFails("systemctl status docker-registry-garbage-collect.service");
-> +    $registry->waitForUnit("docker-registry.service");
-> +
-> +    $registry->fail(
-> +      'ls -l /var/lib/docker-registry/docker/registry/v2/blobs/sha256/*/*/data'
-> +    );
-> +
-> +    $client1->succeed("docker push registry:8080/scratch");
-
-ok, thanks
+addressed in e8cfda7f13d88f80253951edcb4c944972ba4b2c
