@@ -1,17 +1,34 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
-Date: Mon, 09 Apr 2018 11:50:20 +0000
-Message-ID: <38639.c379725220@nixpkgs.nixlore.dev>
-In-Reply-To: <38639@nixpkgs.nixlore.dev>
-References: <38639@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Mon, 09 Apr 2018 11:51:30 +0000
+Message-ID: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-379725220
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know the primary use case is for Mac users to test if some package they want to use but depends on packages marked Linux-only happens to work by chance. Sounds pretty useful to me.
+###### Motivation for this change
+Another step in getting nixpkgs rid of `GConf`, `gtk2` and other archaisms.
 
-Also I personally do stuff like `NIXPKGS_ALLOW_BROKEN=1 nix-build -A linux_rpi.src` to compute source hashes of RPi-specific stuff on my main machine, but apparently that doesn't need `NIXPKGS_ALLOW_BROKEN`, I thought it did...
+Closes: https://github.com/NixOS/nixpkgs/issues/19576, https://github.com/NixOS/nixpkgs/issues/38634
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38642
+base-commit: 24827a58fbca47aba7c73f9164365bcbc7b8ffdb
