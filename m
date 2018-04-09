@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
-Date: Mon, 09 Apr 2018 19:53:56 +0000
-Message-ID: <38642.c379873800@nixpkgs.nixlore.dev>
-In-Reply-To: <38642@nixpkgs.nixlore.dev>
-References: <38642@nixpkgs.nixlore.dev>
+Subject: Re: Segfault importing certificates from "darwin.security_tool"
+Date: Mon, 09 Apr 2018 20:01:19 +0000
+Message-ID: <38633.c379875914@nixpkgs.nixlore.dev>
+In-Reply-To: <38633@nixpkgs.nixlore.dev>
+References: <38633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-379873800
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38633#issuecomment-379875914
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=ffb10832-7ec5-49b6-ae7a-c9e3c13337e7)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: guake
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I don't see anything that points to the usual pure + system CoreFoundation issues.
