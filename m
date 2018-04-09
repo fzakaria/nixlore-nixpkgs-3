@@ -1,25 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/debug.nix overhaul
-Date: Mon, 09 Apr 2018 10:48:08 +0000
-Message-ID: <38368.rc180055962@nixpkgs.nixlore.dev>
-In-Reply-To: <38368.rc180015028@nixpkgs.nixlore.dev>
-References: <38368@nixpkgs.nixlore.dev> <38368.rc180015028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tachyon: Add support for jpeg, png, more platforms
+Date: Mon, 09 Apr 2018 11:17:45 +0000
+Message-ID: <38119.c379718069@nixpkgs.nixlore.dev>
+In-Reply-To: <38119@nixpkgs.nixlore.dev>
+References: <38119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368#discussion_r180055962
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38119#issuecomment-379718069
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions.xml b/doc/functions.xml
-> @@ -294,6 +294,22 @@ merge:"diff3"
-> 
->  </section>
-> 
-> +<section xml:id="sec-debug">
-> +  <title>Debugging Nix Expressions</title>
-> +
-> +  <para>Nix is a unityped, dynamic language, this means every value can
-
-Neither of those are true :grin:
+Nothing weird: a bump has happenned in the master branch.
