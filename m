@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tachyon: Add support for jpeg, png, more platforms
-Date: Mon, 09 Apr 2018 12:44:14 +0000
-Message-ID: <38119.c379738703@nixpkgs.nixlore.dev>
-In-Reply-To: <38119@nixpkgs.nixlore.dev>
-References: <38119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/debug.nix overhaul
+Date: Mon, 09 Apr 2018 13:02:23 +0000
+Message-ID: <38368.rc180086175@nixpkgs.nixlore.dev>
+In-Reply-To: <38368.rc180015028@nixpkgs.nixlore.dev>
+References: <38368@nixpkgs.nixlore.dev> <38368.rc180015028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38119#issuecomment-379738703
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368#discussion_r180086175
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stdenv.isDarwin` not just `isDarwin`
+> diff --git a/doc/functions.xml b/doc/functions.xml
+> @@ -294,6 +294,22 @@ merge:"diff3"
+> 
+>  </section>
+> 
+> +<section xml:id="sec-debug">
+> +  <title>Debugging Nix Expressions</title>
+> +
+> +  <para>Nix is a unityped, dynamic language, this means every value can
+
+@shlevy Hm, why is nix not unityped?
