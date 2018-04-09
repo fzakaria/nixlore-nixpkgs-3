@@ -1,64 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: enable musl-gcc, ld.musl-clang, musl-clang
-Date: Mon, 09 Apr 2018 15:13:11 +0000
-Message-ID: <38651.patch.654ce4ba2962@nixpkgs.nixlore.dev>
-In-Reply-To: <38651@nixpkgs.nixlore.dev>
-References: <38651@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Mon, 09 Apr 2018 15:14:10 +0000
+Message-ID: <38642.c379787737@nixpkgs.nixlore.dev>
+In-Reply-To: <38642@nixpkgs.nixlore.dev>
+References: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38651/commits/654ce4ba29620c0bddfbd8b42f4451ba5c26bac2
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-379787737
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are convenient for projects with mixed musl/glibc build targets.
-For pure musl builds in nixpkgs, we probably want a musl stdenv.
----
- pkgs/os-specific/linux/musl/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=a4b2dac6-6525-47a9-9630-3b0df3415d58)
 
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 005a12f5b94d..4d1c2cad2e33 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -50,8 +50,7 @@ stdenv.mkDerivation rec {
-     "--enable-static"
-     "--enable-debug"
-     "CFLAGS=-fstack-protector-strong"
--    # Fix cycle between outputs
--    "--disable-wrapper"
-+    "--enable-wrapper=all"
-   ];
- 
-   outputs = [ "out" "dev" ];
-@@ -59,18 +58,25 @@ stdenv.mkDerivation rec {
-   dontDisableStatic = true;
-   separateDebugInfo = true;
- 
--  postInstall =
--  ''
-+  postInstall = ''
-     # Not sure why, but link in all but scsi directory as that's what uclibc/glibc do.
-     # Apparently glibc provides scsi itself?
-     (cd $dev/include && ln -s $(ls -d ${linuxHeaders}/include/* | grep -v "scsi$") .)
--  '' + ''
-+
-     # Strip debug out of the static library
-     $STRIP -S $out/lib/libc.a
--  '' + ''
-     mkdir -p $out/bin
-+
-     # Create 'ldd' symlink, builtin
-     ln -s $out/lib/libc.so $out/bin/ldd
-+
-+    # (impure) cc wrapper around musl for interactive usuage
-+    for i in musl-gcc musl-clang ld.musl-clang; do
-+      moveToOutput bin/$i $dev
-+    done
-+    moveToOutput lib/musl-gcc.specs $dev
-+    substituteInPlace $dev/bin/musl-gcc \
-+      --replace $out/lib/musl-gcc.specs $dev/lib/musl-gcc.specs
-   '' + lib.optionalString useBSDCompatHeaders ''
-     install -D ${queue_h} $dev/include/sys/queue.h
-     install -D ${cdefs_h} $dev/include/sys/cdefs.h
+The following builds were skipped because they don't evaluate on x86_64-darwin: guake
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
