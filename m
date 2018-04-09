@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
-Date: Mon, 09 Apr 2018 16:46:06 +0000
-Message-ID: <38653.rc180158656@nixpkgs.nixlore.dev>
-In-Reply-To: <38653@nixpkgs.nixlore.dev>
-References: <38653@nixpkgs.nixlore.dev>
+Date: Mon, 09 Apr 2018 16:47:17 +0000
+Message-ID: <38653.rc180159005@nixpkgs.nixlore.dev>
+In-Reply-To: <38653.rc180158656@nixpkgs.nixlore.dev>
+References: <38653@nixpkgs.nixlore.dev> <38653.rc180158656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r180158656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r180159005
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ cryptography ecdsa future pycryptodome_3_3 six ];
 
-Mhm this could be a big hassle if `python-jose-cryptodome` is mixed with something depending on `pycryptodome`. Then there are two different versions. which should be avoided.
+Maybe a newer version could be used here? https://github.com/mpdavis/python-jose/blob/master/setup.py#L58
