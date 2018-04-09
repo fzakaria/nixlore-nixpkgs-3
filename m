@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otter-browser: 0.9.94 -> 0.9.96
-Date: Sun, 08 Apr 2018 08:00:05 +0000
-Message-ID: <37239.merged.1523174405@nixpkgs.nixlore.dev>
-In-Reply-To: <37239@nixpkgs.nixlore.dev>
-References: <37239@nixpkgs.nixlore.dev>
+Subject: Re: Gsmartcontrol 0.8.7 -> 1.1.3 version bump needed, current package broken.
+Date: Mon, 09 Apr 2018 00:58:13 +0000
+Message-ID: <37444.c379598302@nixpkgs.nixlore.dev>
+In-Reply-To: <37444@nixpkgs.nixlore.dev>
+References: <37444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37239
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37444#issuecomment-379598302
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6593ce7ef91578df876df5d50ef7c150d5396d61.
+@jtojnar Could I request backport of your fix to 18.03, when you have time, please? Its still 0.8.7 as of now.
