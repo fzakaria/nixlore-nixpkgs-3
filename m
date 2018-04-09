@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging up libpostal
-Date: Mon, 09 Apr 2018 08:53:56 +0000
-Message-ID: <38024.c379681795@nixpkgs.nixlore.dev>
-In-Reply-To: <38024@nixpkgs.nixlore.dev>
-References: <38024@nixpkgs.nixlore.dev>
+Subject: Re: Missing a lot of translation in plasma5-based system.
+Date: Mon, 09 Apr 2018 13:38:08 +0000
+Message-ID: <37741.c379754774@nixpkgs.nixlore.dev>
+In-Reply-To: <37741@nixpkgs.nixlore.dev>
+References: <37741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-379681795
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37741#issuecomment-379754774
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At what moment is data location fixed? I guess if a user can use `libpostal_data` to download data to some place and tell `libpostal` to use this place, then the tool can stay.
-
-No idea about `pkgconfig` being neccessary or not; but if there are no problems without it, then indeed it is not needed as an input.
+I will have to check this out, but I think the most likely issue is that systemd is interfering with the `XDG_DATA_DIRS` setting; systemd is very picky about service process environments.
