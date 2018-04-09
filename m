@@ -1,16 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: printing hplip: - hp-toolbox (HP Device Manager) broken, needs pkg depends
-Date: Sun, 08 Apr 2018 22:26:14 +0000
-Message-ID: <37857.c379587843@nixpkgs.nixlore.dev>
-In-Reply-To: <37857@nixpkgs.nixlore.dev>
-References: <37857@nixpkgs.nixlore.dev>
+Subject: Re: Missing a lot of translation in plasma5-based system.
+Date: Mon, 09 Apr 2018 00:25:15 +0000
+Message-ID: <37741.c379595320@nixpkgs.nixlore.dev>
+In-Reply-To: <37741@nixpkgs.nixlore.dev>
+References: <37741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37857#issuecomment-379587843
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37741#issuecomment-379595320
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice that it finally works. I thought that you followed the tutorial in the wiki: https://nixos.wiki/wiki/Scanners
-It's saying that you need to add yourself to the scanner group. Don't forget to add that to your configuration.nix :)
+> sddm translation files are apparently in the system
+
+Those files are present, but not installed. They should find their way into `/run/current-system/sw/share` to be effective.
