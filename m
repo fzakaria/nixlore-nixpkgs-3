@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add arrow-cpp, parquet-cpp, pythonPackages.pyarrow
-Date: Mon, 09 Apr 2018 00:23:27 +0000
-Message-ID: <38440.c379595202@nixpkgs.nixlore.dev>
+Date: Mon, 09 Apr 2018 00:31:10 +0000
+Message-ID: <38440.c379595746@nixpkgs.nixlore.dev>
 In-Reply-To: <38440@nixpkgs.nixlore.dev>
 References: <38440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38440#issuecomment-379595202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38440#issuecomment-379595746
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38440&attempt_id=5f24db3d-85d9-48ea-90bb-7221b0d9803e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38440&attempt_id=de34c704-1737-4ae9-a6ef-916c14a919d9)
 
 Attempted: arrow-cpp, parquet-cpp, rapidjson
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0/include/parquet/util/memory.h
--- Installing: /nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0/include/parquet/util/stopwatch.h
--- Installing: /nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0/include/parquet/util/visibility.h
 post-installation fixup
-strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0/lib
-patching script interpreter paths in /nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0
-/nix/store/gccck1c5wwy1p2f11v9mbc7yqlgvnxfc-arrow-cpp-0.9.0
-/nix/store/f879dxxdmnlivlcklcq79h5xmvcq3k7c-parquet-cpp-1.4.0
-/nix/store/4jlfckrah5pwyxmppdzs64vaa3aywq16-rapidjson-1.1.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0
+shrinking /nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0/lib/libparquet.so.1.4.0
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0/lib
+patching script interpreter paths in /nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0
+checking for references to /build in /nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0...
+/nix/store/y4wf8kwkj1b0mma4pbhfgz7bq1nz1pak-arrow-cpp-0.9.0
+/nix/store/d9wp8gkg83d9isqnbcg0mgs1nlma42v7-parquet-cpp-1.4.0
+/nix/store/s2c3yd846z7yczkj9j8lmfi1b3yhqzv8-rapidjson-1.1.0
 ```
