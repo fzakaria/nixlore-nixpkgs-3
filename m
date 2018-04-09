@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: version bump request: QGIS 3
-Date: Fri, 06 Apr 2018 17:40:47 +0000
-Message-ID: <35669.c379325268@nixpkgs.nixlore.dev>
-In-Reply-To: <35669@nixpkgs.nixlore.dev>
-References: <35669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] x11idle: update version, repository
+Date: Mon, 09 Apr 2018 19:19:06 +0000
+Message-ID: <35676.c379863630@nixpkgs.nixlore.dev>
+In-Reply-To: <35676@nixpkgs.nixlore.dev>
+References: <35676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35669#issuecomment-379325268
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35676#issuecomment-379863630
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't trivial because QGIS 3 now uses Qt5. Many Qt5 packages don't build on darwin so I can't be of much help.
+@GrahamcOfBorg build x11idle
