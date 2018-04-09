@@ -1,35 +1,43 @@
-From: "jbboehr" <jbboehr@users.noreply.github.com>
+From: "John Boehr" <john@johnboehr.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cockroachdb: 1.1.5 -> 2.0.0
-Date: Mon, 09 Apr 2018 23:48:45 +0000
-Message-ID: <38662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cockroachdb: 1.1.5 -> 2.0.0
+Date: Mon, 09 Apr 2018 23:48:46 +0000
+Message-ID: <38662.patch.0b307aa73804@nixpkgs.nixlore.dev>
+In-Reply-To: <38662@nixpkgs.nixlore.dev>
+References: <38662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38662/commits/0b307aa73804bbd7a7172899e59ae0b8c347a62d
 X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lots of shiny new features: https://www.cockroachlabs.com/docs/releases/v2.0.0.html#core-features
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/cockroachdb/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-One of the dependencies failed to build without `-ltinfo`, so I've added `ncurses6` to the `buildInputs`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38662
-base-commit: 1034aa8e9cb88dc21e5ab646f2e72a45a9294038
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+index f40a5df0f5c0..65d2dd17528c 100644
+--- a/pkgs/servers/sql/cockroachdb/default.nix
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -1,16 +1,17 @@
+-{ stdenv, buildGoPackage, fetchurl, cmake, xz, which, autoconf }:
++{ stdenv, buildGoPackage, fetchurl, cmake, xz, which, autoconf, ncurses6 }:
+ 
+ buildGoPackage rec {
+   name = "cockroach-${version}";
+-  version = "1.1.5";
++  version = "2.0.0";
+ 
+   goPackagePath = "github.com/cockroachdb/cockroach";
+ 
+   src = fetchurl {
+     url = "https://binaries.cockroachdb.com/cockroach-v${version}.src.tgz";
+-    sha256 = "0i2lg60424i1yg9dhapfsy3majnlbad2wlf93d9l161jf5lp9a2d";
++    sha256 = "0x8hf5qwvgb2w6dcnvy20v77nf19f0l1pb40jf31rm72xhk3bwvy";
+   };
+ 
++  buildInputs = [ ncurses6 ];
+   nativeBuildInputs = [ cmake xz which autoconf ];
+ 
+   buildPhase = ''
