@@ -1,25 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/debug.nix overhaul
-Date: Mon, 09 Apr 2018 13:09:22 +0000
-Message-ID: <38368.rc180088086@nixpkgs.nixlore.dev>
-In-Reply-To: <38368.rc180015028@nixpkgs.nixlore.dev>
-References: <38368@nixpkgs.nixlore.dev> <38368.rc180015028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.24.0 -> 1.25.0
+Date: Mon, 09 Apr 2018 13:33:53 +0000
+Message-ID: <38511.c379753416@nixpkgs.nixlore.dev>
+In-Reply-To: <38511@nixpkgs.nixlore.dev>
+References: <38511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368#discussion_r180088086
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38511#issuecomment-379753416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions.xml b/doc/functions.xml
-> @@ -294,6 +294,22 @@ merge:"diff3"
-> 
->  </section>
-> 
-> +<section xml:id="sec-debug">
-> +  <title>Debugging Nix Expressions</title>
-> +
-> +  <para>Nix is a unityped, dynamic language, this means every value can
+breaks aarch64: https://hydra.nixos.org/build/72562211/nixlog/1
+test [debuginfo-gdb] debuginfo/by-value-self-argument-in-trait-impl.rs ... FAILED
 
-`[]` and `{}` are of different types. The fact that those are checked at eval time (which, FWIW, can be seen as compile time with respect to the underlying `.drv` outputs...) doesn't make them not typed!
+
+I am tempted to just delete this file.
