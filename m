@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/61] postgresqlPackages: remove outdated comments
-Date: Tue, 10 Apr 2018 18:24:23 +0000
-Message-ID: <38698.patch.0b7377a873c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/61] nixos/manual: add more postgresql modules to 18.09 release notes
+Date: Tue, 10 Apr 2018 18:24:24 +0000
+Message-ID: <38698.patch.c2e3535cb530@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/0b7377a873c6040c76ddd721785ca79b26c089b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/c2e3535cb530f43f448692466b269f8659b8382b
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../servers/sql/postgresql/ext/pg_journal.nix |  6 ----
- pkgs/servers/sql/postgresql/ext/postgis.nix   | 30 -------------------
- 2 files changed, 36 deletions(-)
+ nixos/doc/manual/release-notes/rl-1809.xml | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_journal.nix b/pkgs/servers/sql/postgresql/ext/pg_journal.nix
-index 956fcd3617f9..1754aec27ab9 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_journal.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_journal.nix
-@@ -1,11 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch, pkgconfig, postgresql, systemd, openssl }:
- 
--# # To enable on NixOS:
--# config.services.postgresql = {
--#   extraPlugins = [ pkgs.pg_journal ];
--#   extraConfig = "shared_preload_libraries = 'pg_journal'";
--# }
--
- stdenv.mkDerivation rec {
-   name = "pg_journal-${version}";
-   version = "0.2.0";
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 10bce15815be..e2fc89ff0fae 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -11,36 +11,6 @@
- , file
- }:
- 
--  /*
--
--  ### NixOS - usage:
--  ==================
--
--    services.postgresql.extraPlugins = [ (pkgs.postgis.override { postgresql = pkgs.postgresql95; }) ];
--
--
--  ### important Postgis implementation details:
--  =============================================
--
--    Postgis provides a shared library implementing many operations. They are
--    exposed to the Postgres SQL interpreter by special SQL queries eg:
--
--      CREATE FUNCTION [...]
--              AS '[..]liblwgeom', 'lwhistogram2d_in' LANGUAGE 'C' IMMUTABLE STRICT; -- WITH (isstrict);
--
--   where liblwgeom is the shared library.
--   Postgis < 1.5 used absolute paths, in NixOS $libdir is always used.
--
--   Thus if you want to use postgresql dumps which were created by non NixOS
--   systems you have to adopt the library path.
--
--
--   ### TODO:
--   =========
--   the bin commands to have gtk gui:
--  */
--
--
- let
-   version = "2.4.4";
-   sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index 6006ba9760be..b8db03ca8ad1 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -27,8 +27,11 @@
+        compiled and checked continuously. This means you can now use extensions
+        like plv8 with any PostgreSQL version without compiling anything.
+        Extensions expressions are easier to write, and new extensions are
+-       available: <literal>cstore_fdw</literal>, <literal>pg_cron</literal>,
+-       <literal>postgres-hll</literal>, and <literal>postgres-topn</literal>.
++       available: <literal>pg_cron</literal>, <literal>postgres-hll</literal>,
++       <literal>postgres-topn</literal>, <literal>pg_journal</literal>,
++       <literal>pg_jobmon</literal>, <literal>pg_partman</literal>,
++       and <literal>citus</literal>. (Almost all existing extensions have seen
++       version updates, as well.)
+      </para>
+      <para>
+        NixOS 18.09 is the last release that will offer PostgreSQL 9.3 as a
