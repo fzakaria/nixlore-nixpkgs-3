@@ -1,24 +1,35 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iaca: init at 3.0, 2.1
-Date: Tue, 10 Apr 2018 05:49:25 +0000
-Message-ID: <38659.rc180303066@nixpkgs.nixlore.dev>
-In-Reply-To: <38659.rc180260204@nixpkgs.nixlore.dev>
-References: <38659@nixpkgs.nixlore.dev> <38659.rc180260204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.zfs{Stable,Unstable}: Enospec fix
+Date: Tue, 10 Apr 2018 05:54:50 +0000
+Message-ID: <38672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38659#discussion_r180303066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38672
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/iaca/2.1.nix b/pkgs/development/tools/iaca/2.1.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, makeWrapper, requireFile, patchelf, gcc, unzip }:
-> +assert stdenv.system == "x86_64-linux";
-> +with stdenv.lib;
-> +
-> +stdenv.mkDerivation {
-> +  name = "iaca-2.1";
+###### Motivation for this change
 
-Can you add this add as a comment. Otherwise people might remove this version at some point.
+Replaces https://github.com/NixOS/nixpkgs/pull/38668
+
+Fixes major regression: https://github.com/zfsonlinux/zfs/issues/7401
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38672
+base-commit: 1034aa8e9cb88dc21e5ab646f2e72a45a9294038
