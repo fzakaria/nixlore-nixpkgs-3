@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysstat: 11.7.2 -> 11.7.3
-Date: Tue, 10 Apr 2018 16:59:49 +0000
-Message-ID: <38694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysstat: 11.7.2 -> 11.7.3
+Date: Tue, 10 Apr 2018 16:59:50 +0000
+Message-ID: <38694.patch.2afa959559b8@nixpkgs.nixlore.dev>
+In-Reply-To: <38694@nixpkgs.nixlore.dev>
+References: <38694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38694/commits/2afa959559b8c90e2e51f1614319c916e4a83e88
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/2f4cmqnz0wn43pyq8qnlb7pvhk3gh7bq-sysstat-11.7.3/bin/cifsiostat help’ got 0 exit code
 - found 11.7.3 with grep in /nix/store/2f4cmqnz0wn43pyq8qnlb7pvhk3gh7bq-sysstat-11.7.3
 - directory tree listing: https://gist.github.com/1274e29f5a0476b26643f85767b98e40
-
-
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38694
-base-commit: f28bf68bc4f93193d296718a37f94189f91ab14d
+ pkgs/os-specific/linux/sysstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index d8e95ff74c43..db9f05f5f4d8 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, gettext, bzip2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sysstat-11.7.2";
++  name = "sysstat-11.7.3";
+ 
+   src = fetchurl {
+     url = "http://perso.orange.fr/sebastien.godard/${name}.tar.xz";
+-    sha256 = "169yh9d0ags9xrn5g0k42wd1c895117zbzs257cjxqnb2vk0a38v";
++    sha256 = "1sk6rhdqr8xsm456fkhkcmbnqgkymqqs3jkapcf8mrnsx36gz94f";
+   };
+ 
+   buildInputs = [ gettext ];
