@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.5 -> 0.11.6
-Date: Tue, 10 Apr 2018 16:23:40 +0000
-Message-ID: <38675.c380162537@nixpkgs.nixlore.dev>
-In-Reply-To: <38675@nixpkgs.nixlore.dev>
-References: <38675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iaca: init at 3.0, 2.1
+Date: Tue, 10 Apr 2018 16:24:47 +0000
+Message-ID: <38659.merged.1523377487@nixpkgs.nixlore.dev>
+In-Reply-To: <38659@nixpkgs.nixlore.dev>
+References: <38659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38675#issuecomment-380162537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38659
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug fixes in provider could be backported as well, but probably also only patch/minor releases, which I have not done atm.
+Merged into master as 87fd6c1f26e55f68f933fde8fce23a1f4af86984.
