@@ -1,29 +1,29 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Tue, 10 Apr 2018 07:01:30 +0000
-Message-ID: <38624.rc180314408@nixpkgs.nixlore.dev>
-In-Reply-To: <38624.rc180263112@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev> <38624.rc180263112@nixpkgs.nixlore.dev>
+Subject: 18.03 unknown error 4094
+Date: Tue, 10 Apr 2018 07:06:34 +0000
+Message-ID: <38673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#discussion_r180314408
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38673
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -57,12 +57,46 @@ in
-> [...]
-> +    } ''
-> +    IDENTITY=${config.keychain.identity}
-> +    PASS=${config.keychain.password}
-> +    export HOME=$PWD
-> +    mkdir -p $PWD/Library/Keychains
-> +    cp ${config.keychain.file} $PWD/Library/Keychains
-> +    KEYCHAIN=$(basename $PWD/Library/Keychains/*)
-> +    security unlock-keychain -p $PASS $KEYCHAIN
+## Issue description
+I tried to restore my boot section from a USB key with graphical 18.03 on it but I got disappointed by successive problems.
 
-I'm not sure, doesn't giving access to the keychain in a multi-user install mean that the signing key is essentially public. If that's the case it could be used to sign any arbitrary binary, what does it mean to trust the key then?
+As advised on irc, I mounted /mnt & /mnt/boot, ran nixos-enter then nixos-rebuild boot but got this kind of error
+![img_20180410_153652](https://user-images.githubusercontent.com/886074/38540604-74d9c70a-3cd7-11e8-856a-23109ee4bed6.jpg).
+I decided to resort to nixos-install which produced the exact message in the screenshot.
 
-This would still be true for hydra builds, even if this is implemented in nix. Except that it's guaranteed to be done by the hydra infrastructure.
+I then tried the command (systemctl start display-manager) to start the graphical interface, X wouldn't launch because my screen is not appropriate (pretty standard `eizo screen`) ?! 
+![img_20180410_141143](https://user-images.githubusercontent.com/886074/38541191-4c1edcae-3cd9-11e8-91eb-4693404a1e57.jpg)
+
+Either I am uncredibly unlucky or there are some serious problems with 18.03 ? 
+
+### Steps to reproduce
+for me it was mounting my partitions on /mnt & /mnt/boot than running nixos-install
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38673
