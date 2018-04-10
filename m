@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace: 4.21 -> 4.22
-Date: Tue, 10 Apr 2018 17:10:36 +0000
-Message-ID: <38695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 4.21 -> 4.22
+Date: Tue, 10 Apr 2018 17:10:37 +0000
+Message-ID: <38695.patch.eea252a1fdfe@nixpkgs.nixlore.dev>
+In-Reply-To: <38695@nixpkgs.nixlore.dev>
+References: <38695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38695/commits/eea252a1fdfec83e941a144d5454a32e72e8c10f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/x7d4g7rvf9z43xjz7mc8c4nzwphghjj7-strace-4.22/bin/strace-log-merge help’ got 0 exit code
 - found 4.22 with grep in /nix/store/x7d4g7rvf9z43xjz7mc8c4nzwphghjj7-strace-4.22
 - directory tree listing: https://gist.github.com/4c8ab8738133d11c611ae7290d25d6fc
-
-
-
-cc @jgeerds @globin for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38695
-base-commit: f28bf68bc4f93193d296718a37f94189f91ab14d
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index f5da3f9daa4d..fce2fa4fa4b4 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "strace-${version}";
+-  version = "4.21";
++  version = "4.22";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${name}.tar.xz";
+-    sha256 = "0dsw6xcfrmygidp1dj2ch8cl8icrar7789snkb2r8gh78kdqhxjw";
++    sha256 = "17dkpnsjxmys1ydidm9wcvc3wscsz44fmlxw3dclspn9cj9d1306";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
