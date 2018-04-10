@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librime: 1.3.0 -> 1.3.1
-Date: Tue, 10 Apr 2018 23:58:27 +0000
-Message-ID: <38713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librime: 1.3.0 -> 1.3.1
+Date: Tue, 10 Apr 2018 23:58:28 +0000
+Message-ID: <38713.patch.6214e1d82bad@nixpkgs.nixlore.dev>
+In-Reply-To: <38713@nixpkgs.nixlore.dev>
+References: <38713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38713/commits/6214e1d82badc3518be0fe05c9d044497db837c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.3.1 with grep in /nix/store/xpam0vd7m94cd2v53szc6y270l3qsp1n-librime-1.3.1
 - directory tree listing: https://gist.github.com/52addb8eb8a8dc5778cc5ef320fd6b1e
-
-
-
-cc @sifmelcara for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38713
-base-commit: 0dbc0067604eb9629d1458fcf2b226a88e728f14
+ pkgs/development/libraries/librime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+index 1384b3e7a74e..e6d2612fe626 100644
+--- a/pkgs/development/libraries/librime/default.nix
++++ b/pkgs/development/libraries/librime/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "librime-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rime";
+     repo = "librime";
+     rev = "${version}";
+-    sha256 = "1sxxxliqjjsfblx9n6ijw9gx40xqw71v352b28aw51gg3k201v0j";
++    sha256 = "1y0h3nnz97smx9z8h5fzk4c27mvrwv8kajxffqc43bhyvxvb2jd6";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
