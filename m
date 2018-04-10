@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synapse: 0.2.99.3 -> 0.2.99.4
-Date: Tue, 10 Apr 2018 18:53:27 +0000
-Message-ID: <38699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synapse: 0.2.99.3 -> 0.2.99.4
+Date: Tue, 10 Apr 2018 18:53:28 +0000
+Message-ID: <38699.patch.16e37dbc94cb@nixpkgs.nixlore.dev>
+In-Reply-To: <38699@nixpkgs.nixlore.dev>
+References: <38699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38699/commits/16e37dbc94cbd45ce2ce95395b4d9ee8489f93ad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/rz2wn4lpkdqhwyz0qk7g41j2ykqmsj1b-synapse-0.2.99.4/bin/synapse --help’ got 0 exit code
 - found 0.2.99.4 with grep in /nix/store/rz2wn4lpkdqhwyz0qk7g41j2ykqmsj1b-synapse-0.2.99.4
 - directory tree listing: https://gist.github.com/77e6334e3c147a4af2d15a9878e112eb
-
-
-
-cc @2chilled for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38699
-base-commit: 7d2e232208eee12f32936f4ef827d16fc44f1fba
+ pkgs/applications/misc/synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/synapse/default.nix b/pkgs/applications/misc/synapse/default.nix
+index a337b5eae996..0da0b83d64ab 100644
+--- a/pkgs/applications/misc/synapse/default.nix
++++ b/pkgs/applications/misc/synapse/default.nix
+@@ -3,13 +3,13 @@
+ }:
+ 
+ let
+-  version = "0.2.99.3";
++  version = "0.2.99.4";
+ in stdenv.mkDerivation rec {
+   name = "synapse-${version}";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/synapse-project/0.3/${version}/+download/${name}.tar.xz";
+-    sha256 = "0rwd42164xqfi40r13yr29cx6zy3bckgxk00y53b376nl5yqacvy";
++    sha256 = "1g6x9knb4jy1d8zgssjhzkgac583137pibisy9whjs8mckaj4k1j";
+   };
+ 
+   nativeBuildInputs = [
