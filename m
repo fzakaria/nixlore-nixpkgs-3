@@ -1,42 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rabbitmq-server: use provided getconf
-Date: Tue, 10 Apr 2018 23:57:14 +0000
-Message-ID: <38712.patch.037e5d863b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] unix-tools: copy instead of linking
+Date: Tue, 10 Apr 2018 23:57:15 +0000
+Message-ID: <38712.patch.70c378891e92@nixpkgs.nixlore.dev>
 In-Reply-To: <38712@nixpkgs.nixlore.dev>
 References: <38712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712/commits/037e5d863b6797270607cd7e148bff71e6eb384e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712/commits/70c378891e923f8983d905fb76d30bf86b03a5c8
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This prevents big closures from getting pulled in.
 ---
- pkgs/servers/amqp/rabbitmq-server/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/top-level/unix-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 3d4a8902c918..4cc187846d0d 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -1,17 +1,11 @@
- { stdenv, fetchurl, runCommand
- , erlang, python, libxml2, libxslt, xmlto
- , docbook_xml_dtd_45, docbook_xsl, zip, unzip, rsync
--
- , AppKit, Carbon, Cocoa
-+, getconf
- }:
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index 69bd6b7a7cca..919ff9e81060 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -24,7 +24,7 @@ let
+         exit 1
+       fi
  
--let
--  # we only need that one glibc binary (28k instead of 2.7M)
--  getconf = runCommand "getconf" {} ''
--    install -D ${stdenv.lib.getBin stdenv.cc.libc}/bin/getconf $out/bin/getconf
--  '';
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "rabbitmq-server-${version}";
-   version = "3.6.15";
+-      ln -s "${provider}" "$out/bin/${cmd}"
++      cp "${provider}" "$out/bin/${cmd}"
+     '';
  
+ in rec {
