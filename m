@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weston: 3.0.0 -> 4.0.0
-Date: Tue, 10 Apr 2018 16:53:12 +0000
-Message-ID: <38692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weston: 3.0.0 -> 4.0.0
+Date: Tue, 10 Apr 2018 16:53:13 +0000
+Message-ID: <38692.patch.f4b5e1045878@nixpkgs.nixlore.dev>
+In-Reply-To: <38692@nixpkgs.nixlore.dev>
+References: <38692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38692/commits/f4b5e1045878c97e03df21e2b9f50bb243a44441
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/0354z3f09fdz91z0gypm630mwyyw9m6d-weston-4.0.0/bin/wcap-decode --help’ got 0 exit code
 - found 4.0.0 with grep in /nix/store/0354z3f09fdz91z0gypm630mwyyw9m6d-weston-4.0.0
 - directory tree listing: https://gist.github.com/01f9658faac9a7816ccf1ca44d11fe15
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38692
-base-commit: f28bf68bc4f93193d296718a37f94189f91ab14d
+ pkgs/applications/window-managers/weston/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index 2ea0480cc5ec..7fd752e38627 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "weston-${version}";
+-  version = "3.0.0";
++  version = "4.0.0";
+ 
+   src = fetchurl {
+     url = "http://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "19936zlkb75xcaidd8fag4ah8000wrh2ziqy7nxkq36pimgdbqfd";
++    sha256 = "0n2big8xw6g6n46zm1jyf00dv9r4d84visdz5b8vxpw3xzkhmz50";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
