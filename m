@@ -1,39 +1,31 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
-Date: Tue, 10 Apr 2018 19:35:35 +0000
-Message-ID: <38639.c380221269@nixpkgs.nixlore.dev>
-In-Reply-To: <38639@nixpkgs.nixlore.dev>
-References: <38639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse: 0.2.99.3 -> 0.2.99.4
+Date: Tue, 10 Apr 2018 19:37:43 +0000
+Message-ID: <38699.c380221887@nixpkgs.nixlore.dev>
+In-Reply-To: <38699@nixpkgs.nixlore.dev>
+References: <38699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-380221269
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38699#issuecomment-380221887
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That wasn't free though, the cost was tons of manual boilerplate for optional deps.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38699&attempt_id=3babbdf7-cb99-45e8-90d4-284bc64bf93f)
 
-How is changing say,
-````
-buildInputs = [ ... numactl ];
-````
+Attempted: synapse
 
-to:
-
-````
-buildInputs [ ... ] ++ lib.enableIfAvailable numactl;
-````
-
-"tons of less boilerplate" than:
-
-````
-buildInputs [ ... ] ++ lib.optional (stdenv.isLinux && !stdenv.isArm) numactl;
-````
-?
-
-In both cases you had to modify the expression anyway, since there is no a priori way of knowing whether this specific package allows `numactl` to be optional or not (or whether it only allows it to be optional with some additional `--without-numactl` etc. flag). Sure, you save the one-time effort of writing the `(stdenv.isLinux && !stdenv.isArm)` part but now the tradeoff is everyone else who is reading the code won't know whether `numactl` will be included or not without looking at its expression *and* breaking this use-case in discussion.
-
-> The thing that makes this less bad is the `meta.platforms = unix` and `allowBroken = !stdenv.hostPlatform.isLinux` change can be done ahead of anyone trying to debug the specific package.
-
-I don't understand. Who is supposed to be the one doing that change? The person who wanted to test their theory of the package's dependency closure having too strict `platforms.linux`? I somehow doubt most people want to be doing pull requests where the effective change is changing one error message to another.
+Partial log (click to expand)
+```
+hicolorPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4
+shrinking /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4/bin/synapse
+gzipping man pages under /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4/share/man/
+strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4/bin
+patching script interpreter paths in /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4
+checking for references to /build in /nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4...
+/nix/store/k2gdl7g3r05d0a53j97w3kkrqwgnzd8n-synapse-0.2.99.4
+```
