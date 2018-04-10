@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smtube: 18.1.0 -> 18.3.0
-Date: Tue, 10 Apr 2018 19:53:48 +0000
-Message-ID: <38700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smtube: 18.1.0 -> 18.3.0
+Date: Tue, 10 Apr 2018 19:53:49 +0000
+Message-ID: <38700.patch.913e3c5cc0f9@nixpkgs.nixlore.dev>
+In-Reply-To: <38700@nixpkgs.nixlore.dev>
+References: <38700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38700/commits/913e3c5cc0f981b206f2769769eb0c89282e001d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 18.3.0 with grep in /nix/store/samlqqmdzqcfz0a31vfxhg4vhsj79f19-smtube-18.3.0
 - directory tree listing: https://gist.github.com/e311aa1d900f0a6f815cf352c2f601a3
-
-
-
-cc @vbgl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38700
-base-commit: ac5ed2e0b94f8ddcb3a9aa29ecaf36b9bba8f7ed
+ pkgs/applications/video/smtube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/smtube/default.nix b/pkgs/applications/video/smtube/default.nix
+index 406d49c99391..32610d08f339 100644
+--- a/pkgs/applications/video/smtube/default.nix
++++ b/pkgs/applications/video/smtube/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, qmake, qtscript, qtwebkit }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.1.0";
++  version = "18.3.0";
+   name = "smtube-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smtube/SMTube/${version}/${name}.tar.bz2";
+-    sha256 = "1sw2b89ricxfbmgbzsp9f89n0gwh9dbnii6lr9gcccs8djpp1ad1";
++    sha256 = "05r7xmzc7i95nwzgcn7p0kwlhybryf7f0dpadgdnbz6xinz9a0mb";
+   };
+ 
+   makeFlags = [
