@@ -1,85 +1,81 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/61] postgresql: always create $out/bin (issue #22653).
-Date: Tue, 10 Apr 2018 18:23:52 +0000
-Message-ID: <38698.patch.f20b30670c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/61] postgresqlPackages.pg_journal: init at 0.2.0
+Date: Tue, 10 Apr 2018 18:23:53 +0000
+Message-ID: <38698.patch.b671e687b58b@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/f20b30670c09610490a077313d92c514285261ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/b671e687b58bbebe5d2a04bcdd883890711ce82c
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed because some PostgreSQL plugins don't have a bin
-directory. If only these plugins are listed in cfg.extraPlugins buildEnv
-will turn $out/bin into a symbolic link to ${pg}/bin. Lateron we try to
-rm $out/bin/{pg_config,postgres,pg_ctl} which will then fail because
-$out/bin will be read-only.
-
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- nixos/modules/services/databases/postgresql.nix    | 4 ++++
- pkgs/servers/sql/postgresql/ext/pgjwt.nix          | 1 -
- pkgs/servers/sql/postgresql/ext/timescaledb.nix    | 7 -------
- pkgs/servers/sql/postgresql/ext/tsearch_extras.nix | 1 -
- 4 files changed, 4 insertions(+), 9 deletions(-)
+ .../servers/sql/postgresql/ext/pg_journal.nix | 41 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_journal.nix
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 07ff6989057e..3d549f33c6ff 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -15,6 +15,10 @@ let
-     else pkgs.buildEnv {
-       name = "postgresql-and-plugins-${pg.version}";
-       paths = [ pg pg.lib ] ++ plugins;
-+      # We include /bin to ensure the $out/bin directory is created, which is
-+      # needed because we'll be removing the files from that directory in postBuild
-+      # below. See #22653
-+      pathsToLink = ["/" "/bin"];
-       buildInputs = [ pkgs.makeWrapper ];
-       postBuild =
-         ''
-diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-index ab7ba8943a7b..3185e2265744 100644
---- a/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_journal.nix b/pkgs/servers/sql/postgresql/ext/pg_journal.nix
+new file mode 100644
+index 000000000000..3a5637e468d7
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_journal.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, postgresql, systemd, openssl }:
++
++# # To enable on NixOS:
++# config.services.postgresql = {
++#   extraPlugins = [ pkgs.pg_journal ];
++#   extraConfig = "shared_preload_libraries = 'pg_journal'";
++# }
++
++stdenv.mkDerivation rec {
++  name = "pg_journal-${version}";
++  version = "0.2.0";
++
++  buildInputs = [ postgresql pkgconfig systemd.dev openssl.dev ];
++
++  src = fetchFromGitHub {
++    owner  = "intgr";
++    repo   = "pg_journal";
++    rev    = "e3847a1ff34c0aa8e7d16646bf921f69433b39ae";
++    sha256 = "0kgqw75hnm7dx9haiv26gwa8h73c39276pqkmnryn3fg469hl8wb";
++  };
++
++  patches = [
++    # See: https://github.com/intgr/pg_journal/issues/1
++    (fetchpatch {
++      url = https://github.com/gosuai/pg_journal/commit/a8e534ee1089c35bc073113358166ce2fd9e2c99.patch;
++      sha256 = "1bgc1jzhkvwc86gvf5s8qfzlr9xiqdrdbi9zgppd1zb0i4ndmqcp";
++    })
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp pg_journal.so $out/lib
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Log PostgreSQL messages to systemd journal";
++    homepage    = https://github.com/intgr/pg_journal;
++    maintainers = with maintainers; [ basvandijk ];
++    license     = licenses.postgresql;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index b14342396b0e..005bde3e2940 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -33,6 +33,8 @@ let
  
-   buildPhase = ":";
-   installPhase = ''
--    mkdir -p $out/bin  # current postgresql extension mechanism in nixos requires bin directory
-     mkdir -p $out/share/extension
-     cp pg*sql *.control $out/share/extension
-   '';
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 80df12dee93b..fb11472f123f 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -34,13 +34,6 @@ stdenv.mkDerivation rec {
-     done
-   '';
+       pg_jobmon = callPackage ./ext/pg_jobmon.nix {};
  
--  postInstall = ''
--    # work around an annoying bug, by creating $out/bin, so buildEnv doesn't freak out later
--    # see https://github.com/NixOS/nixpkgs/issues/22653
--
--    mkdir -p $out/bin
--  '';
--
-   passthru = {
-     versionCheck = builtins.compareVersions postgresql.version "9.6" >= 0;
-   };
-diff --git a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
-index 5140ae1a228f..ee28cc0ae660 100644
---- a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
-+++ b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
-@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ postgresql ];
++      pg_journal = callPackage ./ext/pg_journal.nix {};
++
+       pg_partman = callPackage ./ext/pg_partman.nix {};
  
-   installPhase = ''
--    mkdir -p $out/bin
-     install -D tsearch_extras.so -t $out/lib/
-     install -D ./{tsearch_extras--1.0.sql,tsearch_extras.control} -t $out/share/extension
-   '';
+       pg_repack = callPackage ./ext/pg_repack.nix {};
