@@ -1,35 +1,39 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailutils couldn't find sendmail for local mail delivery
-Date: Tue, 10 Apr 2018 23:17:49 +0000
-Message-ID: <38708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailutils couldn't find sendmail for local mail delivery
+Date: Tue, 10 Apr 2018 23:17:50 +0000
+Message-ID: <38708.patch.40293c64e0f2@nixpkgs.nixlore.dev>
+In-Reply-To: <38708@nixpkgs.nixlore.dev>
+References: <38708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38708/commits/40293c64e0f25dda4b0aaed3dc10c36a4b6695e6
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Re-applied patch introduced in #3619
-
-###### Motivation for this change
-
-Follow up on discussion at: https://github.com/NixOS/nixpkgs/issues/21008#issuecomment-357484386
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/mailutils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38708
-base-commit: cb7f7742652acdf3086b3d132163b5ea2c2328eb
+diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
+index 6f47b4b55766..2f5d681fde28 100644
+--- a/pkgs/tools/networking/mailutils/default.nix
++++ b/pkgs/tools/networking/mailutils/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, fetchpatch, autoreconfHook, dejagnu, gettext, pkgconfig
+ , gdbm, pam, readline, ncurses, gnutls, guile, texinfo, gnum4, sasl, fribidi, nettools
+-, python, gss, mysql }:
++, python, gss, mysql, sendmailPath ? "/run/wrappers/bin/sendmail" }:
+ 
+ let
+   p = "https://raw.githubusercontent.com/gentoo/gentoo/9c921e89d51876fd876f250324893fd90c019326/net-mail/mailutils/files";
+@@ -41,6 +41,7 @@ in stdenv.mkDerivation rec {
+     "--with-gssapi"
+     "--with-gsasl"
+     "--with-mysql"
++    "--with-path-sendmail=${sendmailPath}"
+   ];
+ 
+   readmsg-tests = stdenv.lib.optionals doCheck [
