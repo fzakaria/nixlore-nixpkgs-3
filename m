@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] MINC ecosystem
-Date: Tue, 10 Apr 2018 17:36:36 +0000
-Message-ID: <38664.c380185463@nixpkgs.nixlore.dev>
-In-Reply-To: <38664@nixpkgs.nixlore.dev>
-References: <38664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 2.12.6 -> 2.12.8
+Date: Tue, 10 Apr 2018 17:36:41 +0000
+Message-ID: <38663.c380185492@nixpkgs.nixlore.dev>
+In-Reply-To: <38663@nixpkgs.nixlore.dev>
+References: <38663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38664#issuecomment-380185463
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38663#issuecomment-380185492
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elastix updated, builds successfully now.
+Like this?
