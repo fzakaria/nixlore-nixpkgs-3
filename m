@@ -1,75 +1,74 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] mni_autoreg: init at 0.99.70
-Date: Tue, 10 Apr 2018 00:34:26 +0000
-Message-ID: <38664.patch.bd460f54a3de@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] minc-widgets: init at "1.0.0" (package seems to lack a consistent version)
+Date: Tue, 10 Apr 2018 00:34:27 +0000
+Message-ID: <38664.patch.f532f9f5f4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <38664@nixpkgs.nixlore.dev>
 References: <38664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38664/commits/bd460f54a3de827ce87fcedfa534c6321a4ef7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38664/commits/f532f9f5f4d79a0ce3d2903ab9cd0dc7cfaa6aec
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/mni_autoreg/default.nix   | 34 +++++++++++++++++++
+ .../science/biology/minc-widgets/default.nix  | 33 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/science/biology/mni_autoreg/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/minc-widgets/default.nix
 
-diff --git a/pkgs/applications/science/biology/mni_autoreg/default.nix b/pkgs/applications/science/biology/mni_autoreg/default.nix
+diff --git a/pkgs/applications/science/biology/minc-widgets/default.nix b/pkgs/applications/science/biology/minc-widgets/default.nix
 new file mode 100644
-index 000000000000..5e7808918e99
+index 000000000000..0474ad1bff07
 --- /dev/null
-+++ b/pkgs/applications/science/biology/mni_autoreg/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchgit, cmake, makeWrapper, perl, GetoptTabular, MNI-Perllib, libminc }:
++++ b/pkgs/applications/science/biology/minc-widgets/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, cmake, makeWrapper,
++  perl, GetoptTabular, MNI-Perllib,
++  libminc, octave, coreutils, minc_tools }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mni_autoreg";
-+  name  = "${pname}-0.99.70";
++  pname = "minc-widgets";
++  name  = "${pname}-1.0.0";
 +
-+  src = fetchgit {
-+    url = "https://github.com/BIC-MNI/${pname}.git";
-+    rev = "a4367b82012fe3b40e794fc1eb6c3c86e86148bf";
-+    sha256 = "1j5vk7hf03y38fwb5klfppk3g4d2hx1fg3ikph2708pnssmim2qr";
++
++  src = fetchFromGitHub {
++    owner  = "BIC-MNI";
++    repo   = pname;
++    rev    = "f08b643894c81a1a2e0fbfe595a17a42ba8906db";
++    sha256 = "1b9g6lf37wpp211ikaji4rf74rl9xcmrlyqcw1zq3z12ji9y33bm";
 +  };
 +
 +  nativeBuildInputs = [ cmake makeWrapper ];
 +  buildInputs = [ libminc ];
-+  propagatedBuildInputs = [ perl GetoptTabular MNI-Perllib ];
-+
-+  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/" "-DBUILD_TESTING=FALSE" ];
-+  # testing broken: './minc_wrapper: Permission denied' from Testing/ellipse0.mnc
++  propagatedBuildInputs = [ perl GetoptTabular MNI-Perllib octave coreutils minc_tools ];
 +
 +  postFixup = ''
-+    for prog in autocrop mritoself mritotal xfmtool; do
-+      echo $out/bin/$prog
-+      wrapProgram $out/bin/$prog --prefix PERL5LIB : $PERL5LIB;
++    for p in $out/bin/*; do
++      wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${stdenv.lib.makeBinPath [ coreutils minc_tools ]}";
 +    done
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/BIC-MNI/mni_autoreg;
-+    description = "Tools for automated registration using the MINC image format";
++    homepage = "https://github.com/BIC-MNI/${pname}";
++    description = "Collection of Perl and shell scripts for processing MINC files";
 +    maintainers = with maintainers; [ bcdarwin ];
 +    platforms = platforms.unix;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d16043ce2747..ba3d6192a216 100644
+index ba3d6192a216..056b35f14263 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -19765,6 +19765,10 @@ with pkgs;
      inherit (perlPackages) TextFormat;
    };
  
-+  mni_autoreg = callPackage ../applications/science/biology/mni_autoreg {
++  minc_widgets = callPackage ../applications/science/biology/minc-widgets {
 +    inherit (perlPackages) GetoptTabular MNI-Perllib;
 +  };
 +
-   ncbi_tools = callPackage ../applications/science/biology/ncbi-tools { };
- 
-   paml = callPackage ../applications/science/biology/paml { };
+   mni_autoreg = callPackage ../applications/science/biology/mni_autoreg {
+     inherit (perlPackages) GetoptTabular MNI-Perllib;
+   };
