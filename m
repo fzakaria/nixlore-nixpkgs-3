@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package darling
-Date: Tue, 10 Apr 2018 03:14:57 +0000
-Message-ID: <38628.c379960455@nixpkgs.nixlore.dev>
-In-Reply-To: <38628@nixpkgs.nixlore.dev>
-References: <38628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asciidoctor: 1.5.6.1 -> 1.5.6.2, also add mathematical and coderay
+Date: Tue, 10 Apr 2018 03:29:40 +0000
+Message-ID: <38640.c379962760@nixpkgs.nixlore.dev>
+In-Reply-To: <38640@nixpkgs.nixlore.dev>
+References: <38640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38628#issuecomment-379960455
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38640#issuecomment-379962760
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have this part: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/filesystems/darling-dmg/default.nix
+No problem, looks like a missing dependency on `patchelf`
