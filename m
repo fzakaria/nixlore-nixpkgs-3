@@ -1,25 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 2.12.6 -> 2.12.8
-Date: Tue, 10 Apr 2018 06:41:53 +0000
-Message-ID: <38663.rc180310946@nixpkgs.nixlore.dev>
-In-Reply-To: <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
-References: <38663@nixpkgs.nixlore.dev> <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dit: init at 0.4
+Date: Tue, 10 Apr 2018 06:42:14 +0000
+Message-ID: <38670.c379991353@nixpkgs.nixlore.dev>
+In-Reply-To: <38670@nixpkgs.nixlore.dev>
+References: <38670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38663#discussion_r180310946
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38670#issuecomment-379991353
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "texstudio";
-> -  version = "2.12.6";
-> +  version = "2.12.8";
->    name = "${pname}-${version}";
->    altname="Texstudio";
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38670&attempt_id=7687acd6-53a0-48e4-b4fb-a7cc6ac5bf31)
 
-I don't think this line is needed.
+The following builds were skipped because they don't evaluate on x86_64-darwin: dit
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
