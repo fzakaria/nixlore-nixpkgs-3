@@ -1,33 +1,39 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "baroncharlus" <baroncharlus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ZFS 0.7.7 leads to disappearing files
-Date: Tue, 10 Apr 2018 01:52:52 +0000
-Message-ID: <38666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Add stubby resolver daemon service module
+Date: Tue, 10 Apr 2018 01:59:24 +0000
+Message-ID: <38667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38666
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667
+X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This change implements [stubby](https://dnsprivacy.org/wiki/display/DP/DNS+Privacy+Daemon+-+Stubby), the DNS-over-TLS stub resolver daemon.
+The package itself is maintained by @leenaars.
 
-See https://github.com/zfsonlinux/zfs/issues/7401 -- it looks like ZoL 0.7.7 has a bug that can lead to data loss. They seem to recommend rolling back to 0.7.6 until there's a fix available.
+The motivation for this change was the desire to use `stubby`'s
+DNS-over-TLS functionality in tandem with unbound, which requires
+passing certain configuration parameters. This module implements those
+config parameters by exposing them for use in `configuration.nix.`
 
-### Steps to reproduce
+This is a reopening of PR #38586, which was based on the incorrect branch.
 
-I was able to reproduce using this script: https://gist.github.com/trisk/9966159914d9d5cd5772e44885112d30
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131807.489a14add9a (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(shosti): `""`
- - channels(root): `"nixos-18.03.131807.489a14add9a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38666
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38667
+base-commit: 1034aa8e9cb88dc21e5ab646f2e72a45a9294038
