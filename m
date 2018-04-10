@@ -1,45 +1,36 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: vmpk: 0.5.1 -> 0.6.2
-Date: Mon, 09 Apr 2018 21:29:54 +0000
-Message-ID: <33491.c379900075@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 16:58:13 +0000
+Message-ID: <33491.c380173658@nixpkgs.nixlore.dev>
 In-Reply-To: <33491@nixpkgs.nixlore.dev>
 References: <33491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-379900075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-380173658
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pedrolcl Thanks for the info.
-Here's the updated expression:
+I'm a newbie when it comes to gdb, so this is all copypasta.
+I have an alias like so:
 ```
-{ stdenv, fetchurl, cmake, pkgconfig
-, qt5, libpthreadstubs, drumstick, libXdmcp
-, docbook_xsl, libpulseaudio
-}:
-
-let
-  version = "0.7.0";
-in stdenv.mkDerivation rec {
-  name = "vmpk-${version}";
-
-  meta = with stdenv.lib; {
-    description = "Virtual MIDI Piano Keyboard";
-    homepage    = "http://vmpk.sourceforge.net/";
-    license     = licenses.gpl3Plus;
-    platforms   = platforms.linux;
-  };
-
-  src = fetchurl {
-    url = "mirror://sourceforge/vmpk/${version}/${name}.tar.bz2";
-    sha256 = "1sk78f32myzyxjfzp0kn15n7j7ihww3dix4akq2k6fcqzw9911l7";
-  };
-
-  nativeBuildInputs = [ cmake pkgconfig ];
-
-  buildInputs = [ qt5.qtbase qt5.qtsvg qt5.qttools qt5.qtx11extras libpulseaudio libpthreadstubs drumstick libXdmcp docbook_xsl ];
-}
+bt: aliased to echo 0 | gdb -batch-silent -ex "run" -ex "set logging overwrite on" -ex "set logging file gdb.bt" -ex "set logging on" -ex "set pagination off" -ex "handle SIG33 pass nostop noprint" -ex "echo backtrace:\n" -ex "backtrace full" -ex "echo \n\nregisters:\n" -ex "info registers" -ex "echo \n\ncurrent instructions:\n" -ex "x/16i \$pc" -ex "echo \n\nthreads backtrace:\n" -ex "thread apply all backtrace" -ex "set logging off" -ex "quit" --args
 ```
-Same result though.
+When I run ``bt vmpk``, I get:
+```
+backtrace:
+No stack.
+
+
+registers:
+The program has no registers now.
+
+
+current instructions:
+No registers.
+
+
+threads backtrace:
+```
+What's the next step?
