@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] automake: 1.16 -> 1.16.1
-Date: Tue, 10 Apr 2018 14:03:54 +0000
-Message-ID: <38684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] automake: 1.16 -> 1.16.1
+Date: Tue, 10 Apr 2018 14:03:55 +0000
+Message-ID: <38684.patch.65be6a9d14ac@nixpkgs.nixlore.dev>
+In-Reply-To: <38684@nixpkgs.nixlore.dev>
+References: <38684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38684/commits/65be6a9d14acfa06257d0eeef4623f3b167128cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +25,25 @@ These checks were done:
 - ran ‘/nix/store/jiqmw5sf5crwh8gc6fnc0g40xb7fpmhz-automake-1.16.1/bin/aclocal-1.16 --help’ got 0 exit code
 - found 1.16.1 with grep in /nix/store/jiqmw5sf5crwh8gc6fnc0g40xb7fpmhz-automake-1.16.1
 - directory tree listing: https://gist.github.com/f04cfad6fcd45f2f37bfb4b0ab138339
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38684
-base-commit: 8787c131ed21e9132cd2deba7c63d865feecf415
+ pkgs/development/tools/misc/automake/automake-1.16.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/automake/automake-1.16.x.nix b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+index 43efcf462800..affc400a9ed0 100644
+--- a/pkgs/development/tools/misc/automake/automake-1.16.x.nix
++++ b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl, autoconf, makeWrapper, doCheck ? false }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "automake-1.16";
++  name = "automake-1.16.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/automake/${name}.tar.xz";
+-    sha256 = "12jvcmkcmd5p14b41w9f7ixd3sca97pymd6lqbkwnl8qn6bjv3zr";
++    sha256 = "08g979ficj18i1w6w5219bgmns7czr03iadf20mk3lrzl8wbn1ax";
+   };
+ 
+   nativeBuildInputs = [ autoconf perl ];
