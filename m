@@ -1,32 +1,37 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: phonenumbers: 8.9.0 -> 8.9.3
-Date: Tue, 10 Apr 2018 14:22:29 +0000
-Message-ID: <38687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: phonenumbers: 8.9.0 -> 8.9.3
+Date: Tue, 10 Apr 2018 14:22:30 +0000
+Message-ID: <38687.patch.2ee53c671832@nixpkgs.nixlore.dev>
+In-Reply-To: <38687@nixpkgs.nixlore.dev>
+References: <38687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38687/commits/2ee53c671832f6f02809736783d3875c8d7d521e
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to most current version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38687
-base-commit: 8787c131ed21e9132cd2deba7c63d865feecf415
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index e00aeb5d70de..997a488c4803 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "phonenumbers";
+-  version = "8.9.0";
++  version = "8.9.3";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2cb4822ba895200b06f46a788e852d6ae8200fdc97e1d7c86b0ee10c99d4ff3a";
++    sha256 = "1jx10kzxz26cm839miaprz863za75cglg5gq9pzssii6dln41xv8";
+   };
+ 
+   meta = {
