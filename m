@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liquibase: 3.5.5 -> 3.6.0
-Date: Tue, 10 Apr 2018 23:35:44 +0000
-Message-ID: <38710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liquibase: 3.5.5 -> 3.6.0
+Date: Tue, 10 Apr 2018 23:35:45 +0000
+Message-ID: <38710.patch.3d406695484a@nixpkgs.nixlore.dev>
+In-Reply-To: <38710@nixpkgs.nixlore.dev>
+References: <38710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38710/commits/3d406695484a375caa6b0487890ca683609bc080
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.6.0 with grep in /nix/store/q0h0dm35qda3vls6axin875ky93n0idg-liquibase-3.6.0
 - directory tree listing: https://gist.github.com/d7568f9f2cd317086e4b519f4749b8d8
-
-
-
-cc @nequissimus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38710
-base-commit: cb7f7742652acdf3086b3d132163b5ea2c2328eb
+ pkgs/development/tools/database/liquibase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+index 394169c9cc9d..df9addcad3cb 100644
+--- a/pkgs/development/tools/database/liquibase/default.nix
++++ b/pkgs/development/tools/database/liquibase/default.nix
+@@ -12,11 +12,11 @@ in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "liquibase";
+-  version = "3.5.5";
++  version = "3.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/liquibase/liquibase/releases/download/${pname}-parent-${version}/${name}-bin.tar.gz";
+-    sha256 = "1ipjbzdb32xigm0vg6zzjnbx9n248rrkr324n5igp53nxbvgf3fs";
++    sha256 = "0nrszf80s5v485li7xy8jkl1wsgjq6inr33m7p85splxhdgszjlb";
+   };
+ 
+   buildInputs = [ jre makeWrapper ];
