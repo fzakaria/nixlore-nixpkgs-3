@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grepcidr: Init at 2.0
-Date: Tue, 10 Apr 2018 14:34:25 +0000
-Message-ID: <38685.r110863965@nixpkgs.nixlore.dev>
-In-Reply-To: <38685@nixpkgs.nixlore.dev>
-References: <38685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
+Date: Tue, 10 Apr 2018 14:36:26 +0000
+Message-ID: <38639.c380123637@nixpkgs.nixlore.dev>
+In-Reply-To: <38639@nixpkgs.nixlore.dev>
+References: <38639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38685#pullrequestreview-110863965
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-380123637
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+So which is the current recommendation to work with this configuration:
+- `allowBroken` to true to get linux-pinned packages built on other platforms, e.g. try to fix those and enable `unix`
+- `allowUnsupportedPlatform` to true for stuff like `libseccomp`
+
+@shlevy Can we have a hint in the documentation please.
