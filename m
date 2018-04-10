@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/61] nixpkgs: migrate postgis to new postgresqlPackages infrastructure
-Date: Tue, 10 Apr 2018 18:23:36 +0000
-Message-ID: <38698.patch.1cee11f10acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/61] postgresqlPackages: add myself as a maintainer
+Date: Tue, 10 Apr 2018 18:23:37 +0000
+Message-ID: <38698.patch.1864fc3b947d@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/1cee11f10acb0a0cd4860e2474a27886dda7aecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/1864fc3b947da158fd54a1ea5d32291f30f98d14
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,268 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../development/libraries/postgis/default.nix | 105 ------------------
- pkgs/servers/sql/postgresql/ext/postgis.nix   | 105 ++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix      |   2 +
- pkgs/top-level/all-packages.nix               |   4 +-
- 4 files changed, 109 insertions(+), 107 deletions(-)
- delete mode 100644 pkgs/development/libraries/postgis/default.nix
- create mode 100644 pkgs/servers/sql/postgresql/ext/postgis.nix
+ pkgs/servers/sql/postgresql/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/postgis/default.nix b/pkgs/development/libraries/postgis/default.nix
-deleted file mode 100644
-index a577d318523d..000000000000
---- a/pkgs/development/libraries/postgis/default.nix
-+++ /dev/null
-@@ -1,105 +0,0 @@
--{ fetchurl
--, stdenv
--, perl
--, libxml2
--, postgresql
--, geos
--, proj
--, gdal
--, json_c
--, pkgconfig
--, file
--}:
--
--  /*
--
--  ### NixOS - usage:
--  ==================
--
--    services.postgresql.extraPlugins = [ (pkgs.postgis.override { postgresql = pkgs.postgresql95; }) ];
--
--
--  ### important Postgis implementation details:
--  =============================================
--
--    Postgis provides a shared library implementing many operations. They are
--    exposed to the Postgres SQL interpreter by special SQL queries eg:
--
--      CREATE FUNCTION [...]
--              AS '[..]liblwgeom', 'lwhistogram2d_in' LANGUAGE 'C' IMMUTABLE STRICT; -- WITH (isstrict);
--
--   where liblwgeom is the shared library.
--   Postgis < 1.5 used absolute paths, in NixOS $libdir is always used.
--
--   Thus if you want to use postgresql dumps which were created by non NixOS
--   systems you have to adopt the library path.
--
--
--   ### TODO:
--   =========
--   the bin commands to have gtk gui:
--  */
--
--
--let
--  version = "2.4.4";
--  sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
--in stdenv.mkDerivation rec {
--  name = "postgis-${version}";
--
--  src = fetchurl {
--    url = "https://download.osgeo.org/postgis/source/postgis-${builtins.toString version}.tar.gz";
--    inherit sha256;
--  };
--
--  # don't pass these vars to the builder
--  removeAttrs = ["sql_comments" "sql_srcs"];
--
--  preInstall = ''
--    mkdir -p $out/bin
--  '';
--
--  # create aliases for all commands adding version information
--  postInstall = ''
--    sql_srcs=$(for sql in ${builtins.toString sql_srcs}; do echo -n "$(find $out -iname "$sql") "; done )
--
--    for prog in $out/bin/*; do # */
--      ln -s $prog $prog-${version}
--    done
--
--    cp -r doc $out
--  '';
--
--  buildInputs = [ libxml2 postgresql geos proj perl gdal json_c pkgconfig ];
--
--  sql_comments = "postgis_comments.sql";
--
--  sql_srcs = ["postgis.sql" "spatial_ref_sys.sql"];
--
--  # postgis config directory assumes /include /lib from the same root for json-c library
--  NIX_LDFLAGS = "-L${stdenv.lib.getLib json_c}/lib";
--
--  dontDisableStatic = true;
--  preConfigure = ''
--    sed -i 's@/usr/bin/file@${file}/bin/file@' configure
--    configureFlags="--datadir=$out/share --datarootdir=$out/share --bindir=$out/bin --with-gdalconfig=${gdal}/bin/gdal-config --with-jsondir=${json_c.dev}"
--    makeFlags="PERL=${perl}/bin/perl datadir=$out/share pkglibdir=$out/lib bindir=$out/bin"
--  '';
--  postConfigure = ''
--    sed -i "s|@mkdir -p \$(DESTDIR)\$(PGSQL_BINDIR)||g ;
--            s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
--            " \
--        "raster/loader/Makefile";
--    sed -i "s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
--            " \
--        "raster/scripts/python/Makefile";
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Geographic Objects for PostgreSQL";
--    homepage = http://postgis.refractions.net;
--    license = licenses.gpl2;
--    maintainers = [ maintainers.marcweber ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-new file mode 100644
-index 000000000000..a577d318523d
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -0,0 +1,105 @@
-+{ fetchurl
-+, stdenv
-+, perl
-+, libxml2
-+, postgresql
-+, geos
-+, proj
-+, gdal
-+, json_c
-+, pkgconfig
-+, file
-+}:
-+
-+  /*
-+
-+  ### NixOS - usage:
-+  ==================
-+
-+    services.postgresql.extraPlugins = [ (pkgs.postgis.override { postgresql = pkgs.postgresql95; }) ];
-+
-+
-+  ### important Postgis implementation details:
-+  =============================================
-+
-+    Postgis provides a shared library implementing many operations. They are
-+    exposed to the Postgres SQL interpreter by special SQL queries eg:
-+
-+      CREATE FUNCTION [...]
-+              AS '[..]liblwgeom', 'lwhistogram2d_in' LANGUAGE 'C' IMMUTABLE STRICT; -- WITH (isstrict);
-+
-+   where liblwgeom is the shared library.
-+   Postgis < 1.5 used absolute paths, in NixOS $libdir is always used.
-+
-+   Thus if you want to use postgresql dumps which were created by non NixOS
-+   systems you have to adopt the library path.
-+
-+
-+   ### TODO:
-+   =========
-+   the bin commands to have gtk gui:
-+  */
-+
-+
-+let
-+  version = "2.4.4";
-+  sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
-+in stdenv.mkDerivation rec {
-+  name = "postgis-${version}";
-+
-+  src = fetchurl {
-+    url = "https://download.osgeo.org/postgis/source/postgis-${builtins.toString version}.tar.gz";
-+    inherit sha256;
-+  };
-+
-+  # don't pass these vars to the builder
-+  removeAttrs = ["sql_comments" "sql_srcs"];
-+
-+  preInstall = ''
-+    mkdir -p $out/bin
-+  '';
-+
-+  # create aliases for all commands adding version information
-+  postInstall = ''
-+    sql_srcs=$(for sql in ${builtins.toString sql_srcs}; do echo -n "$(find $out -iname "$sql") "; done )
-+
-+    for prog in $out/bin/*; do # */
-+      ln -s $prog $prog-${version}
-+    done
-+
-+    cp -r doc $out
-+  '';
-+
-+  buildInputs = [ libxml2 postgresql geos proj perl gdal json_c pkgconfig ];
-+
-+  sql_comments = "postgis_comments.sql";
-+
-+  sql_srcs = ["postgis.sql" "spatial_ref_sys.sql"];
-+
-+  # postgis config directory assumes /include /lib from the same root for json-c library
-+  NIX_LDFLAGS = "-L${stdenv.lib.getLib json_c}/lib";
-+
-+  dontDisableStatic = true;
-+  preConfigure = ''
-+    sed -i 's@/usr/bin/file@${file}/bin/file@' configure
-+    configureFlags="--datadir=$out/share --datarootdir=$out/share --bindir=$out/bin --with-gdalconfig=${gdal}/bin/gdal-config --with-jsondir=${json_c.dev}"
-+    makeFlags="PERL=${perl}/bin/perl datadir=$out/share pkglibdir=$out/lib bindir=$out/bin"
-+  '';
-+  postConfigure = ''
-+    sed -i "s|@mkdir -p \$(DESTDIR)\$(PGSQL_BINDIR)||g ;
-+            s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
-+            " \
-+        "raster/loader/Makefile";
-+    sed -i "s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
-+            " \
-+        "raster/scripts/python/Makefile";
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Geographic Objects for PostgreSQL";
-+    homepage = http://postgis.refractions.net;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.marcweber ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 99a2ecf8f2ec..6c40fb1dcf93 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -31,6 +31,8 @@ let
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 07473145f692..38f3bf083646 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -89,11 +89,11 @@ let
+     };
  
-       cstore_fdw = callPackage ./ext/cstore_fdw.nix {};
+     meta = with lib; {
+-      homepage = https://www.postgresql.org;
+       description = "A powerful, open source object-relational database system";
+-      license = licenses.postgresql;
+-      maintainers = [ maintainers.ocharles ];
+-      platforms = platforms.unix;
++      homepage    = https://www.postgresql.org;
++      license     = licenses.postgresql;
++      maintainers = with maintainers; [ ocharles thoughtpolice ];
++      platforms   = platforms.unix;
+     };
+   });
  
-+      postgis = callPackage ./ext/postgis.nix {};
-+
-       pg_cron = callPackage ./ext/pg_cron.nix {};
- 
-       pg_hll = callPackage ./ext/pg_hll.nix {};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca624ead5465..13ad8e6ce0ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11566,8 +11566,6 @@ with pkgs;
-     buildPythonApplication click future six;
+@@ -132,5 +132,4 @@ in {
+     psqlSchema = "10.0";
+     sha256 = "04a07jkvc5s6zgh6jr78149kcjmsxclizsqabjw44ld4j5n633kc";
    };
- 
--  postgis = callPackage ../development/libraries/postgis { };
 -
-   protobuf = protobuf3_4;
- 
-   protobuf3_5 = callPackage ../development/libraries/protobuf/3.5.nix { };
-@@ -13364,6 +13362,8 @@ with pkgs;
- 
-   ## -- deprecated top-level names for extensions. TODO FIXME: remove after 18.09
- 
-+  postgis = postgresqlPackages.callPackageWithDeprecation "postgis" ../servers/sql/postgresql/ext/postgis.nix {};
-+
-   pgjwt = postgresqlPackages.callPackageWithDeprecation "pgjwt" ../servers/sql/postgresql/ext/pgjwt.nix {};
- 
-   pg_repack = postgresqlPackages.callPackageWithDeprecation "pg_repack" ../servers/sql/postgresql/ext/pg_repack.nix {};
+ }
