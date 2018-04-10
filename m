@@ -1,40 +1,28 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust: drop obsolete patch (now included in upstream sources)
-Date: Tue, 10 Apr 2018 17:26:20 +0000
-Message-ID: <38696.patch.f09a0a8e43d7@nixpkgs.nixlore.dev>
-In-Reply-To: <38696@nixpkgs.nixlore.dev>
-References: <38696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.16.2 -> 2.17.0
+Date: Tue, 10 Apr 2018 17:27:20 +0000
+Message-ID: <38636.c380182555@nixpkgs.nixlore.dev>
+In-Reply-To: <38636@nixpkgs.nixlore.dev>
+References: <38636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38696/commits/f09a0a8e43d7407aa871c5b8a7c2a403a0526053
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38636#issuecomment-380182555
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Sorry, was busy with other stuff. I ran into this with `git-add`, but I suspect more of the perl commands might be broken.
 
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index 3f189249ccad..d9a36273ce1d 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -1,5 +1,4 @@
- { stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm, fetchurl
--, fetchpatch
- , targets ? []
- , targetToolchains ? []
- , targetPatches ? []
-@@ -23,11 +22,6 @@ in rec {
- 
-     patches = [
-       ./patches/0001-Disable-fragile-tests-libstd-net-tcp-on-Darwin-Linux.patch
--      # Adapted from https://github.com/rust-lang/rust/pull/47912
--      (fetchpatch {
--        url = "https://src.fedoraproject.org/rpms/rust/raw/1bb4d24c060915c304c9a9f86a438388e599f9c6/f/0002-Use-a-range-to-identify-SIGSEGV-in-stack-guards.patch";
--        sha256 = "16hc170qzzcb9lcabk0ln005zji2h1gq0knbr9avbbzlbg9jha2q";
--      })
-     ] ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch
-       # https://github.com/rust-lang/rust/issues/45410
-       ++ stdenv.lib.optional stdenv.isAarch64 ./patches/aarch64-disable-test_loading_cosine.patch;
+```sh
+git init /tmp/foo
+
+# Before
+nix run -f https://github.com/NixOS/nixpkgs/archive/c78c7645478ba95f8c654ed79e63a6e7f715c82d.tar.gz git -c git -C /tmp/foo add -p
+No changes.
+
+# After
+nix run -f https://github.com/NixOS/nixpkgs/archive/1cdcc19218a45f460d9e13bc930f271ed81b5fa7.tar.gz git -c git -C /tmp/foo add -p
+Can't locate Git.pm in @INC (you may need to install the Git module) (@INC contains: /nix/store/nkcj1l3cbx3p0ahiy2cc7qbl5d8hqwky-git-2.17.0/lib/perl5/site_perl /nix/store/cfffjc7p8fs9psfbkjc4pcajz15vd367-perl-libwww-perl-6.15/lib/perl5/site_perl/5.24.3/darwin-2level /nix/store/cfffjc7p8fs9psfbkjc4pcajz15vd367-perl-libwww-perl-6.15/lib/perl5/site_perl/5.24.3 /nix/store/cfffjc7p8fs9psfbkjc4pcajz15vd367-perl-libwww-perl-6.15/lib/perl5/site_perl /nix/store/amxjz63msjakpy8x77flsv2d6gn5x67k-perl-URI-1.73/lib/perl5/site_perl/5.24.3/darwin-2level /nix/store/amxjz63msjakpy8x77flsv2d6gn5x67k-perl-URI-1.73/lib/perl5/site_perl/5.24.3 /nix/store/amxjz63msjakpy8x77flsv2d6gn5x67k-perl-URI-1.73/lib/perl5/site_perl /nix/store/bvhv30kdbr1kv82jmi0dq3ri7dxy3dp8-perl-TermReadKey-2.37/lib/perl5/site_perl/5.24.3/darwin-2level /nix/store/bvhv30kdbr1kv82jmi0dq3ri7dxy3dp8-perl-TermReadKey-2.37/lib/perl5/site_perl/5.24.3 /nix/store/bvhv30kdbr1kv82jmi0dq3ri7dxy3dp8-perl-TermReadKey-2.37/lib/perl5/site_perl /nix/store/5spv9lcjwyliipv0yqiv5g8vz0g93v8s-perl-5.24.3/lib/perl5/site_perl/5.24.3/darwin-2level /nix/store/5spv9lcjwyliipv0yqiv5g8vz0g93v8s-perl-5.24.3/lib/perl5/site_perl/5.24.3 /nix/store/5spv9lcjwyliipv0yqiv5g8vz0g93v8s-perl-5.24.3/lib/perl5/5.24.3/darwin-2level /nix/store/5spv9lcjwyliipv0yqiv5g8vz0g93v8s-perl-5.24.3/lib/perl5/5.24.3 .) at /nix/store/nkcj1l3cbx3p0ahiy2cc7qbl5d8hqwky-git-2.17.0/libexec/git-core/.git-add--interactive-wrapped line 7.
+BEGIN failed--compilation aborted at /nix/store/nkcj1l3cbx3p0ahiy2cc7qbl5d8hqwky-git-2.17.0/libexec/git-core/.git-add--interactive-wrapped line 7.
+```
