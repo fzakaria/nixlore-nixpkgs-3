@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dit: init at 0.4
-Date: Tue, 10 Apr 2018 06:41:41 +0000
-Message-ID: <38670.c379991261@nixpkgs.nixlore.dev>
-In-Reply-To: <38670@nixpkgs.nixlore.dev>
-References: <38670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 2.12.6 -> 2.12.8
+Date: Tue, 10 Apr 2018 06:41:53 +0000
+Message-ID: <38663.rc180310946@nixpkgs.nixlore.dev>
+In-Reply-To: <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
+References: <38663@nixpkgs.nixlore.dev> <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38670#issuecomment-379991261
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38663#discussion_r180310946
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dit
+> diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "texstudio";
+> -  version = "2.12.6";
+> +  version = "2.12.8";
+>    name = "${pname}-${version}";
+>    altname="Texstudio";
+
+I don't think this line is needed.
