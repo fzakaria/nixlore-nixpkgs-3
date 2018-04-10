@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Container private networking not working when hardened profile is enabled
-Date: Tue, 10 Apr 2018 13:58:48 +0000
-Message-ID: <38676.c380108331@nixpkgs.nixlore.dev>
-In-Reply-To: <38676@nixpkgs.nixlore.dev>
-References: <38676@nixpkgs.nixlore.dev>
+Subject: Re: Is there a way to build Bootstrap on NixOS?
+Date: Tue, 10 Apr 2018 13:59:31 +0000
+Message-ID: <38683.c380108615@nixpkgs.nixlore.dev>
+In-Reply-To: <38683@nixpkgs.nixlore.dev>
+References: <38683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38676#issuecomment-380108331
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38683#issuecomment-380108615
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce this on my system with same nixos revision `18.03.131807.489a14add9a` and your container config from above. Container starts and networking looks fine. Does your system have any kind of special network setup?
+From what I currently understand about Nix/NixOS, either bundler should be patched, or all gems should be pre-packaged so they will somehow be passed the correct `-I` flags and their rpaths will be set to paths from Nix store. Am not sure either of these options is implemented. Probably there is a way to make this work still?
