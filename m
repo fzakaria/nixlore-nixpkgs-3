@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tribler: 7.0.1 -> 7.0.2
-Date: Tue, 10 Apr 2018 16:37:37 +0000
-Message-ID: <38690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tribler: 7.0.1 -> 7.0.2
+Date: Tue, 10 Apr 2018 16:37:38 +0000
+Message-ID: <38690.patch.ccb24c256636@nixpkgs.nixlore.dev>
+In-Reply-To: <38690@nixpkgs.nixlore.dev>
+References: <38690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38690/commits/ccb24c256636c35aa48d005eab6ad69e45e7d0db
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 7.0.2 with grep in /nix/store/sbywl6vzw62kbgipqbrc1phjx0knwis0-tribler-7.0.2
 - directory tree listing: https://gist.github.com/8b3f6a746f760d9d74a412d3a1c33228
-
-
-
-cc @xvapx for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38690
-base-commit: be81bed434d0bd103096a6fc81ab7501d941ac0d
+ pkgs/applications/networking/p2p/tribler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+index f6828fe6f317..22f9ea7fc500 100644
+--- a/pkgs/applications/networking/p2p/tribler/default.nix
++++ b/pkgs/applications/networking/p2p/tribler/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation rec {
+   pname = "tribler";
+   name = "${pname}-${version}";
+-  version = "7.0.1";
++  version = "7.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.xz";
+-    sha256 = "0cqg6319x2lid5la5vdlj6lwja8g712196j39jzv5yiaq8d0zym4";
++    sha256 = "1p0d0l0sa0nrnbyx2gg50nklkljwvl581i9w3z5qbkfzc7jsdy42";
+   };
+ 
+   buildInputs = [
