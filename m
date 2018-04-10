@@ -1,45 +1,31 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging up libpostal
-Date: Tue, 10 Apr 2018 01:54:01 +0000
-Message-ID: <38024.c379948417@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 02:15:20 +0000
+Message-ID: <38024.c379951751@nixpkgs.nixlore.dev>
 In-Reply-To: <38024@nixpkgs.nixlore.dev>
 References: <38024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-379948417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-379951751
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so I'm getting the idea of using a fixed-output derivation for the data files, in a similar vein to using `fetchurl`. However I'm looking at using `libpostal_data` as the build.sh. The problem is that this script appears non-deterministic. Look at: 
-
-https://github.com/openvenues/libpostal/blob/027fbc5afc3d825aeab04e4de79b0363b437deec/src/libpostal_data#L122-L123
-
-Furthermore the output of this script isn't just `tar.gz` files, but performs extraction into a particular directory structure. How do you specify the fixed output hash for this?
-
-They create a structure like this:
+Instead of using their download script. It seems I should be able to acquire the data files directly.
 
 ```
-├── address_expansions
-│   └── address_dictionary.dat
-├── address_parser
-│   ├── address_parser_crf.dat
-│   ├── address_parser_phrases.dat
-│   ├── address_parser_postal_codes.dat
-│   └── address_parser_vocab.trie
-├── data_version
-├── language_classifier
-│   └── language_classifier.dat
-├── last_updated
-├── last_updated_language_classifier
-├── last_updated_parser
-├── numex
-│   └── numex.dat
-└── transliteration
-    └── transliteration.dat
-
-5 directories, 12 files
+let
+  version = "v1.0.0";
+  classifierData = fetchTarball "https://github.com/openvenues/libpostal/releases/download/${version}/language_classifier.tar.gz";
+  libpostalData = fetchTarball "https://github.com/openvenues/libpostal/releases/download/${version}/libpostal_data.tar.gz";
+  parserData = fetchTarball "https://github.com/openvenues/libpostal/releases/download/${version}/parser.tar.gz";
+in
+  ...
 ```
 
-The `last_updated*` files are being created according to the current time.
+However these 3 paths are meant to be composed into a single path with directory structure similar to above. The `last_updated*` shouldn't be necessary. The above expression would fetch 3 into 3 store paths. What's the right way to do this?
+
+Also I hope `fetchTarball` supports redirects. Or... https://github.com/NixOS/nix/issues/520
+
+Or I just go with the fixed output derivation like fetchurl but write my own `build.sh` that does the above.
