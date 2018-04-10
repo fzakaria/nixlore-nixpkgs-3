@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-glib: 0.108 -> 0.110
-Date: Tue, 10 Apr 2018 16:42:50 +0000
-Message-ID: <38582.c380168859@nixpkgs.nixlore.dev>
-In-Reply-To: <38582@nixpkgs.nixlore.dev>
-References: <38582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.0.1 -> 7.0.2
+Date: Tue, 10 Apr 2018 16:48:41 +0000
+Message-ID: <38690.c380170647@nixpkgs.nixlore.dev>
+In-Reply-To: <38690@nixpkgs.nixlore.dev>
+References: <38690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38582#issuecomment-380168859
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38690#issuecomment-380170647
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan not sure, what I have done here. I must have been blind. I will revert this.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38690&attempt_id=4a6235fc-a819-4916-8922-21caf3d40076)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: tribler
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
