@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncplay: 1.5.2 -> 1.5.3
-Date: Tue, 10 Apr 2018 16:57:43 +0000
-Message-ID: <38693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncplay: 1.5.2 -> 1.5.3
+Date: Tue, 10 Apr 2018 16:57:44 +0000
+Message-ID: <38693.patch.d90f177cd8ec@nixpkgs.nixlore.dev>
+In-Reply-To: <38693@nixpkgs.nixlore.dev>
+References: <38693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38693/commits/d90f177cd8ecf56a309328ba45474a2646af456d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,28 @@ These checks were done:
 - ran ‘/nix/store/dfjzzxr9ih0cpmz3ls5xcmfaf2qrhmhh-syncplay-1.5.3/bin/syncplay-server --help’ got 0 exit code
 - found 1.5.3 with grep in /nix/store/dfjzzxr9ih0cpmz3ls5xcmfaf2qrhmhh-syncplay-1.5.3
 - directory tree listing: https://gist.github.com/52097c8cbb187c4fb391af784f94d056
-
-
-
-cc @enzime for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38693
-base-commit: f28bf68bc4f93193d296718a37f94189f91ab14d
+ pkgs/applications/networking/syncplay/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
+index e41671f23604..4eecf7f4a1f8 100644
+--- a/pkgs/applications/networking/syncplay/default.nix
++++ b/pkgs/applications/networking/syncplay/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python2Packages.buildPythonApplication rec {
+   name = "syncplay-${version}";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   format = "other";
+ 
+   src = fetchurl {
+-    url = https://github.com/Syncplay/syncplay/archive/v1.5.2.tar.gz;
+-    sha256 = "0a7lqq3y53ag5hzkkjpz61gfmglf3w1kpvyynhq2514fn9rnwsla";
++    url = https://github.com/Syncplay/syncplay/archive/v1.5.3.tar.gz;
++    sha256 = "1yk0aajskhk6czpjshf9a9pzp3rafh5cgdcyyz8pwpk4ca9zyzfv";
+   };
+ 
+   propagatedBuildInputs = with python2Packages; [ pyside twisted ];
