@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samtools: 1.7 -> 1.8
-Date: Tue, 10 Apr 2018 20:04:15 +0000
-Message-ID: <38701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samtools: 1.7 -> 1.8
+Date: Tue, 10 Apr 2018 20:04:16 +0000
+Message-ID: <38701.patch.c478b6217fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <38701@nixpkgs.nixlore.dev>
+References: <38701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38701/commits/c478b6217fd493ebf5d4eebf8c5c282dbe0732c6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,11 +33,25 @@ These checks were done:
 - ran ‘/nix/store/ip1zr4rg4pwq8f3fs8ar570l0zdicai7-samtools-1.8/bin/soap2sam.pl help’ got 0 exit code
 - found 1.8 with grep in /nix/store/ip1zr4rg4pwq8f3fs8ar570l0zdicai7-samtools-1.8
 - directory tree listing: https://gist.github.com/4673ea3645eb509035dcb386c4ad1da2
-
-
-
-cc @mimadrid for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38701
-base-commit: ac5ed2e0b94f8ddcb3a9aa29ecaf36b9bba8f7ed
+ pkgs/applications/science/biology/samtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
+index 365057414e99..87e708526ef7 100644
+--- a/pkgs/applications/science/biology/samtools/default.nix
++++ b/pkgs/applications/science/biology/samtools/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "samtools";
+-  version = "1.7";
++  version = "1.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/samtools/samtools/releases/download/${version}/${name}.tar.bz2";
+-    sha256 = "e7b09673176aa32937abd80f95f432809e722f141b5342186dfef6a53df64ca1";
++    sha256 = "05myg7bs90i68qbqab9cdg9rqj2xh39azibrx82ipzc5kcfvqhn9";
+   };
+ 
+   nativeBuildInputs = [ perl ];
