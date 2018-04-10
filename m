@@ -1,59 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_python.pkgs.pycairo:_1.15.4_=E2=86=92_1.16.3?=
-Date: Tue, 10 Apr 2018 12:43:18 +0000
-Message-ID: <38680.patch.8bf523e17cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <38680@nixpkgs.nixlore.dev>
-References: <38680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 0.65.5 -> 0.66.1
+Date: Tue, 10 Apr 2018 12:48:11 +0000
+Message-ID: <38681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38680/commits/8bf523e17cc69e00c872a449aa8a31c484b72286
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38681
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pycairo/default.nix        | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+There is a failing test, but I haven't been able to fix that. Anyway, it's only because log output is missing.
 
-diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-index 39c06bff3bf7..091ac809a9bb 100644
---- a/pkgs/development/python-modules/pycairo/default.nix
-+++ b/pkgs/development/python-modules/pycairo/default.nix
-@@ -2,8 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycairo";
--  version = "1.15.4";
--  name = "${pname}-${version}";
-+  version = "1.16.3";
- 
-   disabled = isPyPy;
- 
-@@ -11,13 +10,21 @@ buildPythonPackage rec {
-     owner = "pygobject";
-     repo = "pycairo";
-     rev = "v${version}";
--    sha256 = "02vzmfxx8nl6dbwzc911wcj7hqspgqz6v9xmq6579vwfla0vaglv";
-+    sha256 = "0clk6wrfls3fa1xrn844762qfaw6gs4ivwkrfysidbzmlbxhpngl";
-   };
- 
--  postPatch = ''
--    # we are unable to pass --prefix to bdist_wheel
--    # see https://github.com/NixOS/nixpkgs/pull/32034#discussion_r153285955
--    substituteInPlace setup.py --replace '"prefix": self.install_base' "'prefix': '$out'"
-+  # We need to create the pkgconfig file but it cannot be installed as a wheel since wheels
-+  # are supposed to be relocatable and do not support --prefix option
-+  buildPhase = ''
-+    ${python.interpreter} setup.py build
-+  '';
-+
-+  installPhase = ''
-+    ${python.interpreter} setup.py install --skip-build --prefix="$out" --optimize=1
-+  '';
-+
-+  checkPhase = ''
-+    ${python.interpreter} setup.py test
-   '';
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38681
+base-commit: 1bf566eb76d6d61b9c1206caf4f09e7e89bc292f
