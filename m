@@ -1,34 +1,34 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] purple-discord: init at 2018-04-10
-Date: Tue, 10 Apr 2018 14:22:15 +0000
-Message-ID: <38686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sna
+Date: Tue, 10 Apr 2018 14:22:16 +0000
+Message-ID: <38686.patch.93925cd94c83@nixpkgs.nixlore.dev>
+In-Reply-To: <38686@nixpkgs.nixlore.dev>
+References: <38686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38686/commits/93925cd94c835ff7d6d2f668bd737446b2503fa3
 X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds new pidgin plugin that brings Discord support. In addition, add myself to the maintainers list.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-@jtojnar mind reviewing this again? Sorry about the new pull request, did not know GitHub would close it, when I forced a push to squash my commits. Also thank you for telling me about `PKG_CONFIG_${package}_${variable}` it is awesome.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38686
-base-commit: 1b480c8538303f4e987278b259e0f0decd14bf18
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da3a77f4206e..839458dbfc9a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3411,6 +3411,11 @@
+     github = "grwlf";
+     name = "Sergey Mironov";
+   };
++  sna = {
++    email = "abouzahra.9@wright.edu";
++    github = "s-na";
++    name = "S. Nordin Abouzahra";
++  };
+   snyh = {
+     email = "snyh@snyh.org";
+     github = "snyh";
