@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kazcw" <kazcw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.perf: use prefix instead of DESTDIR
-Date: Tue, 10 Apr 2018 14:40:11 +0000
-Message-ID: <38682.c380125161@nixpkgs.nixlore.dev>
-In-Reply-To: <38682@nixpkgs.nixlore.dev>
-References: <38682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iaca: init at 3.0, 2.1
+Date: Tue, 10 Apr 2018 14:42:42 +0000
+Message-ID: <38659.rc180447148@nixpkgs.nixlore.dev>
+In-Reply-To: <38659.rc180310458@nixpkgs.nixlore.dev>
+References: <38659@nixpkgs.nixlore.dev> <38659.rc180310458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38682#issuecomment-380125161
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38659#discussion_r180447148
+X-GitHub-Login: kazcw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.03:
+> diff --git a/pkgs/development/tools/iaca/3.0.nix b/pkgs/development/tools/iaca/3.0.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    cp iaca $out/bin
+> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/iaca
+> +  '';
+> +  meta = {
+> +    description = "Intel Architecture Code Analyzer";
+> +    homepage = https://software.intel.com/en-us/articles/intel-architecture-code-analyzer/;
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
 
-[detached HEAD 1c52531bbe9] linuxPackages.perf: use prefix instead of DESTDIR
- Date: Tue Apr 10 14:37:35 2018 +0100
- 1 file changed, 15 insertions(+), 10 deletions(-)
+I can do that
