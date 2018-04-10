@@ -1,37 +1,60 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/61] nixos/manual: add more postgresql modules to 18.09 release notes
-Date: Tue, 10 Apr 2018 18:24:24 +0000
-Message-ID: <38698.patch.c2e3535cb530@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/61] nixos/postgresql: give the plugins option the selectorFunction type
+Date: Tue, 10 Apr 2018 18:24:25 +0000
+Message-ID: <38698.patch.c3919f5d716c@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/c2e3535cb530f43f448692466b269f8659b8382b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/c3919f5d716cb0e2bb6f0652cc0c14af12cf5b0d
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows to merge configurations that both define plugins as in:
+
+  mkMerge [
+    { services.postgresql.plugins = p: [ p.pg_journal ]; }
+    { services.postgresql.plugins = p: [ p.postgis ]; }
+  ]
+
+selectorFunction should be moved to lib/types.nix since options like
+"plugins" occur in at least 6 other places in NixOS.
+
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- nixos/doc/manual/release-notes/rl-1809.xml | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/postgresql.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 6006ba9760be..b8db03ca8ad1 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -27,8 +27,11 @@
-        compiled and checked continuously. This means you can now use extensions
-        like plv8 with any PostgreSQL version without compiling anything.
-        Extensions expressions are easier to write, and new extensions are
--       available: <literal>cstore_fdw</literal>, <literal>pg_cron</literal>,
--       <literal>postgres-hll</literal>, and <literal>postgres-topn</literal>.
-+       available: <literal>pg_cron</literal>, <literal>postgres-hll</literal>,
-+       <literal>postgres-topn</literal>, <literal>pg_journal</literal>,
-+       <literal>pg_jobmon</literal>, <literal>pg_partman</literal>,
-+       and <literal>citus</literal>. (Almost all existing extensions have seen
-+       version updates, as well.)
-      </para>
-      <para>
-        NixOS 18.09 is the last release that will offer PostgreSQL 9.3 as a
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index a0e4b71c1d90..a4d24096f1b0 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -31,6 +31,18 @@ let
+       ${cfg.extraConfig}
+     '';
+ 
++  # TODO: propose to move this to lib/types.nix
++  # since selector functions are used in at least 6 other options in NixOS.
++  selectorFunction = mkOptionType {
++    name = "selectorFunction";
++    description =
++      "function that takes an attribute set and returns a list " +
++      "containing a selection of the values of the input set";
++    check = select: isFunction select;
++    merge = _loc: defs:
++      as: concatMap (select: select as) (getValues defs);
++  };
++
+ in
+ 
+ {
+@@ -142,6 +154,7 @@ in
+ 
+       plugins = mkOption {
+         default = _: [];
++        type = selectorFunction;
+         example = literalExample "p: with p; [ postgis timescaledb ]";
+         description = ''
+           A function that selects plugins to include in the PostgreSQL server.
