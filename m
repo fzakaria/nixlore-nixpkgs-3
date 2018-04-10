@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offlineimap: 7.1.5 -> 7.2.0
-Date: Tue, 10 Apr 2018 21:52:01 +0000
-Message-ID: <38703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offlineimap: 7.1.5 -> 7.2.0
+Date: Tue, 10 Apr 2018 21:52:02 +0000
+Message-ID: <38703.patch.6e066027f53e@nixpkgs.nixlore.dev>
+In-Reply-To: <38703@nixpkgs.nixlore.dev>
+References: <38703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38703/commits/6e066027f53e08ad7cd18ea91f11f881367b469a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,29 @@ These checks were done:
 - ran ‘/nix/store/q1a1p40fy8bhrd28f0fdikqmv7c1vmbl-offlineimap-7.2.0/bin/offlineimap --version’ and found version 7.2.0
 - found 7.2.0 with grep in /nix/store/q1a1p40fy8bhrd28f0fdikqmv7c1vmbl-offlineimap-7.2.0
 - directory tree listing: https://gist.github.com/7a051af944742639c585d06d827dabea
-
-
-
-cc @garbas for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38703
-base-commit: f666e2f4128de20b8d476864e927338668062f1f
+ pkgs/tools/networking/offlineimap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/offlineimap/default.nix b/pkgs/tools/networking/offlineimap/default.nix
+index 86a029bcb3de..c1d00dba2b46 100644
+--- a/pkgs/tools/networking/offlineimap/default.nix
++++ b/pkgs/tools/networking/offlineimap/default.nix
+@@ -2,7 +2,7 @@
+   asciidoc, libxml2, libxslt, docbook_xml_xslt }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "7.1.5";
++  version = "7.2.0";
+   name = "offlineimap-${version}";
+   namePrefix = "";
+ 
+@@ -10,7 +10,7 @@ pythonPackages.buildPythonApplication rec {
+     owner = "OfflineIMAP";
+     repo = "offlineimap";
+     rev = "v${version}";
+-    sha256 = "0qm5vhzm8hkab2zs2l8ffg754wkws2nyd4pwb332v3zckf11flzd";
++    sha256 = "0xyvqgy36n0bb41c4ffldyrcnaja5gpwx2ngbnk3qs22ldb2n1sb";
+   };
+ 
+   postPatch = ''
