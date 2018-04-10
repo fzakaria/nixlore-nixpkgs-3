@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay: 1.5.2 -> 1.5.3
-Date: Tue, 10 Apr 2018 17:21:42 +0000
-Message-ID: <38693.c380180797@nixpkgs.nixlore.dev>
-In-Reply-To: <38693@nixpkgs.nixlore.dev>
-References: <38693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: drop obsolete patch (now included in upstream sources)
+Date: Tue, 10 Apr 2018 17:26:19 +0000
+Message-ID: <38696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38693#issuecomment-380180797
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38696
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38693&attempt_id=83412468-c5a1-441b-a0c7-7d798a213fdb)
+###### Motivation for this change
 
-Attempted: syncplay
+rust doesn't build on staging after master merge that brought in a rust update - https://hydra.nixos.org/build/72651247/nixlog/1 The change that added the patch was applied on staging and never reached master so the issue is not present there.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/lib  /nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/bin
-patching script interpreter paths in /nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3
-/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/bin/syncplay-server: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python2"
-/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/bin/syncplay: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python2"
-/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/lib/syncplay/syncplayServer.py: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python2"
-/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/lib/syncplay/syncplayClient.py: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/14z9xiiwdnks1pivrv2hml9cflwq2iw3-python-2.7.14/bin/python2"
-checking for references to /build in /nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3...
-wrapping `/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/bin/syncplay'...
-wrapping `/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3/bin/syncplay-server'...
-/nix/store/506bchc23f6swninhjc3vnjckmfnxhf1-syncplay-1.5.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38696
+base-commit: 7427b58266b6a0b216c3782f9c11ad19261cd743
