@@ -1,33 +1,21 @@
-From: "xurei" <xurei@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Compass is missing ruby dependency
-Date: Tue, 10 Apr 2018 14:43:35 +0000
-Message-ID: <38688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmrig-proxy: init at 2.5.2
+Date: Tue, 10 Apr 2018 14:44:25 +0000
+Message-ID: <38669.c380126973@nixpkgs.nixlore.dev>
+In-Reply-To: <38669@nixpkgs.nixlore.dev>
+References: <38669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38688
-X-GitHub-Login: xurei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38669#issuecomment-380126973
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Not sure it's on purpose or not, but compass misses a runtime dependency on ruby.
-
-### Steps to reproduce
-
-Install compass without ruby in NixOS.
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3204.d16ffa15090 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.3204.d16ffa15090"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```console
+$ xmrig-proxy
+unable to open /nix/store/w8rv7q5kcgv3cxrrbdm1xw27rs1zlycb-xmrig-proxy-2.5.2/bin/config.json: no such file or directory
+No pool URL supplied. Exiting.
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38688
+Should be maybe changed to just `config.json` since the nix store is readonly.
