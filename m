@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scantailor-advanced: 1.0.12 -> 1.0.14
-Date: Tue, 10 Apr 2018 18:18:49 +0000
-Message-ID: <38697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scantailor-advanced: 1.0.12 -> 1.0.14
+Date: Tue, 10 Apr 2018 18:18:50 +0000
+Message-ID: <38697.patch.ec0495c03238@nixpkgs.nixlore.dev>
+In-Reply-To: <38697@nixpkgs.nixlore.dev>
+References: <38697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38697/commits/ec0495c0323833e4e8a238ea7e0e1a7713b288d8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.0.14 with grep in /nix/store/idixvv43hjsy4v0xp2mfcryw55wg88c3-scantailor-advanced-1.0.14
 - directory tree listing: https://gist.github.com/1f4938c03503cfde35a6b4d10d6538d1
-
-
-
-cc @jfrankenau for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38697
-base-commit: d0945011ae27ff6d250a23418337439009343306
+ pkgs/applications/graphics/scantailor/advanced.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/scantailor/advanced.nix b/pkgs/applications/graphics/scantailor/advanced.nix
+index 8f26d5a9884a..bea4fe9b2c6c 100644
+--- a/pkgs/applications/graphics/scantailor/advanced.nix
++++ b/pkgs/applications/graphics/scantailor/advanced.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "scantailor-advanced-${version}";
+-  version = "1.0.12";
++  version = "1.0.14";
+ 
+   src = fetchFromGitHub {
+     owner = "4lex4";
+     repo = "scantailor-advanced";
+     rev = "v${version}";
+-    sha256 = "0i80jzky7l8wdv0wqdx48x1q0wmj72hhm0050pd43q80pj5r78a0";
++    sha256 = "1h7lng0hxkjcvwbdf1yx59a382kiwn9bpll42acqs71nsvw65p28";
+   };
+ 
+   nativeBuildInputs = [ cmake qttools ];
