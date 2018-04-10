@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openzwave & pythonPackages.python_openzwave: init at 20180404 and 0.4.4
-Date: Tue, 10 Apr 2018 06:39:56 +0000
-Message-ID: <38577.c379990925@nixpkgs.nixlore.dev>
-In-Reply-To: <38577@nixpkgs.nixlore.dev>
-References: <38577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 2.12.6 -> 2.12.8
+Date: Tue, 10 Apr 2018 06:41:28 +0000
+Message-ID: <38663.rc180310878@nixpkgs.nixlore.dev>
+In-Reply-To: <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
+References: <38663@nixpkgs.nixlore.dev> <38663.patch.6353f6cebc5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38577#issuecomment-379990925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38663#discussion_r180310878
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @etu!
+> diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "texstudio";
+> -  version = "2.12.6";
+> +  version = "2.12.8";
+>    name = "${pname}-${version}";
+>    altname="Texstudio";
+>  
+>    src = fetchurl {
+
+Please use `fetchFromGitHub`.
