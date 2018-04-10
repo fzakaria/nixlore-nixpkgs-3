@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/61] postgresqlPackages.pg_repack: (re)indent to 2 spaces
-Date: Tue, 10 Apr 2018 18:24:00 +0000
-Message-ID: <38698.patch.7c8281c3c7d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/61] nixos/manual: add 18.09 release notes for PostgreSQL
+Date: Tue, 10 Apr 2018 18:24:01 +0000
+Message-ID: <38698.patch.fafa88f0dae3@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/7c8281c3c7d60aa6e2e7b4ef903e3cabf46b535a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/fafa88f0dae305e87fe8853aded5990a1d5d11fe
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/servers/sql/postgresql/ext/pg_repack.nix | 54 +++++++++----------
- 1 file changed, 27 insertions(+), 27 deletions(-)
+ nixos/doc/manual/release-notes/rl-1809.xml | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_repack.nix b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-index 1b7cd08b082b..69fed13a6db6 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-@@ -1,35 +1,35 @@
- { stdenv, fetchFromGitHub, postgresql, openssl, zlib, readline }:
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index 9ec465d8955e..6006ba9760be 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -18,6 +18,30 @@
+   </para>
  
- stdenv.mkDerivation rec {
--    name = "pg_repack-${version}";
--    version = "1.4.3";
-+  name = "pg_repack-${version}";
-+  version = "1.4.3";
- 
--    buildInputs = [ postgresql openssl zlib readline ];
-+  buildInputs = [ postgresql openssl zlib readline ];
- 
--    src = fetchFromGitHub {
--      owner  = "reorg";
--      repo   = "pg_repack";
--      rev    = "refs/tags/ver_${version}";
--      sha256 = "1mmd22nfaxjwnbl3i95f3ivmjvfqwdflgaczlg3129dbpwg265xr";
--    };
-+  src = fetchFromGitHub {
-+    owner  = "reorg";
-+    repo   = "pg_repack";
-+    rev    = "refs/tags/ver_${version}";
-+    sha256 = "1mmd22nfaxjwnbl3i95f3ivmjvfqwdflgaczlg3129dbpwg265xr";
-+  };
- 
--    installPhase = ''
--      install -D bin/pg_repack -t $out/bin/
--      install -D lib/pg_repack.so -t $out/lib/
--      install -D lib/{pg_repack--${version}.sql,pg_repack.control} -t $out/share/extension
--    '';
-+  installPhase = ''
-+    install -D bin/pg_repack -t $out/bin/
-+    install -D lib/pg_repack.so -t $out/lib/
-+    install -D lib/{pg_repack--${version}.sql,pg_repack.control} -t $out/share/extension
-+  '';
- 
--    meta = with stdenv.lib; {
--      description = "Reorganize tables in PostgreSQL databases with minimal locks";
--      longDescription = ''
--        pg_repack is a PostgreSQL extension which lets you remove bloat from tables and indexes, and optionally restore
--        the physical order of clustered indexes. Unlike CLUSTER and VACUUM FULL it works online, without holding an
--        exclusive lock on the processed tables during processing. pg_repack is efficient to boot,
--        with performance comparable to using CLUSTER directly.
--      '';
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ danbst ];
--      inherit (postgresql.meta) platforms;
--      inherit (src.meta) homepage;
--    };
-+  meta = with stdenv.lib; {
-+    description = "Reorganize tables in PostgreSQL databases with minimal locks";
-+    longDescription = ''
-+      pg_repack is a PostgreSQL extension which lets you remove bloat from tables and indexes, and optionally restore
-+      the physical order of clustered indexes. Unlike CLUSTER and VACUUM FULL it works online, without holding an
-+      exclusive lock on the processed tables during processing. pg_repack is efficient to boot,
-+      with performance comparable to using CLUSTER directly.
-+    '';
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ danbst ];
-+    inherit (postgresql.meta) platforms;
-+    inherit (src.meta) homepage;
-+  };
- }
+   <itemizedlist>
++   <listitem>
++     <para>
++       The PostgreSQL server infrastructure has been greatly improved and is
++       much easier to use. Extensions are always built against the correct
++       version of the server without overrides. Server versions are exposed as
++       "sets" of packages along with their compatible extensions, which are all
++       compiled and checked continuously. This means you can now use extensions
++       like plv8 with any PostgreSQL version without compiling anything.
++       Extensions expressions are easier to write, and new extensions are
++       available: <literal>cstore_fdw</literal>, <literal>pg_cron</literal>,
++       <literal>postgres-hll</literal>, and <literal>postgres-topn</literal>.
++     </para>
++     <para>
++       NixOS 18.09 is the last release that will offer PostgreSQL 9.3 as a
++       server option. 9.3 will reach its 5-year End of Life in September 2018;
++       the NixOS 18.09 branch will see no updates at all to PostgreSQL 9.3. It
++       will only be available to keep existing servers running, so they may be
++       migrated to new versions.
++     </para>
++     <para>
++       PostgreSQL 10 is now the default option for new NixOS 18.09
++       installations.
++     </para>
++   </listitem>
+    <listitem>
+      <para>
+        Support for wrapping binaries using <literal>firejail</literal> has been
