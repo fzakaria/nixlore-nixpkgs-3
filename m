@@ -1,71 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic-rest-server: init at 0.9.7
-Date: Tue, 10 Apr 2018 09:18:30 +0000
-Message-ID: <38677.patch.e7bb8268ff77@nixpkgs.nixlore.dev>
-In-Reply-To: <38677@nixpkgs.nixlore.dev>
-References: <38677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.5 -> 0.11.6
+Date: Tue, 10 Apr 2018 09:19:12 +0000
+Message-ID: <38675.c380032347@nixpkgs.nixlore.dev>
+In-Reply-To: <38675@nixpkgs.nixlore.dev>
+References: <38675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38677/commits/e7bb8268ff77d52e0b6795d020b8321e8b71add0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38675#issuecomment-380032347
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/restic/rest-server.nix | 32 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/backup/restic/rest-server.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38675&attempt_id=986408b5-5cc0-4175-89cc-c120ccbb7206)
 
-diff --git a/pkgs/tools/backup/restic/rest-server.nix b/pkgs/tools/backup/restic/rest-server.nix
-new file mode 100644
-index 000000000000..d9f889897aa2
---- /dev/null
-+++ b/pkgs/tools/backup/restic/rest-server.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "restic-rest-server-${version}";
-+  version = "0.9.7";
-+
-+  goPackagePath = "github.com/restic/rest-server";
-+
-+  src = fetchFromGitHub {
-+    owner = "restic";
-+    repo = "rest-server";
-+    rev = "v${version}";
-+    sha256 = "1g47ly1pxwn0znbj3v5j6kqhn66d4wf0d5gjqzig75pzknapv8qj";
-+  };
-+
-+  buildPhase = ''
-+    cd go/src/${goPackagePath}
-+    go run build.go
-+  '';
-+
-+  installPhase = ''
-+    install -Dt $bin/bin rest-server
-+  '';
-+
-+  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    description = "A high performance HTTP server that implements restic's REST backend API";
-+    platforms = platforms.unix;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 53e0eea7c5bc..d76325e2d861 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12769,6 +12769,8 @@ with pkgs;
- 
-   restic = callPackage ../tools/backup/restic { };
- 
-+  restic-rest-server = callPackage ../tools/backup/restic/rest-server.nix { };
-+
-   restya-board = callPackage ../servers/web-apps/restya-board { };
- 
-   rethinkdb = callPackage ../servers/nosql/rethinkdb {
+Attempted: terraform_0_11
+
+Partial log (click to expand)
+```
+github.com/hashicorp/terraform/vendor/github.com/zclconf/go-cty/cty/set
+github.com/hashicorp/terraform/vendor/github.com/hashicorp/go-multierror
+github.com/hashicorp/terraform/vendor/golang.org/x/text/unicode/norm
+github.com/hashicorp/terraform/vendor/github.com/zclconf/go-cty/cty
+github.com/hashicorp/terraform/vendor/github.com/zclconf/go-cty/cty/function
+github.com/hashicorp/terraform/vendor/github.com/zclconf/go-cty/cty/convert
+github.com/hashicorp/terraform/vendor/github.com/hashicorp/hcl2/hcl
+github.com/hashicorp/terraform/tfdiags
+builder for '/nix/store/10pf461sqhvar55gjbl59mlx19m0msyq-terraform-0.11.6.drv' failed with exit code 50
+[31;1merror:[0m build of '/nix/store/10pf461sqhvar55gjbl59mlx19m0msyq-terraform-0.11.6.drv' failed
+```
