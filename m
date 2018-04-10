@@ -1,21 +1,39 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Tue, 10 Apr 2018 01:26:28 +0000
-Message-ID: <38624.r110654500@nixpkgs.nixlore.dev>
-In-Reply-To: <38624@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/cockroachdb: create service
+Date: Tue, 10 Apr 2018 01:48:03 +0000
+Message-ID: <38665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#pullrequestreview-110654500
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38665
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've mentioned this in some other threads (I swear I created an issue for tracking it but I can't find it now), but I do think code signing needs to be a very carefully guarded option. I think of it like a fancier version of setuid and the pain we've had to deal with in the past around it. But unlike setuid, the mere presence of a valid signing key on a machine is basically circumventing Apple's entire "signed code" checking mechanism, because if an attacker gains control over that key (and local codesigning checks are trying to protect even against local attackers), they can sign arbitrary code.
+###### Motivation for this change
 
-Furthermore, even if we try to be exceptionally careful about it, the `security` interface to the keychain is pretty footgun-flavored. By that, I mean that Apple's keychain services authenticate/authorize access by the hash (as far as I've been able to tell) of the program making the request. So if you make a request from the CLI to get at a private key with `security`, the UI prompt will ask if the user wants to grant `security` that access. If the user says to always authorize it, subsequent requests for that key using `security` will succeed.
+Ease of configuring CockroachDB on NixOS
 
-This means that the keychain API is really only safe to use from compiled code. Python has an interface to it, but it suffers from a similar issue, and you'll be granting access to `python` rather than the specific script.
+###### Things done
 
-Now, given that `codesign` is its own program I don't know how Apple deals with authorization to access it, but I do think we need to be quite careful and deliberate about how we use it.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Naming isn't quite consistent - the binary is called `cockroach` but the package is called `cockroachdb`. For consistency, I've used `cockroachdb` in all cases here.
+
+I added one very basic test that checks if an insecure single-node cluster can boot and run `SHOW ALL CLUSTER SETTINGS`.
+
+I wasn't quite sure who to put as the maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38665
+base-commit: 1034aa8e9cb88dc21e5ab646f2e72a45a9294038
