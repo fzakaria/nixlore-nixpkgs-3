@@ -1,75 +1,123 @@
 From: "baroncharlus" <baroncharlus@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] networking/stubby.nix: Restrict options with types.enum
-Date: Tue, 10 Apr 2018 01:59:30 +0000
-Message-ID: <38667.patch.e7df6f0451f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] networking/stubby.nix: cleaning up documentation
+Date: Tue, 10 Apr 2018 01:59:31 +0000
+Message-ID: <38667.patch.0780475a05f0@nixpkgs.nixlore.dev>
 In-Reply-To: <38667@nixpkgs.nixlore.dev>
 References: <38667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667/commits/e7df6f0451f7f6afe77aae852675375e471d2f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667/commits/0780475a05f0cf415204fae9561cfc6fdfabf3e2
 X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change restricts fallbackProtocol and authenticationMode to accept
-only valid options instead of any list or str types (respectively). This
-change also fixes typo in the CapabilityBoundingSet systemd setting.
+Cleaning up docs, adding literal tags to settings, and removing
+whitespace.
 ---
- nixos/modules/services/networking/stubby.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/stubby.nix | 42 +++++++++++++-------
+ 1 file changed, 28 insertions(+), 14 deletions(-)
 
 diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
-index bdaabd82485f..352d0845ac93 100644
+index 352d0845ac93..7594a1c19467 100644
 --- a/nixos/modules/services/networking/stubby.nix
 +++ b/nixos/modules/services/networking/stubby.nix
-@@ -8,6 +8,7 @@ let
-   stateDir = "/var/lib/stubby";
+@@ -5,7 +5,6 @@ with lib;
+ let
+   cfg = config.services.stubby;
+ 
+-  stateDir = "/var/lib/stubby";
    fallbacks = concatMapStringsSep "\n  " (x: "- ${x}") cfg.fallbackProtocols;
    listeners = concatMapStringsSep "\n  " (x: "- ${x}") cfg.listenAddresses;
-+
-   # By default, the recursive resolvers maintained by the getdns
-   # project itself are enabled. More information about both getdns's servers, # as well as third party options for upstream resolvers, can be found here:
-   # https://dnsprivacy.org/wiki/display/DP/DNS+Privacy+Test+Servers
-@@ -92,7 +93,7 @@ in
+ 
+@@ -93,21 +92,29 @@ in
  
        fallbackProtocols = mkOption {
          default = [ "GETDNS_TRANSPORT_TLS" ];
--        type = types.listOf types.str;
-+        type = with types; listOf (enum [ "GETDNS_TRANSPORT_TLS" "GETDNS_TRANSPORT_TCP" "GETDNS_TRANSPORT_UDP" ]);
+-        type = with types; listOf (enum [ "GETDNS_TRANSPORT_TLS" "GETDNS_TRANSPORT_TCP" "GETDNS_TRANSPORT_UDP" ]);
++        type = with types; listOf (enum [
++          "GETDNS_TRANSPORT_TLS"
++          "GETDNS_TRANSPORT_TCP"
++          "GETDNS_TRANSPORT_UDP"
++        ]);
          description = ''
            Ordered list composed of one or more transport protocols.
-           Strict mode should only use GETDNS_TRANSPORT_TLS.
-@@ -102,7 +103,7 @@ in
+-          Strict mode should only use GETDNS_TRANSPORT_TLS.
+-          Other options are GETDNS_TRANSPORT_UDP and GETDNS_TRANSPORT_TCP.
++          Strict mode should only use <literal>GETDNS_TRANSPORT_TLS</literal>.
++          Other options are <literal>GETDNS_TRANSPORT_UDP</literal> and
++          <literal>GETDNS_TRANSPORT_TCP</literal>.
+         '';
+       };
  
        authenticationMode = mkOption {
          default = "GETDNS_AUTHENTICATION_REQUIRED";
--        type = types.str;
-+        type = types.enum [ "GETDNS_AUTHENTICATION_REQUIRED" "GETDNS_AUTHENTICATION_NONE" ];
+-        type = types.enum [ "GETDNS_AUTHENTICATION_REQUIRED" "GETDNS_AUTHENTICATION_NONE" ];
++        type = types.enum [
++          "GETDNS_AUTHENTICATION_REQUIRED"
++          "GETDNS_AUTHENTICATION_NONE"
++        ];
          description = ''
            Selects the Strict or Opportunistic usage profile.
-           For strict, set to GETDNS_AUTHENTICATION_REQUIRED.
-@@ -129,12 +130,12 @@ in
+-          For strict, set to GETDNS_AUTHENTICATION_REQUIRED.
+-          for opportunistic, use GETDNS_AUTHENTICATION_NONE.
++          For strict, set to <literal>GETDNS_AUTHENTICATION_REQUIRED</literal>.
++          for opportunistic, use <literal>GETDNS_AUTHENTICATION_NONE</literal>.
+         '';
+       };
+ 
+@@ -123,14 +130,17 @@ in
+         default = true;
+         type = types.bool;
+         description = ''
+-          EDNS0 option for ECS client privacy. Default is true.
++          EDNS0 option for ECS client privacy. Default is
++          <literal>true</literal>. If set, this option prevents the client
++          subnet from being sent to authoritative nameservers.
+         '';
+       };
+ 
        idleTimeout = mkOption {
          default = 10000;
          type = types.int;
--        description = "EDNS0 option for keepalive idle timeout expressed in milliseconds.";
-+        description = "EDNS0 option for keepalive idle timeout in milliseconds.";
+-        description = "EDNS0 option for keepalive idle timeout in milliseconds.";
++        description = "EDNS0 option for keepalive idle timeout expressed in
++        milliseconds.";
        };
  
        listenAddresses = mkOption {
-         default = [ "127.0.0.1" "0::1" ];
--        type = types.listOf types.str;
-+        type = with types; listOf str;
+@@ -147,8 +157,9 @@ in
+         default = true;
+         type = types.bool;
          description = ''
-           Sets the listen address for the stubby daemon.
-           Uses port 53 by default.
-@@ -189,7 +190,7 @@ in
- 
-       serviceConfig = {
-         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
--        CapabilitiesBoundingSet = "CAP_NET_BIND_SERVICE";
-+        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
-         ExecStart = "${pkgs.stubby}/bin/stubby -C ${confFile} ${optionalString cfg.debugLogging "-l"}";
-         DynamicUser = true;
+-          Instructs stubby to distribute queries across all available name servers.
+-          Default is true. Set to false in order to use the first available.
++          Instructs stubby to distribute queries across all available name
++          servers. Default is <literal>true</literal>. Set to
++          <literal>false</literal> in order to use the first available.
+         '';
        };
+ 
+@@ -156,16 +167,19 @@ in
+         default = defaultUpstream;
+         type = types.lines;
+         description = ''
+-          Add additional upstreams see <citerefentry><refentrytitle>stubby
++          Add additional upstreams. See <citerefentry><refentrytitle>stubby
+           </refentrytitle><manvolnum>1</manvolnum></citerefentry> for an
+-          example of the entry formatting.
++          example of the entry formatting. In Strict mode, at least one of the
++          following settings must be supplied for each nameserver:
++          <literal>tls_auth_name</literal> or
++          <literal>tls_pubkey_pinset</literal>.
+         '';
+       };
+ 
+       debugLogging = mkOption {
+         default = false;
+         type = types.bool;
+-        description = "enable debug level logging.";
++        description = "Enable or disable debug level logging.";
+       };
+ 
+       extraConfig = mkOption {
