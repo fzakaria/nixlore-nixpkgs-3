@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland: 1.14.0 -> 1.15.0
-Date: Tue, 10 Apr 2018 16:41:42 +0000
-Message-ID: <38691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland: 1.14.0 -> 1.15.0
+Date: Tue, 10 Apr 2018 16:41:43 +0000
+Message-ID: <38691.patch.f43da349ba07@nixpkgs.nixlore.dev>
+In-Reply-To: <38691@nixpkgs.nixlore.dev>
+References: <38691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38691/commits/f43da349ba0722784ad7088ddddd4812a7fa9990
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/ij8fn0all1sl84wy94wpvc0ih0c1bidq-wayland-1.15.0/bin/wayland-scanner --version’ and found version 1.15.0
 - found 1.15.0 with grep in /nix/store/ij8fn0all1sl84wy94wpvc0ih0c1bidq-wayland-1.15.0
 - directory tree listing: https://gist.github.com/4f5bd9b49f975338e758858eb2b89e4d
-
-
-
-cc @codyopel @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38691
-base-commit: 6023849ba14bc4682d84a53f8f790f6cdc402d91
+ pkgs/development/libraries/wayland/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index a5b7a6a99ce4..bbc33f33e701 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -8,11 +8,11 @@ assert expat != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "wayland-${version}";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchurl {
+     url = "https://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1f3sla6h0bw15fz8pjc67jhwj7pwmfdc7qlj42j5k9v116ycm07d";
++    sha256 = "1c5fnys8hi71cnzjv5k7j0r8gx80p0yyqlrpmn06mmarhnxvwgzb";
+   };
+ 
+   configureFlags = [ "--with-scanner" "--disable-documentation" ];
