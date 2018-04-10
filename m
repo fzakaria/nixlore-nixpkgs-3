@@ -1,17 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Openclonk 8.1
-Date: Tue, 10 Apr 2018 07:44:49 +0000
-Message-ID: <37908.c380006311@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 07:59:02 +0000
+Message-ID: <37908.c380010050@nixpkgs.nixlore.dev>
 In-Reply-To: <37908@nixpkgs.nixlore.dev>
 References: <37908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37908#issuecomment-380006311
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37908#issuecomment-380010050
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->OC requires OpenGL 3.2, but there is only OpenGL ES available there.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37908&attempt_id=64373d16-e0e0-4044-81ae-955d812b8d0d)
 
-Not necessarily. There's no technical reason a PCIe graphics card couldn't be used with an ARM board, or for the graphics drivers for whatever built-in graphics acceleration there is not to support OpenGL. I'll rerun the builds so I can see the logs for arm and maybe fix the build if it's easy.
+The following builds were skipped because they don't evaluate on x86_64-darwin: openclonk
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
