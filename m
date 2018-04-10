@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.5 -> 0.11.6
-Date: Tue, 10 Apr 2018 10:21:31 +0000
-Message-ID: <38675.c380050058@nixpkgs.nixlore.dev>
-In-Reply-To: <38675@nixpkgs.nixlore.dev>
-References: <38675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: Install shell completion scripts
+Date: Tue, 10 Apr 2018 10:25:46 +0000
+Message-ID: <38678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38675#issuecomment-380050058
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38678
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error on aarch64 seems to be independent.
+###### Motivation for this change
+Install shell completion scripts for ZSH, Bash, Fish.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38678
+base-commit: 5e71dfc61d0d667c850fbdca3246e5538d25e0f0
