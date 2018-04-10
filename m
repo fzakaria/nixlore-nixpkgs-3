@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] hardening: fix #18995
-Date: Tue, 10 Apr 2018 19:10:50 +0000
-Message-ID: <28029.rc180536904@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 19:11:18 +0000
+Message-ID: <28029.rc180537021@nixpkgs.nixlore.dev>
 In-Reply-To: <28029.rc180535030@nixpkgs.nixlore.dev>
 References: <28029@nixpkgs.nixlore.dev> <28029.rc180535030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r180536904
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r180537021
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  if (( "${NIX_DEBUG:-0}" >= 1 )); then
 > +    hardeningDisableMap[$flag]=1
 
-Yes, the latter. Sorry that was unclear.
+I suppose we don't really need to report unsupported flags as if they were disabled. Should I remove this conditional (and its body)?
