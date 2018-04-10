@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcouchbase: 2.8.5 -> 2.8.6
-Date: Tue, 10 Apr 2018 23:33:14 +0000
-Message-ID: <38709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcouchbase: 2.8.5 -> 2.8.6
+Date: Tue, 10 Apr 2018 23:33:15 +0000
+Message-ID: <38709.patch.c26f4405247b@nixpkgs.nixlore.dev>
+In-Reply-To: <38709@nixpkgs.nixlore.dev>
+References: <38709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38709/commits/c26f4405247badc6ca33ba7bca43677f78b9d26f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -64,7 +66,27 @@ These checks were done:
 - ran ‘/nix/store/bdbh79dlqlynjsj0xvdpk0ardxjh3856-libcouchbase-2.8.6/bin/cbc-proxy --help’ got 0 exit code
 - found 2.8.6 with grep in /nix/store/bdbh79dlqlynjsj0xvdpk0ardxjh3856-libcouchbase-2.8.6
 - directory tree listing: https://gist.github.com/7a5ce11b6bb1930fe5c10a4f96a9ca79
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38709
-base-commit: cb7f7742652acdf3086b3d132163b5ea2c2328eb
+ pkgs/development/libraries/libcouchbase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
+index 7c7cd1c3aae2..c3050bf8c676 100644
+--- a/pkgs/development/libraries/libcouchbase/default.nix
++++ b/pkgs/development/libraries/libcouchbase/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libcouchbase-${version}";
+-  version = "2.8.5";
++  version = "2.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "couchbase";
+     repo = "libcouchbase";
+     rev = version;
+-    sha256 = "1iwzf0y5f25g5hgdkmv6qf3k5mzlazrpx5sj3m2pvrl9jg9wn4s1";
++    sha256 = "1in0fdl5mgzhwmd8kvniqkizi7isf2g2gvbknfbbdmxkki7a8p95";
+   };
+ 
+   cmakeFlags = "-DLCB_NO_MOCK=ON";
