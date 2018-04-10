@@ -1,60 +1,54 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grepcidr: Init at 2.0
-Date: Tue, 10 Apr 2018 14:08:24 +0000
-Message-ID: <38685.patch.7b3e9cdeda77@nixpkgs.nixlore.dev>
-In-Reply-To: <38685@nixpkgs.nixlore.dev>
-References: <38685@nixpkgs.nixlore.dev>
+Subject: Re: Container private networking not working when hardened profile is enabled
+Date: Tue, 10 Apr 2018 14:08:54 +0000
+Message-ID: <38676.c380112339@nixpkgs.nixlore.dev>
+In-Reply-To: <38676@nixpkgs.nixlore.dev>
+References: <38676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38685/commits/7b3e9cdeda7737280828593d1364e9731dba94e0
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38676#issuecomment-380112339
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/search/grepcidr/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/search/grepcidr/default.nix
+```
+[ac@black:~]$ ifconfig
+enp5s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.3  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::127b:44ff:fe92:79a4  prefixlen 64  scopeid 0x20<link>
+        inet6 2407:7000:8148:c471:127b:44ff:fe92:79a4  prefixlen 64  scopeid 0x0<global>
+        inet6 fda4:7174:22fd:2c00:127b:44ff:fe92:79a4  prefixlen 64  scopeid 0x0<global>
+        ether 10:7b:44:92:79:a4  txqueuelen 1000  (Ethernet)
+        RX packets 14186941  bytes 3572625118 (3.3 GiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 12543143  bytes 3092111475 (2.8 GiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+        device memory 0xefc00000-efc1ffff  
 
-diff --git a/pkgs/applications/search/grepcidr/default.nix b/pkgs/applications/search/grepcidr/default.nix
-new file mode 100644
-index 000000000000..69fc0e76932c
---- /dev/null
-+++ b/pkgs/applications/search/grepcidr/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "grepcidr-${version}";
-+  version = "2.0";
-+
-+  src = fetchurl {
-+    url = "http://www.pc-tools.net/files/unix/${name}.tar.gz";
-+    sha256 = "1yzpa1nigmmp4hir6377hrkpp0z6jnxgccaw2jbqgydbglvnm231";
-+  };
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Filter IPv4 and IPv6 addresses matching CIDR patterns";
-+    homepage = http://www.pc-tools.net/unix/grepcidr/;
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.fadenb ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d76325e2d861..8aa04c26ae07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15708,6 +15708,8 @@ with pkgs;
- 
-   grass = callPackage ../applications/gis/grass { };
- 
-+  grepcidr = callPackage ../applications/search/grepcidr { };
-+
-   grepm = callPackage ../applications/search/grepm { };
- 
-   grip = callPackage ../applications/misc/grip {
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 60484  bytes 5544865 (5.2 MiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 60484  bytes 5544865 (5.2 MiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+vboxnet0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 192.168.56.1  netmask 255.255.255.0  broadcast 0.0.0.0
+        ether 0a:00:27:00:00:00  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+virbr0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 192.168.122.1  netmask 255.255.255.0  broadcast 192.168.122.255
+        ether 52:54:00:6d:66:06  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+```
