@@ -1,64 +1,42 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] unix-tools: provide getconf and getent
-Date: Tue, 10 Apr 2018 23:57:13 +0000
-Message-ID: <38712.patch.f94c9c545918@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rabbitmq-server: use provided getconf
+Date: Tue, 10 Apr 2018 23:57:14 +0000
+Message-ID: <38712.patch.037e5d863b67@nixpkgs.nixlore.dev>
 In-Reply-To: <38712@nixpkgs.nixlore.dev>
 References: <38712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712/commits/f94c9c545918f39cb8a84a40049077c542dc1730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712/commits/037e5d863b6797270607cd7e148bff71e6eb384e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 11 ++---------
- pkgs/top-level/unix-tools.nix   |  7 +++++++
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/amqp/rabbitmq-server/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72a2fb90f4b8..7f7c74611e1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13703,14 +13703,6 @@ with pkgs;
-   musl-fts = callPackage ../os-specific/linux/musl/fts.nix { };
-   musl-getconf = callPackage ../os-specific/linux/musl/getconf.nix { };
-   musl-getent = callPackage ../os-specific/linux/musl/getent.nix { };
--  getent =
--    if hostPlatform.isMusl then musl-getent
--    # This may not be right on other platforms, but preserves existing behavior
--    else /* if hostPlatform.libc == "glibc" then */ glibc.bin;
+diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
+index 3d4a8902c918..4cc187846d0d 100644
+--- a/pkgs/servers/amqp/rabbitmq-server/default.nix
++++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
+@@ -1,17 +1,11 @@
+ { stdenv, fetchurl, runCommand
+ , erlang, python, libxml2, libxslt, xmlto
+ , docbook_xml_dtd_45, docbook_xsl, zip, unzip, rsync
 -
--  getconf =
--    if hostPlatform.isMusl then musl-getconf
--    else lib.getBin stdenv.cc.libc;
+ , AppKit, Carbon, Cocoa
++, getconf
+ }:
  
-   nettools = if stdenv.isLinux then callPackage ../os-specific/linux/net-tools { }
-              else unixtools.nettools;
-@@ -21228,5 +21220,6 @@ with pkgs;
-   # Unix tools
-   unixtools = recurseIntoAttrs (callPackages ./unix-tools.nix { });
-   inherit (unixtools) hexdump ps logger eject modprobe umount
--                      mount wall hostname more sysctl;
-+                      mount wall hostname more sysctl getconf
-+                      getent;
- }
-diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
-index 0d6e8d1c6c2d..69bd6b7a7cca 100644
---- a/pkgs/top-level/unix-tools.nix
-+++ b/pkgs/top-level/unix-tools.nix
-@@ -44,6 +44,13 @@ in rec {
-   eject = singleBinary "eject" {
-     linux = pkgs.utillinux;
-   };
-+  getconf = singleBinary "getconf" {
-+    linux = pkgs.musl-getconf;
-+    darwin = pkgs.system_cmds;
-+  };
-+  getent = singleBinary "getconf" {
-+    linux = pkgs.musl-getent;
-+  };
-   getopt = singleBinary "getopt" {
-     linux = pkgs.utillinux;
-     darwin = pkgs.getopt;
+-let
+-  # we only need that one glibc binary (28k instead of 2.7M)
+-  getconf = runCommand "getconf" {} ''
+-    install -D ${stdenv.lib.getBin stdenv.cc.libc}/bin/getconf $out/bin/getconf
+-  '';
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   name = "rabbitmq-server-${version}";
+   version = "3.6.15";
+ 
