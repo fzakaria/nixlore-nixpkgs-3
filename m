@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/61] nixos/postgres: update manual
-Date: Tue, 10 Apr 2018 18:23:49 +0000
-Message-ID: <38698.patch.ef1f8be3c103@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/61] nixpkgs: actually deprecate old postgresql extension names
+Date: Tue, 10 Apr 2018 18:23:50 +0000
+Message-ID: <38698.patch.44fc8a90b410@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/ef1f8be3c1033c7afa164225c468c77093b9bdf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/44fc8a90b4105059ceac337ef58bc54dd227b600
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,163 +14,100 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../modules/services/databases/postgresql.xml | 110 ++++++++++++++----
- 1 file changed, 90 insertions(+), 20 deletions(-)
+ pkgs/servers/sql/postgresql/packages.nix | 11 ---------
+ pkgs/top-level/aliases.nix               | 13 +++++++++++
+ pkgs/top-level/all-packages.nix          | 29 ------------------------
+ 3 files changed, 13 insertions(+), 40 deletions(-)
 
-diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-index 1aaf33963245..fa13c87ddf0c 100644
---- a/nixos/modules/services/databases/postgresql.xml
-+++ b/nixos/modules/services/databases/postgresql.xml
-@@ -6,16 +6,60 @@
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 44a9cf005d40..b14342396b0e 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -15,17 +15,6 @@ let
+       # version.
+       inherit callPackage;
  
- <title>PostgreSQL</title>
- 
--<!-- FIXME: render nicely -->
+-      # Convenience function for top-level attributes that were previously available,
+-      # but are deprecated and renamed. TODO FIXME: remove this after 18.09 is released.
+-      # see all-packages.nix (in the postgresql section) for more
+-      callPackageWithDeprecation = name: p: args:
+-        builtins.trace ''
+-          The PostgreSQL-related attribute '${name}' is deprecated. Please use the
+-          'postgresqlPackages.${name}' attribute instead (to use the default version of
+-          PostgreSQL in Nixpkgs), or use 'postgresql<XX>Packages.${name}' for a given
+-          version <XX>.
+-        '' (callPackage p args);
 -
--<!-- FIXME: source can be added automatically -->
- <para><emphasis>Source:</emphasis> <filename>modules/services/databases/postgresql.nix</filename></para>
- 
- <para><emphasis>Upstream documentation:</emphasis> <link xlink:href="http://www.postgresql.org/docs/"/></para>
- 
--<!-- FIXME: more stuff, like maintainer? -->
-+<para><emphasis>Maintainer:</emphasis> Austin Seipp</para>
+       # Convenience attribute that exports the postgres derivation used for builds. We
+       # export these from all-packages.nix to consolidate everything here.
+       inherit postgresql;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fed02f40134d..9f0b886f5d07 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -214,6 +214,19 @@ mapAliases ({
+   pltScheme = racket; # just to be sure
+   poppler_qt5 = libsForQt5.poppler;  # added 2015-12-19
+   procps-ng = procps; # added 2018-06-08
 +
-+<para><emphasis>Default version:</emphasis> 10.x</para>
++  # added 2018-04-11, remove after 18.09 release
++  postgresql100 = throw "deprecated: 'postgresql100' was badly misnamed, use 'postgresql10' instead";
++  postgis = throw "deprecated: use 'postgresqlPackages.postgis' instead";
++  pgjwt = throw "deprecated: use 'postgresqlPackages.pgjwt' instead";
++  pg_repack = throw "deprecated: use 'postgresqlPackages.pg_repack' instead";
++  pgroonga = throw "deprecated: use 'postgresqlPackages.pgroonga' instead";
++  pg_similarity = throw "deprecated: use 'postgresqlPackages.pg_similarity' instead";
++  pgtap = throw "deprecated: use 'postgresqlPackages.pgtap' instead";
++  plv8 = throw "deprecated: use 'postgresqlPackages.plv8' instead";
++  timescaledb = throw "deprecated: use 'postgresqlPackages.timescaledb' instead";
++  tsearch_extras = throw "deprecated: use 'postgresqlPackages.tsearch_extras' instead";
 +
-+<para>PostgreSQL is an advanced, free, feature-rich relational database. NixOS
-+provides multiple versions of PostgreSQL, as well as a set of extensions that
-+provide powerful features on top of the default installation.</para>
-+
-+<section xml:id="module-services-postgres-intro-packaging-infra">
-+<title>Introduction to the PostgreSQL packaging infrastructure</title>
-+
-+<para>NixOS provides multiple versions of PostgreSQL, available as
-+<emphasis>sets</emphasis> of packages, which you use to configure the
-+PostgreSQL system services and specify extensions. Extensions are available
-+only for the correct PostgreSQL versions that they are compatible with, and
-+they are automatically built against the proper PostgreSQL server for
-+you.</para>
-+
-+<para>The available set of PostgreSQL packages are available under the name
-+<literal>pkgs.postgresqlXXPackages</literal>, where <literal>XX</literal>
-+contains the major version number, without any bugfix releases. For example,
-+the following are all available:
-+
-+<programlisting>
-+pkgs.postgresql93Packages
-+pkgs.postgresql94Packages
-+pkgs.postgresql95Packages
-+pkgs.postgresql96Packages
-+pkgs.postgresql10Packages
-+
-+# points to default version specified by Nixpkgs
-+pkgs.postgresqlPackages
-+</programlisting>
-+</para>
-+
-+<para>These names are each attribute sets containing A) the
-+<literal>.postgresql</literal> attribute, pointing to the derivation for the
-+PostgreSQL server, and an assorted set of other attributes which specify
-+extensions that can be installed into the server. Because extensions are tied
-+to the version of PostgreSQL they're built against, they must all be bundled
-+together. For example, the following attributes yield the derivations for
-+PostgreSQL 9.6, and the PostGIS extension built against PostgreSQL 9.6:
-+
-+<programlisting>
-+pkgs.postgresql96Packages.postgres
-+pkgs.postgresql96Packages.postgis
-+</programlisting>
-+</para>
+   prometheus-statsd-bridge = prometheus-statsd-exporter;  # added 2017-08-27
+   pulseaudioLight = pulseaudio; # added 2018-04-25
+   qca-qt5 = libsForQt5.qca-qt5;  # added 2015-12-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a5b730ffbc8..bcb90e6940ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13347,41 +13347,12 @@ with pkgs;
+   postgresql96 = postgresql96Packages.postgresql;
+   postgresql10 = postgresql10Packages.postgresql;
  
--<para>PostgreSQL is an advanced, free relational database.<!-- MORE --></para>
-+</section>
- 
- <section xml:id="module-services-postgres-configuring"><title>Configuring</title>
- 
-@@ -27,25 +71,23 @@
- <xref linkend="opt-services.postgresql.package"/> = pkgs.postgresql94;
- </programlisting>
- 
--Note that you are required to specify the desired version of
--PostgreSQL (e.g. <literal>pkgs.postgresql94</literal>). Since
--upgrading your PostgreSQL version requires a database dump and reload
--(see below), NixOS cannot provide a default value for
--<xref linkend="opt-services.postgresql.package"/> such as the most recent
--release of PostgreSQL.</para>
-+Note that you are required to specify the desired version of PostgreSQL (e.g.
-+<literal>pkgs.postgresql96Packages</literal>). Since upgrading your PostgreSQL
-+version requires a database dump and reload (see below), NixOS cannot provide a
-+default value for <xref linkend="opt-services.postgresql.package"/> such as the
-+most recent release of PostgreSQL.</para>
- 
--<!--
- <para>After running <command>nixos-rebuild</command>, you can verify
- whether PostgreSQL works by running <command>psql</command>:
- 
--<screen>
--$ psql
-+<programlisting>
-+$ sudo -u postgres psql
- psql (9.2.9)
- Type "help" for help.
- 
--alice=>
--</screen>
---->
-+postgres=>
-+</programlisting>
-+</para>
- 
- <para>By default, PostgreSQL stores its databases in
- <filename>/var/db/postgresql</filename>. You can override this using
-@@ -59,6 +101,35 @@ alice=>
- 
- </section>
- 
-+<section xml:id="module-services-postgres-extensions"><title>Enabling and installing extensions</title>
-+
-+<para>In order to install extensions, use the
-+<option>services.postgresql.plugins</option> option. This option should contain
-+a function which takes an attribute set, and from that attribute set, returns a
-+list of the extensions the user wishes to enable. This extension set is the
-+same one specified by <option>services.postgresql.packages</option>.</para>
-+
-+<para>For example, to enable the PostGIS and TimescaleDB extension, you can
-+say:
-+
-+<programlisting>
-+services.postgresql.plugins = p: with p;
-+  [ postgis
-+    timescaledb
-+  ];
-+</programlisting>
-+</para>
-+
-+<para>This example imports the set of PostgreSQL attributes into scope and
-+selects the <literal>postgis</literal> and <literal>timescaledb</literal>
-+attributes. Note that not all of these attributes are available for every
-+version of PostgreSQL, e.g. TimescaleDB does not work with PostgreSQL 9.5.
-+Should you specify v9.5 (using <option>services.postgresql.packages</option>),
-+the above example would fail with an evaluation error.</para>
-+
-+<para>FIXME: talk about <literal>CREATE EXTENSION</literal>.</para>
-+
-+</section>
- 
- <section xml:id="module-services-postgres-upgrading"><title>Upgrading</title>
- 
-@@ -66,12 +137,11 @@ alice=>
- 
- </section>
- 
+-  # TODO FIXME: this name is a misnomer (see #38616), but might be in use in
+-  # the wild. leave it for now, but remove this after 18.09 is released; it was
+-  # already in 18.03 and it's too late for that, so we should keep it around
+-  # for at least one more release as the 10.x series sees more updates.
+-  postgresql100 = builtins.trace "The 'postgresql100' attribute was badly misnamed, and is deprecated; use 'postgresql10' instead"
+-    postgresql10Packages.postgresql;
 -
- <section xml:id="module-services-postgres-options"><title>Options</title>
+   ## -- miscellaneous postgresql-related packages.
  
--  <para>A complete list of options for the PostgreSQL module may be found <link linkend="opt-services.postgresql.enable">here</link>.</para>
-+<para>A complete list of options for the PostgreSQL module may be found <link
-+linkend="opt-services.postgresql.enable">here</link>.</para>
+   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
  
- </section>
+   psqlodbc = callPackage ../development/libraries/psqlodbc { };
  
+-  ## -- deprecated top-level names for extensions. TODO FIXME: remove after 18.09
 -
- </chapter>
+-  postgis = postgresqlPackages.callPackageWithDeprecation "postgis" ../servers/sql/postgresql/ext/postgis.nix {};
+-
+-  pgjwt = postgresqlPackages.callPackageWithDeprecation "pgjwt" ../servers/sql/postgresql/ext/pgjwt.nix {};
+-
+-  pg_repack = postgresqlPackages.callPackageWithDeprecation "pg_repack" ../servers/sql/postgresql/ext/pg_repack.nix {};
+-
+-  pgroonga = postgresqlPackages.callPackageWithDeprecation "pgroonga" ../servers/sql/postgresql/ext/pgroonga.nix {};
+-
+-  pg_similarity = postgresqlPackages.callPackageWithDeprecation "pg_similarity" ../servers/sql/postgresql/ext/pg_similarity.nix {};
+-
+-  pgtap = postgresqlPackages.callPackageWithDeprecation "pgtap" ../servers/sql/postgresql/ext/pgtap.nix {};
+-
+-  plv8 = postgresqlPackages.callPackageWithDeprecation "plv8" ../servers/sql/postgresql/ext/plv8.nix {
+-    v8 = v8_6_x;
+-  };
+-
+-  timescaledb = postgresqlPackages.callPackageWithDeprecation "timescaledb" ../servers/sql/postgresql/ext/timescaledb.nix {};
+-
+-  tsearch_extras = postgresqlPackages.callPackageWithDeprecation "tsearch_extras" ../servers/sql/postgresql/ext/tsearch_extras.nix { };
+-
+   ## ----- END: POSTGRESQL --------------------------------------------------------------
+ 
+   inherit (callPackage ../servers/monitoring/prometheus {
