@@ -1,33 +1,31 @@
-From: "xeji" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/42] Revert "qtstyleplugin-kvantum: mark as broken"
-Date: Tue, 10 Apr 2018 20:20:22 +0000
-Message-ID: <38702.patch.d20c6ffd657a@nixpkgs.nixlore.dev>
-In-Reply-To: <38702@nixpkgs.nixlore.dev>
-References: <38702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtube: 18.1.0 -> 18.3.0
+Date: Tue, 10 Apr 2018 20:24:40 +0000
+Message-ID: <38700.c380234836@nixpkgs.nixlore.dev>
+In-Reply-To: <38700@nixpkgs.nixlore.dev>
+References: <38700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38702/commits/d20c6ffd657a61ec607467ef1c8c9ced94d0b5ab
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38700#issuecomment-380234836
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer broken on master, fixed by
-version bump in 35049f9e61dd4e87413d137122cced4764f50f2f.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38700&attempt_id=c86dca7b-558b-40b2-9395-60ddab5a633a)
 
-This reverts commit 2456b4e4a51073b5cff640f54328240ca315f7fa.
----
- pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+The following builds were skipped because they don't evaluate on x86_64-darwin: smtube
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index e81368b216f0..5085d9bf5ef9 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -27,6 +27,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bugworm ];
--    broken = true; # 2018-04-10
-   };
- }
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
