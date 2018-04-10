@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging up libpostal
-Date: Tue, 10 Apr 2018 11:09:14 +0000
-Message-ID: <38024.c380061470@nixpkgs.nixlore.dev>
-In-Reply-To: <38024@nixpkgs.nixlore.dev>
-References: <38024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove godot_headers in favour of a dev output on godot
+Date: Tue, 10 Apr 2018 11:35:59 +0000
+Message-ID: <37992.c380067570@nixpkgs.nixlore.dev>
+In-Reply-To: <37992@nixpkgs.nixlore.dev>
+References: <37992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-380061470
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37992#issuecomment-380067570
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A custom fixed-output derivation is probably the best option.
+Did this make it into 18.03 in the end?
