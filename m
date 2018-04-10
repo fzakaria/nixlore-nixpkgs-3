@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.perf: use prefix instead of DESTDIR
-Date: Tue, 10 Apr 2018 13:48:13 +0000
-Message-ID: <38682.c380104477@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 13:49:34 +0000
+Message-ID: <38682.c380104923@nixpkgs.nixlore.dev>
 In-Reply-To: <38682@nixpkgs.nixlore.dev>
 References: <38682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38682#issuecomment-380104477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38682#issuecomment-380104923
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38682&attempt_id=23600d95-46ad-4805-a1d5-66f9cdedd895)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38682&attempt_id=8167aa08-dcf9-45af-b760-5e4cf2c0d46d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: linuxPackages.perf
+Attempted: linuxPackages.perf
 
 Partial log (click to expand)
 ```
-while evaluating the attribute 'linux_4_14' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13373:3:
-while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13373:16:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/linux-4.14.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-while evaluating 'buildLinux' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13696:16, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/linux-4.14.nix[0m:5:1:
-while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13696:23:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/generic.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/generic.nix[0m:45:1
-
+/nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/libexec/perf-core/scripts/perl/bin/rw-by-file-report: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+/nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/libexec/perf-core/scripts/perl/rwtop.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/ggb7k5x9855j10dz99467djx4rplg32b-perl-5.24.3/bin/perl -w"
+/nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/libexec/perf-core/scripts/perl/wakeup-latency.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/ggb7k5x9855j10dz99467djx4rplg32b-perl-5.24.3/bin/perl -w"
+/nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/libexec/perf-core/perf-with-kcore: interpreter directive changed from "/bin/bash" to "/nix/store/q1g0rl8zfmz7r371fp5p42p4acmv297d-bash-4.4-p19/bin/bash"
+checking for references to /tmp/nix-build-perf-linux-4.14.33.drv-0 in /nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33...
+moving /nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/lib64/* to /nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33/lib
+shrinking RPATHs of ELF executables and libraries in /nix/store/6gm4mlq4dksna8h66vnlr2zhlg4wgl18-perf-linux-4.14.33-debug
+patching script interpreter paths in /nix/store/6gm4mlq4dksna8h66vnlr2zhlg4wgl18-perf-linux-4.14.33-debug
+checking for references to /tmp/nix-build-perf-linux-4.14.33.drv-0 in /nix/store/6gm4mlq4dksna8h66vnlr2zhlg4wgl18-perf-linux-4.14.33-debug...
+/nix/store/7imb9x5akf15162v79kcrf1gv1d1dcg4-perf-linux-4.14.33
 ```
