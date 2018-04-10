@@ -1,70 +1,121 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/61] postgresqlPackages: expose a set containing all postgresqlPackages sets, for testing
-Date: Tue, 10 Apr 2018 18:24:12 +0000
-Message-ID: <38698.patch.a022a958038b@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/61] nixos/postgresql-backup: migrate to new module API
+Date: Tue, 10 Apr 2018 18:24:13 +0000
+Message-ID: <38698.patch.364c06bc3f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/a022a958038b8edce50343b7a66fecdd69039176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/364c06bc3f6ff273459e25f6e3d49cd9465faeb4
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Occasionally, it may be useful to enumerate _all_ supported package
-sets, for example, in the NixOS tests. This refactoring supports that
-while keeping the level of redundancy the same, for the most part.
-
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/servers/sql/postgresql/packages.nix | 37 +++++++++++++++---------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ .../services/backup/postgresql-backup.nix     | 74 +++++++++----------
+ 1 file changed, 36 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 75da52a0eeb5..431840c69c5e 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -101,19 +101,28 @@ let
-         tsearch_extras = callPackage ./ext/tsearch_extras.nix { };
-       };
-     in self;
-+
-+    allPostgresqlPackages = with postgresqlPackages; {
-+      postgresql93Packages = makePackageSet postgresql93;
-+      postgresql94Packages = makePackageSet postgresql94;
-+      postgresql95Packages = makePackageSet postgresql95;
-+      postgresql96Packages = makePackageSet postgresql96;
-+      postgresql10Packages = makePackageSet postgresql10;
-+      postgresql11Packages = makePackageSet postgresql11;
-+    };
- in
--with postgresqlPackages; {
--  postgresql93Packages = makePackageSet postgresql93;
--  postgresql94Packages = makePackageSet postgresql94;
--  postgresql95Packages = makePackageSet postgresql95;
--  postgresql96Packages = makePackageSet postgresql96;
--  postgresql10Packages = makePackageSet postgresql10;
--  postgresql11Packages = makePackageSet postgresql11;
+diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+index 2ec78ce6f2cf..039c07946318 100644
+--- a/nixos/modules/services/backup/postgresql-backup.nix
++++ b/nixos/modules/services/backup/postgresql-backup.nix
+@@ -3,46 +3,44 @@
+ with lib;
+ 
+ let
 -
--  # HEADS UP: do NOT export this from the top level of all-packages.nix!
--  # it is only used by the NixOS module for PostgreSQL in order to reduce
--  # some of the duplicated logic needed for withPackages. this should
--  # _only_ be used by postgresql.nix, and nothing more. Do not taunt
--  # Happy Fun Ball.
-+{
-+  # HEADS UP: do NOT export this from the top level of all-packages.nix!  it is
-+  # only used by the NixOS module for PostgreSQL in order to reduce some of the
-+  # duplicated logic needed for withPackages. this should _only_ be used by
-+  # postgresql.nix, and nothing more. Do not taunt Happy Fun Ball.
-   inherit withPackages;
--}
+   cfg = config.services.postgresqlBackup;
+ 
+-  postgresqlBackupService = db :
+-    {
+-      enable = true;
+-
+-      description = "Backup of database ${db}";
+-
+-      requires = [ "postgresql.service" ];
+-
+-      preStart = ''
+-        mkdir -m 0700 -p ${cfg.location}
+-        chown postgres ${cfg.location}
+-      '';
+-
+-      script = ''
+-        if [ -e ${cfg.location}/${db}.sql.gz ]; then
+-          ${pkgs.coreutils}/bin/mv ${cfg.location}/${db}.sql.gz ${cfg.location}/${db}.prev.sql.gz
+-        fi
+-
+-        ${config.services.postgresql.package}/bin/pg_dump ${cfg.pgdumpOptions} ${db} | \
+-          ${pkgs.gzip}/bin/gzip -c > ${cfg.location}/${db}.sql.gz
+-      '';
+-
+-      serviceConfig = {
+-        Type = "oneshot";
+-        PermissionsStartOnly = "true";
+-        User = "postgres";
+-      };
+-
+-      startAt = cfg.startAt;
++  postgresqlBackupService = db: {
++    description = "Backup of database ${db}";
++    enable = true;
++    requires = [ "postgresql.service" ];
++    startAt = cfg.startAt;
 +
-+  # This expression is useful primarily for NixOS tests: they run the basic
-+  # tests with every version of PostgreSQL available, so they use this in order
-+  # to enumerate them. It should also not be exported from all-packages.nix.
-+  inherit allPostgresqlPackages;
++    preStart = ''
++      mkdir -m 0700 -p ${cfg.location}
++      chown postgres ${cfg.location}
++    '';
 +
-+  # Finally, include all of the package sets directly as well, so they can
-+  # be exposed in all-packages.nix
-+} // allPostgresqlPackages
++    script = ''
++      # Use the same PATH as the PostgreSQL instance, as it's configured
++      # with plugins and extensions. This is a bit of a hack; we can't easily
++      # set the nixos systemd options to do this, because the path is already
++      # constructed and is too long by the time the systemd.nix module examines
++      # it
++      export PATH="${config.systemd.services.postgresql.environment.PATH}"
++
++      if [ -e ${cfg.location}/${db}.sql.gz ]; then
++        mv ${cfg.location}/${db}.sql.gz ${cfg.location}/${db}.prev.sql.gz
++      fi
++
++      pg_dump ${cfg.pgdumpOptions} ${db} | ${pkgs.gzip}/bin/gzip -c > ${cfg.location}/${db}.sql.gz
++    '';
++
++    serviceConfig = {
++      Type = "oneshot";
++      PermissionsStartOnly = "true";
++      User = "postgres";
+     };
++  };
+ 
+ in {
+-
+   options = {
+-
+     services.postgresqlBackup = {
+-
+       enable = mkOption {
+         default = false;
+         description = ''
+@@ -81,14 +79,14 @@ in {
+         '';
+       };
+     };
+-
+   };
+ 
+   config = mkIf config.services.postgresqlBackup.enable {
+ 
+-    systemd.services = listToAttrs (map (db : {
+-          name = "postgresqlBackup-${db}";
+-          value = postgresqlBackupService db; } ) cfg.databases);
+-  };
++    systemd.services = listToAttrs (map (db: {
++      name = "postgresqlBackup-${db}";
++      value = postgresqlBackupService db;
++    }) cfg.databases);
+ 
++  };
+ }
