@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2018.02.12 -> 2018.02.28
-Date: Mon, 09 Apr 2018 19:04:07 +0000
-Message-ID: <37060.merged.1523300647@nixpkgs.nixlore.dev>
-In-Reply-To: <37060@nixpkgs.nixlore.dev>
-References: <37060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitmath: init at 1.3.1.2
+Date: Tue, 10 Apr 2018 10:01:17 +0000
+Message-ID: <37462.rc180362177@nixpkgs.nixlore.dev>
+In-Reply-To: <37462.rc179923584@nixpkgs.nixlore.dev>
+References: <37462@nixpkgs.nixlore.dev> <37462.rc179923584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37060
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462#discussion_r180362177
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c3204877fb4958aba32acd9c7d9b6aeef00b60e.
+> diff --git a/pkgs/development/python-modules/bitmath/default.nix b/pkgs/development/python-modules/bitmath/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  doCheck = ! isPy36; # progressbar is incompatible with Py3?
+> +  checkInputs = [ progressbar mock ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''
+> +      Module for representing and manipulating file sizes with different prefix
+> +      notations
+> +    '';
+
+The line is 94 characters long if I stuff it all onto a single line; is that okay?
