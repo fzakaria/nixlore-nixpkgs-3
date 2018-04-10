@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitmath: init at 1.3.1.2
-Date: Tue, 10 Apr 2018 10:41:21 +0000
-Message-ID: <37462.rc180374159@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 11:07:10 +0000
+Message-ID: <37462.rc180380325@nixpkgs.nixlore.dev>
 In-Reply-To: <37462.rc179923572@nixpkgs.nixlore.dev>
 References: <37462@nixpkgs.nixlore.dev> <37462.rc179923572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462#discussion_r180374159
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462#discussion_r180380325
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = ! isPy36; # progressbar is incompatible with Py3?
 
-That's what I meant with "it won't be built". Please just remove that `doCheck = false` line.
+But the package itself works just fine with Python 3.6.  Only the test suite fails.
