@@ -1,37 +1,31 @@
 From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/42] pythonPackages.pyocr: disable on python2
-Date: Tue, 10 Apr 2018 20:20:17 +0000
-Message-ID: <38702.patch.0925b16a2038@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/42] pythonPackages.serversyncstorage: mark as broken
+Date: Tue, 10 Apr 2018 20:20:18 +0000
+Message-ID: <38702.patch.db93c68f80a9@nixpkgs.nixlore.dev>
 In-Reply-To: <38702@nixpkgs.nixlore.dev>
 References: <38702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38702/commits/0925b16a20380fc3561e29e858a9a6035b68ba46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38702/commits/db93c68f80a91bafbac4c6c556da6b9ab62b39a0
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't build
 ---
- pkgs/development/python-modules/pyocr/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/serversyncstorage/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyocr/default.nix b/pkgs/development/python-modules/pyocr/default.nix
-index e253e64a41ca..c30d80a00155 100644
---- a/pkgs/development/python-modules/pyocr/default.nix
-+++ b/pkgs/development/python-modules/pyocr/default.nix
-@@ -1,11 +1,12 @@
- { lib, fetchFromGitHub, buildPythonPackage, pillow, six
--, tesseract, cuneiform
-+, tesseract, cuneiform, isPy3k
- }:
- 
- buildPythonPackage rec {
-   pname = "pyocr";
-   version = "0.4.7";
-   name = pname + "-" + version;
-+  disabled = !isPy3k;
- 
-   # Don't fetch from PYPI because it doesn't contain tests.
-   src = fetchFromGitHub {
+diff --git a/pkgs/development/python-modules/serversyncstorage/default.nix b/pkgs/development/python-modules/serversyncstorage/default.nix
+index 40a580877af5..1d9274610dad 100644
+--- a/pkgs/development/python-modules/serversyncstorage/default.nix
++++ b/pkgs/development/python-modules/serversyncstorage/default.nix
+@@ -35,4 +35,8 @@ buildPythonPackage rec {
+     pyramid sqlalchemy simplejson mozsvc cornice pyramid_hawkauth pymysql
+     pymysqlsa umemcache WSGIProxy requests pybrowserid
+   ];
++
++  meta = {
++    broken = true; # 2018-11-04
++  };
+ }
