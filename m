@@ -1,20 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zfs{Stable,Unstable}: Enospec fix
-Date: Tue, 10 Apr 2018 07:08:56 +0000
-Message-ID: <38672.c379997259@nixpkgs.nixlore.dev>
-In-Reply-To: <38672@nixpkgs.nixlore.dev>
-References: <38672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmrig-proxy: init at 2.5.2
+Date: Tue, 10 Apr 2018 07:11:47 +0000
+Message-ID: <38669.rc180316299@nixpkgs.nixlore.dev>
+In-Reply-To: <38669.patch.340270cb4430@nixpkgs.nixlore.dev>
+References: <38669@nixpkgs.nixlore.dev> <38669.patch.340270cb4430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38672#issuecomment-379997259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38669#discussion_r180316299
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.03:
+> diff --git a/pkgs/applications/misc/xmrig-proxy/default.nix b/pkgs/applications/misc/xmrig-proxy/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    sha256 = "1x10mrr58lc207zppzkjnhwah83kpxrqpa3idv01lyasv8mfkxzc";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ libuv libmicrohttpd libuuid ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/donate.h --replace "kDonateLevel = 2;" "kDonateLevel = ${toString donateLevel};"
 
-[detached HEAD 023feb5fe60] linuxPackages.{zfs,spl}{Stable,Unstable}: 0.7.7 -> 0.7.8; 2018-04-04 -> 2018-04-10
- Date: Tue Apr 10 06:37:35 2018 +0100
- 4 files changed, 188 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/os-specific/linux/spl/install_prefix-0.7.8.patch
+What does this value mean? what means a level of 2 and what means zero?
