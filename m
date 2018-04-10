@@ -1,27 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
-Date: Tue, 10 Apr 2018 08:28:58 +0000
-Message-ID: <38667.rc180334993@nixpkgs.nixlore.dev>
-In-Reply-To: <38667.rc180281761@nixpkgs.nixlore.dev>
-References: <38667@nixpkgs.nixlore.dev> <38667.rc180281761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 9.10.1 -> 9.11.1
+Date: Tue, 10 Apr 2018 08:31:38 +0000
+Message-ID: <38641.c380018850@nixpkgs.nixlore.dev>
+In-Reply-To: <38641@nixpkgs.nixlore.dev>
+References: <38641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667#discussion_r180334993
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38641#issuecomment-380018850
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
-> @@ -0,0 +1,205 @@
-> [...]
-> +    systemd.services.stubby = {
-> +      description = "Stubby local DNS resolver";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        AmbientCapabilities = "${optionalString cfg.enableNetBindService "CAP_NET_BIND_SERVICE"}";
-> +        CapabilitiesBoundingSet = "${optionalString cfg.enableNetBindService "CAP_NET_BIND_SERVICE"}";
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38641&attempt_id=d1ba5a8f-861d-4516-8091-baec3432fde1)
 
-Eh, I think providing an option for this is a bit too much. Should be fine to just set the values by default, if the user wants to override it he can still do it with something like `systemd.services.stubby.serviceConfig.AmbientCapabilities = mkForce "";`. I mean it's a DNS module after all, it should be expected to be able to bind to privileged ports.
+Attempted: nodejs-slim-9_x
+
+Partial log (click to expand)
+```
+installing /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1/include/node/libplatform/libplatform-export.h
+installing /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1/include/node/libplatform/libplatform.h
+installing /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1/include/node/libplatform/v8-tracing.h
+patching script interpreter paths in /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1
+post-installation fixup
+gzipping man pages under /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1/share/man/
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1/bin
+patching script interpreter paths in /nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1
+/nix/store/czg0dkls800p3s85hm0mibv054fvjcn3-nodejs-slim-9.11.1
+```
