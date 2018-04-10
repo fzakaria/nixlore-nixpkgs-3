@@ -1,12 +1,12 @@
 From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitmath: init at 1.3.1.2
-Date: Tue, 10 Apr 2018 10:01:17 +0000
-Message-ID: <37462.rc180362177@nixpkgs.nixlore.dev>
-In-Reply-To: <37462.rc179923584@nixpkgs.nixlore.dev>
-References: <37462@nixpkgs.nixlore.dev> <37462.rc179923584@nixpkgs.nixlore.dev>
+Date: Tue, 10 Apr 2018 10:01:55 +0000
+Message-ID: <37462.rc180362344@nixpkgs.nixlore.dev>
+In-Reply-To: <37462.rc179923572@nixpkgs.nixlore.dev>
+References: <37462@nixpkgs.nixlore.dev> <37462.rc179923572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462#discussion_r180362177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37462#discussion_r180362344
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/bitmath/default.nix b/pkgs/development/python-modules/bitmath/default.nix
 > @@ -0,0 +1,24 @@
 > [...]
-> +  doCheck = ! isPy36; # progressbar is incompatible with Py3?
-> +  checkInputs = [ progressbar mock ];
+> +  version = "1.3.1.2";
 > +
-> +  meta = with stdenv.lib; {
-> +    description = ''
-> +      Module for representing and manipulating file sizes with different prefix
-> +      notations
-> +    '';
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1k8d1wmxqjc8cqzaixpxf45k6dl1kqhblr0g4wyjl0qa18q8wasd";
+> +  };
+> +
+> +  doCheck = ! isPy36; # progressbar is incompatible with Py3?
 
-The line is 94 characters long if I stuff it all onto a single line; is that okay?
+I believe it's still necessary, because this package's tests expect progressbar, so if it's disabled on Py3 the tests will fail.
