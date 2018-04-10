@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncmpc: 0.29 -> 0.30
-Date: Tue, 10 Apr 2018 23:07:20 +0000
-Message-ID: <38707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncmpc: 0.29 -> 0.30
+Date: Tue, 10 Apr 2018 23:07:21 +0000
+Message-ID: <38707.patch.a0fb38174d4d@nixpkgs.nixlore.dev>
+In-Reply-To: <38707@nixpkgs.nixlore.dev>
+References: <38707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38707/commits/a0fb38174d4d00d5397d9bd27b78d962567a0e6a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - ran ‘/nix/store/2cwvc3ps7jd9bkrdkgkmgn48wdk7yyv4-ncmpc-0.30/bin/ncmpc --help’ got 0 exit code
 - found 0.30 with grep in /nix/store/2cwvc3ps7jd9bkrdkgkmgn48wdk7yyv4-ncmpc-0.30
 - directory tree listing: https://gist.github.com/07b8bd46db7e01426ba82a0e1dd2b0d0
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38707
-base-commit: cb7f7742652acdf3086b3d132163b5ea2c2328eb
+ pkgs/applications/audio/ncmpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/ncmpc/default.nix b/pkgs/applications/audio/ncmpc/default.nix
+index 93e909fc604b..5bd2c9045f2a 100644
+--- a/pkgs/applications/audio/ncmpc/default.nix
++++ b/pkgs/applications/audio/ncmpc/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ncmpc-${version}";
+-  version = "0.29";
++  version = "0.30";
+ 
+   src = fetchFromGitHub {
+     owner  = "MusicPlayerDaemon";
+     repo   = "ncmpc";
+     rev    = "v${version}";
+-    sha256 = "1b2kbx2phbf4s2qpy7mx72c87xranljr0yam6z9m1i1kvcnp8q1q";
++    sha256 = "0s2bynm5szrk8bjhg200mvsm2ny0wz9s10nx7r69y9y4jsxr8624";
+   };
+ 
+   buildInputs = [ glib ncurses mpd_clientlib ];
