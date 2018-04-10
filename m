@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqrencode: 3.4.4 -> 4.0.0
-Date: Tue, 10 Apr 2018 23:37:34 +0000
-Message-ID: <38711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqrencode: 3.4.4 -> 4.0.0
+Date: Tue, 10 Apr 2018 23:37:35 +0000
+Message-ID: <38711.patch.0a5ce1fac92b@nixpkgs.nixlore.dev>
+In-Reply-To: <38711@nixpkgs.nixlore.dev>
+References: <38711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38711/commits/0a5ce1fac92b275cf9755089d91464bede16e494
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,26 @@ These checks were done:
 - ran ‘/nix/store/qb2z3p3zcqmn0qskcck42z4ffv3107p5-libqrencode-4.0.0/bin/qrencode --help’ got 0 exit code
 - found 4.0.0 with grep in /nix/store/qb2z3p3zcqmn0qskcck42z4ffv3107p5-libqrencode-4.0.0
 - directory tree listing: https://gist.github.com/2503d88770c4325ed73850dbd72eb7bf
-
-
-
-cc @adolfogc for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38711
-base-commit: cb7f7742652acdf3086b3d132163b5ea2c2328eb
+ pkgs/development/libraries/libqrencode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqrencode/default.nix b/pkgs/development/libraries/libqrencode/default.nix
+index 337d9423aa3d..7c1844bf281e 100644
+--- a/pkgs/development/libraries/libqrencode/default.nix
++++ b/pkgs/development/libraries/libqrencode/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libqrencode-${version}";
+-  version = "3.4.4";
++  version = "4.0.0";
+ 
+   src = fetchurl {
+     url = "https://fukuchi.org/works/qrencode/qrencode-${version}.tar.gz";
+     sha1 = "644054a76c8b593acb66a8c8b7dcf1b987c3d0b2";
+-    sha256 = "0wiagx7i8p9zal53smf5abrnh9lr31mv0p36wg017401jrmf5577";
++    sha256 = "10da4q5pym7pzxcv21w2kc2rxmq7sp1rg58zdklwfr0jjci1nqjv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
