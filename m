@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compass is missing ruby dependency
-Date: Tue, 10 Apr 2018 15:13:10 +0000
-Message-ID: <38688.c380137519@nixpkgs.nixlore.dev>
-In-Reply-To: <38688@nixpkgs.nixlore.dev>
-References: <38688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meta: Don't bypass unsupported platforms with allowBroken.
+Date: Tue, 10 Apr 2018 15:29:30 +0000
+Message-ID: <38639.c380143307@nixpkgs.nixlore.dev>
+In-Reply-To: <38639@nixpkgs.nixlore.dev>
+References: <38639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38688#issuecomment-380137519
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38639#issuecomment-380143307
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure? For me it pulls in Ruby:
-```
-$ cat $(nix-build '<nixpkgs>' -A compass)/bin/compass | head -n1
-#!/nix/store/cb3v34in3h9ay5bbs48n6dd3zwxm9l5q-ruby-2.4.3/bin/ruby
-```
+@dezgeg Yes. IMO that's the only reasonable behavior, if you ask for unsupported platforms you should get them.
