@@ -1,238 +1,281 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/61] nixpkgs: implement new postgresqlPackages infrastructure
-Date: Tue, 10 Apr 2018 18:23:35 +0000
-Message-ID: <38698.patch.3cbd0b267cc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/61] nixpkgs: migrate postgis to new postgresqlPackages infrastructure
+Date: Tue, 10 Apr 2018 18:23:36 +0000
+Message-ID: <38698.patch.1cee11f10acb@nixpkgs.nixlore.dev>
 In-Reply-To: <38698@nixpkgs.nixlore.dev>
 References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/3cbd0b267cc85a80f50ec2eeba52d3c2772e8fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698/commits/1cee11f10acb0a0cd4860e2474a27886dda7aecf
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds five new top-level attrsets:
-
-    pkgs.postgresql93Packages
-    pkgs.postgresql94Packages
-    pkgs.postgresql95Packages
-    pkgs.postgresql96Packages
-    pkgs.postgresql10Packages
-
-Each of these contains a set of PostgreSQL extensions, built against the
-particular specified postgresql package. This makes it far easier for specific
-PostgreSQL extensions to be built and used in NixOS modules, and provides an
-easier way to test extension builds against multiple versions. For example, we
-can now use either:
-
-    pkgs.postgresql96Packages.timescaledb
-
-or
-
-    pkgs.postgresql10Packages.timescaledb
-
-when building and specifying extensions.
-
-By default, the prior top-level attribute names such as 'timescaledb' HAVE NOT
-been removed. They will be deprecated in a future commit to encourage people to
-move to explicitly-versioned attrsets.
-
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/servers/sql/postgresql/packages.nix | 65 ++++++++++++++++++
- pkgs/top-level/all-packages.nix          | 85 +++++++++++++-----------
- 2 files changed, 111 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/servers/sql/postgresql/packages.nix
+ .../development/libraries/postgis/default.nix | 105 ------------------
+ pkgs/servers/sql/postgresql/ext/postgis.nix   | 105 ++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |   2 +
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 4 files changed, 109 insertions(+), 107 deletions(-)
+ delete mode 100644 pkgs/development/libraries/postgis/default.nix
+ create mode 100644 pkgs/servers/sql/postgresql/ext/postgis.nix
 
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-new file mode 100644
-index 000000000000..99a2ecf8f2ec
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -0,0 +1,65 @@
-+{ pkgs }:
-+
-+let
-+  postgresqlPackages = pkgs.callPackages ./default.nix {};
-+
-+  makePackageSet = postgresql:
-+    let
-+      callPackage = p: args: pkgs.callPackage p (args // { inherit postgresql; });
-+    in
-+    {
-+      # Convenience function for end-users to easily build packages against a specific
-+      # version.
-+      inherit callPackage;
-+
-+      # Convenience function for top-level attributes that were previously available,
-+      # but are deprecated and renamed. TODO FIXME: remove this after 18.09 is released.
-+      # see all-packages.nix (in the postgresql section) for more
-+      callPackageWithDeprecation = name: p: args:
-+        builtins.trace ''
-+          The PostgreSQL-related attribute '${name}' is deprecated. Please use the
-+          'postgresqlPackages.${name}' attribute instead (to use the default version of
-+          PostgreSQL in Nixpkgs), or use 'postgresql<XX>Packages.${name}' for a given
-+          version <XX>.
-+        '' (callPackage p args);
-+
-+      # Convenience attribute that exports the postgres derivation used for builds. We
-+      # export these from all-packages.nix to consolidate everything here.
-+      inherit postgresql;
-+
-+      # PostgreSQL extensions follow from here.
-+
-+      cstore_fdw = callPackage ./ext/cstore_fdw.nix {};
-+
-+      pg_cron = callPackage ./ext/pg_cron.nix {};
-+
-+      pg_hll = callPackage ./ext/pg_hll.nix {};
-+
-+      pgjwt = callPackage ./ext/pgjwt.nix {};
-+
-+      pg_repack = callPackage ./ext/pg_repack.nix {};
-+
-+      pgroonga = callPackage ./ext/pgroonga.nix {};
-+
-+      pg_similarity = callPackage ./ext/pg_similarity.nix {};
-+
-+      pgtap = callPackage ./ext/pgtap.nix {};
-+
-+      pg_topn = callPackage ./ext/pg_topn.nix {};
-+
-+      plv8 = callPackage ./ext/plv8.nix {
-+        v8 = pkgs.v8_6_x;
-+      };
-+
-+      timescaledb = callPackage ./ext/timescaledb.nix {};
-+
-+      tsearch_extras = callPackage ./ext/tsearch_extras.nix { };
-+    };
-+in
-+with postgresqlPackages; {
-+  postgresql93Packages = makePackageSet postgresql93;
-+  postgresql94Packages = makePackageSet postgresql94;
-+  postgresql95Packages = makePackageSet postgresql95;
-+  postgresql96Packages = makePackageSet postgresql96;
-+  postgresql10Packages = makePackageSet postgresql10;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80ba0a8f8759..ca624ead5465 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3034,35 +3034,6 @@ with pkgs;
- 
-   pgf_graphics = callPackage ../tools/graphics/pgf { };
- 
+diff --git a/pkgs/development/libraries/postgis/default.nix b/pkgs/development/libraries/postgis/default.nix
+deleted file mode 100644
+index a577d318523d..000000000000
+--- a/pkgs/development/libraries/postgis/default.nix
++++ /dev/null
+@@ -1,105 +0,0 @@
+-{ fetchurl
+-, stdenv
+-, perl
+-, libxml2
+-, postgresql
+-, geos
+-, proj
+-, gdal
+-, json_c
+-, pkgconfig
+-, file
+-}:
 -
--  # postgresql extensions
+-  /*
 -
--  cstore_fdw = callPackage ../servers/sql/postgresql/ext/cstore_fdw.nix {};
+-  ### NixOS - usage:
+-  ==================
 -
--  pg_cron = callPackage ../servers/sql/postgresql/ext/pg_cron.nix {};
+-    services.postgresql.extraPlugins = [ (pkgs.postgis.override { postgresql = pkgs.postgresql95; }) ];
 -
--  pg_hll = callPackage ../servers/sql/postgresql/ext/pg_hll.nix {};
 -
--  pgjwt = callPackage ../servers/sql/postgresql/ext/pgjwt.nix {};
+-  ### important Postgis implementation details:
+-  =============================================
 -
--  pg_repack = callPackage ../servers/sql/postgresql/ext/pg_repack.nix {};
+-    Postgis provides a shared library implementing many operations. They are
+-    exposed to the Postgres SQL interpreter by special SQL queries eg:
 -
--  pgroonga = callPackage ../servers/sql/postgresql/ext/pgroonga.nix {};
+-      CREATE FUNCTION [...]
+-              AS '[..]liblwgeom', 'lwhistogram2d_in' LANGUAGE 'C' IMMUTABLE STRICT; -- WITH (isstrict);
 -
--  pg_similarity = callPackage ../servers/sql/postgresql/ext/pg_similarity.nix {};
+-   where liblwgeom is the shared library.
+-   Postgis < 1.5 used absolute paths, in NixOS $libdir is always used.
 -
--  pgtap = callPackage ../servers/sql/postgresql/ext/pgtap.nix {};
+-   Thus if you want to use postgresql dumps which were created by non NixOS
+-   systems you have to adopt the library path.
 -
--  pg_topn = callPackage ../servers/sql/postgresql/ext/pg_topn.nix {};
 -
--  plv8 = callPackage ../servers/sql/postgresql/ext/plv8.nix {
--    v8 = v8_6_x;
+-   ### TODO:
+-   =========
+-   the bin commands to have gtk gui:
+-  */
+-
+-
+-let
+-  version = "2.4.4";
+-  sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
+-in stdenv.mkDerivation rec {
+-  name = "postgis-${version}";
+-
+-  src = fetchurl {
+-    url = "https://download.osgeo.org/postgis/source/postgis-${builtins.toString version}.tar.gz";
+-    inherit sha256;
 -  };
 -
--  timescaledb = callPackage ../servers/sql/postgresql/ext/timescaledb.nix {};
+-  # don't pass these vars to the builder
+-  removeAttrs = ["sql_comments" "sql_srcs"];
 -
--  tsearch_extras = callPackage ../servers/sql/postgresql/ext/tsearch_extras.nix { };
+-  preInstall = ''
+-    mkdir -p $out/bin
+-  '';
 -
-   pigz = callPackage ../tools/compression/pigz { };
- 
-   pixz = callPackage ../tools/compression/pixz { };
-@@ -13357,24 +13328,62 @@ with pkgs;
-     libmemcached = null; # Detection is broken upstream
-   };
- 
--  postgresql = postgresql96;
-+  ## ----- POSTGRESQL -------------------------------------------------------------------
+-  # create aliases for all commands adding version information
+-  postInstall = ''
+-    sql_srcs=$(for sql in ${builtins.toString sql_srcs}; do echo -n "$(find $out -iname "$sql") "; done )
+-
+-    for prog in $out/bin/*; do # */
+-      ln -s $prog $prog-${version}
+-    done
+-
+-    cp -r doc $out
+-  '';
+-
+-  buildInputs = [ libxml2 postgresql geos proj perl gdal json_c pkgconfig ];
+-
+-  sql_comments = "postgis_comments.sql";
+-
+-  sql_srcs = ["postgis.sql" "spatial_ref_sys.sql"];
+-
+-  # postgis config directory assumes /include /lib from the same root for json-c library
+-  NIX_LDFLAGS = "-L${stdenv.lib.getLib json_c}/lib";
+-
+-  dontDisableStatic = true;
+-  preConfigure = ''
+-    sed -i 's@/usr/bin/file@${file}/bin/file@' configure
+-    configureFlags="--datadir=$out/share --datarootdir=$out/share --bindir=$out/bin --with-gdalconfig=${gdal}/bin/gdal-config --with-jsondir=${json_c.dev}"
+-    makeFlags="PERL=${perl}/bin/perl datadir=$out/share pkglibdir=$out/lib bindir=$out/bin"
+-  '';
+-  postConfigure = ''
+-    sed -i "s|@mkdir -p \$(DESTDIR)\$(PGSQL_BINDIR)||g ;
+-            s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
+-            " \
+-        "raster/loader/Makefile";
+-    sed -i "s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
+-            " \
+-        "raster/scripts/python/Makefile";
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Geographic Objects for PostgreSQL";
+-    homepage = http://postgis.refractions.net;
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.marcweber ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+new file mode 100644
+index 000000000000..a577d318523d
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -0,0 +1,105 @@
++{ fetchurl
++, stdenv
++, perl
++, libxml2
++, postgresql
++, geos
++, proj
++, gdal
++, json_c
++, pkgconfig
++, file
++}:
 +
-+  # all postgresql packages, including extensions
-+  inherit (import ../servers/sql/postgresql/packages.nix { inherit pkgs; })
-+    postgresql93Packages
-+    postgresql94Packages
-+    postgresql95Packages
-+    postgresql96Packages
-+    postgresql10Packages;
++  /*
 +
-+  # the default postgres version + package set
-+  postgresqlPackages = postgresql96Packages;
-+  postgresql         = postgresqlPackages.postgresql;
- 
--  inherit (callPackages ../servers/sql/postgresql { })
--    postgresql93
--    postgresql94
--    postgresql95
--    postgresql96
--    postgresql10;
-+  # named attributes for non-default versions of postgresql by itself.
-+  postgresql93 = postgresql93Packages.postgresql;
-+  postgresql94 = postgresql94Packages.postgresql;
-+  postgresql95 = postgresql95Packages.postgresql;
-+  postgresql96 = postgresql96Packages.postgresql;
-+  postgresql10 = postgresql10Packages.postgresql;
- 
-   # TODO FIXME: this name is a misnomer (see #38616), but might be in use in
-   # the wild. leave it for now, but remove this after 18.09 is released; it was
-   # already in 18.03 and it's too late for that, so we should keep it around
-   # for at least one more release as the 10.x series sees more updates.
-   postgresql100 = builtins.trace "The 'postgresql100' attribute was badly misnamed, and is deprecated; use 'postgresql10' instead"
--    postgresql10;
-+    postgresql10Packages.postgresql;
++  ### NixOS - usage:
++  ==================
 +
-+  ## -- miscellaneous postgresql-related packages.
- 
-   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
- 
-+  psqlodbc = callPackage ../development/libraries/psqlodbc { };
++    services.postgresql.extraPlugins = [ (pkgs.postgis.override { postgresql = pkgs.postgresql95; }) ];
 +
-+  ## -- deprecated top-level names for extensions. TODO FIXME: remove after 18.09
 +
-+  pgjwt = postgresqlPackages.callPackageWithDeprecation "pgjwt" ../servers/sql/postgresql/ext/pgjwt.nix {};
++  ### important Postgis implementation details:
++  =============================================
 +
-+  pg_repack = postgresqlPackages.callPackageWithDeprecation "pg_repack" ../servers/sql/postgresql/ext/pg_repack.nix {};
++    Postgis provides a shared library implementing many operations. They are
++    exposed to the Postgres SQL interpreter by special SQL queries eg:
 +
-+  pgroonga = postgresqlPackages.callPackageWithDeprecation "pgroonga" ../servers/sql/postgresql/ext/pgroonga.nix {};
++      CREATE FUNCTION [...]
++              AS '[..]liblwgeom', 'lwhistogram2d_in' LANGUAGE 'C' IMMUTABLE STRICT; -- WITH (isstrict);
 +
-+  pg_similarity = postgresqlPackages.callPackageWithDeprecation "pg_similarity" ../servers/sql/postgresql/ext/pg_similarity.nix {};
++   where liblwgeom is the shared library.
++   Postgis < 1.5 used absolute paths, in NixOS $libdir is always used.
 +
-+  pgtap = postgresqlPackages.callPackageWithDeprecation "pgtap" ../servers/sql/postgresql/ext/pgtap.nix {};
++   Thus if you want to use postgresql dumps which were created by non NixOS
++   systems you have to adopt the library path.
 +
-+  plv8 = postgresqlPackages.callPackageWithDeprecation "plv8" ../servers/sql/postgresql/ext/plv8.nix {
-+    v8 = v8_6_x;
++
++   ### TODO:
++   =========
++   the bin commands to have gtk gui:
++  */
++
++
++let
++  version = "2.4.4";
++  sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
++in stdenv.mkDerivation rec {
++  name = "postgis-${version}";
++
++  src = fetchurl {
++    url = "https://download.osgeo.org/postgis/source/postgis-${builtins.toString version}.tar.gz";
++    inherit sha256;
 +  };
 +
-+  timescaledb = postgresqlPackages.callPackageWithDeprecation "timescaledb" ../servers/sql/postgresql/ext/timescaledb.nix {};
++  # don't pass these vars to the builder
++  removeAttrs = ["sql_comments" "sql_srcs"];
 +
-+  tsearch_extras = postgresqlPackages.callPackageWithDeprecation "tsearch_extras" ../servers/sql/postgresql/ext/tsearch_extras.nix { };
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
 +
-+  ## ----- END: POSTGRESQL --------------------------------------------------------------
++  # create aliases for all commands adding version information
++  postInstall = ''
++    sql_srcs=$(for sql in ${builtins.toString sql_srcs}; do echo -n "$(find $out -iname "$sql") "; done )
 +
-   inherit (callPackage ../servers/monitoring/prometheus {
-     buildGoPackage = buildGo110Package;
-   })
-@@ -13412,8 +13421,6 @@ with pkgs;
-   prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix { };
-   prometheus-jmx-httpserver = callPackage ../servers/monitoring/prometheus/jmx-httpserver.nix {  };
++    for prog in $out/bin/*; do # */
++      ln -s $prog $prog-${version}
++    done
++
++    cp -r doc $out
++  '';
++
++  buildInputs = [ libxml2 postgresql geos proj perl gdal json_c pkgconfig ];
++
++  sql_comments = "postgis_comments.sql";
++
++  sql_srcs = ["postgis.sql" "spatial_ref_sys.sql"];
++
++  # postgis config directory assumes /include /lib from the same root for json-c library
++  NIX_LDFLAGS = "-L${stdenv.lib.getLib json_c}/lib";
++
++  dontDisableStatic = true;
++  preConfigure = ''
++    sed -i 's@/usr/bin/file@${file}/bin/file@' configure
++    configureFlags="--datadir=$out/share --datarootdir=$out/share --bindir=$out/bin --with-gdalconfig=${gdal}/bin/gdal-config --with-jsondir=${json_c.dev}"
++    makeFlags="PERL=${perl}/bin/perl datadir=$out/share pkglibdir=$out/lib bindir=$out/bin"
++  '';
++  postConfigure = ''
++    sed -i "s|@mkdir -p \$(DESTDIR)\$(PGSQL_BINDIR)||g ;
++            s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
++            " \
++        "raster/loader/Makefile";
++    sed -i "s|\$(DESTDIR)\$(PGSQL_BINDIR)|$prefix/bin|g
++            " \
++        "raster/scripts/python/Makefile";
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Geographic Objects for PostgreSQL";
++    homepage = http://postgis.refractions.net;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.marcweber ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 99a2ecf8f2ec..6c40fb1dcf93 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -31,6 +31,8 @@ let
  
--  psqlodbc = callPackage ../development/libraries/psqlodbc { };
+       cstore_fdw = callPackage ./ext/cstore_fdw.nix {};
+ 
++      postgis = callPackage ./ext/postgis.nix {};
++
+       pg_cron = callPackage ./ext/pg_cron.nix {};
+ 
+       pg_hll = callPackage ./ext/pg_hll.nix {};
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca624ead5465..13ad8e6ce0ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11566,8 +11566,6 @@ with pkgs;
+     buildPythonApplication click future six;
+   };
+ 
+-  postgis = callPackage ../development/libraries/postgis { };
 -
-   pure-ftpd = callPackage ../servers/ftp/pure-ftpd { };
+   protobuf = protobuf3_4;
  
-   pyIRCt = callPackage ../servers/xmpp/pyIRCt {};
+   protobuf3_5 = callPackage ../development/libraries/protobuf/3.5.nix { };
+@@ -13364,6 +13362,8 @@ with pkgs;
+ 
+   ## -- deprecated top-level names for extensions. TODO FIXME: remove after 18.09
+ 
++  postgis = postgresqlPackages.callPackageWithDeprecation "postgis" ../servers/sql/postgresql/ext/postgis.nix {};
++
+   pgjwt = postgresqlPackages.callPackageWithDeprecation "pgjwt" ../servers/sql/postgresql/ext/pgjwt.nix {};
+ 
+   pg_repack = postgresqlPackages.callPackageWithDeprecation "pg_repack" ../servers/sql/postgresql/ext/pg_repack.nix {};
