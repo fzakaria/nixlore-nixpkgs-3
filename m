@@ -1,54 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "aidabeorn" <aidabeorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] conan: 1.1.1 -> 1.2.3
-Date: Wed, 11 Apr 2018 10:30:16 +0000
-Message-ID: <38757.patch.13dadd48b5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <38757@nixpkgs.nixlore.dev>
-References: <38757@nixpkgs.nixlore.dev>
+Subject: Mopidy: Include pip modules with the installation of mopidy
+Date: Wed, 11 Apr 2018 10:31:11 +0000
+Message-ID: <38758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38757/commits/13dadd48b5eed7b65f55d3d4068d0fa0a7ba9944
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38758
+X-GitHub-Login: aidabeorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/conan/default.nix         | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-index 04d7d93455e9..849c722e5548 100644
---- a/pkgs/development/tools/build-managers/conan/default.nix
-+++ b/pkgs/development/tools/build-managers/conan/default.nix
-@@ -20,12 +20,12 @@ let newPython = python.override {
- };
- 
- in newPython.pkgs.buildPythonApplication rec {
--  version = "1.1.1"; # remove patch below when updating
-+  version = "1.2.3";
-   pname = "conan";
- 
-   src = newPython.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "1k1r401bc9fgmhd5n5f29mjcn346r3zdrm7p28nwpr2r2p3fslrl";
-+    sha256 = "623e92d99cd0f4ec92552b23af66a6bb066071e213659f502480bb9a96d7be23";
-   };
- 
-   checkInputs = with newPython.pkgs; [
-@@ -39,15 +39,7 @@ in newPython.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with newPython.pkgs; [
-     requests fasteners pyyaml pyjwt colorama patch
-     bottle pluginbase six distro pylint node-semver
--    future pygments mccabe
--  ];
--
--  patches = [
--    # already merged, remove with the next package update
--    (fetchpatch {
--      url = "https://github.com/conan-io/conan/commit/51cc4cbd51ac8f9b9efa2bf678a2d7810e273ff3.patch";
--      sha256 = "0d93g4hjpfk8z870imwdswkw5qba2h5zhfgwwijiqhr2pv7fl1y7";
--    })
-+    future pygments mccabe deprecation
-   ];
- 
-   preCheck = ''
+It would be nice if like with `services.mopidy.extensionPackages`, one could specify pip modules like `mopidy-mpris`, to allow for including newer modules that don't yet have a native nix package.
+
+
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.131792.becbe4dbe16 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.131792.becbe4dbe16"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38758
