@@ -1,80 +1,30 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.cysignals: init at 1.6.9
-Date: Wed, 11 Apr 2018 16:30:28 +0000
-Message-ID: <38781.patch.1ea9ea36846b@nixpkgs.nixlore.dev>
-In-Reply-To: <38781@nixpkgs.nixlore.dev>
-References: <38781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.2.0 -> 0.2.1
+Date: Wed, 11 Apr 2018 16:30:29 +0000
+Message-ID: <38770.c380514849@nixpkgs.nixlore.dev>
+In-Reply-To: <38770@nixpkgs.nixlore.dev>
+References: <38770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38781/commits/1ea9ea36846b5f92ea640d07240fb8970c387506
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38770#issuecomment-380514849
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cysignals/default.nix      | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/cysignals/default.nix
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38770&attempt_id=74c6a834-43cb-4071-8baa-5c92db8c5f30)
 
-diff --git a/pkgs/development/python-modules/cysignals/default.nix b/pkgs/development/python-modules/cysignals/default.nix
-new file mode 100644
-index 000000000000..c1fedecbff34
---- /dev/null
-+++ b/pkgs/development/python-modules/cysignals/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, cython
-+, sphinx
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cysignals";
-+  version = "1.6.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "003invnixqy1h4lb358vwrxykxzp15csaddkgq3pqqmswnva5908";
-+  };
-+
-+  hardeningDisable = [
-+    "fortify"
-+  ];
-+
-+  # currently fails, probably because of formatting changes in gdb 8.0
-+  doCheck = false;
-+
-+  preCheck = ''
-+    # Make sure cysignals-CSI is in PATH
-+    export PATH="$out/bin:$PATH"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    cython
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "Interrupt and signal handling for Cython";
-+    homepage = https://github.com/sagemath/cysignals/;
-+    maintainers = with lib.maintainers; [ timokau ];
-+    license = lib.licenses.lgpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7657ffc359d..372c59ffbb3c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1199,6 +1199,8 @@ in {
- 
-   cycler = callPackage ../development/python-modules/cycler { };
- 
-+  cysignals = callPackage ../development/python-modules/cysignals { };
-+
-   dlib = buildPythonPackage rec {
-     inherit (pkgs.dlib) name src nativeBuildInputs meta;
- 
+The following builds were skipped because they don't evaluate on x86_64-darwin: bubblewrap
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `bubblewrap' because:
+[31;1merror:[0m while evaluating the attribute 'nativeBuildInputs' of the derivation 'bubblewrap-0.2.1' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
+while evaluating 'getOutput' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/attrsets.nix[0m:450:23, called from undefined position:
+while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/stdenv/generic/make-derivation.nix[0m:90:17, called from undefined position:
+while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13668:12:
+while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
+while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/libcap/default.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
+assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/libcap/default.nix[0m:2:1
+
+```
