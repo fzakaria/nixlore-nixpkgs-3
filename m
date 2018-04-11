@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bubblewrap: 0.2.0 -> 0.2.1
-Date: Wed, 11 Apr 2018 14:14:17 +0000
-Message-ID: <38770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bubblewrap: 0.2.0 -> 0.2.1
+Date: Wed, 11 Apr 2018 14:14:18 +0000
+Message-ID: <38770.patch.7983acb3c38a@nixpkgs.nixlore.dev>
+In-Reply-To: <38770@nixpkgs.nixlore.dev>
+References: <38770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38770/commits/7983acb3c38aafc14bb9cf4f33c8088509afcae6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/k02fh24ypj5gzazl8qknff4wi7xn0hp6-bubblewrap-0.2.1/bin/bwrap --version’ and found version 0.2.1
 - found 0.2.1 with grep in /nix/store/k02fh24ypj5gzazl8qknff4wi7xn0hp6-bubblewrap-0.2.1
 - directory tree listing: https://gist.github.com/9ee4cdd00b90b74f8599566d9ed1d5d0
-
-
-
-cc @konimex for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38770
-base-commit: 2483a0d0c192cb301f6d0c816fa596c668b645e4
+ pkgs/tools/admin/bubblewrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/bubblewrap/default.nix b/pkgs/tools/admin/bubblewrap/default.nix
+index 4ccdbc204f0a..a5e0186fa2dc 100644
+--- a/pkgs/tools/admin/bubblewrap/default.nix
++++ b/pkgs/tools/admin/bubblewrap/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bubblewrap-${version}";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/projectatomic/bubblewrap/releases/download/v${version}/${name}.tar.xz";
+-    sha256 = "0ahw30ngpclk3ssa81cb7ydc6a4xc5dpqn6kmxfpc9xr30vimdnc";
++    sha256 = "1qhzwgpfsw66hcv5kqc7i4dbzhxr8drrqn3md4grcp7dn02wif2l";
+   };
+ 
+   nativeBuildInputs = [ libcap libxslt docbook_xsl ];
