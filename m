@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
-Date: Wed, 11 Apr 2018 10:46:53 +0000
-Message-ID: <38753.c380409172@nixpkgs.nixlore.dev>
+Date: Wed, 11 Apr 2018 10:46:57 +0000
+Message-ID: <38753.c380409192@nixpkgs.nixlore.dev>
 In-Reply-To: <38753@nixpkgs.nixlore.dev>
 References: <38753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38753#issuecomment-380409172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38753#issuecomment-380409192
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38753&attempt_id=13a1bf9a-d7d9-40fc-b7a3-bcc62678fcc2)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38753&attempt_id=cc0d1c4a-1bcd-44ae-9bbe-835f2a59f67a)
 
-Attempted: radare2
+The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
 
 Partial log (click to expand)
 ```
-/nix/store/r4fj8q8vj2pwmavzgn2nqq43d3ilsrqv-radare2-2.5.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
