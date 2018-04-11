@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.6.10 -> 3.6.15 (and various improvements)
-Date: Wed, 11 Apr 2018 04:15:43 +0000
-Message-ID: <35194.c380321830@nixpkgs.nixlore.dev>
-In-Reply-To: <35194@nixpkgs.nixlore.dev>
-References: <35194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meson: fix rpath fixup
+Date: Wed, 11 Apr 2018 14:03:14 +0000
+Message-ID: <35513.c380463421@nixpkgs.nixlore.dev>
+In-Reply-To: <35513@nixpkgs.nixlore.dev>
+References: <35513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35194#issuecomment-380321830
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#issuecomment-380463421
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I have this fixed in 037e5d863b6797270607cd7e148bff71e6eb384e
+For now, you could re-add the removed `postFixup` phase to the `systemd-cryptsetup-generator`.
