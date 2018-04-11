@@ -1,16 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: 2.16.2 -> 2.17.0
-Date: Wed, 11 Apr 2018 15:56:36 +0000
-Message-ID: <38763.c380504142@nixpkgs.nixlore.dev>
-In-Reply-To: <38763@nixpkgs.nixlore.dev>
-References: <38763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unix-tools: Cleanup and more tweaks
+Date: Wed, 11 Apr 2018 15:57:07 +0000
+Message-ID: <38712.c380504326@nixpkgs.nixlore.dev>
+In-Reply-To: <38712@nixpkgs.nixlore.dev>
+References: <38712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38763#issuecomment-380504142
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712#issuecomment-380504326
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is such a mess now with the staging merges and reverts interleaved.
-This one should be merged to staging, and 2601941 to master.
+After much confusion from my side: If `singleBinary` does what I think it does, this seems like a sensible patch.
