@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] altcoins.bitcoin-abc: 0.16.2 -> 0.17.0
-Date: Wed, 11 Apr 2018 08:54:43 +0000
-Message-ID: <38743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altcoins.bitcoin-abc: 0.16.2 -> 0.17.0
+Date: Wed, 11 Apr 2018 08:54:44 +0000
+Message-ID: <38743.patch.ad0045db87f9@nixpkgs.nixlore.dev>
+In-Reply-To: <38743@nixpkgs.nixlore.dev>
+References: <38743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38743/commits/ad0045db87f997c02eb0e5e317f61601c7b31882
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,27 @@ These checks were done:
 - ran ‘/nix/store/vwqhg8q3z2dd624hwhfgi5w0n26674xm-bitcoin-abc-0.17.0/bin/test_bitcoin --help’ got 0 exit code
 - found 0.17.0 with grep in /nix/store/vwqhg8q3z2dd624hwhfgi5w0n26674xm-bitcoin-abc-0.17.0
 - directory tree listing: https://gist.github.com/986ce04c77ecd347fc83c78829ee2005
-
-
-
-cc @Lassulus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38743
-base-commit: a63ee3c35672a694a06293e734fffade1b866a00
+ pkgs/applications/altcoins/bitcoin-abc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/bitcoin-abc.nix b/pkgs/applications/altcoins/bitcoin-abc.nix
+index 219ab5d4f805..35488732117d 100644
+--- a/pkgs/applications/altcoins/bitcoin-abc.nix
++++ b/pkgs/applications/altcoins/bitcoin-abc.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
+ stdenv.mkDerivation rec {
+ 
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
+-  version = "0.16.2";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-ABC";
+     repo = "bitcoin-abc";
+     rev = "v${version}";
+-    sha256 = "0d5npn4p321jqsbqjxkbv0ncvs2hp9vdp30np6n8n53f896cxl92";
++    sha256 = "1s2y29h2q4fnbrfg2ig1cd3h7g3kdcdyrfq7znq1ndnh8xj1j489";
+   };
+ 
+   patches = [ ./fix-bitcoin-qt-build.patch ];
