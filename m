@@ -1,24 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clarify dependency declaration in manual
-Date: Wed, 11 Apr 2018 10:42:33 +0000
-Message-ID: <38760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
+Date: Wed, 11 Apr 2018 10:44:20 +0000
+Message-ID: <38754.rc180709990@nixpkgs.nixlore.dev>
+In-Reply-To: <38754.patch.6dc287802a9c@nixpkgs.nixlore.dev>
+References: <38754@nixpkgs.nixlore.dev> <38754.patch.6dc287802a9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38760
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#discussion_r180709990
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 12 different dependency types described in the manual with very long text.
+> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
+> @@ -1,37 +1,81 @@
+> [...]
+> +  pkgVer = "2018_01_15-13_02";
+> +  name = "${pname}-${version}";
+>  
+>    src = fetchurl {
+> -    url = "ftp://ftp.gap-system.org/pub/gap/gap48/tar.gz/${baseName}${version}_${pkgVer}.tar.gz";
+> -    sha256 = "1rmb0lj43avv456sjwb7ia3y0wwk5shlqylpkdwnnqpjnvjbnzv6";
+> +    # https://www.gap-system.org/Releases/
+> +    # newer versions (4.9.0) are available, but still considered beta (https://github.com/gap-system/gap/wiki/GAP-4.9-release-notes)
 
-In practice i see mostly _buildInputs_ and _nativeBuildInputs_ used, but right now (i'm a bit tired) i can't tell the difference from the description.
-
-There are sentences like: "This means a -1 host and -1 target offset from the new derivation's platforms." Maybe i have to read the long preamble, but i only need a short reference right now.
-
-I think there are buildtime dependencies and runtime dependencies. Why are 12 different typed needed with cryptic names like depsBuildBuild? Could this be more user friendly? Other distributions have only one type of dependencies.
-
-Could we clean up that section to have less text, more on point descriptions and maybe a graphic, that shows the difference in one view.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38760
+If you change anything else, this comment should probably go up near the version declaration.
