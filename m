@@ -1,21 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpy2: unbreak build
-Date: Wed, 11 Apr 2018 23:19:34 +0000
-Message-ID: <38814.rc180926052@nixpkgs.nixlore.dev>
-In-Reply-To: <38814.patch.2dcb1026a335@nixpkgs.nixlore.dev>
-References: <38814@nixpkgs.nixlore.dev> <38814.patch.2dcb1026a335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashing: init at 2018-02-15
+Date: Wed, 11 Apr 2018 23:23:44 +0000
+Message-ID: <38813.rc180926666@nixpkgs.nixlore.dev>
+In-Reply-To: <38813.patch.0f3291416404@nixpkgs.nixlore.dev>
+References: <38813@nixpkgs.nixlore.dev> <38813.patch.0f3291416404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38814#discussion_r180926052
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#discussion_r180926666
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12491,25 +12490,39 @@ in {
->    rpmfluff = callPackage ../development/python-modules/rpmfluff {};
->  
->    rpy2 = buildPythonPackage rec {
+> diff --git a/pkgs/tools/misc/dashing/default.nix b/pkgs/tools/misc/dashing/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    inherit rev;
+> +    url = "https://github.com/technosophos/dashing";
+> +    sha256 = "066njyk3c1fqqr0v6aa6knp3dnksmh6hnl9d84fgd4wzyw3ma2an";
+> +  };
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  # TODO: add metadata https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
 
-Can you also move it to an external file in `pkgs/development/python-modules` and reference it here with `callPackage`?
+Please add at least basic metadata! :)
