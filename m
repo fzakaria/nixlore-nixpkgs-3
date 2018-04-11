@@ -1,34 +1,32 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] keyring: disable testing
-Date: Wed, 11 Apr 2018 07:48:04 +0000
-Message-ID: <38738.patch.b6567229a2a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] i3pystatus: set LC_TIME by default
+Date: Wed, 11 Apr 2018 07:48:05 +0000
+Message-ID: <38738.patch.493ef304a059@nixpkgs.nixlore.dev>
 In-Reply-To: <38738@nixpkgs.nixlore.dev>
 References: <38738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738/commits/b6567229a2a43e20ff2de0189382e20135b53dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738/commits/493ef304a059ea3239797eb47fb312d5bca44a0a
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: #38483
 ---
- pkgs/development/python-modules/keyring/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/window-managers/i3/pystatus.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index 2029eabba026..ce5bb315581d 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -17,7 +17,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+index abf25e738a80..1fed92764c10 100644
+--- a/pkgs/applications/window-managers/i3/pystatus.nix
++++ b/pkgs/applications/window-managers/i3/pystatus.nix
+@@ -20,7 +20,8 @@ python3Packages.buildPythonApplication rec {
  
-   propagatedBuildInputs = [ entrypoints ] ++ stdenv.lib.optional stdenv.isLinux secretstorage;
+   libpulseaudioPath = stdenv.lib.makeLibraryPath [ libpulseaudio ];
+   ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${libpulseaudioPath}\"";
+-  makeWrapperArgs = [ ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
++  # LC_TIME != C results in locale.Error: unsupported locale setting
++  makeWrapperArgs = [ "--set LC_TIME C" ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
  
--  doCheck = !stdenv.isDarwin;
-+  # all tests with flake8 are broken right now
-+  # https://github.com/tholo/pytest-flake8/issues/45
-+  doCheck = false;
- 
-   checkPhase = ''
-     py.test
+   postInstall = ''
+     makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
