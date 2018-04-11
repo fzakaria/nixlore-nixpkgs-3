@@ -1,20 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "KingOfThePirates" <KingOfThePirates@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iproute2's buildFlags do not reference the derivation
-Date: Thu, 22 Mar 2018 16:28:40 +0000
-Message-ID: <23625.c375369910@nixpkgs.nixlore.dev>
-In-Reply-To: <23625@nixpkgs.nixlore.dev>
-References: <23625@nixpkgs.nixlore.dev>
+Subject: Re: Set man page path correctly
+Date: Wed, 11 Apr 2018 19:00:05 +0000
+Message-ID: <23601.c380560638@nixpkgs.nixlore.dev>
+In-Reply-To: <23601@nixpkgs.nixlore.dev>
+References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23625#issuecomment-375369910
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-380560638
+X-GitHub-Login: KingOfThePirates
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do this for now:
-```
-  environment.etc."iproute2/rt_tables".text = ''
-    200 hetzner
-  '';
-```
+I know `nix-env -iA nixos.man-old` sets the path to work when installed and puts it back when you uninstall, if this helps. After the install, look in /nix/store/...-man-1.6g/lib/man.conf
