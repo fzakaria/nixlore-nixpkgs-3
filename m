@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.0.0 -> 4.0.1
-Date: Wed, 11 Apr 2018 05:55:19 +0000
-Message-ID: <38723.c380335997@nixpkgs.nixlore.dev>
-In-Reply-To: <38723@nixpkgs.nixlore.dev>
-References: <38723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-jena-fuseki: 3.6.0 -> 3.7.0
+Date: Wed, 11 Apr 2018 06:06:26 +0000
+Message-ID: <38725.c380337868@nixpkgs.nixlore.dev>
+In-Reply-To: <38725@nixpkgs.nixlore.dev>
+References: <38725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38723#issuecomment-380335997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38725#issuecomment-380337868
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38723&attempt_id=d0c09578-3a50-46d4-8940-1bab3cc94c9b)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38725&attempt_id=dbb6fa42-9c98-4e4d-88fe-05f0d0b1c26b)
 
-Attempted: krita
+The following builds were skipped because they don't evaluate on x86_64-darwin: apache-jena-fuseki
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/lib/libkritatextlayout.so.16.0.0
-shrinking /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/lib/libkritatext.so.16.0.0
-shrinking /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/lib/libkritalibkra.so.16.0.0
-shrinking /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/lib/libkritalibpaintop.so.16.0.0
-shrinking /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/bin/krita
-strip is /nix/store/fzcs0fn6bb04m82frhlb78nc03ny3w55-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/lib  /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1/bin
-patching script interpreter paths in /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1
-checking for references to /build in /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1...
-postPatchMkspecs
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
