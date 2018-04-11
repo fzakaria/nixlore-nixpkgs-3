@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme service: generate a CA for self-signed certificate
-Date: Wed, 11 Apr 2018 15:15:39 +0000
-Message-ID: <38372.c380489509@nixpkgs.nixlore.dev>
-In-Reply-To: <38372@nixpkgs.nixlore.dev>
-References: <38372@nixpkgs.nixlore.dev>
+Subject: Re: Bazel can't find ar
+Date: Wed, 11 Apr 2018 15:16:53 +0000
+Message-ID: <38471.c380489984@nixpkgs.nixlore.dev>
+In-Reply-To: <38471@nixpkgs.nixlore.dev>
+References: <38471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38372#issuecomment-380489509
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38471#issuecomment-380489984
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I don't think this is an upstream issue -- they expect their own generated files to be there after all. We can patch the check but I liked the approach of making our self-signed certificates closer to the actual ones more -- no hard opinion here though.
+@abbradar I tried this with this commit: https://github.com/boothead/nixpkgs/commit/a791221178c0b1f7c076da234c193d2de93fda9d It doesn't seem to have made a difference.
