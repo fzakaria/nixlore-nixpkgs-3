@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cysignals init
-Date: Wed, 11 Apr 2018 21:30:59 +0000
-Message-ID: <38781.rc180904526@nixpkgs.nixlore.dev>
-In-Reply-To: <38781.patch.1ea9ea36846b@nixpkgs.nixlore.dev>
-References: <38781@nixpkgs.nixlore.dev> <38781.patch.1ea9ea36846b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: move FDK codec to optional choice
+Date: Wed, 11 Apr 2018 21:33:08 +0000
+Message-ID: <38809.rc180905080@nixpkgs.nixlore.dev>
+In-Reply-To: <38809.rc180894523@nixpkgs.nixlore.dev>
+References: <38809@nixpkgs.nixlore.dev> <38809.rc180894523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38781#discussion_r180904526
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38809#discussion_r180905080
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cysignals/default.nix b/pkgs/development/python-modules/cysignals/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    sha256 = "003invnixqy1h4lb358vwrxykxzp15csaddkgq3pqqmswnva5908";
-> +  };
-> +
-> +  hardeningDisable = [
-> +    "fortify"
-> +  ];
-> +
-> +  # currently fails, probably because of formatting changes in gdb 8.0
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -75,7 +75,6 @@ stdenv.mkDerivation rec {
+>    configureFlags = [
+>      "--disable-df-fetch"
+>      "--disable-df-verify"
+> -    "--enable-fdk-aac"
 
-If you can, please open an upstream issue about that.
+Yes, you can install it using `pkgs.handbrake.override { useFdk = true; }`.
