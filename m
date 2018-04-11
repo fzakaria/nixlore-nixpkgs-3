@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] di: 4.44 -> 4.45
-Date: Wed, 11 Apr 2018 08:21:16 +0000
-Message-ID: <38741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] di: 4.44 -> 4.45
+Date: Wed, 11 Apr 2018 08:21:17 +0000
+Message-ID: <38741.patch.4a89e6faf088@nixpkgs.nixlore.dev>
+In-Reply-To: <38741@nixpkgs.nixlore.dev>
+References: <38741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38741/commits/4a89e6faf088d27072129a2be143f05793261f87
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/lywps7y61srkjdi9pr5dv5dwjz8290mk-di-4.45/bin/di --help’ got 0 exit code
 - found 4.45 with grep in /nix/store/lywps7y61srkjdi9pr5dv5dwjz8290mk-di-4.45
 - directory tree listing: https://gist.github.com/1cd553895ef02afdac0366bfee9f022e
-
-
-
-cc @manveru @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38741
-base-commit: e4fd05449ede28da9672e4b96021fb2a7a949f3e
+ pkgs/tools/system/di/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
+index 8bc94b64be99..54c9bbb14060 100644
+--- a/pkgs/tools/system/di/default.nix
++++ b/pkgs/tools/system/di/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "di-${version}";
+-  version = "4.44";
++  version = "4.45";
+ 
+   src = fetchurl {
+     url = "http://gentoo.com/di/${name}.tar.gz";
+-    sha256 = "0803lp8kd3mp1jcm17i019xiqxdy85hhs6xk67zib8gmvg500gcn";
++    sha256 = "18z56rprhpm6y0s7pqs19yf7ilq7n50020qzxdm9yra77ivdr09z";
+   };
+ 
+   makeFlags = [ "INSTALL_DIR=$(out)" ];
