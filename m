@@ -1,55 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.js_of_ocaml-tyxml: init at 3.1.0
-Date: Wed, 11 Apr 2018 17:57:37 +0000
-Message-ID: <38792.patch.de6b228fca22@nixpkgs.nixlore.dev>
-In-Reply-To: <38792@nixpkgs.nixlore.dev>
-References: <38792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus-glib: 0.108 -> 0.110
+Date: Wed, 11 Apr 2018 18:05:42 +0000
+Message-ID: <38736.c380544017@nixpkgs.nixlore.dev>
+In-Reply-To: <38736@nixpkgs.nixlore.dev>
+References: <38736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38792/commits/de6b228fca22c9eacb3b6277e458f52a30775729
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38736#issuecomment-380544017
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/js_of_ocaml/tyxml.nix            | 16 ++++++++++++++++
- pkgs/top-level/ocaml-packages.nix                |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix
+NEWS
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix b/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix
-new file mode 100644
-index 000000000000..041fd71f92fa
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, ocaml, findlib, jbuilder, js_of_ocaml-compiler
-+, js_of_ocaml-ppx, ocaml-migrate-parsetree, ppx_tools_versioned
-+, js_of_ocaml, reactivedata, tyxml
-+}:
-+
-+stdenv.mkDerivation rec {
-+	name = "js_of_ocaml-tyxml-${version}";
-+
-+	inherit (js_of_ocaml-compiler) version src installPhase meta;
-+
-+	buildInputs = [ ocaml findlib jbuilder js_of_ocaml-ppx ocaml-migrate-parsetree ppx_tools_versioned ];
-+
-+	propagatedBuildInputs = [ js_of_ocaml reactivedata tyxml ];
-+
-+	buildPhase = "jbuilder build -p js_of_ocaml-tyxml";
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f101a883df3c..72bcc45c48e6 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -334,6 +334,8 @@ let
- 
-     js_of_ocaml-ppx_deriving_json = callPackage ../development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix {};
- 
-+    js_of_ocaml-tyxml = callPackage ../development/tools/ocaml/js_of_ocaml/tyxml.nix {};
-+
-     jsonm = callPackage ../development/ocaml-modules/jsonm { };
- 
-     lablgl = callPackage ../development/ocaml-modules/lablgl { };
+```
+dbus-glib is deprecated, please use GDBus in new GLib-based projects.
+
+dbus-glib 0.110 (2018-01-29)
+============================
+
+The “sphere tank” release.
+
+Dependencies:
+
+• GLib 2.40 is required
+
+Enhancements:
+
+• The GLib main-loop glue, "dbus-gmain", is now available as a separate
+  subproject (the dbus-gmain branch in dbus-glib's git repository) for
+  embedding in larger projects like dbus-glib and dbus-python via the
+  `git subtree` or `git submodule` commands. This removes dbus-python's
+  dependency on the rest of dbus-glib.
+
+Fixes:
+
+• autogen.sh can now detect gtk-doc >= 1.26.
+
+• More files have per-file copyright information.
+```
