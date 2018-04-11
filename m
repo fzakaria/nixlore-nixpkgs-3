@@ -1,20 +1,15 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaTools: 1.1.5 -> 1.1.6
-Date: Wed, 11 Apr 2018 11:57:33 +0000
-Message-ID: <38742.c380426177@nixpkgs.nixlore.dev>
-In-Reply-To: <38742@nixpkgs.nixlore.dev>
-References: <38742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
+Date: Wed, 11 Apr 2018 11:57:40 +0000
+Message-ID: <38754.c380426209@nixpkgs.nixlore.dev>
+In-Reply-To: <38754@nixpkgs.nixlore.dev>
+References: <38754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38742#issuecomment-380426177
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380426209
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I don't use NixOs at the moment but ideally this package wouldn't need any changes afaict from the changelog..
-
-https://alsa-project.org/main/index.php/Changes_v1.1.5_v1.1.6
-
-Have fun,
-Flo
+@timokau re: Hydra: I think buildfarm and cache are more size-sensitive than buildtime-sensitive, and 7 minutes for a large package doesn't sound that bad for a local build.
