@@ -1,69 +1,27 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m4ri: init at 20140914
-Date: Wed, 11 Apr 2018 11:14:34 +0000
-Message-ID: <38762.patch.280b421cbb01@nixpkgs.nixlore.dev>
-In-Reply-To: <38762@nixpkgs.nixlore.dev>
-References: <38762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] git: 2.16.2 -> 2.17.0
+Date: Wed, 11 Apr 2018 11:21:28 +0000
+Message-ID: <38763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38762/commits/280b421cbb0187bb3655b2bef1e91d75c22b48f9
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38763
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/m4ri/default.nix   | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/m4ri/default.nix
+Fixed the perl lib path issues detected in #38636
 
-diff --git a/pkgs/development/libraries/science/math/m4ri/default.nix b/pkgs/development/libraries/science/math/m4ri/default.nix
-new file mode 100644
-index 000000000000..b9ee1e2a10d7
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/m4ri/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv
-+, fetchFromBitbucket
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "20140914";
-+  name = "m4ri-${version}";
-+
-+  src = fetchFromBitbucket {
-+    owner = "malb";
-+    repo = "m4ri";
-+    rev = "release-${version}";
-+    sha256 = "0xfg6pffbn8r1s0y7bn9b8i55l00d41dkmhrpf7pwk53qa3achd3";
-+  };
-+
-+  doCheck = true;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://malb.bitbucket.io/m4ri/;
-+    description = "Library to do fast arithmetic with dense matrices over F_2";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ timokau ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9bbbbf396c5..169d353e241c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19845,6 +19845,8 @@ with pkgs;
- 
-   liblbfgs = callPackage ../development/libraries/science/math/liblbfgs { };
- 
-+  m4ri = callPackage ../development/libraries/science/math/m4ri { };
-+
-   nasc = callPackage ../applications/science/math/nasc { };
- 
-   openblas = callPackage ../development/libraries/science/math/openblas { };
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38763
+base-commit: d117204d1727d9216580e8990a630b5b84503789
