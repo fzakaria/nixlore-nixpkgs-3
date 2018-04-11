@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grpc: 1.10.0 -> 1.10.1
-Date: Wed, 11 Apr 2018 06:20:38 +0000
-Message-ID: <38728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grpc: 1.10.0 -> 1.10.1
+Date: Wed, 11 Apr 2018 06:20:39 +0000
+Message-ID: <38728.patch.4ae2488e80e7@nixpkgs.nixlore.dev>
+In-Reply-To: <38728@nixpkgs.nixlore.dev>
+References: <38728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38728/commits/4ae2488e80e71c41b2aaa98e82e7d37b5df19eaf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,7 +33,25 @@ These checks were done:
 - ran ‘/nix/store/w2ilavnccdbnkb9dzh3md863fqmdjdbw-grpc-1.10.1/bin/gen_percent_encoding_tables help’ got 0 exit code
 - found 1.10.1 with grep in /nix/store/w2ilavnccdbnkb9dzh3md863fqmdjdbw-grpc-1.10.1
 - directory tree listing: https://gist.github.com/dc70d4a21aaa0b79ffe8dca6d80841f0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38728
-base-commit: d9dc680c307118d2fb51189589b3b1c3dffbfbcc
+ pkgs/development/libraries/grpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 9f9166e43c9f..fc1f186a219e 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, cmake, zlib, c-ares, pkgconfig, openssl, protobuf, gflags }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.10.0";
++  version = "1.10.1";
+   name = "grpc-${version}";
+   src = fetchurl {
+     url = "https://github.com/grpc/grpc/archive/v${version}.tar.gz";
+-    sha256 = "0wngrb44bpryrvrnx5y1ncrhi2097qla929wqjwvs0razbk3v9rr";
++    sha256 = "0l721r24d6wz889vz4g6i67ijz0zc0ah967i3immi90zdmjwlyjg";
+   };
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ zlib c-ares c-ares.cmake-config openssl protobuf gflags ];
