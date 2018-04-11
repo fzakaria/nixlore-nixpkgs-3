@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbatticon: 1.6.7 -> 1.6.8
-Date: Wed, 11 Apr 2018 09:22:20 +0000
-Message-ID: <38747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbatticon: 1.6.7 -> 1.6.8
+Date: Wed, 11 Apr 2018 09:22:21 +0000
+Message-ID: <38747.patch.e6ca8b59002e@nixpkgs.nixlore.dev>
+In-Reply-To: <38747@nixpkgs.nixlore.dev>
+References: <38747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38747/commits/e6ca8b59002e13fd01387efd8033fa13af6c7604
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/b9f5y9awpbx1m193hrb57bwv70xg08cb-cbatticon-1.6.8/bin/cbatticon --version’ and found version 1.6.8
 - found 1.6.8 with grep in /nix/store/b9f5y9awpbx1m193hrb57bwv70xg08cb-cbatticon-1.6.8
 - directory tree listing: https://gist.github.com/248717637ae5df50bb8a3da4134c627b
-
-
-
-cc @domenkozar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38747
-base-commit: a63ee3c35672a694a06293e734fffade1b866a00
+ pkgs/applications/misc/cbatticon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cbatticon/default.nix b/pkgs/applications/misc/cbatticon/default.nix
+index 0c71b3ffb0ad..01511b41b08d 100644
+--- a/pkgs/applications/misc/cbatticon/default.nix
++++ b/pkgs/applications/misc/cbatticon/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "cbatticon-${version}";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "valr";
+     repo = "cbatticon";
+     rev = version;
+-    sha256 = "0rm1rpq81cxjwd4f11c3ivg5hwsd08qm47vdn16yr1cmm2cw4r2d";
++    sha256 = "16g26vin1693dbdr9qsnw36fdchx394lp79gvp7gcbw0w1ny9av6";
+   };
+ 
+   makeFlags = "PREFIX=$(out)";
