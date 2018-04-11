@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipmiutil: 3.0.8 -> 3.0.9
-Date: Wed, 11 Apr 2018 04:20:18 +0000
-Message-ID: <38720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipmiutil: 3.0.8 -> 3.0.9
+Date: Wed, 11 Apr 2018 04:20:19 +0000
+Message-ID: <38720.patch.a1c7d0956461@nixpkgs.nixlore.dev>
+In-Reply-To: <38720@nixpkgs.nixlore.dev>
+References: <38720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38720/commits/a1c7d09564611692f07e3d71888a1ef9282c4857
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,26 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/07c1ae6261a326cebbed6e5e7d24f23b
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38720
-base-commit: 2e855dc6b0cd88767a8a5df2faff9e66e1cd7f18
+ pkgs/tools/system/ipmiutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/ipmiutil/default.nix b/pkgs/tools/system/ipmiutil/default.nix
+index fdefb508fe51..6b206ea8761a 100644
+--- a/pkgs/tools/system/ipmiutil/default.nix
++++ b/pkgs/tools/system/ipmiutil/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   baseName = "ipmiutil";
+-  version = "3.0.8";
++  version = "3.0.9";
+   name = "${baseName}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/${baseName}/${name}.tar.gz";
+-    sha256 = "0pqi63v9l95px1k0dh68gmbd4pbbpwy0pcg6nr5bi0zy898if135";
++    sha256 = "0j4lsfdj2bk1b1vw9l00zv1g4jan05p09szqbzxgqqw2lpnca4i7";
+   };
+ 
+   buildInputs = [ openssl ];
