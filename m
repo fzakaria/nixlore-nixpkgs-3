@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copyq: 3.3.0 -> 3.3.1
-Date: Wed, 11 Apr 2018 07:59:10 +0000
-Message-ID: <38739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copyq: 3.3.0 -> 3.3.1
+Date: Wed, 11 Apr 2018 07:59:11 +0000
+Message-ID: <38739.patch.e616a56d2130@nixpkgs.nixlore.dev>
+In-Reply-To: <38739@nixpkgs.nixlore.dev>
+References: <38739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38739/commits/e616a56d2130980e0d6a0b29058764abc9bbb21f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,27 @@ These checks were done:
 - ran ‘/nix/store/zdlh8alw6fa0kc0q41rn32i1cbf6azmp-CopyQ-3.3.1/bin/copyq help’ got 0 exit code
 - found 3.3.1 with grep in /nix/store/zdlh8alw6fa0kc0q41rn32i1cbf6azmp-CopyQ-3.3.1
 - directory tree listing: https://gist.github.com/985883e2caceb579cd9a6b4cf413c51d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38739
-base-commit: e4fd05449ede28da9672e4b96021fb2a7a949f3e
+ pkgs/applications/misc/copyq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+index 45bd417abb4f..75a402ba2319 100644
+--- a/pkgs/applications/misc/copyq/default.nix
++++ b/pkgs/applications/misc/copyq/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "CopyQ-${version}";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src  = fetchFromGitHub {
+     owner = "hluk";
+     repo = "CopyQ";
+     rev = "v${version}";
+-    sha256 = "0j46h87ifinkydi0m725p422m9svk3dpcz8dnrci4mxx0inn6qs3";
++    sha256 = "1jjb979dwdnkjca95yxzapbjpd6hr97hxz7sn614whvdv4vvpnyc";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
