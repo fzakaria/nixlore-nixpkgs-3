@@ -1,28 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.2 -> 2.17.0
-Date: Wed, 11 Apr 2018 23:39:47 +0000
-Message-ID: <38636.c380628811@nixpkgs.nixlore.dev>
-In-Reply-To: <38636@nixpkgs.nixlore.dev>
-References: <38636@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Wed, 11 Apr 2018 23:44:30 +0000
+Message-ID: <38642.c380629655@nixpkgs.nixlore.dev>
+In-Reply-To: <38642@nixpkgs.nixlore.dev>
+References: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38636#issuecomment-380628811
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-380629655
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dtzWill Now, how would you have avoided it ? I was indeed quite ashamed by this abysmal performance but could not find a perfect way to avoid it in the future.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=e208f6a6-5010-4235-8d7d-ae0a1ca797f7)
 
-I'm not sure, sorry for any implications it was a failure on your part (specifically or otherwise).
-I was just frustrated, hopefully understandably so, that my mistake (missing the perl problems) failed to prevent others from wasting time on it, repeatedly.  It seems like something that could be avoided, although as you point out it's difficult to identify any particular point of failure.
+Attempted: guake
 
-That said, this round got the issue more attention and some excellent investigation, so maybe it was for the best? :grin:
-
------
-
-Sounds like a bot would be best for detecting duplicate PR's, I certainly don't think you did anything wrong given your search query.  Would this be a reasonable feature for @GrahamcOfBorg to grow?
-
---------
-
-I agree tests would help here (catch the broken behavior).  I believe I've seen that talk, but will look again to make sure and revisit its points :).
+Partial log (click to expand)
+```
+   Compiling filetime v0.1.15
+   Compiling build_helper v0.1.0 (file:///build/rustc-1.25.0-src/src/build_helper)
+   Compiling rustc_binaryen v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_binaryen)
+   Compiling rustc_llvm v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_llvm)
+building of '/nix/store/0p4h4m63ki245n14vpk2xihn23lq1a4a-rustc-1.25.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/apcj2slll2axzpsnpyw7qxq0mymqdhly-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/qi8m0z84cdhfspfx4chzl5ffamky2pm6-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5ysb8xkdvpvzm4x0czkj4dlfzjzzyj09-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/93ya36fm9g1y7sgjf0vfynsmscnnginc-guake-3.1.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/93ya36fm9g1y7sgjf0vfynsmscnnginc-guake-3.1.0.drv' failed
+```
