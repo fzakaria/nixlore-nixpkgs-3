@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaPlugins: 1.1.5 -> 1.1.6
-Date: Wed, 11 Apr 2018 09:41:29 +0000
-Message-ID: <38745.c380392028@nixpkgs.nixlore.dev>
-In-Reply-To: <38745@nixpkgs.nixlore.dev>
-References: <38745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jmol: init at 14.29.12
+Date: Wed, 11 Apr 2018 09:43:55 +0000
+Message-ID: <38751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38745#issuecomment-380392028
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38751
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38745&attempt_id=227656e3-9923-4117-ba08-417c0cd07d3c)
+###### Motivation for this change
 
-Attempted: alsaPlugins
+jmol was not packaged.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib/alsa-lib/libasound_module_pcm_usb_stream.so
-shrinking /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib/alsa-lib/libasound_module_pcm_vdownmix.so
-shrinking /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib/alsa-lib/libasound_module_pcm_upmix.so
-shrinking /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib/alsa-lib/libasound_module_pcm_oss.so
-shrinking /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib/alsa-lib/libasound_module_ctl_oss.so
-strip is /nix/store/3zq400fri5dv7d30lpxlqm2v9y1iis6j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6/lib
-patching script interpreter paths in /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6
-checking for references to /build in /nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6...
-/nix/store/cq3ziqs3gryfdb1wdl8x5jx4p2cjlmyk-alsa-plugins-1.1.6
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38751
+base-commit: 726ee1dbb8fcca6a71998a0e828b09f5a2c00944
