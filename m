@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
-Date: Wed, 11 Apr 2018 18:26:18 +0000
-Message-ID: <38642.c380550364@nixpkgs.nixlore.dev>
-In-Reply-To: <38642@nixpkgs.nixlore.dev>
-References: <38642@nixpkgs.nixlore.dev>
+Subject: VisualVM has font issues
+Date: Wed, 11 Apr 2018 18:27:17 +0000
+Message-ID: <38793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-380550364
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38793
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=ddef6cd6-5276-49ef-b8b8-6f7b4dd36451)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: guake
+This is nearly identical to the issue to #29151, so maybe a fix similar to  #29634 will fix the issue. (Also, visualvm probably needs a version bump to the 1.4.x line).
 
-Partial log (click to expand)
-```
+### Steps to reproduce
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+Start `visualvm`
 
 
-```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.0-38-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(brandon): `"nixos-18.09pre133621.56fb68dcef4, nixpkgs-18.09pre133809.695897f799a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/brandon/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38793
