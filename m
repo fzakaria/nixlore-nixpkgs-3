@@ -1,27 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxima: add various fixes, re-add ecl support
-Date: Wed, 11 Apr 2018 21:10:00 +0000
-Message-ID: <38812.rc180899307@nixpkgs.nixlore.dev>
-In-Reply-To: <38812.patch.eb119b045a28@nixpkgs.nixlore.dev>
-References: <38812@nixpkgs.nixlore.dev> <38812.patch.eb119b045a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dashing: init at 2018-02-15
+Date: Wed, 11 Apr 2018 21:24:42 +0000
+Message-ID: <38813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38812#discussion_r180899307
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-> @@ -36,10 +38,43 @@ stdenv.mkDerivation ({
-> [...]
-> +    })
-> +  ];
-> +
->    # Failures in the regression test suite won't abort the build process. We run
->    # the suite only so that potential errors show up in the build log. See also:
->    # http://sourceforge.net/tracker/?func=detail&aid=3365831&group_id=4933&atid=104933.
-> -  doCheck = true;
-> +  doCheck = ecl == null; # one tests in rtest8 fails with ecl
+###### Motivation for this change
 
-Do you think disabling a single test is a bad idea? Comments can fall out of sync easier than code…
+I want to use this. I'd love if this gets into 18.03 even, but if not I don't care (I can backport locally).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38813
+base-commit: b5ca7fefc45ecec8695685d573db39612e26ae87
