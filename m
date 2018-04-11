@@ -1,23 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim pager prevents the automatic update of plugins requires typing
-Date: Wed, 11 Apr 2018 23:47:07 +0000
-Message-ID: <38748.c380630075@nixpkgs.nixlore.dev>
-In-Reply-To: <38748@nixpkgs.nixlore.dev>
-References: <38748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: fix build with glibc 2.27
+Date: Wed, 11 Apr 2018 23:48:27 +0000
+Message-ID: <38815.c380630285@nixpkgs.nixlore.dev>
+In-Reply-To: <38815@nixpkgs.nixlore.dev>
+References: <38815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38748#issuecomment-380630075
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815#issuecomment-380630285
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this too, I forget what I did to resolve it.  I believe the "</dev/null" is an attempt to address this, I'm not sure what the story is there (why doesn't it work, if it did previously?).
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38815&attempt_id=a4f9e204-a534-4dfa-b87a-15be3109c1a2)
 
-My shell history contains:
-```console
-$ nix run -I nixpkgs=$HOME/nixpkgs nixpkgs.vimPlugins.pluginnames2nix -c vim-plugin-names-to-nix </dev/null
+The following builds were skipped because they don't evaluate on aarch64-linux: avidemux
+
+Partial log (click to expand)
 ```
-Which is probably equivalent to what you're doing (err note how I set `nixpkgs=`, that's specific to my checkout location) if the `< /dev/null` is moved outside the quoted argument to `--command`? Might be worth trying that...
 
-It seems to resolve the pager issue but it's still running so I haven't checked if at the end the new metadata is in a working vim instance or not...
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
