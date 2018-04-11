@@ -1,15 +1,33 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into lcalc-init
-Date: Wed, 11 Apr 2018 18:38:47 +0000
-Message-ID: <38796.patch.8ac27c78e5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <38796@nixpkgs.nixlore.dev>
-References: <38796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] m4rie: init at 20150908
+Date: Wed, 11 Apr 2018 18:42:56 +0000
+Message-ID: <38797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38796/commits/8ac27c78e5b3a7d6538f86bd71460e6dbbd2fd52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38797
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8ac27c78e5b3a7d6538f86bd71460e6dbbd2fd52 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+~~This depends on #38762, do not merge before that.~~
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38797
+base-commit: 783204bdbc9bcc842d5f160f711411fd2496749d
