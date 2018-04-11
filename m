@@ -1,40 +1,64 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] handbrake: move FDK codec to optional choice
-Date: Wed, 11 Apr 2018 20:34:33 +0000
-Message-ID: <38809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] handbrake: add FDK as option
+Date: Wed, 11 Apr 2018 20:34:34 +0000
+Message-ID: <38809.patch.bd7fef8e9543@nixpkgs.nixlore.dev>
+In-Reply-To: <38809@nixpkgs.nixlore.dev>
+References: <38809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38809/commits/bd7fef8e954372e7498688558564453553dbbf41
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. Enabling FDK by default violates GPL2 license of HandBrake.
-https://github.com/HandBrake/HandBrake/issues/1273#issuecomment-380541329
-
-2. They had skew back in time: https://forum.handbrake.fr/viewtopic.php?f=33&t=34143
-This is a very serious question for them throught the years.
-
-3. Nix HandBrake is marked GPL2. And as such also allowed in free NixOS space. FDK codec has a weird non-free license that is not compatible with GPL2.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/handbrake/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38809
-base-commit: 4889d79b18bce79dd2fba321a7ab5488784a2d50
+diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+index 3e796275907c..1c97f9531f79 100644
+--- a/pkgs/applications/video/handbrake/default.nix
++++ b/pkgs/applications/video/handbrake/default.nix
+@@ -13,13 +13,13 @@
+   python2, pkgconfig, yasm, harfbuzz, zlib,
+   autoconf, automake, cmake, libtool, m4, jansson,
+   libass, libiconv, libsamplerate, fribidi, libxml2, bzip2,
+-  libogg, libopus, libtheora, libvorbis, libdvdcss, a52dec, fdk_aac,
++  libogg, libopus, libtheora, libvorbis, libdvdcss, a52dec,
+   lame, ffmpeg, libdvdread, libdvdnav, libbluray,
+   mp4v2, mpeg2dec, x264, x265, libmkv,
+   fontconfig, freetype, hicolor-icon-theme,
+   glib, gtk3, intltool, libnotify,
+   gst_all_1, dbus-glib, udev, libgudev, libvpx,
+-  useGtk ? true, wrapGAppsHook ? null, libappindicator-gtk3 ? null
++  useGtk ? true, wrapGAppsHook ? null, libappindicator-gtk3 ? null, useFdk ? false, fdk_aac ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -42,13 +42,13 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     fribidi fontconfig freetype jansson zlib
+     libass libiconv libsamplerate libxml2 bzip2
+-    libogg libopus libtheora libvorbis libdvdcss a52dec libmkv fdk_aac
++    libogg libopus libtheora libvorbis libdvdcss a52dec libmkv
+     lame ffmpeg libdvdread libdvdnav libbluray mp4v2 mpeg2dec x264 x265 libvpx
+   ] ++ (lib.optionals useGtk [
+     glib gtk3 libappindicator-gtk3 libnotify
+     gst_all_1.gstreamer gst_all_1.gst-plugins-base dbus-glib udev
+     libgudev
+-  ]);
++  ]) ++ (lib.optionals useFdk [fdk_aac]);
+ 
+   dontUseCmakeConfigure = true;
+ 
+@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--disable-df-fetch"
+     "--disable-df-verify"
+-    "--enable-fdk-aac"
+     (if useGtk then "--disable-gtk-update-checks" else "--disable-gtk")
++    (if useFdk then "--enable-fdk-aac"            else "")
+   ];
+ 
+   NIX_LDFLAGS = [
