@@ -1,31 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] conan: 1.1.1 -> 1.2.3
-Date: Wed, 11 Apr 2018 10:30:14 +0000
-Message-ID: <38757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.deprecation: init at 2.0.2
+Date: Wed, 11 Apr 2018 10:30:15 +0000
+Message-ID: <38757.patch.36ce7ac86716@nixpkgs.nixlore.dev>
+In-Reply-To: <38757@nixpkgs.nixlore.dev>
+References: <38757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38757/commits/36ce7ac867168e735c86db55529a00f8609d598c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/deprecation/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deprecation/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38757
-base-commit: 8bf523e17cc69e00c872a449aa8a31c484b72286
+diff --git a/pkgs/development/python-modules/deprecation/default.nix b/pkgs/development/python-modules/deprecation/default.nix
+new file mode 100644
+index 000000000000..63c3fcd74cac
+--- /dev/null
++++ b/pkgs/development/python-modules/deprecation/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, python, packaging, unittest2 }:
++
++buildPythonPackage rec {
++  pname = "deprecation";
++  version = "2.0.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "e8d0dc5a17d7d551730e5f23ff3a53fc9e438364b9efb47d41c3e9b05522eabe";
++  };
++
++  propagatedBuildInputs = [ packaging ];
++
++  checkInputs = [ unittest2 ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover
++  '';
++
++  meta = with lib; {
++    description = "A library to handle automated deprecations";
++    homepage = https://deprecation.readthedocs.io/;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ce9bde2c97d..b3ada10d65a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2101,6 +2101,8 @@ in {
+ 
+   demjson = callPackage ../development/python-modules/demjson { };
+ 
++  deprecation = callPackage ../development/python-modules/deprecation { };
++
+   derpconf = callPackage ../development/python-modules/derpconf { };
+ 
+   deskcon = self.buildPythonPackage rec {
