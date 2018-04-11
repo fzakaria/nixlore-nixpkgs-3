@@ -1,34 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim pager prevents the automatic update of plugins requires typing
-Date: Wed, 11 Apr 2018 09:29:57 +0000
-Message-ID: <38748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certbot: 0.22.2 -> 0.23.0
+Date: Wed, 11 Apr 2018 09:32:00 +0000
+Message-ID: <38744.c380389301@nixpkgs.nixlore.dev>
+In-Reply-To: <38744@nixpkgs.nixlore.dev>
+References: <38744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38748
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38744#issuecomment-380389301
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38744&attempt_id=efcee0bb-4e30-4f58-926a-0921f78794df)
 
-I tried adding 3 new vim plugins https://github.com/teto/nixpkgs/tree/vim-gutentags by running the command advised in `pkgs/misc/vim-plugins/default.nix`:
-`nix-shell -I nixpkgs=. -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix </dev/null"`
-but vim pager keeps asking for input:
+Attempted: certbot
+
+Partial log (click to expand)
 ```
-fetching git://github.com/junegunn/vim-easy-align
--- More --
-fetching git://github.com/thinca/vim-ft-diff_fold
--- More --
-fetching git://github.com/lambdalisue/vim-gista
--- More --
-fetching git://github.com/airblade/vim-gitgutter
--- More --
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
 
+IMPORTANT NOTES:
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
+
+/nix/store/laxf06dk86k50y1vz3dbyci5k3lv7m13-certbot-0.23.0
 ```
-I don't believe this is the expected behavior ? Maybe a flag should be passed when starting vim to ensure pager doesn't wait for input (or use a stock vim).
-
-Not sure who to ping ? /cc @MarcWeber
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38748
