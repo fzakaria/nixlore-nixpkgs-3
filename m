@@ -1,17 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dit: init at 0.4
-Date: Wed, 11 Apr 2018 04:46:13 +0000
-Message-ID: <38670.c380325739@nixpkgs.nixlore.dev>
-In-Reply-To: <38670@nixpkgs.nixlore.dev>
-References: <38670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmiutil: 3.0.8 -> 3.0.9
+Date: Wed, 11 Apr 2018 04:47:18 +0000
+Message-ID: <38720.c380325894@nixpkgs.nixlore.dev>
+In-Reply-To: <38720@nixpkgs.nixlore.dev>
+References: <38720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38670#issuecomment-380325739
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38720#issuecomment-380325894
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since i don't got a response in the upstream issue yet and they don't do very frequently releases i assume it will take some time until darwin is supported. So i removed darwin support for now (still have it in a dit-darwin branch in my nixpkgs fork).
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38720&attempt_id=cc8b1ba2-f2e3-4901-8cc9-d445e4d3adb5)
 
-So good to merge now from my side.
+The following builds were skipped because they don't evaluate on x86_64-darwin: ipmiutil
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
