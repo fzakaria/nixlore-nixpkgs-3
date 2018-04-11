@@ -1,77 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliquer: init at 1.21
-Date: Wed, 11 Apr 2018 18:34:39 +0000
-Message-ID: <38795.patch.2c23faa3d81f@nixpkgs.nixlore.dev>
-In-Reply-To: <38795@nixpkgs.nixlore.dev>
-References: <38795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeld: 1.8.0 -> 1.8.1
+Date: Wed, 11 Apr 2018 18:34:47 +0000
+Message-ID: <38772.c380552911@nixpkgs.nixlore.dev>
+In-Reply-To: <38772@nixpkgs.nixlore.dev>
+References: <38772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38795/commits/2c23faa3d81f69ea80260a659f041012678eef50
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38772#issuecomment-380552911
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/cliquer/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/cliquer/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38772&attempt_id=29f491d2-8f77-48e1-a212-446134f64318)
 
-diff --git a/pkgs/development/libraries/science/math/cliquer/default.nix b/pkgs/development/libraries/science/math/cliquer/default.nix
-new file mode 100644
-index 000000000000..2441aff9fa30
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/cliquer/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.21";
-+  name = "cliquer-${version}";
-+
-+  # autotoolized version of the original cliquer
-+  src = fetchFromGitHub {
-+    owner = "dimpase";
-+    repo = "autocliquer";
-+    rev = "v${version}";
-+    sha256 = "180i4qj1a25qfp75ig2d3144xfpb1dgcgpha0iqqghd7di4awg7z";
-+  };
-+
-+  doCheck = true;
-+
-+  buildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://users.aalto.fi/~pat/cliquer.html;
-+    downloadPage = src.meta.homepage; # autocliquer
-+    description = "Routines for clique searching";
-+    longDescription = ''
-+      Cliquer is a set of C routines for finding cliques in an arbitrary weighted graph.
-+      It uses an exact branch-and-bound algorithm developed by Patric Östergård.
-+      It is designed with the aim of being efficient while still being flexible and
-+      easy to use.
-+    '';
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ timokau ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 199f6e878ff5..216885289243 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19769,6 +19769,8 @@ with pkgs;
- 
-   clblas = callPackage ../development/libraries/science/math/clblas { };
- 
-+  cliquer = callPackage ../development/libraries/science/math/cliquer { };
-+
-   jags = callPackage ../applications/science/math/jags { };
- 
- 
+Attempted: babeld
+
+Partial log (click to expand)
+```
+cp -f babeld.man /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1/share/man/man8/babeld.8
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1
+shrinking /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1/bin/babeld
+gzipping man pages under /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1/share/man/
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1/bin
+patching script interpreter paths in /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1
+checking for references to /build in /nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1...
+/nix/store/cxhv97qdv3hxb8r2r6v06sxc44s1kpkq-babeld-1.8.1
+```
