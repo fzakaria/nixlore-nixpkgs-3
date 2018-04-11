@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: browserpass does not taltk to firefox 57
-Date: Wed, 11 Apr 2018 11:26:42 +0000
-Message-ID: <33748.c380418772@nixpkgs.nixlore.dev>
-In-Reply-To: <33748@nixpkgs.nixlore.dev>
-References: <33748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] innoextract: support extraction of multi-file archives
+Date: Wed, 11 Apr 2018 13:46:29 +0000
+Message-ID: <33999.merged.1523454389@nixpkgs.nixlore.dev>
+In-Reply-To: <33999@nixpkgs.nixlore.dev>
+References: <33999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33748#issuecomment-380418772
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33999
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me with `firefox` 59.0.1. IIUC, it won't work with `firefox-bin`.
+Merged into master as 2483a0d0c192cb301f6d0c816fa596c668b645e4.
