@@ -1,47 +1,34 @@
 From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] i3pystatus: 3.35 -> unstable
-Date: Wed, 11 Apr 2018 07:48:03 +0000
-Message-ID: <38738.patch.c3cbff3a8a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] keyring: disable testing
+Date: Wed, 11 Apr 2018 07:48:04 +0000
+Message-ID: <38738.patch.b6567229a2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <38738@nixpkgs.nixlore.dev>
 References: <38738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738/commits/c3cbff3a8a4f761e828e21dad912e3ce4fdd946f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738/commits/b6567229a2a43e20ff2de0189382e20135b53dd6
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ref: #38483
 ---
- .../applications/window-managers/i3/pystatus.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/keyring/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
-index 68e77a54b5ad..abf25e738a80 100644
---- a/pkgs/applications/window-managers/i3/pystatus.nix
-+++ b/pkgs/applications/window-managers/i3/pystatus.nix
-@@ -1,14 +1,18 @@
--{ stdenv, fetchurl, libpulseaudio, python3Packages, extraLibs ? [] }:
-+{ stdenv, fetchFromGitHub, libpulseaudio, python3Packages, extraLibs ? [] }:
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+index 2029eabba026..ce5bb315581d 100644
+--- a/pkgs/development/python-modules/keyring/default.nix
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -17,7 +17,9 @@ buildPythonPackage rec {
  
- python3Packages.buildPythonApplication rec {
--  name = "${pname}-${version}";
--  version = "3.35";
-+  # i3pystatus moved to rolling release:
-+  # https://github.com/enkore/i3pystatus/issues/584
-+  version = "unstable-2018-04-11";
-   pname = "i3pystatus";
-   disabled = !python3Packages.isPy3k;
+   propagatedBuildInputs = [ entrypoints ] ++ stdenv.lib.optional stdenv.isLinux secretstorage;
  
--  src = fetchurl {
--    url = "mirror://pypi/i/${pname}/${name}.tar.gz";
--    sha256 = "0g5m05rbqvq1qrspm6fyzky9xfhaz5pvc4hfzgdxrzijn8nfc860";
-+  src = fetchFromGitHub
-+  {
-+    owner = "enkore";
-+    repo = "i3pystatus";
-+    rev = "3efbd56bb7a851f16173ec6f0eef472b6e96c7cc";
-+    sha256 = "0r4mc23chxlaym7jcjnflw7mn5nbw3q8q4ix0nim7lh98yfndd3b";
-   };
+-  doCheck = !stdenv.isDarwin;
++  # all tests with flake8 are broken right now
++  # https://github.com/tholo/pytest-flake8/issues/45
++  doCheck = false;
  
-   propagatedBuildInputs = with python3Packages; [ keyring colour netifaces praw psutil basiciw ] ++
+   checkPhase = ''
+     py.test
