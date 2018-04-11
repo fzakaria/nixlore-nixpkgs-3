@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fail2ban: 0.10.2 -> 0.10.3.1
-Date: Wed, 11 Apr 2018 07:16:32 +0000
-Message-ID: <38734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fail2ban: 0.10.2 -> 0.10.3.1
+Date: Wed, 11 Apr 2018 07:16:33 +0000
+Message-ID: <38734.patch.7fc3e0e0cfd9@nixpkgs.nixlore.dev>
+In-Reply-To: <38734@nixpkgs.nixlore.dev>
+References: <38734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38734/commits/7fc3e0e0cfd9d5e896a553269d9dad7a65ee2e4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,11 +35,28 @@ These checks were done:
 - ran ‘/nix/store/iwbizr0g8f6wb5243l5730sdgb3nbjqk-fail2ban-0.10.3.1/bin/fail2ban-server --help’ got 0 exit code
 - found 0.10.3.1 with grep in /nix/store/iwbizr0g8f6wb5243l5730sdgb3nbjqk-fail2ban-0.10.3.1
 - directory tree listing: https://gist.github.com/3b1b92178d21ce7b05d59b7e88a6620c
-
-
-
-cc @edolstra @lovek323 @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38734
-base-commit: 15c1cd242c3132b375f17104fe2e74e14263579a
+ pkgs/tools/security/fail2ban/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+index 23061b6962e8..30e8d4303dc1 100644
+--- a/pkgs/tools/security/fail2ban/default.nix
++++ b/pkgs/tools/security/fail2ban/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, python, pythonPackages, gamin }:
+ 
+-let version = "0.10.2"; in
++let version = "0.10.3.1"; in
+ 
+ pythonPackages.buildPythonApplication {
+   name = "fail2ban-${version}";
+@@ -9,7 +9,7 @@ pythonPackages.buildPythonApplication {
+     owner  = "fail2ban";
+     repo   = "fail2ban";
+     rev    = version;
+-    sha256 = "1asn9gp0ybz6fak991vki9vln4ijramvr13rbwpxyj5wfmnh05r5";
++    sha256 = "03gljmqykwwvwxcfhqqfccmnsjhsl93052i38r9mf7hj4jj8v7x5";
+   };
+ 
+   propagatedBuildInputs = [ gamin ]
