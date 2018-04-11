@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldpd: 0.9.9 -> 1.0.1
-Date: Wed, 11 Apr 2018 04:09:00 +0000
-Message-ID: <38718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldpd: 0.9.9 -> 1.0.1
+Date: Wed, 11 Apr 2018 04:09:01 +0000
+Message-ID: <38718.patch.29a319dd6eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <38718@nixpkgs.nixlore.dev>
+References: <38718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38718/commits/29a319dd6eb85060be18afd99d1bdd0d5cbbdc3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/00pbm219d71n3rf14xbza3fzy0fjcb2w-lldpd-1.0.1/bin/lldpd -v’ and found version 1.0.1
 - found 1.0.1 with grep in /nix/store/00pbm219d71n3rf14xbza3fzy0fjcb2w-lldpd-1.0.1
 - directory tree listing: https://gist.github.com/932f1a4dc800d742ebb11c348d927eac
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38718
-base-commit: 2e855dc6b0cd88767a8a5df2faff9e66e1cd7f18
+ pkgs/tools/networking/lldpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/lldpd/default.nix b/pkgs/tools/networking/lldpd/default.nix
+index 20e65c5ea3ca..02e4672a1aee 100644
+--- a/pkgs/tools/networking/lldpd/default.nix
++++ b/pkgs/tools/networking/lldpd/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lldpd-${version}";
+-  version = "0.9.9";
++  version = "1.0.1";
+ 
+   src = fetchurl {
+     url = "https://media.luffy.cx/files/lldpd/${name}.tar.gz";
+-    sha256 = "1nq2z03hbs5qc3kdk3rdxcwcsrxilhcqx7xw3iipc4yj03shi7jy";
++    sha256 = "0lgiappbjm95r1m0xyxb6gzz4izcjixknbzq3s7pbqbsmhm642s5";
+   };
+ 
+   configureFlags = [
