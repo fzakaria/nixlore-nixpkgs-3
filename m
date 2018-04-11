@@ -1,83 +1,97 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flask-autoindex: init at 0.6
-Date: Wed, 11 Apr 2018 16:55:06 +0000
-Message-ID: <38784.patch.a8f9fc1c1647@nixpkgs.nixlore.dev>
-In-Reply-To: <38784@nixpkgs.nixlore.dev>
-References: <38784@nixpkgs.nixlore.dev>
+Subject: xterm and konsole not working (possibly related to neo2 keyboard layout)
+Date: Wed, 11 Apr 2018 16:57:06 +0000
+Message-ID: <38785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38784/commits/a8f9fc1c1647d1407863a34ece572db428e7fb3b
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38785
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../flask-autoindex/default.nix               | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-autoindex/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/flask-autoindex/default.nix b/pkgs/development/python-modules/flask-autoindex/default.nix
-new file mode 100644
-index 000000000000..397d1e03ee82
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-autoindex/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchpatch
-+, fetchPypi
-+, flask
-+, flask-silk
-+, future
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "Flask-AutoIndex";
-+  version = "0.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "19b10mb1nrqfjyafki6wnrbn8mqi30bbyyiyvp5xssc74pciyfqs";
-+  };
-+
-+  propagatedBuildInputs = [
-+    flask
-+    flask-silk
-+    future
-+  ];
-+
-+  patches = [
-+    # fix generated binary, see https://github.com/sublee/flask-autoindex/pull/32
-+    (fetchpatch {
-+      name = "fix_binary.patch";
-+      url = "https://github.com/sublee/flask-autoindex/pull/32.patch";
-+      sha256 = "1v2r0wvi7prhipjq89774svv6aqj0a13mdfj07pdlkpzfbf029dn";
-+    })
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "The mod_autoindex for Flask";
-+    longDescription = ''
-+      Flask-AutoIndex generates an index page for your Flask application automatically.
-+      The result is just like mod_autoindex, but the look is more awesome!
-+    '';
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ timokau ];
-+    homepage = http://pythonhosted.org/Flask-AutoIndex/;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b1877875344..2eab753e491f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5533,6 +5533,8 @@ in {
- 
-   flask_assets = callPackage ../development/python-modules/flask-assets { };
- 
-+  flask-autoindex = callPackage ../development/python-modules/flask-autoindex { };
-+
-   flask-babel = callPackage ../development/python-modules/flask-babel { };
- 
-   flask_cache = buildPythonPackage rec {
+* In `xterm`: Several keys don't work, e.g. `Shift + W`. Some keys yield unexpected results, for example `Shift + Q` enlarges the font.
+* In `konsole`: Arrow keys don't work.
+
+`xev` correctly recognises the above mentioned keys, and in all other programs I've tested so far (e.g. `gnome-terminal`, everything works fine.
+
+### Steps to reproduce
+
+1. Make a config similar to the one below
+2. Launch `xterm` and enter `Shift + W` or `Shift + Q`
+3. Launch `konsole` and press arrow keys.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.15, NixOS, 18.03pre131740.09bca91e3b5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos"`
+ - channels(turion): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+
+### Probably relevant parts of my `configuration.nix`:
+
+```
+{ config, pkgs, ... }:
+
+{
+  # A lot of stuff
+
+  # Select internationalisation properties.
+  i18n = {
+    consoleFont = "Lat2-Terminus16";
+    consoleKeyMap = "neo";
+    defaultLocale = "de_DE.UTF-8";
+  };
+
+  # Set your time zone.
+  time.timeZone = "Europe/Vienna";
+
+  programs.bash.enableCompletion = true;
+
+  # List packages installed in system profile. To search by name, run:
+  # $ nix-env -qaP | grep wget
+  environment.systemPackages = with pkgs; [
+    # Many packages...
+    konsole
+    # Many more packages...
+    xorg.xev
+  ];
+
+
+  # services...
+
+  services.xserver = {
+  # Enable the X11 windowing system.
+    enable = true;
+    layout = "de";
+    xkbVariant = "neo";
+  # services.xserver.xkbOptions = "eurosign:e";
+
+    windowManager = {
+      xmonad = {
+        enable = true;
+        enableContribAndExtras = true;
+      };
+      default = "xmonad";
+    };
+    synaptics = {
+      enable = true;
+      accelFactor = "0.01";
+      maxSpeed = "3.0";
+    };
+  };
+
+
+}
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38785
