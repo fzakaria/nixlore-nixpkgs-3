@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: drop obsolete patch (now included in upstream sources)
-Date: Wed, 11 Apr 2018 13:22:22 +0000
-Message-ID: <38696.c380449709@nixpkgs.nixlore.dev>
-In-Reply-To: <38696@nixpkgs.nixlore.dev>
-References: <38696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
+Date: Wed, 11 Apr 2018 13:34:58 +0000
+Message-ID: <38754.c380453710@nixpkgs.nixlore.dev>
+In-Reply-To: <38754@nixpkgs.nixlore.dev>
+References: <38754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38696#issuecomment-380449709
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380453710
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now in master after staging merge, rebased & changed the base branch accordingly.
+This is ready to be merged, right?
