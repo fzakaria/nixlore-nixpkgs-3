@@ -1,15 +1,16 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Swap incorrect TheanoWithoutCuda with TheanoWithCuda
-Date: Wed, 11 Apr 2018 15:50:20 +0000
-Message-ID: <38769.c380501993@nixpkgs.nixlore.dev>
-In-Reply-To: <38769@nixpkgs.nixlore.dev>
-References: <38769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: 2.16.2 -> 2.17.0
+Date: Wed, 11 Apr 2018 15:56:36 +0000
+Message-ID: <38763.c380504142@nixpkgs.nixlore.dev>
+In-Reply-To: <38763@nixpkgs.nixlore.dev>
+References: <38763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38769#issuecomment-380501993
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38763#issuecomment-380504142
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+There is such a mess now with the staging merges and reverts interleaved.
+This one should be merged to staging, and 2601941 to master.
