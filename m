@@ -1,83 +1,26 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: init at 14.29.12
-Date: Wed, 11 Apr 2018 09:43:56 +0000
-Message-ID: <38751.patch.d55bf71e502c@nixpkgs.nixlore.dev>
-In-Reply-To: <38751@nixpkgs.nixlore.dev>
-References: <38751@nixpkgs.nixlore.dev>
+Subject: Kwin segfaults on trunk
+Date: Wed, 11 Apr 2018 09:46:52 +0000
+Message-ID: <38752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38751/commits/d55bf71e502c946ed7c481e699aae25692bd0649
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38752
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/jmol/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/jmol/default.nix
+## Issue description
+kwin segfaults at e4fd05449ede28da9672e4b96021fb2a7a949f3e (current trunk). 
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-new file mode 100644
-index 000000000000..c85e1143d103
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv
-+, fetchurl
-+, unzip
-+, jre
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "${baseVersion}.${patchVersion}";
-+  baseVersion = "14.29";
-+  patchVersion = "12";
-+  pname = "jmol";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
-+    sha256 = "1ndq9am75janshrnk26334z1nmyh3k4bp20napvf2zv0lfp8k3bv";
-+  };
-+
-+  buildInputs = [
-+    jre
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p "$out/share/jmol"
-+    mkdir -p "$out/bin"
-+
-+    ${unzip}/bin/unzip jsmol.zip -d "$out/share/"
-+
-+    sed -i -e 's|command=java|command=${jre}/bin/java|' jmol.sh
-+    cp *.jar jmol.sh "$out/share/jmol"
-+    ln -s $out/share/jmol/jmol.sh "$out/bin/jmol"
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+     description = "A Java 3D viewer for chemical structures";
-+     homepage = https://sourceforge.net/projects/jmol;
-+     license = licenses.lgpl2;
-+     platforms = platforms.all;
-+     maintainers = with maintainers; [ timokau ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9bbbbf396c5..5545457da4df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3102,6 +3102,8 @@ with pkgs;
- 
-   jmespath = callPackage ../development/tools/jmespath { };
- 
-+  jmol = callPackage ../applications/science/chemistry/jmol { };
-+
-   jmtpfs = callPackage ../tools/filesystems/jmtpfs { };
- 
-   jnettop = callPackage ../tools/networking/jnettop { };
+
+### Steps to reproduce
+Running 18.03's plasma5 session and issuing `kwin_x11 --replace` segfaults, or after nixos-rebuilding into recent trunk and starting plasma5 I get no window decorations because failing kwin. Tried the last plasma 5.12.2 commit (unfortunately I didn't note which one exactly because it took so long to build), but it segfaulted as well. 
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38752
