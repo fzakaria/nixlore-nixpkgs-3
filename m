@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatbuffers: 1.8.0 -> 1.9.0
-Date: Wed, 11 Apr 2018 07:06:34 +0000
-Message-ID: <38731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatbuffers: 1.8.0 -> 1.9.0
+Date: Wed, 11 Apr 2018 07:06:35 +0000
+Message-ID: <38731.patch.0172b4df9bff@nixpkgs.nixlore.dev>
+In-Reply-To: <38731@nixpkgs.nixlore.dev>
+References: <38731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38731/commits/0172b4df9bff12a8c76200155afcb208c06d7d19
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.9.0 with grep in /nix/store/vqpjb5rqq50wg9ib8pdqd1gaqg2bcxhq-flatbuffers-1.9.0
 - directory tree listing: https://gist.github.com/3c550c544929fa920cf3707a775798ad
-
-
-
-cc @teh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38731
-base-commit: 15c1cd242c3132b375f17104fe2e74e14263579a
+ pkgs/development/libraries/flatbuffers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatbuffers/default.nix b/pkgs/development/libraries/flatbuffers/default.nix
+index fb74c4ff4d24..631ad2f3977c 100644
+--- a/pkgs/development/libraries/flatbuffers/default.nix
++++ b/pkgs/development/libraries/flatbuffers/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "flatbuffers-${version}";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "flatbuffers";
+     rev = "v${version}";
+-    sha256 = "1qq8qbv8wkiiizj8s984f17bsbjsrhbs9q1nw1yjgrw0grcxlsi9";
++    sha256 = "1ygckvhya0xwc9i2kb9ijh5ffd687srx4543ad9a5bkabgp3p1dm";
+   };
+ 
+   buildInputs = [ cmake ];
