@@ -1,40 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare2: 2.4.0 -> 2.5.0
-Date: Wed, 11 Apr 2018 09:47:20 +0000
-Message-ID: <38753.patch.309b483116a1@nixpkgs.nixlore.dev>
-In-Reply-To: <38753@nixpkgs.nixlore.dev>
-References: <38753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certbot: 0.22.2 -> 0.23.0
+Date: Wed, 11 Apr 2018 09:48:41 +0000
+Message-ID: <38744.c380394039@nixpkgs.nixlore.dev>
+In-Reply-To: <38744@nixpkgs.nixlore.dev>
+References: <38744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38753/commits/309b483116a177e337eff5ef7e5406e349e3d8fa
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38744#issuecomment-380394039
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38744&attempt_id=5660a18a-8a0a-4400-b99d-eb4b98e58776)
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index d70332749d98..844267b7adb8 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -13,7 +13,7 @@ let
-   inherit (stdenv.lib) optional;
- in
- stdenv.mkDerivation rec {
--  version = "2.4.0";
-+  version = "2.5.0";
-   name = "radare2-${version}";
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     capstone = fetchgit {
-       url = "https://github.com/aquynh/capstone.git";
-       rev = cs_tip;
--      sha256 = "1b126npshdbwh5y7rafmb9w4dzlvxsf4ca6bx4zs2y7kbk48jyn8";
-+      sha256 = "19vfgdfykmi3cfs4x1acxy0gnwggjjc8qq46pybqvcksbi11nw1k";
-       leaveDotGit = true;
-     };
-   in ''
+Attempted: certbot
+
+Partial log (click to expand)
+```
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
+
+IMPORTANT NOTES:
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
+```
