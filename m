@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burp: 2.1.30 -> 2.1.32
-Date: Wed, 11 Apr 2018 09:55:04 +0000
-Message-ID: <38746.c380395891@nixpkgs.nixlore.dev>
-In-Reply-To: <38746@nixpkgs.nixlore.dev>
-References: <38746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
+Date: Wed, 11 Apr 2018 09:56:36 +0000
+Message-ID: <38754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38746#issuecomment-380395891
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38746&attempt_id=6d9bb478-3a67-4d4e-9a5b-63adff58e20b)
+###### Motivation for this change
 
-Attempted: burp
+- Update gap to the newest version
+- decrease the package size from ~1.5G to ~200M (by removing unnecessary packages)
+- enable tests
+- add a patch to fix a infinite loop.
+- change the binary name from `gap.sh` to the more standard `gap`
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/bin  /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/sbin
-patching script interpreter paths in /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/share/burp/scripts/ssl_extra_checks_script: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/share/burp/scripts/notify_script: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/share/burp/scripts/timer_script: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/share/burp/scripts/summary_script: interpreter directive changed from "/bin/sh" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/sh"
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/sbin/burp_ca: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/3gg2p6n4kv2f0lsxd41f5iz1ivkbzyzr-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32...
-moving /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/sbin/* to /nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32/bin
-/nix/store/rzzzpbyxgbgnmjph7l0dfkxvh1hwkl72-burp-2.1.32
-```
+The second change might be controversial. I still have to test all the packages that depend on gap. When starting the binary, gap informs about some missing packages (but works fine).
+
+Maintainer @7c6f434c, @ChrisJefferson
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38754
+base-commit: 7427b58266b6a0b216c3782f9c11ad19261cd743
