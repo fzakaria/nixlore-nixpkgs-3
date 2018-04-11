@@ -1,15 +1,33 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
-Date: Wed, 11 Apr 2018 10:07:40 +0000
-Message-ID: <38754.c380399541@nixpkgs.nixlore.dev>
-In-Reply-To: <38754@nixpkgs.nixlore.dev>
-References: <38754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lrcalc: init at 1.2
+Date: Wed, 11 Apr 2018 10:08:28 +0000
+Message-ID: <38755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380399541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38755
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats probably a good idea. Because of the size (~1.3G) I think that flag should default to removal, do you agree?
+###### Motivation for this change
+
+Package lrcalc.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38755
+base-commit: 92f0d31b949bcf018262252408b8a69376a6cb68
