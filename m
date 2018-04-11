@@ -1,31 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add setupcfg2nix and supporting infrastructure
-Date: Wed, 11 Apr 2018 16:05:06 +0000
-Message-ID: <38778.c380506967@nixpkgs.nixlore.dev>
-In-Reply-To: <38778@nixpkgs.nixlore.dev>
-References: <38778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.2.0 -> 0.2.1
+Date: Wed, 11 Apr 2018 16:06:55 +0000
+Message-ID: <38770.c380507586@nixpkgs.nixlore.dev>
+In-Reply-To: <38770@nixpkgs.nixlore.dev>
+References: <38770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38778#issuecomment-380506967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38770#issuecomment-380507586
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38778&attempt_id=82f322ec-3287-4124-b92c-f511547748de)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38770&attempt_id=cb22cc5f-382f-4aa4-a2ff-af3b9bb1f151)
 
-Attempted: setupcfg2nix
+The following builds were skipped because they don't evaluate on x86_64-darwin: bubblewrap
 
 Partial log (click to expand)
 ```
-writing top-level names to setupcfg2nix.egg-info/top_level.txt
-reading manifest file 'setupcfg2nix.egg-info/SOURCES.txt'
-writing manifest file 'setupcfg2nix.egg-info/SOURCES.txt'
-running build_ext
+Cannot nix-instantiate `bubblewrap' because:
+[31;1merror:[0m while evaluating the attribute 'nativeBuildInputs' of the derivation 'bubblewrap-0.2.1' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
+while evaluating 'getOutput' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/attrsets.nix[0m:450:23, called from undefined position:
+while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/stdenv/generic/make-derivation.nix[0m:90:17, called from undefined position:
+while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13668:12:
+while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
+while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/libcap/default.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
+assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/libcap/default.nix[0m:2:1
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/2jfxzdqqfv5r2dlsd3a25721s35di6rg-setupcfg2nix-1.1.0
 ```
