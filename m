@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bepasty: make it a package again
-Date: Wed, 11 Apr 2018 15:05:41 +0000
-Message-ID: <38300.c380485929@nixpkgs.nixlore.dev>
-In-Reply-To: <38300@nixpkgs.nixlore.dev>
-References: <38300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme service: generate a CA for self-signed certificate
+Date: Wed, 11 Apr 2018 15:10:19 +0000
+Message-ID: <38372.c380487624@nixpkgs.nixlore.dev>
+In-Reply-To: <38372@nixpkgs.nixlore.dev>
+References: <38372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38300#issuecomment-380485929
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38372#issuecomment-380487624
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bepasty
+Merging this in several days unless there's an issue.
