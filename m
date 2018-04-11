@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS cannot build latest nodejs 9
-Date: Wed, 11 Apr 2018 15:11:29 +0000
-Message-ID: <38774.c380488050@nixpkgs.nixlore.dev>
-In-Reply-To: <38774@nixpkgs.nixlore.dev>
-References: <38774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dit: init at 0.4
+Date: Wed, 11 Apr 2018 15:11:36 +0000
+Message-ID: <38670.merged.1523459496@nixpkgs.nixlore.dev>
+In-Reply-To: <38670@nixpkgs.nixlore.dev>
+References: <38670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38774#issuecomment-380488050
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38670
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing this intermittently; it seems to be compiling successfully now...
+Merged into master as c625dbe84b806201081f5e127203e0fbd4309e06.
