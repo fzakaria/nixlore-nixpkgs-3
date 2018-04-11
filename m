@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cytoscape: 3.6.0 -> 3.6.1
-Date: Wed, 11 Apr 2018 08:12:39 +0000
-Message-ID: <38740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cytoscape: 3.6.0 -> 3.6.1
+Date: Wed, 11 Apr 2018 08:12:40 +0000
+Message-ID: <38740.patch.65e18bd38fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <38740@nixpkgs.nixlore.dev>
+References: <38740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38740/commits/65e18bd38fcbf631b799a21bbb86083ac35516d2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/87clhargb10b1aps6nq86k0xz6yqyydz-cytoscape-3.6.1/bin/cytoscape --help’ got 0 exit code
 - found 3.6.1 with grep in /nix/store/87clhargb10b1aps6nq86k0xz6yqyydz-cytoscape-3.6.1
 - directory tree listing: https://gist.github.com/8bad808238fc034c5394a80d8a5c1554
-
-
-
-cc @mimadrid for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38740
-base-commit: e4fd05449ede28da9672e4b96021fb2a7a949f3e
+ pkgs/applications/science/misc/cytoscape/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/cytoscape/default.nix b/pkgs/applications/science/misc/cytoscape/default.nix
+index 0194ee0b83c0..36c7884d108b 100644
+--- a/pkgs/applications/science/misc/cytoscape/default.nix
++++ b/pkgs/applications/science/misc/cytoscape/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cytoscape-${version}";
+-  version = "3.6.0";
++  version = "3.6.1";
+ 
+   src = fetchurl {
+     url = "http://chianti.ucsd.edu/${name}/${name}.tar.gz";
+-    sha256 = "13q8caksbzi6j7xy8v5f0pi6766yfawys6jcm50ng78mnhrv2v97";
++    sha256 = "1pkdilv1nw6vvdxk71bwjngr8yafrsqwaqvlakhp8yb342r1jd4s";
+   };
+ 
+   buildInputs = [jre makeWrapper];
