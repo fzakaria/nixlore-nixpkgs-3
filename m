@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-jena-fuseki: 3.6.0 -> 3.7.0
-Date: Wed, 11 Apr 2018 05:44:51 +0000
-Message-ID: <38725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-jena-fuseki: 3.6.0 -> 3.7.0
+Date: Wed, 11 Apr 2018 05:44:52 +0000
+Message-ID: <38725.patch.edf31cf5f11b@nixpkgs.nixlore.dev>
+In-Reply-To: <38725@nixpkgs.nixlore.dev>
+References: <38725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38725/commits/edf31cf5f11b31a113eaeaff6270291beb2bdf3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,24 @@ These checks were done:
 - ran ‘/nix/store/rvqwm2782sknhyqm8xf84k7lpr12l4fn-apache-jena-fuseki-3.7.0/bin/fuseki-server -v’ and found version 3.7.0
 - found 3.7.0 with grep in /nix/store/rvqwm2782sknhyqm8xf84k7lpr12l4fn-apache-jena-fuseki-3.7.0
 - directory tree listing: https://gist.github.com/83a0018e4eafbea41f4af26e953edc95
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38725
-base-commit: 2f018d7e687ce5c862a15ae33b417cd1490c41ac
+ pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index 0e2b4029e48a..bd291356b436 100644
+--- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
++++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="apache-jena-fuseki";
+-    version = "3.6.0";
++    version = "3.7.0";
+     name="${baseName}-${version}";
+     url="http://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
+-    sha256 = "0wmhfr1jlk34cimpz7gvfbi4bh8ki02acbmwdksnkal61f2dxj8q";
++    sha256 = "1824rvdrs9yhjinac2vkvkxvns8bfdvy91k5ghzzk0nrdcj31pmr";
+   };
+   buildInputs = [
+     makeWrapper
