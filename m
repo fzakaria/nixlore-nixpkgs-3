@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: add dataDir option
-Date: Wed, 11 Apr 2018 17:41:31 +0000
-Message-ID: <38643.c380536498@nixpkgs.nixlore.dev>
-In-Reply-To: <38643@nixpkgs.nixlore.dev>
-References: <38643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
+Date: Wed, 11 Apr 2018 17:45:23 +0000
+Message-ID: <38753.c380537696@nixpkgs.nixlore.dev>
+In-Reply-To: <38753@nixpkgs.nixlore.dev>
+References: <38753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38643#issuecomment-380536498
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38753#issuecomment-380537696
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work for me
-`systemd[1]: prosody.service: Permission denied while opening PID file or unsafe symlink chain: /home/gnidorah/xmpp/prosody.pid`
+This updates the wrong hash (not sure how/why that was needed), and as a result is still radare2 2.4.0 instead of 2.5.0. :(
