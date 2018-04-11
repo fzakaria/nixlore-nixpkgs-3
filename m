@@ -1,34 +1,40 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-copy-closure invoked by nixops runs out of memory (OOM) on low mem systems
-Date: Wed, 11 Apr 2018 20:31:10 +0000
-Message-ID: <38808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handbrake: move FDK codec to optional choice
+Date: Wed, 11 Apr 2018 20:34:33 +0000
+Message-ID: <38809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38808
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38809
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When I run `nixops deploy`, some of my smaller systems (1GB ram VPSes) fail because the `nix-copy-closure` step runs out of memory. I've monitored the process and it indeed does consume over a GB while working. Adding some swap lets me work around the issue.
+1. Enabling FDK by default violates GPL2 license of HandBrake.
+https://github.com/HandBrake/HandBrake/issues/1273#issuecomment-380541329
 
-I didn't have this problem ever, using the master branch a month or two ago. Why daes `nix-copy-closure` suddenly consume so much memory? Why does it do so without considering maybe backing off or having a setting to limit its allocations. Is this a simple unintended regression? I can't understand why it would even need this much; it should be buffering compressed streams to disk, then unpacking them. That takes almost no memory.
+2. They had skew back in time: https://forum.handbrake.fr/viewtopic.php?f=33&t=34143
+This is a very serious question for them throught the years.
+
+3. Nix HandBrake is marked GPL2. And as such also allowed in free NixOS space. FDK codec has a weird non-free license that is not compatible with GPL2.
 
 
-### Steps to reproduce
-1. Have low mem system (1GB or less, with no swap)
-2. Do a big `nix-copy-closure --use-substitutes` onto it
+###### Things done
 
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.28, NixOS, 18.09.git.50dad060420 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - nixpkgs: (master)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38808
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38809
+base-commit: 4889d79b18bce79dd2fba321a7ab5488784a2d50
