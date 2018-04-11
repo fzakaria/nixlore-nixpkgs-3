@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dashing: init at 2018-02-15
-Date: Wed, 11 Apr 2018 21:50:02 +0000
-Message-ID: <38813.c380606952@nixpkgs.nixlore.dev>
+Date: Wed, 11 Apr 2018 21:55:53 +0000
+Message-ID: <38813.c380608400@nixpkgs.nixlore.dev>
 In-Reply-To: <38813@nixpkgs.nixlore.dev>
 References: <38813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#issuecomment-380606952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#issuecomment-380608400
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38813&attempt_id=454d8aba-b11c-4a92-bf28-3ebf0c11ad47)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38813&attempt_id=680305f4-333a-4e31-bbc1-b72cbf34829b)
 
 Attempted: dashing
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/lib/python2.7/site-packages/hgext/fsmonitor/pywatchman/bser.so
-gzipping man pages under /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/lib  /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/bin
-patching script interpreter paths in /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2
-/nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/share/cgi-bin/hgweb.cgi: interpreter directive changed from "/usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2...
-wrapping `/nix/store/c6hc8p15ih0n94id2k1i29xh4yxbzj85-mercurial-4.5.2/bin/.hg-wrapped'...
-waiting for locks or build slots...
-/nix/store/6vlm6v0pdjb25w55hm701vy2g213aphv-dashing-unstable-2018-02-15-bin
+cannot build derivation '/nix/store/3b45mzdk3xqy7x34p9y620lchyqiyx3k-developer_cmds-osx-10.11.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wr3fl3ll4l3pgifz3698lyjl8iy4ym0f-Librpcsvc-osx-10.11.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nwaa10mnmzvm0gyiwfn4bbs2ys1arr3s-system_cmds-osx-10.11.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3f048yg586qcqnblins5l366drsp24kb-sysctl.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sqh7lrspifmvzl2xchhrdz2vr7fl0rps-procps-compat.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/idswb6hlmc4hlxmivbvmnf0m497c3j76-go-1.10.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hphlm0s08v3anqafzzj80lx2q8p5gli9-parallel-20180322.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/dv1dw5ahhh16sk5944h15z4q43iy6l5a-govers-20150109-3b5f175.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/is3zq6dkxmmh8ajnb585iw1156fh6jl8-dashing-unstable-2018-02-15.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/is3zq6dkxmmh8ajnb585iw1156fh6jl8-dashing-unstable-2018-02-15.drv' failed
 ```
