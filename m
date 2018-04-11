@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
-Date: Wed, 11 Apr 2018 12:54:14 +0000
-Message-ID: <38754.c380441220@nixpkgs.nixlore.dev>
-In-Reply-To: <38754@nixpkgs.nixlore.dev>
-References: <38754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.bitcoin-abc: 0.16.2 -> 0.17.0
+Date: Wed, 11 Apr 2018 12:54:43 +0000
+Message-ID: <38743.r111215277@nixpkgs.nixlore.dev>
+In-Reply-To: <38743@nixpkgs.nixlore.dev>
+References: <38743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380441220
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38743#pullrequestreview-111215277
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted the default to keeping all packages. I also added `gap-minimal` that does remove the packages and made `hydraPlatforms` dependent on weather the packages are kept or not.
+Approved.
 
-This way other packages can depend on `gap-minimal` (as long as they don't need additional packages) while end-users can install the regular `gap` (without any surprises).
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
