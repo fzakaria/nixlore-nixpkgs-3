@@ -1,17 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
-Date: Wed, 11 Apr 2018 12:33:13 +0000
-Message-ID: <38754.c380435255@nixpkgs.nixlore.dev>
-In-Reply-To: <38754@nixpkgs.nixlore.dev>
-References: <38754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Wed, 11 Apr 2018 12:34:00 +0000
+Message-ID: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380435255
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c okay I see, I'll disable hydra build for now if you think thats better.
+Fixes #25502. NixOS module is not tested yet.
 
-@ChrisJefferson so you're saying that for now *all* packages in the `pkg` folder are used and should all be kept by default?
+/cc @mkaito @izuk @thanegill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38767
+base-commit: 56b867ca99c6d837a6d9128c8e93a56512e17cac
