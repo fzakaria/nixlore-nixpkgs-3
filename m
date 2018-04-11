@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrony: 3.2 -> 3.3
-Date: Wed, 11 Apr 2018 07:28:47 +0000
-Message-ID: <38735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrony: 3.2 -> 3.3
+Date: Wed, 11 Apr 2018 07:28:48 +0000
+Message-ID: <38735.patch.2db78d5be6d2@nixpkgs.nixlore.dev>
+In-Reply-To: <38735@nixpkgs.nixlore.dev>
+References: <38735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38735/commits/2db78d5be6d21e9d15e9c783d4cf20403f7abd33
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/d5v3k2h8rdhxzyg4my66nrr0zhdhzvaw-chrony-3.3/bin/chronyd --help’ got 0 exit code
 - found 3.3 with grep in /nix/store/d5v3k2h8rdhxzyg4my66nrr0zhdhzvaw-chrony-3.3
 - directory tree listing: https://gist.github.com/60dede830d6efc2bf29be2b4983e4c97
-
-
-
-cc @rickynils @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38735
-base-commit: 15c1cd242c3132b375f17104fe2e74e14263579a
+ pkgs/tools/networking/chrony/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/chrony/default.nix b/pkgs/tools/networking/chrony/default.nix
+index 5ddb663a4ae5..1299c5eea5f3 100644
+--- a/pkgs/tools/networking/chrony/default.nix
++++ b/pkgs/tools/networking/chrony/default.nix
+@@ -6,11 +6,11 @@ assert stdenv.isLinux -> libcap != null;
+ stdenv.mkDerivation rec {
+   name = "chrony-${version}";
+ 
+-  version = "3.2";
++  version = "3.3";
+ 
+   src = fetchurl {
+     url = "http://download.tuxfamily.org/chrony/${name}.tar.gz";
+-    sha256 = "05j17i1zlg19v8jkzlp710kbdgnb4541zgkqxqzcwglcvlc6g7rj";
++    sha256 = "0a1ilzr88xhzx1ql3xhn36a4rvl79hvp0dvgm3az4cjhhzav47qd";
+   };
+ 
+   buildInputs = [ readline texinfo nss nspr ]
