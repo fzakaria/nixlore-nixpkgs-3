@@ -1,33 +1,40 @@
-From: "smatting" <smatting@users.noreply.github.com>
+From: "Stefan Matting" <smatting@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Swap incorrect TheanoWithoutCuda with TheanoWithCuda
-Date: Wed, 11 Apr 2018 13:45:01 +0000
-Message-ID: <38769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Swap incorrect TheanoWithoutCuda with TheanoWithCuda
+Date: Wed, 11 Apr 2018 13:45:02 +0000
+Message-ID: <38769.patch.21571980b0fe@nixpkgs.nixlore.dev>
+In-Reply-To: <38769@nixpkgs.nixlore.dev>
+References: <38769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38769/commits/21571980b0fec4c950cb2c0f9d2635ca64622c8d
 X-GitHub-Login: smatting
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-TheanoWithoutCuda and TheanoWithCuda seem to be swapped.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38769
-base-commit: 78d5690ddc23e7a98f32b8554d279156e2e2ecd0
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d7657ffc359d..f3f9b420d0a9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13113,13 +13113,13 @@ in {
+   };
+ 
+   TheanoWithoutCuda = self.Theano.override {
+-    cudaSupport = true;
+-    cudnnSupport = true;
++    cudaSupport = false;
++    cudnnSupport = false;
+   };
+ 
+   TheanoWithCuda = self.Theano.override {
+-    cudaSupport = false;
+-    cudnnSupport = false;
++    cudaSupport = true;
++    cudnnSupport = true;
+   };
+ 
+   thespian = callPackage ../development/python-modules/thespian { };
