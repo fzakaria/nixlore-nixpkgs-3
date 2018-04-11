@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efibootmgr: 15 -> 16
-Date: Wed, 11 Apr 2018 07:45:23 +0000
-Message-ID: <38737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efibootmgr: 15 -> 16
+Date: Wed, 11 Apr 2018 07:45:24 +0000
+Message-ID: <38737.patch.82058196299c@nixpkgs.nixlore.dev>
+In-Reply-To: <38737@nixpkgs.nixlore.dev>
+References: <38737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38737/commits/82058196299ce102eefc3b004173ce8d6282edfc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +28,29 @@ These checks were done:
 - ran ‘/nix/store/vfs7k6wfqa5xci24ckn8i28qkksw7wam-efibootmgr-16/bin/efibootmgr --version’ and found version 16
 - found 16 with grep in /nix/store/vfs7k6wfqa5xci24ckn8i28qkksw7wam-efibootmgr-16
 - directory tree listing: https://gist.github.com/d9d04d34e09782b7b051fbc60d7793aa
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38737
-base-commit: 4ee2ac646ecd76a4686311e6d4fa64ee5a84fcaf
+ pkgs/tools/system/efibootmgr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/efibootmgr/default.nix b/pkgs/tools/system/efibootmgr/default.nix
+index 08cdec72c5b9..fbce70e9e8ea 100644
+--- a/pkgs/tools/system/efibootmgr/default.nix
++++ b/pkgs/tools/system/efibootmgr/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "efibootmgr-${version}";
+-  version = "15";
++  version = "16";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     owner = "rhboot";
+     repo = "efibootmgr";
+     rev = version;
+-    sha256 = "0z7h1dirp8za6lbbf4f3dzn7l1px891rdymhkbqc10yj6gi1jpqp";
++    sha256 = "0b27h8vf1b6laln5n0wk2hkzyyh87sxanj7wrz9kimyx03dcq6vi";
+   };
+ 
+   makeFlags = [ "EFIDIR=nixos" ];
