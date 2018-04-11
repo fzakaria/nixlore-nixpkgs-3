@@ -1,65 +1,33 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flask-silk: init at 0.2
-Date: Wed, 11 Apr 2018 16:51:39 +0000
-Message-ID: <38783.patch.ea1c1c66ac8b@nixpkgs.nixlore.dev>
-In-Reply-To: <38783@nixpkgs.nixlore.dev>
-References: <38783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-autoindex: init at 0.6
+Date: Wed, 11 Apr 2018 16:55:05 +0000
+Message-ID: <38784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38783/commits/ea1c1c66ac8b2e7d775c356b72c3fece97eb488f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38784
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-silk/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-silk/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/flask-silk/default.nix b/pkgs/development/python-modules/flask-silk/default.nix
-new file mode 100644
-index 000000000000..e494f22a4762
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-silk/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, flask
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "Flask-Silk";
-+  version = "0.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gjzighx4f0w39sq9xvzr1kwb4y7yv9qrgzvli1p89gy16piz8l0";
-+  };
-+
-+  propagatedBuildInputs = [
-+    flask
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Adds silk icons to your Flask application or module, or extension";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ timokau ];
-+    homepage = https://github.com/sublee/flask-silk;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7657ffc359d..adc3bd499a7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5606,6 +5606,8 @@ in {
- 
-   flask_script = callPackage ../development/python-modules/flask-script { };
- 
-+  flask-silk = callPackage ../development/python-modules/flask-silk { };
-+
-   flask_sqlalchemy = buildPythonPackage rec {
-     name = "Flask-SQLAlchemy-${version}";
-     version = "2.1";
+~~Depends on #38783, do not merge before that.~~
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38784
+base-commit: e2b5e17791368b7f69b609b61fb0d408e767d4fb
