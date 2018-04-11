@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fox_1_6: 1.6.56 -> 1.6.57
-Date: Wed, 11 Apr 2018 06:48:58 +0000
-Message-ID: <38730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fox_1_6: 1.6.56 -> 1.6.57
+Date: Wed, 11 Apr 2018 06:48:59 +0000
+Message-ID: <38730.patch.c03cb44ad1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <38730@nixpkgs.nixlore.dev>
+References: <38730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38730/commits/c03cb44ad1e04b964f0026265b5e09181587e22e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,29 @@ These checks were done:
 - ran ‘/nix/store/0d83j376zvh006b5slmgdx86bcm3dxkm-fox-1.6.57/bin/fox-config --version’ and found version 1.6.57
 - found 1.6.57 with grep in /nix/store/0d83j376zvh006b5slmgdx86bcm3dxkm-fox-1.6.57
 - directory tree listing: https://gist.github.com/baa2d8696211116ff0be92b664965741
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38730
-base-commit: 15c1cd242c3132b375f17104fe2e74e14263579a
+ pkgs/development/libraries/fox/fox-1.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fox/fox-1.6.nix b/pkgs/development/libraries/fox/fox-1.6.nix
+index a0ba95480129..4f1e0eaee7fb 100644
+--- a/pkgs/development/libraries/fox/fox-1.6.nix
++++ b/pkgs/development/libraries/fox/fox-1.6.nix
+@@ -3,7 +3,7 @@
+ , CoreServices }:
+ 
+ let
+-  version = "1.6.56";
++  version = "1.6.57";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "ftp://ftp.fox-toolkit.org/pub/${name}.tar.gz";
+-    sha256 = "1ckcb12gblz1ad1371ah1qirxn3r9zdngh9w0357hsqfmkyfa5y5";
++    sha256 = "08w98m6wjadraw1pi13igzagly4b2nfa57kdqdnkjfhgkvg1bvv5";
+   };
+ 
+   buildInputs = [
