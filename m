@@ -1,29 +1,34 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wire-desktop: init at 3.0.2816
-Date: Wed, 11 Apr 2018 18:48:55 +0000
-Message-ID: <38801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add worldofpeace as maintainer
+Date: Wed, 11 Apr 2018 18:48:56 +0000
+Message-ID: <38801.patch.23a1b1264ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <38801@nixpkgs.nixlore.dev>
+References: <38801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38801/commits/23a1b1264ddc6369e385ebdfa612394017780a4e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38801
-base-commit: 757f026f814ae7580975e75022c0839edb17e512
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f47c859a8ec..b6a79427b168 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3971,6 +3971,11 @@
+     github = "womfoo";
+     name = "Kranium Gikos Mendoza";
+   };
++  worldofpeace = {
++    email = "worldofpeace@users.noreply.github.com";
++    github = "worldofpeace";
++    name = "Worldofpeace";
++  };
+   wscott = {
+     email = "wsc9tt@gmail.com";
+     github = "wscott";
