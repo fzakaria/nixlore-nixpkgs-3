@@ -1,15 +1,35 @@
-From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
-Date: Wed, 11 Apr 2018 11:04:13 +0000
-Message-ID: <38754.c380413333@nixpkgs.nixlore.dev>
-In-Reply-To: <38754@nixpkgs.nixlore.dev>
-References: <38754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pynac: init at 0.7.19
+Date: Wed, 11 Apr 2018 11:06:45 +0000
+Message-ID: <38761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380413333
-X-GitHub-Login: ChrisJefferson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38761
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I personally wouldn't bother with that patch. It won't be needed for the next release of GAP (which should appear shortly), and it's really only needed because SAGE uses GAP in weird ways (and packages it's own GAP anyway) -- most people don't close stderr!
+###### Motivation for this change
+
+~~Depends on #38768, do not merge before that is merged~~
+
+Package pynac.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38761
+base-commit: 783204bdbc9bcc842d5f160f711411fd2496749d
