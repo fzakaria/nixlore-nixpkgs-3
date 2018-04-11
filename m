@@ -1,39 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sage brings its own curl in PATH
-Date: Wed, 11 Apr 2018 16:03:00 +0000
-Message-ID: <38777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add setupcfg2nix and supporting infrastructure
+Date: Wed, 11 Apr 2018 16:03:28 +0000
+Message-ID: <38778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38777
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38778
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-For some time I have had this kind of error
-```
-teto@jedha> git fetch upstream                                                                                                                                     fatal: unable to access 'https://github.com/nixos/nixpkgs.git/': Protocol "https" not supported or disabled in libcurl
-```
-
-I finally decide to investigate
-```
-
-teto@jedha> which curl                                                                ~
-/home/teto/.nix-profile/bin/curl
-teto@jedha> readlink -f $(which curl)                                                 ~
-/nix/store/5i230cg5mixkdg6ah422fw783ahb2d27-sage-8.1/bin/curl
-```
-after running nix-env -e sage, everything works normally. The solution is a long shot but it is to package sage with nix dependencies rather than as a whole blob.
-
-### Steps to reproduce
-`nix-env -iA sage`
-then tries to use curl on https
-
-
-
-## Technical details
-nixos-18.03.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38777
+GitHub: https://github.com/NixOS/nixpkgs/pull/38778
+base-commit: a378389ac2fddee772f695d1f5ce04ed3a935bfb
