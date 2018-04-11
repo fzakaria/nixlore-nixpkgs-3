@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbm: 1.14 -> 1.14.1
-Date: Wed, 11 Apr 2018 07:08:00 +0000
-Message-ID: <38732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbm: 1.14 -> 1.14.1
+Date: Wed, 11 Apr 2018 07:08:01 +0000
+Message-ID: <38732.patch.3e3a26e0cc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <38732@nixpkgs.nixlore.dev>
+References: <38732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38732/commits/3e3a26e0cc3ef09c0124319b17daceeb02630050
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,25 @@ These checks were done:
 - ran ‘/nix/store/rxca8g769fj1zydp1673w0v09605a5ak-gdbm-1.14.1/bin/gdbm_dump --help’ got 0 exit code
 - found 1.14.1 with grep in /nix/store/rxca8g769fj1zydp1673w0v09605a5ak-gdbm-1.14.1
 - directory tree listing: https://gist.github.com/b8277402d4a886ce7a0ee2baa8451e83
-
-
-
-cc @vrthra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38732
-base-commit: d117204d1727d9216580e8990a630b5b84503789
+ pkgs/development/libraries/gdbm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
+index 310aaa430daf..3fd0bb082440 100644
+--- a/pkgs/development/libraries/gdbm/default.nix
++++ b/pkgs/development/libraries/gdbm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, lib, buildPlatform, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gdbm-1.14";
++  name = "gdbm-1.14.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdbm/${name}.tar.gz";
+-    sha256 = "02dakgrq93xwgln8qfv3vs5jyz5yvds5nyzkx6rhg9v585x478dd";
++    sha256 = "0pxwz3jlwvglq2mrbxvrjgr8pa0aj73p3v9sxmdlj570zw0gzknd";
+   };
+ 
+   doCheck = true; # not cross;
