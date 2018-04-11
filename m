@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babeld: 1.8.0 -> 1.8.1
-Date: Wed, 11 Apr 2018 14:21:37 +0000
-Message-ID: <38772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babeld: 1.8.0 -> 1.8.1
+Date: Wed, 11 Apr 2018 14:21:38 +0000
+Message-ID: <38772.patch.8b5744de4414@nixpkgs.nixlore.dev>
+In-Reply-To: <38772@nixpkgs.nixlore.dev>
+References: <38772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38772/commits/8b5744de44147cad6cc7bc884ad38f319d72866b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - ran ‘/nix/store/j81blmvh73cbd6ymkg6z25gb9nx2ilks-babeld-1.8.1/bin/babeld -V’ and found version 1.8.1
 - found 1.8.1 with grep in /nix/store/j81blmvh73cbd6ymkg6z25gb9nx2ilks-babeld-1.8.1
 - directory tree listing: https://gist.github.com/9ced26cbfac7f25e450f058f63c0f209
-
-
-
-cc @fuuzetsu @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38772
-base-commit: 2483a0d0c192cb301f6d0c816fa596c668b645e4
+ pkgs/tools/networking/babeld/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/babeld/default.nix b/pkgs/tools/networking/babeld/default.nix
+index 69d36d363205..801863fb95a1 100644
+--- a/pkgs/tools/networking/babeld/default.nix
++++ b/pkgs/tools/networking/babeld/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babeld-1.8.0";
++  name = "babeld-1.8.1";
+ 
+   src = fetchurl {
+     url = "http://www.pps.univ-paris-diderot.fr/~jch/software/files/${name}.tar.gz";
+-    sha256 = "0v2jkav2sb0rpx3fmi5chhii08lc92pxf306nyha2amq9wib3a0i";
++    sha256 = "1gq6q1zly40ngs9wl3qa3yjvyb6zbqck82fp3n6w2bi9ymrrq94w";
+   };
+ 
+   preBuild = ''
