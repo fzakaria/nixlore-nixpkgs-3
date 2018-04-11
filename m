@@ -1,26 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Unix-tools: Cleanup and more tweaks
-Date: Wed, 11 Apr 2018 17:52:18 +0000
-Message-ID: <38712.rc180842798@nixpkgs.nixlore.dev>
-In-Reply-To: <38712.rc180839386@nixpkgs.nixlore.dev>
-References: <38712@nixpkgs.nixlore.dev> <38712.rc180839386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.js_of_ocaml-tyxml: init at 3.1.0
+Date: Wed, 11 Apr 2018 17:57:36 +0000
+Message-ID: <38792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38712#discussion_r180842798
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38792
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
-> @@ -44,6 +44,13 @@ in rec {
->    eject = singleBinary "eject" {
->      linux = pkgs.utillinux;
->    };
-> +  getconf = singleBinary "getconf" {
-> +    linux = pkgs.musl-getconf;
-> +    darwin = pkgs.darwin.system_cmds;
-> +  };
-> +  getent = singleBinary "getconf" {
+###### Motivation for this change
 
-Okay, TYVM for the quick fix! I very much support the motivation/direction, thanks for pursuing it!
+Needed to update `eliom`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38792
+base-commit: 216b32f339eda964de086744c5e278babab2eb2c
