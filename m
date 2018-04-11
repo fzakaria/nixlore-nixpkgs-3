@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Semi-automated emacs package updates
-Date: Wed, 11 Apr 2018 13:01:02 +0000
-Message-ID: <38759.merged.1523451662@nixpkgs.nixlore.dev>
-In-Reply-To: <38759@nixpkgs.nixlore.dev>
-References: <38759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 4.0.0 -> 4.0.1
+Date: Wed, 11 Apr 2018 13:02:37 +0000
+Message-ID: <38723.merged.1523451757@nixpkgs.nixlore.dev>
+In-Reply-To: <38723@nixpkgs.nixlore.dev>
+References: <38723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38759
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38723
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dc4e9cee6a271bdc70d70b535af3cd6a3334434.
+Merged into master as 136403655c15b830fff4f58fd90b3e1478c7ba30.
