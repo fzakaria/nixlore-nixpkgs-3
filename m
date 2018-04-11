@@ -1,32 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] i3pystatus: set LC_TIME by default
-Date: Wed, 11 Apr 2018 07:48:05 +0000
-Message-ID: <38738.patch.493ef304a059@nixpkgs.nixlore.dev>
-In-Reply-To: <38738@nixpkgs.nixlore.dev>
-References: <38738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: 0.10.2 -> 0.10.3.1
+Date: Wed, 11 Apr 2018 07:48:32 +0000
+Message-ID: <38734.c380360440@nixpkgs.nixlore.dev>
+In-Reply-To: <38734@nixpkgs.nixlore.dev>
+References: <38734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738/commits/493ef304a059ea3239797eb47fb312d5bca44a0a
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38734#issuecomment-380360440
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/pystatus.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38734&attempt_id=8e9f1385-765d-450e-958e-538bda32f793)
 
-diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
-index abf25e738a80..1fed92764c10 100644
---- a/pkgs/applications/window-managers/i3/pystatus.nix
-+++ b/pkgs/applications/window-managers/i3/pystatus.nix
-@@ -20,7 +20,8 @@ python3Packages.buildPythonApplication rec {
- 
-   libpulseaudioPath = stdenv.lib.makeLibraryPath [ libpulseaudio ];
-   ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${libpulseaudioPath}\"";
--  makeWrapperArgs = [ ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
-+  # LC_TIME != C results in locale.Error: unsupported locale setting
-+  makeWrapperArgs = [ "--set LC_TIME C" ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
- 
-   postInstall = ''
-     makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
+Attempted: fail2ban
+
+Partial log (click to expand)
+```
+Successfully installed fail2ban-0.10.3.fix1
+/private/tmp/nix-build-fail2ban-0.10.3.1.drv-0/source
+post-installation fixup
+strip is /nix/store/0fzpxnsanc02i4jsb1yhchjp4p62b2n3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/lib  /nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/bin
+patching script interpreter paths in /nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1
+wrapping `/nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/bin/fail2ban-client'...
+wrapping `/nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/bin/fail2ban-regex'...
+wrapping `/nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/bin/fail2ban-server'...
+wrapping `/nix/store/rf7hrw2dnwqrf2pbwb797whdbirdnspd-fail2ban-0.10.3.1/bin/fail2ban-testcases'...
+```
