@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaPlugins: 1.1.5 -> 1.1.6
-Date: Wed, 11 Apr 2018 09:02:15 +0000
-Message-ID: <38745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaPlugins: 1.1.5 -> 1.1.6
+Date: Wed, 11 Apr 2018 09:02:16 +0000
+Message-ID: <38745.patch.c3c91b015328@nixpkgs.nixlore.dev>
+In-Reply-To: <38745@nixpkgs.nixlore.dev>
+References: <38745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38745/commits/c3c91b0153287037e3f0eb2befa4a05d04b4ee1f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.6 with grep in /nix/store/cak73591y0nnrnqw3ls6cpg59d73y5s1-alsa-plugins-1.1.6
 - directory tree listing: https://gist.github.com/2e3b209cae378a23684ba6f7b276a4b4
-
-
-
-cc @marcweber for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38745
-base-commit: a63ee3c35672a694a06293e734fffade1b866a00
+ pkgs/os-specific/linux/alsa-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-plugins/default.nix
+index dc11d21ff1cb..f57f84b293b5 100644
+--- a/pkgs/os-specific/linux/alsa-plugins/default.nix
++++ b/pkgs/os-specific/linux/alsa-plugins/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, lib, pkgconfig, alsaLib, libogg, libpulseaudio ? null, libjack2 ? null }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "alsa-plugins-1.1.5";
++  name = "alsa-plugins-1.1.6";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.alsa-project.org/pub/plugins/${name}.tar.bz2"
+       "http://alsa.cybermirror.org/plugins/${name}.tar.bz2"
+     ];
+-    sha256 = "073zpgvj4pldmzqq97l40wngvbqnvrkc8yw153mgny9kypwaazbr";
++    sha256 = "04qcwkisbh0d6lnh0rw1k6n869fbs6zbfq6yvb41rymiwgmk27bg";
+   };
+ 
+   # ToDo: a52, etc.?
