@@ -1,45 +1,35 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avidemux: fix build with glibc 2.27
-Date: Wed, 11 Apr 2018 23:37:02 +0000
-Message-ID: <38815.patch.af1b910deb5b@nixpkgs.nixlore.dev>
-In-Reply-To: <38815@nixpkgs.nixlore.dev>
-References: <38815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot module: test dovecot's LDA
+Date: Wed, 11 Apr 2018 23:37:43 +0000
+Message-ID: <38816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815/commits/af1b910deb5b1ae9a06a102c0d8aa1c82df11f03
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38816
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/avidemux/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
-index 99ed7378745c..991842ba0dc1 100644
---- a/pkgs/applications/video/avidemux/default.nix
-+++ b/pkgs/applications/video/avidemux/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, cmake, pkgconfig, lndir
-+{ stdenv, lib, fetchurl, fetchpatch, cmake, pkgconfig, lndir
- , zlib, gettext, libvdpau, libva, libXv, sqlite
- , yasm, freetype, fontconfig, fribidi
- , makeWrapper, libXext, libGLU, qttools, qtbase
-@@ -32,7 +32,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1bf4l9qwxq3smc1mx5pybydc742a4qqsk17z50j9550d9iwnn7gy";
-   };
- 
--  patches = [ ./dynamic_install_dir.patch ./bootstrap_logging.patch ];
-+  patches = [
-+    ./dynamic_install_dir.patch
-+    ./bootstrap_logging.patch
-+    # glibc 2.27 compat
-+    (fetchpatch {
-+      url = https://github.com/mean00/avidemux2/commit/afdd9c4b876d77a4974d3fa7d9f25caeffbdf13d.patch;
-+      sha256 = "0mf8vpfdqybziqsfyvxwcdm3zsmnp64293icinhvfpq9xp5b6vn6";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ yasm cmake pkgconfig ];
-   buildInputs = [
+That's apparently not enough to catch the bug I ran into with the update to 2.3.1, but at least it will check the LDA appears to work.
+
+If possible, I think a backport to 18.03 would be useful.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38816
+base-commit: d2ce3a9bda57111a8f96f60a2ffaa5ed848cc1a8
