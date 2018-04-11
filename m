@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-glib: 0.108 -> 0.110
-Date: Wed, 11 Apr 2018 07:40:37 +0000
-Message-ID: <38736.c380358354@nixpkgs.nixlore.dev>
-In-Reply-To: <38736@nixpkgs.nixlore.dev>
-References: <38736@nixpkgs.nixlore.dev>
+Subject: Re: Container private networking not working when hardened profile is enabled
+Date: Wed, 11 Apr 2018 07:41:24 +0000
+Message-ID: <38676.c380358550@nixpkgs.nixlore.dev>
+In-Reply-To: <38676@nixpkgs.nixlore.dev>
+References: <38676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38736#issuecomment-380358354
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38676#issuecomment-380358550
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was reverted earlier because it did not build.
-cc @Mic92
+I think a better solution will be to have the container module load all kernel modules required for private networking at boot time. Let's keep the issue open while I give that a try.
