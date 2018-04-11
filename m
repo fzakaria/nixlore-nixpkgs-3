@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaTools: 1.1.5 -> 1.1.6
-Date: Wed, 11 Apr 2018 08:33:11 +0000
-Message-ID: <38742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaTools: 1.1.5 -> 1.1.6
+Date: Wed, 11 Apr 2018 08:33:12 +0000
+Message-ID: <38742.patch.f180c93b9560@nixpkgs.nixlore.dev>
+In-Reply-To: <38742@nixpkgs.nixlore.dev>
+References: <38742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38742/commits/f180c93b9560ce383e8995f1e3b4606eee4cd5c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,11 +41,28 @@ These checks were done:
 - ran ‘/nix/store/b9byiplg5vv8gs42kl9kc24cqa0m3q6f-alsa-tools-1.1.6/bin/ld10k1 --help’ got 0 exit code
 - found 1.1.6 with grep in /nix/store/b9byiplg5vv8gs42kl9kc24cqa0m3q6f-alsa-tools-1.1.6
 - directory tree listing: https://gist.github.com/52572b1174e43598c17cb9679c3256f0
-
-
-
-cc @fps for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38742
-base-commit: ef59554f072c8f19a0641ab57b08074d5799f00b
+ pkgs/os-specific/linux/alsa-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-tools/default.nix
+index d1cae06d7fff..67cae46164fc 100644
+--- a/pkgs/os-specific/linux/alsa-tools/default.nix
++++ b/pkgs/os-specific/linux/alsa-tools/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "alsa-tools-${version}";
+-  version = "1.1.5";
++  version = "1.1.6";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.alsa-project.org/pub/tools/${name}.tar.bz2"
+       "http://alsa.cybermirror.org/tools/${name}.tar.bz2"
+     ];
+-    sha256 = "0d6m5dm5yskfr6q42cv1ihp5lfgv4a67nj39gpp26ll3vrknag5w";
++    sha256 = "09rjb6hw1mn9y1jfdfj5djncgc2cr5wfps83k56rf6k4zg14v76n";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
