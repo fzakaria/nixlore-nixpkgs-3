@@ -1,17 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dit: init at 0.4
-Date: Wed, 11 Apr 2018 15:11:01 +0000
-Message-ID: <38670.r111274647@nixpkgs.nixlore.dev>
-In-Reply-To: <38670@nixpkgs.nixlore.dev>
-References: <38670@nixpkgs.nixlore.dev>
+Subject: Re: macOS cannot build latest nodejs 9
+Date: Wed, 11 Apr 2018 15:11:29 +0000
+Message-ID: <38774.c380488050@nixpkgs.nixlore.dev>
+In-Reply-To: <38774@nixpkgs.nixlore.dev>
+References: <38774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38670#pullrequestreview-111274647
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38774#issuecomment-380488050
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+Seeing this intermittently; it seems to be compiling successfully now...
