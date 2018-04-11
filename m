@@ -1,16 +1,29 @@
-From: "pedrolcl" <pedrolcl@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: vmpk: 0.5.1 -> 0.6.2
-Date: Tue, 10 Apr 2018 20:54:40 +0000
-Message-ID: <33491.c380243313@nixpkgs.nixlore.dev>
+Date: Wed, 11 Apr 2018 06:40:04 +0000
+Message-ID: <33491.c380344141@nixpkgs.nixlore.dev>
 In-Reply-To: <33491@nixpkgs.nixlore.dev>
 References: <33491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-380243313
-X-GitHub-Login: pedrolcl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-380344141
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no "libdrumstick-rt-eassynth.so" plugin there. And this is exactly the initial output plugin that vmpk instantiates by default. It is not build because the drumstick package is broken, very broken. It was not build probably because libpulse-simple (PulseAudio) was not found at build time of drumstick.
-Until somebody fixes the drumstick package, I suggest you to wait.
+I rebuilt drumstick with libpulseaudio, exported DRUMSTICKRT, and ran vmpk.
+I got:
+```
+Failed to create PulseAudio connection
+Assertion 'p' failed at pulse/simple.c:273, function pa_simple_write(). Aborting.
+[2]    8378 abort      vmpk
+```
+
+So I enabled pulseaudio, and now vmpk works.
+
+As I'm sure you know, many people into linux-audio avoid PA like the plague.
+Would it be possible to use vmpk without having PA running?
+
+I also noted that jack is no longer supported. That makes vmpk less useful to me.
+Any chance of getting it back?
