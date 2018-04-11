@@ -1,17 +1,33 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 1.2.1 -> 2.0.12
-Date: Wed, 11 Apr 2018 16:51:30 +0000
-Message-ID: <38704.r111315177@nixpkgs.nixlore.dev>
-In-Reply-To: <38704@nixpkgs.nixlore.dev>
-References: <38704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-silk: init at 0.2
+Date: Wed, 11 Apr 2018 16:51:38 +0000
+Message-ID: <38783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38704#pullrequestreview-111315177
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38783
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+Package `flask-silk`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38783
+base-commit: 92f0d31b949bcf018262252408b8a69376a6cb68
