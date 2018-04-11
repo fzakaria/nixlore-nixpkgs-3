@@ -1,21 +1,32 @@
-From: "ninjarai4" <ninjarai4@users.noreply.github.com>
+From: "AJChapman" <AJChapman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ibus-typing-booster
-Date: Wed, 11 Apr 2018 04:51:37 +0000
-Message-ID: <38721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-docx: init at 0.8.6
+Date: Wed, 11 Apr 2018 05:08:40 +0000
+Message-ID: <38722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38721
-X-GitHub-Login: ninjarai4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38722
+X-GitHub-Login: AJChapman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ibus-typing-booster is an ibus engine for several languages (including english) that allows text prediction and spellchecking, as well as input of unicode symbols and emoji.
+###### Motivation for this change
+This library is a required dependency for something I need to build.
 
-https://mike-fabian.github.io/ibus-typing-booster/
-https://github.com/mike-fabian/ibus-typing-booster
+###### Things done
 
-I've tried to make a derivation myself but I have had no luck getting it to show up in the ibus input method selector. It looks like it was originally a fork of ibus-table, which we already have packaged, so that may be a starting point. Note that text prediction requires some kind of integration with hunspell.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38721
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38722
+base-commit: 603a369b8944c2b2f15c67218f345211fafda6fa
