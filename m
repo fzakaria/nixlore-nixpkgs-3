@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apktool: 2.3.1 -> 2.3.2
-Date: Wed, 11 Apr 2018 14:15:48 +0000
-Message-ID: <38771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apktool: 2.3.1 -> 2.3.2
+Date: Wed, 11 Apr 2018 14:15:49 +0000
+Message-ID: <38771.patch.81bd50ecb340@nixpkgs.nixlore.dev>
+In-Reply-To: <38771@nixpkgs.nixlore.dev>
+References: <38771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38771/commits/81bd50ecb34045ff1d5ff85f12abdad7f6f5dcec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,28 @@ These checks were done:
 - ran ‘/nix/store/dhjjw9xk7rx4gm6ngpgbf5kdhcgaxdgw-apktool-2.3.2/bin/apktool --version’ and found version 2.3.2
 - found 2.3.2 with grep in /nix/store/dhjjw9xk7rx4gm6ngpgbf5kdhcgaxdgw-apktool-2.3.2
 - directory tree listing: https://gist.github.com/7989c4dc760bbeb74791e11fb1bbebb1
-
-
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38771
-base-commit: 2483a0d0c192cb301f6d0c816fa596c668b645e4
+ pkgs/development/tools/apktool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
+index d1320960f39a..65211ca088b4 100644
+--- a/pkgs/development/tools/apktool/default.nix
++++ b/pkgs/development/tools/apktool/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "apktool-${version}";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
+       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
+     ];
+-    sha256 = "01xj2hivwwp3msvv0psxyxrzg95vj2ny56l3n90glhwznn7l60ai";
++    sha256 = "01sjrc3fwkpkr8b4w1i9amyiix02b29n0w2zcrw5sdj91n8vm3b4";
+   };
+ 
+   phases = [ "installPhase" ];
