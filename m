@@ -1,17 +1,15 @@
-From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
-Date: Wed, 11 Apr 2018 12:35:41 +0000
-Message-ID: <38754.c380435877@nixpkgs.nixlore.dev>
-In-Reply-To: <38754@nixpkgs.nixlore.dev>
-References: <38754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asunder: 2.9.2 -> 2.9.3
+Date: Wed, 11 Apr 2018 12:37:49 +0000
+Message-ID: <38750.c380436527@nixpkgs.nixlore.dev>
+In-Reply-To: <38750@nixpkgs.nixlore.dev>
+References: <38750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380435877
-X-GitHub-Login: ChrisJefferson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38750#issuecomment-380436527
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau : I'm saying the behaviour of GAP if you start deleting packages isn't well understood (unfortunately), as we don't test that way often. Certainly some packages could be deleted as they aren't loaded by default, or required by other packages, but we don't have a good list of what those packages are.
-
-I certainly wouldn't delete anything which is auto-loaded by default.
+Probably a harmless upgrade, but I don't use asunder any more, so it'd be nice to have a new maintainer.
