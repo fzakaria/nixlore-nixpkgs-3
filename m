@@ -1,72 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dragonfly-reverb: init at 0.9.1
-Date: Wed, 11 Apr 2018 20:01:35 +0000
-Message-ID: <38806.patch.5f6373d582c5@nixpkgs.nixlore.dev>
-In-Reply-To: <38806@nixpkgs.nixlore.dev>
-References: <38806@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Wed, 11 Apr 2018 20:01:59 +0000
+Message-ID: <38642.c380577858@nixpkgs.nixlore.dev>
+In-Reply-To: <38642@nixpkgs.nixlore.dev>
+References: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38806/commits/5f6373d582c56dd1ff8a961ceeaccaced5ded953
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-380577858
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/dragonfly-reverb/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/audio/dragonfly-reverb/default.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=524830d0-e84d-45dd-a7af-d3c96b3ad374)
 
-diff --git a/pkgs/applications/audio/dragonfly-reverb/default.nix b/pkgs/applications/audio/dragonfly-reverb/default.nix
-new file mode 100644
-index 000000000000..b3d9fd580288
---- /dev/null
-+++ b/pkgs/applications/audio/dragonfly-reverb/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchgit, libjack2, libGL, pkgconfig, xorg }:
-+
-+stdenv.mkDerivation rec {
-+  name = "dragonfly-reverb-${src.rev}";
-+
-+  src = fetchgit {
-+    url = "https://github.com/michaelwillis/dragonfly-reverb";
-+    rev = "0.9.1";
-+    sha256 = "1dbykx044h768bbzabdagl4jh65gqgfsxsrarjrkp07sqnhlnhpd";
-+  };
-+
-+  patchPhase = ''
-+    patchShebangs dpf/utils/generate-ttl.sh
-+  '';
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [
-+    libjack2 xorg.libX11 libGL
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/lv2/
-+    cp -a bin/DragonflyReverb.lv2/ $out/lib/lv2/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/michaelwillis/dragonfly-reverb;
-+    description = "A hall-style reverb based on freeverb3 algorithms";
-+    maintainers = [ maintainers.magnetophon ];
-+    license = licenses.gpl2;
-+    platforms = ["x86_64-linux"];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67a5390aa6aa..d2019b1f25cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15269,6 +15269,8 @@ with pkgs;
- 
-   draftsight = callPackage ../applications/graphics/draftsight { };
- 
-+  dragonfly-reverb = callPackage ../applications/audio/dragonfly-reverb { };
-+
-   droopy = callPackage ../applications/networking/droopy {
-     inherit (python3Packages) wrapPython;
-   };
+Attempted: guake
+
+Partial log (click to expand)
+```
+rmdir: failed to remove '/nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0/share': Directory not empty
+shrinking RPATHs of ELF executables and libraries in /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0
+shrinking /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0/bin/vte-2.91
+shrinking /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0/lib/libvte-2.91.so.0.5200.0
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0/lib  /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0/bin
+patching script interpreter paths in /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0
+checking for references to /build in /nix/store/yl4wsbr29a2v6bhw58z2n9gn477phwk8-vte-0.52.0...
+cannot build derivation '/nix/store/n8y7gik276hym5s8z4q3nyrvqg7ggnlk-guake-unstable-2018-04-11.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/n8y7gik276hym5s8z4q3nyrvqg7ggnlk-guake-unstable-2018-04-11.drv' failed
+```
