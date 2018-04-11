@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burp: 2.1.30 -> 2.1.32
-Date: Wed, 11 Apr 2018 09:07:58 +0000
-Message-ID: <38746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burp: 2.1.30 -> 2.1.32
+Date: Wed, 11 Apr 2018 09:07:59 +0000
+Message-ID: <38746.patch.ba08d7ed063d@nixpkgs.nixlore.dev>
+In-Reply-To: <38746@nixpkgs.nixlore.dev>
+References: <38746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38746/commits/ba08d7ed063d2e1d6919b0a012aae602a6cf2fbd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,27 @@ These checks were done:
 - ran ‘/nix/store/byii5dn5c62s50mg7gz2vjiqhgwa4wlb-burp-2.1.32/bin/burp_ca help’ got 0 exit code
 - found 2.1.32 with grep in /nix/store/byii5dn5c62s50mg7gz2vjiqhgwa4wlb-burp-2.1.32
 - directory tree listing: https://gist.github.com/04574e27524ea2d8cf54af1b381a7277
-
-
-
-cc @tokudan for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38746
-base-commit: a63ee3c35672a694a06293e734fffade1b866a00
+ pkgs/tools/backup/burp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/burp/default.nix b/pkgs/tools/backup/burp/default.nix
+index 24065f7308b7..c079d8272b12 100644
+--- a/pkgs/tools/backup/burp/default.nix
++++ b/pkgs/tools/backup/burp/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "burp-${version}";
+-  version = "2.1.30";
++  version = "2.1.32";
+ 
+   src = fetchFromGitHub {
+     owner = "grke";
+     repo = "burp";
+     rev = version;
+-    sha256 = "0l9zcw50zr081ddspl6vnh6d6cwyzgqzg7n5pq92dwbmd64qpz9p";
++    sha256 = "1izs5vavffvj6z478s5x1shg71p2v5bnnrsam1avs21ylxbfnxi5";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
