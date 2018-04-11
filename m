@@ -1,32 +1,15 @@
-From: "aidabeorn" <aidabeorn@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mopidy: Include pip modules with the installation of mopidy
-Date: Wed, 11 Apr 2018 10:31:11 +0000
-Message-ID: <38758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap: 4r8p3 -> 4r8p10
+Date: Wed, 11 Apr 2018 10:32:52 +0000
+Message-ID: <38754.c380405912@nixpkgs.nixlore.dev>
+In-Reply-To: <38754@nixpkgs.nixlore.dev>
+References: <38754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38758
-X-GitHub-Login: aidabeorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38754#issuecomment-380405912
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-It would be nice if like with `services.mopidy.extensionPackages`, one could specify pip modules like `mopidy-mpris`, to allow for including newer modules that don't yet have a native nix package.
-
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131792.becbe4dbe16 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03.131792.becbe4dbe16"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38758
+I added a flag. Its all-or-nothing. I thought about doing `keepPackages ? [ "GAPDoc" "autopgrp" ]` instead, but that would probably be annoying to people who just want a no compromises gap installation.
