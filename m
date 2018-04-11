@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: 4.0.0 -> 4.0.1
-Date: Wed, 11 Apr 2018 05:26:12 +0000
-Message-ID: <38723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 4.0.0 -> 4.0.1
+Date: Wed, 11 Apr 2018 05:26:13 +0000
+Message-ID: <38723.patch.87e27a1c637a@nixpkgs.nixlore.dev>
+In-Reply-To: <38723@nixpkgs.nixlore.dev>
+References: <38723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38723/commits/87e27a1c637a80fd4aa987136d97a0782f4d18f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.0.1 with grep in /nix/store/5n5zy1944sd00lablmvqcqyp4w1b2sy9-krita-4.0.1
 - directory tree listing: https://gist.github.com/b46fb0156abdb69233c6f63121457b89
-
-
-
-cc @abbradar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38723
-base-commit: 2f018d7e687ce5c862a15ae33b417cd1490c41ac
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index 6eaa4727e811..5af0e627d7d8 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -9,11 +9,11 @@
+ 
+ mkDerivation rec {
+   name = "krita-${version}";
+-  version = "4.0.0";
++  version = "4.0.1";
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
+-    sha256 = "0dh3bm90mxrbyvdp7x7hcf5li48j7ppkb44lls65lpn6c59r5waz";
++    sha256 = "0k55ybvna40dx4fqygnix7bnhjaanak3ckb108hny2k7sspy62pc";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
