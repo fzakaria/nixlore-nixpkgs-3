@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asunder: 2.9.2 -> 2.9.3
-Date: Wed, 11 Apr 2018 09:40:35 +0000
-Message-ID: <38750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asunder: 2.9.2 -> 2.9.3
+Date: Wed, 11 Apr 2018 09:40:36 +0000
+Message-ID: <38750.patch.84160b56146a@nixpkgs.nixlore.dev>
+In-Reply-To: <38750@nixpkgs.nixlore.dev>
+References: <38750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38750/commits/84160b56146acf3ff4c1d5c25d23f814bb583e1c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.9.3 with grep in /nix/store/maiwh6l7wa8gyjhx1zlg8l8xwrczszr7-asunder-2.9.3
 - directory tree listing: https://gist.github.com/5cfcd566e15079a73ab786533722d002
-
-
-
-cc @laMudri for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38750
-base-commit: 726ee1dbb8fcca6a71998a0e828b09f5a2c00944
+ pkgs/applications/audio/asunder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/asunder/default.nix b/pkgs/applications/audio/asunder/default.nix
+index bb0615df25b8..9c42c98ba5e3 100644
+--- a/pkgs/applications/audio/asunder/default.nix
++++ b/pkgs/applications/audio/asunder/default.nix
+@@ -12,11 +12,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.9.2";
++  version = "2.9.3";
+   name = "asunder-${version}";
+   src = fetchurl {
+     url = "http://littlesvr.ca/asunder/releases/${name}.tar.bz2";
+-    sha256 = "0vjbxrrjih4c673sc39wj5whp81xp9kmnwqxwzfnmhkky970rg5r";
++    sha256 = "1630i1df06y840v3fgdf75jxw1s8kwbfn5bhi0686viah0scccw5";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
