@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwdata: 0.310 -> 0.311
-Date: Wed, 11 Apr 2018 06:12:52 +0000
-Message-ID: <38726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwdata: 0.310 -> 0.311
+Date: Wed, 11 Apr 2018 06:12:53 +0000
+Message-ID: <38726.patch.8564ceac8dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <38726@nixpkgs.nixlore.dev>
+References: <38726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38726/commits/8564ceac8dd55bd93ca980d6ef915fc7221a005c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.311 with grep in /nix/store/gfaiffnb4k4pmszbnv41jxmibvd07v1w-hwdata-0.311
 - directory tree listing: https://gist.github.com/a3dcff8ef8aec362a11c36f07277ad0d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38726
-base-commit: d9dc680c307118d2fb51189589b3b1c3dffbfbcc
+ pkgs/os-specific/linux/hwdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+index 724242c588a1..15b3903ddd1a 100644
+--- a/pkgs/os-specific/linux/hwdata/default.nix
++++ b/pkgs/os-specific/linux/hwdata/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hwdata-${version}";
+-  version = "0.310";
++  version = "0.311";
+ 
+   src = fetchurl {
+-    url = "https://github.com/vcrhonek/hwdata/archive/v0.310.tar.gz";
+-    sha256 = "08mhwwc9g9cpfyxrwwviflkdk2jnqs6hc95iv4r5d59hqrj5kida";
++    url = "https://github.com/vcrhonek/hwdata/archive/v0.311.tar.gz";
++    sha256 = "159av9wvl3biryxd5pgqcwz6wkdaa0ydmcysmzznx939mfv7w18z";
+   };
+ 
+   preConfigure = "patchShebangs ./configure";
