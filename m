@@ -1,24 +1,17 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: move FDK codec to optional choice
-Date: Wed, 11 Apr 2018 21:36:19 +0000
-Message-ID: <38809.rc180905803@nixpkgs.nixlore.dev>
-In-Reply-To: <38809.rc180894523@nixpkgs.nixlore.dev>
-References: <38809@nixpkgs.nixlore.dev> <38809.rc180894523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: enable checks, separate outputs
+Date: Wed, 11 Apr 2018 21:42:48 +0000
+Message-ID: <38810.r111413686@nixpkgs.nixlore.dev>
+In-Reply-To: <38810@nixpkgs.nixlore.dev>
+References: <38810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38809#discussion_r180905803
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38810#pullrequestreview-111413686
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -75,7 +75,6 @@ stdenv.mkDerivation rec {
->    configureFlags = [
->      "--disable-df-fetch"
->      "--disable-df-verify"
-> -    "--enable-fdk-aac"
+Approved.
 
-Oh. Yes, you are right.
-
-I used those options, but newer implemented them until now.
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
