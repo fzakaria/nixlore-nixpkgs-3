@@ -1,34 +1,80 @@
-From: "aidabeorn" <aidabeorn@users.noreply.github.com>
+From: "Thor Erik Lie" <thor@thorerik.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add mopidy-mpris
-Date: Thu, 12 Apr 2018 12:12:40 +0000
-Message-ID: <38842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mopidy-mpris: init at 1.4.0
+Date: Thu, 12 Apr 2018 12:12:41 +0000
+Message-ID: <38842.patch.c2cba4eca2a4@nixpkgs.nixlore.dev>
+In-Reply-To: <38842@nixpkgs.nixlore.dev>
+References: <38842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38842/commits/c2cba4eca2a4c99f44956f0ff9da423a4114422a
 X-GitHub-Login: aidabeorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add mopidy-mpris so that it can easily be installed with mopidy
-
-closes #38758
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  5 ++++
+ .../audio/mopidy-mpris/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/audio/mopidy-mpris/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38842
-base-commit: 2112768fe697c459b2e34d5b8ba1d61a5fbed975
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f47c859a8ec..894fddd1319e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3631,6 +3631,11 @@
+     github = "ctheune";
+     name = "Christian Theune";
+   };
++  thorerik = {
++    name = "Thor Erik Lie";
++    email = "thor@thorerik.com";
++    github = "thorerik";
++  };
+   thoughtpolice = {
+     email = "aseipp@pobox.com";
+     github = "thoughtpolice";
+diff --git a/pkgs/applications/audio/mopidy-mpris/default.nix b/pkgs/applications/audio/mopidy-mpris/default.nix
+new file mode 100644
+index 000000000000..76fced97446a
+--- /dev/null
++++ b/pkgs/applications/audio/mopidy-mpris/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, pythonPackages, mopidy }:
++
++pythonPackages.buildPythonApplication rec {
++  name = "mopidy-mpris-${version}";
++
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "mopidy";
++    repo = "mopidy-mpris";
++    rev = "v${version}";
++    sha256 = "0a8hd7vcvy2whmb9qamafx787rjnvnkz4z36ncnydi0dirbnc3d1";
++  };
++
++  propagatedBuildInputs = with pythonPackages; [ mopidy ];
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Mopidy extension for controlling Mopidy via dbus";
++    license = licenses.asl20;
++    maintainers = [ maintainers.thorerik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff147c496a69..ba78540eb9ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16772,6 +16772,8 @@ with pkgs;
+ 
+   mopidy-mopify = callPackage ../applications/audio/mopidy-mopify { };
+ 
++  mopidy-mpris = callPackage ../applications/audio/mopidy-mpris { };
++
+   mopidy-spotify-tunigo = callPackage ../applications/audio/mopidy-spotify-tunigo { };
+ 
+   mopidy-youtube = callPackage ../applications/audio/mopidy-youtube { };
