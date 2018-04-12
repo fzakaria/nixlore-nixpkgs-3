@@ -1,31 +1,50 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yosys: fix build on darwin
-Date: Thu, 12 Apr 2018 07:56:13 +0000
-Message-ID: <38826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yosys: fix build with clang
+Date: Thu, 12 Apr 2018 07:56:14 +0000
+Message-ID: <38826.patch.f13cb56360cb@nixpkgs.nixlore.dev>
+In-Reply-To: <38826@nixpkgs.nixlore.dev>
+References: <38826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38826/commits/f13cb56360cbf9cc1059221a24acdb5ac4ca69a3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/yosys/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38826
-base-commit: bd4ad008dd2bfe60f7473cbf652ed3c1b11f4955
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 568c94718e7f..c20bffe26ed1 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -35,14 +35,18 @@ stdenv.mkDerivation rec {
+   buildInputs = [ tcl readline libffi python3 bison flex ];
+ 
+   patchPhase = ''
++    substituteInPlace ../yosys-abc/Makefile \
++      --replace 'CC   := gcc' ""
+     substituteInPlace ./Makefile \
++      --replace 'CXX = clang' "" \
++      --replace 'ABCMKARGS = CC="$(CXX)"' 'ABCMKARGS =' \
+       --replace 'echo UNKNOWN' 'echo ${substring 0 10 (elemAt srcs 0).rev}'
+   '';
+ 
+   preBuild = ''
+     chmod -R u+w ../yosys-abc
+     ln -s ../yosys-abc abc
+-    make config-gcc
++    make config-${if stdenv.cc.isClang or false then "clang" else "gcc"}
+     echo 'ABCREV := default' >> Makefile.conf
+     makeFlags="PREFIX=$out $makeFlags"
+   '';
+@@ -61,6 +65,6 @@ stdenv.mkDerivation rec {
+     homepage    = http://www.clifford.at/yosys/;
+     license     = stdenv.lib.licenses.isc;
+     maintainers = with stdenv.lib.maintainers; [ shell thoughtpolice ];
+-    platforms   = stdenv.lib.platforms.linux;
++    platforms   = stdenv.lib.platforms.unix;
+   };
+ }
