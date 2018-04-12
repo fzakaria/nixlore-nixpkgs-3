@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-dns: 2.6.5 -> 2.6.6
-Date: Thu, 12 Apr 2018 13:54:47 +0000
-Message-ID: <38846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-dns: 2.6.5 -> 2.6.6
+Date: Thu, 12 Apr 2018 13:54:48 +0000
+Message-ID: <38846.patch.341912425ede@nixpkgs.nixlore.dev>
+In-Reply-To: <38846@nixpkgs.nixlore.dev>
+References: <38846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38846/commits/341912425ede056f3373218363061c9651f2a806
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,25 @@ These checks were done:
 - ran ‘/nix/store/p1k7d2y5aa4haxlkkn2jadviwvl5plcc-ipset-6.38/bin/ipset help’ got 0 exit code
 - found 2.6.6 in filename of file in /nix/store/p1k7d2y5aa4haxlkkn2jadviwvl5plcc-ipset-6.38
 - directory tree listing: https://gist.github.com/f62ed14efd30650e1e05f1af8d5c2af4
-
-
-
-cc @vcunat for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38846
-base-commit: f386994413e07710d596a2d8a48c67aa6b5c9ca0
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 0af077c455c9..de37aeaa590b 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@ let inherit (stdenv.lib) optional optionals; in
+ # Note: ATM only the libraries have been tested in nixpkgs.
+ stdenv.mkDerivation rec {
+   name = "knot-dns-${version}";
+-  version = "2.6.5";
++  version = "2.6.6";
+ 
+   src = fetchurl {
+     url = "http://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "33cd676706e2baeb37cf3879ccbc91a1e1cd1ee5d7a082adff4d1e753ce49d46";
++    sha256 = "02h8qdkja4kic3br79svws6r2pq1ijz945238v99d998d2jxh6ci";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
