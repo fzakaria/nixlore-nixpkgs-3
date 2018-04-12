@@ -1,33 +1,15 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to add modules to Nginx?
-Date: Thu, 12 Apr 2018 20:56:23 +0000
-Message-ID: <38868.c380941790@nixpkgs.nixlore.dev>
-In-Reply-To: <38868@nixpkgs.nixlore.dev>
-References: <38868@nixpkgs.nixlore.dev>
+Subject: Re: KDE not showing any window borders in 18.03
+Date: Thu, 12 Apr 2018 20:56:50 +0000
+Message-ID: <38870.c380941908@nixpkgs.nixlore.dev>
+In-Reply-To: <38870@nixpkgs.nixlore.dev>
+References: <38870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38868#issuecomment-380941790
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-380941908
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That must be something else then, I have confirmed the following overlay works locally:
-
-```nix
-final: previous: {
-  nginxMainline = (previous.nginxMainline.override {
-    modules = with previous.nginxModules; [ brotli ];
-  }).overrideAttrs(oldAttrs: rec {
-    name = "nginx";
-    version = "1.13.11";
-
-    src = previous.fetchurl {
-      url = "http://nginx.org/download/nginx-${version}.tar.gz";
-      sha256 = "01bgld6pv9sms9bsmx863yqw2hnivxhn91xs6imqklj48sbrqy9m";
-    };
-  });
-}
-```
-
-You could pass `--show-trace -vvv` to get more information (but don't paste it here directly, use a gist)
+![img_20180412_225635](https://user-images.githubusercontent.com/628387/38703878-c5a8e5ca-3ea4-11e8-979d-2a1547078060.jpg)
