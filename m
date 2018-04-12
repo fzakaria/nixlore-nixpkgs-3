@@ -1,19 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [darwin] Security fixes
-Date: Thu, 12 Apr 2018 19:17:58 +0000
-Message-ID: <38865.r111757323@nixpkgs.nixlore.dev>
-In-Reply-To: <38865@nixpkgs.nixlore.dev>
-References: <38865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Thu, 12 Apr 2018 19:18:22 +0000
+Message-ID: <38642.c380915680@nixpkgs.nixlore.dev>
+In-Reply-To: <38642@nixpkgs.nixlore.dev>
+References: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38865#pullrequestreview-111757323
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-380915680
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-What are the implications of the xcbuild changes? Everything else looks like stuff we could backport.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+This bot is driving me mad with activity, so unsubscribing, if you's need me please mention me.
