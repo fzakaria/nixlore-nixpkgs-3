@@ -1,37 +1,46 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/83] comical: pin to wxGTK28
-Date: Thu, 12 Apr 2018 15:55:45 +0000
-Message-ID: <38858.patch.c5561ec03e06@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/83] displaycal: cleanup
+Date: Thu, 12 Apr 2018 15:55:46 +0000
+Message-ID: <38858.patch.d6584cfe9cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/c5561ec03e06d5b4d1739c5b8d30350c5f7ddc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/d6584cfe9cdc746503c367c8903f762df9f4c66f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/comical/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/graphics/displaycal/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/graphics/comical/default.nix b/pkgs/applications/graphics/comical/default.nix
-index 2796a5535a03..c9778b4b5aff 100644
---- a/pkgs/applications/graphics/comical/default.nix
-+++ b/pkgs/applications/graphics/comical/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, wxGTK, utillinux, zlib }:
-+{stdenv, fetchurl, wxGTK28, utillinux, zlib }:
+diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
+index 9984c0222a02..42ae58a8c4de 100644
+--- a/pkgs/applications/graphics/displaycal/default.nix
++++ b/pkgs/applications/graphics/displaycal/default.nix
+@@ -1,14 +1,16 @@
+-{buildPythonPackage, stdenv, fetchurl, pkgconfig
+- , libXext, libXxf86vm, libX11, libXrandr, libXinerama, libXScrnSaver
+- , argyllcms, wxPython, numpy
+- }:
+-buildPythonPackage {
+-  name = "displaycal-3.5.0.0";
++{ buildPythonPackage, stdenv, fetchurl, pkgconfig
++, libXext, libXxf86vm, libX11, libXrandr, libXinerama, libXScrnSaver
++, argyllcms, wxPython, numpy
++}:
++
++buildPythonPackage rec {
++  name = "DisplayCAL-${version}";
++  version = "3.5.0.0";
  
- stdenv.mkDerivation rec {
-   name = "comical-0.8";
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/comical/${name}.tar.gz";
-     sha256 = "0b6527cc06b25a937041f1eb248d0fd881cf055362097036b939817f785ab85e";
+   enableParallelBuilding = true;
+ 
+   src = fetchurl {
+-    url = mirror://sourceforge/project/dispcalgui/release/3.5.0.0/DisplayCAL-3.5.0.0.tar.gz;
++    url = "mirror://sourceforge/project/dispcalgui/release/${version}/${name}.tar.gz";
+     sha256 = "1j496sv8pbhby5hkkbp07k6bs3f7mb1l3dijmn2iga3kmix0fn5q";
    };
--  buildInputs = [ wxGTK utillinux zlib ];
-+  buildInputs = [ wxGTK28 utillinux zlib ];
-   preBuild="makeFlags=\"prefix=$out\"";
  
-   patches = [ ./wxgtk-2.8.patch ];
