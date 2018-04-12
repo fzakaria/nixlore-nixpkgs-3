@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: correct propagation of NIX_BUILD_CORES
-Date: Thu, 12 Apr 2018 22:04:50 +0000
-Message-ID: <38869.c380958432@nixpkgs.nixlore.dev>
-In-Reply-To: <38869@nixpkgs.nixlore.dev>
-References: <38869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
+Date: Thu, 12 Apr 2018 22:05:12 +0000
+Message-ID: <38873.c380958508@nixpkgs.nixlore.dev>
+In-Reply-To: <38873@nixpkgs.nixlore.dev>
+References: <38873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38869#issuecomment-380958432
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38873#issuecomment-380958508
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38869&attempt_id=cd9047c7-7f01-4a82-8d23-d19da4111442)
+FYI the capstone hash does appear to have changed:
 
-Attempted: rustc
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/yyaf8lp2mvqls2flyb8nspg5s1mlpam3-rustc-1.25.0-man
-gzipping man pages under /nix/store/yyaf8lp2mvqls2flyb8nspg5s1mlpam3-rustc-1.25.0-man/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/yyaf8lp2mvqls2flyb8nspg5s1mlpam3-rustc-1.25.0-man
-checking for references to /build in /nix/store/yyaf8lp2mvqls2flyb8nspg5s1mlpam3-rustc-1.25.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hyxpgwsibyaa3g81gfzk8mqpszcca0i9-rustc-1.25.0-doc
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/hyxpgwsibyaa3g81gfzk8mqpszcca0i9-rustc-1.25.0-doc
-checking for references to /build in /nix/store/hyxpgwsibyaa3g81gfzk8mqpszcca0i9-rustc-1.25.0-doc...
-/nix/store/s92vr5q33vry5caipwi2lsqz6zdf9g7c-rustc-1.25.0
-```
+> fixed-output derivation produced path '/nix/store/k7i63jxmdfkrc5906slp1f7vb80f40sv-capstone-4a1b580' with sha256 hash '19vfgdfykmi3cfs4x1acxy0gnwggjjc8qq46pybqvcksbi11nw1k' instead of the expected hash '1b126npshdbwh5y7rafmb9w4dzlvxsf4ca6bx4zs2y7kbk48jyn8'
