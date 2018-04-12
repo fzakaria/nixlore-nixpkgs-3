@@ -1,33 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.macpack: init at 1.0.3
-Date: Thu, 12 Apr 2018 07:12:34 +0000
-Message-ID: <38807.c380702111@nixpkgs.nixlore.dev>
-In-Reply-To: <38807@nixpkgs.nixlore.dev>
-References: <38807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: init at 3.0.2816
+Date: Thu, 12 Apr 2018 07:13:14 +0000
+Message-ID: <38801.c380702356@nixpkgs.nixlore.dev>
+In-Reply-To: <38801@nixpkgs.nixlore.dev>
+References: <38801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38807#issuecomment-380702111
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38801#issuecomment-380702356
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38807&attempt_id=90b96b34-092f-46fd-b18f-022059ad9d2b)
+I'm a Wire user and had to use the browser version on NixOS, so i'm very happy about this PR.
+Thanks for your contribution!
 
-Attempted: python3.pkgs.macpack
+It also builds successfully on my system, but something weird is going on with the text:
+![untitled](https://user-images.githubusercontent.com/91113/38661563-9615b888-3e31-11e8-8f9b-565ed91c7663.png)
+(I'm using Xfce)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: python2.pkgs.macpack
-
-Partial log (click to expand)
-```
-writing top-level names to macpack.egg-info/top_level.txt
-reading manifest file 'macpack.egg-info/SOURCES.txt'
-writing manifest file 'macpack.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/wv1f0iqh0bhvdr0vajgl8l5rcbdrnhd6-python3.6-macpack-1.0.3
-```
+Also, i'm not able to login, either with e-mail or username. It works with phone number tho.
