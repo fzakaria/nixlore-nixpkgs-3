@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efivar: 34 -> 35
-Date: Thu, 12 Apr 2018 15:22:50 +0000
-Message-ID: <38853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efivar: 34 -> 35
+Date: Thu, 12 Apr 2018 15:22:51 +0000
+Message-ID: <38853.patch.85c17d395885@nixpkgs.nixlore.dev>
+In-Reply-To: <38853@nixpkgs.nixlore.dev>
+References: <38853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38853/commits/85c17d395885b247ecbd81a1f7b80ecd92456d91
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,27 @@ These checks were done:
 - ran ‘/nix/store/09zlj936d2jvjwdmj9c9f843fd86bcs3-efivar-35/bin/efivar help’ got 0 exit code
 - found 35 with grep in /nix/store/09zlj936d2jvjwdmj9c9f843fd86bcs3-efivar-35
 - directory tree listing: https://gist.github.com/6f811428a47ee181fc412ef78ff64450
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38853
-base-commit: fbcbac6769a1d53ea6ee5c22851431961b0fb9d8
+ pkgs/tools/system/efivar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
+index 7f20e8135011..458820440947 100644
+--- a/pkgs/tools/system/efivar/default.nix
++++ b/pkgs/tools/system/efivar/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "efivar-${version}";
+-  version = "34";
++  version = "35";
+ 
+   src = fetchFromGitHub {
+     owner = "rhinstaller";
+     repo = "efivar";
+     rev = version;
+-    sha256 = "0ycrdaz0ijkm3xb9fnwzhwi0pdj5c6s636wj4i6lbjbrijbzn4x5";
++    sha256 = "0hc7l5z0hw5472bm6p4d9n24bbggv9lgw7px1hqrdkfjghqfnlxh";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
