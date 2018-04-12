@@ -1,17 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
-Date: Thu, 12 Apr 2018 22:05:12 +0000
-Message-ID: <38873.c380958508@nixpkgs.nixlore.dev>
-In-Reply-To: <38873@nixpkgs.nixlore.dev>
-References: <38873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinentry_mac: enable xcbuild on darwin
+Date: Thu, 12 Apr 2018 22:13:33 +0000
+Message-ID: <38876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38873#issuecomment-380958508
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38876
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the capstone hash does appear to have changed:
+###### Motivation for this change
 
-> fixed-output derivation produced path '/nix/store/k7i63jxmdfkrc5906slp1f7vb80f40sv-capstone-4a1b580' with sha256 hash '19vfgdfykmi3cfs4x1acxy0gnwggjjc8qq46pybqvcksbi11nw1k' instead of the expected hash '1b126npshdbwh5y7rafmb9w4dzlvxsf4ca6bx4zs2y7kbk48jyn8'
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38876
+base-commit: 47848756fe1c2ab0a641a336bfb64ec8675bf141
