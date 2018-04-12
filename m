@@ -1,69 +1,35 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [18.03] zfs-user-2018-04-10 derivation can't be built (zfsUnstable)
-Date: Thu, 12 Apr 2018 16:09:10 +0000
-Message-ID: <38859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unixtools.modprobe: fix
+Date: Thu, 12 Apr 2018 16:09:47 +0000
+Message-ID: <38860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38859
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-# nixos-rebuild boot
-```
-results in an error that `builder for '/nix/store/x56h8yn2jjj0nppn9w6y7hzx8x2h57b0-zfs-user-2018-04-10.drv' failed with exit code 2`
+###### Motivation for this change
 
-Relevant log:
-```
-Making install in system-generators
-make[3]: Entering directory '/build/source/etc/systemd/system-generators'
-make[4]: Entering directory '/build/source/etc/systemd/system-generators'
-make[4]: Nothing to be done for 'install-exec-am'.
- /nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/mkdir -p '/usr/lib/systemd/system-generators'
-/nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/mkdir: cannot create directory '/usr': Permission denied
-make[4]: *** [Makefile:530: install-systemdgeneratorSCRIPTS] Error 1
-make[4]: Leaving directory '/build/source/etc/systemd/system-generators'
-make[3]: *** [Makefile:619: install-am] Error 2
-make[3]: Leaving directory '/build/source/etc/systemd/system-generators'
-make[2]: *** [Makefile:567: install-recursive] Error 1
-make[2]: Leaving directory '/build/source/etc/systemd'
-make[1]: *** [Makefile:567: install-recursive] Error 1
-make[1]: Leaving directory '/build/source/etc'
-make: *** [Makefile:742: install-recursive] Error 1
+There's no `modprobe` in `utillinux`.
 
-```
+/cc @matthewbauer
 
-### Steps to reproduce
-My ZFS confiugration is:
-```
-  boot.supportedFilesystems = [ "zfs" ];
+###### Things done
 
-  boot.zfs = {
-    enableUnstable = true;
-    forceImportRoot = false;
-    forceImportAll = false;
-  };
-```
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131807.489a14add9a (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(benny): `""`
- - channels(root): `"nixos-18.03.131953.cc95cbed4a2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-cc: @Mic92 (due to being the person that commited the last change relevant to zfs)
-
-Full log: 
-[zfsUnstable_zfs-user.log](https://github.com/NixOS/nixpkgs/files/1904031/zfsUnstable_zfs-user.log)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38859
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38860
+base-commit: 1398cb76a8c32afbc9ecfeb4da743f8bfde5b509
