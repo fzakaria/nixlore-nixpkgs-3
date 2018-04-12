@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/prosody: add user/group options, fix pidfile path
-Date: Thu, 12 Apr 2018 06:03:11 +0000
-Message-ID: <38820.c380688728@nixpkgs.nixlore.dev>
+Date: Thu, 12 Apr 2018 06:03:15 +0000
+Message-ID: <38820.c380688736@nixpkgs.nixlore.dev>
 In-Reply-To: <38820@nixpkgs.nixlore.dev>
 References: <38820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38820#issuecomment-380688728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38820#issuecomment-380688736
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38820&attempt_id=673b951e-275e-4548-9199-5d67f7ed8587)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38820&attempt_id=6261fe8f-1168-49b1-9f88-cb9e6267513f)
 
 Attempted: tests.prosody
 
