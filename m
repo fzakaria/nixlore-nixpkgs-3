@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2_proxy: 20160120 -> 20180325
-Date: Thu, 12 Apr 2018 20:10:42 +0000
-Message-ID: <38857.merged.1523563842@nixpkgs.nixlore.dev>
-In-Reply-To: <38857@nixpkgs.nixlore.dev>
-References: <38857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mopidy-mpris
+Date: Thu, 12 Apr 2018 20:13:56 +0000
+Message-ID: <38842.c380930478@nixpkgs.nixlore.dev>
+In-Reply-To: <38842@nixpkgs.nixlore.dev>
+References: <38842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38842#issuecomment-380930478
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4dd10a36b1d80ed6bc7eef537e59cb731b701a6.
+Maybe because rsvg is written in rust and was about to compile? librsvg-2.42.2
