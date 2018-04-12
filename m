@@ -1,19 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unixtools.modprobe: fix
-Date: Thu, 12 Apr 2018 16:18:44 +0000
-Message-ID: <38860.c380862569@nixpkgs.nixlore.dev>
+Date: Thu, 12 Apr 2018 16:21:02 +0000
+Message-ID: <38860.c380863317@nixpkgs.nixlore.dev>
 In-Reply-To: <38860@nixpkgs.nixlore.dev>
 References: <38860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860#issuecomment-380862569
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860#issuecomment-380863317
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38860&attempt_id=57edd26c-2319-4214-8e12-8e34b71ae632)
 
-> Isn't modprobe a Linux-specific binary anyways? It shouldn't need any abstraction
+Attempted: unixtools.modprobe
 
-Right now that's mostly true. It is still useful for shell scripts, etc. that only need "modprobe" or other tools. Also, most people don't know that "kmod" provides userspace modprobe - so having it here is an easy way for users to fix "modprobe not found" errors. Definitely will wait before these commands make sense tree wide.
+Partial log (click to expand)
+```
+these derivations will be built:
+  /nix/store/pbnv94ssxyk6kb9hgbgxdghji190cfsk-modprobe.drv
+building path(s) ‘/nix/store/h91p1774xsmcqramrrrrscwn4mv51yv2-modprobe’
+/nix/store/h91p1774xsmcqramrrrrscwn4mv51yv2-modprobe
+```
