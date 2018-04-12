@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marp: 0.0.11 -> 0.0.12
-Date: Thu, 12 Apr 2018 11:37:43 +0000
-Message-ID: <38839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marp: 0.0.11 -> 0.0.12
+Date: Thu, 12 Apr 2018 11:37:44 +0000
+Message-ID: <38839.patch.b1900391f729@nixpkgs.nixlore.dev>
+In-Reply-To: <38839@nixpkgs.nixlore.dev>
+References: <38839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38839/commits/b1900391f729ef4c416520ab45b83b47726115e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.0.12 with grep in /nix/store/q8kib6qhxndj4hzscdzhgvnjkaxm4mbw-marp-0.0.12
 - directory tree listing: https://gist.github.com/691bc668acd4e57a2cf187b6e1062f34
-
-
-
-cc @puffnfresh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38839
-base-commit: 077bf8de4c0fbd768a543ba091931c2d0006a0ed
+ pkgs/applications/office/marp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/marp/default.nix b/pkgs/applications/office/marp/default.nix
+index c5dc9198740f..7f6d93a11ae2 100644
+--- a/pkgs/applications/office/marp/default.nix
++++ b/pkgs/applications/office/marp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "marp-${version}";
+-  version = "0.0.11";
++  version = "0.0.12";
+ 
+   src = fetchurl {
+     url = "https://github.com/yhatt/marp/releases/download/v${version}/${version}-Marp-linux-x64.tar.gz";
+-    sha256 = "06kka6kxrj35w23n34in6ks3vax9arl756jg720jhfy14vavyk0f";
++    sha256 = "0pljjkis9vb819d0akqmqnyakwgnvc3qqyg20yr13xms9a5iqv32";
+   };
+   sourceRoot = ".";
+ 
