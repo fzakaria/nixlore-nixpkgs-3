@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-hangouts: 2017-10-08 -> 2018-03-28
-Date: Thu, 12 Apr 2018 11:19:45 +0000
-Message-ID: <38819.c380770601@nixpkgs.nixlore.dev>
-In-Reply-To: <38819@nixpkgs.nixlore.dev>
-References: <38819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m4ri: init at 20140914
+Date: Thu, 12 Apr 2018 11:22:22 +0000
+Message-ID: <38762.rc181046573@nixpkgs.nixlore.dev>
+In-Reply-To: <38762.patch.280b421cbb01@nixpkgs.nixlore.dev>
+References: <38762@nixpkgs.nixlore.dev> <38762.patch.280b421cbb01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38819#issuecomment-380770601
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38762#discussion_r181046573
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38819&attempt_id=b8c621c1-48bb-44b4-96e3-84ab3682a732)
+> diff --git a/pkgs/development/libraries/science/math/m4ri/default.nix b/pkgs/development/libraries/science/math/m4ri/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://malb.bitbucket.io/m4ri/;
+> +    description = "Library to do fast arithmetic with dense matrices over F_2";
+> +    license = with licenses; [ gpl2 ];
 
-Attempted: purple-hangouts
+> M4RI is available under the General Public License Version 2 or later (GPLv2+)
 
-Partial log (click to expand)
+It should be
 ```
-installing
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28
-shrinking /nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28/lib/pidgin/libhangouts.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28/lib
-patching script interpreter paths in /nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28
-checking for references to /tmp/nix-build-purple-hangouts-hg-2018-03-28.drv-0 in /nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28...
-/nix/store/6mqg778pl46idjr67z1a42l5bvnksb19-purple-hangouts-hg-2018-03-28
+license = licenses.gpl2Plus;
 ```
