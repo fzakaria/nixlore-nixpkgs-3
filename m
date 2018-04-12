@@ -1,37 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] top: add meta
-Date: Thu, 12 Apr 2018 23:40:31 +0000
-Message-ID: <38880.patch.23467e207feb@nixpkgs.nixlore.dev>
-In-Reply-To: <38880@nixpkgs.nixlore.dev>
-References: <38880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cc-wrapper: More intelligent sierra hack
+Date: Thu, 12 Apr 2018 23:53:48 +0000
+Message-ID: <38881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38880/commits/23467e207feb13d2ca783f0d36a21988e037507b
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/top/default.nix            | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
-index f262d0c74732..4ddec2a30c90 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
-@@ -1,4 +1,4 @@
--{xcbuild, appleDerivation, apple_sdk, ncurses, libutil-new}:
-+{xcbuild, appleDerivation, apple_sdk, ncurses, libutil-new, lib}:
- 
- appleDerivation {
-   buildInputs = [ xcbuild apple_sdk.frameworks.IOKit ncurses libutil-new ];
-@@ -8,4 +8,8 @@ appleDerivation {
-     install -D Products/Release/libtop.h $out/include/libtop.h
-     install -D Products/Release/top $out/bin/top
-   '';
-+  meta = {
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ matthewbauer ];
-+  };
- }
+I've done this twice before on stable branches https://github.com/NixOS/nixpkgs/pull/29096 https://github.com/NixOS/nixpkgs/pull/29935. This begs the question, why on earth did I not do it on master? The reason is `ld-wrapper.sh`'s `--rpath` injection hard-coded `.so`, which I sed-ed to `.dylib`, but wanted to make handle both as some broken build systems cause the use of `.so` on Darwin. Turns out, we never inject `--rpath` on Darwin, and really shouldn't on Linux either, so let's merge!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38881
+base-commit: 80b6513fbf5789ff0208c19a89bae49df2b503ad
