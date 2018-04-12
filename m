@@ -1,33 +1,40 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: More intelligent sierra hack
-Date: Thu, 12 Apr 2018 23:53:48 +0000
-Message-ID: <38881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cctools: Make assert meta.broken instead
+Date: Thu, 12 Apr 2018 23:53:49 +0000
+Message-ID: <38881.patch.01e1722e8fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <38881@nixpkgs.nixlore.dev>
+References: <38881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881/commits/01e1722e8fe932106d65bc87b83e5684534fa6e6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've done this twice before on stable branches https://github.com/NixOS/nixpkgs/pull/29096 https://github.com/NixOS/nixpkgs/pull/29935. This begs the question, why on earth did I not do it on master? The reason is `ld-wrapper.sh`'s `--rpath` injection hard-coded `.so`, which I sed-ed to `.dylib`, but wanted to make handle both as some broken build systems cause the use of `.so` on Darwin. Turns out, we never inject `--rpath` on Darwin, and really shouldn't on Linux either, so let's merge!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This more politely expresses the same thing
 ---
+ pkgs/os-specific/darwin/cctools/port.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38881
-base-commit: 80b6513fbf5789ff0208c19a89bae49df2b503ad
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index bcca11d66b19..0eef47ed6dfe 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -12,8 +12,6 @@ let
+     "${targetPlatform.config}-";
+ in
+ 
+-assert targetPlatform.isDarwin;
+-
+ # Non-Darwin alternatives
+ assert (!hostPlatform.isDarwin) -> (maloader != null && xctoolchain != null);
+ 
+@@ -117,6 +115,7 @@ let
+     };
+ 
+     meta = {
++      broken = !targetPlatform.isDarwin; # Only supports darwin targets
+       homepage = http://www.opensource.apple.com/source/cctools/;
+       description = "MacOS Compiler Tools (cross-platform port)";
+       license = stdenv.lib.licenses.apsl20;
