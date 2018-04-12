@@ -1,28 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxima: add various fixes, re-add ecl support
-Date: Thu, 12 Apr 2018 08:55:48 +0000
-Message-ID: <38812.rc181009673@nixpkgs.nixlore.dev>
-In-Reply-To: <38812.rc180976636@nixpkgs.nixlore.dev>
-References: <38812@nixpkgs.nixlore.dev> <38812.rc180976636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashing: init at 2018-02-15
+Date: Thu, 12 Apr 2018 08:58:50 +0000
+Message-ID: <38813.c380730011@nixpkgs.nixlore.dev>
+In-Reply-To: <38813@nixpkgs.nixlore.dev>
+References: <38813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38812#discussion_r181009673
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#issuecomment-380730011
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-> @@ -11,15 +11,17 @@ let
->        (stdenv.lib.filter (x: x != null) [ sbcl ecl rlwrap tk gnuplot ]);
->  in
->  stdenv.mkDerivation ({
-> +  inherit version;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38813&attempt_id=341f0bdf-2224-4b26-b0eb-30c35a6a570e)
 
-I use it in another package to locate the fas file:
+Attempted: dashing
 
+Partial log (click to expand)
 ```
-MAXIMA_FAS="${maxima-ecl}/lib/maxima/${maxima-ecl.version}/binary-ecl/maxima.fas";
+shrinking /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin/bin/dashing
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin/bin
+patching script interpreter paths in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin
+checking for references to /build in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15
+checking for references to /build in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15...
+/nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin
 ```
-
-Also I think its a nice de-facto standard to seperate version and name metadata, even if nix doesn't use it.
