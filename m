@@ -1,15 +1,31 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpcpp: 0.8.1 -> 0.8.2
-Date: Thu, 12 Apr 2018 13:33:00 +0000
-Message-ID: <38841.c380806404@nixpkgs.nixlore.dev>
-In-Reply-To: <38841@nixpkgs.nixlore.dev>
-References: <38841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipset: 6.36 -> 6.38
+Date: Thu, 12 Apr 2018 13:43:00 +0000
+Message-ID: <38845.c380809510@nixpkgs.nixlore.dev>
+In-Reply-To: <38845@nixpkgs.nixlore.dev>
+References: <38845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38841#issuecomment-380806404
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38845#issuecomment-380809510
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks OK to me.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38845&attempt_id=53826589-cee3-4b09-b7d3-ab9927c8ce4c)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: ipset
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
