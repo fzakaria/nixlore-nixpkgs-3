@@ -1,27 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4ri: init at 20140914
-Date: Thu, 12 Apr 2018 11:12:17 +0000
-Message-ID: <38762.rc181044498@nixpkgs.nixlore.dev>
-In-Reply-To: <38762.rc181044134@nixpkgs.nixlore.dev>
-References: <38762@nixpkgs.nixlore.dev> <38762.rc181044134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: fix build on darwin
+Date: Thu, 12 Apr 2018 11:13:29 +0000
+Message-ID: <38826.c380768904@nixpkgs.nixlore.dev>
+In-Reply-To: <38826@nixpkgs.nixlore.dev>
+References: <38826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38762#discussion_r181044498
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38826#issuecomment-380768904
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/m4ri/default.nix b/pkgs/development/libraries/science/math/m4ri/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    autoreconfHook
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://malb.bitbucket.io/m4ri/;
-> +    description = "Library to do fast arithmetic with dense matrices over F_2";
-> +    longDescription = ''
-> +      M4RIE is a library for fast arithmetic with dense matrices over small finite fields of even characteristic. It uses the M4RI library, implementing the same operations over the finite field F2.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38826&attempt_id=0386cf76-6acc-4a01-b5a9-f6a712beaeec)
 
-Oh, I meant to delete that.
+Attempted: yosys
+
+Partial log (click to expand)
+```
+shrinking /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin/yosys
+shrinking /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin/yosys-filterlib
+shrinking /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin/yosys-abc
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin
+patching script interpreter paths in /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21
+/nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin/yosys-smtbmc: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/96wn2gz3mwi71gwcrvpfg39bsymd7gqx-python3-3.6.5/bin/python3"
+/nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21/bin/yosys-config: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /tmp/nix-build-yosys-2018.03.21.drv-0 in /nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21...
+/nix/store/bmvwwrvfl03381vzhmdgf5cpy1l76w62-yosys-2018.03.21
+```
