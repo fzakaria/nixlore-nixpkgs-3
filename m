@@ -1,62 +1,61 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "smatting" <smatting@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotop: init at 1.2.9
-Date: Thu, 12 Apr 2018 14:21:55 +0000
-Message-ID: <38849.patch.9ac303c22590@nixpkgs.nixlore.dev>
-In-Reply-To: <38849@nixpkgs.nixlore.dev>
-References: <38849@nixpkgs.nixlore.dev>
+Subject: Theano with CUDA support broken
+Date: Thu, 12 Apr 2018 14:34:56 +0000
+Message-ID: <38850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38849/commits/9ac303c22590798f92e78d33ce58cbc6b7f0bc3f
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38850
+X-GitHub-Login: smatting
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gotop/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/system/gotop/default.nix
+## Issue description
 
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-new file mode 100644
-index 000000000000..2244f5c90d37
---- /dev/null
-+++ b/pkgs/tools/system/gotop/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "gotop-${version}";
-+  version = "1.2.9";
-+
-+  goPackagePath = "github.com/cjbassi/gotop";
-+
-+  src = fetchFromGitHub {
-+    repo = "gotop";
-+    owner = "cjbassi";
-+    rev = version;
-+    sha256 = "07s2f04yhc79vqr1gdh2v974kpn7flp4slnp99mavpa331lv9q8a";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "A terminal based graphical activity monitor inspired by gtop and vtop";
-+    homepage = https://github.com/cjbassi/gotop;
-+    license = licenses.agpl3;
-+    maintainers = [ maintainers.magnetophon ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff147c496a69..2bc3fa35eb3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13769,6 +13769,8 @@ with pkgs;
- 
-   gotools = callPackage ../development/tools/gotools { };
- 
-+  gotop = callPackage ../tools/system/gotop { };
-+
-   gomodifytags = callPackage ../development/tools/gomodifytags { };
- 
-   go-langserver = callPackage ../development/tools/go-langserver { };
+Theano with CUDA support is broken:
+
+- the dependency `pkgs.linuxPackages.nvidia_x11` is missing from `Theano` and `libgpuarray` which results in Missing `libcuda.so` error when importing Theano in Python (see below)
+- The wrapped `g++` which is used by Theano at runtime is not including/linking the necessary libraries which results in errors when you try to run a Theano model
+
+### Steps to reproduce
+
+NOTE: To be able to reproduce you need a machine with a NVIDIA GPU. To install the necessary kernel driver on Nixos make sure you have
+```
+services.xserver.videoDrivers = [ "nvidia" ];
+nixpkgs.config.allowUnfree = true;
+```
+in your `configuration.nix`.
+
+Create a `shell.nix`
+```
+with import <nixpkgs> {}; (python36.withPackages (ps: [(ps.Theano.override { cudaSupport=true; cudnnSupport = true;})])).env
+```
+Start a nix-shell from it: `$ nix-shell`
+```sh
+[nix-shell] $
+[nix-shell] $ THEANO_FLAGS='device=cuda,floatX=float32,device=cuda,force_device=True' python3 -c 'import theano'
+
+ERROR (theano.gpuarray): Could not initialize pygpu, support disabled
+Traceback (most recent call last):
+  File "/nix/store/vlxn4qd6s99i30p1l4phnvc1kcj7clyc-python3-3.6.4-env/lib/python3.6/site-packages/theano/gpuarray/__init__.py", line 227, in <module>
+    use(config.device)
+  File "/nix/store/vlxn4qd6s99i30p1l4phnvc1kcj7clyc-python3-3.6.4-env/lib/python3.6/site-packages/theano/gpuarray/__init__.py", line 214, in use
+    init_dev(device, preallocate=preallocate)
+  File "/nix/store/vlxn4qd6s99i30p1l4phnvc1kcj7clyc-python3-3.6.4-env/lib/python3.6/site-packages/theano/gpuarray/__init__.py", line 99, in init_dev
+    **args)
+  File "pygpu/gpuarray.pyx", line 651, in pygpu.gpuarray.init
+  File "pygpu/gpuarray.pyx", line 587, in pygpu.gpuarray.pygpu_init
+pygpu.gpuarray.GpuArrayException: b'Could not load "libcuda.so": libcuda.so: cannot open shared object file: No such file or directory'
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03pre131740.09bca91e3b5 (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.131953.cc95cbed4a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38850
