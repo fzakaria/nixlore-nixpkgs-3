@@ -1,73 +1,53 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/83] kicad-unstable: use wxGTK_2
-Date: Thu, 12 Apr 2018 15:56:15 +0000
-Message-ID: <38858.patch.54cf19ab91d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/83] wxmaxima: use wxGTK_3
+Date: Thu, 12 Apr 2018 15:56:16 +0000
+Message-ID: <38858.patch.f23487752356@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/54cf19ab91d8d87162312447944a12a4c23f0e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/f234877523562c4fb3d781fdbc4558c964d7fba9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/kicad/unstable.nix           | 12 ++++++------
- pkgs/top-level/all-packages.nix                      |  5 +----
- 2 files changed, 7 insertions(+), 10 deletions(-)
+ pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/unstable.nix b/pkgs/applications/science/electronics/kicad/unstable.nix
-index 7209ee3edf60..d8def5ef0f25 100644
---- a/pkgs/applications/science/electronics/kicad/unstable.nix
-+++ b/pkgs/applications/science/electronics/kicad/unstable.nix
-@@ -1,10 +1,10 @@
--{ wxGTK, lib, stdenv, fetchFromGitHub, cmake, libGLU_combined, zlib
-+{ wxGTK_2, lib, stdenv, fetchFromGitHub, cmake, libGL, zlib
- , libX11, gettext, glew, glm, cairo, curl, openssl, boost, pkgconfig
- , doxygen, pcre, libpthreadstubs, libXdmcp
+diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
+index 67cdaa4055ac..3dcc23effec2 100644
+--- a/pkgs/applications/science/math/wxmaxima/default.nix
++++ b/pkgs/applications/science/math/wxmaxima/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , wrapGAppsHook, cmake, gettext
+-, maxima, wxGTK, gnome3 }:
++, maxima, wxGTK_3, gnome3 }:
  
- , oceSupport ? true, opencascade_oce
- , ngspiceSupport ? true, libngspice
--, scriptingSupport ? true, swig, python, wxPython
-+, scriptingSupport ? true, swig, python, wxPython_gtk2
- }:
- 
- assert ngspiceSupport -> libngspice != null;
-@@ -35,16 +35,16 @@ stdenv.mkDerivation rec {
-       "-DKICAD_SCRIPTING_WXPYTHON=ON"
-       # nix installs wxPython headers in wxPython package, not in wxwidget
-       # as assumed. We explicitely set the header location.
--      "-DCMAKE_CXX_FLAGS=-I${wxPython}/include/wx-3.0"
-+      "-DCMAKE_CXX_FLAGS=-I${wxPython_gtk2}/include/wx-3.0"
-     ];
- 
--  nativeBuildInputs = [ cmake doxygen  pkgconfig ];
-+  nativeBuildInputs = [ cmake doxygen pkgconfig ];
-   buildInputs = [
--    libGLU_combined zlib libX11 wxGTK pcre libXdmcp gettext glew glm libpthreadstubs
-+    libGL zlib libX11 wxGTK_2 pcre libXdmcp gettext glew glm libpthreadstubs
-     cairo curl openssl boost
-   ] ++ optional (oceSupport) opencascade_oce
-     ++ optional (ngspiceSupport) libngspice
--    ++ optionals (scriptingSupport) [ swig python wxPython ];
-+    ++ optionals (scriptingSupport) [ swig python wxPython_gtk2 ];
- 
-   meta = {
-     description = "Free Software EDA Suite, Nightly Development Build";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71e992ab4f17..eededadba035 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20320,10 +20320,7 @@ with pkgs;
-     boost = boost160;
+ stdenv.mkDerivation rec {
+   name = "wxmaxima-${version}";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0s7bdykc77slqix28cyaa6x8wvxrn8461mkdgxflvi2apwsl56aa";
    };
  
--  kicad-unstable = python.pkgs.callPackage ../applications/science/electronics/kicad/unstable.nix {
--    wxGTK = wxGTK30;
--    boost = boost160;
--  };
-+  kicad-unstable = python.pkgs.callPackage ../applications/science/electronics/kicad/unstable.nix { };
+-  buildInputs = [ wxGTK maxima gnome3.defaultIconTheme ];
++  buildInputs = [ wxGTK_3 maxima gnome3.defaultIconTheme ];
  
-   librepcb = libsForQt5.callPackage ../applications/science/electronics/librepcb { };
+   nativeBuildInputs = [ wrapGAppsHook cmake gettext ];
  
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eededadba035..6fa466d6d0bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20390,7 +20390,7 @@ with pkgs;
+     inherit (linuxPackages) nvidia_x11;
+   };
+ 
+-  wxmaxima = callPackage ../applications/science/math/wxmaxima { wxGTK = wxGTK30; };
++  wxmaxima = callPackage ../applications/science/math/wxmaxima { };
+ 
+   pari = callPackage ../applications/science/math/pari { tex = texlive.combined.scheme-basic; };
+   gp2c = callPackage ../applications/science/math/pari/gp2c.nix { };
