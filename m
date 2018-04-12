@@ -1,35 +1,44 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: apply platform config to cross system
-Date: Thu, 12 Apr 2018 01:55:50 +0000
-Message-ID: <38818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: apply platform config to cross system
+Date: Thu, 12 Apr 2018 01:55:51 +0000
+Message-ID: <38818.patch.80f76cebd25b@nixpkgs.nixlore.dev>
+In-Reply-To: <38818@nixpkgs.nixlore.dev>
+References: <38818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38818/commits/80f76cebd25bf9732c41c8a206e8dc89e27ac502
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It is impossible to use the option `nixpkgs.config.platform` to set the platform when cross compiling, because it is not passed to `crossSystem`.
-
-###### Things done
-
-This PR elaborates `crossSystem` using `config.platform` when `crossSystem` is not null, and retains the current behavior when it is null. Someone who knows more about the internals of nixpkgs may have a more elegant way of doing this, but this solution solves the problem for me.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38818
-base-commit: 2a6448202650988d0b7336d147826391bd10f7a9
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index da7fc1bed34c..645f9218254a 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -53,15 +53,15 @@ in let
+     then configExpr { inherit pkgs; }
+     else configExpr;
+ 
++  # Allow setting the platform in the config file. This take precedence over
++  # the inferred platform, but not over an explicitly passed-in one.
++  configPlatform = builtins.intersectAttrs { platform = null; } config;
++
+   # From a minimum of `system` or `config` (actually a target triple, *not*
+   # nixpkgs configuration), infer the other one and platform as needed.
+-  localSystem = lib.systems.elaborate (
+-    # Allow setting the platform in the config file. This take precedence over
+-    # the inferred platform, but not over an explicitly passed-in one.
+-    builtins.intersectAttrs { platform = null; } config
+-    // args.localSystem);
++  localSystem = lib.systems.elaborate ((if crossSystem0 == null then configPlatform else {}) // args.localSystem);
+ 
+-  crossSystem = lib.mapNullable lib.systems.elaborate crossSystem0;
++  crossSystem = lib.mapNullable lib.systems.elaborate (if crossSystem0 != null then crossSystem0 // configPlatform else null);
+ 
+   # A few packages make a new package set to draw their dependencies from.
+   # (Currently to get a cross tool chain, or forced-i686 package.) Rather than
