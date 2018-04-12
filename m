@@ -1,29 +1,21 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "criena" <criena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: vmpk: 0.5.1 -> 0.6.2
-Date: Wed, 11 Apr 2018 06:40:04 +0000
-Message-ID: <33491.c380344141@nixpkgs.nixlore.dev>
-In-Reply-To: <33491@nixpkgs.nixlore.dev>
-References: <33491@nixpkgs.nixlore.dev>
+Subject: Re: sshguard doesn't start ("No such file or directory")
+Date: Thu, 12 Apr 2018 09:12:34 +0000
+Message-ID: <33313.c380734199@nixpkgs.nixlore.dev>
+In-Reply-To: <33313@nixpkgs.nixlore.dev>
+References: <33313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-380344141
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33313#issuecomment-380734199
+X-GitHub-Login: criena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebuilt drumstick with libpulseaudio, exported DRUMSTICKRT, and ran vmpk.
-I got:
-```
-Failed to create PulseAudio connection
-Assertion 'p' failed at pulse/simple.c:273, function pa_simple_write(). Aborting.
-[2]    8378 abort      vmpk
-```
+After some investigation I found out that systemd fails to start the service due to the following setting in sshguard.service:
 
-So I enabled pulseaudio, and now vmpk works.
+> ReadWriteDirectories=/run/sshguard /var/lib/sshguard
 
-As I'm sure you know, many people into linux-audio avoid PA like the plague.
-Would it be possible to use vmpk without having PA running?
+If these directories do not exist, systemd refuses to start the service. The solution would therefore to either create the directories during the installation or to add a prefix to the directories ("-"), which makes systemd ignore the non-existance of the directories.
 
-I also noted that jack is no longer supported. That makes vmpk less useful to me.
-Any chance of getting it back?
+As a quick workaround I created the two directories manually. Works fine now.
