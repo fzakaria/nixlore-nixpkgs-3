@@ -1,19 +1,31 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: switch to libav_12
-Date: Thu, 12 Apr 2018 22:44:30 +0000
-Message-ID: <38811.c380966854@nixpkgs.nixlore.dev>
-In-Reply-To: <38811@nixpkgs.nixlore.dev>
-References: <38811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamcmd: init at 20180104
+Date: Thu, 12 Apr 2018 22:51:54 +0000
+Message-ID: <38878.c380968239@nixpkgs.nixlore.dev>
+In-Reply-To: <38878@nixpkgs.nixlore.dev>
+References: <38878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38811#issuecomment-380966854
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38878#issuecomment-380968239
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a major dependency change. This is probably the right time to call maintainer: @wmertens.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38878&attempt_id=3cd1839f-b48a-45ed-b4e3-7b777b0e8322)
 
-Good day to you, I make my first pull requests to `nixpkgs`.
+The following builds were skipped because they don't evaluate on x86_64-linux: steamcmd
 
-I went, and learned some Haskell to get into Nix )
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
