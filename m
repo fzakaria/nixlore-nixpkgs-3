@@ -1,61 +1,30 @@
-From: "Stefan Matting" <stefan.matting@gmail.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Theano: fix broken compiler; Add nvidia_x11 as dependency when cudaSupport
-Date: Thu, 12 Apr 2018 14:35:41 +0000
-Message-ID: <38851.patch.e0cf582493ad@nixpkgs.nixlore.dev>
-In-Reply-To: <38851@nixpkgs.nixlore.dev>
-References: <38851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
+Date: Thu, 12 Apr 2018 14:42:02 +0000
+Message-ID: <38837.rc181106909@nixpkgs.nixlore.dev>
+In-Reply-To: <38837.rc181050906@nixpkgs.nixlore.dev>
+References: <38837@nixpkgs.nixlore.dev> <38837.rc181050906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38851/commits/e0cf582493ad249acbf69267e1a2e35f08e37f47
-X-GitHub-Login: smatting
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837#discussion_r181106909
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Theano/default.nix | 9 ++++++++-
- pkgs/top-level/python-packages.nix                 | 1 +
- 2 files changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -505,6 +505,12 @@ rec {
+>          tar -rpf temp/layer.tar --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+>            --owner=0 --group=0 --no-recursion --files-from newFiles
+>  
+> +        # Append nix/store directory to the layer so that when the layer is loaded in the
+> +        # image /nix/store has read permissions for non-root users.
+> +        mkdir -p nix/store
+> +        chmod -R 555 nix
+> +        tar -rpf temp/layer.tar --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 ./nix
 
-diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
-index 03dc825218e2..9eb04782d6f8 100644
---- a/pkgs/development/python-modules/Theano/default.nix
-+++ b/pkgs/development/python-modules/Theano/default.nix
-@@ -15,17 +15,24 @@
- , libgpuarray
- , cudaSupport ? false, cudatoolkit
- , cudnnSupport ? false, cudnn
-+, nvidia_x11
- }:
- 
- assert cudnnSupport -> cudaSupport;
- 
-+assert cudaSupport -> nvidia_x11 != null
-+                   && cudatoolkit != null
-+                   && cudnn != null;
-+
- let
-   extraFlags =
-     lib.optionals cudaSupport [ "-I ${cudatoolkit}/include" "-L ${cudatoolkit}/lib" ]
--    ++ lib.optionals cudnnSupport [ "-I ${cudnn}/include" "-L ${cudnn}/lib" ];
-+    ++ lib.optionals cudnnSupport [ "-I ${cudnn}/include" "-L ${cudnn}/lib" ]
-+    ++ lib.optionals cudaSupport [ "-I ${libgpuarray}/include" "-L ${libgpuarray}/lib" ];
- 
-   gcc_ = writeScriptBin "g++" ''
-     #!${stdenv.shell}
-+    export NIX_CC_WRAPPER_${stdenv.cc.infixSalt}_TARGET_HOST=1
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE ${toString extraFlags}"
-     exec ${gcc}/bin/g++ "$@"
-   '';
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce520ca71193..a5a24e42865a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12986,6 +12986,7 @@ in {
-   Theano = callPackage ../development/python-modules/Theano rec {
-     cudaSupport = pkgs.config.cudaSupport or false;
-     cudnnSupport = cudaSupport;
-+    inherit (pkgs.linuxPackages) nvidia_x11;
-   };
- 
-   TheanoWithoutCuda = self.Theano.override {
+I think it was the case before this patch: https://github.com/NixOS/nixpkgs/commit/ce838e52b94f64a43b02fbcd0ed6b348b2f56e33
+
+However I understand your point but looking at the code I'm not sure where to put this elsewhere.
+
+Maybe we could check if some file in `newFiles` is in `/nix/store/`. If yes we add `/nix/store` to the layer.
