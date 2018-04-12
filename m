@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No IPv6 Routers available
-Date: Fri, 30 Mar 2018 11:15:53 +0000
-Message-ID: <27111.c377504224@nixpkgs.nixlore.dev>
-In-Reply-To: <27111@nixpkgs.nixlore.dev>
-References: <27111@nixpkgs.nixlore.dev>
+Subject: Re: ipfs: "fusermount": executable file not found in $PATH
+Date: Thu, 12 Apr 2018 21:12:48 +0000
+Message-ID: <27414.c380946102@nixpkgs.nixlore.dev>
+In-Reply-To: <27414@nixpkgs.nixlore.dev>
+References: <27414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27111#issuecomment-377504224
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27414#issuecomment-380946102
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rszibele instead of `ifconfig` might not be the best choice for debugging. instead you should provide the output of `ip -6 a` and `ip -6 r`
+(triage) Is this still an issue? I'd guess with PRs like https://github.com/NixOS/nixpkgs/pull/29133 this can now be closed, but not being familiar with IPFS I'm not sure.
