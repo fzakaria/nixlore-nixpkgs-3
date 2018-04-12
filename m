@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pick: 2.0.1 -> 2.0.2
-Date: Thu, 12 Apr 2018 09:45:46 +0000
-Message-ID: <38833.c380743633@nixpkgs.nixlore.dev>
-In-Reply-To: <38833@nixpkgs.nixlore.dev>
-References: <38833@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_guake:_0.8.3_=E2=86=92_3.1.0?=
+Date: Thu, 12 Apr 2018 09:47:16 +0000
+Message-ID: <38642.c380744065@nixpkgs.nixlore.dev>
+In-Reply-To: <38642@nixpkgs.nixlore.dev>
+References: <38642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38833#issuecomment-380743633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38642#issuecomment-380744065
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38833&attempt_id=2b3dab05-723e-4a20-ba82-a6a7c31b05ce)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38642&attempt_id=f46d76a7-206e-4838-8c02-08c65d8a84e2)
 
-Attempted: pick
+Attempted: guake
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2
-shrinking /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2/bin/pick
-gzipping man pages under /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2/bin
-patching script interpreter paths in /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2
-checking for references to /build in /nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2...
-/nix/store/z5xryhga4f9jqgcnp74w1c4pqgz0b472-pick-2.0.2
+Wrapping program /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0/bin/guake
+shrinking RPATHs of ELF executables and libraries in /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0/lib  /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0/bin
+patching script interpreter paths in /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0
+checking for references to /tmp/nix-build-guake-3.1.0.drv-0 in /nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0...
+wrapping `/nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0/bin/.guake-wrapped'...
+/nix/store/y8qd7crxgaggm3jm6ymxlyrzr7k003bh-guake-3.1.0
 ```
