@@ -1,35 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unixtools.modprobe: fix
-Date: Thu, 12 Apr 2018 16:09:47 +0000
-Message-ID: <38860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unixtools.modprobe: fix
+Date: Thu, 12 Apr 2018 16:09:48 +0000
+Message-ID: <38860.patch.0b9ca7875a8e@nixpkgs.nixlore.dev>
+In-Reply-To: <38860@nixpkgs.nixlore.dev>
+References: <38860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860/commits/0b9ca7875a8eefd869fba5bd5837115ee0367eb4
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There's no `modprobe` in `utillinux`.
-
-/cc @matthewbauer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/unix-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38860
-base-commit: 1398cb76a8c32afbc9ecfeb4da743f8bfde5b509
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index 8adb56f37f13..89f5e464d5aa 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -64,7 +64,7 @@ in rec {
+     linux = pkgs.utillinux;
+   };
+   modprobe = singleBinary "modprobe" {
+-    linux = pkgs.utillinux;
++    linux = pkgs.kmod;
+   };
+   more = singleBinary "more" {
+     linux = pkgs.utillinux;
