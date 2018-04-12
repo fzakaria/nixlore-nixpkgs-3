@@ -1,37 +1,51 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/83] rapidsvn: pin to wxGTK28
-Date: Thu, 12 Apr 2018 15:56:21 +0000
-Message-ID: <38858.patch.5578689791ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/83] aegisub: use wxGTK_3
+Date: Thu, 12 Apr 2018 15:56:22 +0000
+Message-ID: <38858.patch.2c782779b3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/5578689791eecb728acfc47bbe0ef2d01d69aafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/2c782779b3b3e06e790834435b14900878dd5a93
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/rapidsvn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/aegisub/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/rapidsvn/default.nix b/pkgs/applications/version-management/rapidsvn/default.nix
-index 7b3c7aafa44e..b6acd536f7df 100644
---- a/pkgs/applications/version-management/rapidsvn/default.nix
-+++ b/pkgs/applications/version-management/rapidsvn/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, wxGTK, subversion, apr, aprutil, python }:
-+{ stdenv, fetchurl, fetchpatch, wxGTK28, subversion, apr, aprutil, python }:
+diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+index 3dd0cc5adc29..99411d151fbf 100644
+--- a/pkgs/applications/video/aegisub/default.nix
++++ b/pkgs/applications/video/aegisub/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl
+-, libX11, wxGTK
++, libX11, wxGTK_3
+ , libiconv, fontconfig, freetype
+ , libGLU_combined
+ , libass, fftw, ffms
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   postPatch = "sed '1i#include <unicode/unistr.h>' -i src/utils.cpp";
  
- stdenv.mkDerivation rec {
-   name = "rapidsvn-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1bmcqjc12k5w0z40k7fkk8iysqv4fw33i80gvcmbakby3d4d4i4p";
-   };
+   buildInputs = with stdenv.lib;
+-  [ pkgconfig intltool libX11 wxGTK fontconfig freetype libGLU_combined
++  [ pkgconfig intltool libX11 wxGTK_3 fontconfig freetype libGLU_combined
+     libass fftw ffms ffmpeg zlib icu boost boost.out libiconv
+   ]
+     ++ optional spellcheckSupport hunspell
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 559cf502dc7e..347aa2cc1069 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -433,7 +433,6 @@ with pkgs;
+   aefs = callPackage ../tools/filesystems/aefs { };
  
--  buildInputs = [ wxGTK subversion apr aprutil python ];
-+  buildInputs = [ wxGTK28 subversion apr aprutil python ];
- 
-   configureFlags = [ "--with-svn-include=${subversion.dev}/include"
-     "--with-svn-lib=${subversion.out}/lib" ];
+   aegisub = callPackage ../applications/video/aegisub {
+-    wxGTK = wxGTK30;
+     spellcheckSupport = config.aegisub.spellcheckSupport or true;
+     automationSupport = config.aegisub.automationSupport or true;
+     openalSupport     = config.aegisub.openalSupport or false;
