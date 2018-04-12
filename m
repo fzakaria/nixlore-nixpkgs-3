@@ -1,32 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4ri: init at 20140914
-Date: Thu, 12 Apr 2018 11:22:22 +0000
-Message-ID: <38762.rc181046573@nixpkgs.nixlore.dev>
-In-Reply-To: <38762.patch.280b421cbb01@nixpkgs.nixlore.dev>
-References: <38762@nixpkgs.nixlore.dev> <38762.patch.280b421cbb01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb: 5.0.0 -> 5.1.0
+Date: Thu, 12 Apr 2018 11:23:45 +0000
+Message-ID: <38836.c380771785@nixpkgs.nixlore.dev>
+In-Reply-To: <38836@nixpkgs.nixlore.dev>
+References: <38836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38762#discussion_r181046573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38836#issuecomment-380771785
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/m4ri/default.nix b/pkgs/development/libraries/science/math/m4ri/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://malb.bitbucket.io/m4ri/;
-> +    description = "Library to do fast arithmetic with dense matrices over F_2";
-> +    license = with licenses; [ gpl2 ];
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38836&attempt_id=8d2ea75d-089e-4540-ac4e-879445e1b60d)
 
-> M4RI is available under the General Public License Version 2 or later (GPLv2+)
+The following builds were skipped because they don't evaluate on x86_64-darwin: openvdb
 
-It should be
+Partial log (click to expand)
 ```
-license = licenses.gpl2Plus;
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
