@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipset: 6.36 -> 6.38
-Date: Thu, 12 Apr 2018 13:31:39 +0000
-Message-ID: <38845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipset: 6.36 -> 6.38
+Date: Thu, 12 Apr 2018 13:31:40 +0000
+Message-ID: <38845.patch.0953439983e6@nixpkgs.nixlore.dev>
+In-Reply-To: <38845@nixpkgs.nixlore.dev>
+References: <38845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38845/commits/0953439983e648e3ca62c54b895c6f842a6426cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,25 @@ These checks were done:
 - ran ‘/nix/store/p1k7d2y5aa4haxlkkn2jadviwvl5plcc-ipset-6.38/bin/ipset help’ got 0 exit code
 - found 6.38 with grep in /nix/store/p1k7d2y5aa4haxlkkn2jadviwvl5plcc-ipset-6.38
 - directory tree listing: https://gist.github.com/0c86d4251a82d41c7e788e320f7013d0
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38845
-base-commit: 2112768fe697c459b2e34d5b8ba1d61a5fbed975
+ pkgs/os-specific/linux/ipset/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ipset/default.nix b/pkgs/os-specific/linux/ipset/default.nix
+index 68692019ca96..d736caa535d4 100644
+--- a/pkgs/os-specific/linux/ipset/default.nix
++++ b/pkgs/os-specific/linux/ipset/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libmnl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ipset-6.36";
++  name = "ipset-6.38";
+ 
+   src = fetchurl {
+     url = "http://ipset.netfilter.org/${name}.tar.bz2";
+-    sha256 = "03fk40v0rbiv2b9ciy3zk8yix163803xvpmdlyvrfzbcvj84l8i2";
++    sha256 = "0i72wcljl0nkpmzc20jcch3hpphrm0qp4v4j4ajamq0zlddn5vyf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
