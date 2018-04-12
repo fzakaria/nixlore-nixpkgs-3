@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cvxopt: 1.1.7 -> 1.1.9, add optional extensions
-Date: Thu, 12 Apr 2018 11:33:04 +0000
-Message-ID: <38780.c380774033@nixpkgs.nixlore.dev>
+Date: Thu, 12 Apr 2018 11:34:30 +0000
+Message-ID: <38780.r111581673@nixpkgs.nixlore.dev>
 In-Reply-To: <38780@nixpkgs.nixlore.dev>
 References: <38780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38780#issuecomment-380774033
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38780#pullrequestreview-111581673
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38780&attempt_id=f4de487c-0d0d-4a8e-865e-fea22e5863c9)
+Approved.
 
-Attempted: python2.pkgs.cvxopt, python3.pkgs.cvxopt
-
-Partial log (click to expand)
-```
- 3: -2.4676e+02 -2.4620e+02  4e+00  3e-01  5e-15
- 4: -2.4543e+02 -2.4547e+02  1e+00  8e-02  6e-15
- 5: -2.4515e+02 -2.4527e+02  5e-01  2e-02  9e-15
- 6: -2.4510e+02 -2.4517e+02  1e-01  3e-03  1e-14
- 7: -2.4512e+02 -2.4515e+02  3e-02  3e-04  3e-14
- 8: -2.4514e+02 -2.4514e+02  6e-03  6e-05  4e-14
- 9: -2.4514e+02 -2.4514e+02  1e-03  7e-06  8e-14
-10: -2.4514e+02 -2.4514e+02  2e-04  1e-06  1e-13
-11: -2.4514e+02 -2.4514e+02  1e-05  4e-16  3e-13
-Optimal solution found.
-```
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
