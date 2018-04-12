@@ -1,46 +1,56 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/83] displaycal: cleanup
-Date: Thu, 12 Apr 2018 15:55:46 +0000
-Message-ID: <38858.patch.d6584cfe9cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/83] hugin: use wxGTK_3
+Date: Thu, 12 Apr 2018 15:55:47 +0000
+Message-ID: <38858.patch.14e004767749@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/d6584cfe9cdc746503c367c8903f762df9f4c66f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/14e00476774993942efd0196446f9a6b6f0693d8
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/displaycal/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/applications/graphics/hugin/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix              | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
-index 9984c0222a02..42ae58a8c4de 100644
---- a/pkgs/applications/graphics/displaycal/default.nix
-+++ b/pkgs/applications/graphics/displaycal/default.nix
-@@ -1,14 +1,16 @@
--{buildPythonPackage, stdenv, fetchurl, pkgconfig
-- , libXext, libXxf86vm, libX11, libXrandr, libXinerama, libXScrnSaver
-- , argyllcms, wxPython, numpy
-- }:
--buildPythonPackage {
--  name = "displaycal-3.5.0.0";
-+{ buildPythonPackage, stdenv, fetchurl, pkgconfig
-+, libXext, libXxf86vm, libX11, libXrandr, libXinerama, libXScrnSaver
-+, argyllcms, wxPython, numpy
-+}:
-+
-+buildPythonPackage rec {
-+  name = "DisplayCAL-${version}";
-+  version = "3.5.0.0";
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index 8107ed8aa449..85d202a77caf 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, cmake, fetchurl, gnumake, makeWrapper, pkgconfig
+ , autopanosiftc, boost, cairo, enblend-enfuse, exiv2, fftw, flann, gettext
+ , glew, ilmbase, lcms2, lensfun, libjpeg, libpng, libtiff, libX11, libXi
+-, libXmu, libGLU_combined, openexr, panotools, perlPackages, sqlite, vigra, wxGTK, zlib
++, libXmu, libGLU_combined, openexr, panotools, perlPackages, sqlite, vigra, wxGTK_3, zlib
+ }:
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     boost cairo exiv2 fftw flann gettext glew ilmbase lcms2 lensfun libjpeg
+     libpng libtiff libX11 libXi libXmu libGLU_combined openexr panotools sqlite vigra
+-    wxGTK zlib
++    wxGTK_3 zlib
+   ];
  
-   src = fetchurl {
--    url = mirror://sourceforge/project/dispcalgui/release/3.5.0.0/DisplayCAL-3.5.0.0.tar.gz;
-+    url = "mirror://sourceforge/project/dispcalgui/release/${version}/${name}.tar.gz";
-     sha256 = "1j496sv8pbhby5hkkbp07k6bs3f7mb1l3dijmn2iga3kmix0fn5q";
-   };
+   nativeBuildInputs = [ cmake makeWrapper pkgconfig ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 920dfb5f9060..b62c50157ca8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16264,9 +16264,7 @@ with pkgs;
+ 
+   hue-cli = callPackage ../tools/networking/hue-cli { };
+ 
+-  hugin = callPackage ../applications/graphics/hugin {
+-    wxGTK = wxGTK30;
+-  };
++  hugin = callPackage ../applications/graphics/hugin { };
+ 
+   hugo = callPackage ../applications/misc/hugo { };
  
