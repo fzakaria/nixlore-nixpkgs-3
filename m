@@ -1,31 +1,69 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/83] perlPackages.AlienWxWidgets: use wxGTK_2
-Date: Thu, 12 Apr 2018 15:56:47 +0000
-Message-ID: <38858.patch.3c02d0dd1986@nixpkgs.nixlore.dev>
-In-Reply-To: <38858@nixpkgs.nixlore.dev>
-References: <38858@nixpkgs.nixlore.dev>
+Subject: [18.03] zfs-user-2018-04-10 derivation can't be built (zfsUnstable)
+Date: Thu, 12 Apr 2018 16:09:10 +0000
+Message-ID: <38859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/3c02d0dd1986724388bf991ab678313a6613c236
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38859
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+```
+# nixos-rebuild boot
+```
+results in an error that `builder for '/nix/store/x56h8yn2jjj0nppn9w6y7hzx8x2h57b0-zfs-user-2018-04-10.drv' failed with exit code 2`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3278311f25c0..78e96aa587f7 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -128,7 +128,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/M/MD/MDOOTSON/${name}.tar.gz";
-       sha256 = "0jg2dmkzhj03f6b0vmv597yryfw9cclsdn9ynvvlrzzgpd5lw8jk";
-     };
--    propagatedBuildInputs = [ pkgs.pkgconfig pkgs.gtk2 pkgs.wxGTK ModulePluggable ];
-+    propagatedBuildInputs = [ pkgs.pkgconfig pkgs.wxGTK_2 pkgs.wxGTK_2.gtk ModulePluggable ];
-     buildInputs = [ LWPProtocolHttps ];
-   };
- 
+Relevant log:
+```
+Making install in system-generators
+make[3]: Entering directory '/build/source/etc/systemd/system-generators'
+make[4]: Entering directory '/build/source/etc/systemd/system-generators'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/mkdir -p '/usr/lib/systemd/system-generators'
+/nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/mkdir: cannot create directory '/usr': Permission denied
+make[4]: *** [Makefile:530: install-systemdgeneratorSCRIPTS] Error 1
+make[4]: Leaving directory '/build/source/etc/systemd/system-generators'
+make[3]: *** [Makefile:619: install-am] Error 2
+make[3]: Leaving directory '/build/source/etc/systemd/system-generators'
+make[2]: *** [Makefile:567: install-recursive] Error 1
+make[2]: Leaving directory '/build/source/etc/systemd'
+make[1]: *** [Makefile:567: install-recursive] Error 1
+make[1]: Leaving directory '/build/source/etc'
+make: *** [Makefile:742: install-recursive] Error 1
+
+```
+
+### Steps to reproduce
+My ZFS confiugration is:
+```
+  boot.supportedFilesystems = [ "zfs" ];
+
+  boot.zfs = {
+    enableUnstable = true;
+    forceImportRoot = false;
+    forceImportAll = false;
+  };
+```
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.131807.489a14add9a (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(benny): `""`
+ - channels(root): `"nixos-18.03.131953.cc95cbed4a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+cc: @Mic92 (due to being the person that commited the last change relevant to zfs)
+
+Full log: 
+[zfsUnstable_zfs-user.log](https://github.com/NixOS/nixpkgs/files/1904031/zfsUnstable_zfs-user.log)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38859
