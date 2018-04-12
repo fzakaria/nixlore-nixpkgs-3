@@ -1,66 +1,79 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/83] wxsqliteplus: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:55:32 +0000
-Message-ID: <38858.patch.501fd4d65e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/83] python.pkgs.wxPython: support wxGTK_3
+Date: Thu, 12 Apr 2018 15:55:33 +0000
+Message-ID: <38858.patch.fe6e280041b3@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/501fd4d65e32c81708a1c650be97f9c09cd265f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/fe6e280041b37bad5b5a579dc77bfdb8fcfec0ba
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxsqliteplus/default.nix | 9 ++++++---
- pkgs/top-level/all-packages.nix                     | 4 +---
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ .../python-modules/wxPython/3.0.nix           | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxsqliteplus/default.nix b/pkgs/development/libraries/wxsqliteplus/default.nix
-index 998f6a9e5f69..cd37ddadf625 100644
---- a/pkgs/development/libraries/wxsqliteplus/default.nix
-+++ b/pkgs/development/libraries/wxsqliteplus/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, wxGTK, wxsqlite3, sqlite }:
-+{ stdenv, fetchFromGitHub, wxGTK_3, wxsqlite3, sqlite }:
+diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
+index abce4cf44e0c..2a8d1ed95a16 100644
+--- a/pkgs/development/python-modules/wxPython/3.0.nix
++++ b/pkgs/development/python-modules/wxPython/3.0.nix
+@@ -16,12 +16,9 @@
+ , pango
+ }:
  
- stdenv.mkDerivation rec {
-   name = "wxsqliteplus-${version}";
-@@ -11,16 +11,19 @@ stdenv.mkDerivation rec {
-     sha1 = "yr9ysviv4hbrxn900z1wz8j32frimvx1";
-   };
+-assert wxGTK.unicode;
+-
+ buildPythonPackage rec {
+   pname = "wxPython";
+   version = "3.0.2.0";
+-  name = pname + "-" + version;
  
--  buildInputs = [ wxGTK wxsqlite3 sqlite ];
-+  buildInputs = [ wxGTK_3 wxsqlite3 sqlite ];
+   disabled = isPy3k || isPyPy;
+   doCheck = false;
+@@ -35,7 +32,7 @@ buildPythonPackage rec {
  
-   makeFlags = [
-     "LDFLAGS=-L${wxsqlite3}/lib"
-   ];
- 
-   preBuild = ''
-+    libname="$(basename ${wxsqlite3}/lib/libwxcode_gtk?u_wxsqlite3-*.so)"
-+    libname="''${libname#lib}"
-+    libname="''${libname%.so}"
-     sed -ie 's|all: $(LIBPREFIX)wxsqlite$(LIBEXT)|all: |g' Makefile
-     sed -ie 's|wxsqliteplus$(EXEEXT): $(WXSQLITEPLUS_OBJECTS) $(LIBPREFIX)wxsqlite$(LIBEXT)|wxsqliteplus$(EXEEXT):  $(WXSQLITEPLUS_OBJECTS) |g' Makefile
--    sed -ie 's|-lwxsqlite |-lwxcode_gtk2u_wxsqlite3-3.0 |g' Makefile
-+    sed -ie "s|-lwxsqlite |-l$libname |g" Makefile
+   propagatedBuildInputs = [ pkgconfig ]
+     ++ (lib.optional openglSupport pyopengl)
+-    ++ (lib.optionals (!stdenv.isDarwin) [ wxGTK (wxGTK.gtk) libX11 ])
++    ++ (lib.optionals (!stdenv.isDarwin) [ wxGTK wxGTK.gtk libX11 ])
+     ++ (lib.optionals stdenv.isDarwin [ wxmac darwin.apple_sdk.frameworks.Cocoa ])
+     ;
+   preConfigure = ''
+@@ -60,14 +57,30 @@ buildPythonPackage rec {
+       ]}'
    '';
  
+-  NIX_LDFLAGS = lib.optionalString (!stdenv.isDarwin) "-lX11 -lgdk-x11-2.0";
++  NIX_LDFLAGS = lib.optionals (!stdenv.isDarwin) ([ "-lX11" ] ++ (if wxGTK.withGtk2 then [ "-lgdk-x11-2.0" ] else [ "-lgtk-3" "-lgdk-3" ]));
++
++  buildFlags = [
++    "WXPORT=${if stdenv.isDarwin then "osx_cocoa" else if wxGTK.withGtk2 then "gtk2" else "gtk3"}"
++    "NO_HEADERS=0"
++    "BUILD_GLCANVAS=${if openglSupport then "1" else "0"}"
++    "UNICODE=1"
++  ];
+ 
+-  buildPhase = "";
++  buildPhase = ''
++    ${python.interpreter} setup.py build $buildFlags
++  '';
+ 
    installPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4207548f23f9..672ff623d8c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21267,9 +21267,7 @@ with pkgs;
+-    ${python.interpreter} setup.py install WXPORT=${if stdenv.isDarwin then "osx_cocoa" else "gtk2"} NO_HEADERS=0 BUILD_GLCANVAS=${if openglSupport then "1" else "0"} UNICODE=1 --prefix=$out
+-    wrapPythonPrograms
++    ${python.interpreter} setup.py install $buildFlags --prefix=$out
+   '';
  
-   wxsqlite3 = callPackage ../development/libraries/wxsqlite3 { };
- 
--  wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
--    wxGTK = wxGTK30;
--  };
-+  wxsqliteplus = callPackage ../development/libraries/wxsqliteplus { };
- 
-   x11idle = callPackage ../tools/misc/x11idle {};
- 
+   passthru = { inherit wxGTK openglSupport; };
++
++  meta = with stdenv.lib; {
++    description = "A wxWidgets GUI toolkit for Python";
++    homepage = https://www.wxpython.org/;
++    license = wxGTK.meta.license;
++    platforms = platforms.unix;
++    broken = !wxGTK.unicode;
++  };
+ }
