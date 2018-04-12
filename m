@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvdb: 5.0.0 -> 5.1.0
-Date: Thu, 12 Apr 2018 11:07:12 +0000
-Message-ID: <38836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvdb: 5.0.0 -> 5.1.0
+Date: Thu, 12 Apr 2018 11:07:13 +0000
+Message-ID: <38836.patch.37a5ba321482@nixpkgs.nixlore.dev>
+In-Reply-To: <38836@nixpkgs.nixlore.dev>
+References: <38836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38836/commits/37a5ba321482773167c27c1ee035b41101bfa339
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 5.1.0 with grep in /nix/store/firif9xzzgizin13337znminprn0h2g1-openvdb-5.1.0
 - directory tree listing: https://gist.github.com/ab56d3a535f58829ccdfb0187ff9afed
-
-
-
-cc @guibou for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38836
-base-commit: ad45ebeb3c69d9fd43fd3dded853bcc018c7d3f9
+ pkgs/development/libraries/openvdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+index 8ed383c887bf..be28c84e3e42 100644
+--- a/pkgs/development/libraries/openvdb/default.nix
++++ b/pkgs/development/libraries/openvdb/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec
+ {
+   name = "openvdb-${version}";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dreamworksanimation";
+     repo = "openvdb";
+     rev = "v${version}";
+-    sha256 = "162l1prgdyf571bgxc621gicl40b050ny64f0jmnhz0h5xq6sfrv";
++    sha256 = "1als53dnbnwa66k16vy95h1rhpdzz6i80c0gc2g3i17qbasl6ni5";
+   };
+ 
+   outputs = [ "out" ];
