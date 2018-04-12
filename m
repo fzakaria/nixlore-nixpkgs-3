@@ -1,64 +1,73 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/83] kicad: use wxGTK_2
-Date: Thu, 12 Apr 2018 15:56:14 +0000
-Message-ID: <38858.patch.35714125ead6@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/83] kicad-unstable: use wxGTK_2
+Date: Thu, 12 Apr 2018 15:56:15 +0000
+Message-ID: <38858.patch.54cf19ab91d8@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/35714125ead68e4af46db29c767350dff544a223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/54cf19ab91d8d87162312447944a12a4c23f0e5d
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/kicad/default.nix          | 14 +++++++-------
- pkgs/top-level/all-packages.nix                    |  1 -
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ .../science/electronics/kicad/unstable.nix           | 12 ++++++------
+ pkgs/top-level/all-packages.nix                      |  5 +----
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index 8e98bad55c3d..5cf787a0f45f 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchbzr, cmake, libGLU_combined, wxGTK, zlib, libX11, gettext, glew, cairo, curl, openssl, boost, pkgconfig, doxygen }:
-+{ stdenv, fetchurl, fetchbzr, cmake, libGL, wxGTK_2, zlib, libX11, gettext, glew, cairo, curl, openssl, boost, pkgconfig, doxygen }:
+diff --git a/pkgs/applications/science/electronics/kicad/unstable.nix b/pkgs/applications/science/electronics/kicad/unstable.nix
+index 7209ee3edf60..d8def5ef0f25 100644
+--- a/pkgs/applications/science/electronics/kicad/unstable.nix
++++ b/pkgs/applications/science/electronics/kicad/unstable.nix
+@@ -1,10 +1,10 @@
+-{ wxGTK, lib, stdenv, fetchFromGitHub, cmake, libGLU_combined, zlib
++{ wxGTK_2, lib, stdenv, fetchFromGitHub, cmake, libGL, zlib
+ , libX11, gettext, glew, glm, cairo, curl, openssl, boost, pkgconfig
+ , doxygen, pcre, libpthreadstubs, libXdmcp
  
- stdenv.mkDerivation rec {
-   name = "kicad-${version}";
-@@ -24,16 +24,16 @@ stdenv.mkDerivation rec {
+ , oceSupport ? true, opencascade_oce
+ , ngspiceSupport ? true, libngspice
+-, scriptingSupport ? true, swig, python, wxPython
++, scriptingSupport ? true, swig, python, wxPython_gtk2
+ }:
  
-   sourceRoot = "kicad-${version}";
+ assert ngspiceSupport -> libngspice != null;
+@@ -35,16 +35,16 @@ stdenv.mkDerivation rec {
+       "-DKICAD_SCRIPTING_WXPYTHON=ON"
+       # nix installs wxPython headers in wxPython package, not in wxwidget
+       # as assumed. We explicitely set the header location.
+-      "-DCMAKE_CXX_FLAGS=-I${wxPython}/include/wx-3.0"
++      "-DCMAKE_CXX_FLAGS=-I${wxPython_gtk2}/include/wx-3.0"
+     ];
  
--  cmakeFlags = ''
--    -DKICAD_SKIP_BOOST=ON
--    -DKICAD_BUILD_VERSION=${version}
--    -DKICAD_REPO_NAME=stable
--  '';
-+  cmakeFlags = [
-+    "-DKICAD_SKIP_BOOST=ON"
-+    "-DKICAD_BUILD_VERSION=${version}"
-+    "-DKICAD_REPO_NAME=stable"
-+  ];
+-  nativeBuildInputs = [ cmake doxygen  pkgconfig ];
++  nativeBuildInputs = [ cmake doxygen pkgconfig ];
+   buildInputs = [
+-    libGLU_combined zlib libX11 wxGTK pcre libXdmcp gettext glew glm libpthreadstubs
++    libGL zlib libX11 wxGTK_2 pcre libXdmcp gettext glew glm libpthreadstubs
+     cairo curl openssl boost
+   ] ++ optional (oceSupport) opencascade_oce
+     ++ optional (ngspiceSupport) libngspice
+-    ++ optionals (scriptingSupport) [ swig python wxPython ];
++    ++ optionals (scriptingSupport) [ swig python wxPython_gtk2 ];
  
-   enableParallelBuilding = true; # often fails on Hydra: fatal error: pcb_plot_params_lexer.h: No such file or directory
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ cmake libGLU_combined wxGTK zlib libX11 gettext glew cairo curl openssl boost doxygen ];
-+  buildInputs = [ cmake libGL wxGTK_2 zlib libX11 gettext glew cairo curl openssl boost doxygen ];
- 
-   # They say they only support installs to /usr or /usr/local,
-   # so we have to handle this.
+   meta = {
+     description = "Free Software EDA Suite, Nightly Development Build";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc998dd4bbe5..71e992ab4f17 100644
+index 71e992ab4f17..eededadba035 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20317,7 +20317,6 @@ with pkgs;
-   gtkwave = callPackage ../applications/science/electronics/gtkwave { };
- 
-   kicad = callPackage ../applications/science/electronics/kicad {
--    wxGTK = wxGTK30;
+@@ -20320,10 +20320,7 @@ with pkgs;
      boost = boost160;
    };
+ 
+-  kicad-unstable = python.pkgs.callPackage ../applications/science/electronics/kicad/unstable.nix {
+-    wxGTK = wxGTK30;
+-    boost = boost160;
+-  };
++  kicad-unstable = python.pkgs.callPackage ../applications/science/electronics/kicad/unstable.nix { };
+ 
+   librepcb = libsForQt5.callPackage ../applications/science/electronics/librepcb { };
  
