@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avidemux: fix build with glibc 2.27
-Date: Thu, 12 Apr 2018 16:38:00 +0000
-Message-ID: <38815.c380868632@nixpkgs.nixlore.dev>
+Date: Thu, 12 Apr 2018 16:39:54 +0000
+Message-ID: <38815.c380869245@nixpkgs.nixlore.dev>
 In-Reply-To: <38815@nixpkgs.nixlore.dev>
 References: <38815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815#issuecomment-380868632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815#issuecomment-380869245
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38815&attempt_id=6f97bcd8-b6b8-4d03-a96c-66beb3a5c4e8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38815&attempt_id=62706f36-bf75-4a0c-8d44-edcd7da7bde9)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: avidemux
+Attempted: avidemux
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64/libADM_coreAudioDevice6.so
+shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_cli-wrapped
+shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_qt5-wrapped
+shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_jobs_qt5-wrapped
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64  /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin
+patching script interpreter paths in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0
+checking for references to /tmp/nix-build-avidemux-2.7.0.drv-0 in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0...
+moving /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64/* to /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib
+/nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0
 ```
