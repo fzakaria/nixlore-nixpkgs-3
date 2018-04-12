@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brotli: 1.0.3 -> 1.0.4
-Date: Thu, 12 Apr 2018 16:17:06 +0000
-Message-ID: <38861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brotli: 1.0.3 -> 1.0.4
+Date: Thu, 12 Apr 2018 16:17:07 +0000
+Message-ID: <38861.patch.59b75e06a658@nixpkgs.nixlore.dev>
+In-Reply-To: <38861@nixpkgs.nixlore.dev>
+References: <38861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38861/commits/59b75e06a658ad0ad62fd752bd5d1862f2458803
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/7izjihjc6qc7z96hqvbh6y56rs7q63nd-brotli-1.0.4/bin/brotli -V’ and found version 1.0.4
 - ran ‘/nix/store/7izjihjc6qc7z96hqvbh6y56rs7q63nd-brotli-1.0.4/bin/brotli --version’ and found version 1.0.4
 - directory tree listing: https://gist.github.com/8f1f6ce7cb6e005fe8d7cb00a4f50222
-
-
-
-cc @vcunat for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38861
-base-commit: 435176a64b7090f07574f4290161271132796322
+ pkgs/tools/compression/brotli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index 707b8f0d799f..1a42ba03d464 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "brotli-${version}";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "brotli";
+     rev = "v" + version;
+-    sha256 = "1hlkqgkm2gv6q83dswg6b19hpw8j33y6iw924j8r647pd4qg1xs7";
++    sha256 = "0n5snycxgwqj2v8sgxiqxq4zqh5ydx70dr7qa4ygizs02ms69n1i";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
