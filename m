@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncmpcpp: 0.8.1 -> 0.8.2
-Date: Thu, 12 Apr 2018 12:12:13 +0000
-Message-ID: <38841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncmpcpp: 0.8.1 -> 0.8.2
+Date: Thu, 12 Apr 2018 12:12:14 +0000
+Message-ID: <38841.patch.8a41729c5c00@nixpkgs.nixlore.dev>
+In-Reply-To: <38841@nixpkgs.nixlore.dev>
+References: <38841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38841/commits/8a41729c5c0052d06c5f697f515eb13fa1214c72
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - ran ‘/nix/store/gaym98lkncirfi09qwv0g3n6jgnknzm8-ncmpcpp-0.8.2/bin/ncmpcpp --help’ got 0 exit code
 - found 0.8.2 with grep in /nix/store/gaym98lkncirfi09qwv0g3n6jgnknzm8-ncmpcpp-0.8.2
 - directory tree listing: https://gist.github.com/bfab0afd2242f12a3754d3267a41b66f
-
-
-
-cc @jfrankenau @k0ral @lovek323 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38841
-base-commit: 2112768fe697c459b2e34d5b8ba1d61a5fbed975
+ pkgs/applications/audio/ncmpcpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/ncmpcpp/default.nix b/pkgs/applications/audio/ncmpcpp/default.nix
+index 10c3bb2a195d..87f5f94bb30b 100644
+--- a/pkgs/applications/audio/ncmpcpp/default.nix
++++ b/pkgs/applications/audio/ncmpcpp/default.nix
+@@ -12,11 +12,11 @@ assert taglibSupport -> (taglib != null);
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "ncmpcpp-${version}";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchurl {
+     url = "https://ncmpcpp.rybczak.net/stable/${name}.tar.bz2";
+-    sha256 = "1zw8d07b2bkssbsybg6jnmpq001w525viajrnz4jvfml3l55gyad";
++    sha256 = "0m0mjb049sl62vx13h9waavysa30mk0rphacksnvf94n13la62v5";
+   };
+ 
+   configureFlags = [ "BOOST_LIB_SUFFIX=" ]
