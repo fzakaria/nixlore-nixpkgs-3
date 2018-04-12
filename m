@@ -1,62 +1,46 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] commandergenius: 1822release -> 2.2.0
-Date: Thu, 12 Apr 2018 06:26:04 +0000
-Message-ID: <38823.patch.039752587605@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] opendylan: 2013.1 -> 2016.1pre
+Date: Thu, 12 Apr 2018 06:26:05 +0000
+Message-ID: <38823.patch.6c29a6c95d95@nixpkgs.nixlore.dev>
 In-Reply-To: <38823@nixpkgs.nixlore.dev>
 References: <38823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38823/commits/0397525876057b1e495c9fe2b69faabbf747eec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38823/commits/6c29a6c95d95c1ab0f1be8edee9731ad87253afa
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `1822-release` build breaks on Hydra, some days ago the stable
-`2.2.0` release has been tagged on upstream.
-
-It required some new build inputs (zlib, curl, SDL2_mixer, python3) and
-some minor changes in the cmakeFlags and makeFlags for the build.
-
-See https://hydra.nixos.org/build/71818713/log
-See ticket #36453 and #31747
-
-(cherry picked from commit d7894d022c8c515f1ee51ddb3554ca3af46d21f5)
+(cherry picked from commit 00823f016dbdcf0c813344d45ba0cb681321c5d3)
 ---
- pkgs/games/commandergenius/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/opendylan/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index f77dfe8ba945..70413f0f941b 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -1,19 +1,24 @@
- { lib, stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
--, libvorbis, libGL, boost, cmake }:
--
-+, libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
-+}:
+diff --git a/pkgs/development/compilers/opendylan/default.nix b/pkgs/development/compilers/opendylan/default.nix
+index 773ab9f473f1..95f4dc5b215f 100644
+--- a/pkgs/development/compilers/opendylan/default.nix
++++ b/pkgs/development/compilers/opendylan/default.nix
+@@ -2,18 +2,18 @@
+ {stdenv, fetchgit, boehmgc, mps, gnused, opendylan-bootstrap, autoconf, automake, perl, makeWrapper, gcc }:
  
- stdenv.mkDerivation rec {
-   name = "commandergenius-${version}";
--  version = "1822release";
-+  version = "2.2.0";
+ stdenv.mkDerivation {
+-  name = "opendylan-2013.2";
++  name = "opendylan-2016.1pre";
  
-   src = fetchFromGitHub {
-     owner = "gerstrong";
-     repo = "Commander-Genius";
-     rev = "v${version}";
--    sha256 = "07vxg8p1dnnkajzs5nifxpwn4mdd1hxsw05jl25gvaimpl9p2qc8";
-+    sha256 = "1hjx4j325vj1ayxi3j2dpplpd3x0iqx98gyb093ld7dfnsyilbph";
+   src = fetchgit {
+     url = https://github.com/dylan-lang/opendylan;
+-    rev = "ce9b14dab6cb9ffedc69fae8c6df524c0c79abd3";
+-    sha256 = "17jvhv0y63fj25ma05k70b7phcwgjyna5qkrirk48z3xapb8bknd";
++    rev = "cd9a8395586d33cc43a8611c1dc0513e69ee82dd";
++    sha256 = "00r1dm7mjy5p4hfm13vc4b6qryap40zinia3y15rhvalc3i2np4b";
+     fetchSubmodules = true;
    };
  
--  buildInputs = [ SDL2 SDL2_image libGL boost libvorbis ];
-+  buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
-+
-+  preConfigure = ''
-+    export cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_PREFIX=$out -DSHAREDIR=$out/share"
-+    export makeFlags="$makeFlags DESTDIR=$(out)"
-+  '';
+   buildInputs = (if stdenv.system == "i686-linux" then [ mps ] else [ boehmgc ]) ++ [
+     opendylan-bootstrap boehmgc gnused autoconf automake perl makeWrapper
+-  ] ;
++  ];
  
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
+   preConfigure = if stdenv.system == "i686-linux" then ''
+     mkdir -p $TMPDIR/mps
