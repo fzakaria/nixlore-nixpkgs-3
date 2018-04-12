@@ -1,15 +1,68 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pwsafe stopped working
-Date: Thu, 12 Apr 2018 15:05:04 +0000
-Message-ID: <38727.c380838117@nixpkgs.nixlore.dev>
-In-Reply-To: <38727@nixpkgs.nixlore.dev>
-References: <38727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.3.10.v20160621 -> 9.4.8.v20171121
+Date: Thu, 12 Apr 2018 15:06:20 +0000
+Message-ID: <38852.c380838546@nixpkgs.nixlore.dev>
+In-Reply-To: <38852@nixpkgs.nixlore.dev>
+References: <38852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38727#issuecomment-380838117
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38852#issuecomment-380838546
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No advice how to make it work? I sort of lost access to my passwords, which is not fun :( Have to use another machine with a different distro every time I want to get a password.
+```
+$ nix-build https://github.com/NixOS/nixpkgs/archive/28a74fa109c95d304fe936f7ab2f3b5a58282872.tar.gz -A jetty
+unpacking 'https://github.com/NixOS/nixpkgs/archive/28a74fa109c95d304fe936f7ab2f3b5a58282872.tar.gz'...
+these derivations will be built:
+  /nix/store/6xmj61ykr5i7v5nwkivjvnihy6ps6d7w-jetty-9.4.8.v20171121.drv
+these paths will be fetched (2.49 MiB download, 9.63 MiB unpacked):
+  /nix/store/0bh7i8xlw19vdz5yw66farn0ab92v189-curl-7.59.0-bin
+  /nix/store/82n1ak3hn7n0irln92rmlc1dvmjl2w0c-libkrb5-1.15.2-dev
+  /nix/store/8kanfjdi2yh998xbinc1m8ywysnf41k6-libssh2-1.8.0
+  /nix/store/9imhlabin5i6h77nbhzx0618hb9k8kpx-nghttp2-1.24.0-bin
+  /nix/store/aqq37i9mg62s5vzcagcj7ys4cr392ma8-libev-4.24
+  /nix/store/c3mj6l5p2dy4s7l0vmz679j7hhb306p0-c-ares-1.13.0
+  /nix/store/dgbpfcjkgcrvj00mnb3nlmxfcdrbg9fz-libssh2-1.8.0-dev
+  /nix/store/fxjbx40xbjdhhq69lrhlswmzqw6qxafd-nghttp2-1.24.0-dev
+  /nix/store/gsnlflmpspcpghf92f6wh6z7s55gxcii-libkrb5-1.15.2
+  /nix/store/icv6whgfn2z4yqjjs2p70s0k48i5hkc6-nghttp2-1.24.0-lib
+  /nix/store/ix1dv27c1i4cqlgmbb8y20gk4sds8pzb-curl-7.59.0
+  /nix/store/ssmq1x5jvbwdb7n60y1xrcpa2p4z1dia-unzip-6.0
+  /nix/store/v5cifypd3px9vfq5vbibxqcf0nfpif2b-nghttp2-1.24.0
+  /nix/store/vc2q4mcj9p7xzp79apdxa3538m7yhg9q-curl-7.59.0-dev
+  /nix/store/vp2imwdhvqfi2l2d39zqhqz7y56aw2kl-openssl-1.0.2o-dev
+  /nix/store/ypzc0r3pdgpkkfwff2hqsaic4cbkh06r-curl-7.59.0-man
+  /nix/store/yv53m6arqbzr6siqjzflm8gd82m4v4z7-mirrors-list
+  /nix/store/zw0f3al0p73p10mg6qgdjn7l73h4j7qn-openssl-1.0.2o-bin
+  /nix/store/zx2f91p6cihy2yk1ywkg33jnyiagfnlr-stdenv-linux
+copying path '/nix/store/yv53m6arqbzr6siqjzflm8gd82m4v4z7-mirrors-list' from 'https://cache.nixos.org'...
+copying path '/nix/store/ypzc0r3pdgpkkfwff2hqsaic4cbkh06r-curl-7.59.0-man' from 'https://cache.nixos.org'...
+copying path '/nix/store/v5cifypd3px9vfq5vbibxqcf0nfpif2b-nghttp2-1.24.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/zx2f91p6cihy2yk1ywkg33jnyiagfnlr-stdenv-linux' from 'https://cache.nixos.org'...
+copying path '/nix/store/c3mj6l5p2dy4s7l0vmz679j7hhb306p0-c-ares-1.13.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/aqq37i9mg62s5vzcagcj7ys4cr392ma8-libev-4.24' from 'https://cache.nixos.org'...
+copying path '/nix/store/gsnlflmpspcpghf92f6wh6z7s55gxcii-libkrb5-1.15.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/8kanfjdi2yh998xbinc1m8ywysnf41k6-libssh2-1.8.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/icv6whgfn2z4yqjjs2p70s0k48i5hkc6-nghttp2-1.24.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/zw0f3al0p73p10mg6qgdjn7l73h4j7qn-openssl-1.0.2o-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/ssmq1x5jvbwdb7n60y1xrcpa2p4z1dia-unzip-6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/dgbpfcjkgcrvj00mnb3nlmxfcdrbg9fz-libssh2-1.8.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/9imhlabin5i6h77nbhzx0618hb9k8kpx-nghttp2-1.24.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/ix1dv27c1i4cqlgmbb8y20gk4sds8pzb-curl-7.59.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/82n1ak3hn7n0irln92rmlc1dvmjl2w0c-libkrb5-1.15.2-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/vp2imwdhvqfi2l2d39zqhqz7y56aw2kl-openssl-1.0.2o-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/0bh7i8xlw19vdz5yw66farn0ab92v189-curl-7.59.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/fxjbx40xbjdhhq69lrhlswmzqw6qxafd-nghttp2-1.24.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/vc2q4mcj9p7xzp79apdxa3538m7yhg9q-curl-7.59.0-dev' from 'https://cache.nixos.org'...
+building '/nix/store/6xmj61ykr5i7v5nwkivjvnihy6ps6d7w-jetty-9.4.8.v20171121.drv'...
+
+
+trying http://central.maven.org/maven2/org/eclipse/jetty/jetty-distribution/9.4.8.v20171121/jetty-distribution-9.4.8.v20171121.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 16.9M  100 16.9M    0     0  4653k      0  0:00:03  0:00:03 --:--:-- 4652k
+unpacking source archive /tmp/nix-build-jetty-9.4.8.v20171121.drv-0/jetty-distribution-9.4.8.v20171121.tar.gz
+/nix/store/yhjsq88vca1gdbxf7z93cffqi232rh8y-jetty-9.4.8.v20171121
+```
