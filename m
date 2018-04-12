@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] synergy: Run as user, add crypto support
-Date: Fri, 06 Apr 2018 16:54:10 +0000
-Message-ID: <29220.c379312688@nixpkgs.nixlore.dev>
-In-Reply-To: <29220@nixpkgs.nixlore.dev>
-References: <29220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: compiles with libLAS
+Date: Thu, 12 Apr 2018 20:35:20 +0000
+Message-ID: <29082.c380936226@nixpkgs.nixlore.dev>
+In-Reply-To: <29082@nixpkgs.nixlore.dev>
+References: <29082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29220#issuecomment-379312688
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29082#issuecomment-380936226
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't been using Synergy recently so I once again forgot about this PR.  If anyone is anxious for these features I can finish it up at some point.
+I will deal with this shortly.
