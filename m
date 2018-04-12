@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babl: 0.1.44 -> 0.1.46
-Date: Thu, 12 Apr 2018 16:44:53 +0000
-Message-ID: <38862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babl: 0.1.44 -> 0.1.46
+Date: Thu, 12 Apr 2018 16:44:54 +0000
+Message-ID: <38862.patch.b77b695893b2@nixpkgs.nixlore.dev>
+In-Reply-To: <38862@nixpkgs.nixlore.dev>
+References: <38862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38862/commits/b77b695893b274f7c61c8a44b5601479d839b7c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.1.46 with grep in /nix/store/6kx1zn1xb71zhhq4bikgyp9gvgrfh573-babl-0.1.46
 - directory tree listing: https://gist.github.com/1626f882c7f8a9b5ac71254a7a415742
-
-
-
-cc @jtojnar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38862
-base-commit: 55e65616fd929c86493f0dc3d977b28b7068ea4e
+ pkgs/development/libraries/babl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+index be4cf809f0c5..285f4dea802a 100644
+--- a/pkgs/development/libraries/babl/default.nix
++++ b/pkgs/development/libraries/babl/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babl-0.1.44";
++  name = "babl-0.1.46";
+ 
+   src = fetchurl {
+     url = "http://ftp.gtk.org/pub/babl/0.1/${name}.tar.bz2";
+-    sha256 = "0zfy1jrwdp4ja2f1rqa2m46vx6nilm73f72d4d1c8d65vshgsqzl";
++    sha256 = "0nwyhvfca6m35wjcccvwca7fcihzgdfyc012qi703y5d3cxl1hmv";
+   };
+ 
+   doCheck = true;
