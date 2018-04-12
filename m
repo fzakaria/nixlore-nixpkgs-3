@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-babel: init at 0.11.2
-Date: Thu, 12 Apr 2018 16:48:09 +0000
-Message-ID: <38786.rc181149311@nixpkgs.nixlore.dev>
-In-Reply-To: <38786.patch.d2e58dbbb1a2@nixpkgs.nixlore.dev>
-References: <38786@nixpkgs.nixlore.dev> <38786.patch.d2e58dbbb1a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-silk: init at 0.2
+Date: Thu, 12 Apr 2018 16:48:14 +0000
+Message-ID: <38783.c380871946@nixpkgs.nixlore.dev>
+In-Reply-To: <38783@nixpkgs.nixlore.dev>
+References: <38783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38786#discussion_r181149311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38783#issuecomment-380871946
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-babel/default.nix b/pkgs/development/python-modules/flask-babel/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  checkPhase = ''
-> +    ${python.interpreter} -m unittest discover -s tests
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Adds i18n/l10n support to Flask applications";
-> +    longDescription = ''
-> +      Implements i18n and l10n support for Flask. This is based on the Python babel module as well as pytz both of which are installed automatically for you if you install this library.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38783&attempt_id=9a173020-0450-44a5-89da-598a451c7760)
 
-line break
+Attempted: python2.pkgs.flask-silk, python3.pkgs.flask-silk
+
+Partial log (click to expand)
+```
+test_icon (test.ApplicationTestCase) ... /nix/store/96wn2gz3mwi71gwcrvpfg39bsymd7gqx-python3-3.6.5/lib/python3.6/unittest/case.py:605: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/nix-build-python3.6-Flask-Silk-0.2.drv-0/Flask-Silk-0.2/flask_silk/icons/page_white.png'>
+  testMethod()
+ok
+test_subdomain (test.ModuleTestCase) ... ok
+test_urlprefix (test.ModuleTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.029s
+
+OK
+```
