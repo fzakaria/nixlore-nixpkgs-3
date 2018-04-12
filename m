@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys: fix build on darwin
-Date: Thu, 12 Apr 2018 08:11:58 +0000
-Message-ID: <38826.c380717018@nixpkgs.nixlore.dev>
-In-Reply-To: <38826@nixpkgs.nixlore.dev>
-References: <38826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lolcat: 90.8.8 -> 99.9.10
+Date: Thu, 12 Apr 2018 08:14:43 +0000
+Message-ID: <38829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38826#issuecomment-380717018
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38829
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38826&attempt_id=fefb252d-b64c-4ad2-8e76-3066f43830df)
+###### Motivation for this change
 
-Attempted: yosys
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin/yosys-filterlib
-shrinking /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin/yosys-abc
-shrinking /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin/yosys
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin
-patching script interpreter paths in /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21
-/nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin/yosys-smtbmc: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/qxix1jzfslmcbd75b024sgz704r94qxl-python3-3.6.5/bin/python3"
-/nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21/bin/yosys-config: interpreter directive changed from "/bin/bash" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21...
-/nix/store/zlwwc2dhdfh5xsb6268k0h4lkndmggfx-yosys-2018.03.21
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38829
+base-commit: 9358f60f94c0f41c426d23b2fd85295e4dcf1290
