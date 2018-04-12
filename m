@@ -1,33 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radare2-cutter: 1.1 -> 1.3
-Date: Thu, 12 Apr 2018 22:18:56 +0000
-Message-ID: <38877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radare2-cutter: 1.1 -> 1.3
+Date: Thu, 12 Apr 2018 22:18:57 +0000
+Message-ID: <38877.patch.f6c48829455b@nixpkgs.nixlore.dev>
+In-Reply-To: <38877@nixpkgs.nixlore.dev>
+References: <38877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38877/commits/f6c48829455b0ae7d5050deb23469cec3f801dda
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-we now have both a new version of cutter and radare2. Are the bugs fixed all now, you had before @dtzWill ?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/radare2-cutter/default.nix | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38877
-base-commit: 94d68a9e59c10ac0465b82b7a018465e462df449
+diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+index 3cd1d309e15d..d1ff712be2d3 100644
+--- a/pkgs/development/tools/analysis/radare2-cutter/default.nix
++++ b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+@@ -3,35 +3,17 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "radare2-cutter-${version}";
+-  version = "1.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "cutter";
+     rev = "v${version}";
+-    sha256 = "02m5sf45n455hn34y7hrqanj830rc5xhz2ppp1z3mzbz0s515pfl";
++    sha256 = "1z76yz2i9k8mxjk85k2agdj941szdbl2gi66p3dh50878zqavfrr";
+   };
+ 
+   postUnpack = "export sourceRoot=$sourceRoot/src";
+ 
+-  patches = [
+-    # Fixup version number :D
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/69506b64600df632afdca8b680baa7d946c78644.patch";
+-      sha256 = "0ks3ixz8bycjcfi26bd0p6z7qaplhq00alw44hsfzpdm4bmr01x0";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/8b52c66f4f0091cd9d97389b32aa519c2c602e2b.patch";
+-      sha256 = "0wcdn35lx2943pfzm7mkg4sr82pm0qz3yxf74m8fxbd70s3w0gkm";
+-    })
+-
+-    # case-insensitive filtering
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/0ebd34370bcaed00000168147572bb78106eeab1.patch";
+-      sha256 = "0sc50jwhncfnd2i5mlyld4dbdzi2ws7nh4yglkhlap9l9h1jxn20";
+-    })
+-  ];
+-
+   patchFlags = [ "-p2" ];
+ 
+   nativeBuildInputs = [ qmake pkgconfig ];
