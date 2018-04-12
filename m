@@ -1,155 +1,71 @@
-From: "rardiol" <ricardo.ardissone@gmail.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Renpy and pygame_sdl2 update - 6.99.14 (#33943)
-Date: Thu, 12 Apr 2018 06:26:10 +0000
-Message-ID: <38823.patch.a74311f28ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pythonPackages.pyechonest: Move to own file
+Date: Thu, 12 Apr 2018 06:26:11 +0000
+Message-ID: <38823.patch.2a9fdf9c8cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <38823@nixpkgs.nixlore.dev>
 References: <38823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38823/commits/a74311f28ced2f31847391b3802475981bf4e590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38823/commits/2a9fdf9c8cc7fd9ba4dacaffe8a8a9442351d98b
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* pygame_sdl2: 6.99.10.1227 -> 2.1.0-6.99.14
+Also disable on Py3k due to syntax errors.
 
-* renpy: 6.99.12.4 -> 6.99.14
-
-(cherry picked from commit f83cbf20292cfde64e2df49bf0bd84338749c49e)
+(cherry picked from commit 85e3b5bd41ff691022b40669800b1a0127c25a0d)
 ---
- .../interpreters/renpy/default.nix            | 34 ++++++++++++-------
- .../interpreters/renpy/launcherenv.patch      | 14 ++++++++
- .../python-modules/pygame_sdl2/default.nix    | 30 +++++++++++-----
- 3 files changed, 56 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/interpreters/renpy/launcherenv.patch
+ .../python-modules/pyechonest/default.nix       | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              | 14 +-------------
+ 2 files changed, 18 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyechonest/default.nix
 
-diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
-index 658c5aebe5cb..da271db2ff0e 100644
---- a/pkgs/development/interpreters/renpy/default.nix
-+++ b/pkgs/development/interpreters/renpy/default.nix
-@@ -5,31 +5,37 @@
- 
- with pythonPackages;
- 
--stdenv.mkDerivation {
--  name = "renpy-6.99.12.4";
-+stdenv.mkDerivation rec {
-+  name = "renpy-${version}";
-+  version = "6.99.14";
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Ren'Py Visual Novel Engine";
-     homepage = http://renpy.org/;
--    license = stdenv.lib.licenses.mit;
--    platforms = stdenv.lib.platforms.linux;
--    # This is an ancient version, last updated in 2014 (3d59f42ce); it fails to
--    # build with the most recent pygame version, and fails to run with 1.9.1.
--    broken = true;
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-   };
- 
-   src = fetchurl {
--    url = "http://www.renpy.org/dl/6.99.12.4/renpy-6.99.12.4-source.tar.bz2";
--    sha256 = "035342rr39zp7krp08z0xhcl73gqbqyilshgmljq0ynfrxxckn35";
-+    url = "https://www.renpy.org/dl/${version}/renpy-${version}-source.tar.bz2";
-+    sha256 = "00r1l9rd9wj8zfh279n7sak894xxhxqp3rcwg41g0md8yfiysc4h";
-   };
- 
-+  patches = [
-+    ./launcherenv.patch
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace launcher/game/choose_directory.rpy --replace /usr/bin/python ${python.interpreter}
-+  '';
-+
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    python cython wrapPython
-+    python cython wrapPython tkinter
-     SDL2 libpng ffmpeg freetype glew libGLU_combined fribidi zlib pygame_sdl2 glib
-   ];
- 
--  pythonPath = [ pygame_sdl2 ];
-+  pythonPath = [ pygame_sdl2 tkinter ];
- 
-   RENPY_DEPS_INSTALL = stdenv.lib.concatStringsSep "::" (map (path: "${path}") [
-     SDL2 SDL2.dev libpng ffmpeg ffmpeg.out freetype glew.dev glew.out libGLU_combined fribidi zlib
-@@ -41,7 +47,9 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     mkdir -p $out/share/renpy
--    cp -r renpy renpy.py $out/share/renpy
-+    cp -vr * $out/share/renpy
-+    rm -rf $out/share/renpy/module
-+
-     python module/setup.py install --prefix=$out --install-lib=$out/share/renpy/module
- 
-     makeWrapper ${python}/bin/python $out/bin/renpy \
-diff --git a/pkgs/development/interpreters/renpy/launcherenv.patch b/pkgs/development/interpreters/renpy/launcherenv.patch
+diff --git a/pkgs/development/python-modules/pyechonest/default.nix b/pkgs/development/python-modules/pyechonest/default.nix
 new file mode 100644
-index 000000000000..85a6c6439b9c
+index 000000000000..6a2559710a90
 --- /dev/null
-+++ b/pkgs/development/interpreters/renpy/launcherenv.patch
-@@ -0,0 +1,14 @@
-+# The launcher game starts projects in a separate python process
-+# with the -E flag, which prevents the nix set PYTHONPATH envvar
-+# from taking effect, preventing the loading of pygame_sdl2
-+--- a/launcher/game/project.rpy
-++++ b/launcher/game/project.rpy
-+@@ -239,7 +239,7 @@
-+                 raise Exception("Python interpreter not found: %r", executables)
-+ 
-+             # Put together the basic command line.
-+-            cmd = [ executable, "-EO", sys.argv[0] ]
-++            cmd = [ executable, "-O", sys.argv[0] ]
-+ 
-+             cmd.append(self.path)
-+             cmd.extend(args)
-diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
-index eab56f9f7ac0..08c266da6963 100644
---- a/pkgs/development/python-modules/pygame_sdl2/default.nix
-+++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
-@@ -1,18 +1,30 @@
--{ stdenv, pkgs, buildPythonPackage, fetchFromGitHub, isPy27
-+{ stdenv, pkgs, buildPythonPackage, fetchurl, isPy27, fetchpatch
- , cython, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, libjpeg, libpng }:
++++ b/pkgs/development/python-modules/pyechonest/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "pyechonest";
++  version = "8.0.2";
++  disabled = isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
++    homepage = https://github.com/echonest/pyechonest;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d21699b143b4..25746add17a0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1640,19 +1640,7 @@ in {
  
- buildPythonPackage rec {
-   pname = "pygame_sdl2";
--  version = "6.99.10.1227";
--  name = "${pname}-${version}";
+   py4j = callPackage ../development/python-modules/py4j { };
+ 
+-  pyechonest = self.buildPythonPackage rec {
+-    name = "pyechonest-8.0.2";
 -
--  src = fetchFromGitHub {
--    owner = "renpy";
--    repo = "${pname}";
--    rev = "renpy-${version}";
--    sha256 = "10n6janvqh5adn7pcijqwqfh234sybjz788kb8ac6b4l11hy2lx1";
-+  version = "2.1.0";
-+  renpy_version = "6.99.14";
-+  name = "${pname}-${version}-${renpy_version}";
-+
-+  src = fetchurl {
-+    url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
-+    sha256 = "1zsnb2bivbwysgxmfg9iv12arhpf3gqkmqinhciz955hlqv016b9";
-   };
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pyechonest/pyechonest-8.0.2.tar.gz";
+-      sha256 = "496265f4b7d33483ec153b9e1b8333fe959b115f7e781510089c8313b7d86560";
+-    };
+-
+-    meta = {
+-      description = "Tap into The Echo Nest's Musical Brain for the best music search, information, recommendations and remix tools on the web";
+-      homepage = https://github.com/echonest/pyechonest;
+-    };
+-  };
++  pyechonest = callPackage ../development/python-modules/pyechonest { };
  
-+  # force rebuild of headers needed for install
-+  prePatch = ''
-+    rm -rf gen gen3
-+  '';
-+
-+  patches = [
-+    # fix for recent sdl2
-+    (fetchpatch {
-+      url = "https://github.com/apoleon/pygame_sdl2/commit/ced6051f4a4559a725804cc58c079e1efea0a573.patch";
-+      sha256 = "08rqjzvdlmmdf8kyd8ws5lzjy1mrwnds4fdy38inkyw7saydcxyr";
-+    })
-+  ];
-+
-   buildInputs = [
-     SDL2 SDL2_image SDL2_ttf SDL2_mixer
-     cython libjpeg libpng
+   billiard = buildPythonPackage rec {
+     name = "billiard-${version}";
