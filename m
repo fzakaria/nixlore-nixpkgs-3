@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acme.sh: init at 2.7.8
-Date: Thu, 12 Apr 2018 20:17:17 +0000
-Message-ID: <38856.rc181208716@nixpkgs.nixlore.dev>
-In-Reply-To: <38856.rc181205463@nixpkgs.nixlore.dev>
-References: <38856@nixpkgs.nixlore.dev> <38856.rc181205463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pick: 2.0.1 -> 2.0.2
+Date: Thu, 12 Apr 2018 20:19:20 +0000
+Message-ID: <38833.merged.1523564360@nixpkgs.nixlore.dev>
+In-Reply-To: <38833@nixpkgs.nixlore.dev>
+References: <38833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38856#discussion_r181208716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38833
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/acme.sh/default.nix b/pkgs/tools/admin/acme.sh/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  phases = [ "installPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out $out/bin $out/lib
-> +    cp -R $src/* $_
-> +    ln -s $out/lib/acme.sh $out/bin
-
-Only it requires to pull two derivations instead of one, but maybe that's ok.
+Merged into master as 65e6a5081d17b878d530e053e7876c19c8c1a0da.
