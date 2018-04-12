@@ -1,43 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/83] saga: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:55:44 +0000
-Message-ID: <38858.patch.00b81140f717@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/83] comical: pin to wxGTK28
+Date: Thu, 12 Apr 2018 15:55:45 +0000
+Message-ID: <38858.patch.c5561ec03e06@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/00b81140f717a7b0e8424906867d446e1c69c0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/c5561ec03e06d5b4d1739c5b8d30350c5f7ddc2f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/saga/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/comical/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index a0f2e007555e..49bc687b59b9 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -1,15 +1,16 @@
--{ stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma, jasper,
-+{ stdenv, fetchurl, gdal, wxGTK_3, proj, libiodbc, lzma, jasper,
-   libharu, opencv, vigra, postgresql }:
+diff --git a/pkgs/applications/graphics/comical/default.nix b/pkgs/applications/graphics/comical/default.nix
+index 2796a5535a03..c9778b4b5aff 100644
+--- a/pkgs/applications/graphics/comical/default.nix
++++ b/pkgs/applications/graphics/comical/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, wxGTK, utillinux, zlib }:
++{stdenv, fetchurl, wxGTK28, utillinux, zlib }:
  
  stdenv.mkDerivation rec {
--  name = "saga-6.3.0";
-+  name = "saga-${version}";
-+  version = "6.3.0";
- 
--  buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma jasper ];
-+  buildInputs = [ gdal wxGTK_3 proj libharu opencv vigra postgresql libiodbc lzma jasper ];
- 
-   enableParallelBuilding = true;
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%206/SAGA%20-%206.3.0/saga-6.3.0.tar.gz";
-+    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%206/SAGA%20-%20${version}/${name}.tar.gz";
-     sha256 = "0hyjim8fcp3mna1hig22nnn4ki3j6b7096am2amcs99sdr09jjxv";
+   name = "comical-0.8";
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+     url = "mirror://sourceforge/comical/${name}.tar.gz";
+     sha256 = "0b6527cc06b25a937041f1eb248d0fd881cf055362097036b939817f785ab85e";
    };
+-  buildInputs = [ wxGTK utillinux zlib ];
++  buildInputs = [ wxGTK28 utillinux zlib ];
+   preBuild="makeFlags=\"prefix=$out\"";
  
+   patches = [ ./wxgtk-2.8.patch ];
