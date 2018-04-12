@@ -1,27 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acme.sh: init at 2.7.8
-Date: Thu, 12 Apr 2018 20:15:03 +0000
-Message-ID: <38856.rc181208138@nixpkgs.nixlore.dev>
-In-Reply-To: <38856.rc181205463@nixpkgs.nixlore.dev>
-References: <38856@nixpkgs.nixlore.dev> <38856.rc181205463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.35.0 -> 0.36.0
+Date: Thu, 12 Apr 2018 20:15:48 +0000
+Message-ID: <38867.c380930974@nixpkgs.nixlore.dev>
+In-Reply-To: <38867@nixpkgs.nixlore.dev>
+References: <38867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38856#discussion_r181208138
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38867#issuecomment-380930974
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/acme.sh/default.nix b/pkgs/tools/admin/acme.sh/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  phases = [ "installPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out $out/bin $out/lib
-> +    cp -R $src/* $_
-> +    ln -s $out/lib/acme.sh $out/bin
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38867&attempt_id=e41e7d40-ae0f-4f88-bafe-56a732e23de3)
 
-`$src` is just a fixed-output derivation, so it shouldn't be garbage collected if there are references to it. In this case, repo mostly contains documentation and the shell script itself. Is there a problem with this approach?
+Attempted: rust-bindgen
+
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/deps'
+cp: -r not specified; omitting directory 'target/release/native'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0
+shrinking /nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0/bin/.bindgen-wrapped
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0/bin 
+patching script interpreter paths in /nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0
+checking for references to /build in /nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0...
+/nix/store/bbncdjk892pkdz0pwvfrw6h41gwcj1c5-rust-bindgen-0.36.0
+```
