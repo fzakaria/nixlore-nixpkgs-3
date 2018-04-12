@@ -1,30 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
-Date: Thu, 12 Apr 2018 21:23:40 +0000
-Message-ID: <38873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2: 2.4.0 -> 2.5.0
+Date: Thu, 12 Apr 2018 21:23:41 +0000
+Message-ID: <38873.patch.367db080877f@nixpkgs.nixlore.dev>
+In-Reply-To: <38873@nixpkgs.nixlore.dev>
+References: <38873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38873/commits/367db080877fc9982d7b7f1e25c97f255337b809
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes previous -> 2.5.0 update,
-checked `r2 -v`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38873
-base-commit: 905059d869058741b046f63cfbaba75d4e727570
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index d70332749d98..d1bf0af631c6 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -13,14 +13,14 @@ let
+   inherit (stdenv.lib) optional;
+ in
+ stdenv.mkDerivation rec {
+-  version = "2.4.0";
++  version = "2.5.0";
+   name = "radare2-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+     rev = version;
+-    sha256 = "08zvxgsvc6rqpjaapcxz1wm9vzlrbsqgplfkx0lch2s67v6slr7z";
++    sha256 = "07x94chkhpn3wgw4pypn35psxq370j6xwmhf1mh5z27cqkq7c2yd";
+   };
+ 
+   postPatch = let
