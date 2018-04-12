@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avidemux: fix build with glibc 2.27
-Date: Thu, 12 Apr 2018 16:39:54 +0000
-Message-ID: <38815.c380869245@nixpkgs.nixlore.dev>
-In-Reply-To: <38815@nixpkgs.nixlore.dev>
-References: <38815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conan: 1.1.1 -> 1.2.3
+Date: Thu, 12 Apr 2018 16:40:15 +0000
+Message-ID: <38757.c380869363@nixpkgs.nixlore.dev>
+In-Reply-To: <38757@nixpkgs.nixlore.dev>
+References: <38757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815#issuecomment-380869245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38757#issuecomment-380869363
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38815&attempt_id=62706f36-bf75-4a0c-8d44-edcd7da7bde9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38757&attempt_id=2f4e36e0-3f0c-4ebf-9be4-0a28c3b8acb9)
 
-Attempted: avidemux
+Attempted: conan
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64/libADM_coreAudioDevice6.so
-shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_cli-wrapped
-shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_qt5-wrapped
-shrinking /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin/.avidemux3_jobs_qt5-wrapped
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64  /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/bin
-patching script interpreter paths in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0
-checking for references to /tmp/nix-build-avidemux-2.7.0.drv-0 in /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0...
-moving /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib64/* to /nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0/lib
-/nix/store/4b5plhlnijzlmr0yg2imvr90innxwflk-avidemux-2.7.0
+test_invalid_tracer (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
+test_json (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
+test_only_download (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
+test_package_test (conans.test.integration.test_package_config_test.TestPackageConfigTest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 88.261s
+
+OK
+/nix/store/54gpyybavx5qrir1sq4dn0ipkwcmdjsh-conan-1.2.3
 ```
