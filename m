@@ -1,51 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] dtrace: patch impurities
-Date: Thu, 12 Apr 2018 19:14:19 +0000
-Message-ID: <38865.patch.aa21f9c578fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] libsecurity_apple_x509: add more symbols
+Date: Thu, 12 Apr 2018 19:14:20 +0000
+Message-ID: <38865.patch.59bcd129e5a8@nixpkgs.nixlore.dev>
 In-Reply-To: <38865@nixpkgs.nixlore.dev>
 References: <38865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38865/commits/aa21f9c578fa67a91b87dc113bf5892ded34330c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38865/commits/59bcd129e5a89dfcc49703de4499d9d83ed4305b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/dtrace/xcode.nix    | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../apple-source-releases/libsecurity_apple_x509_tp/GNUmakefile  | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-index 3fb31fda166e..dd193f2c07dc 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/dtrace/xcode.nix
-@@ -1,4 +1,4 @@
--{ appleDerivation, xcbuild, CoreSymbolication, xnu, bison, flex, darling }:
-+{ appleDerivation, xcbuild, CoreSymbolication, xnu, bison, flex, darling, stdenv }:
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsecurity_apple_x509_tp/GNUmakefile b/pkgs/os-specific/darwin/apple-source-releases/libsecurity_apple_x509_tp/GNUmakefile
+index 083a8a85d17d..166b4e631c84 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libsecurity_apple_x509_tp/GNUmakefile
++++ b/pkgs/os-specific/darwin/apple-source-releases/libsecurity_apple_x509_tp/GNUmakefile
+@@ -5,6 +5,7 @@ LIBRARY_NAME = security_apple_x509_tp
+ security_apple_x509_tp_HEADER_FILES = $(notdir $(wildcard lib/*.h))
+ security_apple_x509_tp_HEADER_FILES_DIR = lib
  
- appleDerivation {
-   buildInputs = [ xcbuild CoreSymbolication xnu bison flex darling ];
-@@ -6,6 +6,14 @@ appleDerivation {
-   NIX_LDFLAGS = "-L./Products/Release";
-   xcbuildFlags = "-target dtrace";
++security_apple_x509_tp_C_FILES = $(wildcard lib/*.c)
+ security_apple_x509_tp_CC_FILES = $(wildcard lib/*.cpp)
  
-+  patchPhase = ''
-+    substituteInPlace dtrace.xcodeproj/project.pbxproj --replace "/usr/sbin" ""
-+    substituteInPlace libdtrace/dt_open.c \
-+      --replace "/usr/bin/clang" "${stdenv.cc}/bin/cpp" \
-+      --replace "/usr/bin/ld" "${stdenv.cc}/bin/ld" \
-+      --replace "/usr/bin/dtrace" $out/lib/dtrace
-+  '';
-+
-   # hack to handle xcbuild's broken lex handling
-   preBuild = ''
-     cd libdtrace
-@@ -31,5 +39,7 @@ appleDerivation {
- 
-     mkdir $out/bin
-     cp Products/Release/dtrace $out/bin
-+
-+    mkdir -p $out/lib/dtrace
-   '';
- }
+ include $(GNUSTEP_MAKEFILES)/library.make
