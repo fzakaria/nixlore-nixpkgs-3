@@ -1,53 +1,66 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/83] wxsqlite3: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:55:31 +0000
-Message-ID: <38858.patch.30771065eb95@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/83] wxsqliteplus: use wxGTK_3
+Date: Thu, 12 Apr 2018 15:55:32 +0000
+Message-ID: <38858.patch.501fd4d65e32@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/30771065eb95c6a0276a3faa40a072bce94f9599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/501fd4d65e32c81708a1c650be97f9c09cd265f9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/wxsqliteplus/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
-index 49f12842533b..311d5e732dc0 100644
---- a/pkgs/development/libraries/wxsqlite3/default.nix
-+++ b/pkgs/development/libraries/wxsqlite3/default.nix
+diff --git a/pkgs/development/libraries/wxsqliteplus/default.nix b/pkgs/development/libraries/wxsqliteplus/default.nix
+index 998f6a9e5f69..cd37ddadf625 100644
+--- a/pkgs/development/libraries/wxsqliteplus/default.nix
++++ b/pkgs/development/libraries/wxsqliteplus/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, wxGTK, sqlite
-+{ stdenv, fetchFromGitHub, wxGTK_3, sqlite
- , darwin }:
+-{ stdenv, fetchFromGitHub, wxGTK, wxsqlite3, sqlite }:
++{ stdenv, fetchFromGitHub, wxGTK_3, wxsqlite3, sqlite }:
  
  stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     cp build28/Info.plist.in build28/wxmac.icns build/
+   name = "wxsqliteplus-${version}";
+@@ -11,16 +11,19 @@ stdenv.mkDerivation rec {
+     sha1 = "yr9ysviv4hbrxn900z1wz8j32frimvx1";
+   };
+ 
+-  buildInputs = [ wxGTK wxsqlite3 sqlite ];
++  buildInputs = [ wxGTK_3 wxsqlite3 sqlite ];
+ 
+   makeFlags = [
+     "LDFLAGS=-L${wxsqlite3}/lib"
+   ];
+ 
+   preBuild = ''
++    libname="$(basename ${wxsqlite3}/lib/libwxcode_gtk?u_wxsqlite3-*.so)"
++    libname="''${libname#lib}"
++    libname="''${libname%.so}"
+     sed -ie 's|all: $(LIBPREFIX)wxsqlite$(LIBEXT)|all: |g' Makefile
+     sed -ie 's|wxsqliteplus$(EXEEXT): $(WXSQLITEPLUS_OBJECTS) $(LIBPREFIX)wxsqlite$(LIBEXT)|wxsqliteplus$(EXEEXT):  $(WXSQLITEPLUS_OBJECTS) |g' Makefile
+-    sed -ie 's|-lwxsqlite |-lwxcode_gtk2u_wxsqlite3-3.0 |g' Makefile
++    sed -ie "s|-lwxsqlite |-l$libname |g" Makefile
    '';
  
--  buildInputs = [ wxGTK sqlite ]
-+  buildInputs = [ wxGTK_3 sqlite ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa darwin.stubs.setfile darwin.stubs.rez darwin.stubs.derez ];
- 
-   meta = with stdenv.lib; {
+   installPhase = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0394812cff98..4207548f23f9 100644
+index 4207548f23f9..672ff623d8c4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21265,9 +21265,7 @@ with pkgs;
+@@ -21267,9 +21267,7 @@ with pkgs;
  
-   wxmupen64plus = callPackage ../misc/emulators/wxmupen64plus { };
+   wxsqlite3 = callPackage ../development/libraries/wxsqlite3 { };
  
--  wxsqlite3 = callPackage ../development/libraries/wxsqlite3 {
+-  wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
 -    wxGTK = wxGTK30;
 -  };
-+  wxsqlite3 = callPackage ../development/libraries/wxsqlite3 { };
++  wxsqliteplus = callPackage ../development/libraries/wxsqliteplus { };
  
-   wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
-     wxGTK = wxGTK30;
+   x11idle = callPackage ../tools/misc/x11idle {};
+ 
