@@ -1,41 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/83] rigsofrods: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:56:32 +0000
-Message-ID: <38858.patch.f698b298a0db@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/83] scorched3d: pin to wxGTK28
+Date: Thu, 12 Apr 2018 15:56:33 +0000
+Message-ID: <38858.patch.028f38d80792@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/f698b298a0dbbdd94c2c36df0e9ca5d1dfd0c6a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/028f38d807920b7a87e9b3068644dd4f88a53b08
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/rigsofrods/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/games/scorched3d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/rigsofrods/default.nix b/pkgs/games/rigsofrods/default.nix
-index a038957f701e..4d74f528a568 100644
---- a/pkgs/games/rigsofrods/default.nix
-+++ b/pkgs/games/rigsofrods/default.nix
-@@ -1,5 +1,5 @@
--{ fetchurl, fetchFromGitHub, stdenv, wxGTK30, freeimage, cmake, zziplib, libGLU_combined, boost,
--  pkgconfig, libuuid, openal, ogre, ois, curl, gtk2, pixman, mygui, unzip,
-+{ fetchurl, fetchFromGitHub, stdenv, wxGTK_3, freeimage, cmake, zziplib, libGLU_combined, boost,
-+  pkgconfig, libuuid, openal, ogre, ois, curl, pixman, mygui, unzip,
-   angelscript, ogrepaged, mysocketw, libxcb
-   }:
+diff --git a/pkgs/games/scorched3d/default.nix b/pkgs/games/scorched3d/default.nix
+index 430b22c9ba97..88da54a18e71 100644
+--- a/pkgs/games/scorched3d/default.nix
++++ b/pkgs/games/scorched3d/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libGLU_combined, glew, pkgconfig, openalSoft, freealut, wxGTK, libogg
++{ stdenv, fetchurl, libGL, glew, pkgconfig, openalSoft, freealut, wxGTK28, libogg
+ , freetype, libvorbis, fftwSinglePrec, SDL, SDL_net, expat, libjpeg, libpng }:
  
-@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
-   '';
+ stdenv.mkDerivation rec {
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ wxGTK30 freeimage cmake zziplib libGLU_combined boost
--    libuuid openal ogre ois curl gtk2 mygui unzip angelscript
-+  buildInputs = [ wxGTK_3 freeimage cmake zziplib libGLU_combined boost
-+    libuuid openal ogre ois curl mygui unzip angelscript
-     ogrepaged mysocketw libxcb ];
+   buildInputs =
+-    [ libGLU_combined glew openalSoft freealut wxGTK libogg freetype libvorbis
++    [ libGL glew openalSoft freealut wxGTK28 libogg freetype libvorbis
+       SDL SDL_net expat libjpeg libpng fftwSinglePrec
+     ];
  
-   meta = {
