@@ -1,26 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: correct propagation of NIX_BUILD_CORES
-Date: Thu, 12 Apr 2018 21:11:17 +0000
-Message-ID: <38869.rc181223147@nixpkgs.nixlore.dev>
-In-Reply-To: <38869.patch.a2eacaaf3b80@nixpkgs.nixlore.dev>
-References: <38869@nixpkgs.nixlore.dev> <38869.patch.a2eacaaf3b80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtermcontrol: 3.3 -> 3.4
+Date: Thu, 12 Apr 2018 21:12:27 +0000
+Message-ID: <38821.merged.1523567547@nixpkgs.nixlore.dev>
+In-Reply-To: <38821@nixpkgs.nixlore.dev>
+References: <38821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38869#discussion_r181223147
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38821
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -62,6 +63,13 @@ stdenv.mkDerivation {
->                  ++ optional (targets != []) "--target=${target}"
->                  ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
->  
-> +  # The boostrap.py will generated a Makefile that then executes the build.
-> +  # The BOOTSTRAP_ARGS used by this Makefile must include all flags to pass
-> +  # to the bootstrap builder.
-> +  postConfigure = ''
-> +    substituteInPlace Makefile --replace 'BOOTSTRAP_ARGS :=' 'BOOTSTRAP_ARGS := --jobs $(NIX_BUILD_CORES)'
-
-Is this for the llvm build?
+Merged into master as 0806a3cf2fbe29872f9980b8a8abf271e5668d6b.
