@@ -1,31 +1,62 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotop: init at 1.2.9
-Date: Thu, 12 Apr 2018 14:21:54 +0000
-Message-ID: <38849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotop: init at 1.2.9
+Date: Thu, 12 Apr 2018 14:21:55 +0000
+Message-ID: <38849.patch.9ac303c22590@nixpkgs.nixlore.dev>
+In-Reply-To: <38849@nixpkgs.nixlore.dev>
+References: <38849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38849/commits/9ac303c22590798f92e78d33ce58cbc6b7f0bc3f
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/gotop/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/system/gotop/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38849
-base-commit: a7f600b2c26e503efc56bd7fa2a2f0fe13386584
+diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+new file mode 100644
+index 000000000000..2244f5c90d37
+--- /dev/null
++++ b/pkgs/tools/system/gotop/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "gotop-${version}";
++  version = "1.2.9";
++
++  goPackagePath = "github.com/cjbassi/gotop";
++
++  src = fetchFromGitHub {
++    repo = "gotop";
++    owner = "cjbassi";
++    rev = version;
++    sha256 = "07s2f04yhc79vqr1gdh2v974kpn7flp4slnp99mavpa331lv9q8a";
++  };
++
++  meta = with stdenv.lib; {
++    description = "A terminal based graphical activity monitor inspired by gtop and vtop";
++    homepage = https://github.com/cjbassi/gotop;
++    license = licenses.agpl3;
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff147c496a69..2bc3fa35eb3e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13769,6 +13769,8 @@ with pkgs;
+ 
+   gotools = callPackage ../development/tools/gotools { };
+ 
++  gotop = callPackage ../tools/system/gotop { };
++
+   gomodifytags = callPackage ../development/tools/gomodifytags { };
+ 
+   go-langserver = callPackage ../development/tools/go-langserver { };
