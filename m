@@ -1,17 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixtools.modprobe: fix
-Date: Thu, 12 Apr 2018 16:37:01 +0000
-Message-ID: <38860.c380868339@nixpkgs.nixlore.dev>
-In-Reply-To: <38860@nixpkgs.nixlore.dev>
-References: <38860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: fix build with glibc 2.27
+Date: Thu, 12 Apr 2018 16:38:00 +0000
+Message-ID: <38815.c380868632@nixpkgs.nixlore.dev>
+In-Reply-To: <38815@nixpkgs.nixlore.dev>
+References: <38815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38860#issuecomment-380868339
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38815#issuecomment-380868632
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And of course modprobe also has analogs on other platforms.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38815&attempt_id=6f97bcd8-b6b8-4d03-a96c-66beb3a5c4e8)
 
-But what is the point of having `unixtools` at all? I thought the idea was precisely to make the scripts that fail on other `unix` platforms break on `linux` in the same way,
+The following builds were skipped because they don't evaluate on aarch64-linux: avidemux
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
