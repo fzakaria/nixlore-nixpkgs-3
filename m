@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE not showing any window borders in 18.03
-Date: Thu, 12 Apr 2018 20:56:50 +0000
-Message-ID: <38870.c380941908@nixpkgs.nixlore.dev>
-In-Reply-To: <38870@nixpkgs.nixlore.dev>
-References: <38870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: init at 1.2.9
+Date: Thu, 12 Apr 2018 21:00:01 +0000
+Message-ID: <38849.merged.1523566801@nixpkgs.nixlore.dev>
+In-Reply-To: <38849@nixpkgs.nixlore.dev>
+References: <38849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-380941908
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38849
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![img_20180412_225635](https://user-images.githubusercontent.com/628387/38703878-c5a8e5ca-3ea4-11e8-979d-2a1547078060.jpg)
+Merged into master as 606c9fcdf859f5d685999f2fdc2d0a143c473f3a.
