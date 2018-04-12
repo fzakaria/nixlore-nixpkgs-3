@@ -1,45 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/83] xara: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:55:49 +0000
-Message-ID: <38858.patch.eaab8bb5780c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/83] curaLulzbot: use GTK 3.0
+Date: Thu, 12 Apr 2018 15:55:50 +0000
+Message-ID: <38858.patch.1d583a41e18a@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/eaab8bb5780cd7105bed52459ec8c8f80023cd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/1d583a41e18a3d6f192af215c1d30062d67932d2
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/xara/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/cura/lulzbot.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/xara/default.nix b/pkgs/applications/graphics/xara/default.nix
-index 4542de2d42fa..637ac123d47e 100644
---- a/pkgs/applications/graphics/xara/default.nix
-+++ b/pkgs/applications/graphics/xara/default.nix
-@@ -1,8 +1,9 @@
--{stdenv, fetchurl, automake, gettext, freetype, libxml2, pango, pkgconfig
--, wxGTK, gtk2, perl, zip}:
-+{ stdenv, fetchurl, automake, gettext, freetype, libxml2, pango, pkgconfig
-+, wxGTK_3, perl, zip }:
+diff --git a/pkgs/applications/misc/cura/lulzbot.nix b/pkgs/applications/misc/cura/lulzbot.nix
+index 4d13e62bdfec..dc506989ce81 100644
+--- a/pkgs/applications/misc/cura/lulzbot.nix
++++ b/pkgs/applications/misc/cura/lulzbot.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, dpkg, bash, python27Packages }:
++{ stdenv, fetchurl, dpkg, bash, python27Packages, wrapGAppsHook }:
  
--stdenv.mkDerivation {
--  name = "xaralx-0.7r1785";
-+stdenv.mkDerivation rec {
-+  name = "xaralx-${version}";
-+  version = "0.7r1785";
+ let
+   py = python27Packages;
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   python_deps = with py; [ pyopengl pyserial numpy wxPython30 power setuptools ];
+   pythonPath = python_deps;
+   propagatedBuildInputs = python_deps;
+-  buildInputs = [ dpkg bash py.wrapPython ];
++  buildInputs = [ dpkg bash py.wrapPython wrapGAppsHook ];
  
-   src = fetchurl {
-     url = http://downloads2.xara.com/opensource/XaraLX-0.7r1785.tar.bz2;
-@@ -10,7 +11,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ automake pkgconfig gettext perl zip ];
--  buildInputs = [ wxGTK gtk2 libxml2 freetype pango ];
-+  buildInputs = [ wxGTK_3 libxml2 freetype pango ];
- 
-   configureFlags = "--disable-svnversion";
- 
+   phases = [ "unpackPhase" "installPhase" ];
+   unpackPhase = "dpkg-deb -x ${src} ./";
