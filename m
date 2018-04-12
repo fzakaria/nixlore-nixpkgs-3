@@ -1,26 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: correct propagation of NIX_BUILD_CORES
-Date: Thu, 12 Apr 2018 22:56:14 +0000
-Message-ID: <38869.rc181245887@nixpkgs.nixlore.dev>
-In-Reply-To: <38869.rc181223147@nixpkgs.nixlore.dev>
-References: <38869@nixpkgs.nixlore.dev> <38869.rc181223147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamcmd: init at 20180104
+Date: Thu, 12 Apr 2018 22:57:21 +0000
+Message-ID: <38878.c380969213@nixpkgs.nixlore.dev>
+In-Reply-To: <38878@nixpkgs.nixlore.dev>
+References: <38878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38869#discussion_r181245887
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38878#issuecomment-380969213
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -62,6 +63,13 @@ stdenv.mkDerivation {
->                  ++ optional (targets != []) "--target=${target}"
->                  ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
->  
-> +  # The boostrap.py will generated a Makefile that then executes the build.
-> +  # The BOOTSTRAP_ARGS used by this Makefile must include all flags to pass
-> +  # to the bootstrap builder.
-> +  postConfigure = ''
-> +    substituteInPlace Makefile --replace 'BOOTSTRAP_ARGS :=' 'BOOTSTRAP_ARGS := --jobs $(NIX_BUILD_CORES)'
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38878&attempt_id=4dac58ab-0f12-4dee-a19f-ddfc15f174ec)
 
-I was asking about llvm specifically because I noticed that it does indeed use more resources than it's supposed to.
+The following builds were skipped because they don't evaluate on aarch64-linux: steamcmd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
