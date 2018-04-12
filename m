@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brotli: 1.0.3 -> 1.0.4
-Date: Thu, 12 Apr 2018 18:44:28 +0000
-Message-ID: <38861.c380906016@nixpkgs.nixlore.dev>
+Date: Thu, 12 Apr 2018 18:44:41 +0000
+Message-ID: <38861.c380906082@nixpkgs.nixlore.dev>
 In-Reply-To: <38861@nixpkgs.nixlore.dev>
 References: <38861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38861#issuecomment-380906016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38861#issuecomment-380906082
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38861&attempt_id=5386d762-584f-4e27-a7b3-9c1f5357fcb7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38861&attempt_id=f20ff8e3-fec1-4d45-8ddf-f4ffda53cfc7)
 
 Attempted: brotli
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/ciyjvw7nbs3ar24hymzvjwwhmwckhpql-apple-framework-SystemConfiguration.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/j8fxv4wsgmnk78f808hxrqmp9ip0pyjp-apple-framework-CoreGraphics.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/gy2g1wwlp56gl27cli12sfy2smbf7wvh-apple-framework-CoreServices.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/8n5b4g42g2yx4f5zjavplh93dnalfadv-apple-framework-CoreText.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/7kkhngfhcp6b5zlldj0lnnw0wg4wn97a-apple-framework-ImageIO.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/ya2jlnfx133vj5rssq774cvldpzw8gjv-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/yvmah1xzf2szbr9fq8bjvdvgm554n4z2-libuv-1.19.2.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/dlh39wj63qdzapa4nxlwzd57gh3l770l-cmake-3.10.2.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/1npzcyvxf0wp8wx8gf0m7q32jkg9sjdk-brotli-1.0.4.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/1npzcyvxf0wp8wx8gf0m7q32jkg9sjdk-brotli-1.0.4.drv' failed
+patching script interpreter paths in /nix/store/x6vg3gr1z0gpxdw9w9yx315dii55pja0-brotli-1.0.4-dev
+checking for references to /tmp/nix-build-brotli-1.0.4.drv-0 in /nix/store/x6vg3gr1z0gpxdw9w9yx315dii55pja0-brotli-1.0.4-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib
+shrinking /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib/lib/libbrotlidec.so.1.0.4
+shrinking /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib/lib/libbrotlienc.so.1.0.4
+shrinking /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib/lib/libbrotlicommon.so.1.0.4
+strip is /nix/store/p5vqim0g6gk05v9cwgxw6vgl0hc8ldja-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib/lib
+patching script interpreter paths in /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib
+checking for references to /tmp/nix-build-brotli-1.0.4.drv-0 in /nix/store/kfikn97q6ykxwdd3al33yalx08ws6cn2-brotli-1.0.4-lib...
 ```
