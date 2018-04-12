@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acme.sh: init at 2.7.8
-Date: Thu, 12 Apr 2018 20:08:18 +0000
-Message-ID: <38856.rc181206305@nixpkgs.nixlore.dev>
-In-Reply-To: <38856.rc181205463@nixpkgs.nixlore.dev>
-References: <38856@nixpkgs.nixlore.dev> <38856.rc181205463@nixpkgs.nixlore.dev>
+Subject: How to add modules to Nginx?
+Date: Thu, 12 Apr 2018 20:08:35 +0000
+Message-ID: <38868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38856#discussion_r181206305
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38868
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/acme.sh/default.nix b/pkgs/tools/admin/acme.sh/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  phases = [ "installPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out $out/bin $out/lib
-> +    cp -R $src/* $_
-> +    ln -s $out/lib/acme.sh $out/bin
+I can't found any obvious way for do this. :confused: 
+```Nix
+final: previous: {
+        nginxMainline = (previous.nginxMainline.override {
+                #modules = [ "brotli" ]; # doesn't work
+                #modules = [ nginxModules.brotli ]; # doesn't work too
+                #modules = [ modules.brotli ]; # doesn't work too
+                #modules = [ brotli ]; # doesn't work too
+        }).overrideAttrs(oldAttrs: with previous; rec {
+                name = "nginx";
+                version = "1.13.11";
 
-Did you really meant to link from `$src` here?
+                src = fetchurl {
+                        url = "http://nginx.org/download/nginx-${version}.tar.gz";
+                        sha256 = "01bgld6pv9sms9bsmx863yqw2hnivxhn91xs6imqklj48sbrqy9m";
+                };
+        });
+}
+```
+...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38868
