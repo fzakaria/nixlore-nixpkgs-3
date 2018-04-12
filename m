@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cysignals init
-Date: Thu, 12 Apr 2018 11:44:46 +0000
-Message-ID: <38781.rc181051928@nixpkgs.nixlore.dev>
-In-Reply-To: <38781.patch.1ea9ea36846b@nixpkgs.nixlore.dev>
-References: <38781@nixpkgs.nixlore.dev> <38781.patch.1ea9ea36846b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: 0.13.5 -> 0.14.0
+Date: Thu, 12 Apr 2018 11:49:11 +0000
+Message-ID: <38827.r111585846@nixpkgs.nixlore.dev>
+In-Reply-To: <38827@nixpkgs.nixlore.dev>
+References: <38827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38781#discussion_r181051928
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38827#pullrequestreview-111585846
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cysignals/default.nix b/pkgs/development/python-modules/cysignals/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  propagatedBuildInputs = [
-> +    cython
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    sphinx
+Approved.
 
-I don't think the docs are built, so you can just leave this out.
+Reviewed-by: bachp <bachp@users.noreply.github.com>
