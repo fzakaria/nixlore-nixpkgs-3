@@ -1,57 +1,83 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] top: init at 108
-Date: Thu, 12 Apr 2018 23:40:29 +0000
-Message-ID: <38880.patch.5211410e69cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] unix-tools: cleanup things
+Date: Thu, 12 Apr 2018 23:40:30 +0000
+Message-ID: <38880.patch.8287ba10fc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <38880@nixpkgs.nixlore.dev>
 References: <38880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38880/commits/5211410e69ccf686caf0210ef68999aab9aed59e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38880/commits/8287ba10fc7df5ae1cfcdd9057eb5e31f15a0824
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Adds ifconfig to nettools
+- Adds top to procps
+- Adds fsck, fdisk, mount, umount, quota to utillinux
 ---
- .../darwin/apple-source-releases/default.nix          |  2 ++
- .../darwin/apple-source-releases/top/default.nix      | 11 +++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/default.nix
+ pkgs/top-level/unix-tools.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 849c9ef03b82..5d4cd22363d6 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -45,6 +45,7 @@ let
-       shell_cmds    = "187";
-       system_cmds   = "550.6";
-       diskdev_cmds   = "593";
-+      top           = "108";
-     };
-     "osx-10.11.5" = {
-       Libc          = "1082.50.1"; # 10.11.6 still unreleased :/
-@@ -249,6 +250,7 @@ let
-     file_cmds       = applePackage "file_cmds"         "osx-10.11.6"     "1zfxbmasps529pnfdjvc13p7ws2cfx8pidkplypkswyff0nff4wp" {};
-     shell_cmds      = applePackage "shell_cmds"        "osx-10.11.6"     "0084k271v66h4jqp7q7rmjvv7w4mvhx3aq860qs8jbd30canm86n" {};
-     system_cmds     = applePackage "system_cmds"       "osx-10.11.6"     "1h46j2c5v02pkv5d9fyv6cpgyg0lczvwicrx6r9s210cl03l77jl" {};
-+    top             = applePackage "top"               "osx-10.11.6"     "0i9120rfwapgwdvjbfg0ya143i29s1m8zbddsxh39pdc59xnsg5l" {};
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index 3041ef4f16bc..5bf9278ea426 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -48,6 +48,14 @@ in rec {
+     linux = pkgs.utillinux;
+     darwin = pkgs.getopt;
+   };
++  fdisk = singleBinary "fdisk" {
++    linux = pkgs.utillinux;
++    darwin = pkgs.darwin.diskdev_cmds;
++  };
++  fsck = singleBinary "fsck" {
++    linux = pkgs.utillinux;
++    darwin = pkgs.darwin.diskdev_cmds;
++  };
+   hexdump = singleBinary "hexdump" {
+     linux = pkgs.utillinux;
+     darwin = pkgs.darwin.shell_cmds;
+@@ -83,6 +91,10 @@ in rec {
+     linux = pkgs.procps;
+     darwin = pkgs.darwin.ps;
+   };
++  quota = singleBinary "quota" {
++    linux = pkgs.utillinux;
++    darwin = pkgs.darwin.diskdev_cmds;
++  };
+   route = singleBinary "route" {
+     linux = pkgs.nettools;
+     darwin = pkgs.darwin.network_cmds;
+@@ -95,6 +107,10 @@ in rec {
+     linux = pkgs.procps;
+     darwin = pkgs.darwin.system_cmds;
+   };
++  top = singleBinary "top" {
++    linux = pkgs.procps;
++    darwin = pkgs.darwin.top;
++  };
+   umount = singleBinary "umount" {
+     linux = pkgs.utillinux;
+     darwin = pkgs.darwin.diskdev_cmds;
+@@ -116,16 +132,17 @@ in rec {
  
-     security_systemkeychain = applePackage "security_systemkeychain" "osx-10.10.5" "0xviskdgxsail15npi0billyiysvljlmg38mmhnr7qi4ymnnjr90" {};
+   procps = buildEnv {
+     name = "procps-compat";
+-    paths = [ sysctl ps ];
++    paths = [ ps sysctl top ];
+   };
  
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
-new file mode 100644
-index 000000000000..f262d0c74732
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
-@@ -0,0 +1,11 @@
-+{xcbuild, appleDerivation, apple_sdk, ncurses, libutil-new}:
-+
-+appleDerivation {
-+  buildInputs = [ xcbuild apple_sdk.frameworks.IOKit ncurses libutil-new ];
-+  NIX_LDFLAGS = "-lutil";
-+  installPhase = ''
-+    install -D Products/Release/libtop.a $out/lib/libtop.a
-+    install -D Products/Release/libtop.h $out/include/libtop.h
-+    install -D Products/Release/top $out/bin/top
-+  '';
-+}
+   utillinux = buildEnv {
+     name = "utillinux-compat";
+-    paths = [ getopt hexdump script whereis write ];
++    paths = [ fsck fdisk getopt hexdump mount
++              quota script umount whereis write ];
+   };
+ 
+   nettools = buildEnv {
+     name = "nettools-compat";
+-    paths = [ arp hostname netstat route ];
++    paths = [ arp hostname ifconfig netstat route ];
+   };
+ }
