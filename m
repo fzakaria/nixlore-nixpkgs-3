@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashing: init at 2018-02-15
-Date: Thu, 12 Apr 2018 08:36:57 +0000
-Message-ID: <38813.c380723905@nixpkgs.nixlore.dev>
-In-Reply-To: <38813@nixpkgs.nixlore.dev>
-References: <38813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpy2: unbreak build
+Date: Thu, 12 Apr 2018 08:44:00 +0000
+Message-ID: <38814.rc181006274@nixpkgs.nixlore.dev>
+In-Reply-To: <38814.rc180926052@nixpkgs.nixlore.dev>
+References: <38814@nixpkgs.nixlore.dev> <38814.rc180926052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#issuecomment-380723905
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38814#discussion_r181006274
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record: Now I need to package `rsdocs-dashing` (a Rust tool) and then parsing rust documentations into dash docsets is possible with nixpkgs-installable tools :smile:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12491,25 +12490,39 @@ in {
+>    rpmfluff = callPackage ../development/python-modules/rpmfluff {};
+>  
+>    rpy2 = buildPythonPackage rec {
+
+Sure. Whats the policy about that anyways?
