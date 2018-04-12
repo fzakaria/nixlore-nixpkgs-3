@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtermcontrol: 3.3 -> 3.4
-Date: Thu, 12 Apr 2018 05:21:55 +0000
-Message-ID: <38821.c380681661@nixpkgs.nixlore.dev>
-In-Reply-To: <38821@nixpkgs.nixlore.dev>
-References: <38821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Introducing NetBSD userland
+Date: Thu, 12 Apr 2018 05:35:14 +0000
+Message-ID: <38822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38821#issuecomment-380681661
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38821&attempt_id=162235d3-1150-41bc-a603-b0e044f9919d)
+This adds some NetBSD userland into Nixpkgs. The main goal is to create some tools that will make adding more of NetBSD easier. The NetBSD tree is pulled from CVS directly and only needed paths are downloaded. FreeBSD and OpenBSD can use similar approaches.
 
-Attempted: xtermcontrol
+This replaces the "musl-*" stuff that was really just hacked up versions of NetBSD sources. Hoping it doesn't break anything. It finally gave me an excuse to add my NetBSD work though.
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/xtermcontrol-3.4'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4
-shrinking /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4/bin/xtermcontrol
-gzipping man pages under /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4/bin
-patching script interpreter paths in /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4
-checking for references to /build in /nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4...
-/nix/store/z2ghy90cwl9wvl3vbrwimb4a52kx7rmj-xtermcontrol-3.4
-```
+/cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38822
+base-commit: 78d9bffc0a69fcf7acf40674211b395908aa39db
