@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xtermcontrol: 3.3 -> 3.4
-Date: Thu, 12 Apr 2018 05:07:46 +0000
-Message-ID: <38821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xtermcontrol: 3.3 -> 3.4
+Date: Thu, 12 Apr 2018 05:07:47 +0000
+Message-ID: <38821.patch.3b2d888d63d2@nixpkgs.nixlore.dev>
+In-Reply-To: <38821@nixpkgs.nixlore.dev>
+References: <38821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38821/commits/3b2d888d63d293fd2bc128631bf990107b2139e8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,26 @@ These checks were done:
 - ran ‘/nix/store/2wr7vzki1v1d9za89c4hgsgbbn9j2gzr-xtermcontrol-3.4/bin/xtermcontrol --help’ got 0 exit code
 - found 3.4 with grep in /nix/store/2wr7vzki1v1d9za89c4hgsgbbn9j2gzr-xtermcontrol-3.4
 - directory tree listing: https://gist.github.com/d2f87e2d47bdfed0a5727db4c27c83b0
-
-
-
-cc @derchrisuk for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38821
-base-commit: 2a6448202650988d0b7336d147826391bd10f7a9
+ pkgs/applications/misc/xtermcontrol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xtermcontrol/default.nix b/pkgs/applications/misc/xtermcontrol/default.nix
+index eae5240129a5..ae31ebd1ca7e 100644
+--- a/pkgs/applications/misc/xtermcontrol/default.nix
++++ b/pkgs/applications/misc/xtermcontrol/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.3";
++  version = "3.4";
+   name = "xtermcontrol-${version}";
+ 
+   src = fetchurl {
+     url = "http://thrysoee.dk/xtermcontrol/xtermcontrol-${version}.tar.gz";
+-    sha256 = "1v2c1cnx43apmspga7icssh5ndbhzy5h82y6vm8fda40flq9mxj5";
++    sha256 = "1g81v9gfn08gjn1269j0qx12x36s9j6x39gl91ycay391flgzr5l";
+   };
+ 
+   meta = {
