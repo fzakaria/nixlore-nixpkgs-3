@@ -1,27 +1,39 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acme.sh: init at 2.7.8
-Date: Thu, 12 Apr 2018 20:24:38 +0000
-Message-ID: <38856.rc181210779@nixpkgs.nixlore.dev>
-In-Reply-To: <38856.rc181205463@nixpkgs.nixlore.dev>
-References: <38856@nixpkgs.nixlore.dev> <38856.rc181205463@nixpkgs.nixlore.dev>
+Subject: Re: How to add modules to Nginx?
+Date: Thu, 12 Apr 2018 20:32:22 +0000
+Message-ID: <38868.c380935413@nixpkgs.nixlore.dev>
+In-Reply-To: <38868@nixpkgs.nixlore.dev>
+References: <38868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38856#discussion_r181210779
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38868#issuecomment-380935413
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/acme.sh/default.nix b/pkgs/tools/admin/acme.sh/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  phases = [ "installPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out $out/bin $out/lib
-> +    cp -R $src/* $_
-> +    ln -s $out/lib/acme.sh $out/bin
+@tilpner and how can i add this into overlays?
+```Nix
+{ pkgs, ... }:
 
-There is also `libexec` that is not linked by default which also seems appropriate.
+final: previous: {
+        nginxMainline = (previous.nginxMainline.override {
+                withMail = true;
+                modules = [ pkgs.nginxModules.brotli ];
+        }).overrideAttrs(oldAttrs: with previous; rec {
+                name = "nginx";
+                version = "1.13.11";
+
+                src = fetchurl {
+                        url = "http://nginx.org/download/nginx-${version}.tar.gz";
+                        sha256 = "01bgld6pv9sms9bsmx863yqw2hnivxhn91xs6imqklj48sbrqy9m";
+                };
+        });
+}
+```
+It doesn't work...
+```
+error: infinite recursion encountered, at undefined position
+(use '--show-trace' to show detailed location information)
+building Nix...
+```
