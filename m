@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pick: 2.0.1 -> 2.0.2
-Date: Thu, 12 Apr 2018 09:33:58 +0000
-Message-ID: <38833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pick: 2.0.1 -> 2.0.2
+Date: Thu, 12 Apr 2018 09:33:59 +0000
+Message-ID: <38833.patch.ab96418801c6@nixpkgs.nixlore.dev>
+In-Reply-To: <38833@nixpkgs.nixlore.dev>
+References: <38833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38833/commits/ab96418801c67e08442560834359909695502e08
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/mr0512zhzbbarb99l6v31pgsw1f8k859-pick-2.0.2/bin/pick -v’ and found version 2.0.2
 - found 2.0.2 with grep in /nix/store/mr0512zhzbbarb99l6v31pgsw1f8k859-pick-2.0.2
 - directory tree listing: https://gist.github.com/797cf336b38181f76cab1e08936713b1
-
-
-
-cc @womfoo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38833
-base-commit: a9bc7b7c7350af40e47735cf8e4c4030514c2880
+ pkgs/tools/misc/pick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pick/default.nix b/pkgs/tools/misc/pick/default.nix
+index 0afd28b3c91b..45b0da6f8db0 100644
+--- a/pkgs/tools/misc/pick/default.nix
++++ b/pkgs/tools/misc/pick/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pick-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "calleerlandsson";
+     repo = "pick";
+     rev = "v${version}";
+-    sha256 = "0ypawbzpw188rxgv8x044iib3a517j5grgqnxy035ax5zzjavsrr";
++    sha256 = "0wm3220gqrwldiq0rjdraq5mw3i7d58zwzls8234sx9maf59h0k0";
+   };
+ 
+   buildInputs = [ ncurses ];
