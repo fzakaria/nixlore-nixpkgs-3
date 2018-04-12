@@ -1,53 +1,55 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/83] wxmaxima: use wxGTK_3
-Date: Thu, 12 Apr 2018 15:56:16 +0000
-Message-ID: <38858.patch.f23487752356@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/83] boinc: pin to wxGTK28
+Date: Thu, 12 Apr 2018 15:56:17 +0000
+Message-ID: <38858.patch.6f46f6f86230@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/f234877523562c4fb3d781fdbc4558c964d7fba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/6f46f6f86230cbab0f9f34fb38328d9b5e9f3cf8
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                     | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/misc/boinc/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index 67cdaa4055ac..3dcc23effec2 100644
---- a/pkgs/applications/science/math/wxmaxima/default.nix
-+++ b/pkgs/applications/science/math/wxmaxima/default.nix
+diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+index a1b8769617c9..29d82525469a 100644
+--- a/pkgs/applications/science/misc/boinc/default.nix
++++ b/pkgs/applications/science/misc/boinc/default.nix
 @@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub
- , wrapGAppsHook, cmake, gettext
--, maxima, wxGTK, gnome3 }:
-+, maxima, wxGTK_3, gnome3 }:
+ { fetchFromGitHub, stdenv, autoconf, automake, pkgconfig, m4, curl,
+-libGLU_combined, libXmu, libXi, freeglut, libjpeg, libtool, wxGTK, xcbutil,
+-sqlite, gtk2, patchelf, libXScrnSaver, libnotify, libX11, libxcb }:
++libGLU_combined, libXmu, libXi, freeglut, libjpeg, libtool, wxGTK28, xcbutil,
++sqlite, patchelf, libXScrnSaver, libnotify, libX11, libxcb }:
  
- stdenv.mkDerivation rec {
-   name = "wxmaxima-${version}";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0s7bdykc77slqix28cyaa6x8wvxrn8461mkdgxflvi2apwsl56aa";
-   };
+ let
+   majorVersion = "7.8";
+@@ -22,11 +22,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ libtool automake autoconf m4 pkgconfig ];
  
--  buildInputs = [ wxGTK maxima gnome3.defaultIconTheme ];
-+  buildInputs = [ wxGTK_3 maxima gnome3.defaultIconTheme ];
+   buildInputs = [
+-    curl libGLU_combined libXmu libXi freeglut libjpeg wxGTK sqlite gtk2 libXScrnSaver
+-    libnotify patchelf libX11 libxcb xcbutil
++    curl libGLU_combined libXmu libXi freeglut libjpeg wxGTK28 sqlite libXScrnSaver
++    libnotify patchelf libX11 libxcb xcbutil wxGTK28.gtk
+   ];
  
-   nativeBuildInputs = [ wrapGAppsHook cmake gettext ];
+-  NIX_LDFLAGS = "-lX11";
++  NIX_LDFLAGS = [ "-lX11" ];
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eededadba035..6fa466d6d0bb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20390,7 +20390,7 @@ with pkgs;
-     inherit (linuxPackages) nvidia_x11;
-   };
+   preConfigure = ''
+     ./_autosetup
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
  
--  wxmaxima = callPackage ../applications/science/math/wxmaxima { wxGTK = wxGTK30; };
-+  wxmaxima = callPackage ../applications/science/math/wxmaxima { };
+   enableParallelBuilding = true;
  
-   pari = callPackage ../applications/science/math/pari { tex = texlive.combined.scheme-basic; };
-   gp2c = callPackage ../applications/science/math/pari/gp2c.nix { };
+-  configureFlags = "--disable-server";
++  configureFlags = [ "--disable-server" ];
+ 
+   meta = {
+     description = "Free software for distributed and grid computing";
