@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eq10q: fix build with glibc 2.27
-Date: Thu, 12 Apr 2018 15:47:08 +0000
-Message-ID: <38855.c380852398@nixpkgs.nixlore.dev>
-In-Reply-To: <38855@nixpkgs.nixlore.dev>
-References: <38855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oauth2_proxy: 20160120 -> 20180325
+Date: Thu, 12 Apr 2018 15:49:26 +0000
+Message-ID: <38857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38855#issuecomment-380852398
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38857
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38855&attempt_id=8c65b36c-dd07-4702-8cdc-f90d142b156e)
+###### Motivation for this change
 
-Attempted: eq10q
+###### Things done
 
-Partial log (click to expand)
-```
-[ 41%] Built target bassupwin
-[ 43%] Linking CXX static library ../../../bin/libmidsidewin.a
-[ 43%] Built target midsidewin
-[ 44%] Linking CXX static library ../../../bin/libdynamicwin.a
-[ 44%] Built target dynamicwin
-[ 45%] Linking CXX static library ../../../bin/libeqwin.a
-[ 45%] Built target eqwin
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/asgnvs5i6f4zs88qdbqclg6fy2fdn47p-eq10q-2.2.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/asgnvs5i6f4zs88qdbqclg6fy2fdn47p-eq10q-2.2.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38857
+base-commit: 1398cb76a8c32afbc9ecfeb4da743f8bfde5b509
