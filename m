@@ -1,19 +1,17 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 2.4.0 -> 2.5.0
-Date: Thu, 12 Apr 2018 23:05:54 +0000
-Message-ID: <38873.c380970784@nixpkgs.nixlore.dev>
-In-Reply-To: <38873@nixpkgs.nixlore.dev>
-References: <38873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2-cutter: 1.1 -> 1.3
+Date: Thu, 12 Apr 2018 23:07:16 +0000
+Message-ID: <38877.c380971031@nixpkgs.nixlore.dev>
+In-Reply-To: <38877@nixpkgs.nixlore.dev>
+References: <38877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38873#issuecomment-380970784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38877#issuecomment-380971031
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that's what was going on with the previous update? Hmm.
+Bah, seems something is going on re:capstone --sorry if I bungled that.  See: https://github.com/NixOS/nixpkgs/pull/38873#issuecomment-380958508
 
-Strange to see this since we .. fetch capstone by git rev?? o_O
-
-Thanks for pointing this out!
+Can you take a look? I'm okay just bumping to new capstone sha256 although an explanation would be nice but not required... :)
