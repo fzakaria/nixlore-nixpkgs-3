@@ -1,51 +1,45 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/83] seg3d: use wxGTK_2
-Date: Thu, 12 Apr 2018 15:55:48 +0000
-Message-ID: <38858.patch.c40d788a1e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/83] xara: use wxGTK_3
+Date: Thu, 12 Apr 2018 15:55:49 +0000
+Message-ID: <38858.patch.eaab8bb5780c@nixpkgs.nixlore.dev>
 In-Reply-To: <38858@nixpkgs.nixlore.dev>
 References: <38858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/c40d788a1e85149e5692d9af071b79182f95d5dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858/commits/eaab8bb5780cd7105bed52459ec8c8f80023cd6a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/seg3d/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/xara/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/seg3d/default.nix b/pkgs/applications/graphics/seg3d/default.nix
-index 80987a8c7411..a5cf0e8b6943 100644
---- a/pkgs/applications/graphics/seg3d/default.nix
-+++ b/pkgs/applications/graphics/seg3d/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, cmake, wxGTK, itk, libGLU_combined, libXft, libXext, libXi, zlib, libXmu,
-+{ fetchurl, stdenv, cmake, wxGTK_2, itk, libGLU_combined, libXft, libXext, libXi, zlib, libXmu,
- libuuid }:
+diff --git a/pkgs/applications/graphics/xara/default.nix b/pkgs/applications/graphics/xara/default.nix
+index 4542de2d42fa..637ac123d47e 100644
+--- a/pkgs/applications/graphics/xara/default.nix
++++ b/pkgs/applications/graphics/xara/default.nix
+@@ -1,8 +1,9 @@
+-{stdenv, fetchurl, automake, gettext, freetype, libxml2, pango, pkgconfig
+-, wxGTK, gtk2, perl, zip}:
++{ stdenv, fetchurl, automake, gettext, freetype, libxml2, pango, pkgconfig
++, wxGTK_3, perl, zip }:
  
- assert (stdenv ? glibc);
-@@ -47,7 +47,7 @@ stdenv.mkDerivation {
-     exit 1
-   '';
+-stdenv.mkDerivation {
+-  name = "xaralx-0.7r1785";
++stdenv.mkDerivation rec {
++  name = "xaralx-${version}";
++  version = "0.7r1785";
  
--  buildInputs = [ cmake wxGTK itk libGLU_combined libXft libXext libXi zlib libXmu libuuid ];
-+  buildInputs = [ cmake wxGTK_2 itk libGLU_combined libXft libXext libXi zlib libXmu libuuid ];
- 
-   meta = {
-     broken = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b62c50157ca8..8b3d83a40aae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17780,7 +17780,7 @@ with pkgs;
+   src = fetchurl {
+     url = http://downloads2.xara.com/opensource/XaraLX-0.7r1785.tar.bz2;
+@@ -10,7 +11,7 @@ stdenv.mkDerivation {
    };
  
-   seg3d = callPackage ../applications/graphics/seg3d {
--    wxGTK = wxGTK28.override { unicode = false; };
-+    wxGTK_2 = wxGTK28.override { unicode = false; };
-   };
+   nativeBuildInputs = [ automake pkgconfig gettext perl zip ];
+-  buildInputs = [ wxGTK gtk2 libxml2 freetype pango ];
++  buildInputs = [ wxGTK_3 libxml2 freetype pango ];
  
-   sent = callPackage ../applications/misc/sent { };
+   configureFlags = "--disable-svnversion";
+ 
