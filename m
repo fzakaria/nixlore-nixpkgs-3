@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipfs: 0.4.13 -> 0.4.14
-Date: Fri, 13 Apr 2018 04:33:50 +0000
-Message-ID: <38828.c381020309@nixpkgs.nixlore.dev>
+Date: Fri, 13 Apr 2018 04:37:17 +0000
+Message-ID: <38828.c381020887@nixpkgs.nixlore.dev>
 In-Reply-To: <38828@nixpkgs.nixlore.dev>
 References: <38828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38828#issuecomment-381020309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38828#issuecomment-381020887
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38828&attempt_id=63c2632c-5e9c-4c4b-8c33-3dad7188f35f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38828&attempt_id=4da959f1-8450-466f-b20b-4b3c986f4b2e)
 
 Attempted: ipfs
 
 Partial log (click to expand)
 ```
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/ipns-republish: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/check_go_version: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/test-go-fmt: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/check_gx_program: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/graphmd: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/bin/circle.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/plugin/plugins/gen_main.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/plugin/loader/preload.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/plql8gf8x04bk62431vh0wzn125rf395-ipfs-0.4.14...
-/nix/store/gmh7f5xnsjsmi4n12zz08gpn564wblc9-ipfs-0.4.14-bin
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0300-docker-image.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0301-docker-migrate.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0400-api-security.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0410-api-add.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0500-issues-and-regressions-offline.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0600-issues-and-regressions-online.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness/x0601-pin-fail-test.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14/share/go/src/github.com/ipfs/go-ipfs/test/sharness_test_coverage_helper.sh: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/yfj5y2939qvjdwzzg3jhjqraafxhplvx-ipfs-0.4.14...
+/nix/store/naa63n56n76831y9sdrd6z9g2wnqns09-ipfs-0.4.14-bin
 ```
