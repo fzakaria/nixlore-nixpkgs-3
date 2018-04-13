@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
-Date: Fri, 13 Apr 2018 08:48:35 +0000
-Message-ID: <38653.rc181323300@nixpkgs.nixlore.dev>
-In-Reply-To: <38653.rc180158135@nixpkgs.nixlore.dev>
-References: <38653@nixpkgs.nixlore.dev> <38653.rc180158135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
+Date: Fri, 13 Apr 2018 08:48:59 +0000
+Message-ID: <38837.c381069188@nixpkgs.nixlore.dev>
+In-Reply-To: <38837@nixpkgs.nixlore.dev>
+References: <38837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r181323300
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837#issuecomment-381069188
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/warrant/default.nix b/pkgs/development/python-modules/warrant/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "capless";
-> +    repo   = "warrant";
-> +    rev    = "ff2e4793d8479e770f2461ef7cbc0c15ee784395";
-> +    sha256 = "0gw3crg64p1zx3k5js0wh0x5bldgs7viy4g8hld9xbka8q0374hi";
-> +  };
-> +
-> +  propagatedBuildInputs = [ boto3 envs python-jose-cryptodome requests ];
+With the latest patch I'm checking that there is more than one item in $layerClosure. There is always one item which is the layer definition. More if there is some `/nix/store` paths to be added.
 
-@peterhoeg Did you try applying that patch?
+`nix/store` path is added to `$layerFiles` so that the code checks later that `nix/store` is not already present in a parent layer.
