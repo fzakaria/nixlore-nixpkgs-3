@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planarity: init at 3.0.0.5
-Date: Fri, 13 Apr 2018 09:58:55 +0000
-Message-ID: <38800.rc181341383@nixpkgs.nixlore.dev>
-In-Reply-To: <38800.patch.d2d7f6e3ae8d@nixpkgs.nixlore.dev>
-References: <38800@nixpkgs.nixlore.dev> <38800.patch.d2d7f6e3ae8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rankwidth: init at 0.7
+Date: Fri, 13 Apr 2018 10:03:17 +0000
+Message-ID: <38802.rc181342462@nixpkgs.nixlore.dev>
+In-Reply-To: <38802.patch.0c9aaf0814a0@nixpkgs.nixlore.dev>
+References: <38802@nixpkgs.nixlore.dev> <38802.patch.0c9aaf0814a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38800#discussion_r181341383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38802#discussion_r181342462
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/planarity/default.nix b/pkgs/development/libraries/science/math/planarity/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/libraries/science/math/rankwidth/default.nix b/pkgs/development/libraries/science/math/rankwidth/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
+> +  };
+> +
+> +  configureFlags = [
+> +    "--enable-executable=no" # no igraph dependency
 > +  ];
 > +
 > +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/graph-algorithms/edge-addition-planarity-suite;
-> +    description = "A library for implementing graph algorithms";
-> +    license = with licenses; [ gpl2 ];
-> +    maintainers = with maintainers; [ timokau ];
-> +    platforms = platforms.all;
+> +    homepage = http://pholia.tdi.informatik.uni-frankfurt.de/~philipp/software/rw.shtml;
 
-`platforms.unix`
+down
