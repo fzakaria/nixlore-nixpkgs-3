@@ -1,15 +1,15 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncserver compilation failed
-Date: Fri, 13 Apr 2018 09:21:22 +0000
-Message-ID: <38830.c381077765@nixpkgs.nixlore.dev>
-In-Reply-To: <38830@nixpkgs.nixlore.dev>
-References: <38830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2-cutter: 1.1 -> 1.3
+Date: Fri, 13 Apr 2018 09:22:45 +0000
+Message-ID: <38877.c381078148@nixpkgs.nixlore.dev>
+In-Reply-To: <38877@nixpkgs.nixlore.dev>
+References: <38877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38830#issuecomment-381077765
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38877#issuecomment-381078148
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I was wrong. I will modified the use of WSGIProxy in mozservices so it will the mozsvc version that should be change.
+Now radare2 no longer tries to update git.
