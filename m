@@ -1,15 +1,15 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE not showing any window borders in 18.03
-Date: Fri, 13 Apr 2018 04:04:03 +0000
-Message-ID: <38870.c381015554@nixpkgs.nixlore.dev>
-In-Reply-To: <38870@nixpkgs.nixlore.dev>
-References: <38870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: More intelligent sierra hack
+Date: Fri, 13 Apr 2018 04:19:10 +0000
+Message-ID: <38881.c381018076@nixpkgs.nixlore.dev>
+In-Reply-To: <38881@nixpkgs.nixlore.dev>
+References: <38881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-381015554
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881#issuecomment-381018076
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce. It may be due to the configuration in your home directory. If you move that out (~/.kde, and a number of files in ~/.config), does the issue persist? Are there any other details about your computer?
+@GrahamcOfBorg build
