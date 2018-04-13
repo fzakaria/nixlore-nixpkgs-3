@@ -1,33 +1,34 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] QGIS and GRASS fixes
-Date: Fri, 13 Apr 2018 20:04:37 +0000
-Message-ID: <38916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] grass: Fix Can't load GDAL library errors on darwin
+Date: Fri, 13 Apr 2018 20:04:38 +0000
+Message-ID: <38916.patch.b65181d78b61@nixpkgs.nixlore.dev>
+In-Reply-To: <38916@nixpkgs.nixlore.dev>
+References: <38916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38916/commits/b65181d78b61464966da493a635004fbc3161a70
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Plugins and in particular the GRASS plugin were broken on darwin. These subtle changes fix most of the issues.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It is required to pass this extra flag to the build to avoid trying to
+dynamically load the library.
 ---
+ pkgs/applications/gis/grass/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38916
-base-commit: a415a95e7c520b1f0f86c9729a54f5c8e7bd416c
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 8353bce1b847..3e0089efa6d0 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -35,6 +35,9 @@ stdenv.mkDerivation {
+     "--with-blas"
+   ];
+ 
++  # Otherwise a very confusing "Can't load GDAL library" error
++  makeFlags = stdenv.lib.optional stdenv.isDarwin "GDAL_DYNAMIC=";
++
+   /* Ensures that the python script run at build time are actually executable;
+    * otherwise, patchShebangs ignores them.  */
+   postConfigure = ''
