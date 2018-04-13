@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgtpuzzles: 20171029.69773d8 -> 20180409.d95f476
-Date: Fri, 13 Apr 2018 21:25:27 +0000
-Message-ID: <38914.c381264478@nixpkgs.nixlore.dev>
-In-Reply-To: <38914@nixpkgs.nixlore.dev>
-References: <38914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosage: Fix tests
+Date: Fri, 13 Apr 2018 21:28:07 +0000
+Message-ID: <38921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38914#issuecomment-381264478
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38921
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38914&attempt_id=03929afd-c3e5-4207-b857-542f9472feb4)
+###### Motivation for this change
 
-Attempted: sgtpuzzles
+Tests weren't working.
 
-Partial log (click to expand)
-```
-   Compiling backtrace v0.3.5
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.25.0-src/src/libproc_macro)
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
-building of '/nix/store/2cckfzwyxm9jfkx2an9xyx7f790kmvy7-rustc-1.25.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/fikg89s4phgsdy6n3rj5fbkgbfyry5nm-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/sz7cph7sv8iv7kmyb5036imnkk8qlmmv-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/xc3dpfdn2dzdpkjwjdj7l2r6lx00mc8n-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wqdwbw888cnxz8j6x16vmm9jgnndamqy-sgt-puzzles-r20180409.d95f476.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/wqdwbw888cnxz8j6x16vmm9jgnndamqy-sgt-puzzles-r20180409.d95f476.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38921
+base-commit: 35b07390d78218d58d4068b1c2550091627265e0
