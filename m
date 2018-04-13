@@ -1,29 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliquer: init at 1.21
-Date: Fri, 13 Apr 2018 20:49:01 +0000
-Message-ID: <38795.rc181506583@nixpkgs.nixlore.dev>
-In-Reply-To: <38795.rc181151221@nixpkgs.nixlore.dev>
-References: <38795@nixpkgs.nixlore.dev> <38795.rc181151221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosage: 2016.03.17 -> 2018.04.08
+Date: Fri, 13 Apr 2018 20:52:03 +0000
+Message-ID: <38920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38795#discussion_r181506583
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38920
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cliquer/default.nix b/pkgs/development/libraries/science/math/cliquer/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, autoreconfHook
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.21";
-> +  name = "cliquer-${version}";
-> +
-> +  # autotoolized version of the original cliquer
+###### Motivation for this change
 
-Its still the same package with the same functionality, just an improved / updated build. I think thats an implementation detail that would only confuse users that want to install cliquer.
+Package was marked broken. I updated it and moved it to its own file
 
-However if you prefer a name change and have a different name in mind, I'm not strongly opposed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38920
+base-commit: 8cbd2fa9e019f235bb7f217b3e7edcc07dc9b968
