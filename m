@@ -1,17 +1,46 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: More intelligent sierra hack
-Date: Fri, 13 Apr 2018 16:49:35 +0000
-Message-ID: <38881.c381195363@nixpkgs.nixlore.dev>
-In-Reply-To: <38881@nixpkgs.nixlore.dev>
-References: <38881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] masterpdfeditor: 4.3.82 -> 4.3.89
+Date: Fri, 13 Apr 2018 16:53:37 +0000
+Message-ID: <38910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881#issuecomment-381195363
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38910
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a wild suggestion, but Bash gets pretty unwieldy for nontrivial logic like this. We can't really write it in a nicer scripting language because it's part of the bootstrap, but would writing it in C be awful? I'm just thinking of all the awkward substitution and stringly typed crap that Bash carries with it, and writing this amount of cleverness in a horribly error-prone language (not that C isn't, but the errors are a little different and at least we ostensibly have some really basic type safety with it). Or even modern C++, which is generally somewhat memory safe and isn't always awful to write...
+Changelog:
+```
+Version 4.3.89
+March, 21h, 2018
 
-Anyway just an idea 😄
+Fixed issue with application’s settings reset.
+
+Version 4.3.88
+March, 20h, 2018
+
+Improved printing system and fixed some related errors.
+Fixed several crash-related bugs.
+Linux version is optimized for later distros.
+Extended application localization. Added Finnish language.
+```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38910
+base-commit: 80b6513fbf5789ff0208c19a89bae49df2b503ad
