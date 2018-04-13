@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: fix AppArmor profile to include libkrb5
-Date: Fri, 13 Apr 2018 21:20:23 +0000
-Message-ID: <38913.merged.1523654423@nixpkgs.nixlore.dev>
-In-Reply-To: <38913@nixpkgs.nixlore.dev>
-References: <38913@nixpkgs.nixlore.dev>
+Subject: Re: KDE not showing any window borders in 18.03
+Date: Fri, 13 Apr 2018 21:20:56 +0000
+Message-ID: <38870.c381263554@nixpkgs.nixlore.dev>
+In-Reply-To: <38870@nixpkgs.nixlore.dev>
+References: <38870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38913
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-381263554
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35b07390d78218d58d4068b1c2550091627265e0.
+Try to execute `kwin_x11 --replace` and see if that crashes.
