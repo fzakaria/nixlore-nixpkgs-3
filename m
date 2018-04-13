@@ -1,32 +1,38 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180401
-Date: Fri, 13 Apr 2018 01:48:56 +0000
-Message-ID: <38884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papirus-icon-theme: 20180214 -> 20180401
+Date: Fri, 13 Apr 2018 01:48:57 +0000
+Message-ID: <38884.patch.30a031b81a22@nixpkgs.nixlore.dev>
+In-Reply-To: <38884@nixpkgs.nixlore.dev>
+References: <38884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38884/commits/30a031b81a221319af96447b98417ea319bf8106
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted the newest papirus-icon-theme and it looks like this [auto update](https://github.com/NixOS/nixpkgs/pull/38068) was old too.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38884
-base-commit: 6b796a9c23db8cbb3065ffdd20c1a53fd86de9a6
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index df974d8a0359..c0f4727f48fb 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "papirus-icon-theme-${version}";
+-  version = "20180214";
++  version = "20180401";
+ 
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = "papirus-icon-theme";
+     rev = version;
+-    sha256 = "0lsp5cmq5wdqw6vyh6hqqrshgpzxfj8dx87l7qdlgrk73dajjmki";
++    sha256 = "1cbzv3igc6j05h0mq2850fwfd8sxxwixzgmhh85mc1k326rvncil";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
