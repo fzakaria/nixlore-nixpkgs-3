@@ -1,26 +1,49 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
-Date: Fri, 13 Apr 2018 00:02:39 +0000
-Message-ID: <38837.rc181255409@nixpkgs.nixlore.dev>
-In-Reply-To: <38837.rc181050906@nixpkgs.nixlore.dev>
-References: <38837@nixpkgs.nixlore.dev> <38837.rc181050906@nixpkgs.nixlore.dev>
+Subject: fbsetbg from fluxbox creates a malformed .fehbg in nixos-18.03
+Date: Fri, 13 Apr 2018 00:10:16 +0000
+Message-ID: <38882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837#discussion_r181255409
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38882
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -505,6 +505,12 @@ rec {
->          tar -rpf temp/layer.tar --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
->            --owner=0 --group=0 --no-recursion --files-from newFiles
->  
-> +        # Append nix/store directory to the layer so that when the layer is loaded in the
-> +        # image /nix/store has read permissions for non-root users.
-> +        mkdir -p nix/store
-> +        chmod -R 555 nix
-> +        tar -rpf temp/layer.tar --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 ./nix
+## Issue description
 
-Yeah I like that better. Not great, but I think it's better.
+Using fbsetbg from fluxbox-1.3.7 and feh-2.25 on nixos-18.03 to set the desktop wallpaper creates a malformed `.fehbg` file.
+
+### Steps to reproduce
+
+Running:
+```
+fbsetbg -a -r ~/.backgrounds
+```
+where `~/.backgrounds` is a folder containing one or more image files (tested with jpg) results in a `~/.fehbg` file containing:
+```
+#!/bin/sh
+'/run/current-system/sw/bin/feh' '--theme=feh' '--bg-fill' '/home/u/.backgrounds/4123.jpg' 
+```
+Executing this script by either `sh ~/.fehbg` or `~/.fehbg` results in:
+```
+.fehbg: line 3: unexpected EOF while looking for matching `''
+.fehbg: line 4: syntax error: unexpected end of file
+```
+
+In the past the `.fehbg` file didn't contain quotes around each argument behaving as expected.
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.git.efd3f40 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-17.09.1547.2231575a7d"`
+ - channels(u): `"nixos-unstable-18.03pre117690.ab2cc75f78"`
+ - nixpkgs: `/var/nixpkgs-channels/nixos-17.09`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38882
