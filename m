@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4rie: init at 20150908
-Date: Fri, 13 Apr 2018 08:38:02 +0000
-Message-ID: <38797.rc181320617@nixpkgs.nixlore.dev>
-In-Reply-To: <38797.rc181157349@nixpkgs.nixlore.dev>
-References: <38797@nixpkgs.nixlore.dev> <38797.rc181157349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport #38874: spotify: 1.0.72.117 -> 1.0.77.338
+Date: Fri, 13 Apr 2018 08:39:02 +0000
+Message-ID: <38893.merged.1523608742@nixpkgs.nixlore.dev>
+In-Reply-To: <38893@nixpkgs.nixlore.dev>
+References: <38893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38797#discussion_r181320617
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38893
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/m4rie/default.nix b/pkgs/development/libraries/science/math/m4rie/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromBitbucket {
-> +    owner = "malb";
-> +    repo = "m4rie";
-> +    rev = "release-${version}";
-> +    sha256 = "0r8lv46qx5mkz5kp3ay2jnsp0mbhlqr5z2z220wdk73wdshcznss";
-> +  };
-> +
-> +  doCheck = true;
-
-There are no install tests.
+Merged into release-18.03 as 324874a6e5a66982f821b1ee904f4d20e39b8b90.
