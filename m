@@ -1,16 +1,19 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backintime-qt4: package is broken
-Date: Fri, 13 Apr 2018 12:14:56 +0000
-Message-ID: <38899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backintime-qt4: package is broken
+Date: Fri, 13 Apr 2018 12:14:57 +0000
+Message-ID: <38899.patch.119570cd8375@nixpkgs.nixlore.dev>
+In-Reply-To: <38899@nixpkgs.nixlore.dev>
+References: <38899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38899/commits/119570cd837505e3fad7688bbf64bef650f34736
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the install phase writes into /nix :
+
 ```
 <snip>
 install -d
@@ -19,22 +22,28 @@ install --mode=644 net.launchpad.backintime.serviceHelper.conf
 /nix/store/1kc8xcni0wp4y35vafh03rdxvqkrsxvl-backintime-qt4-1.1.24/../etc/dbus-1/system.d
 <snap>
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/sync/backintime/qt4.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38899
-base-commit: c81e172468d4b083e3ee8c01c65a5ff67302cc5b
+diff --git a/pkgs/applications/networking/sync/backintime/qt4.nix b/pkgs/applications/networking/sync/backintime/qt4.nix
+index ef8f02827498..b8f388c63eb5 100644
+--- a/pkgs/applications/networking/sync/backintime/qt4.nix
++++ b/pkgs/applications/networking/sync/backintime/qt4.nix
+@@ -1,7 +1,7 @@
+ {stdenv, fetchurl, makeWrapper, gettext, pkgconfig, libtool, backintime-common, python3, python3Packages }:
+ 
+ stdenv.mkDerivation rec {
+-  inherit (backintime-common) version src installFlags meta;
++  inherit (backintime-common) version src installFlags;
+ 
+   name = "backintime-qt4-${version}";
+ 
+@@ -22,4 +22,7 @@ stdenv.mkDerivation rec {
+         --prefix PATH : "${backintime-common}/bin:$PATH"
+     '';
+ 
++  meta = with stdenv.lib; {
++    broken = true;
++  };
+ }
