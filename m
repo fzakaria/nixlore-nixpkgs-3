@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] QGIS and GRASS fixes
-Date: Fri, 13 Apr 2018 22:19:19 +0000
-Message-ID: <38916.c381274149@nixpkgs.nixlore.dev>
-In-Reply-To: <38916@nixpkgs.nixlore.dev>
-References: <38916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnome3:_3.28.0_=E2=86=92_3.28.1?=
+Date: Fri, 13 Apr 2018 22:32:06 +0000
+Message-ID: <38923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38916#issuecomment-381274149
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38923
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38916&attempt_id=b78ff4ef-8c1b-4534-9030-5caa10e47dd8)
+###### Motivation for this change
+https://download.gnome.org/core/3.28/3.28.1/NEWS
 
-Attempted: grass, qgis
+###### Things done
 
-Partial log (click to expand)
-```
-               ^~~~
-/build/hdf-4.2.13/hdf/src/hfile.h:606:15: error: unknown type name 'int32'
-     HDFLIBAPI int32 HCPread
-               ^~~~~
-/build/hdf-4.2.13/hdf/src/dfimcomp.c:83:9: error: unknown type name 'VOID'
-building of '/nix/store/i5jnsjnjf02gn92g3k89z9khb58wg2s4-hdf-4.2.13.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/bj7rrq4w4sdb2as9gc6wcnr60050ds9d-gdal-2.2.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pa1ra1i5spfp8cjy27hjchravzvjiwjd-grass-7.2.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/by53i75bkqxy24ayg6ggl1lz4zlxgci7-qgis-2.18.17.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/by53i75bkqxy24ayg6ggl1lz4zlxgci7-qgis-2.18.17.drv', '/nix/store/pa1ra1i5spfp8cjy27hjchravzvjiwjd-grass-7.2.2.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38923
+base-commit: 2a0934239599f3127d1dbf9f063b3906a8e9ef6f
