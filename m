@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaws: 2.0.4 -> 2.0.5
-Date: Fri, 13 Apr 2018 05:18:21 +0000
-Message-ID: <38888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaws: 2.0.4 -> 2.0.5
+Date: Fri, 13 Apr 2018 05:18:22 +0000
+Message-ID: <38888.patch.0ab54def16f5@nixpkgs.nixlore.dev>
+In-Reply-To: <38888@nixpkgs.nixlore.dev>
+References: <38888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38888/commits/0ab54def16f5c6005f5ee19f51908be16d7d15d7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/jyan70fmxqlifcsfk6zidpbapjnclw8g-yaws-2.0.5/bin/yaws --version’ and found version 2.0.5
 - found 2.0.5 with grep in /nix/store/jyan70fmxqlifcsfk6zidpbapjnclw8g-yaws-2.0.5
 - directory tree listing: https://gist.github.com/2cc3d4631b98fff26e8453c8e0b92ba8
-
-
-
-cc @cillianderoiste @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38888
-base-commit: 1b11ffbae8739ffbf365a2bf8318e6db9f6deea6
+ pkgs/servers/http/yaws/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/yaws/default.nix b/pkgs/servers/http/yaws/default.nix
+index ed7765b15403..aae4589ebbe8 100644
+--- a/pkgs/servers/http/yaws/default.nix
++++ b/pkgs/servers/http/yaws/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yaws-${version}";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchurl {
+     url = "http://yaws.hyber.org/download/${name}.tar.gz";
+-    sha256 = "1ig6q4waqlb6h1hhrly7hslfnqczlbm79vvhr5j7rp5a2p1pfrns";
++    sha256 = "00bnvf26xlhm3v3c6jzk5kcdk8jkwr1gbd2f4h329lyrpjsx30my";
+   };
+ 
+   # The tarball includes a symlink yaws -> yaws-1.95, which seems to be
