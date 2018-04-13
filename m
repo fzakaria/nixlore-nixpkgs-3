@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgear: 2017.3.1 -> 2018.1.1
-Date: Fri, 13 Apr 2018 09:40:11 +0000
-Message-ID: <38891.c381082811@nixpkgs.nixlore.dev>
-In-Reply-To: <38891@nixpkgs.nixlore.dev>
-References: <38891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
+Date: Fri, 13 Apr 2018 09:40:39 +0000
+Message-ID: <38653.rc181336087@nixpkgs.nixlore.dev>
+In-Reply-To: <38653.rc180158135@nixpkgs.nixlore.dev>
+References: <38653@nixpkgs.nixlore.dev> <38653.rc180158135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891#issuecomment-381082811
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#discussion_r181336087
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38891&attempt_id=9482497e-421e-4cf3-9c74-6ce474af8625)
+> diff --git a/pkgs/development/python-modules/warrant/default.nix b/pkgs/development/python-modules/warrant/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "capless";
+> +    repo   = "warrant";
+> +    rev    = "ff2e4793d8479e770f2461ef7cbc0c15ee784395";
+> +    sha256 = "0gw3crg64p1zx3k5js0wh0x5bldgs7viy4g8hld9xbka8q0374hi";
+> +  };
+> +
+> +  propagatedBuildInputs = [ boto3 envs python-jose-cryptodome requests ];
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: flightgear
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+No, haven't touched this yet. This weekend!
