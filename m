@@ -1,15 +1,15 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptio-ark: init at 0.7.1
-Date: Thu, 12 Apr 2018 19:01:04 +0000
-Message-ID: <38423.c380910902@nixpkgs.nixlore.dev>
-In-Reply-To: <38423@nixpkgs.nixlore.dev>
-References: <38423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20180214 -> 20180311
+Date: Fri, 13 Apr 2018 04:24:01 +0000
+Message-ID: <38068.closed.1523593441@nixpkgs.nixlore.dev>
+In-Reply-To: <38068@nixpkgs.nixlore.dev>
+References: <38068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38423#issuecomment-380910902
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38068
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @nlewo done, thanks for looking at it!
+Closed without merging.
