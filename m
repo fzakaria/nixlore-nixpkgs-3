@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] log4cplus: 1.2.0 -> 2.0.0
-Date: Fri, 13 Apr 2018 09:33:05 +0000
-Message-ID: <38894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] log4cplus: 1.2.0 -> 2.0.0
+Date: Fri, 13 Apr 2018 09:33:06 +0000
+Message-ID: <38894.patch.49595e996dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <38894@nixpkgs.nixlore.dev>
+References: <38894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38894/commits/49595e996dcda0f37f6256d1a7d68adbe5aaa53a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.0.0 with grep in /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0
 - directory tree listing: https://gist.github.com/f7529a3bfb1129e8dbc520ef02aae687
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38894
-base-commit: f204bdf93d7bb073e10644be47ebb797ce836d19
+ pkgs/development/libraries/log4cplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/log4cplus/default.nix b/pkgs/development/libraries/log4cplus/default.nix
+index 3fdad73d9fa5..5493555659fa 100644
+--- a/pkgs/development/libraries/log4cplus/default.nix
++++ b/pkgs/development/libraries/log4cplus/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl }:
+ 
+ let
+-  name = "log4cplus-1.2.0";
++  name = "log4cplus-2.0.0";
+ in
+ stdenv.mkDerivation {
+   inherit name;
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/log4cplus/${name}.tar.bz2";
+-    sha256 = "1fb3g9l12sps3mv4xjiql2kcvj439mww3skz735y7113cnlcf338";
++    sha256 = "1pn6kgj04x3030iz2hvvn1sj3rncam1a5l4frz4lgai6m37afg2y";
+   };
+ 
+   meta = {
