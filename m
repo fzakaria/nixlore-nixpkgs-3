@@ -1,15 +1,20 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafana: support socket protocol
-Date: Fri, 13 Apr 2018 10:14:02 +0000
-Message-ID: <38885.merged.1523614442@nixpkgs.nixlore.dev>
+Date: Fri, 13 Apr 2018 10:15:12 +0000
+Message-ID: <38885.c381091645@nixpkgs.nixlore.dev>
 In-Reply-To: <38885@nixpkgs.nixlore.dev>
 References: <38885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38885#issuecomment-381091645
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cb8413b02ce3479f1df0e6dbb7eb29e904a308a.
+18.03:
+
+[detached HEAD f956b4fa6c5] grafana: support socket protocol
+ Author: Ben Wolsieffer <benwolsieffer@gmail.com>
+ Date: Thu Apr 12 22:46:12 2018 -0400
+ 1 file changed, 1 insertion(+), 1 deletion(-)
