@@ -1,39 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4rie: init at 20150908
-Date: Fri, 13 Apr 2018 16:29:40 +0000
-Message-ID: <38797.rc181442529@nixpkgs.nixlore.dev>
-In-Reply-To: <38797.rc181157349@nixpkgs.nixlore.dev>
-References: <38797@nixpkgs.nixlore.dev> <38797.rc181157349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03]: haskellPackages: disable some failing hydra builds
+Date: Fri, 13 Apr 2018 16:35:05 +0000
+Message-ID: <38908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38797#discussion_r181442529
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38908
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/m4rie/default.nix b/pkgs/development/libraries/science/math/m4rie/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromBitbucket {
-> +    owner = "malb";
-> +    repo = "m4rie";
-> +    rev = "release-${version}";
-> +    sha256 = "0r8lv46qx5mkz5kp3ay2jnsp0mbhlqr5z2z220wdk73wdshcznss";
-> +  };
-> +
-> +  doCheck = true;
+###### Motivation for this change
 
-```
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-running install tests
-installcheck flags: SHELL=/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash installcheck
-Making installcheck in .
-make[1]: Entering directory '/tmp/nix-build-m4rie-20150908.drv-0/source'
-make[1]: Nothing to be done for 'installcheck-am'.
-make[1]: Leaving directory '/tmp/nix-build-m4rie-20150908.drv-0/source'
-Making installcheck in tests
-make[1]: Entering directory '/tmp/nix-build-m4rie-20150908.drv-0/source/tests'
-make[1]: Nothing to be done for 'installcheck'.
-make[1]: Leaving directory '/tmp/nix-build-m4rie-20150908.drv-0/source/tests'
-```
+Disable failing hydra builds of 
+`haskellPackages.{fsnotify-conduit,powerqueue-distributed,rocksdb-haskell}`
+by setting `hydraPlatforms = stdenv.lib.platforms.none;`.
+
+This was already done on master, but not yet on 18.03.
+
+/cc ZHF #36453 
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38908
+base-commit: 9ec5ff26ba63d9d86bf063a69ddc34562f556c8c
