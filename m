@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cplus: 1.2.0 -> 2.0.0
-Date: Fri, 13 Apr 2018 09:47:33 +0000
-Message-ID: <38894.c381084735@nixpkgs.nixlore.dev>
-In-Reply-To: <38894@nixpkgs.nixlore.dev>
-References: <38894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2017.3.1 -> 2018.1.1
+Date: Fri, 13 Apr 2018 09:48:15 +0000
+Message-ID: <38891.c381084906@nixpkgs.nixlore.dev>
+In-Reply-To: <38891@nixpkgs.nixlore.dev>
+References: <38891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38894#issuecomment-381084735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891#issuecomment-381084906
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38894&attempt_id=3862171d-a7df-4d4b-9f21-702103562510)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38891&attempt_id=ae84e537-5784-4c86-afe3-3e6c034831b3)
 
-Attempted: log4cplus
+Attempted: flightgear
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/log4cplus-2.0.0'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0
-shrinking /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0/lib/liblog4cplus-2.0.so.3.1.2
-shrinking /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0/lib/liblog4cplusU-2.0.so.3.1.2
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0/lib 
-patching script interpreter paths in /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0
-checking for references to /build in /nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0...
-/nix/store/biw5q276k992smgllfl0rqbr1c2wnamp-log4cplus-2.0.0
+[ 53%] Building CXX object src/Main/CMakeFiles/fgfs.dir/__/Autopilot/digitalfilter.cxx.o
+[ 53%] Building CXX object src/Main/CMakeFiles/fgfs.dir/__/Autopilot/flipflop.cxx.o
+[ 53%] Building CXX object src/Main/CMakeFiles/fgfs.dir/__/Autopilot/inputvalue.cxx.o
+[ 53%] Building CXX object src/Main/CMakeFiles/fgfs.dir/__/Autopilot/logic.cxx.o
+make[2]: *** [src/Main/CMakeFiles/fgfs.dir/build.make:1271: src/Main/CMakeFiles/fgfs.dir/__/Canvas/gui_mgr.cxx.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:3082: src/Main/CMakeFiles/fgfs.dir/all] Error 2
+make: *** [Makefile:163: all] Error 2
+builder for '/nix/store/23n3mpshg9nndq8wq12pyflp7yl5ad6c-flightgear-2017.3.1.drv' failed with exit code 2
+error: build of '/nix/store/23n3mpshg9nndq8wq12pyflp7yl5ad6c-flightgear-2017.3.1.drv' failed
 ```
