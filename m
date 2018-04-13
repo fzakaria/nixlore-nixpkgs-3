@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.apsw: 3.9.2-r1 -> 3.22.0-r1
-Date: Fri, 13 Apr 2018 08:29:36 +0000
-Message-ID: <38892.c381063978@nixpkgs.nixlore.dev>
-In-Reply-To: <38892@nixpkgs.nixlore.dev>
-References: <38892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-openid: init at 2.2.5
+Date: Fri, 13 Apr 2018 08:29:39 +0000
+Message-ID: <38788.rc181318664@nixpkgs.nixlore.dev>
+In-Reply-To: <38788.rc181305889@nixpkgs.nixlore.dev>
+References: <38788@nixpkgs.nixlore.dev> <38788.rc181305889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38892#issuecomment-381063978
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38788#discussion_r181318664
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38892&attempt_id=5804d79e-d209-4ff2-9d66-9af35378a296)
+> diff --git a/pkgs/development/python-modules/python-openid/default.nix b/pkgs/development/python-modules/python-openid/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1vvhxlghjan01snfdc4k7ykd80vkyjgizwgg9bncnin8rqz1ricj";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    django
+> +    twill
+> +    pycrypto
 
-Attempted: python2.pkgs.apsw, python3.pkgs.apsw
-
-Partial log (click to expand)
-```
-Ran 85 tests in 123.380s
-
-OK
-.....................................................................................
-----------------------------------------------------------------------
-Ran 85 tests in 125.334s
-
-OK
-/nix/store/dzwcb320gx6b0w41qqvh2yvz7v0a8cym-python2.7-apsw-3.22.0-r1
-/nix/store/a93bqydibdj9mnib6xk7xsrsls7i9m7b-python3.6-apsw-3.22.0-r1
-```
+But they are required by the test runner: https://github.com/openid/python-openid/blob/f7e13536f0d1828d3cef5ae7a7b55cabadff37fc/tox.ini
