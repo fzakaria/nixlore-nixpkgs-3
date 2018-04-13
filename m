@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 1.6.1 -> 1.7.0
-Date: Fri, 13 Apr 2018 06:03:37 +0000
-Message-ID: <38890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 1.6.1 -> 1.7.0
+Date: Fri, 13 Apr 2018 06:03:38 +0000
+Message-ID: <38890.patch.50c6900fd432@nixpkgs.nixlore.dev>
+In-Reply-To: <38890@nixpkgs.nixlore.dev>
+References: <38890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38890/commits/50c6900fd4320962382e3fbc13a8ecefbe64a6ca
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.7.0 with grep in /nix/store/xkslw2sdzbpbzy0ddd0f5qxk1wkfahs6-signal-desktop-1.7.0
 - directory tree listing: https://gist.github.com/05c86387ecf6ea0334f3d0c18b44542e
-
-
-
-cc @ixmatus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38890
-base-commit: 1b11ffbae8739ffbf365a2bf8318e6db9f6deea6
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 74f784a1ba1a..d0bbd766efe6 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -40,13 +40,13 @@ in
+   stdenv.mkDerivation rec {
+     name = "signal-desktop-${version}";
+ 
+-    version = "1.6.1";
++    version = "1.7.0";
+ 
+     src =
+       if stdenv.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-          sha256 = "0q2qzl84ifnhcn1qbq38fdpj8ry748h6dlzp2mdpkslsh8mc46as";
++          sha256 = "19cbv15lizgf7fwxsrd8wrwcl1yan9rvajnvh06jb2zhc5zp47vp";
+         }
+       else
+         throw "Signal for Desktop is not currently supported on ${stdenv.system}";
