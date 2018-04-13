@@ -1,27 +1,47 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03]: haskellPackages: disable some failing hydra builds
-Date: Fri, 13 Apr 2018 16:35:05 +0000
-Message-ID: <38908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: disable some hydra builds
+Date: Fri, 13 Apr 2018 16:35:06 +0000
+Message-ID: <38908.patch.8945d596c3b5@nixpkgs.nixlore.dev>
+In-Reply-To: <38908@nixpkgs.nixlore.dev>
+References: <38908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38908/commits/8945d596c3b56c14212764b8dbb475d7824128bf
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Disable failing hydra builds of 
-`haskellPackages.{fsnotify-conduit,powerqueue-distributed,rocksdb-haskell}`
-by setting `hydraPlatforms = stdenv.lib.platforms.none;`.
-
-This was already done on master, but not yet on 18.03.
-
-/cc ZHF #36453 
-
+for fsnotify-conduit, powerqueue-distributed, rocksdb-haskell
 ---
+ pkgs/development/haskell-modules/hackage-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38908
-base-commit: 9ec5ff26ba63d9d86bf063a69ddc34562f556c8c
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 45ac636886c4..6200e113f039 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -77768,6 +77768,7 @@ self: {
+        homepage = "https://github.com/fpco/fsnotify-conduit#readme";
+        description = "Get filesystem notifications as a stream of events";
+        license = stdenv.lib.licenses.mit;
++       hydraPlatforms = stdenv.lib.platforms.none;
+      }) {};
+ 
+   "fst" = callPackage
+@@ -163414,6 +163415,7 @@ self: {
+        homepage = "https://github.com/agrafix/powerqueue#readme";
+        description = "A distributed worker backend for powerqueu";
+        license = stdenv.lib.licenses.bsd3;
++       hydraPlatforms = stdenv.lib.platforms.none;
+      }) {};
+ 
+   "powerqueue-levelmem" = callPackage
+@@ -176616,6 +176618,7 @@ self: {
+        homepage = "http://github.com/serokell/rocksdb-haskell";
+        description = "Haskell bindings to RocksDB";
+        license = stdenv.lib.licenses.bsd3;
++       hydraPlatforms = stdenv.lib.platforms.none;
+      }) {inherit (pkgs) rocksdb;};
+ 
+   "roguestar" = callPackage
