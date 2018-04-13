@@ -1,15 +1,15 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangStdenv doesn't seem to work
-Date: Thu, 05 Apr 2018 01:24:12 +0000
-Message-ID: <20963.c378793645@nixpkgs.nixlore.dev>
-In-Reply-To: <20963@nixpkgs.nixlore.dev>
-References: <20963@nixpkgs.nixlore.dev>
+Subject: Re: 'mail' from mailutils hardcodes /usr/sbin/sendmail
+Date: Fri, 13 Apr 2018 18:55:50 +0000
+Message-ID: <21008.c381230495@nixpkgs.nixlore.dev>
+In-Reply-To: <21008@nixpkgs.nixlore.dev>
+References: <21008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20963#issuecomment-378793645
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21008#issuecomment-381230495
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1!
+Fixed by b2b44c9e9fbcfe1215cceec68a062e1fbbd80710.
