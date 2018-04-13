@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gutenprint: 5.2.13 -> 5.2.14
-Date: Fri, 13 Apr 2018 12:03:58 +0000
-Message-ID: <38898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gutenprint: 5.2.13 -> 5.2.14
+Date: Fri, 13 Apr 2018 12:03:59 +0000
+Message-ID: <38898.patch.f5c30005f59b@nixpkgs.nixlore.dev>
+In-Reply-To: <38898@nixpkgs.nixlore.dev>
+References: <38898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38898/commits/f5c30005f59bb94905a731328de71ab2eda26697
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,25 @@ These checks were done:
 - ran ‘/nix/store/8pdjcfv46m5w8ifh68mvajwkn3vjwal1-gutenprint-5.2.14/bin/cups-genppdupdate help’ got 0 exit code
 - found 5.2.14 with grep in /nix/store/8pdjcfv46m5w8ifh68mvajwkn3vjwal1-gutenprint-5.2.14
 - directory tree listing: https://gist.github.com/6d652f72cb774ccd13cc489d708ad63d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38898
-base-commit: c81e172468d4b083e3ee8c01c65a5ff67302cc5b
+ pkgs/misc/drivers/gutenprint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/drivers/gutenprint/default.nix b/pkgs/misc/drivers/gutenprint/default.nix
+index 3a46414512cf..7c8750905d9c 100644
+--- a/pkgs/misc/drivers/gutenprint/default.nix
++++ b/pkgs/misc/drivers/gutenprint/default.nix
+@@ -6,11 +6,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gutenprint-5.2.13";
++  name = "gutenprint-5.2.14";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gimp-print/${name}.tar.bz2";
+-    sha256 = "0hi7s0y59306p4kp06sankfa57k2805khbknkvl9d036hdfp9afr";
++    sha256 = "1293x19gw1b742id7c7bz5giv3vlxaqpmbdz2g0n99wny5k0ggs5";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
