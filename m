@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onestepback: init at 0.98
-Date: Fri, 13 Apr 2018 00:41:48 +0000
-Message-ID: <38883.c380986046@nixpkgs.nixlore.dev>
+Date: Fri, 13 Apr 2018 00:41:55 +0000
+Message-ID: <38883.c380986068@nixpkgs.nixlore.dev>
 In-Reply-To: <38883@nixpkgs.nixlore.dev>
 References: <38883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38883#issuecomment-380986046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38883#issuecomment-380986068
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38883&attempt_id=b7f8e874-e1f4-4d8b-a66c-44ca6e39d536)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38883&attempt_id=b9ae7ec9-e1ef-4d44-b7af-ce48274c3574)
 
 Attempted: onestepback
 
