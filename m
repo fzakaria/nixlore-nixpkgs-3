@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools.pullImage: Skopeo pulls images by digest
-Date: Fri, 13 Apr 2018 15:18:56 +0000
-Message-ID: <38371.c381169124@nixpkgs.nixlore.dev>
-In-Reply-To: <38371@nixpkgs.nixlore.dev>
-References: <38371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/debug.nix overhaul
+Date: Fri, 13 Apr 2018 15:47:56 +0000
+Message-ID: <38368.c381177991@nixpkgs.nixlore.dev>
+In-Reply-To: <38368@nixpkgs.nixlore.dev>
+References: <38368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38371#issuecomment-381169124
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38368#issuecomment-381177991
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux
-
-Attempted: tests.docker-tools
-
-No partial log is available.
+I rebased it to remove the release note merge conflicts.
