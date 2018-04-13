@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: More intelligent sierra hack
-Date: Fri, 13 Apr 2018 06:46:21 +0000
-Message-ID: <38881.rc181298303@nixpkgs.nixlore.dev>
-In-Reply-To: <38881.patch.1a72330ab067@nixpkgs.nixlore.dev>
-References: <38881@nixpkgs.nixlore.dev> <38881.patch.1a72330ab067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2017.3.1 -> 2018.1.1
+Date: Fri, 13 Apr 2018 06:49:25 +0000
+Message-ID: <38891.c381040923@nixpkgs.nixlore.dev>
+In-Reply-To: <38891@nixpkgs.nixlore.dev>
+References: <38891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38881#discussion_r181298303
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891#issuecomment-381040923
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/bintools-wrapper/macos-sierra-reexport-hack.bash
-> @@ -2,107 +2,245 @@
-> [...]
-> +            echo "cctools LD does not support '-l foo'" >&2
-> +            exit 1
-> +            ;;
-> +        -lazy_library | -reexport_library | -upward_library | -weak_library)
-> +            overflowCount+=1
-> +            shift 2
-> +            ;;
-> +        -l* | *.so | *.dylib | -lazy-l* | -reexport-l* | -upward-l* | -weak-l*)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38891&attempt_id=560afd0b-47a4-4ff5-a2f8-142122a73601)
 
-Something like `lifboo.so.2` is also pretty common.
+The following builds were skipped because they don't evaluate on x86_64-darwin: simgear
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
