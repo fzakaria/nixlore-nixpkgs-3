@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-openid: init at 2.2.5
-Date: Fri, 13 Apr 2018 08:30:27 +0000
-Message-ID: <38788.rc181318857@nixpkgs.nixlore.dev>
-In-Reply-To: <38788.rc181305889@nixpkgs.nixlore.dev>
-References: <38788@nixpkgs.nixlore.dev> <38788.rc181305889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.apsw: 3.9.2-r1 -> 3.22.0-r1
+Date: Fri, 13 Apr 2018 08:33:19 +0000
+Message-ID: <38892.c381064969@nixpkgs.nixlore.dev>
+In-Reply-To: <38892@nixpkgs.nixlore.dev>
+References: <38892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38788#discussion_r181318857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38892#issuecomment-381064969
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-openid/default.nix b/pkgs/development/python-modules/python-openid/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1vvhxlghjan01snfdc4k7ykd80vkyjgizwgg9bncnin8rqz1ricj";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    django
-> +    twill
-> +    pycrypto
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38892&attempt_id=65449673-1327-42a1-9492-0e2b72825668)
 
-Then they probably belong in `checkInputs`
+Attempted: python2.pkgs.apsw, python3.pkgs.apsw
+
+Partial log (click to expand)
+```
+.
+.
+.
+
+----------------------------------------------------------------------
+Ran 85 tests in 171.992s
+
+OK
+/nix/store/mwdbr25kjp79n4rb3nzxdl27wxb7n18n-python2.7-apsw-3.22.0-r1
+/nix/store/71bk04xvph9wbf2b78dfxf254rcgwnyh-python3.6-apsw-3.22.0-r1
+```
