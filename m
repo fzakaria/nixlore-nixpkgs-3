@@ -1,33 +1,30 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/transmission: fix AppArmor profile to include libkrb5
-Date: Fri, 13 Apr 2018 19:02:25 +0000
-Message-ID: <38913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/transmission: fix AppArmor profile to include libkrb5
+Date: Fri, 13 Apr 2018 19:02:26 +0000
+Message-ID: <38913.patch.0f3a62840016@nixpkgs.nixlore.dev>
+In-Reply-To: <38913@nixpkgs.nixlore.dev>
+References: <38913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38913/commits/0f3a6284001632f5b3f4928cef4692ee0a8b0220
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Otherwise the `transmission` service fails to start in NixOS 18.03 when AppArmor is enabled (at least, under my configuration).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/torrent/transmission.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38913
-base-commit: b2b44c9e9fbcfe1215cceec68a062e1fbbd80710
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 0998d5a7107a..3564afd77f41 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -147,6 +147,7 @@ in
+           ${getLib pkgs.libcap}/lib/libcap*.so*            mr,
+           ${getLib pkgs.attr}/lib/libattr*.so*             mr,
+           ${getLib pkgs.lz4}/lib/liblz4*.so*               mr,
++          ${getLib pkgs.libkrb5}/lib/lib*.so*              mr,
+ 
+           @{PROC}/sys/kernel/random/uuid   r,
+           @{PROC}/sys/vm/overcommit_memory r,
