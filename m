@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simgear: 2017.3.1 -> 2018.1.1
-Date: Fri, 13 Apr 2018 06:40:42 +0000
-Message-ID: <38891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simgear: 2017.3.1 -> 2018.1.1
+Date: Fri, 13 Apr 2018 06:40:43 +0000
+Message-ID: <38891.patch.a64886067e6f@nixpkgs.nixlore.dev>
+In-Reply-To: <38891@nixpkgs.nixlore.dev>
+References: <38891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891/commits/a64886067e6fed94e4be11e2dcb8607d50974be1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2018.1.1 with grep in /nix/store/brbw6cq7qfh1vf1ij5xfq3vi6rpsj64g-simgear-2018.1.1
 - directory tree listing: https://gist.github.com/87a3615873cb4f678b2d5f10e26dfdc7
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/38891
-base-commit: 1b11ffbae8739ffbf365a2bf8318e6db9f6deea6
+ pkgs/development/libraries/simgear/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
+index 28b96d17aa60..bc7595bba8b9 100644
+--- a/pkgs/development/libraries/simgear/default.nix
++++ b/pkgs/development/libraries/simgear/default.nix
+@@ -6,12 +6,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "simgear-${version}";
+-  version = "2017.3.1";
++  version = "2018.1.1";
+   shortVersion = "2017.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
+-    sha256 = "1x71wvycs2bjgmmacswgk6091p65p46fr40mr7f4kcipnx88bq0f";
++    sha256 = "0mk6482xmhcswrs1cs7z8a1bp8vfy8rs47j6a067i0l7d3ccn0yl";
+   };
+ 
+   buildInputs = [ plib freeglut xproto libX11 libXext xextproto libXi inputproto
