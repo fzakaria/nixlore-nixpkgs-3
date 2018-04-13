@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: 2.24.0 -> 2.24.2
-Date: Fri, 13 Apr 2018 09:56:07 +0000
-Message-ID: <38895.c381086934@nixpkgs.nixlore.dev>
-In-Reply-To: <38895@nixpkgs.nixlore.dev>
-References: <38895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prosody: add user/group options, fix pidfile path
+Date: Fri, 13 Apr 2018 09:57:03 +0000
+Message-ID: <38820.c381087160@nixpkgs.nixlore.dev>
+In-Reply-To: <38820@nixpkgs.nixlore.dev>
+References: <38820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38895#issuecomment-381086934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38820#issuecomment-381087160
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38895&attempt_id=134162b4-215a-4f64-927c-60f6093aed22)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38820&attempt_id=c30ec0ce-7db2-41ca-8813-4eabfa9910ed)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mergerfs
+Attempted: tests.prosody
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+cannot build derivation '/nix/store/1qfxxq5zknf36r503979xk3xb4s7wn0q-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/p70rjwwi7y6k2gxh0wprsaard4pa0wh1-stage-1-init.sh.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7md0p3072i2bylq4r66cq7gkablm52kh-initrd.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/il8pcycpb0azyg27jscfg71ggajyj6sv-nixos-system-machine-18.09.git.c301075.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/5nf5g9hs465snp61n206fr3hfybxn62y-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9i2gjvh8nspdhd27q67jvx55dfw0ih9n-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/05g18a4ldkw9avaijqhr6vkdskc396xk-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/ii5wr7rr08ckz9rj91mvqvj4k9srxhhc-nixos-test-driver-prosody.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/k3r7j4903flvvhh61j251f88gbyc7cb2-vm-test-run-prosody.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/k3r7j4903flvvhh61j251f88gbyc7cb2-vm-test-run-prosody.drv' failed
 ```
