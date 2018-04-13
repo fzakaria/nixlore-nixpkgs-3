@@ -1,33 +1,33 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.mpack: fix hash
-Date: Fri, 13 Apr 2018 19:00:21 +0000
-Message-ID: <38912.patch.475c4e08eaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <38912@nixpkgs.nixlore.dev>
-References: <38912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/transmission: fix AppArmor profile to include libkrb5
+Date: Fri, 13 Apr 2018 19:02:25 +0000
+Message-ID: <38913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38912/commits/475c4e08eaaac62c18076ea9e5d3357d65c458c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38913
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actual revision was changed back in November 2007 with commit
-b7ed08665039128c24c772ba41431f24d8bbfc37 but the hash wasn't updated.
----
- pkgs/top-level/lua-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index a23de670836b..3da443098037 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -738,7 +738,7 @@ let
-       owner = "libmpack";
-       repo = "libmpack-lua";
-       rev = version;
--      sha256 = "1nydi6xbmxwl1fmi32v5v8n74msnmzblzqaqnb102w6vkinampsb";
-+      sha256 = "0l4k7qmwaa0zpxrlp27yp4pbbyiz3zgxywkm543q6wkzn6wmq8l8";
-     };
- 
-     nativeBuildInputs = [ pkgconfig ];
+Otherwise the `transmission` service fails to start in NixOS 18.03 when AppArmor is enabled (at least, under my configuration).
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38913
+base-commit: b2b44c9e9fbcfe1215cceec68a062e1fbbd80710
