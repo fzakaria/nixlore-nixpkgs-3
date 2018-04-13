@@ -1,19 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impureUseNativeOptimizations: add stdenv adapter
-Date: Thu, 12 Apr 2018 22:23:12 +0000
-Message-ID: <37600.r111817637@nixpkgs.nixlore.dev>
-In-Reply-To: <37600@nixpkgs.nixlore.dev>
-References: <37600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: enable bash command completion by default
+Date: Fri, 13 Apr 2018 16:37:59 +0000
+Message-ID: <38038.c381192313@nixpkgs.nixlore.dev>
+In-Reply-To: <38038@nixpkgs.nixlore.dev>
+References: <38038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37600#pullrequestreview-111817637
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38038#issuecomment-381192313
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This is clearly useful.
-
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+Applied to master (80b6513fbf5789ff0208c19a89bae49df2b503ad).
