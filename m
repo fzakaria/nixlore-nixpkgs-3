@@ -1,8 +1,8 @@
 From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dosage: 2016.03.17 -> 2018.04.08
-Date: Fri, 13 Apr 2018 20:59:41 +0000
-Message-ID: <38920.closed.1523653181@nixpkgs.nixlore.dev>
+Date: Fri, 13 Apr 2018 21:00:28 +0000
+Message-ID: <38920.reopened.1523653228@nixpkgs.nixlore.dev>
 In-Reply-To: <38920@nixpkgs.nixlore.dev>
 References: <38920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
