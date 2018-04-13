@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgear: 2017.3.1 -> 2018.1.1
-Date: Fri, 13 Apr 2018 11:26:28 +0000
-Message-ID: <38891.c381106734@nixpkgs.nixlore.dev>
-In-Reply-To: <38891@nixpkgs.nixlore.dev>
-References: <38891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] i3pystatus: 3.35 -> unstable
+Date: Fri, 13 Apr 2018 11:39:27 +0000
+Message-ID: <38738.c381109359@nixpkgs.nixlore.dev>
+In-Reply-To: <38738@nixpkgs.nixlore.dev>
+References: <38738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38891#issuecomment-381106734
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738#issuecomment-381109359
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it needs to be updated together with flightgear…
+5bd9342a7b8772e7a91700bac48b2c6d9e7aeebe seems to be the culprit.
+
+PR: #38483
