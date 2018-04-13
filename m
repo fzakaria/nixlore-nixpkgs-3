@@ -1,21 +1,23 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pwsafe stopped working
-Date: Fri, 13 Apr 2018 13:57:14 +0000
-Message-ID: <38727.c381143637@nixpkgs.nixlore.dev>
-In-Reply-To: <38727@nixpkgs.nixlore.dev>
-References: <38727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] i3pystatus: 3.35 -> unstable
+Date: Fri, 13 Apr 2018 13:57:59 +0000
+Message-ID: <38738.rc181396535@nixpkgs.nixlore.dev>
+In-Reply-To: <38738.rc181390473@nixpkgs.nixlore.dev>
+References: <38738@nixpkgs.nixlore.dev> <38738.rc181390473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38727#issuecomment-381143637
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738#discussion_r181396535
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `configuration.nix`, in user section, like this: https://github.com/mrkkrp/nix-workstation/blob/master/configuration.nix#L167.
+> diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+> @@ -1,14 +1,17 @@
+> -{ stdenv, fetchurl, libpulseaudio, python3Packages, extraLibs ? [] }:
+> +{ stdenv, fetchFromGitHub, libpulseaudio, python3Packages, extraLibs ? [] }:
+>  
+>  python3Packages.buildPythonApplication rec {
+>    name = "${pname}-${version}";
 
-```
-$ ls -l $(which pwsafe)
-lrwxrwxrwx 2 root root 66 Jan  1  1970 /etc/profiles/per-user/mark/bin/pwsafe -> /nix/store/07ymrg9yqx5dv927pjsqqlln3jfvldhv-pwsafe-0.99/bin/pwsafe
-
-```
+Understood, was fixed on the diff instead of the actual line :)
