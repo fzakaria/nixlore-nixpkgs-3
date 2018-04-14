@@ -1,46 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python: pip-tools: 1.11.0 -> 2.0.1
-Date: Sat, 14 Apr 2018 15:21:28 +0000
-Message-ID: <38939.patch.1c84ac797d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python: docker-pycreds: 0.2.2 -> 0.2.3
+Date: Sat, 14 Apr 2018 15:21:29 +0000
+Message-ID: <38939.patch.b07201882481@nixpkgs.nixlore.dev>
 In-Reply-To: <38939@nixpkgs.nixlore.dev>
 References: <38939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939/commits/1c84ac797d84b6f2eb086dcc8aeb48f07143b038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939/commits/b07201882481eedc3c09669c2c14c620d293537c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip-tools/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/docker-pycreds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
-index 752047d04f7e..abe2dff6441b 100644
---- a/pkgs/development/python-modules/pip-tools/default.nix
-+++ b/pkgs/development/python-modules/pip-tools/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/docker-pycreds/default.nix b/pkgs/development/python-modules/docker-pycreds/default.nix
+index 9cc510bf9af3..dd20400ea4f4 100644
+--- a/pkgs/development/python-modules/docker-pycreds/default.nix
++++ b/pkgs/development/python-modules/docker-pycreds/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pip-tools";
--  version = "1.11.0";
-+  version = "2.0.1";
-   name = pname + "-" + version;
+   pname = "docker-pycreds";
+-  version = "0.2.2";
++  version = "0.2.3";
  
-   src = fetchurl {
-     url = "mirror://pypi/p/pip-tools/${name}.tar.gz";
--    sha256 = "ba427b68443466c389e3b0b0ef55f537ab39344190ea980dfebb333d0e6a50a3";
-+    sha256 = "81abea4ba206051ddaf90854b7302849002fdd0084450d2dd7f5c44a6d0ddf16";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c7ab85de2894baff6ee8f15160cbbfa2fd3a04e56f0372c5793d24060687b299";
++    sha256 = "e3732a03610a00461a716997670c7010bf1c214a3edc440f7d6a2a3a830ecd9d";
    };
  
-   LC_ALL = "en_US.UTF-8";
-@@ -22,6 +22,8 @@ buildPythonPackage rec {
-     "test_generate_hashes_without_interfering_with_each_other"
-     "test_realistic_complex_sub_dependencies"
-     "test_generate_hashes_with_editable"
-+    "test_filter_pip_markes"
-+    "test_get_hashes_local_repository_cache_miss"
-     # Expect specific version of "six":
-     "test_editable_package"
-     "test_input_file_without_extension"
+   # require docker-credential-helpers binaries
