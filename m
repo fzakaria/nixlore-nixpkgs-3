@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dosage: Fix tests
-Date: Sat, 14 Apr 2018 07:11:21 +0000
-Message-ID: <38921.c381309415@nixpkgs.nixlore.dev>
+Date: Sat, 14 Apr 2018 07:11:32 +0000
+Message-ID: <38921.c381309434@nixpkgs.nixlore.dev>
 In-Reply-To: <38921@nixpkgs.nixlore.dev>
 References: <38921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38921#issuecomment-381309415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38921#issuecomment-381309434
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38921&attempt_id=26a459c9-57c3-48e1-97f1-1f2d7cb6e757)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38921&attempt_id=d4e0db1e-7adf-4e05-a3e4-a3ce0187f4a5)
 
 Attempted: dosage
 
@@ -26,6 +26,6 @@ tests/test_singletoninstance.py ...                                      [ 60%]
 tests/test_util.py ...........                                           [ 96%]
 tests/test_vote.py .                                                     [100%]
 
-========================== 30 passed in 5.15 seconds ===========================
-/nix/store/xwinixfynmvbd7xdma4mrhhkhpg424b1-dosage-2018.04.08
+========================== 30 passed in 10.33 seconds ==========================
+/nix/store/7y3bn7yyc4krfgf1x9g9s7lylxpjfnzn-dosage-2018.04.08
 ```
