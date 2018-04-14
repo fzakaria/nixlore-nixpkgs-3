@@ -1,40 +1,31 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.03]: rustc fails to compile
-Date: Sat, 14 Apr 2018 19:21:07 +0000
-Message-ID: <38834.c381353676@nixpkgs.nixlore.dev>
-In-Reply-To: <38834@nixpkgs.nixlore.dev>
-References: <38834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {cc,bintools}-wrapper: fix removal of unsupported hardening flags
+Date: Sat, 14 Apr 2018 19:21:29 +0000
+Message-ID: <38941.c381353705@nixpkgs.nixlore.dev>
+In-Reply-To: <38941@nixpkgs.nixlore.dev>
+References: <38941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38834#issuecomment-381353676
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38941#issuecomment-381353705
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it does not solve this bug, you can use this setup as a workaround:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38941&attempt_id=05d7bc2c-e9e0-43f3-ae0e-ae2ff7044ed0)
 
-in `configuration.nix`:
+Attempted: stdenv
+
+Partial log (click to expand)
 ```
-{ config, lib, ... }:
-
-let
-
-# import mozilla's overlay
-mozilla-overlay = import (fetchTarball "https://github.com/mozilla/nixpkgs-mozilla/archive/master.tar.gz");
-mozilla = import <nixpkgs> { overlays = [ mozilla-overlay ]; };
-
-in
-{
-
-environment.systemPackages = with pkgs; [
-  mozilla.latest.rustChannels.nightly.rust
-]
-
+shrinking /nix/store/8vgw7mm8swl1h51a4clvalmcqcsr43kq-findutils-4.6.0/bin/find
+gzipping man pages under /nix/store/8vgw7mm8swl1h51a4clvalmcqcsr43kq-findutils-4.6.0/share/man/
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8vgw7mm8swl1h51a4clvalmcqcsr43kq-findutils-4.6.0/libexec  /nix/store/8vgw7mm8swl1h51a4clvalmcqcsr43kq-findutils-4.6.0/bin
+checking for references to /build in /nix/store/8vgw7mm8swl1h51a4clvalmcqcsr43kq-findutils-4.6.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/wxh45y7dhh0cl5sv16ql2v6r0bhp6l47-findutils-4.6.0-info
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/wxh45y7dhh0cl5sv16ql2v6r0bhp6l47-findutils-4.6.0-info...
+building '/nix/store/mb332b6bqv9vjix83sy2pg1fzch4zkwd-stdenv-linux.drv'...
+/nix/store/c7mmflzhbxkhi97ny6b2p38sb5rbldgk-stdenv-linux
 ```
-To use rust from [mozilla's overlay](https://github.com/mozilla/nixpkgs-mozilla/blob/master/rust-overlay.nix).
-
-You will need to add `environment.variables.CMAKE_PREFIX_PATH="${pkgs.zlib.out}:${pkgs.zlib.dev}";`
-for cargo to be able to build some packages, and
-`environment.variables.RUST_SRC_PATH="${mozilla.latest.rustChannels.nightly.rust-src}/lib/rustlib/src/rust/src";`
-to have racer find rust sources if you need it for your editor.
