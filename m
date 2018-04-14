@@ -1,47 +1,35 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwupd update fails trying to create temp file in /nix/store/
-Date: Sat, 14 Apr 2018 14:24:10 +0000
-Message-ID: <38935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testssl: 2.9.5-4 -> 2.9.5-5
+Date: Sat, 14 Apr 2018 14:32:06 +0000
+Message-ID: <38936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38935
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-# fwupdmgr update
-Downloading 0.2.6.2 for XPS 13 9360 System Firmware...
-Updating 0.2.6.2 on XPS 13 9360 System Firmware...
-Decompressing…         [***************************************]
-Authenticating…        [***************************************]
-Scheduling…            [***************************************]
-UEFI firmware update failed: {error #0} libfwup.c:1479 get_fd_and_media_path(): open of /nix/store/v2rcywfc2gvxqrbcx24afgmidxyfv9yd-fwupdate-10/boot/EFI/ubuntu/fw/fwupdate-JiILuZ.cap failed: No such file or directory        {error #1} libfwup.c:1513 get_fd_and_media_path(): mkostemps(/nix/store/v2rcywfc2gvxqrbcx24afgmidxyfv9yd-fwupdate-10/boot/EFI/nixos/fw/fwupdate-4HdcOC.cap) failed: Read-only file system
-```
+###### Motivation for this change
+Changelog:
+https://github.com/drwetter/testssl.sh/releases/tag/v2.9.5-5
 
+Also improved expression.
 
-### Steps to reproduce
+###### Things done
 
-- NixOS 18.03 on Dell XPS 13 9360
-- `services.fwupd.enable = true;` in configuration.nix
-- `fwupdmgr refresh` - works as expected
-- `fwupdmgr update` - fails as above, nothing happens on reboot - i.e. scheduling did not happen indeed
-
-## Technical details
-
-```
-# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.33, NixOS, 18.03.131954.2569e482904 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03.131954.2569e482904, nixos-unstable-18.09pre133640.ea145b68a01"`
- - channels(snaar): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38935
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38936
+base-commit: 054f4f9c554b10812513ab502d559114ac6f51d2
