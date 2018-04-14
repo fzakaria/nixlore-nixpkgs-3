@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome3:_3.28.0_=E2=86=92_3.28.1?=
-Date: Sat, 14 Apr 2018 11:40:30 +0000
-Message-ID: <38923.merged.1523706030@nixpkgs.nixlore.dev>
-In-Reply-To: <38923@nixpkgs.nixlore.dev>
-References: <38923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add option to build with gtk support
+Date: Sat, 14 Apr 2018 11:41:35 +0000
+Message-ID: <38930.c381323284@nixpkgs.nixlore.dev>
+In-Reply-To: <38930@nixpkgs.nixlore.dev>
+References: <38930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38923
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930#issuecomment-381323284
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b27f2519ff8fcd5c7b45c00580049c618a1eb5.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38930&attempt_id=43656c79-d3c6-4acd-beae-d301583d2764)
+
+Attempted: qemu
+
+Partial log (click to expand)
+```
+/nix/store/qnvwl8fpjqqql9mb3fskbbj25pwnchhx-qemu-2.11.1
+```
