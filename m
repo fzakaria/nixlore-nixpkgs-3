@@ -1,39 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: latte-dock: customizations are not preserved after process ends
-Date: Sat, 14 Apr 2018 14:53:58 +0000
-Message-ID: <38938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 2.9.5-4 -> 2.9.5-5
+Date: Sat, 14 Apr 2018 14:54:39 +0000
+Message-ID: <38936.rc181554430@nixpkgs.nixlore.dev>
+In-Reply-To: <38936.rc181554221@nixpkgs.nixlore.dev>
+References: <38936@nixpkgs.nixlore.dev> <38936.rc181554221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936#discussion_r181554430
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-If I apply a customization(pin an app , etc) to latte-dock and then kill the program,
-the customization appears to not be preserved when starting it again.
-Making this application unusable.
+> diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
+> @@ -12,21 +10,21 @@ in stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+>    patches = [ ./testssl.patch ];
+>  
+>    postPatch = ''
+>      substituteInPlace testssl.sh                                               \
+> -      --replace /bin/pwd                    ${pwdBinPath}                      \
+> +      --replace /bin/pwd                    ${coreutils}/bin/pwd               \
 
-### Steps to reproduce
-![latte](https://user-images.githubusercontent.com/28888242/38769373-ffed9cfe-3fcf-11e8-9740-ed3671c3b795.gif)
-1. start latte-dock
-2. pin an app (it pins while running of course)
-3. kill latte-dock
-4. start latte-dock
-4. app isn't pinned :(
-
-This applies for any other setting also.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.32, NixOS, 18.03.131807.489a14add9a (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38938
+It seems to be line 11404 and 11406 :p
