@@ -1,50 +1,31 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix stdenv-native by creating a bintools wrapper with similar settings
-Date: Sat, 14 Apr 2018 12:11:56 +0000
-Message-ID: <38932.patch.5a545ca9bdf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Fix invalid Baseaddress must be > 0x200000000 on cygwin
+Date: Sat, 14 Apr 2018 12:11:57 +0000
+Message-ID: <38932.patch.a7adffdd47db@nixpkgs.nixlore.dev>
 In-Reply-To: <38932@nixpkgs.nixlore.dev>
 References: <38932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38932/commits/5a545ca9bdf59c18b123d2a99dccdd1a173a749d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38932/commits/a7adffdd47dbf0be6c1ad08295c28b0de1e75adf
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/native/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/stdenv/cygwin/rebase-x86_64.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index 19efac3700a6..78f7a82d2952 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -119,14 +119,23 @@ in
-     };
-     stdenvNoCC = stdenv;
+diff --git a/pkgs/stdenv/cygwin/rebase-x86_64.sh b/pkgs/stdenv/cygwin/rebase-x86_64.sh
+index 77adc52d53b6..4c8f8ebd7eb2 100644
+--- a/pkgs/stdenv/cygwin/rebase-x86_64.sh
++++ b/pkgs/stdenv/cygwin/rebase-x86_64.sh
+@@ -8,7 +8,7 @@ _cygwinFixAutoImageBase() {
+         if [ -f /etc/rebasenix.nextbase ]; then
+             NEXTBASE="$(</etc/rebasenix.nextbase)"
+         fi
+-        NEXTBASE=${NEXTBASE:-0x200000000}
++        NEXTBASE=${NEXTBASE:-0x200000001}
  
--    cc = import ../../build-support/cc-wrapper {
--      name = "cc-native";
--      nativeTools = true;
--      nativeLibc = true;
-+    cc = let
-       nativePrefix = { # switch
-         "i686-solaris" = "/usr/gnu";
-         "x86_64-solaris" = "/opt/local/gcc47";
-       }.${system} or "/usr";
-+    in
-+    import ../../build-support/cc-wrapper {
-+      name = "cc-native";
-+      nativeTools = true;
-+      nativeLibc = true;
-+      inherit nativePrefix;
-+      bintools = import ../../build-support/bintools-wrapper {
-+        name = "bintools";
-+        inherit stdenvNoCC nativePrefix;
-+        nativeTools = true;
-+        nativeLibc = true;
-+      };
-       inherit stdenvNoCC;
-     };
- 
+         REBASE=(`/bin/rebase -i $DLL`)
+         BASE=${REBASE[2]}
