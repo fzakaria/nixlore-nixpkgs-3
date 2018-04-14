@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubiks: init at 20070917
-Date: Sat, 14 Apr 2018 08:36:18 +0000
-Message-ID: <38803.rc181546080@nixpkgs.nixlore.dev>
-In-Reply-To: <38803.rc181545602@nixpkgs.nixlore.dev>
-References: <38803@nixpkgs.nixlore.dev> <38803.rc181545602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brial: init at 1.2.3
+Date: Sat, 14 Apr 2018 08:36:40 +0000
+Message-ID: <38794.c381313705@nixpkgs.nixlore.dev>
+In-Reply-To: <38794@nixpkgs.nixlore.dev>
+References: <38794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#discussion_r181546080
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38794#issuecomment-381313705
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/rubiks/default.nix b/pkgs/development/libraries/science/math/rubiks/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  '';
-> +
-> +  # everything is done in `make install`
-> +  buildPhase = "true";
-> +
-> +  installFlags = [
-> +    "DESTDIR=${placeholder "out"}"
-> +    "PREFIX="
-
-Yes
+@GrahamcOfBorg build brial
