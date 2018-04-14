@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {cc,bintools}-wrapper: fix removal of unsupported hardening flags
-Date: Sat, 14 Apr 2018 17:48:17 +0000
-Message-ID: <38941.c381347148@nixpkgs.nixlore.dev>
-In-Reply-To: <38941@nixpkgs.nixlore.dev>
-References: <38941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdnssd: fix service
+Date: Sat, 14 Apr 2018 17:52:25 +0000
+Message-ID: <38944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38941#issuecomment-381347148
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38944
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38941&attempt_id=6c850929-73bf-42ba-b80e-5179546359c3)
+rdnssd did not start properly in 18.03:
 
-Attempted: stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.binutils
+  Starting RDNSS daemon...
+  rdnssd.service: Permission denied while opening PID file or unsafe symlink chain: /run/rdnssd/rdnssd.pid
+  rdnssd.service: Start operation timed out. Terminating.
+  rdnssd.service: Failed with result 'timeout'.
+  Failed to start RDNSS daemon.
 
-Partial log (click to expand)
-```
-strip is /nix/store/4q1c84f1ynfvsd85a932375sg0jc89v8-bootstrap-tools/bin/strip
-building '/nix/store/97bydhz59mnqx3dy163casp9lvfwvwrk-binutils-wrapper-2.30.drv'...
-unpacking sources
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-Using dynamic linker: '/usr/lib/dyld'
-/nix/store/a7r5zax21zxc1n9ig620w6klkyybvvj8-binutils-wrapper-2.30
-```
+Leaving /run/rdnssd owned by root and moving resolv.conf into a separate
+subdir owned by rdnssd fixes this.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38944
+base-commit: 997ead8ad0f3bded53c71ada0ab2d0a8c86a4b4c
