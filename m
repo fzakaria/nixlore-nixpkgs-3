@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubiks: init at 20070917
-Date: Sat, 14 Apr 2018 08:15:38 +0000
-Message-ID: <38803.rc181545602@nixpkgs.nixlore.dev>
-In-Reply-To: <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
-References: <38803@nixpkgs.nixlore.dev> <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brial: init at 1.2.3
+Date: Sat, 14 Apr 2018 08:17:37 +0000
+Message-ID: <38794.rc181545637@nixpkgs.nixlore.dev>
+In-Reply-To: <38794.patch.8b5ecf9141de@nixpkgs.nixlore.dev>
+References: <38794@nixpkgs.nixlore.dev> <38794.patch.8b5ecf9141de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#discussion_r181545602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38794#discussion_r181545637
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/rubiks/default.nix b/pkgs/development/libraries/science/math/rubiks/default.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/development/libraries/science/math/brial/default.nix b/pkgs/development/libraries/science/math/brial/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  '';
+> +stdenv.mkDerivation rec {
+> +  version = "1.2.3";
+> +  name = "brial-${version}";
 > +
-> +  # everything is done in `make install`
-> +  buildPhase = "true";
-> +
-> +  installFlags = [
-> +    "DESTDIR=${placeholder "out"}"
-> +    "PREFIX="
+> +  src = fetchFromGitHub {
+> +    owner = "BRiAl";
+> +    repo = "BRiAl";
+> +    rev = "${version}";
 
-Normally, setting the prefix is preferred.
+`rev = version`
