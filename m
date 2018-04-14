@@ -1,54 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python.pkgs.flake8-future-import: 0.4.3 -> 0.4.5
-Date: Sat, 14 Apr 2018 15:21:27 +0000
-Message-ID: <38939.patch.6a45d0b1791a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python: pip-tools: 1.11.0 -> 2.0.1
+Date: Sat, 14 Apr 2018 15:21:28 +0000
+Message-ID: <38939.patch.1c84ac797d84@nixpkgs.nixlore.dev>
 In-Reply-To: <38939@nixpkgs.nixlore.dev>
 References: <38939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939/commits/6a45d0b1791ae7f35f5b1478416893e8782fbd71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939/commits/1c84ac797d84b6f2eb086dcc8aeb48f07143b038
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flake8-future-import/default.nix            | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/pip-tools/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
-index 2ece8ba85abc..2612cfde1f50 100644
---- a/pkgs/development/python-modules/flake8-future-import/default.nix
-+++ b/pkgs/development/python-modules/flake8-future-import/default.nix
-@@ -3,27 +3,18 @@
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 752047d04f7e..abe2dff6441b 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -3,12 +3,12 @@
  
  buildPythonPackage rec {
-   pname = "flake8-future-import";
--  name = "${pname}-${version}";
--  version = "0.4.3";
-+  version = "0.4.5";
-+
-   # PyPI tarball doesn't include the test suite
-   src = fetchFromGitHub {
-     owner = "xZise";
-     repo = "flake8-future-import";
-     rev = version;
--    sha256 = "0622bdcfa588m7g8igag6hf4rhjdwh74yfnrjwlxw4vlqhg344k4";
-+    sha256 = "00fpxa6g8cabybnciwnpsbg60zhgydc966jgwyyggw1pcg0frdqr";
+   pname = "pip-tools";
+-  version = "1.11.0";
++  version = "2.0.1";
+   name = pname + "-" + version;
+ 
+   src = fetchurl {
+     url = "mirror://pypi/p/pip-tools/${name}.tar.gz";
+-    sha256 = "ba427b68443466c389e3b0b0ef55f537ab39344190ea980dfebb333d0e6a50a3";
++    sha256 = "81abea4ba206051ddaf90854b7302849002fdd0084450d2dd7f5c44a6d0ddf16";
    };
  
--  patches = [
--    # Tests in 0.4.3 are broken. We can remove this patch after
--    # the next release.
--    (fetchurl {
--      url = "https://github.com/xZise/flake8-future-import/commit/b4f5a06b22c574fb5270574d1420715667768d5c.patch";
--      sha256 = "06n9ggz9p9kiwjb3vmaj44pm5vi4nhgzjfn7i730m85xn67xzmyn";
--    })
--  ];
--
--
-   propagatedBuildInputs = [ flake8 six ];
-+
-   meta = {
-     homepage = https://github.com/xZise/flake8-future-import;
-     description = "A flake8 extension to check for the imported __future__ modules to make it easier to have a consistent code base";
+   LC_ALL = "en_US.UTF-8";
+@@ -22,6 +22,8 @@ buildPythonPackage rec {
+     "test_generate_hashes_without_interfering_with_each_other"
+     "test_realistic_complex_sub_dependencies"
+     "test_generate_hashes_with_editable"
++    "test_filter_pip_markes"
++    "test_get_hashes_local_repository_cache_miss"
+     # Expect specific version of "six":
+     "test_editable_package"
+     "test_input_file_without_extension"
