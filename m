@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] testssl: 2.9.5-4 -> 2.9.5-5
-Date: Sat, 14 Apr 2018 14:46:09 +0000
-Message-ID: <38936.rc181554221@nixpkgs.nixlore.dev>
-In-Reply-To: <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
-References: <38936@nixpkgs.nixlore.dev> <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
+Date: Sat, 14 Apr 2018 14:50:03 +0000
+Message-ID: <38936.c381334317@nixpkgs.nixlore.dev>
+In-Reply-To: <38936@nixpkgs.nixlore.dev>
+References: <38936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936#discussion_r181554221
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936#issuecomment-381334317
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
-> @@ -12,21 +10,21 @@ in stdenv.mkDerivation rec {
-> [...]
->    };
->  
->    patches = [ ./testssl.patch ];
->  
->    postPatch = ''
->      substituteInPlace testssl.sh                                               \
-> -      --replace /bin/pwd                    ${pwdBinPath}                      \
-> +      --replace /bin/pwd                    ${coreutils}/bin/pwd               \
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38936&attempt_id=09e52c38-8602-4fef-907a-e1f7feeb44d3)
 
-I can't find `/bin/pwd` in testssl.sh
+Attempted: testssl
+
+Partial log (click to expand)
+```
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5/bin 
+patching script interpreter paths in /nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5
+/nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5/bin/testssl.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5...
+/nix/store/zad7pxgc3v84yc8n0vqf63x7brw8ixmd-testssl.sh-2.9.5-5
+```
