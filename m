@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.fpylll: init at 0.3.0dev
-Date: Sat, 14 Apr 2018 09:33:10 +0000
-Message-ID: <38790.c381316649@nixpkgs.nixlore.dev>
-In-Reply-To: <38790@nixpkgs.nixlore.dev>
-References: <38790@nixpkgs.nixlore.dev>
+Subject: nixos-install fails with "No such file or directory"
+Date: Sat, 14 Apr 2018 10:00:52 +0000
+Message-ID: <38928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38790#issuecomment-381316649
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38928
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38790&attempt_id=7ef58368-d418-45fa-b3ba-f3e096325527)
+## Issue description
 
-Attempted: python2.pkgs.fpylll, python3.pkgs.fpylll
+I'm installing a nixos system from my working and running nixos desktop (Thinkpad x220). After creating the partitions and filesystems, mounting to `/mnt` and `/mnt/boot`, editing the configuration I execute:
+```
+$ sudo nixos-install --root /mnt
+building the configuration in /mnt/etc/nixos/configuration.nix...
+copying channel...
+installing the boot loader...
+setting up /etc...
+Copied "/nix/store/dzrd8yxh9r1bwisphg3z47dxrxlgskv1-systemd-237/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/systemd/systemd-bootx64.efi".
+Copied "/nix/store/dzrd8yxh9r1bwisphg3z47dxrxlgskv1-systemd-237/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
+Failed to create EFI Boot variable entry: No such file or directory
+Traceback (most recent call last):
+  File "/nix/store/hkrdajjvfvzcwvknsvw2lhxacl0n6m6z-systemd-boot-builder.py", line 210, in <module>
+    main()
+  File "/nix/store/hkrdajjvfvzcwvknsvw2lhxacl0n6m6z-systemd-boot-builder.py", line 185, in main
+    subprocess.check_call(["/nix/store/dzrd8yxh9r1bwisphg3z47dxrxlgskv1-systemd-237/bin/bootctl", "--path=/boot", "install"])
+  File "/nix/store/lp7x6ziq5b2zihgad0i8a28xxvz5vnrr-python3-3.6.4/lib/python3.6/subprocess.py", line 291, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/nix/store/dzrd8yxh9r1bwisphg3z47dxrxlgskv1-systemd-237/bin/bootctl', '--path=/boot', 'install']' returned non-zero exit status 1.
+```
+### Steps to reproduce
 
-Partial log (click to expand)
-```
-                 from memoryviewattrs.cpp:580:
-/nix/store/i8py6fv0irvkl3s3kndqpw8szl1rzcic-python3.6-numpy-1.14.2/lib/python3.6/site-packages/numpy/core/include/numpy/npy_1_7_deprecated_api.h:15:2: warning: #warning "Using deprecated NumPy API, disable it by " "#defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION" [-Wcpp]
- #warning "Using deprecated NumPy API, disable it by " \
-  ^~~~~~~
-acquired default
-acquired Global_A
-building of '/nix/store/l60jan1mgs2yd0lnkmsprzjapx4rynv9-python3.6-Cython-0.28.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/bc3rqbznfssmzrpc90wgm6aygjqpb60v-python3.6-cysignals-1.6.9.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nmrkn3c8lb7yvvkd4a42g90grba3qyrg-python3.6-fpylll-0.3.0dev.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/ibiqnqwa42cjpi1bpnfvvdclmjnzicfm-python2.7-fpylll-0.3.0dev.drv', '/nix/store/nmrkn3c8lb7yvvkd4a42g90grba3qyrg-python3.6-fpylll-0.3.0dev.drv' failed
-```
+Not sure.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.131953.cc95cbed4a2 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.131953.cc95cbed4a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/38928
