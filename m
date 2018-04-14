@@ -1,37 +1,29 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.splLegacyCrypto: fix build
-Date: Sat, 14 Apr 2018 16:52:28 +0000
-Message-ID: <38942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splLegacyCrypto: fix build
+Date: Sat, 14 Apr 2018 16:52:29 +0000
+Message-ID: <38942.patch.b48ba55ab11b@nixpkgs.nixlore.dev>
+In-Reply-To: <38942@nixpkgs.nixlore.dev>
+References: <38942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38942/commits/b48ba55ab11bbf49170019036e30da560c2c49de
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`linuxPackages.splLegacyCrypto` didn't build. Add missing patch (same as `splUnstable`).
-
-Please backport to 18.03.
-
-/cc @Mic92
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/spl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38942
-base-commit: eeb27ae6ab92b6e4c162119b7e528cfbd94fca4f
+diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
+index 2550e6d28f6c..7c37d18c8684 100644
+--- a/pkgs/os-specific/linux/spl/default.nix
++++ b/pkgs/os-specific/linux/spl/default.nix
+@@ -78,5 +78,6 @@ in
+       version = "2018-01-24";
+       rev = "23602fdb39e1254c669707ec9d2d0e6bcdbf1771";
+       sha256 = "09py2dwj77f6s2qcnkwdslg5nxb3hq2bq39zpxpm6msqyifhl69h";
++      patches = [ ./install_prefix.patch ];
+     };
+ }
