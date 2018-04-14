@@ -1,15 +1,17 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Sat, 14 Apr 2018 12:09:00 +0000
-Message-ID: <33673.c381324706@nixpkgs.nixlore.dev>
-In-Reply-To: <33673@nixpkgs.nixlore.dev>
-References: <33673@nixpkgs.nixlore.dev>
+Subject: Re: browserpass does not taltk to firefox 57
+Date: Sat, 14 Apr 2018 13:23:28 +0000
+Message-ID: <33748.c381328981@nixpkgs.nixlore.dev>
+In-Reply-To: <33748@nixpkgs.nixlore.dev>
+References: <33748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-381324706
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33748#issuecomment-381328981
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry it seems that trying to make a PR from the 18.03 release was not such a good idea... I've rebased my work on unstable.
+> Using browserpass-ce I get the suggestions but when clicking on them, it only displays "Error: An unexpected error occurred".
+
+@wucke13 Could you try repeating this with the browser console open? (`Ctrl`-`Shift`-`J` to open the browser console.) That may give a more detailed error message.
