@@ -1,29 +1,17 @@
-From: "xeji" <xeji@cat3.de>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splLegacyCrypto: fix build
-Date: Sat, 14 Apr 2018 16:52:29 +0000
-Message-ID: <38942.patch.b48ba55ab11b@nixpkgs.nixlore.dev>
-In-Reply-To: <38942@nixpkgs.nixlore.dev>
-References: <38942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] thunderbird: pass less non-standard flags
+Date: Sat, 14 Apr 2018 17:00:21 +0000
+Message-ID: <38943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38942/commits/b48ba55ab11bbf49170019036e30da560c2c49de
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38943
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/spl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Prerequisite to https://github.com/NixOS/nixpkgs/pull/36449. Not tested yet.
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 2550e6d28f6c..7c37d18c8684 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -78,5 +78,6 @@ in
-       version = "2018-01-24";
-       rev = "23602fdb39e1254c669707ec9d2d0e6bcdbf1771";
-       sha256 = "09py2dwj77f6s2qcnkwdslg5nxb3hq2bq39zpxpm6msqyifhl69h";
-+      patches = [ ./install_prefix.patch ];
-     };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38943
+base-commit: ecf8095e9101f273684d72aa7e3b94266310aa1d
