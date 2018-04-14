@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testssl: 2.9.5-4 -> 2.9.5-5
-Date: Sat, 14 Apr 2018 18:36:32 +0000
-Message-ID: <38936.rc181559977@nixpkgs.nixlore.dev>
-In-Reply-To: <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
-References: <38936@nixpkgs.nixlore.dev> <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
+Subject: Re: kde-gtk-config: GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+Date: Sat, 14 Apr 2018 18:40:09 +0000
+Message-ID: <38919.c381350619@nixpkgs.nixlore.dev>
+In-Reply-To: <38919@nixpkgs.nixlore.dev>
+References: <38919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936#discussion_r181559977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38919#issuecomment-381350619
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
-> @@ -12,22 +11,33 @@ in stdenv.mkDerivation rec {
-> [...]
-> -  patches = [ ./testssl.patch ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [
-> +    coreutils # for pwd and printf
-> +    dnsutils  # for dig
-> +    nettools  # for hostname
-> +    openssl   # for openssl
-> +    openssl   # for openssl
+Thanks for the info
 
-The line is there twice
+So adding wrapGAppsHook to native build inputs of kde-gtk-config should be enough?
