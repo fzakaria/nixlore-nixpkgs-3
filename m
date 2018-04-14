@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {cc,bintools}-wrapper: fix removal of unsupported hardening flags
-Date: Sat, 14 Apr 2018 22:31:24 +0000
-Message-ID: <38941.merged.1523745084@nixpkgs.nixlore.dev>
-In-Reply-To: <38941@nixpkgs.nixlore.dev>
-References: <38941@nixpkgs.nixlore.dev>
+Subject: Re: Google cloud image for 18.03 is not public.
+Date: Sat, 14 Apr 2018 22:34:23 +0000
+Message-ID: <38623.c381365363@nixpkgs.nixlore.dev>
+In-Reply-To: <38623@nixpkgs.nixlore.dev>
+References: <38623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38941
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38623#issuecomment-381365363
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c0e58f80748b8fb120f1ff674240c37dcf8396cf.
+Having the same issue
