@@ -1,23 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lrittel" <lrittel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add option to build with gtk support
-Date: Sat, 14 Apr 2018 23:34:46 +0000
-Message-ID: <38930.rc181566367@nixpkgs.nixlore.dev>
-In-Reply-To: <38930.rc181565644@nixpkgs.nixlore.dev>
-References: <38930@nixpkgs.nixlore.dev> <38930.rc181565644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kalarm: init
+Date: Sat, 14 Apr 2018 23:36:55 +0000
+Message-ID: <38953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930#discussion_r181566367
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38953
+X-GitHub-Login: lrittel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13870,6 +13870,7 @@ with pkgs;
->    qemu_xen_4_10-light = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xen_4_10-light; });
->  
->    qemu_test = lowPrio (qemu.override { hostCpuOnly = true; nixosTestRunner = true; });
-> +  qemu_test_gtk = lowPrio (qemu.override { hostCpuOnly = true; nixosTestRunner = true; gtkSupport = true; });
+###### Motivation for this change
 
-Instead of creating more variants, we could also consider enabling gtk support by default. Probably just a question of closure size...
-Edit: building with gtk support increases `qemu_test` closure size from 240MB to 349MB.
+The KAlarm program is not packaged yet although it is a part of the kdepim applications.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38953
+base-commit: dfd470466ba78ea8813e933a5078f08f2134153d
