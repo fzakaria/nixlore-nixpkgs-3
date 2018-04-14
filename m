@@ -1,10 +1,12 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdnssd: fix service
-Date: Sat, 14 Apr 2018 17:52:25 +0000
-Message-ID: <38944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdnssd: fix service
+Date: Sat, 14 Apr 2018 17:52:26 +0000
+Message-ID: <38944.patch.8b6e505b78d5@nixpkgs.nixlore.dev>
+In-Reply-To: <38944@nixpkgs.nixlore.dev>
+References: <38944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38944/commits/8b6e505b78d53a2a1813bb59f724e1661c2b3c98
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,39 @@ rdnssd did not start properly in 18.03:
 
 Leaving /run/rdnssd owned by root and moving resolv.conf into a separate
 subdir owned by rdnssd fixes this.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/rdnssd.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38944
-base-commit: 997ead8ad0f3bded53c71ada0ab2d0a8c86a4b4c
+diff --git a/nixos/modules/services/networking/rdnssd.nix b/nixos/modules/services/networking/rdnssd.nix
+index a102242eae71..a8b005cf41cf 100644
+--- a/nixos/modules/services/networking/rdnssd.nix
++++ b/nixos/modules/services/networking/rdnssd.nix
+@@ -42,13 +42,14 @@ in
+ 
+       preStart = ''
+         # Create the proper run directory
+-        mkdir -p /run/rdnssd
+-        touch /run/rdnssd/resolv.conf
+-        chown -R rdnssd /run/rdnssd
++        mkdir -p /run/rdnssd/resolv
++        touch /run/rdnssd/resolv/resolv.conf
++        chown root /run/rdnssd
++        chown -R rdnssd /run/rdnssd/resolv
+ 
+         # Link the resolvconf interfaces to rdnssd
+         rm -f /run/resolvconf/interfaces/rdnssd
+-        ln -s /run/rdnssd/resolv.conf /run/resolvconf/interfaces/rdnssd
++        ln -s /run/rdnssd/resolv/resolv.conf /run/resolvconf/interfaces/rdnssd
+         ${mergeHook}
+       '';
+ 
+@@ -58,7 +59,7 @@ in
+       '';
+ 
+       serviceConfig = {
+-        ExecStart = "@${pkgs.ndisc6}/bin/rdnssd rdnssd -p /run/rdnssd/rdnssd.pid -r /run/rdnssd/resolv.conf -u rdnssd -H ${mergeHook}";
++        ExecStart = "@${pkgs.ndisc6}/bin/rdnssd rdnssd -p /run/rdnssd/rdnssd.pid -r /run/rdnssd/resolv/resolv.conf -u rdnssd -H ${mergeHook}";
+         Type = "forking";
+         PIDFile = "/run/rdnssd/rdnssd.pid";
+       };
