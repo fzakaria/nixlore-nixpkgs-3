@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.66.1 -> 0.67.0
-Date: Sat, 14 Apr 2018 19:57:59 +0000
-Message-ID: <38931.merged.1523735879@nixpkgs.nixlore.dev>
-In-Reply-To: <38931@nixpkgs.nixlore.dev>
-References: <38931@nixpkgs.nixlore.dev>
+Subject: Re: kde-gtk-config: GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+Date: Sat, 14 Apr 2018 20:03:15 +0000
+Message-ID: <38919.c381356606@nixpkgs.nixlore.dev>
+In-Reply-To: <38919@nixpkgs.nixlore.dev>
+References: <38919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38931
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38919#issuecomment-381356606
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2cd43efe865b8f3114796f1d6d8dd088b215f76.
+If the package contains something that can be wrapped, sure.
