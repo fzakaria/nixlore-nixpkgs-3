@@ -1,27 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lcalc: init at 1.23
-Date: Sat, 14 Apr 2018 10:33:22 +0000
-Message-ID: <38796.rc181548638@nixpkgs.nixlore.dev>
-In-Reply-To: <38796.patch.88ec61f7ca9d@nixpkgs.nixlore.dev>
-References: <38796@nixpkgs.nixlore.dev> <38796.patch.88ec61f7ca9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: add option to build with gtk support
+Date: Sat, 14 Apr 2018 10:44:02 +0000
+Message-ID: <38930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38796#discussion_r181548638
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/lcalc/default.nix b/pkgs/development/libraries/science/math/lcalc/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    })
-> +
-> +    # based on gentoos makefile patch -- fix paths, adhere to flags
-> +    ./makefile.patch
-> +  ];
-> +
-> +  installFlags = [
-> +    "DESTDIR=${placeholder "out"}"
+###### Motivation for this change
 
-Can you try using prefix here too?
+Fix #30889 . Default SDL rendering of `qemu` window is ugly and often not readable, in particular when using a tiling window manager.
+
+Add a build option `gtkSupport` to build `qemu` with gtk3 support.
+
+Edit: modified to enable gtk support by default, except for `qemu_xen` (doesn't need graphics at all).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38930
+base-commit: f5866564c8dd3c98f61773b582994a05653f0c9d
