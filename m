@@ -1,24 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
-Date: Sat, 14 Apr 2018 14:44:59 +0000
-Message-ID: <38837.r112209743@nixpkgs.nixlore.dev>
-In-Reply-To: <38837@nixpkgs.nixlore.dev>
-References: <38837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 2.9.5-4 -> 2.9.5-5
+Date: Sat, 14 Apr 2018 14:46:09 +0000
+Message-ID: <38936.rc181554221@nixpkgs.nixlore.dev>
+In-Reply-To: <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
+References: <38936@nixpkgs.nixlore.dev> <38936.patch.0bc3b88eed25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837#pullrequestreview-112209743
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38936#discussion_r181554221
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
+> @@ -12,21 +10,21 @@ in stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+>    patches = [ ./testssl.patch ];
+>  
+>    postPatch = ''
+>      substituteInPlace testssl.sh                                               \
+> -      --replace /bin/pwd                    ${pwdBinPath}                      \
+> +      --replace /bin/pwd                    ${coreutils}/bin/pwd               \
 
-One of the tests broke (buildImageWithNixDb).
-
-```
-$ nix-build nixos/release.nix -A tests.docker-tools
-docker: must succeed: docker load --input='/nix/store/i8m0p37qm8k492n40z9b3fhr7mwxsphs-docker-image-nix.tar.gz'
-docker# Error processing tar file(duplicates of file paths not supported):
-docker: exit status 1
-```
+I can't find `/bin/pwd` in testssl.sh
