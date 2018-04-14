@@ -1,20 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "psifidotos" <psifidotos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.splLegacyCrypto: fix build
-Date: Sat, 14 Apr 2018 17:09:00 +0000
-Message-ID: <38942.c381344160@nixpkgs.nixlore.dev>
-In-Reply-To: <38942@nixpkgs.nixlore.dev>
-References: <38942@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock: customizations are not preserved after process ends
+Date: Sat, 14 Apr 2018 17:09:29 +0000
+Message-ID: <38938.c381344197@nixpkgs.nixlore.dev>
+In-Reply-To: <38938@nixpkgs.nixlore.dev>
+References: <38938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38942#issuecomment-381344160
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938#issuecomment-381344197
+X-GitHub-Login: psifidotos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.03:
+has been reported here: https://github.com/psifidotos/Latte-Dock/issues/980
 
-[detached HEAD e695a743370] splLegacyCrypto: fix build
- Author: xeji <xeji@cat3.de>
- Date: Sat Apr 14 18:48:19 2018 +0200
- 1 file changed, 1 insertion(+)
+as a workaround until the fix lands in master version you can do the following:
+
+1. close Latte
+2. change file permissions for all layouts in `~/.config/latte` and make them writeable from the user.
+3. start Latte
