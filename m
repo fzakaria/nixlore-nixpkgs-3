@@ -1,35 +1,37 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] extundelete: fix build with e2fsprogs 1.44
-Date: Sat, 14 Apr 2018 23:47:56 +0000
-Message-ID: <38954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] extundelete: fix build with e2fsprogs 1.44
+Date: Sat, 14 Apr 2018 23:47:57 +0000
+Message-ID: <38954.patch.0a74fca53584@nixpkgs.nixlore.dev>
+In-Reply-To: <38954@nixpkgs.nixlore.dev>
+References: <38954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38954/commits/0a74fca53584571a42e34a7a97eb71d55beac537
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Didn't build  with `e2fsprogs` 1.44 because one of the inode fields was renamed and repurposed.
-
-Please backport to 18.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/extundelete/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38954
-base-commit: dfd470466ba78ea8813e933a5078f08f2134153d
+diff --git a/pkgs/tools/filesystems/extundelete/default.nix b/pkgs/tools/filesystems/extundelete/default.nix
+index a30709d4c920..e0c5ea3def4e 100644
+--- a/pkgs/tools/filesystems/extundelete/default.nix
++++ b/pkgs/tools/filesystems/extundelete/default.nix
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ e2fsprogs ];
+ 
++  # inode field i_dir_acl was repurposed as i_size_high in e2fsprogs 1.44,
++  # breaking the build
++  patchPhase = ''
++    substituteInPlace src/insertionops.cc \
++      --replace "Directory ACL:" "High 32 bits of size:" \
++      --replace "inode.i_dir_acl" "inode.i_size_high"
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Utility that can recover deleted files from an ext3 or ext4 partition";
+     homepage = http://extundelete.sourceforge.net/;
