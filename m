@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lcalc: init at 1.23
-Date: Sat, 14 Apr 2018 08:15:03 +0000
-Message-ID: <38796.c381312572@nixpkgs.nixlore.dev>
-In-Reply-To: <38796@nixpkgs.nixlore.dev>
-References: <38796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubiks: init at 20070917
+Date: Sat, 14 Apr 2018 08:15:38 +0000
+Message-ID: <38803.rc181545602@nixpkgs.nixlore.dev>
+In-Reply-To: <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
+References: <38803@nixpkgs.nixlore.dev> <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38796#issuecomment-381312572
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#discussion_r181545602
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38796&attempt_id=e82c5ee9-62a8-493c-a8a5-aa5efb13b48f)
+> diff --git a/pkgs/development/libraries/science/math/rubiks/default.nix b/pkgs/development/libraries/science/math/rubiks/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  '';
+> +
+> +  # everything is done in `make install`
+> +  buildPhase = "true";
+> +
+> +  installFlags = [
+> +    "DESTDIR=${placeholder "out"}"
+> +    "PREFIX="
 
-Attempted: lcalc
-
-Partial log (click to expand)
-```
-install -m 644 -t /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23/include/libLfunction ../include/*.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23
-shrinking /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23/lib/libLfunction.so
-shrinking /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23/bin/lcalc
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23/lib  /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23/bin
-patching script interpreter paths in /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23
-checking for references to /build in /nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23...
-/nix/store/l28wczfq5xfxdljd0g08rn5y0m1zvyy2-lcalc-1.23
-```
+Normally, setting the prefix is preferred.
