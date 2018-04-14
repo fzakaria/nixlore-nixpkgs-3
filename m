@@ -1,35 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pulseaudio: pulseaudio.enable should imply sound.enable
-Date: Sat, 14 Apr 2018 18:15:50 +0000
-Message-ID: <38945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pulseaudio: pulseaudio.enable should imply sound.enable
+Date: Sat, 14 Apr 2018 18:15:51 +0000
+Message-ID: <38945.patch.02dfbab3bed6@nixpkgs.nixlore.dev>
+In-Reply-To: <38945@nixpkgs.nixlore.dev>
+References: <38945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38945/commits/02dfbab3bed6c1a2acf594c3245baada7e4ed6d1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cc @fpletz
-
-otherwise people get confused if the sound card does not save states
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/pulseaudio.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38945
-base-commit: 054f4f9c554b10812513ab502d559114ac6f51d2
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index a9c5fc75660d..90cea47b70ae 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -214,6 +214,8 @@ in {
+     (mkIf cfg.enable {
+       environment.systemPackages = [ overriddenPackage ];
+ 
++      sound.enable = true;
++
+       environment.etc = [
+         { target = "asound.conf";
+           source = alsaConf; }
