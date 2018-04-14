@@ -1,76 +1,192 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "rahul6612" <rahul6612@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenRA 20180307 fails to run mods on Gentoo Linux
-Date: Sat, 14 Apr 2018 05:40:56 +0000
-Message-ID: <38925@nixpkgs.nixlore.dev>
+Subject: production.py setting not migrating nor collectstatic files properly & OSError: [Errno 30] Read-only file system
+Date: Sat, 14 Apr 2018 06:58:24 +0000
+Message-ID: <38926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38925
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38926
+X-GitHub-Login: rahul6612
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-On Gentoo Linux (testing branch with the ~amd64 keyword accepted in /etc/portage/make.conf) I installed Nix using the installer script on the website, then I ran:
-```bash
-nix-env -i openra
-```
-after environment variables were properly set. It installed OpenRA 20180307 without a problem, then I ran `openra`, it started the mod-selecting dialog without a problem. No matter which mod I choose I got the command-line output:
-```bash
-Fontconfig warning: line 5: unknown element "its:rules"
-Fontconfig warning: line 6: unknown element "its:translateRule"
-Fontconfig error: line 6: invalid attribute 'translate'
-Fontconfig error: line 6: invalid attribute 'selector'
-Fontconfig error: line 7: invalid attribute 'xmlns:its'
-Fontconfig error: line 7: invalid attribute 'version'
-Fontconfig warning: line 9: unknown element "description"
-Fontconfig error: Cannot load default config file
-Gtk-Message: 15:25:41.290: GtkDialog mapped without a transient parent. This is disc
+i deployed my website on heroku but when i am trying to run this command **heroku run python manage.py collectstatic ** its show the error OSError: [Errno 30] Read-only file system: '/static_in_env' and the majaor problem is that it try to collect static files according to directory of local.py settings not production.py setting. and
+when i run the command heroku run python manage.py migrate its showing this
+heroku run python manage.py migrate Running python manage.py migrate on ⬢ flyingstore... up, run.3581 (Free) Operations to perform: Synchronize unmigrated apps: django_filters, crispy_forms, staticfiles, messages Apply all migrations: orders, admin, sites, products, auth, sessions, carts, contenttypes, registration, newsletter Synchronizing apps without migrations: Creating tables... Running deferred SQL... Installing custom SQL... Running migrations: No migrations to apply.
 
-(zenity:15620): Gtk-WARNING **: 15:25:41.293: Could not find the icon 'pan-down-symbolic'. The 'hicolor' theme
-was not found either, perhaps you need to install it.
-You can get a copy from:
-        http://icon-theme.freedesktop.org/releases
-exception inside UnhandledException handler: An exception was thrown by the type initializer for System.Console
+HERE is my `production.py` file is
+```py
+from django.conf import settings
+if not settings.DEBUG:
+import os
 
-[ERROR] FATAL UNHANDLED EXCEPTION: System.TypeInitializationException: An exception was thrown by the type initializer for System.Console ---> System.TypeInitializationException: An exception was thrown by the type initializer for System.ConsoleDriver ---> System.Exception: Magic number is wrong: 542
-  at System.TermInfoReader.ReadHeader (System.Byte[] buffer, System.Int32& position) [0x00000] in <filename unknown>:0 
-  at System.TermInfoReader..ctor (System.String term, System.String filename) [0x00000] in <filename unknown>:0 
-  at System.TermInfoDriver..ctor (System.String term) [0x00000] in <filename unknown>:0 
-  at System.ConsoleDriver.CreateTermInfoDriver (System.String term) [0x00000] in <filename unknown>:0 
-  at System.ConsoleDriver..cctor () [0x00000] in <filename unknown>:0 
-  --- End of inner exception stack trace ---
-  at System.Console.SetupStreams (System.Text.Encoding inputEncoding, System.Text.Encoding outputEncoding) [0x00000] in <filename unknown>:0 
-  at System.Console..cctor () [0x00000] in <filename unknown>:0 
-  --- End of inner exception stack trace ---
-  at System.Diagnostics.Process.Start_noshell (System.Diagnostics.ProcessStartInfo startInfo, System.Diagnostics.Process process) [0x00000] in <filename unknown>:0 
-  at System.Diagnostics.Process.Start_common (System.Diagnostics.ProcessStartInfo startInfo, System.Diagnostics.Process process) [0x00000] in <filename unknown>:0 
-  at System.Diagnostics.Process.Start (System.Diagnostics.ProcessStartInfo startInfo) [0x00000] in <filename unknown>:0 
-  at OpenRA.Platform.GetCurrentPlatform () [0x00000] in <filename unknown>:0 
-```
-and it crashed.
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-### Steps to reproduce
-On Gentoo Linux (testing branch), with an Xorg server all set up and running i3, run:
-```bash
-curl https://nixos.org/nix/install | sh
-nix-env -i openra
-openra
-```
-then in the dialog that pops up select whichever mod you want. It should then crash and you should get the above output at the command-line. This error may not be Nix-specific as OpenRA 20180307 installed via an ebuild I wrote on Gentoo also crashed with a similar error (the specific one is https://gist.github.com/fusion809/d6f47fa6ce04aa193b8aa7230ba0496f).
+SECRET_KEY = 'csqwlmc8s55o($rt6ozh7u+ui9zb-et00w$d90j8$^!nvj41_r'
 
-## Technical details
-`nix-shell -p nix-info --run "nix-info -m"` returns:
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.2-gentoo, Gentoo, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(fusion809): `"nixpkgs-18.09pre135295.392874b9b14"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/fusion809/channels/nixpkgs`
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = False
+
+ADMINS = (
+	("rahul", "rahulverma6612@gmail.com"),
+
+	)
+
+ALLOWED_HOSTS = ["flyingstore.herokuapp.com"]
+
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'yourgmail@gmail.com'
+EMAIL_HOST_PASSWORD = 'yourpassword'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+
+# Application definition
+
+INSTALLED_APPS = (
+	# django app
+	'django.contrib.admin',
+	'django.contrib.auth',
+	'django.contrib.contenttypes',
+	'django.contrib.sessions',
+	'django.contrib.sites',
+	'django.contrib.messages',
+	'django.contrib.staticfiles',
+
+	'crispy_forms',
+	'django_filters',
+	'registration',
+
+	'carts',
+	'newsletter',
+	'orders',
+	'products',
+	'storages',
+	'boto',
+)
+MIDDLEWARE_CLASSES = (
+    'django.contrib.sessions.middleware.SessionMiddleware',
+	'whitenoise.middleware.WhiteNoiseMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+)
+
+ROOT_URLCONF = 'ecommerce2.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(BASE_DIR, "templates")],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'ecommerce2.wsgi.application'
+
+
+# Database
+
+
+# from .db_password import DBPASS
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'flying_store',
+        'USER': "postgres",
+        'PASSWORD': 'Rahul6612x',
+		'HOST': '',
+		'PORT': ''
+    }
+}
+import dj_database_url
+
+db_from_env = dj_database_url.config()
+DATABASES['default'].update(db_from_env)
+
+
+# Internationalization
+
+
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'UTC'
+
+USE_I18N = True
+
+USE_L10N = True
+
+USE_TZ = True
+
+
+
+
+
+# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+
+
+STATIC_URL = '/static/'
+MEDIA_URL = '/media/'
+
+STATICFILES_DIRS = (
+	os.path.join(BASE_DIR, "static-storage"),
+)
+STATICFILES_STORAGE = 'whitenoise.django.GzipManifestStaticFilesStorage'
+
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'live-static-files', 'static-root')
+MEDIA_ROOT = os.path.join(BASE_DIR, 'live-static-files', 'media-root')
+
+
+
+
+
+STATICFILES_FINDERS = (
+	'django.contrib.staticfiles.finders.FileSystemFinder',
+	'django.contrib.staticfiles.finders.AppDirectoriesFinder',
+
+)
+
+#Crispy FORM TAGs SETTINGS
+CRISPY_TEMPLATE_PACK = 'bootstrap3'
+
+
+#DJANGO REGISTRATION REDUX SETTINGS
+ACCOUNT_ACTIVATION_DAYS = 7
+REGISTRATION_AUTO_LOGIN = True
+SITE_ID = 1
+LOGIN_REDIRECT_URL = '/'
+BRAINTREE_PUBLIC = "2f8dqqhqs7wz95t8"
+BRAINTREE_PRIVATE = "9d2f9ddfaefd81d6af09d537017d86c4"
+BRAINTREE_MERCHANT_ID = "68nvwyj4qsz7rnzc"
+BRAINTREE_ENVIRONEMNT = "Sandbox" 
 ```
-EDIT: Oh and this problem doesn't exist on NixOS 18.03.
+The STATIC_ROOT and MEDIA_ROOT configuration is like this
+src(root of my application) inside src manage.py file is there src--->manage.py live-static-files (folder as same label of manage.py file)--->media-root(folder inside live-static-files) static-root(same label on media-root)
+
+when i am running heroku run python manage.py collectstatic then it try to collect static file here
+
+/static_in_env which is in my ## local.py file
+why its happening even my local.py file is inside the .gitignore file
+it should collect the staticfiles here '/live-static-files' ' according to my production.py settings
+but its try to do according local.py settings
+
+please tell me what should i do so it work fine
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/38925
+GitHub: https://github.com/NixOS/nixpkgs/issues/38926
