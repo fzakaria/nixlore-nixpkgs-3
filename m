@@ -1,32 +1,49 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iputils: enable rarpd
-Date: Sun, 15 Apr 2018 08:35:18 +0000
-Message-ID: <38956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iputils: enable rarpd
+Date: Sun, 15 Apr 2018 08:35:19 +0000
+Message-ID: <38956.patch.2331332459a4@nixpkgs.nixlore.dev>
+In-Reply-To: <38956@nixpkgs.nixlore.dev>
+References: <38956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38956/commits/2331332459a436fd39c9d92579a811deedef285f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's useful for some obscure little use cases…
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also add self to maintainers
 ---
+ pkgs/os-specific/linux/iputils/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38956
-base-commit: fdc21ac57ac62200c68908e2e8390861bde67651
+diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
+index 3fc4f3b23774..d2eab02f6753 100644
+--- a/pkgs/os-specific/linux/iputils/default.nix
++++ b/pkgs/os-specific/linux/iputils/default.nix
+@@ -35,20 +35,21 @@ stdenv.mkDerivation rec {
+   installPhase =
+     ''
+       mkdir -p $out/bin
+-      cp -p ping tracepath clockdiff arping rdisc $out/bin/
++      cp -p ping tracepath clockdiff arping rdisc rarpd $out/bin/
+       if [ -x ninfod/ninfod ]; then
+         cp -p ninfod/ninfod $out/bin
+       fi
+ 
+       mkdir -p $out/share/man/man8
+       cp -p \
+-        doc/clockdiff.8 doc/arping.8 doc/ping.8 doc/rdisc.8 doc/tracepath.8 doc/ninfod.8 \
++        doc/clockdiff.8 doc/arping.8 doc/ping.8 doc/rdisc.8 doc/rarpd.8 doc/tracepath.8 doc/ninfod.8 \
+         $out/share/man/man8
+     '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://github.com/iputils/iputils;
+     description = "A set of small useful utilities for Linux networking";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ lheckemann ];
+   };
+ }
