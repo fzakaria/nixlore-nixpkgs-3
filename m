@@ -1,15 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WIP: Updating mediathekview and removing zdfmediathk
-Date: Sun, 15 Apr 2018 12:09:36 +0000
-Message-ID: <38949.c381401575@nixpkgs.nixlore.dev>
-In-Reply-To: <38949@nixpkgs.nixlore.dev>
-References: <38949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysensors: init at 2017-07-13
+Date: Sun, 15 Apr 2018 12:10:57 +0000
+Message-ID: <38957.rc181580546@nixpkgs.nixlore.dev>
+In-Reply-To: <38957.rc181578416@nixpkgs.nixlore.dev>
+References: <38957@nixpkgs.nixlore.dev> <38957.rc181578416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38949#issuecomment-381401575
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38957#discussion_r181580546
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest opening a PR for this, with WIP in the title to make it clear that it shouldn't be merged yet (and closing this issue). This makes discussing the issue and specific changes you've made a lot more convenient.
+> diff --git a/pkgs/development/python-modules/pysensors/default.nix b/pkgs/development/python-modules/pysensors/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, buildPythonPackage, fetchFromGitHub, lm_sensors }:
+> +buildPythonPackage rec {
+> +  version = "2018-04-15";
+> +  pname = "pysensors";
+> +
+> +  src = fetchFromGitHub {
+
+Yes
