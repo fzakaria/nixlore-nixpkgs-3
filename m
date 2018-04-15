@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nss: 3.35 -> 3.36.1
-Date: Sun, 15 Apr 2018 23:07:41 +0000
-Message-ID: <38974.c381445509@nixpkgs.nixlore.dev>
+Date: Sun, 15 Apr 2018 23:07:47 +0000
+Message-ID: <38974.c381445526@nixpkgs.nixlore.dev>
 In-Reply-To: <38974@nixpkgs.nixlore.dev>
 References: <38974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38974#issuecomment-381445509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38974#issuecomment-381445526
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38974&attempt_id=2088afa5-aec4-491c-bf33-46462e3ac4de)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38974&attempt_id=19b6e364-0c68-4747-bdad-29c84a80ca81)
 
-Attempted: nspr, nss
+Attempted: nss, nspr
 
 Partial log (click to expand)
 ```
