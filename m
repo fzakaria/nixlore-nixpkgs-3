@@ -1,62 +1,38 @@
-From: "Okina Matara" <okinan@protonmail.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] linux_testing_bcachefs: 4.15.2018.03.22 -> 4.15.2018.04.14
-Date: Sun, 15 Apr 2018 09:26:07 +0000
-Message-ID: <38958.patch.9c24f5001abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] gnupg: 2.2.5 -> 2.2.6
+Date: Sun, 15 Apr 2018 09:26:08 +0000
+Message-ID: <38958.patch.ecc5a2bc1531@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/9c24f5001abfd9a7b4682d6baaf4d635a11b71ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/ecc5a2bc153148f7e554c45ca6d6e2d0582d1bb5
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See http://lists.gnu.org/archive/html/info-gnu/2018-04/msg00005.html for
+release information
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
- pkgs/tools/filesystems/bcachefs-tools/default.nix        | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index f5e219bc74e3..1366a11b573c 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,15 +1,15 @@
- { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.15.2018.03.22";
-+  version = "4.15.2018.04.14";
-   modDirVersion = "4.15.0";
-   extraMeta.branch = "master";
-   extraMeta.maintainers = [ stdenv.lib.maintainers.davidak stdenv.lib.maintainers.chiiruno ];
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "919a34d47a68f3e5f00a7ce5efb67748ec31bd62";
--    sha256 = "1j17my3046ry8zdcvf8h2vnij89wkwmv64w3g2pf9lksh2909djw";
-+    rev = "3b7c824e9330a640312fce1b04537c684c1d602c";
-+    sha256 = "1l5ib28qkhrxggn6zj9b2839543anbxk2ip75yizgzlv9vr5m4pk";
-   };
- 
-   extraConfig = ''
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 3684b216cd75..c2e13b75daa9 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -2,12 +2,12 @@
- , keyutils, liburcu, zlib, libaio, zstd }:
- 
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 860c90eb4c9d..87dcbe4e7066 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
  stdenv.mkDerivation rec {
--  name = "bcachefs-tools-unstable-2018-03-20";
-+  name = "bcachefs-tools-unstable-2018-04-10";
+   name = "gnupg-${version}";
  
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
--    rev = "ff5e165532a2eed87700649d03f91a612a58e92a";
--    sha256 = "1mikhffkr4a1yhy36yh70dhgcimcpvdm5mjl5fyni0bpgqrw67dn";
-+    rev = "c598d91dcb0c7e95abdacb2711898ae14ab52ca1";
-+    sha256 = "1mglw6p1145nryn8babkg2hj778kqa0vrzjbdp9kxjlyb3fksmff";
+-  version = "2.2.5";
++  version = "2.2.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "0mzgibq4dpxh3i9anmwg12xdjry28y83icafhx3j3djg5niqk89z";
++    sha256 = "110rf476l3cgn52gh9ia5y0y06y2ialq9dqc12jkhnfhl9gqqkg6";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
