@@ -1,41 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.0.2 -> 5.0.3
-Date: Sun, 15 Apr 2018 23:03:44 +0000
-Message-ID: <38980.patch.2ed3099e20f6@nixpkgs.nixlore.dev>
-In-Reply-To: <38980@nixpkgs.nixlore.dev>
-References: <38980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.35 -> 3.36.1
+Date: Sun, 15 Apr 2018 23:07:41 +0000
+Message-ID: <38974.c381445509@nixpkgs.nixlore.dev>
+In-Reply-To: <38974@nixpkgs.nixlore.dev>
+References: <38974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38980/commits/2ed3099e20f6492019a462d757448218b9c17fb6
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38974#issuecomment-381445509
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c3ef5e6808a3fd25bb40e61006606aec679573c)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38974&attempt_id=2088afa5-aec4-491c-bf33-46462e3ac4de)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 27ff0360a8dc..002d8fc8f23b 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0jk8z0s14rc1fnmi7pynhybslwm147mqih187zsa33xqmmhlw1lp";
-+    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-   };
- 
-   installPhase = ''
+Attempted: nspr, nss
+
+Partial log (click to expand)
+```
+patching file nss/lib/ckfw/pem/psession.c
+patching file nss/lib/ckfw/pem/pslot.c
+patching file nss/lib/ckfw/pem/ptoken.c
+patching file nss/lib/ckfw/pem/rsawrapr.c
+patching file nss/lib/ckfw/pem/util.c
+patching file lib/freebl/Makefile
+Hunk #1 FAILED at 522.
+1 out of 1 hunk FAILED -- saving rejects to file lib/freebl/Makefile.rej
+builder for '/nix/store/gmd33mwrr9mw67ymaazn6gw5dxciiwzd-nss-3.36.1.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/gmd33mwrr9mw67ymaazn6gw5dxciiwzd-nss-3.36.1.drv' failed
+```
