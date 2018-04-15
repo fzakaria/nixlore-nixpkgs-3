@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add option to build with gtk support
-Date: Sun, 15 Apr 2018 23:03:11 +0000
-Message-ID: <38930.c381445246@nixpkgs.nixlore.dev>
-In-Reply-To: <38930@nixpkgs.nixlore.dev>
-References: <38930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.0.2 -> 5.0.3 (18.03)
+Date: Sun, 15 Apr 2018 23:03:43 +0000
+Message-ID: <38980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930#issuecomment-381445246
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38980
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38930&attempt_id=80d9db0a-26f7-4963-84a6-4fcf68ebb092)
+###### Motivation for this change
 
-Attempted: qemu
+ * [Updates dbeaver 5.0.3](https://dbeaver.jkiss.org/2018/04/15/dbeaver-5-0-3/).
 
-Partial log (click to expand)
-```
-  CC      ppc-linux-user/target/ppc/cpu-models.o
-  CC      mipsel-linux-user/linux-user/strace.o
-  CC      or1k-softmmu/target/openrisc/gdbstub.o
-  CC      mips-linux-user/target/mips/lmi_helper.o
-  CC      aarch64-softmmu/hw/display/virtio-gpu.o
-  CC      ppc-softmmu/hw/virtio/virtio.o
-  CC      mips-linux-user/target/mips/helper.o
-  CC      hppa-linux-user/target/hppa/helper.o
-building of '/nix/store/scski0wi610bq7srckycxkds9b41z1l1-qemu-2.11.1.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/scski0wi610bq7srckycxkds9b41z1l1-qemu-2.11.1.drv' failed
-```
+This cherry-picks #38978
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38980
+base-commit: 41b1c57d8dd7a6791e90877e9d151fc9994318a1
