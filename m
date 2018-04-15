@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iputils: enable rarpd
-Date: Sun, 15 Apr 2018 08:47:03 +0000
-Message-ID: <38956.c381390453@nixpkgs.nixlore.dev>
+Date: Sun, 15 Apr 2018 08:48:56 +0000
+Message-ID: <38956.c381390556@nixpkgs.nixlore.dev>
 In-Reply-To: <38956@nixpkgs.nixlore.dev>
 References: <38956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38956#issuecomment-381390453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38956#issuecomment-381390556
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38956&attempt_id=7b02f70c-ea8a-4a99-a7fe-47810dd4ea75)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38956&attempt_id=0813b206-d59f-4265-9311-8c30e085365c)
 
-Attempted: iputils
+The following builds were skipped because they don't evaluate on x86_64-darwin: iputils
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/bin/arping
-shrinking /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/bin/clockdiff
-shrinking /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/bin/tracepath
-shrinking /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/bin/ping
-gzipping man pages under /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105/bin
-patching script interpreter paths in /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105
-checking for references to /build in /nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105...
-/nix/store/mqpwh5ljkjslapmqlrmv4j31ics7ppkv-iputils-20161105
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
