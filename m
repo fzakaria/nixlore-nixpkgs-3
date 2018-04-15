@@ -1,15 +1,27 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "andreivolt" <andreivolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules: Import gemset if it's a path OR a string.
-Date: Sun, 15 Apr 2018 20:15:07 +0000
-Message-ID: <38959.c381434652@nixpkgs.nixlore.dev>
-In-Reply-To: <38959@nixpkgs.nixlore.dev>
-References: <38959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lumo: init at 1.8
+Date: Sun, 15 Apr 2018 20:17:56 +0000
+Message-ID: <38619.rc181595518@nixpkgs.nixlore.dev>
+In-Reply-To: <38619.rc179962654@nixpkgs.nixlore.dev>
+References: <38619@nixpkgs.nixlore.dev> <38619.rc179962654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38959#issuecomment-381434652
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38619#discussion_r181595518
+X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Care to pick on the 18.03, so I wouldn't have to work with a local checkout? :)
+> diff --git a/pkgs/development/interpreters/clojure/lumo.nix b/pkgs/development/interpreters/clojure/lumo.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  buildPhase = ''
+> +     # remove audible build notifications
+> +     sed -i '/notify :audible true/d' build.boot
+> +
+> +     mkdir boot_home m2_home
+> +
+> +     BOOT_HOME=boot_home BOOT_LOCAL_REPO=m2_home \
+> +       boot release
+
+my bad, thanks for the feedback, unfortunately the build process seems quite complicated and there doesn't seem be any `npm2nix` equivalent for Java/Boot projects...
