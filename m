@@ -1,45 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] borgbackup: use system zstd
-Date: Sun, 15 Apr 2018 21:57:51 +0000
-Message-ID: <38977.patch.406749c82cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <38977@nixpkgs.nixlore.dev>
-References: <38977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requireFile: exit with non-zero error message
+Date: Sun, 15 Apr 2018 22:07:47 +0000
+Message-ID: <38963.merged.1523830067@nixpkgs.nixlore.dev>
+In-Reply-To: <38963@nixpkgs.nixlore.dev>
+References: <38963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38977/commits/406749c82cb8e4e243caa122425004631426c778
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38963
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/borg/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-index 43dcc5dfd7bf..43f45a1783f5 100644
---- a/pkgs/tools/backup/borg/default.nix
-+++ b/pkgs/tools/backup/borg/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, python3Packages, acl, libb2, lz4, openssl, openssh }:
-+{ stdenv, python3Packages, acl, libb2, lz4, zstd, openssl, openssh }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "borgbackup";
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
-     sphinx guzzle_sphinx_theme
-   ];
-   buildInputs = [
--    libb2 lz4 openssl python3Packages.setuptools_scm
-+    libb2 lz4 zstd openssl python3Packages.setuptools_scm
-   ] ++ stdenv.lib.optionals stdenv.isLinux [ acl ];
-   propagatedBuildInputs = with python3Packages; [
-     cython msgpack-python
-@@ -29,6 +29,7 @@ python3Packages.buildPythonApplication rec {
-     export BORG_OPENSSL_PREFIX="${openssl.dev}"
-     export BORG_LZ4_PREFIX="${lz4.dev}"
-     export BORG_LIBB2_PREFIX="${libb2}"
-+    export BORG_LIBZSTD_PREFIX="${zstd}"
-   '';
- 
-   makeWrapperArgs = [
+Merged into master as 31effc1d7d53aad838c912aa700cebe127bbc8e4.
