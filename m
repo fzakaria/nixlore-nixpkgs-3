@@ -1,21 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve cross referencing in NixOS Manual
-Date: Sun, 15 Apr 2018 22:27:23 +0000
-Message-ID: <38831.r112253625@nixpkgs.nixlore.dev>
-In-Reply-To: <38831@nixpkgs.nixlore.dev>
-References: <38831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.0.2 -> 5.0.3
+Date: Sun, 15 Apr 2018 22:50:09 +0000
+Message-ID: <38978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38831#pullrequestreview-112253625
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38978
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I love it!
+ * [Updates dbeaver 5.0.3](https://dbeaver.jkiss.org/2018/04/15/dbeaver-5-0-3/).
 
-Just one issue: you've modified the indentation in various places, which is mostly fine, except in some cases where the elements actually preserve whitespace, particularly `<screen>` sections. In these cases it results in worse rendering, since the leading whitespace is preserved. However, I see you've also fixed the same issue in some other places, which is also nice.
+###### Things done
 
-Thanks for this!
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38978
+base-commit: 31effc1d7d53aad838c912aa700cebe127bbc8e4
