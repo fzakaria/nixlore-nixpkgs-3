@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: version bump request: QGIS 3
-Date: Thu, 12 Apr 2018 20:48:50 +0000
-Message-ID: <35669.c380939811@nixpkgs.nixlore.dev>
-In-Reply-To: <35669@nixpkgs.nixlore.dev>
-References: <35669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salt: 2017.7.2 -> 2017.7.4, fix msgpack dependency
+Date: Sun, 15 Apr 2018 06:08:14 +0000
+Message-ID: <35891.merged.1523772494@nixpkgs.nixlore.dev>
+In-Reply-To: <35891@nixpkgs.nixlore.dev>
+References: <35891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35669#issuecomment-380939811
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35891
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #38022
+Merged into master as d72710880c915ad9cb08eae2709433bbf6614b39.
