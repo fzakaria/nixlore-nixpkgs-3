@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: osquery fails to build
-Date: Sun, 15 Apr 2018 10:16:56 +0000
-Message-ID: <38940.c381395267@nixpkgs.nixlore.dev>
-In-Reply-To: <38940@nixpkgs.nixlore.dev>
-References: <38940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcalc: init at 1.2
+Date: Sun, 15 Apr 2018 10:17:09 +0000
+Message-ID: <38755.rc181577399@nixpkgs.nixlore.dev>
+In-Reply-To: <38755.rc181556092@nixpkgs.nixlore.dev>
+References: <38755@nixpkgs.nixlore.dev> <38755.rc181556092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38940#issuecomment-381395267
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38755#discussion_r181577399
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seen it, I'm currently trying to fix the issue %)
+> diff --git a/pkgs/applications/science/math/lrcalc/default.nix b/pkgs/applications/science/math/lrcalc/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "1.2";
+> +  pname = "lrcalc";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchFromBitbucket {
+
+I don't know. I'd say it's up to you.
