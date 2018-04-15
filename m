@@ -1,61 +1,35 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "Raitis Veinbahs" <veinbahs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby-modules: Import gemset if it's a path OR a string.
-Date: Sun, 15 Apr 2018 10:05:43 +0000
-Message-ID: <38959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby-modules: Import gemset if it's a path OR a string.
+Date: Sun, 15 Apr 2018 10:05:44 +0000
+Message-ID: <38959.patch.746f431d9ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <38959@nixpkgs.nixlore.dev>
+References: <38959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38959/commits/746f431d9ba16d2af439bc4635b9b983abaf7297
 X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit comment:
-
-This fixes the bug introduced by [@aneeshusa's] 8686b98612dc which broke bundlerEnv
+This fixes the bug introduced by 8686b98612dc which broke bundlerEnv
 exprs when gemdir was a string (thus making gemset a string by
 `gemset = gemdir + "/gemset.nix"`) which made it being treated as a
 set.
-
 ---
+ pkgs/development/ruby-modules/bundled-common/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-`pkgs/development/ruby-modules/bundled-common/functions.nix`:
-```
-  gemset =
-    if gemset == null then assert gemdir != null; gemdir + "/gemset.nix"
-    else gemset;
-```
-`pkgs/development/ruby-modules/bundled-common/default.nix`:
-``` 
-importedGemset = if builtins.typeOf gemFiles.gemset == "path"
-    then import gemFiles.gemset
-    else gemFiles.gemset;
-```
-I stumbled upon this because I set `gemdir` to the value of a filterSource expression, which is a string.
-
-    nix-repl> builtins.typeOf (builtins.filterSource (_: _: true) <nixpkgs/lib>)
-    "string"
-
-###### Motivation for this change
-
-Try building `pkgs/servers/monitoring/sensu/default.nix` on the latest master(e.g. `92f0d31b949bcf018262` with this change:
-```
-    diff --git a/pkgs/servers/monitoring/sensu/default.nix b/pkgs/servers/monitoring/sensu/default.nix
-    index dba0c32b353..cbbc50b6b1b 100644
-    --- a/pkgs/servers/monitoring/sensu/default.nix
-    +++ b/pkgs/servers/monitoring/sensu/default.nix
-    @@ -5,7 +5,7 @@ bundlerEnv rec {
-       version = (import ./gemset.nix).sensu.version;
-
-       inherit ruby;
-    -  gemdir = ./.;
-    +  gemdir = "${./.}";
-
-       meta = with lib; {
-         description = "A monitoring framework that aims to be simple, malleable, and scalable";
-```
-It ain't gonna build, but it did before.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38959
-base-commit: 92f0d31b949bcf018262252408b8a69376a6cb68
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 1f31aec886a6..16f1abe1a899 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -29,7 +29,7 @@ with  import ./functions.nix { inherit lib gemConfig; };
+ let
+   gemFiles = bundlerFiles args;
+ 
+-  importedGemset = if builtins.typeOf gemFiles.gemset == "path"
++  importedGemset = if builtins.typeOf gemFiles.gemset != "set"
+     then import gemFiles.gemset
+     else gemFiles.gemset;
+ 
