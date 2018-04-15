@@ -1,40 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.0.2 -> 5.0.3
-Date: Sun, 15 Apr 2018 22:50:10 +0000
-Message-ID: <38978.patch.8c3ef5e6808a@nixpkgs.nixlore.dev>
-In-Reply-To: <38978@nixpkgs.nixlore.dev>
-References: <38978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix clblas and libgpuarray on darwin
+Date: Sun, 15 Apr 2018 22:57:48 +0000
+Message-ID: <38971.c381444908@nixpkgs.nixlore.dev>
+In-Reply-To: <38971@nixpkgs.nixlore.dev>
+References: <38971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38978/commits/8c3ef5e6808a3fd25bb40e61006606aec679573c
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38971#issuecomment-381444908
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38971&attempt_id=f6980b06-39b1-4dc3-9f11-3f6adfaa655f)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 27ff0360a8dc..002d8fc8f23b 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0jk8z0s14rc1fnmi7pynhybslwm147mqih187zsa33xqmmhlw1lp";
-+    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-   };
- 
-   installPhase = ''
+Attempted: python3Packages.Theano, python2Packages.Theano, python27Packages.libgpuarray, python3Packages.libgpuarray, clblas
+
+Partial log (click to expand)
+```
+clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
+clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
+pep448_test_extcall.cpp:12571:26: warning: code will never be executed [-Wunreachable-code]
+                module = PyImport_ImportModuleLevelObject(
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+building of '/nix/store/x9ff903kpnmmvf39cdw4pbp08rl30mmh-python3.6-Cython-0.28.1.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/33fsl0n5nmyiwvkzq4mh80v1nzb55r14-python3.6-libgpuarray-0.7.5.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/snhqdl4ihcba1cr9ky1rwavlv052mi5q-python3.6-Theano-1.0.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/33fsl0n5nmyiwvkzq4mh80v1nzb55r14-python3.6-libgpuarray-0.7.5.drv', '/nix/store/snhqdl4ihcba1cr9ky1rwavlv052mi5q-python3.6-Theano-1.0.1.drv' failed
+```
