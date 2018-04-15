@@ -1,32 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSUserEnv: change to root directory after chroot
-Date: Sun, 15 Apr 2018 12:46:33 +0000
-Message-ID: <38962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSUserEnv: change to root directory after chroot
+Date: Sun, 15 Apr 2018 12:46:34 +0000
+Message-ID: <38962.patch.5dee69f7e0b5@nixpkgs.nixlore.dev>
+In-Reply-To: <38962@nixpkgs.nixlore.dev>
+References: <38962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38962/commits/5dee69f7e0b5db11c84c88623e37270804c72a35
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #38525
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38962
-base-commit: fdc21ac57ac62200c68908e2e8390861bde67651
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+index c03a1710f451..7e49e9e78d78 100644
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+@@ -118,6 +118,7 @@ int main(gint argc, gchar **argv) {
+     bind("/", prefix);
+ 
+     fail_if(chroot(prefix));
++    fail_if(chdir("/"));
+     fail_if(execvp(*argv, argv));
+   }
+ 
