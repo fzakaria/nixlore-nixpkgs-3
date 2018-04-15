@@ -1,55 +1,36 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Gol D. Roger" <rogergthepirateking@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] lsof: Fix build on darwin.
-Date: Sun, 15 Apr 2018 09:26:45 +0000
-Message-ID: <38958.patch.85422c0f51e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] hyper: 1.4.8 -> 2.0.0
+Date: Sun, 15 Apr 2018 09:26:46 +0000
+Message-ID: <38958.patch.f72a80ae697b@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/85422c0f51e322c75b14fbf1cb9e3851eaad7123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/f72a80ae697b6ae1a14cb964f63bb7e7494fc374
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/lsof/darwin-dfile.patch | 12 ++++++++++++
- pkgs/development/tools/misc/lsof/default.nix        |  4 ++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/tools/misc/lsof/darwin-dfile.patch
+ pkgs/applications/misc/hyper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lsof/darwin-dfile.patch b/pkgs/development/tools/misc/lsof/darwin-dfile.patch
-new file mode 100644
-index 000000000000..9952228e613a
---- /dev/null
-+++ b/pkgs/development/tools/misc/lsof/darwin-dfile.patch
-@@ -0,0 +1,12 @@
-+diff -Naur a/dialects/darwin/libproc/dfile.c b/dialects/darwin/libproc/dfile.c
-+--- a/dialects/darwin/libproc/dfile.c	2018-02-14 09:28:06.000000000 -0500
-++++ b/dialects/darwin/libproc/dfile.c	2018-04-16 18:52:40.828715293 -0400
-+@@ -43,7 +43,7 @@
-+ #include "lsof.h"
-+ 
-+ #if	defined(PROC_FP_GUARDED)
-+-#extern	struct pff_tab	Pgf_tab[];
-++extern	struct pff_tab	Pgf_tab[];
-+ #endif	/* defined(PROC_FP_GUARDED) */
-+ 
-+ 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index 53b960a7c031..ae62c8c7aaef 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -28,8 +28,12 @@ stdenv.mkDerivation rec {
- 
-   unpackPhase = "tar xvjf $src; cd lsof_*; tar xvf lsof_*.tar; sourceRoot=$( echo lsof_*/); ";
- 
-+  patches = stdenv.lib.optional stdenv.isDarwin ./darwin-dfile.patch;
-+
-   postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-     substituteInPlace dialects/linux/dlsof.h --replace "defined(__UCLIBC__)" 1
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    sed -i 's|lcurses|lncurses|g' Configure
-   '';
- 
-   # Stop build scripts from searching global include paths
+diff --git a/pkgs/applications/misc/hyper/default.nix b/pkgs/applications/misc/hyper/default.nix
+index 9349c07a62e9..75d18c7a774d 100644
+--- a/pkgs/applications/misc/hyper/default.nix
++++ b/pkgs/applications/misc/hyper/default.nix
+@@ -12,11 +12,11 @@ let
+   ];
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.4.8";
++  version = "2.0.0";
+   name = "hyper-${version}";
+   src = fetchurl {
+     url = "https://github.com/zeit/hyper/releases/download/${version}/hyper_${version}_amd64.deb";
+-    sha256 = "0v31z3p5h3qr8likifbq9kk08fpfyf8g1hrz6f6v90z4b2yhkf51";
++    sha256 = "04241kjy65pnp5q9z901910rmvcx18x0qaqfl31i0l4c2xj83ws0";
+   };
+   buildInputs = [ dpkg ];
+   unpackPhase = ''
