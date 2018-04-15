@@ -1,15 +1,36 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WIP: Updating mediathekview and removing zdfmediathk
-Date: Sun, 15 Apr 2018 13:20:42 +0000
-Message-ID: <38949.closed.1523798442@nixpkgs.nixlore.dev>
-In-Reply-To: <38949@nixpkgs.nixlore.dev>
-References: <38949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r-prusa3d: fix build
+Date: Sun, 15 Apr 2018 13:21:19 +0000
+Message-ID: <38965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38949
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38965
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+before #ffe86fe949199ebe0e5610c74230edf60a05ae8d
+perlPackages.ModuleBuildWithXSpp and perlPackages.ExtUtilsTypemapsDefault
+seem to have been implicitly provided by perlPackages.MathClipper
+
+###### Motivation for this change
+fix build
+
+###### Things done
+
+- [ x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38965
+base-commit: fdc21ac57ac62200c68908e2e8390861bde67651
