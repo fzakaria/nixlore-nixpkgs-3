@@ -1,48 +1,68 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] fold-dwim-org: mark broken
-Date: Sun, 15 Apr 2018 09:27:14 +0000
-Message-ID: <38958.patch.529e7cf070ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nixUnstable: 2.0pre6137_e3cdcf89 -> 2.1pre6148_a4aac7f
+Date: Sun, 15 Apr 2018 09:27:15 +0000
+Message-ID: <38958.patch.48d9754d2b11@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/529e7cf070ef99447361bab37f4f4662d63e81e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/48d9754d2b110ea4b5e7248b74eec52befcd136c
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missing upstream dependency
 ---
- pkgs/applications/editors/emacs-modes/melpa-packages.nix       | 3 +++
- .../applications/editors/emacs-modes/melpa-stable-packages.nix | 3 +++
- 2 files changed, 6 insertions(+)
+ pkgs/tools/package-management/nix/default.nix | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 268976179bc5..c21db447e397 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -94,6 +94,9 @@ self:
-       # Expects bash to be at /bin/bash
-       flycheck-rtags = markBroken super.flycheck-rtags;
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index abc93c264fc0..a2c30318072d 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -95,16 +95,19 @@ let
+     passthru = { inherit fromGit; };
+   };
  
-+      # upstream issue: missing dependency
-+      fold-dwim-org = markBroken super.fold-dwim-org;
-+
-       # build timeout
-       graphene = markBroken super.graphene;
+-  perl-bindings = { nix }: stdenv.mkDerivation {
++  perl-bindings = { nix, needsBoost ? false }: stdenv.mkDerivation {
+     name = "nix-perl-" + nix.version;
  
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-index 7592fdbcae11..33473ecad3f0 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-@@ -96,6 +96,9 @@ self:
-       # Expects bash to be at /bin/bash
-       flycheck-rtags = markBroken super.flycheck-rtags;
+     inherit (nix) src;
  
-+      # upstream issue: missing dependency
-+      fold-dwim-org = markBroken super.fold-dwim-org;
-+
-       # build timeout
-       graphene = markBroken super.graphene;
+     postUnpack = "sourceRoot=$sourceRoot/perl";
  
++    # This is not cross-compile safe, don't have time to fix right now
++    # but noting for future travellers.
+     nativeBuildInputs =
+       [ perl pkgconfig curl nix libsodium ]
+-      ++ lib.optionals nix.fromGit [ autoreconfHook autoconf-archive ];
++      ++ lib.optionals nix.fromGit [ autoreconfHook autoconf-archive ]
++      ++ lib.optional needsBoost boost;
+ 
+     configureFlags =
+       [ "--with-dbi=${perlPackages.DBI}/${perl.libPrefix}"
+@@ -137,15 +140,18 @@ in rec {
+   }) // { perl-bindings = perl-bindings { nix = nixStable; }; };
+ 
+   nixUnstable = (lib.lowPrio (common rec {
+-    name = "nix-2.0${suffix}";
+-    suffix = "pre6137_e3cdcf89";
++    name = "nix-2.1${suffix}";
++    suffix = "pre6148_a4aac7f";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "e3cdcf89b0ef42f81c9df5899776ea225f1ecae0";
+-      sha256 = "1s9w7ixc2qra3x9545f9a634654rvdqsf38jp9b7wr6xx6qqx60s";
++      rev = "a4aac7f88c59c97299027c9668461c637bbc6a72";
++      sha256 = "1250fg1rgzcd0qy960nhl2bw9hsc1a6pyz11rmxasr0h3j1a2z53";
+     };
+     fromGit = true;
+-  })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
++  })) // { perl-bindings = perl-bindings {
++    nix = nixUnstable;
++    needsBoost = true;
++  }; };
+ 
+ }
