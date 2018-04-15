@@ -1,15 +1,16 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purple-discord: init at 2018-04-10
-Date: Sun, 15 Apr 2018 07:29:44 +0000
-Message-ID: <38686.c381386354@nixpkgs.nixlore.dev>
-In-Reply-To: <38686@nixpkgs.nixlore.dev>
-References: <38686@nixpkgs.nixlore.dev>
+Subject: Re: [18.03]: rustc fails to compile
+Date: Sun, 15 Apr 2018 08:04:22 +0000
+Message-ID: <38834.c381388145@nixpkgs.nixlore.dev>
+In-Reply-To: <38834@nixpkgs.nixlore.dev>
+References: <38834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38686#issuecomment-381386354
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38834#issuecomment-381388145
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar changes applied, sorry for the oversight.
+What error does it give?    
+I'm using this setup currently in 18.03 and I rebuilt my system yesterday, so it should work.
