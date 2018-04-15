@@ -1,62 +1,41 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] rocksdb: package binary tools
-Date: Sun, 15 Apr 2018 09:26:13 +0000
-Message-ID: <38958.patch.415093d4c02c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_020/100]_sublime3-dev:_3161_=E2=86=92_3162?=
+Date: Sun, 15 Apr 2018 09:26:14 +0000
+Message-ID: <38958.patch.bd4ad008dd2b@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/415093d4c02ce2d437b8f35ac2acdcdf52ae9c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/bd4ad008dd2bfe60f7473cbf652ed3c1b11f4955
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocksdb/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/sublime/3/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 0951c113e3f1..ef39034f931b 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv
-+{ stdenv, lib
- , fetchFromGitHub
- , fixDarwinDylibNames
- , which, perl
-@@ -15,12 +15,13 @@
- 
- let
-   malloc = if jemalloc != null then jemalloc else gperftools;
-+  tools = [ "sst_dump" "ldb" "rocksdb_dump" "rocksdb_undump" "blob_dump" ];
+diff --git a/pkgs/applications/editors/sublime/3/packages.nix b/pkgs/applications/editors/sublime/3/packages.nix
+index 84394e85c885..01445ade4732 100644
+--- a/pkgs/applications/editors/sublime/3/packages.nix
++++ b/pkgs/applications/editors/sublime/3/packages.nix
+@@ -5,14 +5,14 @@ let
  in
- stdenv.mkDerivation rec {
-   name = "rocksdb-${version}";
-   version = "5.10.3";
+   rec {
+     sublime3-dev = common {
+-      buildVersion = "3161";
+-      x32sha256 = "0qrm2qmfsj71lr83c8zas2n3xk8hk9k4w8ygnasjhggmyjm3wy0q";
+-      x64sha256 = "0cgadylm68s2jly10r038q1fvmbzmpc2nvqy86vlyq9avgqbm5pc";
++      buildVersion = "3162";
++      x32sha256 = "190il02hqvv64w17w7xc1fz2wkbhk5a5y96jb25dvafmslm46d4i";
++      x64sha256 = "1nsjhjs6zajhx7m3dk7i450krg6pb03zffm1n3m1v0xb9zr37xz3";
+     } {};
  
--  outputs = [ "dev" "out" "static" ];
-+  outputs = [ "dev" "out" "static" "bin" ];
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-@@ -55,7 +56,7 @@ stdenv.mkDerivation rec {
-   buildFlags = buildAndInstallFlags ++ [
-     "shared_lib"
-     "static_lib"
--  ];
-+  ] ++ tools ;
- 
-   installFlags = buildAndInstallFlags ++ [
-     "INSTALL_PATH=\${out}"
-@@ -69,6 +70,9 @@ stdenv.mkDerivation rec {
-     cat make_config.mk
-     mkdir -pv $static/lib/
-     mv -vi $out/lib/${LIBNAME}.a $static/lib/
-+
-+    install -d ''${!outputBin}/bin
-+    install -D ${lib.concatStringsSep " " tools} ''${!outputBin}/bin
-   '';
- 
-   enableParallelBuilding = true;
+     sublime3 = common {
+       buildVersion = "3143";
+       x32sha256 = "0dgpx4wij2m77f478p746qadavab172166bghxmj7fb61nvw9v5i";
+-      x64sha256 = "06b554d2cvpxc976rvh89ix3kqc7klnngvk070xrs8wbyb221qcw";    
++      x64sha256 = "06b554d2cvpxc976rvh89ix3kqc7klnngvk070xrs8wbyb221qcw";
+     } {};
+   }
