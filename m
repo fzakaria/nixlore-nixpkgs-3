@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix clblas and libgpuarray on darwin
-Date: Sun, 15 Apr 2018 23:27:47 +0000
-Message-ID: <38971.c381446655@nixpkgs.nixlore.dev>
-In-Reply-To: <38971@nixpkgs.nixlore.dev>
-References: <38971@nixpkgs.nixlore.dev>
+Subject: Re: [18.03]: rustc fails to compile
+Date: Sun, 15 Apr 2018 23:33:21 +0000
+Message-ID: <38834.c381446984@nixpkgs.nixlore.dev>
+In-Reply-To: <38834@nixpkgs.nixlore.dev>
+References: <38834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38971#issuecomment-381446655
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38834#issuecomment-381446984
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38971&attempt_id=28d6f412-fd0c-4b9e-923c-0d5a746b2233)
-
-Attempted: python3Packages.Theano, python2Packages.Theano, python27Packages.libgpuarray, python3Packages.libgpuarray, clblas
-
-Partial log (click to expand)
-```
-clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
-r_vree_1.cpp:1732:26: warning: code will never be executed [-Wunreachable-code]
-                module = PyImport_ImportModuleLevelObject(
-                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 warning generated.
-clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
-building of '/nix/store/x9ff903kpnmmvf39cdw4pbp08rl30mmh-python3.6-Cython-0.28.1.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/33fsl0n5nmyiwvkzq4mh80v1nzb55r14-python3.6-libgpuarray-0.7.5.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/snhqdl4ihcba1cr9ky1rwavlv052mi5q-python3.6-Theano-1.0.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/33fsl0n5nmyiwvkzq4mh80v1nzb55r14-python3.6-libgpuarray-0.7.5.drv', '/nix/store/snhqdl4ihcba1cr9ky1rwavlv052mi5q-python3.6-Theano-1.0.1.drv' failed
-```
+if I remember right, it got to stage 2 and then said something about a panic.
+I don't remember if it was before or during the tests, but I don't think it got past the tests.
