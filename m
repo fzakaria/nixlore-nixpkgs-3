@@ -1,37 +1,62 @@
-From: "Yorick" <yorickvanpelt@gmail.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] rocksdb: use stdenv.lib instead of lib
-Date: Sun, 15 Apr 2018 09:26:20 +0000
-Message-ID: <38958.patch.f2e16a647ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Remove overrides for dead emacs packages.
+Date: Sun, 15 Apr 2018 09:26:21 +0000
+Message-ID: <38958.patch.3476b4c7d7b5@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/f2e16a647ac0d8cab315d805a86c3dbe57ef232b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/3476b4c7d7b5ad54dd92b2a3c6a75a86fead3817
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../editors/emacs-modes/melpa-packages.nix           | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index ef39034f931b..bb0faf76be69 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib
-+{ stdenv
- , fetchFromGitHub
- , fixDarwinDylibNames
- , which, perl
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-     mv -vi $out/lib/${LIBNAME}.a $static/lib/
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index 86c81cc9721e..268976179bc5 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -103,9 +103,6 @@ self:
+       # Expects bash to be at /bin/bash
+       helm-rtags = markBroken super.helm-rtags;
  
-     install -d ''${!outputBin}/bin
--    install -D ${lib.concatStringsSep " " tools} ''${!outputBin}/bin
-+    install -D ${stdenv.lib.concatStringsSep " " tools} ''${!outputBin}/bin
-   '';
+-      # upstream issue: missing file header
+-      helm-words = markBroken super.helm-words;
+-
+       # upstream issue: missing file header
+       ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
  
-   enableParallelBuilding = true;
+@@ -149,9 +146,6 @@ self:
+       # upstream issue: missing dependency
+       org-readme = markBroken super.org-readme;
+ 
+-      # upstream issue: missing file header
+-      perl-completion = markBroken super.perl-completion;
+-
+       # upstream issue: truncated file
+       powershell = markBroken super.powershell;
+ 
+@@ -161,9 +155,6 @@ self:
+       # upstream issue: missing file header
+       qiita = markBroken super.qiita;
+ 
+-      # upstream issue: missing file header
+-      railgun = markBroken super.railgun;
+-
+       # upstream issue: missing file footer
+       seoul256-theme = markBroken super.seoul256-theme;
+ 
+@@ -198,9 +189,6 @@ self:
+       # upstream issue: missing file header
+       window-numbering = markBroken super.window-numbering;
+ 
+-      # upstream issue: missing file header
+-      zeitgeist = markBroken super.zeitgeist;
+-
+       w3m = super.w3m.override (args: {
+         melpaBuild = drv: args.melpaBuild (drv // {
+           prePatch =
