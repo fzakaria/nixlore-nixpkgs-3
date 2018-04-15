@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-openid: init at 2.2.5
-Date: Sun, 15 Apr 2018 10:53:46 +0000
-Message-ID: <38788.c381397143@nixpkgs.nixlore.dev>
-In-Reply-To: <38788@nixpkgs.nixlore.dev>
-References: <38788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysensors: init at 2017-07-13
+Date: Sun, 15 Apr 2018 10:54:44 +0000
+Message-ID: <38957.rc181578368@nixpkgs.nixlore.dev>
+In-Reply-To: <38957.patch.6392fb3d6ca5@nixpkgs.nixlore.dev>
+References: <38957@nixpkgs.nixlore.dev> <38957.patch.6392fb3d6ca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38788#issuecomment-381397143
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38957#discussion_r181578368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Investigate whether this dependency is really needed. `openid` is just an authentication method so it's unlikely it is a *mandatory* dependency.
+> diff --git a/pkgs/development/python-modules/pysensors/default.nix b/pkgs/development/python-modules/pysensors/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "bastienleonard";
+> +    repo = "pysensors";
+> +    rev = "ef46fc8eb181ecb8ad09b3d80bc002d23d9e26b3";
+> +    sha256 = "1xvbxnkz55fk5fpr514263c7s7s9r8hgrw4ybfaj5a0mligmmrfm";
+> +  };
+> +
+> +  propagatedBuildInputs = [ lm_sensors ];
 
-> Of course not, but its usually better for everybody when it is.
-
-Indeed, usually. Large pieces of software with many dependencies (sage and gitlab but also say chromium) require quite the dedication to make and keep it working. I would love to see these in Nixpkgs (chromium is, gitlab also but is causing trouble), but they require dedicated maintainers, and typically more than one as well. If there is a working implementation, stable over some time, then it can absolutely go in. Until then I suggest to keep it in an overlay and find collaborators for it.
+Since this isn't a python library, it belongs into `buildInputs`.
