@@ -1,70 +1,40 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] peruse: 1.2 -> 1.2.20180219
-Date: Sun, 15 Apr 2018 09:26:05 +0000
-Message-ID: <38958.patch.911a6da2fe2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] dockerTools.buildImage: add /nix/store with correct permissions
+Date: Sun, 15 Apr 2018 09:26:06 +0000
+Message-ID: <38958.patch.9751771c7320@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/911a6da2fe2f3270707e2e9489eec7d4303f19a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/9751771c73209b58c89829bf3889473a801a013f
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #38835.
 ---
- pkgs/tools/misc/peruse/default.nix | 27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+ pkgs/build-support/docker/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/misc/peruse/default.nix b/pkgs/tools/misc/peruse/default.nix
-index a3fdca001d94..38cab5cf8623 100644
---- a/pkgs/tools/misc/peruse/default.nix
-+++ b/pkgs/tools/misc/peruse/default.nix
-@@ -1,37 +1,30 @@
- {
-   mkDerivation, fetchFromGitHub, fetchurl, lib,
-   extra-cmake-modules, kdoctools, wrapGAppsHook,
--  baloo, karchive, kconfig, kcrash, kfilemetadata, kinit, kirigami, knewstuff, plasma-framework
-+  baloo, karchive, kconfig, kcrash, kfilemetadata, kinit, kirigami2, knewstuff, plasma-framework
- }:
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index b8eda3d09673..75e279afdc37 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -497,6 +497,16 @@ rec {
+         # Record the contents of the tarball with ls_tar.
+         ls_tar temp/layer.tar >> baseFiles
  
- let
-   pname = "peruse";
--  version = "1.2";
--  unarr = fetchFromGitHub {
--    owner  = "zeniko";
--    repo   = "unarr";
--    rev    = "d1be8c43a82a4320306c8e835a86fdb7b2574ca7";
--    sha256 = "03ds5da69zipa25rsp76l6xqivrh3wcgygwyqa5x2rgcz3rjnlpr";
--  };
-+  version = "1.2.20180219";
++        # Append nix/store directory to the layer so that when the layer is loaded in the
++        # image /nix/store has read permissions for non-root users.
++        # nix/store is added only if the layer has /nix/store paths in it.
++        if [ $(wc -l < $layerClosure) -gt 1 ] && [ $(grep -c -e "^/nix/store$" baseFiles) -eq 0 ]; then
++          mkdir -p nix/store
++          chmod -R 555 nix
++          echo "./nix" >> layerFiles
++          echo "./nix/store" >> layerFiles
++        fi
 +
- in mkDerivation rec {
-   name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${name}.tar.xz";
--    sha256 = "1ik2627xynkichsq9x28rkczqn3l3p06q6vw5jdafdh3hisccmjq";
-+  # The last formal release from 2016 uses kirigami1 which is deprecated
-+  src = fetchFromGitHub {
-+    owner  = "KDE";
-+    repo   = pname;
-+    rev    = "4125d3149c45d196600258686610de701130113d";
-+    sha256 = "1x8in7z17gzgiibshw7xfs6m6bhr3n5fys3nlpab77nm0dl3f4r5";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
- 
--  propagatedBuildInputs = [ baloo karchive kconfig kcrash kfilemetadata kinit kirigami knewstuff plasma-framework ];
-+  propagatedBuildInputs = [ baloo karchive kconfig kcrash kfilemetadata kinit kirigami2 knewstuff plasma-framework ];
- 
-   pathsToLink = [ "/etc/xdg/peruse.knsrc"];
- 
--  preConfigure = ''
--    rm -rf src/qtquick/karchive-rar/external/unarr
--    ln -s ${unarr} src/qtquick/karchive-rar/external/unarr
--  '';
--
-   meta = with lib; {
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ peterhoeg ];
+         # Get the files in the new layer which were *not* present in
+         # the old layer, and record them as newFiles.
+         comm <(sort -n baseFiles|uniq) \
