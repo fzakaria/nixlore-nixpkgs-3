@@ -1,40 +1,36 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nixos/release.nix: Add SD images for ARMv6 + ARMv7
-Date: Sun, 15 Apr 2018 09:26:29 +0000
-Message-ID: <38958.patch.333a24a62839@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] mopidy-iris: 3.14.2 -> 3.16.3
+Date: Sun, 15 Apr 2018 09:26:30 +0000
+Message-ID: <38958.patch.1f230af96f0e@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/333a24a628391137a7283f09498edd5822f12023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/1f230af96f0e17de173e3eaa5618736c4791a8a1
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These don't have affect the default Hydra setup (you need to pass
-the relevant system in the supportedSystem list) but let's add it for
-completeness and convenience.
 ---
- nixos/release.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mopidy-iris/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 43c641f32c46..7c066f8ee9e5 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -166,8 +166,12 @@ in rec {
-     inherit system;
-   });
+diff --git a/pkgs/applications/audio/mopidy-iris/default.nix b/pkgs/applications/audio/mopidy-iris/default.nix
+index 4ba0088dd04d..a0f91c6708f4 100644
+--- a/pkgs/applications/audio/mopidy-iris/default.nix
++++ b/pkgs/applications/audio/mopidy-iris/default.nix
+@@ -2,11 +2,11 @@
  
--  sd_image = forMatchingSystems [ "aarch64-linux" ] (system: makeSdImage {
--    module = ./modules/installer/cd-dvd/sd-image-aarch64.nix;
-+  sd_image = forMatchingSystems [ "armv6l-linux" "armv7l-linux" "aarch64-linux" ] (system: makeSdImage {
-+    module = {
-+        armv6l-linux = ./modules/installer/cd-dvd/sd-image-raspberrypi.nix;
-+        armv7l-linux = ./modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix;
-+        aarch64-linux = ./modules/installer/cd-dvd/sd-image-aarch64.nix;
-+      }.${system};
-     inherit system;
-   });
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.14.2";
++  version = "3.16.3";
  
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "19affzk45wby50gwxwzqgwa7h7618lcs48ngdsa06sd66s8x2fza";
++    sha256 = "1zdlvrqlj1hapaxnskrbp9idziy3rcxhpqhw3x4q25cjbl8m0b0d";
+   };
+ 
+   propagatedBuildInputs = [
