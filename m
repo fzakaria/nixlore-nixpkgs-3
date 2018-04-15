@@ -1,21 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.flask-oldsessions: init at 0.10
-Date: Sun, 15 Apr 2018 10:56:45 +0000
-Message-ID: <38787.c381397343@nixpkgs.nixlore.dev>
+Date: Sun, 15 Apr 2018 10:56:49 +0000
+Message-ID: <38787.c381397348@nixpkgs.nixlore.dev>
 In-Reply-To: <38787@nixpkgs.nixlore.dev>
 References: <38787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38787#issuecomment-381397343
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38787#issuecomment-381397348
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those updating/modifying dependencies are also not going to make sure all dependents are going to work.
+> I think we should definitely first of all talk to upstream about whether they are willing the get rid of the outdated dependencies (flask-openid, flask-oldsessions and maybe flask-autoindex).
 
-They usually should. But even if they don't, hydra will catch it shortly after.
+Agreed.
 
-> If you need a package, you need to maintain it, but typically also put in some effort to guarantee the entire dependency tree builds. This especially is lacking with the Python packages which are also tightly connected.
+> What's your opinion on inlining the rejected packages' expressions in the sagenb expression?
 
-I and hopefully others would maintain it in the nixpkgs tree. Maintaining it as an overlay would make that harder and I don't see it as a big advantage.
+That is one possibility that could work. It's like an overlay but in-tree and as we do for other, though smaller, applications. First, though, *I* would like to see a branch with a functioning `sage` / `sagenb`. With one change at a time it is very hard to see how it will end up.
