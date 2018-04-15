@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysensors: init at 2017-07-13
-Date: Sun, 15 Apr 2018 10:58:27 +0000
-Message-ID: <38957.r112233487@nixpkgs.nixlore.dev>
-In-Reply-To: <38957@nixpkgs.nixlore.dev>
-References: <38957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Mark packages as broken for 18.03 (generic+x86_64)
+Date: Sun, 15 Apr 2018 10:59:01 +0000
+Message-ID: <38702.r112233601@nixpkgs.nixlore.dev>
+In-Reply-To: <38702@nixpkgs.nixlore.dev>
+References: <38702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38957#pullrequestreview-112233487
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38702#pullrequestreview-112233601
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+:+1:
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
