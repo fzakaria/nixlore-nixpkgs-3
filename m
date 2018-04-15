@@ -1,40 +1,62 @@
-From: "Jean-Philippe Braun" <eon@patapon.info>
+From: "Okina Matara" <okinan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] dockerTools.buildImage: add /nix/store with correct permissions
-Date: Sun, 15 Apr 2018 09:26:06 +0000
-Message-ID: <38958.patch.9751771c7320@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] linux_testing_bcachefs: 4.15.2018.03.22 -> 4.15.2018.04.14
+Date: Sun, 15 Apr 2018 09:26:07 +0000
+Message-ID: <38958.patch.9c24f5001abf@nixpkgs.nixlore.dev>
 In-Reply-To: <38958@nixpkgs.nixlore.dev>
 References: <38958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/9751771c73209b58c89829bf3889473a801a013f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38958/commits/9c24f5001abfd9a7b4682d6baaf4d635a11b71ec
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #38835.
 ---
- pkgs/build-support/docker/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/tools/filesystems/bcachefs-tools/default.nix        | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index b8eda3d09673..75e279afdc37 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -497,6 +497,16 @@ rec {
-         # Record the contents of the tarball with ls_tar.
-         ls_tar temp/layer.tar >> baseFiles
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index f5e219bc74e3..1366a11b573c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,15 +1,15 @@
+ { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
  
-+        # Append nix/store directory to the layer so that when the layer is loaded in the
-+        # image /nix/store has read permissions for non-root users.
-+        # nix/store is added only if the layer has /nix/store paths in it.
-+        if [ $(wc -l < $layerClosure) -gt 1 ] && [ $(grep -c -e "^/nix/store$" baseFiles) -eq 0 ]; then
-+          mkdir -p nix/store
-+          chmod -R 555 nix
-+          echo "./nix" >> layerFiles
-+          echo "./nix/store" >> layerFiles
-+        fi
-+
-         # Get the files in the new layer which were *not* present in
-         # the old layer, and record them as newFiles.
-         comm <(sort -n baseFiles|uniq) \
+ buildLinux (args // rec {
+-  version = "4.15.2018.03.22";
++  version = "4.15.2018.04.14";
+   modDirVersion = "4.15.0";
+   extraMeta.branch = "master";
+   extraMeta.maintainers = [ stdenv.lib.maintainers.davidak stdenv.lib.maintainers.chiiruno ];
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "919a34d47a68f3e5f00a7ce5efb67748ec31bd62";
+-    sha256 = "1j17my3046ry8zdcvf8h2vnij89wkwmv64w3g2pf9lksh2909djw";
++    rev = "3b7c824e9330a640312fce1b04537c684c1d602c";
++    sha256 = "1l5ib28qkhrxggn6zj9b2839543anbxk2ip75yizgzlv9vr5m4pk";
+   };
+ 
+   extraConfig = ''
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 3684b216cd75..c2e13b75daa9 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -2,12 +2,12 @@
+ , keyutils, liburcu, zlib, libaio, zstd }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bcachefs-tools-unstable-2018-03-20";
++  name = "bcachefs-tools-unstable-2018-04-10";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "ff5e165532a2eed87700649d03f91a612a58e92a";
+-    sha256 = "1mikhffkr4a1yhy36yh70dhgcimcpvdm5mjl5fyni0bpgqrw67dn";
++    rev = "c598d91dcb0c7e95abdacb2711898ae14ab52ca1";
++    sha256 = "1mglw6p1145nryn8babkg2hj778kqa0vrzjbdp9kxjlyb3fksmff";
+   };
+ 
+   enableParallelBuilding = true;
