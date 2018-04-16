@@ -1,17 +1,27 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browserpass: fix gnupg dependency issue
-Date: Mon, 16 Apr 2018 17:07:02 +0000
-Message-ID: <39009.r112507324@nixpkgs.nixlore.dev>
-In-Reply-To: <39009@nixpkgs.nixlore.dev>
-References: <39009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 9 -> 13.2.1
+Date: Mon, 16 Apr 2018 17:38:25 +0000
+Message-ID: <38964.rc181826346@nixpkgs.nixlore.dev>
+In-Reply-To: <38964.rc181583786@nixpkgs.nixlore.dev>
+References: <38964@nixpkgs.nixlore.dev> <38964.rc181583786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39009#pullrequestreview-112507324
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38964#discussion_r181826346
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+> @@ -1,31 +1,39 @@
+> [...]
+> +    install -m644 -t $out/share/doc Anleitung/*.pdf
+> +    cd Copyright
+> +    find -type f -exec install -Dm 755 "{}" "$out/share/licenses/{}" \;
+> +    cd ..
+> +    bin="$out/bin/mediathek"
+> +    cat >> "$bin" << EOF
+> +    #!${bash}/bin/sh
+> +    exec ${jre}/bin/java -cp "$out/lib/*" -Xms128M -Xmx1G -jar "$out/MediathekView.jar" "\$@"
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+done
