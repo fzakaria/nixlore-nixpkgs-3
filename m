@@ -1,31 +1,15 @@
-From: "xeji" <xeji@cat3.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeApplications.mbox-importer: fix hydra build
-Date: Mon, 16 Apr 2018 21:45:11 +0000
-Message-ID: <39018.patch.223aad2053ad@nixpkgs.nixlore.dev>
-In-Reply-To: <39018@nixpkgs.nixlore.dev>
-References: <39018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: add blake2 library to build inputs
+Date: Mon, 16 Apr 2018 21:47:41 +0000
+Message-ID: <38977.c381760892@nixpkgs.nixlore.dev>
+In-Reply-To: <38977@nixpkgs.nixlore.dev>
+References: <38977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39018/commits/223aad2053adb88e7ada0fc94f54a97c63249cb0
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38977#issuecomment-381760892
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failed with "log limit exceeded", disable verbose logging
----
- pkgs/applications/kde/mbox-importer.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/applications/kde/mbox-importer.nix b/pkgs/applications/kde/mbox-importer.nix
-index aa637d440bd9..0704003353ae 100644
---- a/pkgs/applications/kde/mbox-importer.nix
-+++ b/pkgs/applications/kde/mbox-importer.nix
-@@ -14,7 +14,4 @@ mkDerivation {
-   buildInputs = [
-     akonadi akonadi-search kconfig kservice kio mailcommon mailimporter messagelib
-   ];
--  preHook = ''
--    set -x
--  '';
- }
+I didn't even bother looking at the docs, it's mentioned in `setup.py`.
