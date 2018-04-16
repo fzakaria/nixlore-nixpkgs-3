@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss: 3.35 -> 3.36.1
-Date: Mon, 16 Apr 2018 00:58:00 +0000
-Message-ID: <38974.c381452644@nixpkgs.nixlore.dev>
-In-Reply-To: <38974@nixpkgs.nixlore.dev>
-References: <38974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onestepback: init at 0.98
+Date: Mon, 16 Apr 2018 00:58:38 +0000
+Message-ID: <38883.c381452708@nixpkgs.nixlore.dev>
+In-Reply-To: <38883@nixpkgs.nixlore.dev>
+References: <38883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38974#issuecomment-381452644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38883#issuecomment-381452708
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38974&attempt_id=f86f5566-ac6e-4021-b404-25b01c8d2eb6)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38883&attempt_id=1d5c40fa-95b0-4b66-bdd7-4f44982571f5)
 
-Attempted: nss, nspr
+Attempted: onestepback
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/py24b7is5hn8wfyl1rbwimbp7dh6bdxs-apple-framework-NetFS.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/d9lddhpg9zrsr12wm4rv2xis0dnx7a2n-apple-framework-OpenDirectory.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/3y36aycryrp3rxgndcvsy3ila3w2iz3m-apple-framework-CoreAudio.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/vwngb4sn34983ddip73gdygvrl7xq4v8-apple-framework-DiskArbitration.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/wh6qvsn2d7s2z1l0yn5s3pkv8s9jr9wx-apple-framework-Security.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/8h72y8i71wyj74yif32jr8b7zqkz88rz-apple-framework-ServiceManagement.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/v1ws1li94y1l3kwfk05sdaswlar2knzi-apple-framework-CoreServices.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/jd5ppzsyykfgfxn0748g3wkx1gsnvxil-nspr-4.19.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/zayaf2mxbzn6qzxxgp8f6dgapqwdjwn4-nss-3.36.1.drv': 8 dependencies couldn't be built
-error: build of '/nix/store/jd5ppzsyykfgfxn0748g3wkx1gsnvxil-nspr-4.19.drv', '/nix/store/zayaf2mxbzn6qzxxgp8f6dgapqwdjwn4-nss-3.36.1.drv' failed
+100  351k    0  351k    0     0   277k      0 --:--:--  0:00:01 --:--:-- 2663k
+Archive:  /private/tmp/nix-build-onestepback-0.98.drv-0/file
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of /private/tmp/nix-build-onestepback-0.98.drv-0/file or
+        /private/tmp/nix-build-onestepback-0.98.drv-0/file.zip, and cannot find /private/tmp/nix-build-onestepback-0.98.drv-0/file.ZIP, period.
+builder for '/nix/store/9clxr4krbs1k292dw99hsk0378f53ic0-onestepback-0.98.drv' failed with exit code 9
+error: build of '/nix/store/9clxr4krbs1k292dw99hsk0378f53ic0-onestepback-0.98.drv' failed
 ```
