@@ -1,42 +1,21 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: drop unused onlyLibVLC argument
-Date: Mon, 16 Apr 2018 22:31:22 +0000
-Message-ID: <39021.patch.729e3b884449@nixpkgs.nixlore.dev>
-In-Reply-To: <39021@nixpkgs.nixlore.dev>
-References: <39021@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse: how to pass -javaagent
+Date: Mon, 16 Apr 2018 22:40:02 +0000
+Message-ID: <39015.c381772473@nixpkgs.nixlore.dev>
+In-Reply-To: <39015@nixpkgs.nixlore.dev>
+References: <39015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39021/commits/729e3b884449cb7a9f824ee35d5b14b54960d3de
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39015#issuecomment-381772473
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nothing within nixpkgs uses this and the package doesn't actually build if it's
-supplied.
----
- pkgs/applications/video/vlc/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+I've been using Lombok in this way for quite a while. It is important to note that Lombok is quite particular about versions so it is very important that you use the same version that is used by Maven (or whatever build system you have). In my case I couldn't use the Nixpkgs version and instead use a specific version from inside my ~/.m2 directory though:
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index fffbd5c0ffb4..44c4d317d36a 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -7,7 +7,6 @@
- , libmtp, unzip, taglib, libkate, libtiger, libv4l, samba, liboggz
- , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
- , libvdpau, libsamplerate, live555, fluidsynth
--, onlyLibVLC ? false
- , qt4 ? null
- , withQt5 ? false, qtbase ? null, qtx11extras ? null
- , jackSupport ? false
-@@ -68,8 +67,7 @@ stdenv.mkDerivation rec {
-       "--enable-vdpau"
-       "--enable-dvdnav"
-       "--enable-samplerate"
--    ]
--    ++ optional onlyLibVLC  "--disable-vlc";
-+    ];
- 
-   enableParallelBuilding = true;
- 
+```
+jvmArgs = [ "-javaagent:/home/rah/.m2/repository/org/projectlombok/lombok/1.16.18/lombok-1.16.18.jar" ];
+```
+
+Which specific problem are you experiencing?
