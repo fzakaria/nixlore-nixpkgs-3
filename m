@@ -1,62 +1,37 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Yorick" <yorickvanpelt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocksdb: package binary tools
-Date: Mon, 16 Apr 2018 10:50:16 +0000
-Message-ID: <38998.patch.415093d4c02c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocksdb: use stdenv.lib instead of lib
+Date: Mon, 16 Apr 2018 10:50:17 +0000
+Message-ID: <38998.patch.f2e16a647ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <38998@nixpkgs.nixlore.dev>
 References: <38998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38998/commits/415093d4c02ce2d437b8f35ac2acdcdf52ae9c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38998/commits/f2e16a647ac0d8cab315d805a86c3dbe57ef232b
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocksdb/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/rocksdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 0951c113e3f1..ef39034f931b 100644
+index ef39034f931b..bb0faf76be69 100644
 --- a/pkgs/development/libraries/rocksdb/default.nix
 +++ b/pkgs/development/libraries/rocksdb/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv
-+{ stdenv, lib
+-{ stdenv, lib
++{ stdenv
  , fetchFromGitHub
  , fixDarwinDylibNames
  , which, perl
-@@ -15,12 +15,13 @@
- 
- let
-   malloc = if jemalloc != null then jemalloc else gperftools;
-+  tools = [ "sst_dump" "ldb" "rocksdb_dump" "rocksdb_undump" "blob_dump" ];
- in
- stdenv.mkDerivation rec {
-   name = "rocksdb-${version}";
-   version = "5.10.3";
- 
--  outputs = [ "dev" "out" "static" ];
-+  outputs = [ "dev" "out" "static" "bin" ];
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-@@ -55,7 +56,7 @@ stdenv.mkDerivation rec {
-   buildFlags = buildAndInstallFlags ++ [
-     "shared_lib"
-     "static_lib"
--  ];
-+  ] ++ tools ;
- 
-   installFlags = buildAndInstallFlags ++ [
-     "INSTALL_PATH=\${out}"
-@@ -69,6 +70,9 @@ stdenv.mkDerivation rec {
-     cat make_config.mk
-     mkdir -pv $static/lib/
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
      mv -vi $out/lib/${LIBNAME}.a $static/lib/
-+
-+    install -d ''${!outputBin}/bin
-+    install -D ${lib.concatStringsSep " " tools} ''${!outputBin}/bin
+ 
+     install -d ''${!outputBin}/bin
+-    install -D ${lib.concatStringsSep " " tools} ''${!outputBin}/bin
++    install -D ${stdenv.lib.concatStringsSep " " tools} ''${!outputBin}/bin
    '';
  
    enableParallelBuilding = true;
