@@ -1,19 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: init at 3.0.2816
-Date: Mon, 16 Apr 2018 17:53:36 +0000
-Message-ID: <38801.c381692650@nixpkgs.nixlore.dev>
-In-Reply-To: <38801@nixpkgs.nixlore.dev>
-References: <38801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mopidy-iris: 3.14.2 -> 3.16.3
+Date: Mon, 16 Apr 2018 17:57:47 +0000
+Message-ID: <39011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38801#issuecomment-381692650
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39011
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't log in with username or e-mail. I asked wire for details why that happens.
+###### Motivation for this change
+Upstream update
 
-`description` should not start with the package name.
+###### Things done
 
-And can you please squash the wire commits into one?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39011
+base-commit: 638ba144ef3b624ee0bae9e04dc2f58ae71b7b64
