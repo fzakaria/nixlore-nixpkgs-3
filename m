@@ -1,15 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-iris: 3.14.2 -> 3.16.3
-Date: Mon, 16 Apr 2018 21:06:03 +0000
-Message-ID: <39011.c381749347@nixpkgs.nixlore.dev>
-In-Reply-To: <39011@nixpkgs.nixlore.dev>
-References: <39011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.exfat-nofuse: 2017-06-19 -> 2018-04-16
+Date: Mon, 16 Apr 2018 21:06:48 +0000
+Message-ID: <39016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39011#issuecomment-381749347
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39016
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :-)
+###### Motivation for this change
+
+fix for kernel 4.16
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39016
+base-commit: 501606055054cc025438aee11ca1067af7bc5583
