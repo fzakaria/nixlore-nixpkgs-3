@@ -1,17 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgbackup: add blake2 library to build inputs
-Date: Mon, 16 Apr 2018 16:47:20 +0000
-Message-ID: <38977.c381672427@nixpkgs.nixlore.dev>
-In-Reply-To: <38977@nixpkgs.nixlore.dev>
-References: <38977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: fix gnupg dependency issue
+Date: Mon, 16 Apr 2018 17:07:02 +0000
+Message-ID: <39009.r112507324@nixpkgs.nixlore.dev>
+In-Reply-To: <39009@nixpkgs.nixlore.dev>
+References: <39009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38977#issuecomment-381672427
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39009#pullrequestreview-112507324
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda does it really use it? I didn't see an option in the man page but didn't check in the code.
+Approved.
 
-Edit: NVM, I looked it up in the source, it is mentioned in `docs/changes.rst`
+Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
