@@ -1,17 +1,31 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncserver compilation failed
-Date: Mon, 16 Apr 2018 19:34:41 +0000
-Message-ID: <38830.c381722823@nixpkgs.nixlore.dev>
-In-Reply-To: <38830@nixpkgs.nixlore.dev>
-References: <38830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adr-tools: init at 2.1.0
+Date: Mon, 16 Apr 2018 19:44:12 +0000
+Message-ID: <39014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38830#issuecomment-381722823
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39014
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry guys for my bad explanation. 
-@t184256 Yes that's it.
-@dotlambda Maybe. I'm a beginner in python development. I need to progress a bit
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39014
+base-commit: 6f416dc5d360da59d12b34694a5cea8a99a2ed5f
