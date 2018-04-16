@@ -1,16 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.03]: rustc fails to compile
-Date: Mon, 16 Apr 2018 03:16:04 +0000
-Message-ID: <38834.c381468752@nixpkgs.nixlore.dev>
-In-Reply-To: <38834@nixpkgs.nixlore.dev>
-References: <38834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastlane: 2.80.0 -> 2.91.0
+Date: Mon, 16 Apr 2018 03:42:10 +0000
+Message-ID: <38985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38834#issuecomment-381468752
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38985
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging the maintainers for help, since this (presumably) affects everyone who uses Firefox or WINE.
-@madjar @cstrahan @wizeman @globin @wkennington
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38985
+base-commit: 438631e4013b074f83cc812d2fe8aa5dfcba473e
