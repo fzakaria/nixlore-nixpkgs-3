@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "jamescun" <jamescun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] MINC ecosystem
-Date: Mon, 16 Apr 2018 16:30:08 +0000
-Message-ID: <38664.c381666146@nixpkgs.nixlore.dev>
-In-Reply-To: <38664@nixpkgs.nixlore.dev>
-References: <38664@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 39 (master)
+Date: Mon, 16 Apr 2018 16:33:03 +0000
+Message-ID: <38993.c381667008@nixpkgs.nixlore.dev>
+In-Reply-To: <38993@nixpkgs.nixlore.dev>
+References: <38993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38664#issuecomment-381666146
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38993#issuecomment-381667008
+X-GitHub-Login: jamescun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mic92 -- this pull request is going stale again already; is there anything remaining preventing it from being merged?
+@ckauhaus I think you've mistakenly tagged me for libarchive. I do not own this package nor use NixOS 😄.
