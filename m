@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dante improvements
-Date: Mon, 16 Apr 2018 13:00:49 +0000
-Message-ID: <39005.c381590911@nixpkgs.nixlore.dev>
-In-Reply-To: <39005@nixpkgs.nixlore.dev>
-References: <39005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add userdb support to PAM
+Date: Mon, 16 Apr 2018 13:01:15 +0000
+Message-ID: <39006.c381591030@nixpkgs.nixlore.dev>
+In-Reply-To: <39006@nixpkgs.nixlore.dev>
+References: <39006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39005#issuecomment-381590911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39006#issuecomment-381591030
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39005&attempt_id=e24df3bb-1bfe-42a4-aeaf-b6557d64387c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39006&attempt_id=5eaa174a-aa89-4808-8850-82bffaddbb54)
 
-Attempted: dante
+Attempted: db, pam
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/lib/libdsocks.so
-shrinking /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/lib/libsocks.so.0.1.1
-gzipping man pages under /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/lib  /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/bin  /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/sbin
-patching script interpreter paths in /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2
-/nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/bin/socksify: interpreter directive changed from "/bin/sh -" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh -"
-checking for references to /build in /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2...
-moving /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/sbin/* to /nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2/bin
-/nix/store/izy08nfjja0v2pib2qx2p6gfbraramvb-dante-1.4.2
+strip is /nix/store/hbn8i7224ahsrrm6zas7vik7sl0lqjn6-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/krabymxdb4ya6ncg3821g90mldjw69fw-linux-pam-1.3.0-doc
+checking for references to /build in /nix/store/krabymxdb4ya6ncg3821g90mldjw69fw-linux-pam-1.3.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/cv2h2vkdry3igq28kk886vmzzamgzjvn-linux-pam-1.3.0-man
+gzipping man pages under /nix/store/cv2h2vkdry3igq28kk886vmzzamgzjvn-linux-pam-1.3.0-man/share/man/
+strip is /nix/store/hbn8i7224ahsrrm6zas7vik7sl0lqjn6-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cv2h2vkdry3igq28kk886vmzzamgzjvn-linux-pam-1.3.0-man
+checking for references to /build in /nix/store/cv2h2vkdry3igq28kk886vmzzamgzjvn-linux-pam-1.3.0-man...
+/nix/store/xqq0qfsmn7b2xnfrp93bb4z0y45mlksb-db-5.3.28
+/nix/store/vz2s8z8allaka66qwxfdqhrbjqmadfqg-linux-pam-1.3.0
 ```
