@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "compilersEllie" <compilersEllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
-Date: Mon, 16 Apr 2018 23:35:55 +0000
-Message-ID: <39026.c381782606@nixpkgs.nixlore.dev>
-In-Reply-To: <39026@nixpkgs.nixlore.dev>
-References: <39026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtkit: fix build
+Date: Mon, 16 Apr 2018 23:40:39 +0000
+Message-ID: <38847.c381783409@nixpkgs.nixlore.dev>
+In-Reply-To: <38847@nixpkgs.nixlore.dev>
+References: <38847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026#issuecomment-381782606
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38847#issuecomment-381783409
+X-GitHub-Login: compilersEllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still need to move [installed tests](https://github.com/NixOS/nixpkgs/issues/34987) to a separate output.
+Hi, is there a guide on how to get changes like these on NixOS?
+I've been fiddling with my nix-channels and I can't work out how to rollback/update just rtkit.
+
+Thanks
