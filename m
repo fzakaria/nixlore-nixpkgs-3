@@ -1,31 +1,80 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rocksdb: use jemalloc 4.5.0
-Date: Mon, 16 Apr 2018 10:36:42 +0000
-Message-ID: <38995.patch.2c5efc873557@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jemalloc: don't try to patch 4.5.0
+Date: Mon, 16 Apr 2018 10:36:43 +0000
+Message-ID: <38995.patch.c03f5f557979@nixpkgs.nixlore.dev>
 In-Reply-To: <38995@nixpkgs.nixlore.dev>
 References: <38995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38995/commits/2c5efc873557f43613d6adcd45d741a62d867bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38995/commits/c03f5f557979825bcd34c4fbbd65766d1d44586d
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/jemalloc/common.nix      | 11 +++--------
+ pkgs/development/libraries/jemalloc/default.nix     |  6 +++++-
+ pkgs/development/libraries/jemalloc/jemalloc450.nix |  4 ++--
+ 3 files changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce9fb7bd94ac..0345c91362e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11304,7 +11304,7 @@ with pkgs;
+diff --git a/pkgs/development/libraries/jemalloc/common.nix b/pkgs/development/libraries/jemalloc/common.nix
+index f4bd35ee56ee..1a26bd13d41c 100644
+--- a/pkgs/development/libraries/jemalloc/common.nix
++++ b/pkgs/development/libraries/jemalloc/common.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, fetchpatch, version, sha256 }:
++{ stdenv, fetchurl, version, sha256, ... }@args:
  
-   rlog = callPackage ../development/libraries/rlog { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (rec {
+   name = "jemalloc-${version}";
+   inherit version;
  
--  rocksdb = callPackage ../development/libraries/rocksdb { };
-+  rocksdb = callPackage ../development/libraries/rocksdb { jemalloc = jemalloc450; };
+@@ -19,11 +19,6 @@ stdenv.mkDerivation rec {
+                    ++ stdenv.lib.optional stdenv.isArm "--disable-thp";
+   doCheck = true;
  
-   rocksdb_lite = rocksdb.override { enableLite = true; };
+-  patches = stdenv.lib.optional stdenv.isAarch64 (fetchpatch {
+-    url = "https://patch-diff.githubusercontent.com/raw/jemalloc/jemalloc/pull/1035.patch";
+-    sha256 = "02y0q3dp253bipxv4r954nqipbjbj92p6ww9bx5bk3d8pa81wkqq";
+-  });
+-
+   enableParallelBuilding = true;
  
+   meta = with stdenv.lib; {
+@@ -37,4 +32,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     maintainers = with maintainers; [ wkennington ];
+   };
+-}
++} // (builtins.removeAttrs args [ "stdenv" "fetchurl" "version" "sha256" ]))
+diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+index c507eacbd002..40c06cbffdf0 100644
+--- a/pkgs/development/libraries/jemalloc/default.nix
++++ b/pkgs/development/libraries/jemalloc/default.nix
+@@ -1,6 +1,10 @@
+ { stdenv, fetchurl, fetchpatch }:
+ import ./common.nix {
+-  inherit stdenv fetchurl fetchpatch;
++  inherit stdenv fetchurl;
+   version = "5.0.1";
+   sha256 = "4814781d395b0ef093b21a08e8e6e0bd3dab8762f9935bbfb71679b0dea7c3e9";
++  patches = stdenv.lib.optional stdenv.isAarch64 (fetchpatch {
++    url = "https://patch-diff.githubusercontent.com/raw/jemalloc/jemalloc/pull/1035.patch";
++    sha256 = "02y0q3dp253bipxv4r954nqipbjbj92p6ww9bx5bk3d8pa81wkqq";
++  });
+ }
+diff --git a/pkgs/development/libraries/jemalloc/jemalloc450.nix b/pkgs/development/libraries/jemalloc/jemalloc450.nix
+index a55270fcd021..00b38a855532 100644
+--- a/pkgs/development/libraries/jemalloc/jemalloc450.nix
++++ b/pkgs/development/libraries/jemalloc/jemalloc450.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, fetchpatch }:
++{ stdenv, fetchurl }:
+ import ./common.nix {
+-  inherit stdenv fetchurl fetchpatch;
++  inherit stdenv fetchurl;
+   version = "4.5.0";
+   sha256 = "10373xhpc10pgmai9fkc1z0rs029qlcb3c0qfnvkbwdlcibdh2cl";
+ }
