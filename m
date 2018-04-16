@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 0.7.0 -> 0.7.1
-Date: Mon, 16 Apr 2018 12:06:13 +0000
-Message-ID: <38986.c381576494@nixpkgs.nixlore.dev>
-In-Reply-To: <38986@nixpkgs.nixlore.dev>
-References: <38986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: disable tests for aarch64
+Date: Mon, 16 Apr 2018 12:08:38 +0000
+Message-ID: <39000.c381577078@nixpkgs.nixlore.dev>
+In-Reply-To: <39000@nixpkgs.nixlore.dev>
+References: <39000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38986#issuecomment-381576494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39000#issuecomment-381577078
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38986&attempt_id=65e5722b-7ef1-4d1e-8e97-2591361c8549)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39000&attempt_id=fb353601-99a4-421e-9b80-b6aacd2f2655)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: signal-desktop
+Attempted: rustc
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+   Compiling parking_lot_core v0.2.9
+   Compiling parking_lot v0.5.3
+   Compiling flate2 v1.0.1
+   Compiling rustc_data_structures v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/librustc_data_structures)
+   Compiling rls-span v0.4.0
+   Compiling rls-data v0.15.0
+   Compiling syntax_pos v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/libsyntax_pos)
+   Compiling rustc_errors v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/librustc_errors)
+building of '/nix/store/0xbchrdwp5is09d5pbg1pnx9j1hwlqfb-rustc-1.25.0.drv' timed out after 1800 seconds
+[31;1merror:[0m build of '/nix/store/0xbchrdwp5is09d5pbg1pnx9j1hwlqfb-rustc-1.25.0.drv' failed
 ```
