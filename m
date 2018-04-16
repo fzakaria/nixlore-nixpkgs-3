@@ -1,17 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: osquery fails to build
-Date: Mon, 16 Apr 2018 10:17:09 +0000
-Message-ID: <38940.c381551167@nixpkgs.nixlore.dev>
-In-Reply-To: <38940@nixpkgs.nixlore.dev>
-References: <38940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.5 -> 2.2.6
+Date: Mon, 16 Apr 2018 10:20:16 +0000
+Message-ID: <38992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38940#issuecomment-381551167
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38992
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, I came quite far: https://github.com/Ma27/nixpkgs/commit/718d46988aaea51307665248533f2861f760918a
 
-Currently failing at 88% as `ld` doesn't fine `daemonclient` and `lvm-internal`. Will investigate how to solve this %)
+###### Motivation for this change
+This is a maintenance release. I’ll port it to 18.03 once this PR is accepted.
+
+See http://lists.gnu.org/archive/html/info-gnu/2018-04/msg00005.html for
+release information
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38992
+base-commit: 911a6da2fe2f3270707e2e9489eec7d4303f19a6
