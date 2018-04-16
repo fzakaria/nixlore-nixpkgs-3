@@ -1,37 +1,40 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsmbios: re-enable python utilities
-Date: Mon, 16 Apr 2018 22:53:16 +0000
-Message-ID: <39022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsmbios: re-enable python utilities
+Date: Mon, 16 Apr 2018 22:53:17 +0000
+Message-ID: <39022.patch.c286d9e186fe@nixpkgs.nixlore.dev>
+In-Reply-To: <39022@nixpkgs.nixlore.dev>
+References: <39022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39022/commits/c286d9e186fe660e7d6b5d354e1f7fb23ad67080
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this the package is missing quite a few useful utilities such as `smbios-thermal-ctl`. With the latest package release they appear to build and work fine without any further changes.
-
-It would be nice to backport to 18.03.
-
-Note that when testing on a NixOS host system running glibc 2.26 they will emit errors reported in https://github.com/NixOS/nixpkgs/issues/38991. This is unrelated to this change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libsmbios/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39022
-base-commit: 9330ef4df8edc974512f0bf0a730c8362fa56043
+diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+index 62898675f2be..c61fa683c758 100644
+--- a/pkgs/os-specific/linux/libsmbios/default.nix
++++ b/pkgs/os-specific/linux/libsmbios/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, help2man, gettext
+-, libxml2, perl, doxygen }:
++, libxml2, perl, python3, doxygen }:
+ 
+ 
+ stdenv.mkDerivation rec {
+@@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen gettext libxml2 help2man perl pkgconfig ];
+ 
+-  configureFlags = [ "--disable-python" "--disable-graphviz" ];
++  buildInputs = [ python3 ];
++
++  configureFlags = [ "--disable-graphviz" ];
+ 
+   enableParallelBuilding = true;
+ 
