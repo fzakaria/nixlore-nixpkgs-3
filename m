@@ -1,51 +1,27 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pam: build with userdb support
-Date: Mon, 16 Apr 2018 12:43:36 +0000
-Message-ID: <39006.patch.e7f4c5abab34@nixpkgs.nixlore.dev>
-In-Reply-To: <39006@nixpkgs.nixlore.dev>
-References: <39006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocksdb: use jemalloc 4.5.0
+Date: Mon, 16 Apr 2018 12:47:00 +0000
+Message-ID: <38995.c381587015@nixpkgs.nixlore.dev>
+In-Reply-To: <38995@nixpkgs.nixlore.dev>
+References: <38995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39006/commits/e7f4c5abab34b5e9cfce728cc486078b12cb1037
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38995#issuecomment-381587015
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+@yorickvP Could it be that https://patch-diff.githubusercontent.com/raw/jemalloc/jemalloc/pull/1035.patch doesn't apply on top of jemalloc 4.5.0?
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 1d380063f884..1db1a493ae2f 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, hostPlatform, fetchurl, fetchpatch, flex, cracklib }:
-+{ stdenv, buildPackages, hostPlatform, fetchurl, fetchpatch, flex, cracklib, db4 }:
- 
- stdenv.mkDerivation rec {
-   name = "linux-pam-${version}";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ flex ];
- 
--  buildInputs = [ cracklib ];
-+  buildInputs = [ cracklib db4 ];
- 
-   enableParallelBuilding = true;
- 
-@@ -72,9 +72,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails
- 
--  meta = {
--    homepage = http://ftp.kernel.org/pub/linux/libs/pam/;
-+  meta = with stdenv.lib; {
-+    homepage = http://www.linux-pam.org/;
-     description = "Pluggable Authentication Modules, a flexible mechanism for authenticating user";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-+    license = licenses.bsd3;
-   };
- }
+```
+unpacking source archive /nix/store/b9dfy92gxqfraspgqy6rg878gxsaix9c-jemalloc-4.5.0.tar.bz2
+source root is jemalloc-4.5.0
+setting SOURCE_DATE_EPOCH to timestamp 1488337890 of file jemalloc-4.5.0/doc/jemalloc.3
+patching sources
+applying patch /nix/store/b6f91c62msrmhq6y8pcpbvk1blx8y0gi-1035.patch
+patching file include/jemalloc/internal/rtree.h
+Hunk #1 FAILED at 178.
+1 out of 1 hunk FAILED -- saving rejects to file include/jemalloc/internal/rtree.h.rej
+builder for '/nix/store/87jsds5r4afi808p46sixi2c84j6593d-jemalloc-4.5.0.drv' failed with exit code 1
+```
