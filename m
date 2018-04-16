@@ -1,55 +1,17 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-review: 1.25.0 -> 1.26.0
-Date: Mon, 16 Apr 2018 19:11:34 +0000
-Message-ID: <39013.patch.4cd87acaf517@nixpkgs.nixlore.dev>
-In-Reply-To: <39013@nixpkgs.nixlore.dev>
-References: <39013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove overrides for dead emacs packages.
+Date: Mon, 16 Apr 2018 19:12:17 +0000
+Message-ID: <39004.r112550683@nixpkgs.nixlore.dev>
+In-Reply-To: <39004@nixpkgs.nixlore.dev>
+References: <39004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39013/commits/4cd87acaf517cbcc5bf6d2a69e6d7cdd096284fd
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39004#pullrequestreview-112550683
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #39012.
+Approved.
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped -h` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped --help` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped --version` and found version 1.26.0
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review -h` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review --help` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review --version` and found version 1.26.0
-- found 1.26.0 with grep in /nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0
-- found 1.26.0 in filename of file in /nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0
-
-(cherry picked from commit dafc368d72491d2acff1c7df5eccfeb5106faa5d)
----
- pkgs/applications/version-management/git-review/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-review/default.nix b/pkgs/applications/version-management/git-review/default.nix
-index c9251b987e93..21ceccf9f351 100644
---- a/pkgs/applications/version-management/git-review/default.nix
-+++ b/pkgs/applications/version-management/git-review/default.nix
-@@ -2,7 +2,7 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "git-review-${version}";
--  version = "1.25.0";
-+  version = "1.26.0";
- 
-   # Manually set version because prb wants to get it from the git
-   # upstream repository (and we are installing from tarball instead)
-@@ -14,7 +14,7 @@ pythonPackages.buildPythonApplication rec {
- 
-   src = fetchurl rec {
-     url = "https://github.com/openstack-infra/git-review/archive/${version}.tar.gz";
--    sha256 = "aa594690ed586041a524d6e5ae76152cbd53d4f03a98b20b213d15cecbe128ce";
-+    sha256 = "106nk6p7byf5vi68b2fvmwma5nk7qrv39nfj9p1bfxmb1gjdixhc";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [ pbr requests setuptools ];
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
