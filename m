@@ -1,15 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "scode" <scode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastlane: 2.80.0 -> 2.91.0
-Date: Mon, 16 Apr 2018 04:12:56 +0000
-Message-ID: <38985.merged.1523851976@nixpkgs.nixlore.dev>
-In-Reply-To: <38985@nixpkgs.nixlore.dev>
-References: <38985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 0.7.0 -> 0.7.1
+Date: Mon, 16 Apr 2018 04:20:43 +0000
+Message-ID: <38986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38985
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38986
+X-GitHub-Login: scode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09136cd7def0a4c85051ae96c5b8dc8312a7383f.
+###### Motivation for this change
+
+Updating to latest.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/38986
+base-commit: 09136cd7def0a4c85051ae96c5b8dc8312a7383f
