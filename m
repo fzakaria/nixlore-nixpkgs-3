@@ -1,17 +1,28 @@
-From: "rdnetto" <rdnetto@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve cross referencing in NixOS Manual
-Date: Mon, 16 Apr 2018 23:22:10 +0000
-Message-ID: <38831.c381780219@nixpkgs.nixlore.dev>
-In-Reply-To: <38831@nixpkgs.nixlore.dev>
-References: <38831@nixpkgs.nixlore.dev>
+Subject: nixos-install fails with grub1
+Date: Mon, 16 Apr 2018 23:30:10 +0000
+Message-ID: <39025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38831#issuecomment-381780219
-X-GitHub-Login: rdnetto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39025
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just one issue: you've modified the indentation in various places, which is mostly fine, except in some cases where the elements actually preserve whitespace, particularly <screen> sections. In these cases it results in worse rendering, since the leading whitespace is preserved. However, I see you've also fixed the same issue in some other places, which is also nice.
+## Issue description
 
-I was learning the docbook syntax as I worked through this, so I probably did those sections before I realised that `<screen>` preserved indentation. Should be fixed now, let me know if I've missed any.
+`nixos-install` fails with grub1, see [failed test on hydra](https://hydra.nixos.org/build/72901730), which is locally reproducible. The installation process looks ok until `grub-install` fails with multiple errors.
+
+(not sure why we still support grub1, but it should work as long as we do...)
+
+### Steps to reproduce
+
+`nix-build '<nixpkgs/nixos/tests/installer.nix>' -A grub1`
+
+## Technical details
+
+nixos `18.03.132008.ad771371fb2` , fails on master as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39025
