@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-review: 1.25.0 -> 1.26.0
-Date: Mon, 16 Apr 2018 19:11:33 +0000
-Message-ID: <39013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-review: 1.25.0 -> 1.26.0
+Date: Mon, 16 Apr 2018 19:11:34 +0000
+Message-ID: <39013.patch.4cd87acaf517@nixpkgs.nixlore.dev>
+In-Reply-To: <39013@nixpkgs.nixlore.dev>
+References: <39013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39013/commits/4cd87acaf517cbcc5bf6d2a69e6d7cdd096284fd
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,23 +27,29 @@ Semi-automatic update. These checks were done:
 - found 1.26.0 in filename of file in /nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0
 
 (cherry picked from commit dafc368d72491d2acff1c7df5eccfeb5106faa5d)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/git-review/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39013
-base-commit: f3353fffc4bf4e98d27030172cc277c638d249b7
+diff --git a/pkgs/applications/version-management/git-review/default.nix b/pkgs/applications/version-management/git-review/default.nix
+index c9251b987e93..21ceccf9f351 100644
+--- a/pkgs/applications/version-management/git-review/default.nix
++++ b/pkgs/applications/version-management/git-review/default.nix
+@@ -2,7 +2,7 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "git-review-${version}";
+-  version = "1.25.0";
++  version = "1.26.0";
+ 
+   # Manually set version because prb wants to get it from the git
+   # upstream repository (and we are installing from tarball instead)
+@@ -14,7 +14,7 @@ pythonPackages.buildPythonApplication rec {
+ 
+   src = fetchurl rec {
+     url = "https://github.com/openstack-infra/git-review/archive/${version}.tar.gz";
+-    sha256 = "aa594690ed586041a524d6e5ae76152cbd53d4f03a98b20b213d15cecbe128ce";
++    sha256 = "106nk6p7byf5vi68b2fvmwma5nk7qrv39nfj9p1bfxmb1gjdixhc";
+   };
+ 
+   propagatedBuildInputs = with pythonPackages; [ pbr requests setuptools ];
