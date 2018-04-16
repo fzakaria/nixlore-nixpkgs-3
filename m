@@ -1,15 +1,33 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix aarch64 by disabling two doc tests
-Date: Mon, 16 Apr 2018 11:22:36 +0000
-Message-ID: <38999.c381566486@nixpkgs.nixlore.dev>
-In-Reply-To: <38999@nixpkgs.nixlore.dev>
-References: <38999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: disable tests for aarch64
+Date: Mon, 16 Apr 2018 11:28:56 +0000
+Message-ID: <39000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38999#issuecomment-381566486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39000
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bkchr
+upstream is doing the same
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39000
+base-commit: bd4ad008dd2bfe60f7473cbf652ed3c1b11f4955
