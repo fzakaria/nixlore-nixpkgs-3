@@ -1,62 +1,31 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove overrides for dead emacs packages.
-Date: Mon, 16 Apr 2018 12:33:22 +0000
-Message-ID: <39004.patch.3476b4c7d7b5@nixpkgs.nixlore.dev>
-In-Reply-To: <39004@nixpkgs.nixlore.dev>
-References: <39004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix aarch64 by disabling two doc tests
+Date: Mon, 16 Apr 2018 12:35:56 +0000
+Message-ID: <38999.c381584095@nixpkgs.nixlore.dev>
+In-Reply-To: <38999@nixpkgs.nixlore.dev>
+References: <38999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39004/commits/3476b4c7d7b5ad54dd92b2a3c6a75a86fead3817
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38999#issuecomment-381584095
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs-modes/melpa-packages.nix           | 12 ------------
- 1 file changed, 12 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38999&attempt_id=92bd5aa9-d5c2-428a-911c-55b92ec8b717)
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 86c81cc9721e..268976179bc5 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -103,9 +103,6 @@ self:
-       # Expects bash to be at /bin/bash
-       helm-rtags = markBroken super.helm-rtags;
- 
--      # upstream issue: missing file header
--      helm-words = markBroken super.helm-words;
--
-       # upstream issue: missing file header
-       ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
- 
-@@ -149,9 +146,6 @@ self:
-       # upstream issue: missing dependency
-       org-readme = markBroken super.org-readme;
- 
--      # upstream issue: missing file header
--      perl-completion = markBroken super.perl-completion;
--
-       # upstream issue: truncated file
-       powershell = markBroken super.powershell;
- 
-@@ -161,9 +155,6 @@ self:
-       # upstream issue: missing file header
-       qiita = markBroken super.qiita;
- 
--      # upstream issue: missing file header
--      railgun = markBroken super.railgun;
--
-       # upstream issue: missing file footer
-       seoul256-theme = markBroken super.seoul256-theme;
- 
-@@ -198,9 +189,6 @@ self:
-       # upstream issue: missing file header
-       window-numbering = markBroken super.window-numbering;
- 
--      # upstream issue: missing file header
--      zeitgeist = markBroken super.zeitgeist;
--
-       w3m = super.w3m.override (args: {
-         melpaBuild = drv: args.melpaBuild (drv // {
-           prePatch =
+Attempted: rustc
+
+Partial log (click to expand)
+```
+   Compiling syntax_pos v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_pos)
+   Compiling rls-span v0.4.0
+   Compiling rls-data v0.15.0
+   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_errors)
+   Compiling backtrace v0.3.5
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.25.0-src/src/libproc_macro)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
+building of '/nix/store/zk2h9j7sl1z8665wx8qvgfdcv7xkgaga-rustc-1.25.0.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/zk2h9j7sl1z8665wx8qvgfdcv7xkgaga-rustc-1.25.0.drv' failed
+```
