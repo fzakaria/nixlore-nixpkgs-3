@@ -1,36 +1,38 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg: 2.2.5 -> 2.2.6
-Date: Mon, 16 Apr 2018 10:20:16 +0000
-Message-ID: <38992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: 2.2.5 -> 2.2.6
+Date: Mon, 16 Apr 2018 10:20:17 +0000
+Message-ID: <38992.patch.ecc5a2bc1531@nixpkgs.nixlore.dev>
+In-Reply-To: <38992@nixpkgs.nixlore.dev>
+References: <38992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38992/commits/ecc5a2bc153148f7e554c45ca6d6e2d0582d1bb5
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-This is a maintenance release. I’ll port it to 18.03 once this PR is accepted.
-
 See http://lists.gnu.org/archive/html/info-gnu/2018-04/msg00005.html for
 release information
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38992
-base-commit: 911a6da2fe2f3270707e2e9489eec7d4303f19a6
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 860c90eb4c9d..87dcbe4e7066 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
+ stdenv.mkDerivation rec {
+   name = "gnupg-${version}";
+ 
+-  version = "2.2.5";
++  version = "2.2.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "0mzgibq4dpxh3i9anmwg12xdjry28y83icafhx3j3djg5niqk89z";
++    sha256 = "110rf476l3cgn52gh9ia5y0y06y2ialq9dqc12jkhnfhl9gqqkg6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
