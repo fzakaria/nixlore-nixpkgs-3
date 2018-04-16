@@ -1,15 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage /nix/store with root only permissions
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
 Date: Mon, 16 Apr 2018 18:00:12 +0000
-Message-ID: <38835.closed.1523901612@nixpkgs.nixlore.dev>
-In-Reply-To: <38835@nixpkgs.nixlore.dev>
-References: <38835@nixpkgs.nixlore.dev>
+Message-ID: <38837.merged.1523901612@nixpkgs.nixlore.dev>
+In-Reply-To: <38837@nixpkgs.nixlore.dev>
+References: <38837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c4dea092a3831fa3b0cd86b72282d89141b6d945.
