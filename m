@@ -1,41 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma-workspace: pinned apps to taskmanager, when launched, have an additional launcher
-Date: Mon, 16 Apr 2018 05:18:59 +0000
-Message-ID: <38987@nixpkgs.nixlore.dev>
+Subject: Re: clarify dependency declaration in manual
+Date: Mon, 16 Apr 2018 05:19:29 +0000
+Message-ID: <38760.c381482541@nixpkgs.nixlore.dev>
+In-Reply-To: <38760@nixpkgs.nixlore.dev>
+References: <38760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38987
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38760#issuecomment-381482541
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I discovered this underlying behaviour whilst triaging [latte-dock](https://github.com/psifidotos/Latte-Dock/issues/993) where this is really apparent and annoying.
+HI @davidak, a few things
 
-I'm going to make use of a screencast because it's more evident this way.
+First, the dependencies we have really are all necessary. When working on cross compilation, I only begrudgingly added more kinds of dependencies. The slides from the latter half of the "Haskell in your pocket" at https://ste.la/ go over my previous attempts and what what wrong. The short answer is they are needed for cross compilers which insist on building libraries at the same time (i.e. same derivation) as the compiler itself. I hope to make all the compilers *I* use not do this, but I don't believe it is feasible any time to fix them all upstream, so this machinery will remain needed.
 
-![peek 2018-04-16 00-54](https://user-images.githubusercontent.com/28888242/38790686-da82eff4-4110-11e8-913d-5c469f17aa6e.gif)
+Second, FWIW the 12 types aren't arbitrary things, but all possible combinations given a few rules. The first and most readily apparent is everything as propagated and non-propagated variants. The second is dependencies are in the form `deps{Build,Host,Target}{Build,Host,Target}`. (As is in the manual, `buildInputs` is `depsHostTarget` and `nativeBuildInputs` is `depsBuildHost`, but for back compat.) The third is the first `{Build,Host,Target}` is `<=` the second `{Build,Host,Target}` (in the given ordering). Together, those yield 12 combinations. I wish I could use structure rather than names to make clear this is combinatorial complexity, rather ad-hoc complexity, which I do believe is the less bad of the two.
 
+Third, is your basic concern and clarity points to a fundamental tension in how the manual is written and who its audience is. We need a complete and authoritative description of the entire public interface of nixpkgs. This is a "flat" document in that all details are given equal weight regardless of importance, so anything can be found with the same effort no matter how obscure. We also need tutorials like Nix Pills which are narrative, freely omit details, and the least confusing. In between we have FAQs, cook-books, etc, which aren't so narrative as to be difficult to use as a reference, but don't hammer the reader with irrelevant minutiae.
 
-### Steps to reproduce
-1. dnd an app from launcher to taskmanager or right click in launcher and select `pin to task manager`
-2. :rocket:  it
-3. See two launchers
-
-Just to be very clear, this is a pinned app in the task manager. Not to the panel.
-A pinned launcher to the panel would never disappear when launched.
-
-I very suspect that this is only nixos specific because I haven't seen this anywhere else.
-
-## Technical details
-- system: `"x86_64-linux"`
-- host os: `Linux 4.14.34, NixOS, 18.03.132006.6ba9b9c9fa2 (Impala)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.0`
-- channels(root): `"nixos-18.03.132006.6ba9b9c9fa2"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/38987
+As the author of this big refactor for seamless cross compilation, I prioritized writing the first. Much of what I wrote only I knew, so I wanted to make sure to right it all down lest the knowledge be lost; whereas one can conceivably distill a complete reference into a tutorial, the other direction is impossible without original research. But yes, I'd be happy to help with the other forms of documentation too, and we should somewhere also discuss whether a single manual can accommodate all these needs, different documents are needed.
