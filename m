@@ -1,65 +1,31 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adr-tools: init at 2.1.0
-Date: Mon, 16 Apr 2018 19:44:13 +0000
-Message-ID: <39014.patch.38ef8798e8d7@nixpkgs.nixlore.dev>
-In-Reply-To: <39014@nixpkgs.nixlore.dev>
-References: <39014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-iris: 3.14.2 -> 3.16.3
+Date: Mon, 16 Apr 2018 20:15:55 +0000
+Message-ID: <39011.c381734849@nixpkgs.nixlore.dev>
+In-Reply-To: <39011@nixpkgs.nixlore.dev>
+References: <39011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39014/commits/38ef8798e8d7edf09a4e70c7622b0e8bfaa5a129
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39011#issuecomment-381734849
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/adr-tools/default.nix | 26 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/misc/adr-tools/default.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39011&attempt_id=ca641358-103d-4ec3-8b69-452276431118)
 
-diff --git a/pkgs/applications/misc/adr-tools/default.nix b/pkgs/applications/misc/adr-tools/default.nix
-new file mode 100644
-index 000000000000..b41a72eea608
---- /dev/null
-+++ b/pkgs/applications/misc/adr-tools/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "adr-tools-${version}";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "npryce";
-+    repo = "adr-tools";
-+    rev = "${version}";
-+    sha256 = "19hs7fv8j1hw7gj0rr8vqfsxi1axkpg7rli0705nlcnxd9yc7rx6";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp src/* "$out/bin"
-+  '';
-+
-+  meta = {
-+    homepage = https://github.com/npryce/adr-tools;
-+    description = "Command-line tools for working with Architecture Decision Records";
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.mbode ];
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0345c91362e5..31431b238a8a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14674,6 +14674,8 @@ with pkgs;
- 
-   adobe-reader = callPackage_i686 ../applications/misc/adobe-reader { };
- 
-+  adr-tools = callPackage ../applications/misc/adr-tools { };
-+
-   masterpdfeditor = libsForQt5.callPackage ../applications/misc/masterpdfeditor { };
- 
-   aeolus = callPackage ../applications/audio/aeolus { };
+Attempted: mopidy-iris
+
+Partial log (click to expand)
+```
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
+building of '/nix/store/87v62806vy0ahlhfqn6ypn8iq1h65qzl-rustc-1.25.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/dhs5f4ayxpzx0v4jj7cq94dvk5zxhn4p-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/px6a9pslsp9fzv3d05r2f16cf4qyk3ix-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/x01k2qh4dvr6d8nlcyalmxb7a73lpmhb-gst-plugins-bad-1.14.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/mmjqmfwhd0bz9p9m2rfj6cjlcd8cs223-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wvy2jkil6q8xbvfcrpkigw3zvm2b7qw2-mopidy-2.1.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hc3ny9spflhnfr9jlvglkcjigza0p1ih-mopidy-local-images-1.0.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/yix58kdyyv5gc86fq00jix355m6hcp0l-Mopidy-Iris-3.16.3.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/yix58kdyyv5gc86fq00jix355m6hcp0l-Mopidy-Iris-3.16.3.drv' failed
+```
