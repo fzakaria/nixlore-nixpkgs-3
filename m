@@ -1,51 +1,31 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager-applet does not prompt for wifi passphrase when selecting a new network
-Date: Mon, 16 Apr 2018 23:47:09 +0000
-Message-ID: <38967.c381784516@nixpkgs.nixlore.dev>
-In-Reply-To: <38967@nixpkgs.nixlore.dev>
-References: <38967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
+Date: Mon, 16 Apr 2018 23:48:49 +0000
+Message-ID: <39026.c381784771@nixpkgs.nixlore.dev>
+In-Reply-To: <39026@nixpkgs.nixlore.dev>
+References: <39026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38967#issuecomment-381784516
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026#issuecomment-381784771
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, here comes the repro (on 48d4cef9d31):
-```nix
-{ config, pkgs, ... }:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39026&attempt_id=f583e36a-e1a0-4908-8805-1e27d1da25cf)
 
-{
-  boot.kernelModules = [ "mac80211_hwsim" ];
+Attempted: gdk_pixbuf
 
-  networking.networkmanager.enable = true;
-  services.xserver.enable = true;
-  services.xserver.libinput.enable = true;
-  services.xserver.displayManager.lightdm.enable = true;
-  services.xserver.desktopManager.xfce.enable = true;
-  # services.gnome3.gnome-keyring.enable = true;
-
-  users.extraUsers.guest = {
-    isNormalUser = true;
-    uid = 1000;
-    initialPassword = "";
-    extraGroups = ["users" "wheel" "networkmanager"];
-  };
-}
+Partial log (click to expand)
 ```
-Then the usual:
+Installing /private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/tests/bug775693.pixdata to /nix/store/4yry0nvyc427mc0mjg6hrc46w5jqh2da-gdk-pixbuf-2.36.12/libexec/installed-tests/gdk-pixbuf-2.0
+Installing /private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/tests/aero.gif to /nix/store/4yry0nvyc427mc0mjg6hrc46w5jqh2da-gdk-pixbuf-2.36.12/libexec/installed-tests/gdk-pixbuf-2.0
+Running custom install script '/nix/store/88gcw0dr4w0798ws2sg6rnb9mhsl31yp-python3-3.6.5/bin/python3.6m /nix/store/2qhqyds7xq0g047ihqhx29b9vbvn0h88-meson-0.45.1/bin/meson --internal gettext install --subdir=po --localedir=share/locale --pkgname=gdk-pixbuf'
+Running custom install script '/nix/store/88gcw0dr4w0798ws2sg6rnb9mhsl31yp-python3-3.6.5/bin/python3.6m /nix/store/2qhqyds7xq0g047ihqhx29b9vbvn0h88-meson-0.45.1/bin/meson --internal gtkdoc --sourcedir=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12 --builddir=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build --subdir=docs/reference/gdk-pixbuf --headerdirs=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/gdk-pixbuf/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/contrib/gdk-pixbuf-xlib/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/contrib/gdk-pixbuf-xlib/. --mainfile=gdk-pixbuf.xml --modulename=gdk-pixbuf --mode=auto --scanargs=--deprecated-guards="GDK_PIXBUF_ENABLE_BROKEN|GDK_PIXBUF_DISABLE_DEPRECATED"@@--ignore-headers=pixops gdk-pixbuf-alias.h gdk-pixbuf-marshal.h gdk-pixbuf-private.h gdk-pixbuf-xlib-private.h io-gif-animation.h io-ani-animation.h xpm-color-table.h test-images.h --gobjects-types-file=gdk-pixbuf.types --fixxrefargs=--html-dir=/nix/store/4yry0nvyc427mc0mjg6hrc46w5jqh2da-gdk-pixbuf-2.36.12/share/gtk-doc/html@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/glib@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/gobject@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/gio --html-assets=composite.png --content-files=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-from-drawables.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-rendering.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-csource.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-query-loaders.xml --cflags=-I/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/. -I/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/. -I/nix/store/6g6rzlg2rv7fwaicbqwbpjm4bc4xscyq-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/lib/glib-2.0/include -D_REENTRANT --ldflags=-L/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf -Wl,-rpath,/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf -lgdk_pixbuf-2.0 -lm -L/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/lib -lgobject-2.0 -lglib-2.0 -lgmodule-2.0 -lgio-2.0 --cc=/nix/store/8sy3wqjg78fpfp15ffq7scvkg8dj3y28-clang-wrapper-5.0.1/bin/cc --ld=/nix/store/8sy3wqjg78fpfp15ffq7scvkg8dj3y28-clang-wrapper-5.0.1/bin/cc'
+Failed to run install script '/nix/store/88gcw0dr4w0798ws2sg6rnb9mhsl31yp-python3-3.6.5/bin/python3.6m /nix/store/2qhqyds7xq0g047ihqhx29b9vbvn0h88-meson-0.45.1/bin/meson --internal gtkdoc --sourcedir=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12 --builddir=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build --subdir=docs/reference/gdk-pixbuf --headerdirs=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/gdk-pixbuf/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/contrib/gdk-pixbuf-xlib/.@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/contrib/gdk-pixbuf-xlib/. --mainfile=gdk-pixbuf.xml --modulename=gdk-pixbuf --mode=auto --scanargs=--deprecated-guards="GDK_PIXBUF_ENABLE_BROKEN|GDK_PIXBUF_DISABLE_DEPRECATED"@@--ignore-headers=pixops gdk-pixbuf-alias.h gdk-pixbuf-marshal.h gdk-pixbuf-private.h gdk-pixbuf-xlib-private.h io-gif-animation.h io-ani-animation.h xpm-color-table.h test-images.h --gobjects-types-file=gdk-pixbuf.types --fixxrefargs=--html-dir=/nix/store/4yry0nvyc427mc0mjg6hrc46w5jqh2da-gdk-pixbuf-2.36.12/share/gtk-doc/html@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/glib@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/gobject@@--extra-dir=/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/share/gtk-doc/html/gio --html-assets=composite.png --content-files=/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-from-drawables.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-rendering.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-csource.xml@@/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/docs/reference/gdk-pixbuf/gdk-pixbuf-query-loaders.xml --cflags=-I/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/. -I/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/. -I/nix/store/6g6rzlg2rv7fwaicbqwbpjm4bc4xscyq-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/lib/glib-2.0/include -D_REENTRANT --ldflags=-L/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf -Wl,-rpath,/private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/gdk-pixbuf -lgdk_pixbuf-2.0 -lm -L/nix/store/sb2d7b7fzdc8sn692h35lm6crzcqy5nz-glib-2.56.0/lib -lgobject-2.0 -lglib-2.0 -lgmodule-2.0 -lgio-2.0 --cc=/nix/store/8sy3wqjg78fpfp15ffq7scvkg8dj3y28-clang-wrapper-5.0.1/bin/cc --ld=/nix/store/8sy3wqjg78fpfp15ffq7scvkg8dj3y28-clang-wrapper-5.0.1/bin/cc'
+FAILED: meson-install
+/nix/store/88gcw0dr4w0798ws2sg6rnb9mhsl31yp-python3-3.6.5/bin/python3.6m /nix/store/2qhqyds7xq0g047ihqhx29b9vbvn0h88-meson-0.45.1/bin/meson --internal install /private/tmp/nix-build-gdk-pixbuf-2.36.12.drv-0/gdk-pixbuf-2.36.12/build/meson-private/install.dat
+ninja: build stopped: subcommand failed.
+builder for '/nix/store/zqjnpml1w0q8fwjj8ys2a8cd107azax3-gdk-pixbuf-2.36.12.drv' failed with exit code 1
+error: build of '/nix/store/zqjnpml1w0q8fwjj8ys2a8cd107azax3-gdk-pixbuf-2.36.12.drv' failed
 ```
-nix-build -E '(with import <nixpkgs/nixos> { configuration = import ./configuration.nix; }; vm)' &&
-    rm -vf nixos.qcow2 &&
-    ./result/bin/run-nixos-vm
-```
-And finally inside the VM:
-```
-nmcli dev wifi hotspot ifname wlan1 ssid Test\ Wifi password testitnow123
-```
-(I wasn't able to get `hostapd` to work)
-
-From there, you'll see the network appear in the menu but won't be able to connect. Will work fine with `nmtui`.
-
-Uncomment the `services.gnome3.gnome-keyring.enable` line in the config and the password prompt now works fine.
