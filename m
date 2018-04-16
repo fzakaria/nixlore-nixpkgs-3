@@ -1,33 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing_bcachefs: 4.15.2018.03.22 -> 4.15.2018.04.14
-Date: Mon, 16 Apr 2018 09:04:30 +0000
-Message-ID: <38989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing_bcachefs: 4.15.2018.03.22 -> 4.15.2018.04.14
+Date: Mon, 16 Apr 2018 09:04:31 +0000
+Message-ID: <38989.patch.9c24f5001abf@nixpkgs.nixlore.dev>
+In-Reply-To: <38989@nixpkgs.nixlore.dev>
+References: <38989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38989/commits/9c24f5001abfd9a7b4682d6baaf4d635a11b71ec
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-I'd appreciate it if someone could cherry pick this (and hopefully future) commit for 18.03, bcachefs is very stable and I'm using this commit right now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/tools/filesystems/bcachefs-tools/default.nix        | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38989
-base-commit: 911a6da2fe2f3270707e2e9489eec7d4303f19a6
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index f5e219bc74e3..1366a11b573c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,15 +1,15 @@
+ { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.15.2018.03.22";
++  version = "4.15.2018.04.14";
+   modDirVersion = "4.15.0";
+   extraMeta.branch = "master";
+   extraMeta.maintainers = [ stdenv.lib.maintainers.davidak stdenv.lib.maintainers.chiiruno ];
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "919a34d47a68f3e5f00a7ce5efb67748ec31bd62";
+-    sha256 = "1j17my3046ry8zdcvf8h2vnij89wkwmv64w3g2pf9lksh2909djw";
++    rev = "3b7c824e9330a640312fce1b04537c684c1d602c";
++    sha256 = "1l5ib28qkhrxggn6zj9b2839543anbxk2ip75yizgzlv9vr5m4pk";
+   };
+ 
+   extraConfig = ''
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 3684b216cd75..c2e13b75daa9 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -2,12 +2,12 @@
+ , keyutils, liburcu, zlib, libaio, zstd }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bcachefs-tools-unstable-2018-03-20";
++  name = "bcachefs-tools-unstable-2018-04-10";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "ff5e165532a2eed87700649d03f91a612a58e92a";
+-    sha256 = "1mikhffkr4a1yhy36yh70dhgcimcpvdm5mjl5fyni0bpgqrw67dn";
++    rev = "c598d91dcb0c7e95abdacb2711898ae14ab52ca1";
++    sha256 = "1mglw6p1145nryn8babkg2hj778kqa0vrzjbdp9kxjlyb3fksmff";
+   };
+ 
+   enableParallelBuilding = true;
