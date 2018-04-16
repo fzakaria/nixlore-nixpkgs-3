@@ -1,29 +1,36 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn: 1.5.1 -> 1.6.0
-Date: Mon, 16 Apr 2018 10:38:30 +0000
-Message-ID: <38997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn: 1.5.1 -> 1.6.0
+Date: Mon, 16 Apr 2018 10:38:31 +0000
+Message-ID: <38997.patch.78f661fd5e34@nixpkgs.nixlore.dev>
+In-Reply-To: <38997@nixpkgs.nixlore.dev>
+References: <38997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38997/commits/78f661fd5e348746fa6c7998280ed5950e10a295
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/yarn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38997
-base-commit: 5ad99e6b057a69ba07935dfb9ff1020438195c63
+diff --git a/pkgs/development/tools/yarn/default.nix b/pkgs/development/tools/yarn/default.nix
+index bd7dd5924c06..eefe7dcfa74a 100644
+--- a/pkgs/development/tools/yarn/default.nix
++++ b/pkgs/development/tools/yarn/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yarn-${version}";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/yarnpkg/yarn/releases/download/v${version}/yarn-v${version}.tar.gz";
+-    sha256 = "13m1y1c2h1fvq8fw1vlmnmnh3jx3l2cx7mz3x55sbgwcinzhkz9m";
++    sha256 = "0bblp1jy4s9y5rpcqn40w61qwsmxr342xkcn7ykk88i7sng2cgfw";
+   };
+ 
+   buildInputs = [makeWrapper nodejs];
