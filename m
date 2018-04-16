@@ -1,34 +1,62 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocksdb: package binary tools
-Date: Mon, 16 Apr 2018 10:50:15 +0000
-Message-ID: <38998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocksdb: package binary tools
+Date: Mon, 16 Apr 2018 10:50:16 +0000
+Message-ID: <38998.patch.415093d4c02c@nixpkgs.nixlore.dev>
+In-Reply-To: <38998@nixpkgs.nixlore.dev>
+References: <38998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38998/commits/415093d4c02ce2d437b8f35ac2acdcdf52ae9c28
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-rocksdb includes some binaries that can be useful for debugging (sst_dump, ldb, rocksdb_dump, rocksdb_undump, blob_dump).
-Add a bin output and install them there.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/rocksdb/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/38998
-base-commit: 5ad99e6b057a69ba07935dfb9ff1020438195c63
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 0951c113e3f1..ef39034f931b 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ stdenv, lib
+ , fetchFromGitHub
+ , fixDarwinDylibNames
+ , which, perl
+@@ -15,12 +15,13 @@
+ 
+ let
+   malloc = if jemalloc != null then jemalloc else gperftools;
++  tools = [ "sst_dump" "ldb" "rocksdb_dump" "rocksdb_undump" "blob_dump" ];
+ in
+ stdenv.mkDerivation rec {
+   name = "rocksdb-${version}";
+   version = "5.10.3";
+ 
+-  outputs = [ "dev" "out" "static" ];
++  outputs = [ "dev" "out" "static" "bin" ];
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+@@ -55,7 +56,7 @@ stdenv.mkDerivation rec {
+   buildFlags = buildAndInstallFlags ++ [
+     "shared_lib"
+     "static_lib"
+-  ];
++  ] ++ tools ;
+ 
+   installFlags = buildAndInstallFlags ++ [
+     "INSTALL_PATH=\${out}"
+@@ -69,6 +70,9 @@ stdenv.mkDerivation rec {
+     cat make_config.mk
+     mkdir -pv $static/lib/
+     mv -vi $out/lib/${LIBNAME}.a $static/lib/
++
++    install -d ''${!outputBin}/bin
++    install -D ${lib.concatStringsSep " " tools} ''${!outputBin}/bin
+   '';
+ 
+   enableParallelBuilding = true;
