@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.03]: rustc fails to compile
-Date: Mon, 16 Apr 2018 05:33:05 +0000
-Message-ID: <38834.closed.1523856785@nixpkgs.nixlore.dev>
-In-Reply-To: <38834@nixpkgs.nixlore.dev>
-References: <38834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: make hass cloud integration work
+Date: Mon, 16 Apr 2018 06:00:36 +0000
+Message-ID: <38653.c381488381@nixpkgs.nixlore.dev>
+In-Reply-To: <38653@nixpkgs.nixlore.dev>
+References: <38653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38834
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38653#issuecomment-381488381
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No need to use staging anymore, has been merged into master.
