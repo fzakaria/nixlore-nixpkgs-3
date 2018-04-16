@@ -1,33 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add userdb support to PAM
-Date: Mon, 16 Apr 2018 12:43:34 +0000
-Message-ID: <39006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] db: split outputs
+Date: Mon, 16 Apr 2018 12:43:35 +0000
+Message-ID: <39006.patch.506d14027b18@nixpkgs.nixlore.dev>
+In-Reply-To: <39006@nixpkgs.nixlore.dev>
+References: <39006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39006/commits/506d14027b1849350c97cffada6d7f7387b40aaf
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Related to https://github.com/NixOS/nixpkgs/pull/39005 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/db/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39006
-base-commit: f54d54dc7178c68c351f4a586c1b48876786c13a
+diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
+index 4a11c2b98935..d4398692a4e6 100644
+--- a/pkgs/development/libraries/db/generic.nix
++++ b/pkgs/development/libraries/db/generic.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation (rec {
+ 
+   patches = extraPatches;
+ 
++  outputs = [ "out" "lib" ];
++
+   configureFlags =
+     [
+       (if cxxSupport then "--enable-cxx" else "--disable-cxx")
