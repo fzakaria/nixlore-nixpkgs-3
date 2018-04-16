@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clarify dependency declaration in manual
-Date: Mon, 16 Apr 2018 05:23:16 +0000
-Message-ID: <38760.c381483056@nixpkgs.nixlore.dev>
-In-Reply-To: <38760@nixpkgs.nixlore.dev>
-References: <38760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lcalc: init at 1.23
+Date: Mon, 16 Apr 2018 05:24:34 +0000
+Message-ID: <38796.rc181624613@nixpkgs.nixlore.dev>
+In-Reply-To: <38796.rc181548638@nixpkgs.nixlore.dev>
+References: <38796@nixpkgs.nixlore.dev> <38796.rc181548638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38760#issuecomment-381483056
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38796#discussion_r181624613
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I practiced writing in a more friendly and casual style in https://github.com/mesonbuild/meson/pull/3308 for the Meson build system; the document I contributed to can be read here: http://mesonbuild.com/Cross-compilation.html. I hope that's rather clearer than my text in the cross compilation chapter, and I hope a similar rephrasing for the dependencies could be written too.
+> diff --git a/pkgs/development/libraries/science/math/lcalc/default.nix b/pkgs/development/libraries/science/math/lcalc/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    })
+> +
+> +    # based on gentoos makefile patch -- fix paths, adhere to flags
+> +    ./makefile.patch
+> +  ];
+> +
+> +  installFlags = [
+> +    "DESTDIR=${placeholder "out"}"
+
+Usually this will work:
+
+```
+"DESTDIR=$(out)"
+```
