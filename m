@@ -1,31 +1,29 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fleet: broken and unmaintained upstream, should be removed
-Date: Mon, 16 Apr 2018 13:16:54 +0000
-Message-ID: <39007@nixpkgs.nixlore.dev>
+Subject: Re: glibc 2.27 breaks locale support
+Date: Mon, 16 Apr 2018 13:28:31 +0000
+Message-ID: <38991.c381599181@nixpkgs.nixlore.dev>
+In-Reply-To: <38991@nixpkgs.nixlore.dev>
+References: <38991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39007
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38991#issuecomment-381599181
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+According to `git bisect`, the commit that causes these issues is 273e58ebd9f8ef04948a89d496c7cb23dab8cbe8:
 
-`fleet` is [deprecated and no longer maintained upstream](https://github.com/coreos/fleet).
-The version currently in `nixpkgs` builds but does not seem to run.
+~~~
+273e58ebd9f8ef04948a89d496c7cb23dab8cbe8 is the first bad commit
+commit 273e58ebd9f8ef04948a89d496c7cb23dab8cbe8
+Author: Shea Levy <shea@shealevy.com>
+Date:   Sun Feb 18 16:52:44 2018 -0500
 
-I suggest we remove `fleet` and the corresponding nixos module rather than trying to fix it.
+    glibc: Make 2.27 the default.
 
-/cc maintainers @cstrahan @jgeerds @offlinehacker
+:040000 040000 3eedda0d7ed484b1be7d3336999f28dba8c3c89f c3824531b2620a536e18f8749f3dd76fa0b7a686 M      pkgs
+bisect run success
+~~~
 
-### Steps to reproduce
-
-`nix-build '<nixpkgs/nixos/tests/fleet.nix>' ` and observe errors when trying to start `fleetd`.
-
-## Technical details
-
-nixos `18.03.132008.ad771371fb2`, same on current master.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39007
+Ping @shlevy.
