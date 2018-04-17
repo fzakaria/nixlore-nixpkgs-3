@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn: 1.5.1 -> 1.6.0
-Date: Tue, 17 Apr 2018 01:35:51 +0000
-Message-ID: <39034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn: 1.5.1 -> 1.6.0
+Date: Tue, 17 Apr 2018 01:35:52 +0000
+Message-ID: <39034.patch.e481e3e9b9b8@nixpkgs.nixlore.dev>
+In-Reply-To: <39034@nixpkgs.nixlore.dev>
+References: <39034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39034/commits/e481e3e9b9b81250b40eee05b25637b4b04cc91a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/fsc96x8i83g6w8m2my2fbqy051y8axlf-yarn-1.6.0/bin/yarn --version’ and found version 1.6.0
 - found 1.6.0 with grep in /nix/store/fsc96x8i83g6w8m2my2fbqy051y8axlf-yarn-1.6.0
 - directory tree listing: https://gist.github.com/dbf8385f7bba288844e381e488320a80
-
-
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39034
-base-commit: 85422c0f51e322c75b14fbf1cb9e3851eaad7123
+ pkgs/development/tools/yarn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/yarn/default.nix b/pkgs/development/tools/yarn/default.nix
+index bd7dd5924c06..eefe7dcfa74a 100644
+--- a/pkgs/development/tools/yarn/default.nix
++++ b/pkgs/development/tools/yarn/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yarn-${version}";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/yarnpkg/yarn/releases/download/v${version}/yarn-v${version}.tar.gz";
+-    sha256 = "13m1y1c2h1fvq8fw1vlmnmnh3jx3l2cx7mz3x55sbgwcinzhkz9m";
++    sha256 = "0bblp1jy4s9y5rpcqn40w61qwsmxr342xkcn7ykk88i7sng2cgfw";
+   };
+ 
+   buildInputs = [makeWrapper nodejs];
