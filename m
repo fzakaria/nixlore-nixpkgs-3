@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.0.6 -> 1.1.3
-Date: Tue, 17 Apr 2018 13:08:55 +0000
-Message-ID: <39067.c381986075@nixpkgs.nixlore.dev>
-In-Reply-To: <39067@nixpkgs.nixlore.dev>
-References: <39067@nixpkgs.nixlore.dev>
+Subject: teamviewer is out of date
+Date: Tue, 17 Apr 2018 13:27:51 +0000
+Message-ID: <39070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39067#issuecomment-381986075
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39070
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39067&attempt_id=77aa5f81-4440-4c61-b277-7157059cc293)
+## Issue description
+This stops me from connecting to a more traditional operating system running a newer version. 
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: simplenote
+### Steps to reproduce
 
-Partial log (click to expand)
-```
+## Technical details
+- system: `"x86_64-linux"`                                                                                                                                           
+- host os: `Linux 4.15.17, NixOS, 18.03.git.c0c5571 (Impala)`                                                                                                        
+- multi-user?: `yes`                                                                                                                                                 
+- sandbox: `no`                                                                                                                                                      
+- version: `nix-env (Nix) 2.0`                                                                                                                                       
+- channels(root): `"nixos-17.09.2182.7f6f0c49f0"`                                                                                                                    
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39070
