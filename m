@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dante improvements
-Date: Tue, 17 Apr 2018 10:50:56 +0000
-Message-ID: <39005.c381946018@nixpkgs.nixlore.dev>
-In-Reply-To: <39005@nixpkgs.nixlore.dev>
-References: <39005@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build broken on master and 18.03
+Date: Tue, 17 Apr 2018 11:01:50 +0000
+Message-ID: <39001.c381949306@nixpkgs.nixlore.dev>
+In-Reply-To: <39001@nixpkgs.nixlore.dev>
+References: <39001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39005#issuecomment-381946018
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39001#issuecomment-381949306
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shados Given that you have disabled logs for it `logoutput` by default would also create a problem, correct?
-
-FWIW my instance doesn't log anything apart from "started up" and messages from PAM about successful authorizations.
+The problem with boost in propagatedBuildInputs is that we really only need/want the headers. In any case, hydra should be using `nix`, not `nixUnstable`. I'll fix that.
