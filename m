@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoclue2: 2.4.7 -> 2.4.8
-Date: Tue, 17 Apr 2018 17:04:22 +0000
-Message-ID: <39051.merged.1523984662@nixpkgs.nixlore.dev>
-In-Reply-To: <39051@nixpkgs.nixlore.dev>
-References: <39051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitweb: add gitwebTheme option
+Date: Tue, 17 Apr 2018 17:08:47 +0000
+Message-ID: <38918.c382070058@nixpkgs.nixlore.dev>
+In-Reply-To: <38918@nixpkgs.nixlore.dev>
+References: <38918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39051
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38918#issuecomment-382070058
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 13662bcda0a711863a017e0328e85b1c3edeb788.
+@dotlambda Done, thanks! Though I've dropped package option as there is currently no use for it. It may apper in future if there will be need for it.
