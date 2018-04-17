@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znapzend: 0.17.0 -> 0.18.0
-Date: Tue, 17 Apr 2018 01:22:30 +0000
-Message-ID: <39029.c381799406@nixpkgs.nixlore.dev>
-In-Reply-To: <39029@nixpkgs.nixlore.dev>
-References: <39029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] you-get: 0.4.1040 -> 0.4.1060
+Date: Tue, 17 Apr 2018 01:28:12 +0000
+Message-ID: <39030.c381800342@nixpkgs.nixlore.dev>
+In-Reply-To: <39030@nixpkgs.nixlore.dev>
+References: <39030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39029#issuecomment-381799406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39030#issuecomment-381800342
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39029&attempt_id=7a69c199-f194-49a1-8420-14beb7f94eec)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39030&attempt_id=bc12af83-298f-4475-bb49-07d90d3f5709)
 
-Attempted: znapzend
+Attempted: you-get
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
+Processing ./you_get-0.4.1060-py3-none-any.whl
+Installing collected packages: you-get
+Successfully installed you-get-0.4.1060
+/private/tmp/nix-build-you-get-0.4.1060.drv-0/you-get-0.4.1060
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0
-gzipping man pages under /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0/lib  /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0/bin
-patching script interpreter paths in /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0
-checking for references to /build in /nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0...
-/nix/store/h32mm2c9vy1sg0q4abq21lc3nlwgkyb0-znapzend-0.18.0
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l126li8n4n1wbgjpcc4gbscyagzxwrm5-you-get-0.4.1060/lib  /nix/store/l126li8n4n1wbgjpcc4gbscyagzxwrm5-you-get-0.4.1060/bin
+patching script interpreter paths in /nix/store/l126li8n4n1wbgjpcc4gbscyagzxwrm5-you-get-0.4.1060
+wrapping `/nix/store/l126li8n4n1wbgjpcc4gbscyagzxwrm5-you-get-0.4.1060/bin/you-get'...
+/nix/store/l126li8n4n1wbgjpcc4gbscyagzxwrm5-you-get-0.4.1060
 ```
