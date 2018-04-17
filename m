@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Clarify installation steps w.r.t. disk partitions
-Date: Tue, 17 Apr 2018 12:43:31 +0000
-Message-ID: <39066.rc182057630@nixpkgs.nixlore.dev>
-In-Reply-To: <39066.patch.bca80d67a065@nixpkgs.nixlore.dev>
-References: <39066@nixpkgs.nixlore.dev> <39066.patch.bca80d67a065@nixpkgs.nixlore.dev>
+Date: Tue, 17 Apr 2018 12:46:54 +0000
+Message-ID: <39066.rc182058690@nixpkgs.nixlore.dev>
+In-Reply-To: <39066.rc182057630@nixpkgs.nixlore.dev>
+References: <39066@nixpkgs.nixlore.dev> <39066.rc182057630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39066#discussion_r182057630
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39066#discussion_r182058690
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -# mkfs.fat -F 32 -L boot /dev/sda3</screen>
 > +# mkfs.fat -F 32 -n boot /dev/sda3</screen>
 
-Should `boot` be changed to `BOOT`, or is the warning identified in the ticket not a problem?
+Lower-case FAT partition labels are a problem for windows, but not for Linux. We could make sure and use `BOOT` everywhere. It is not necessary technically, but won't lead to a warning which might distract novice users.
