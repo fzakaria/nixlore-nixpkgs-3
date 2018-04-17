@@ -1,31 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix clblas and libgpuarray on darwin
-Date: Tue, 17 Apr 2018 02:29:44 +0000
-Message-ID: <38971.c381811318@nixpkgs.nixlore.dev>
-In-Reply-To: <38971@nixpkgs.nixlore.dev>
-References: <38971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocksdb: use jemalloc 4.5.0
+Date: Tue, 17 Apr 2018 02:29:51 +0000
+Message-ID: <38995.c381811343@nixpkgs.nixlore.dev>
+In-Reply-To: <38995@nixpkgs.nixlore.dev>
+References: <38995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38971#issuecomment-381811318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38995#issuecomment-381811343
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38971&attempt_id=d37bd118-9e32-4f97-9726-bd5b9b3aae7f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38995&attempt_id=28ec8208-6b4c-4246-8404-13424a3af726)
 
-Attempted: python3Packages.Theano, python2Packages.Theano, python27Packages.libgpuarray, python3Packages.libgpuarray, clblas
+Attempted: jemalloc450, jemalloc
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/lib  /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin
-patching script interpreter paths in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1
-/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/lib/python3.6/site-packages/theano/misc/check_blas_many.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-head: error writing 'standard output': Broken pipe
-checking for references to /build in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1...
-wrapping `/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin/theano-nose'...
-wrapping `/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin/theano-cache'...
+these paths will be fetched (0.50 MiB download, 4.10 MiB unpacked):
+  /nix/store/2jzs75jhq8590i1vwc89dks1hzfpac7i-jemalloc-4.5.0
+  /nix/store/wiimy8pkpf9v57gvqaa1npqk17965pym-jemalloc-5.0.1
+copying path '/nix/store/2jzs75jhq8590i1vwc89dks1hzfpac7i-jemalloc-4.5.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/wiimy8pkpf9v57gvqaa1npqk17965pym-jemalloc-5.0.1' from 'https://cache.nixos.org'...
+/nix/store/2jzs75jhq8590i1vwc89dks1hzfpac7i-jemalloc-4.5.0
+/nix/store/wiimy8pkpf9v57gvqaa1npqk17965pym-jemalloc-5.0.1
 ```
