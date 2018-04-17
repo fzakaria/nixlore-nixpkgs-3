@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update-locatedb: fix update-locatedb service for mlocate
-Date: Tue, 17 Apr 2018 15:55:30 +0000
-Message-ID: <37388.c382045423@nixpkgs.nixlore.dev>
-In-Reply-To: <37388@nixpkgs.nixlore.dev>
-References: <37388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
+Date: Tue, 17 Apr 2018 20:25:10 +0000
+Message-ID: <37401.c382130216@nixpkgs.nixlore.dev>
+In-Reply-To: <37401@nixpkgs.nixlore.dev>
+References: <37401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37388#issuecomment-382045423
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#issuecomment-382130216
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @matthewbauer!
+Let's take this to a vote.
