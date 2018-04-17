@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: fix boot.consoleLogLevel description
-Date: Tue, 17 Apr 2018 12:51:14 +0000
-Message-ID: <39031.merged.1523969474@nixpkgs.nixlore.dev>
-In-Reply-To: <39031@nixpkgs.nixlore.dev>
-References: <39031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180304 -> 0.0.20180413
+Date: Tue, 17 Apr 2018 12:53:50 +0000
+Message-ID: <39035.c381981525@nixpkgs.nixlore.dev>
+In-Reply-To: <39035@nixpkgs.nixlore.dev>
+References: <39035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39031
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39035#issuecomment-381981525
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4ff297cd56962555c8ca3ede9600bbf2ef5bb5b.
+```
+@GrahamcOfBorg build linuxPackages_latest_xen_dom0.wireguard linuxPackages_4_14.wireguard linuxPackages_samus_4_12.wireguard linuxPackages.wireguard linuxPackages_samus_latest.wireguard linuxPackages_latest.wireguard linuxPackages_hardened.wireguard linuxPackages_4_15.wireguard linuxPackages_xen_dom0_hardened.wireguard linuxPackages_copperhead_hardened.wireguard linuxPackages_4_16.wireguard linuxPackages_latest_xen_dom0_hardened.wireguard linuxPackages_latest_hardened.wireguard linuxPackages_xen_dom0.wireguard linuxPackages_4_9.wireguard linuxPackages_testing_bcachefs.wireguard wireguard linuxPackages_4_4.wireguard
+```
