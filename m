@@ -1,75 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vlc_npapi: drop it as firefox no longer support NPAPI
-Date: Tue, 17 Apr 2018 02:22:26 +0000
-Message-ID: <39037.patch.cef409a79ec9@nixpkgs.nixlore.dev>
-In-Reply-To: <39037@nixpkgs.nixlore.dev>
-References: <39037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
+Date: Tue, 17 Apr 2018 02:22:28 +0000
+Message-ID: <38624.c381809696@nixpkgs.nixlore.dev>
+In-Reply-To: <38624@nixpkgs.nixlore.dev>
+References: <38624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39037/commits/cef409a79ec9b579c440caae9c6a8203ba6e0808
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#issuecomment-381809696
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/plugin.nix | 34 --------------------------
- pkgs/top-level/all-packages.nix        |  4 ---
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/applications/video/vlc/plugin.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38624&attempt_id=85ee9b6f-6833-4ab2-8754-d048a04fde9b)
 
-diff --git a/pkgs/applications/video/vlc/plugin.nix b/pkgs/applications/video/vlc/plugin.nix
-deleted file mode 100644
-index 583d978a5514..000000000000
---- a/pkgs/applications/video/vlc/plugin.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ stdenv, fetchgit, vlc, autoconf, automake, libtool, pkgconfig, npapi_sdk,
--libxcb, xlibsWrapper, gtk}:
--
--with stdenv.lib;
--
--stdenv.mkDerivation rec {
--  name = "vlc-plugin-${version}";
--  version = "2.2.2"; # This 2.2.2 builds fine with vlc 2.2.4
--
--  src = fetchgit {
--    url = "https://code.videolan.org/videolan/npapi-vlc.git";
--    rev = "5fa6fbc11cf5bad983f57656c0085e47e18fbf20";
--    sha256 = "0k4s0657kv1mx1md8vj87scs0hz59xy7syqdsxb48w3w8gnfljs0";
--  };
--
--  preConfigure = "sh autogen.sh";
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ vlc autoconf automake libtool npapi_sdk libxcb
--      xlibsWrapper gtk ];
--
--  enableParallelBuilding = true;
--
--  passthru = {
--    mozillaPlugin = "/lib/mozilla/plugins";
--  };
--
--  meta = with stdenv.lib; {
--    description = "Webplugins based on libVLC (for firefox, npapi)";
--    homepage = https://code.videolan.org/videolan/npapi-vlc;
--    platforms = platforms.linux;
--    license = licenses.gpl2Plus;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4d0382c5a37..db328b769752 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18272,10 +18272,6 @@ with pkgs;
-   vlc = libsForQt5.vlc;
-   vlc_qt5 = vlc;
- 
--  vlc_npapi = callPackage ../applications/video/vlc/plugin.nix {
--    gtk = gtk2;
--  };
--
-   vmpk = callPackage ../applications/audio/vmpk { };
- 
-   vnstat = callPackage ../applications/networking/vnstat { };
+Attempted: gdb, lldb, xcbuild
+
+Partial log (click to expand)
+```
+copying path '/nix/store/hcbgk6mcyp2q08mqr0swdi3ny6qll4yg-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/cha99i1akava1c2filasrx0gn5jpla9q-lldb-5.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/w8c8szci956bi10m6fh8ad802qij6w3h-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
+copying path '/nix/store/nz60fx1vyva1a2rsw0jp0qsrjq91xhbw-clang-5.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/9vgm81xw5z9psmizacwbi83c88xabam8-clang-wrapper-5.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/28miz9kiry1166bc1j5zd51vczqihfsd-nixpkgs.xctoolchain' from 'https://cache.nixos.org'...
+copying path '/nix/store/669xmxd5qfj2fawk67smr4789r800nba-xcbuild-wrapper-0.1.2-pre' from 'https://cache.nixos.org'...
+/nix/store/xcvbwflwll9nknj8rz1k0972xzh2wpgv-gdb-8.1
+/nix/store/cha99i1akava1c2filasrx0gn5jpla9q-lldb-5.0.1
+/nix/store/669xmxd5qfj2fawk67smr4789r800nba-xcbuild-wrapper-0.1.2-pre
+```
