@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xscreensaver: 5.38 -> 5.39
-Date: Tue, 17 Apr 2018 01:34:48 +0000
-Message-ID: <39032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xscreensaver: 5.38 -> 5.39
+Date: Tue, 17 Apr 2018 01:34:49 +0000
+Message-ID: <39032.patch.27ca928dc808@nixpkgs.nixlore.dev>
+In-Reply-To: <39032@nixpkgs.nixlore.dev>
+References: <39032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39032/commits/27ca928dc808546050f52265459eafec391f647c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 5.39 with grep in /nix/store/gbzmzb9nq2frp4q1mmz2946gzcx536v3-xscreensaver-5.39
 - directory tree listing: https://gist.github.com/aa36e0385c0160a833c83693ce83be28
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39032
-base-commit: 85422c0f51e322c75b14fbf1cb9e3851eaad7123
+ pkgs/misc/screensavers/xscreensaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+index 8035e7da37db..d93d982924d1 100644
+--- a/pkgs/misc/screensavers/xscreensaver/default.nix
++++ b/pkgs/misc/screensavers/xscreensaver/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.38";
++  version = "5.39";
+   name = "xscreensaver-${version}";
+ 
+   src = fetchurl {
+     url = "https://www.jwz.org/xscreensaver/${name}.tar.gz";
+-    sha256 = "1f58h5rgjbxr4hh40m6zkpkzbzg68l7nqzjwal0b17yysafbmsf6";
++    sha256 = "09i47h4hdgwxyqgrsnshl4l5dv5mrsp37h705cc22lwby601ikj8";
+   };
+ 
+   buildInputs =
