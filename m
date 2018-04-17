@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browserpass: fix gnupg dependency issue
-Date: Tue, 17 Apr 2018 02:30:05 +0000
-Message-ID: <39009.c381811383@nixpkgs.nixlore.dev>
-In-Reply-To: <39009@nixpkgs.nixlore.dev>
-References: <39009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add /nix/store with correct permissions
+Date: Tue, 17 Apr 2018 02:30:25 +0000
+Message-ID: <38837.c381811447@nixpkgs.nixlore.dev>
+In-Reply-To: <38837@nixpkgs.nixlore.dev>
+References: <38837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39009#issuecomment-381811383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38837#issuecomment-381811447
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39009&attempt_id=195c8d42-7277-4242-b850-400b982bc172)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38837&attempt_id=519750f5-8c08-491a-829c-bd1c5bdefaf3)
 
-Attempted: browserpass
+Attempted: tests.docker-tools, tests.docker-tools-overlay
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/j6c4znwbi218qzhx7y9jwhg1h6kbmlak-gdk-pixbuf-2.36.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/9cspif3di102ih29c59q6j7bgbg9lhw9-harfbuzz-1.7.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/lzw1r3a3jhgj9k455p34cmdpb4mn7fgh-libsecret-0.18.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/c3djs9j4lfjcy5f1j7n6x5yk1096b44z-cups-2.2.6-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/vapz18fx9pni0lw770vff3r7zmra2ggc-pango-1.40.14' from 'https://cache.nixos.org'...
-copying path '/nix/store/rhmcfxy204491jxy0l1436jrjv2xxn1l-gtk+-2.24.32' from 'https://cache.nixos.org'...
-copying path '/nix/store/4ycfch3afmm3src1z25grpg70i7rridy-pinentry-1.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/xgfak1drdai1vmgmm917wff3m7wd7q7m-gnupg-2.2.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/kzmgpyzx77rn776fdqznca0kd1x0g08n-browserpass-2.0.18-bin' from 'https://cache.nixos.org'...
-/nix/store/kzmgpyzx77rn776fdqznca0kd1x0g08n-browserpass-2.0.18-bin
+syncing
+docker: running command: sync
+docker: exit status 0
+test script finished in 193.24s
+cleaning up
+killing docker (pid 593)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/4cn0rvkmw0jp4k180xbpbd06x793w5y9-vm-test-run-docker-tools
+/nix/store/fq45vnlznbdfagw41ba61vmnfry8rks1-vm-test-run-docker-tools-overlay
 ```
