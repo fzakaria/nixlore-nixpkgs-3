@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asio: 1.12.0 -> 1.12.1
-Date: Tue, 17 Apr 2018 13:39:19 +0000
-Message-ID: <39071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asio: 1.12.0 -> 1.12.1
+Date: Tue, 17 Apr 2018 13:39:20 +0000
+Message-ID: <39071.patch.7a732cbb30ce@nixpkgs.nixlore.dev>
+In-Reply-To: <39071@nixpkgs.nixlore.dev>
+References: <39071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39071/commits/7a732cbb30cecce76ec423631373c2bc089ccf10
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.12.1 with grep in /nix/store/k4y5rhr10i8va653gjnz3ys3i3vj052r-asio-1.12.1
 - directory tree listing: https://gist.github.com/c1661a0442144f8187d8ce4d1624b908
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39071
-base-commit: bbbbbbc349550cf53c2d14318c18727fbfa9a783
+ pkgs/development/libraries/asio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/asio/default.nix b/pkgs/development/libraries/asio/default.nix
+index ad601359019e..1126b4a7f2c9 100644
+--- a/pkgs/development/libraries/asio/default.nix
++++ b/pkgs/development/libraries/asio/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, boost, openssl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "asio-1.12.0";
++  name = "asio-1.12.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/asio/${name}.tar.bz2";
+-    sha256 = "1bfk746kcs3cmvfvxjp3w9y6zpybjj8s002jjd3snrp2syd0nd9c";
++    sha256 = "0nln45662kg799ykvqx5m9z9qcsmadmgg6r5najryls7x16in2d9";
+   };
+ 
+   propagatedBuildInputs = [ boost ];
