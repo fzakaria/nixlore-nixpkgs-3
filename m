@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agg: disable building of examples to fix build
-Date: Tue, 17 Apr 2018 21:07:15 +0000
-Message-ID: <39041.c382146463@nixpkgs.nixlore.dev>
+Date: Tue, 17 Apr 2018 21:07:49 +0000
+Message-ID: <39041.c382146652@nixpkgs.nixlore.dev>
 In-Reply-To: <39041@nixpkgs.nixlore.dev>
 References: <39041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39041#issuecomment-382146463
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39041#issuecomment-382146652
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build agg
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39041&attempt_id=1197b4bc-b7b9-4d1c-a356-65031cb2e0f8)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: agg
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
