@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] i3pystatus: 3.35 -> unstable
-Date: Tue, 17 Apr 2018 20:57:39 +0000
-Message-ID: <38738.merged.1523998659@nixpkgs.nixlore.dev>
-In-Reply-To: <38738@nixpkgs.nixlore.dev>
-References: <38738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethtool: 4.15 -> 4.16
+Date: Tue, 17 Apr 2018 21:06:22 +0000
+Message-ID: <39052.merged.1523999182@nixpkgs.nixlore.dev>
+In-Reply-To: <39052@nixpkgs.nixlore.dev>
+References: <39052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39052
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6090c946f9713654b38a6e231354465fbe3ba0a5.
+Merged into staging as e48e080d6d95c8d3e627f65904008410aaf8435f.
