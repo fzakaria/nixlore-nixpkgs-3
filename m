@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeApplications.mbox-importer: fix hydra build
-Date: Tue, 17 Apr 2018 02:34:57 +0000
-Message-ID: <39018.c381812434@nixpkgs.nixlore.dev>
-In-Reply-To: <39018@nixpkgs.nixlore.dev>
-References: <39018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znapzend: 0.17.0 -> 0.18.0
+Date: Tue, 17 Apr 2018 02:34:58 +0000
+Message-ID: <39029.c381812439@nixpkgs.nixlore.dev>
+In-Reply-To: <39029@nixpkgs.nixlore.dev>
+References: <39029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39018#issuecomment-381812434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39029#issuecomment-381812439
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39018&attempt_id=5c1a5162-989a-46c7-8d84-a634f779e715)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39029&attempt_id=e40460b7-ed1d-4fb4-993a-f22394de9ddd)
 
-Attempted: kdeApplications.mbox-importer
+Attempted: znapzend
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/df33a4yf1rkzrhliq93bchm2dk2hnf62-mbox-importer-17.12.3
-shrinking /nix/store/df33a4yf1rkzrhliq93bchm2dk2hnf62-mbox-importer-17.12.3/bin/mboximporter
+shrinking RPATHs of ELF executables and libraries in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
+gzipping man pages under /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/share/man/
 strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/df33a4yf1rkzrhliq93bchm2dk2hnf62-mbox-importer-17.12.3/bin
-patching script interpreter paths in /nix/store/df33a4yf1rkzrhliq93bchm2dk2hnf62-mbox-importer-17.12.3
-checking for references to /build in /nix/store/df33a4yf1rkzrhliq93bchm2dk2hnf62-mbox-importer-17.12.3...
-postPatchMkspecs
-postPatchMkspecs
+stripping (with command strip and flags -S) in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/lib  /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/bin
+patching script interpreter paths in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
+checking for references to /build in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0...
+/nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
 ```
