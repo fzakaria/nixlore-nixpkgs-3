@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: fix R_AARCH64_ABS32 on aarch64
-Date: Tue, 17 Apr 2018 20:26:46 +0000
-Message-ID: <39082.merged.1523996806@nixpkgs.nixlore.dev>
-In-Reply-To: <39082@nixpkgs.nixlore.dev>
-References: <39082@nixpkgs.nixlore.dev>
+Subject: Remove legacy cross compilation stuff
+Date: Tue, 17 Apr 2018 20:55:27 +0000
+Message-ID: <39087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39082
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39087
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 229e629d81000beda8f45c26210512e73e907381.
+## Issue description
+
+A goal of mine for 18.09 is to get rid of some legacy cross compilation stuff. We can now use "crossSystem" to accomplish the same thing.
+
+- [x] pkgs/development/compilers/arm-frc-linux-gnueabi-gcc/
+- [ ] pkgs/development/misc/avr/
+- [ ] pkgs/development/compiler/gcc-arm-embedded/
+- [ ] pkgs/development/compilers/mentor/
+
+We want to make sure we have easy alternatives for the above. This might include providing aliases if they are needed. Also we might want to have Hydra build toolchains for AVR and ARM embedded.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39087
