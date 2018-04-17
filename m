@@ -1,57 +1,33 @@
-From: "Emmanuel Rosa" <goaway1000@gmail.com>
+From: "KingOfThePirates" <KingOfThePirates@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] partclone: add support for various filesystems
-Date: Tue, 17 Apr 2018 17:00:07 +0000
-Message-ID: <39080.patch.8e52dc102890@nixpkgs.nixlore.dev>
-In-Reply-To: <39080@nixpkgs.nixlore.dev>
-References: <39080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mercurial: 4.5.2 -> 4.5.3
+Date: Tue, 17 Apr 2018 17:12:26 +0000
+Message-ID: <39081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39080/commits/8e52dc1028909d8d670645f4675c41665cc340b1
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39081
+X-GitHub-Login: KingOfThePirates
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for ext2/3/4, fat, hfs+, minix, nilfs, ntfs, and xfs
+###### Motivation for this change
 
-Closes #39079
+Upstream release for mercurial and tortoisehg
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/backup/partclone/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/partclone/default.nix b/pkgs/tools/backup/partclone/default.nix
-index 681999e35d07..758146fcc00b 100644
---- a/pkgs/tools/backup/partclone/default.nix
-+++ b/pkgs/tools/backup/partclone/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, autoreconfHook
--, pkgconfig, libuuid, e2fsprogs
-+, pkgconfig, libuuid, e2fsprogs, nilfs-utils, ntfs3g
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,10 +15,23 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [
--    e2fsprogs libuuid stdenv.cc.libc
-+    e2fsprogs libuuid stdenv.cc.libc nilfs-utils ntfs3g 
-     (stdenv.lib.getOutput "static" stdenv.cc.libc)
-   ];
- 
-+  configureFlags = [
-+    "--enable-xfs"
-+    "--enable-extfs"
-+    "--enable-hfsp"
-+    "--enable-fat"
-+    "--enable-exfat"
-+    "--enable-ntfs"
-+    "--enable-btrfs"
-+    "--enable-minix"
-+    "--enable-f2fs"
-+    "--enable-nilfs2"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39081
+base-commit: 88098d58f22431487722adf9c66ead0cf70f84e2
