@@ -1,18 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Tue, 17 Apr 2018 15:43:53 +0000
-Message-ID: <39076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gflags: alias to google-gflags
+Date: Tue, 17 Apr 2018 15:46:01 +0000
+Message-ID: <39075.c382041454@nixpkgs.nixlore.dev>
+In-Reply-To: <39075@nixpkgs.nixlore.dev>
+References: <39075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39075#issuecomment-382041454
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are other cloud providers than AWS that support the userdata system.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39075&attempt_id=85d29442-695a-4075-8801-c63609e83f5e)
 
-Since the minimal ISO works everywhere, I propose that the ISO gets `services.cloud-init.enabled = true;`. If there is no config source, nothing will happen, and thus the minimal ISO can be used to bootstrap on cloud services.
+Attempted: gflags
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39076
+Partial log (click to expand)
+```
+/nix/store/sj3smj1ra5bjw68nardciwdhdcc441w2-google-gflags-2.2.1
+```
