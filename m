@@ -1,33 +1,35 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] network-manager-applet: add runtime dependency on gnome3.keyring
-Date: Tue, 17 Apr 2018 22:36:50 +0000
-Message-ID: <39091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] network-manager-applet: add runtime dependency on gnome3.keyring
+Date: Tue, 17 Apr 2018 22:36:51 +0000
+Message-ID: <39091.patch.1e2916c06e32@nixpkgs.nixlore.dev>
+In-Reply-To: <39091@nixpkgs.nixlore.dev>
+References: <39091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39091/commits/1e2916c06e327a4fabe87fb3f873d512e9ccc952
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #38967
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Closes #38967
 ---
+ pkgs/tools/networking/network-manager/applet.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39091
-base-commit: 5cfeb46791a71e40d5c4403e8a3d9482e3f72ac3
+diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
+index dd32cebea111..ecd10a139766 100644
+--- a/pkgs/tools/networking/network-manager/applet.nix
++++ b/pkgs/tools/networking/network-manager/applet.nix
+@@ -32,7 +32,10 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ meson ninja intltool pkgconfig wrapGAppsHook gobjectIntrospection gtk-doc docbook_xsl libxml2 ];
+ 
+-  propagatedUserEnvPkgs = [ hicolor-icon-theme ];
++  propagatedUserEnvPkgs = [
++    hicolor-icon-theme
++    gnome3.gnome-keyring  # See https://github.com/NixOS/nixpkgs/issues/38967
++  ];
+ 
+   NIX_CFLAGS = [
+     ''-DMOBILE_BROADBAND_PROVIDER_INFO=\"${mobile-broadband-provider-info}/share/mobile-broadband-provider-info/serviceproviders.xml\"''
