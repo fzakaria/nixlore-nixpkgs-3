@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] you-get: 0.4.1040 -> 0.4.1060
-Date: Tue, 17 Apr 2018 01:18:12 +0000
-Message-ID: <39030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] you-get: 0.4.1040 -> 0.4.1060
+Date: Tue, 17 Apr 2018 01:18:13 +0000
+Message-ID: <39030.patch.1d0149a4b039@nixpkgs.nixlore.dev>
+In-Reply-To: <39030@nixpkgs.nixlore.dev>
+References: <39030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39030/commits/1d0149a4b039c30563a5ccfd86c80e9076b7ebaa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,29 @@ These checks were done:
 - ran ‘/nix/store/a7n7325307a14hwggdj0jzdj47182zma-you-get-0.4.1060/bin/you-get --help’ got 0 exit code
 - found 0.4.1060 with grep in /nix/store/a7n7325307a14hwggdj0jzdj47182zma-you-get-0.4.1060
 - directory tree listing: https://gist.github.com/d2773534e9b303789f531edc73f9eefb
-
-
-
-cc @ryneeverett for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39030
-base-commit: 85422c0f51e322c75b14fbf1cb9e3851eaad7123
+ pkgs/tools/misc/you-get/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
+index 795c2ab191d1..f0a8eda00285 100644
+--- a/pkgs/tools/misc/you-get/default.nix
++++ b/pkgs/tools/misc/you-get/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonApplication rec {
+   pname = "you-get";
+-  version = "0.4.1040";
++  version = "0.4.1060";
+ 
+   # Tests aren't packaged, but they all hit the real network so
+   # probably aren't suitable for a build environment anyway.
+@@ -10,7 +10,7 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fdc9021e8b1cf936aad4bd6c74b80ea8fa3573b807c41242ba781e247f8c8ca8";
++    sha256 = "1c4drn6khqrjvyzzsiaracnpcvahbiya6v5p18h2lyl7xia8gk51";
+   };
+ 
+   meta = with stdenv.lib; {
