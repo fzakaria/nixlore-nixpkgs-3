@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pstoedit: 3.70 -> 3.71
-Date: Tue, 17 Apr 2018 04:33:52 +0000
-Message-ID: <39040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pstoedit: 3.70 -> 3.71
+Date: Tue, 17 Apr 2018 04:33:53 +0000
+Message-ID: <39040.patch.fe5dbba0b3fc@nixpkgs.nixlore.dev>
+In-Reply-To: <39040@nixpkgs.nixlore.dev>
+References: <39040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39040/commits/fe5dbba0b3fc26b16c19759d30148ecbb7d34b85
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.71 with grep in /nix/store/3lll9l623hg5na4xvb9vbhksq1jp04ax-pstoedit-3.71
 - directory tree listing: https://gist.github.com/33d6a65ee820b486f0aaff223832a0d0
-
-
-
-cc @marcweber for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39040
-base-commit: 78b2345bf99390ef15daee692e5299da9696b65e
+ pkgs/tools/graphics/pstoedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/pstoedit/default.nix b/pkgs/tools/graphics/pstoedit/default.nix
+index 9fdf0ad0465a..a31a9848c101 100644
+--- a/pkgs/tools/graphics/pstoedit/default.nix
++++ b/pkgs/tools/graphics/pstoedit/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pstoedit-3.70";
++  name = "pstoedit-3.71";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pstoedit/${name}.tar.gz";
+-    sha256 = "130kz0ghsrggdn70kygrmsy3n533hwd948q69vyvqz44yw9n3f06";
++    sha256 = "15dwrwjbixjqph2jmdqzi9fihwpqc1kz5jcv5phxw8wwrlicv285";
+   };
+ 
+   outputs = [ "out" "dev" ];
