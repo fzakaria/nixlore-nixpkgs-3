@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: add script infrastructure & convert script
-Date: Mon, 12 Mar 2018 20:43:16 +0000
-Message-ID: <14040.c372455753@nixpkgs.nixlore.dev>
-In-Reply-To: <14040@nixpkgs.nixlore.dev>
-References: <14040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] isso: module & init at 0.9.10 WIP
+Date: Tue, 17 Apr 2018 09:57:33 +0000
+Message-ID: <13587.closed.1523959053@nixpkgs.nixlore.dev>
+In-Reply-To: <13587@nixpkgs.nixlore.dev>
+References: <13587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14040#issuecomment-372455753
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13587
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Problem is that C plugins depend on (lib)mpv and thus a circular dependency arises. Is it necessary to extract libmpv into a separate derivation?
-
-Hm, this seems to be the point where the scripts should create a wrapper derivation instead of change the mpv build, like chromium does it.
+Closed without merging.
