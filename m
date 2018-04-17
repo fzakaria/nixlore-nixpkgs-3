@@ -1,30 +1,15 @@
-From: "Patrick Hilhorst" <patrickhilhorst97@gmail.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.scapy: remove name attribute
-Date: Tue, 17 Apr 2018 10:23:34 +0000
-Message-ID: <39058.patch.cbc84a1e7aef@nixpkgs.nixlore.dev>
-In-Reply-To: <39058@nixpkgs.nixlore.dev>
-References: <39058@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-*-plugin icon-theme.cache problems
+Date: Tue, 17 Apr 2018 10:29:55 +0000
+Message-ID: <39057.c381939808@nixpkgs.nixlore.dev>
+In-Reply-To: <39057@nixpkgs.nixlore.dev>
+References: <39057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39058/commits/cbc84a1e7aef1b58acfd259eaa8898c6d1018e5d
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39057#issuecomment-381939808
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scapy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/scapy/default.nix b/pkgs/development/python-modules/scapy/default.nix
-index d7b2a827f7d1..c24592ef9650 100644
---- a/pkgs/development/python-modules/scapy/default.nix
-+++ b/pkgs/development/python-modules/scapy/default.nix
-@@ -6,7 +6,6 @@
- buildPythonPackage rec {
-   pname = "scapy";
-   version = "2.4.0";
--  name = pname + "-" + version;
- 
-   disabled = isPyPy;
- 
+Quite a few packages have this issue (`nix-locate icon-theme.cache` shows them). While a bunch of packages remove it explicitly in `postFixup`, it would be nice to have a more general fix. `hicolor-icon-theme` has a setup hook that does this as well, maybe it should just be a build input for all these packages? I'm not sure about the correct approach here.
