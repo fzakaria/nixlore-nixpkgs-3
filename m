@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Removed name from Scapy
-Date: Tue, 17 Apr 2018 10:41:34 +0000
-Message-ID: <39058.r112755633@nixpkgs.nixlore.dev>
-In-Reply-To: <39058@nixpkgs.nixlore.dev>
-References: <39058@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-*-plugin icon-theme.cache problems
+Date: Tue, 17 Apr 2018 10:47:41 +0000
+Message-ID: <39057.c381945009@nixpkgs.nixlore.dev>
+In-Reply-To: <39057@nixpkgs.nixlore.dev>
+References: <39057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39058#pullrequestreview-112755633
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39057#issuecomment-381945009
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please format your commit message according to the guidelines, e.g.
-```
-pythonPackages.scapy: remove name attribute
-```
+Depending on `hicolor-icon-theme` would also fix not having icons on xserver activation in config without desktop environment, if I understand correctly.
