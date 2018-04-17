@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file: 5.32 -> 5.33
-Date: Tue, 17 Apr 2018 12:02:26 +0000
-Message-ID: <39063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file: 5.32 -> 5.33
+Date: Tue, 17 Apr 2018 12:02:27 +0000
+Message-ID: <39063.patch.02b022a9b2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <39063@nixpkgs.nixlore.dev>
+References: <39063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39063/commits/02b022a9b2a672a17b2c72573aa155b371362308
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,28 @@ These checks were done:
 - ran ‘/nix/store/n5afz3w8g0mj9pf5qcndb3kdz4jbljca-file-5.33/bin/file help’ got 0 exit code
 - found 5.33 with grep in /nix/store/n5afz3w8g0mj9pf5qcndb3kdz4jbljca-file-5.33
 - directory tree listing: https://gist.github.com/b6f0a44bc22e88f13fe5dbc4f56d9296
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39063
-base-commit: 11fd378f73898fe53db75f2cf6e59bf351d6c187
+ pkgs/tools/misc/file/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 3765f9134308..aeb43d7c1151 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "file-${version}";
+-  version = "5.32";
++  version = "5.33";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.astron.com/pub/file/${name}.tar.gz"
+       "https://distfiles.macports.org/file/${name}.tar.gz"
+     ];
+-    sha256 = "0l1bfa0icng9vdwya00ff48fhvjazi5610ylbhl35qi13d6xqfc6";
++    sha256 = "1iipnwjkag7q04zjkaqic41r9nlw0ml6mhqian6qkkbisb1whlhw";
+   };
+ 
+   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
