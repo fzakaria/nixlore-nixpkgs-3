@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Azure agent mount resource option + bash to path
-Date: Tue, 17 Apr 2018 20:12:37 +0000
-Message-ID: <39072.merged.1523995957@nixpkgs.nixlore.dev>
-In-Reply-To: <39072@nixpkgs.nixlore.dev>
-References: <39072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk8: 8.161 -> 8.171
+Date: Tue, 17 Apr 2018 20:23:42 +0000
+Message-ID: <39086.c382129802@nixpkgs.nixlore.dev>
+In-Reply-To: <39086@nixpkgs.nixlore.dev>
+References: <39086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39072
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39086#issuecomment-382129802
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd83e624c1d3478a255044704fd173ad84198fd.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39086&attempt_id=ad23929b-9ff3-4f26-b584-05fbac836edc)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: oraclejdk8
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
