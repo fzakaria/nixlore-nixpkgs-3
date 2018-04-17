@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: init at 7.20
-Date: Tue, 17 Apr 2018 02:06:38 +0000
-Message-ID: <38864.c381806427@nixpkgs.nixlore.dev>
-In-Reply-To: <38864@nixpkgs.nixlore.dev>
-References: <38864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180304 -> 0.0.20180413
+Date: Tue, 17 Apr 2018 02:13:21 +0000
+Message-ID: <39035.c381807592@nixpkgs.nixlore.dev>
+In-Reply-To: <39035@nixpkgs.nixlore.dev>
+References: <39035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38864#issuecomment-381806427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39035#issuecomment-381807592
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38864&attempt_id=15564c10-7fd0-432c-8c4a-5246a752ae87)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39035&attempt_id=2ea5489e-ac7d-4744-9342-8de32c967161)
 
-Attempted: yquake2
-
-The following builds were skipped because they don't evaluate on x86_64-linux: yquake2-ctf, yquake2-ground-zero, yquake2-the-reckoning, yquake2-all-games
+Attempted: linuxPackages.wireguard
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/ra2lngp19j822ll5m80z45qvnczq2yb5-libXrandr-1.5.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/731aa3qy6v1v6awc24c0frza5d13k7ki-dbus-1.12.6-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/fk455c81dijrbmqirfkngy5y5p5q7i02-libXxf86vm-1.1.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/z1awd0gkjajkvc4n2wpdld90hn89llg4-libglvnd-1.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/r5fdmgpxfsidpgclimp4ykqmh5kakrm5-libpulseaudio-11.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/p5j2c7ldxpj9dibz9psm3kswagrpzpd8-libGL-1.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/580y11zq14xag6ybrvzcbr7k93naman4-SDL2-2.0.8' from 'https://cache.nixos.org'...
-copying path '/nix/store/fvmjhyw3gbk73zvrsa24m7v5xvp60hn4-openal-soft-1.18.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/id82a5709nmcc74jpk97riv2gwj6adbj-yquake2-7.20' from 'https://cache.nixos.org'...
-/nix/store/id82a5709nmcc74jpk97riv2gwj6adbj-yquake2-7.20
+(.idmap.text+0x0): dangerous relocation: unsupported relocation
+arch/arm64/kernel/head.o: In function `__primary_switch':
+(.idmap.text+0x308): dangerous relocation: unsupported relocation
+(.idmap.text+0x310): dangerous relocation: unsupported relocation
+make[2]: *** [/build/linux-4.14.34/Makefile:1021: vmlinux] Error 1
+make[1]: *** [Makefile:146: sub-make] Error 2
+make: *** [Makefile:24: __sub-make] Error 2
+builder for '/nix/store/3q14iwpbv89min8klq0zqnry2k40dlzi-linux-4.14.34.drv' failed with exit code 2
+cannot build derivation '/nix/store/hw083ilx4zws0kdc52fhcz3d88599j8q-wireguard-0.0.20180413.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/hw083ilx4zws0kdc52fhcz3d88599j8q-wireguard-0.0.20180413.drv' failed
 ```
