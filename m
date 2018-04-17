@@ -1,24 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: use RuntimeDirectory, StateDirectory
-Date: Tue, 17 Apr 2018 19:03:25 +0000
-Message-ID: <39083.rc182192222@nixpkgs.nixlore.dev>
-In-Reply-To: <39083.patch.c1829753dbe8@nixpkgs.nixlore.dev>
-References: <39083@nixpkgs.nixlore.dev> <39083.patch.c1829753dbe8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: fix R_AARCH64_ABS32 on aarch64
+Date: Tue, 17 Apr 2018 19:08:30 +0000
+Message-ID: <39082.rc182193661@nixpkgs.nixlore.dev>
+In-Reply-To: <39082.patch.5ce2d3355d4b@nixpkgs.nixlore.dev>
+References: <39082@nixpkgs.nixlore.dev> <39082.patch.5ce2d3355d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39083#discussion_r182192222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39082#discussion_r182193661
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -705,7 +705,6 @@ in
->  
->          # Translated from the upstream contrib/dist/tor.service.in
->          preStart = ''
-> -          install -o tor -g tor -d ${torDirectory}/onion ${torRunDirectory}
->            ${pkgs.tor}/bin/tor -f ${torRcFile} --verify-config
->          '';
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -64,6 +64,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
+>      ./gold-symbol-visibility.patch
+> +
+> +  ] ++ stdenv.lib.optionals targetPlatform.isAarch64 [
+> +    # Version 2.30 introduced strict requirements on ELF relocations which cannot
+> +    # be satisfied on aarch64 platform. Add backported fix from bugzilla.
+> +    # https://sourceware.org/bugzilla/show_bug.cgi?id=22764
+> +    ./relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
 
-`serviceConfig.ExecStartPre` can be then used. This saves one derivation because no script has to be created. Also it generates more readable systemd units.
+Using `fetchpatch { url = "https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=patch;h=279b2f94168ee91e02ccd070d27c983fc001fe12;hp=f3b91ed8f96a4d41eef1c64a7e77c406ec763612"; sha256 = "..."};` was not possible here because the patch was adapted?
