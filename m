@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: 2.8.2 -> 2.8.3
-Date: Tue, 17 Apr 2018 15:19:14 +0000
-Message-ID: <36961.merged.1523978354@nixpkgs.nixlore.dev>
-In-Reply-To: <36961@nixpkgs.nixlore.dev>
-References: <36961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: Change hash for 3.43 to reflect upstream
+Date: Tue, 17 Apr 2018 15:19:29 +0000
+Message-ID: <36959.merged.1523978369@nixpkgs.nixlore.dev>
+In-Reply-To: <36959@nixpkgs.nixlore.dev>
+References: <36959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36959
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87c36103d671adb43414fc737230e6d738178646.
+Merged into master as c3026c49763a331f343668af967e39b5ef631627.
