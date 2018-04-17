@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frostwire-bin: 6.6.3 -> 6.6.5
-Date: Tue, 17 Apr 2018 12:07:27 +0000
-Message-ID: <39064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frostwire-bin: 6.6.3 -> 6.6.5
+Date: Tue, 17 Apr 2018 12:07:28 +0000
+Message-ID: <39064.patch.d4cc20c0cc16@nixpkgs.nixlore.dev>
+In-Reply-To: <39064@nixpkgs.nixlore.dev>
+References: <39064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39064/commits/d4cc20c0cc16299a3b8533bf6b37d4c0020d4e14
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 6.6.5 with grep in /nix/store/6cgry9k7i6ni9a7axglsm5akmibryimi-frostwire-6.6.5
 - directory tree listing: https://gist.github.com/e29014b6db646e0dd934f79b2e387703
-
-
-
-cc @gavinrogers for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39064
-base-commit: 683e2067d796f90cb9cff5a610d436afaa395302
+ pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+index 4f885116bd82..84ed1ff92591 100644
+--- a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
++++ b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+@@ -3,12 +3,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.6.3";
++  version = "6.6.5";
+   name = "frostwire-${version}";
+ 
+   src = fetchurl {
+     url = "http://dl.frostwire.com/frostwire/${version}/frostwire-${version}.noarch.tar.gz";
+-    sha256 = "0n1g0am3d2fxw4a4zzzyif1fal1x3xch9q7743jhkkm3mldl2grw";
++    sha256 = "0qxh5288mxd7ksd3zl0i8avkyzh8lj06x3jqya8znfq1c1wg0fph";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
