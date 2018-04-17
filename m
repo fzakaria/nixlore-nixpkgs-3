@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: enable rarpd
-Date: Tue, 17 Apr 2018 01:59:13 +0000
-Message-ID: <38956.c381805254@nixpkgs.nixlore.dev>
-In-Reply-To: <38956@nixpkgs.nixlore.dev>
-References: <38956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: 5.38 -> 5.39
+Date: Tue, 17 Apr 2018 01:59:28 +0000
+Message-ID: <39032.c381805299@nixpkgs.nixlore.dev>
+In-Reply-To: <39032@nixpkgs.nixlore.dev>
+References: <39032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38956#issuecomment-381805254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39032#issuecomment-381805299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38956&attempt_id=c5b12ee7-03b1-4573-880c-109426c9778b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39032&attempt_id=a77df3cf-066a-4ed6-956b-ca330e671954)
 
-Attempted: iputils
+Attempted: xscreensaver
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/vz5q4hi1rdc91llnrrd5dfvqw3xn4sgw-gcc-7.3.0-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/yzyrxdmh7phyjnl0k0dymmi1kslj97wz-libgpg-error-1.28' from 'https://cache.nixos.org'...
-copying path '/nix/store/n3d07wk2hnp4bvpdfb3vsfy1lx3mb6lq-libcap-2.25-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/blqa22lvzacbfrsxbjydjk9l8w7hhcjs-libidn-1.33' from 'https://cache.nixos.org'...
-copying path '/nix/store/qahj8wb88rfs00l9xmjg74m6c52lnxiy-openssl-1.0.2o' from 'https://cache.nixos.org'...
-copying path '/nix/store/wk28373jx5rn2himr8ix7a7bqgk26bg0-libgcrypt-1.8.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/hwkkw10kb5w600c3dvv061gn1ld5fbja-gmp-6.1.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/p6y597h4s2gfy2g0f86h59vrxd33ggw1-nettle-3.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/na4k3hhzglhs9vabim9f8gyma58kq882-iputils-20161105' from 'https://cache.nixos.org'...
-/nix/store/na4k3hhzglhs9vabim9f8gyma58kq882-iputils-20161105
+shrinking /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/libexec/xscreensaver/bouboule
+shrinking /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/libexec/xscreensaver/blitspin
+shrinking /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/libexec/xscreensaver/attraction
+gzipping man pages under /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/share/man/
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/libexec  /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/bin
+patching script interpreter paths in /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39
+/nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39/libexec/xscreensaver/ljlatest: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39...
+/nix/store/wff7q4as9jw263hyb0fawib3103n6xjg-xscreensaver-5.39
 ```
