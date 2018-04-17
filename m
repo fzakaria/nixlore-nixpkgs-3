@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: Fix static library builds.
-Date: Tue, 17 Apr 2018 15:40:21 +0000
-Message-ID: <37621.merged.1523979621@nixpkgs.nixlore.dev>
-In-Reply-To: <37621@nixpkgs.nixlore.dev>
-References: <37621@nixpkgs.nixlore.dev>
+Subject: Re: dhall-nix install error: missing dependencies
+Date: Tue, 17 Apr 2018 18:51:09 +0000
+Message-ID: <37753.c382102093@nixpkgs.nixlore.dev>
+In-Reply-To: <37753@nixpkgs.nixlore.dev>
+References: <37753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37621
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37753#issuecomment-382102093
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ec04583a144dc6c4e05d0d4bb3f328b75ffd00c2.
+Unstable channel is finally updated, 21 days after the fix is merged.  Unfortunately, the package still doesn't build due to dhall itself:
+``
+Setup: Encountered missing dependencies:
+dhall ==1.12.*
+``
