@@ -1,17 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.03 manual error : mkfs.fat doesn't have -L flag
-Date: Tue, 17 Apr 2018 10:48:45 +0000
-Message-ID: <38674.c381945334@nixpkgs.nixlore.dev>
-In-Reply-To: <38674@nixpkgs.nixlore.dev>
-References: <38674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dante improvements
+Date: Tue, 17 Apr 2018 10:50:56 +0000
+Message-ID: <39005.c381946018@nixpkgs.nixlore.dev>
+In-Reply-To: <39005@nixpkgs.nixlore.dev>
+References: <39005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38674#issuecomment-381945334
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39005#issuecomment-381946018
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LVM example is meant as an additional way to explore. Simply following the command in the order presented is not promising.
+@Shados Given that you have disabled logs for it `logoutput` by default would also create a problem, correct?
 
-I'd suggest to leave out the logical volume setup code. Users with LVM knowledge probably know how to operate `pvcreate` and friends. For users without LVM knowledge this is probably misleading.
+FWIW my instance doesn't log anything apart from "started up" and messages from PAM about successful authorizations.
