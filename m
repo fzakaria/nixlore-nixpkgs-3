@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.0.6 -> 1.1.3
-Date: Tue, 17 Apr 2018 13:39:41 +0000
-Message-ID: <39067.c381995870@nixpkgs.nixlore.dev>
-In-Reply-To: <39067@nixpkgs.nixlore.dev>
-References: <39067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: 1.12.0 -> 1.12.1
+Date: Tue, 17 Apr 2018 13:50:27 +0000
+Message-ID: <39071.c381999597@nixpkgs.nixlore.dev>
+In-Reply-To: <39071@nixpkgs.nixlore.dev>
+References: <39071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39067#issuecomment-381995870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39071#issuecomment-381999597
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39067&attempt_id=ea3e5a8c-4379-4b37-a9f1-59740a355bc0)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39071&attempt_id=f2ba7050-1460-411b-9a92-bb3b999a395a)
 
-Attempted: simplenote
+Attempted: asio
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3
-shrinking /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3/share/simplenote/simplenote
-shrinking /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3/share/simplenote/libffmpeg.so
-shrinking /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3/share/simplenote/libnode.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3/bin
-patching script interpreter paths in /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3
-/nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3/share/simplenote/resources/app/node_modules/node-uuid/benchmark/bench.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3...
-/nix/store/i5x5vsvkp3zhhw8q3xa0z1h1f6b6dgpp-simplenote-1.1.3
+      pinger::handle_receive(unsigned long) in ping.o
+ld: symbol(s) not found for architecture x86_64
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [Makefile:1274: icmp/ping] Error 1
+make[2]: Leaving directory '/private/tmp/nix-build-asio-1.12.1.drv-0/asio-1.12.1/src/examples/cpp03'
+make[1]: *** [Makefile:335: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-asio-1.12.1.drv-0/asio-1.12.1/src'
+make: *** [Makefile:366: all-recursive] Error 1
+builder for '/nix/store/m59z4xb2l86x10lw49d8i2i7zwqhghah-asio-1.12.1.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/m59z4xb2l86x10lw49d8i2i7zwqhghah-asio-1.12.1.drv' failed
 ```
