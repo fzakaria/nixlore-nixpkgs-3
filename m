@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geoclue2: 2.4.7 -> 2.4.8
-Date: Tue, 17 Apr 2018 09:31:18 +0000
-Message-ID: <39051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geoclue2: 2.4.7 -> 2.4.8
+Date: Tue, 17 Apr 2018 09:31:19 +0000
+Message-ID: <39051.patch.e5b678698b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <39051@nixpkgs.nixlore.dev>
+References: <39051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39051/commits/e5b678698b2fd5ec49a9502bdb5a01acf1bff91b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.4.8 with grep in /nix/store/94izsg39mjz2f8z4wp0z4i2kxpwj8gv4-geoclue-2.4.8
 - directory tree listing: https://gist.github.com/387fefa5c6ac00efbebe272c600f309f
-
-
-
-cc @7c6f434c @garbas for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39051
-base-commit: 11fd378f73898fe53db75f2cf6e59bf351d6c187
+ pkgs/development/libraries/geoclue/2.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
+index 495a113391e3..4d348c92171b 100644
+--- a/pkgs/development/libraries/geoclue/2.0.nix
++++ b/pkgs/development/libraries/geoclue/2.0.nix
+@@ -5,11 +5,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "geoclue-2.4.7";
++  name = "geoclue-2.4.8";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/geoclue/releases/2.4/${name}.tar.xz";
+-    sha256 = "19hfmr8fa1js8ynazdyjxlyrqpjn6m1719ay70ilga4rayxrcyyi";
++    sha256 = "08yg1r7m0n9hwyvcy769qkmkf8lslqwv69cjfffwnc3zm5km25qj";
+   };
+ 
+   outputs = [ "out" "dev" ];
