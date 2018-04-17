@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "compilersEllie" <compilersEllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockroachdb: 1.1.5 -> 2.0.0
-Date: Tue, 17 Apr 2018 23:12:03 +0000
-Message-ID: <38662.c382186382@nixpkgs.nixlore.dev>
-In-Reply-To: <38662@nixpkgs.nixlore.dev>
-References: <38662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtkit: fix build
+Date: Tue, 17 Apr 2018 23:23:41 +0000
+Message-ID: <38847.c382188981@nixpkgs.nixlore.dev>
+In-Reply-To: <38847@nixpkgs.nixlore.dev>
+References: <38847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38662#issuecomment-382186382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38847#issuecomment-382188981
+X-GitHub-Login: compilersEllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38662&attempt_id=888b2544-003d-4251-8ca6-75544d7232a5)
+Thanks. I was, but then tried to switch to stable to get a fix.
+I went back to unstable to try this fix (with the new updates).
 
-Attempted: cockroachdb
+Must be doing something wrong still. I'm getting locale issues similar to 
+ https://github.com/NixOS/nixpkgs/issues/38991
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
-shrinking /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/bin/cockroach
-gzipping man pages under /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/bin
-patching script interpreter paths in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
-checking for references to /build in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin...
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-/nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
-```
+I'm happy to move this to a new issue if anyone is free to help.
+
+Output from the commands you suggested.
+https://pastebin.com/GhtLpMv3
+
+Edit: Fixed it a few days ago. Had to remove stable explicitly (though it didn't seem to be in --list).
+Thanks for your help.
