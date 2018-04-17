@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss: 3.35 -> 3.36.1
-Date: Tue, 17 Apr 2018 02:18:49 +0000
-Message-ID: <38974.c381808888@nixpkgs.nixlore.dev>
-In-Reply-To: <38974@nixpkgs.nixlore.dev>
-References: <38974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vlc: 2.2.8 -> 3.0.1 WIP
+Date: Tue, 17 Apr 2018 02:22:23 +0000
+Message-ID: <39037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38974#issuecomment-381808888
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39037
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38974&attempt_id=031d03ad-825e-4896-83e1-44a1b15e5d35)
+###### Motivation for this change
 
-Attempted: nss, nspr
+Also drop the qt4 variant as qt4 is unsupported and fix up the ```live555``` to actually be usable by ```vlc```.
 
-Partial log (click to expand)
-```
-moduleSpec configdir='' certPrefix='' keyPrefix='' secmod='' flags=noCertDB, noModDB
-Generate a DSA key pair ...
-Moving /nix/store/9iah9j4frxrkf530cqd3ryssmhqb406a-nss-3.36.1/bin to /nix/store/654ix5bwmnswv4amys21fvimgmpjzwj6-nss-3.36.1-tools/bin
-rmdir: failed to remove '/nix/store/9iah9j4frxrkf530cqd3ryssmhqb406a-nss-3.36.1': Directory not empty
-Moving /nix/store/654ix5bwmnswv4amys21fvimgmpjzwj6-nss-3.36.1-tools/bin/nss-config to /nix/store/xc96h7xhsw2mfz1hrsfah8gsprdvnclq-nss-3.36.1-dev/bin/nss-config
-rmdir: failed to remove '/nix/store/654ix5bwmnswv4amys21fvimgmpjzwj6-nss-3.36.1-tools/bin': Directory not empty
-Moving /nix/store/9iah9j4frxrkf530cqd3ryssmhqb406a-nss-3.36.1/lib/libcrmf.a to /nix/store/xc96h7xhsw2mfz1hrsfah8gsprdvnclq-nss-3.36.1-dev/lib/libcrmf.a
-rmdir: failed to remove '/nix/store/9iah9j4frxrkf530cqd3ryssmhqb406a-nss-3.36.1/lib': Directory not empty
-/nix/store/9iah9j4frxrkf530cqd3ryssmhqb406a-nss-3.36.1
-/nix/store/g7i42bl5piiqn8cyf08p075v06p6izq1-nspr-4.19
-```
+Please note that running vlc spews out a *ton* of warnings about the plugins cache which I haven't figured out how to deal with but it runs normally anyway.
+
+Haven't run ```nox-review``` yet.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39037
+base-commit: b20a82cd7592ad8ebcfb1e94ce5b44f067355b83
