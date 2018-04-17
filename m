@@ -1,35 +1,24 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: partclone: filesystem support missing
-Date: Tue, 17 Apr 2018 16:26:26 +0000
-Message-ID: <39079@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-panel searches wrong directories for plugins
+Date: Tue, 17 Apr 2018 16:40:04 +0000
+Message-ID: <39068.c382061069@nixpkgs.nixlore.dev>
+In-Reply-To: <39068@nixpkgs.nixlore.dev>
+References: <39068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39079
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39068#issuecomment-382061069
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Support for efficient cloning (non-raw/dd) is not available
-
-As it stands, the `partclone` package does not provide support for cloning filesystems; The `partclone.[fs_type]` symbolic links are missing.
-
-### Steps to reproduce
-
+Despite that, I don't see it opening this folder. Maybe I need to update xfce4-panel? How do I do it?
 ```
-nix-shell -p partclone
-partclone.[PRESS TAB KEY]
+[kisik21@virtual:~]$ env DISPLAY=:0 xfce4-panel -V
+xfce4-panel 4.12.1 (Xfce 4.12)
+
+Copyright (c) 2004-2011
+	The Xfce development team. All rights reserved.
+
+Please report bugs to <http://bugzilla.xfce.org/>.
 ```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.34, NixOS, 18.09.git.cee2c50 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre133640.ea145b68a01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39079
