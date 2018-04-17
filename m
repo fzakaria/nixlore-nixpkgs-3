@@ -1,23 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] i3pystatus: 3.35 -> unstable
-Date: Tue, 17 Apr 2018 10:32:35 +0000
-Message-ID: <38738.c381940596@nixpkgs.nixlore.dev>
-In-Reply-To: <38738@nixpkgs.nixlore.dev>
-References: <38738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dante improvements
+Date: Tue, 17 Apr 2018 10:36:37 +0000
+Message-ID: <39005.c381941750@nixpkgs.nixlore.dev>
+In-Reply-To: <39005@nixpkgs.nixlore.dev>
+References: <39005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38738#issuecomment-381940596
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39005#issuecomment-381941750
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda 
-
-> @mguentner What's your opinion on #38738 (comment)?
-
-I have no opinion on that.
-
-> Did you try bisecting which commit in their/our history broke this?
-
-It's our / nixpkgs history, currently doing (since yesterday evening) a bisect.
+@abbradar Sorry, I don't remember the specific issues I ran into, and I can't check my non-existent logs; because I'm using it as part of a micro-VPN service I run for a few mates, I have logging for it disabled unless I'm actively looking into some problem.
