@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.32 -> 5.33
-Date: Tue, 17 Apr 2018 13:07:53 +0000
-Message-ID: <39063.c381985659@nixpkgs.nixlore.dev>
-In-Reply-To: <39063@nixpkgs.nixlore.dev>
-References: <39063@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-*-plugin icon-theme.cache problems
+Date: Tue, 17 Apr 2018 13:08:15 +0000
+Message-ID: <39057.c381985840@nixpkgs.nixlore.dev>
+In-Reply-To: <39057@nixpkgs.nixlore.dev>
+References: <39057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39063#issuecomment-381985659
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39057#issuecomment-381985840
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39063&attempt_id=000f001f-724f-4b6e-b869-33bb0e41e94f)
+@jtojnar this late binding sort of thing is *what we already have* by making applications look in non-store (search) paths. The user and system profile are the most common applications of this.
 
-Attempted: file
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33
-shrinking /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33/bin/file
-shrinking /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33/lib/libmagic.so.1.0.0
-gzipping man pages under /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33/share/man/
-strip is /nix/store/hbn8i7224ahsrrm6zas7vik7sl0lqjn6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33/lib  /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33/bin
-patching script interpreter paths in /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33
-checking for references to /build in /nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33...
-/nix/store/ys685rq0pl4pg5x317zj8n0fgsawma2i-file-5.33
-```
+I suppose a better solution to this issue would be to prevent the cache files from being created in the first place. [gnome-mpv does this already](https://github.com/NixOS/nixpkgs/blob/bbbbbbc349550cf53c2d14318c18727fbfa9a783/pkgs/applications/video/gnome-mpv/default.nix#L25). Maybe a more aggressive solution like symlinking `gtk-update-icon-cache` to `${coreutils}/bin/true` (and making the real thing available some other way for when it actually *is* needed) would be appropriate.
