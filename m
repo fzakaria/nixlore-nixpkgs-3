@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: 1.12.0 -> 1.12.1
-Date: Tue, 17 Apr 2018 14:42:53 +0000
-Message-ID: <39071.c382018312@nixpkgs.nixlore.dev>
-In-Reply-To: <39071@nixpkgs.nixlore.dev>
-References: <39071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atlassian-jira: 7.7.0 -> 7.9 and add bash to service path
+Date: Tue, 17 Apr 2018 14:46:13 +0000
+Message-ID: <39074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39071#issuecomment-382018312
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39074
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39071&attempt_id=fabf7ef7-557e-4ea0-b566-5e9b31bab6b1)
-
-Attempted: asio
-
-Partial log (click to expand)
-```
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/build/asio-1.12.1'
-make[1]: Leaving directory '/build/asio-1.12.1'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
-checking for references to /build in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1...
-/nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39074
+base-commit: 5b3c2b189b11ac1e84d0f26f419d1d78628cf1d8
