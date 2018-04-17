@@ -1,31 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blobfuse: remove cmake
-Date: Tue, 17 Apr 2018 14:39:08 +0000
-Message-ID: <39073.patch.9479237045f9@nixpkgs.nixlore.dev>
-In-Reply-To: <39073@nixpkgs.nixlore.dev>
-References: <39073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: 1.12.0 -> 1.12.1
+Date: Tue, 17 Apr 2018 14:42:53 +0000
+Message-ID: <39071.c382018312@nixpkgs.nixlore.dev>
+In-Reply-To: <39071@nixpkgs.nixlore.dev>
+References: <39071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39073/commits/9479237045f9a341c456ccb302c9fed0a9897176
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39071#issuecomment-382018312
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/blobfuse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39071&attempt_id=fabf7ef7-557e-4ea0-b566-5e9b31bab6b1)
 
-diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
-index c01f8c17a8c4..f847cde98a9e 100644
---- a/pkgs/tools/filesystems/blobfuse/default.nix
-+++ b/pkgs/tools/filesystems/blobfuse/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "143rxgfmprir4a7frrv8llkv61jxzq50w2v8wn32vx6gl6vci1zs";
-   };
- 
--  buildInputs = [ cmake curl gnutls libgcrypt libuuid fuse ];
-+  buildInputs = [ curl gnutls libgcrypt libuuid fuse ];
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   meta = with stdenv.lib; {
+Attempted: asio
+
+Partial log (click to expand)
+```
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/build/asio-1.12.1'
+make[1]: Leaving directory '/build/asio-1.12.1'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
+checking for references to /build in /nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1...
+/nix/store/cirrhrshj35sib427w41rzlmvcbc3aq5-asio-1.12.1
+```
