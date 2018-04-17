@@ -1,20 +1,16 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django: 1.11.9 -> 1.11.12
-Date: Tue, 17 Apr 2018 08:47:04 +0000
-Message-ID: <39047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django: 1.11.9 -> 1.11.12
+Date: Tue, 17 Apr 2018 08:47:05 +0000
+Message-ID: <39047.patch.44b82c6a8efb@nixpkgs.nixlore.dev>
+In-Reply-To: <39047@nixpkgs.nixlore.dev>
+References: <39047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39047/commits/44b82c6a8efbd1faf72df271e83d3e571eb9d5c3
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Once merged, I’ll backport this to `release-18.03`.
-
-Some  derivations that needs django failes to build before and after this update.
-
-###### Motivation for this change
 
 Release notes and associated fixed CVEs:
 - https://docs.djangoproject.com/en/2.0/releases/1.11.10/
@@ -23,21 +19,29 @@ Release notes and associated fixed CVEs:
   - CVE-2018-7536
   - CVE-2018-7537
 - https://docs.djangoproject.com/en/2.0/releases/1.11.12/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/django/1_11.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39047
-base-commit: bde996eaab3fb147fe74a411ee61306408f05c7a
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
+index ca0322cf607c..8dead5644858 100644
+--- a/pkgs/development/python-modules/django/1_11.nix
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -6,14 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  name = "${pname}-${version}";
+-  version = "1.11.9";
++  version = "1.11.12";
+ 
+   disabled = pythonOlder "2.7";
+ 
+   src = fetchurl {
+-    url = "http://www.djangoproject.com/m/releases/1.11/${name}.tar.gz";
+-    sha256 = "0d0hh9sh2rwazi7z2lnqvz1424bq6ps6c5h6ss04klp14agi4g9m";
++    url = "http://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
++    sha256 = "1szjha338grhf9dq0wpbrqwvak597shsx474pm5j67kn09xqqfad";
+   };
+ 
+   patches = stdenv.lib.optionals withGdal [
