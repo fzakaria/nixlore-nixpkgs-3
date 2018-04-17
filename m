@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xterm: 331 -> 332
-Date: Tue, 17 Apr 2018 01:10:16 +0000
-Message-ID: <39028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xterm: 331 -> 332
+Date: Tue, 17 Apr 2018 01:10:17 +0000
+Message-ID: <39028.patch.ea055a360898@nixpkgs.nixlore.dev>
+In-Reply-To: <39028@nixpkgs.nixlore.dev>
+References: <39028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39028/commits/ea055a360898435e427ee76d1e389a4dea43db72
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,11 +33,28 @@ These checks were done:
 - ran ‘/nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin/.uxterm-wrapped help’ got 0 exit code
 - found 332 with grep in /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332
 - directory tree listing: https://gist.github.com/d4955919bb8d06a92848a3ca009f26e9
-
-
-
-cc @viric @vrthra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39028
-base-commit: 85422c0f51e322c75b14fbf1cb9e3851eaad7123
+ pkgs/applications/misc/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
+index d807e8eb9ed5..bcaf89797b44 100644
+--- a/pkgs/applications/misc/xterm/default.nix
++++ b/pkgs/applications/misc/xterm/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xterm-331";
++  name = "xterm-332";
+ 
+   src = fetchurl {
+     urls = [
+      "ftp://ftp.invisible-island.net/xterm/${name}.tgz"
+      "https://invisible-mirror.net/archives/xterm/${name}.tgz"
+    ];
+-    sha256 = "047gk58hvj64974sg259ss5gixj7pac6halmjfz4cc6r1yimds4s";
++    sha256 = "0zdjiik4ravc3zld5c9i2ndrvazjmwiwbgl2c21348762wki2jsx";
+   };
+ 
+   buildInputs =
