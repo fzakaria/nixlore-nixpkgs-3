@@ -1,27 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impureUseNativeOptimizations: add stdenv adapter
-Date: Tue, 17 Apr 2018 10:12:16 +0000
-Message-ID: <37600.rc182021730@nixpkgs.nixlore.dev>
-In-Reply-To: <37600.rc181239209@nixpkgs.nixlore.dev>
-References: <37600@nixpkgs.nixlore.dev> <37600.rc181239209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: expose control socket
+Date: Tue, 17 Apr 2018 14:51:25 +0000
+Message-ID: <37827.c382021566@nixpkgs.nixlore.dev>
+In-Reply-To: <37827@nixpkgs.nixlore.dev>
+References: <37827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37600#discussion_r182021730
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37827#issuecomment-382021566
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -210,4 +210,16 @@ rec {
-> [...]
-> +
-> +     WARNING: this breaks purity! */
-> +  impureUseNativeOptimizations = stdenv: stdenv //
-> +    { mkDerivation = args: stdenv.mkDerivation (args // {
-> +        NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " -march=native";
-> +        NIX_ENFORCE_NO_NATIVE = false;
-> +      });
-> +    };
+I'm getting
+```
+tor.service: Failed to set up mount namespacing: No such file or directory
+tor.service: Failed at step NAMESPACE spawning /nix/store/a9xirkmx8vvw27v7vmdmqckps15c4r0c-unit-script/bin/tor-pre-start: No such file or directory
+```
+after upgrading to the latest unstable channel.
 
-Good idea, fixed!
+I'm not sure what's causing it, but shouldn't we use `RuntimeDir` and `StateDirectory` for creating the directories? See https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=.
