@@ -1,32 +1,33 @@
-From: "LasseBlaauwbroek" <LasseBlaauwbroek@users.noreply.github.com>
+From: "Lasse Blaauwbroek" <LasseBlaauwbroek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix ddclient extraConfig variable
-Date: Tue, 17 Apr 2018 23:02:27 +0000
-Message-ID: <39092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix ddclient extraConfig
+Date: Tue, 17 Apr 2018 23:02:28 +0000
+Message-ID: <39092.patch.ba0ba6dc7934@nixpkgs.nixlore.dev>
+In-Reply-To: <39092@nixpkgs.nixlore.dev>
+References: <39092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39092/commits/ba0ba6dc7934a6b4cc5d4090739a3a1c839afe67
 X-GitHub-Login: LasseBlaauwbroek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The ddclient has a catch-all extraConfig variable that is added below the domain variable in the config script. However, the domain should always be last in the config. So I've moved it below extraConfig.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The the extraConfig variable is added below the domain variable in the ddclient config file. The domain variable should always be last.
 ---
+ nixos/modules/services/networking/ddclient.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39092
-base-commit: b6e10d79e96487b412ae8a8db5d1bff1b2b58646
+diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+index 9e56545f746c..0f7cc4300479 100644
+--- a/nixos/modules/services/networking/ddclient.nix
++++ b/nixos/modules/services/networking/ddclient.nix
+@@ -20,8 +20,8 @@ let
+     wildcard=YES
+     quiet=${boolToStr cfg.quiet}
+     verbose=${boolToStr cfg.verbose}
+-    ${cfg.domain}
+     ${cfg.extraConfig}
++    ${cfg.domain}
+   '';
+ 
+ in
