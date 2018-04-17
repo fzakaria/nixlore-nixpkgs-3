@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znapzend: 0.17.0 -> 0.18.0
-Date: Tue, 17 Apr 2018 02:34:58 +0000
-Message-ID: <39029.c381812439@nixpkgs.nixlore.dev>
-In-Reply-To: <39029@nixpkgs.nixlore.dev>
-References: <39029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eli: init at 4.8.1
+Date: Tue, 17 Apr 2018 02:35:15 +0000
+Message-ID: <38907.c381812509@nixpkgs.nixlore.dev>
+In-Reply-To: <38907@nixpkgs.nixlore.dev>
+References: <38907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39029#issuecomment-381812439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38907#issuecomment-381812509
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39029&attempt_id=e40460b7-ed1d-4fb4-993a-f22394de9ddd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38907&attempt_id=47177494-641a-401c-9986-63bd062921ba)
 
-Attempted: znapzend
+Attempted: eli
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
-gzipping man pages under /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/lib  /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0/bin
-patching script interpreter paths in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
-checking for references to /build in /nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0...
-/nix/store/i652pzxzq638dglzqh7p7afp9dilnfsy-znapzend-0.18.0
+configure.in
+doc
+eli.sh
+install.sh
+ofiles.log
+sfdocs
+symlinks
+testcurses
+testwin
+/nix/store/7r978vv2pzb4d0w07zd0n1xxyksw5mmz-eli
 ```
