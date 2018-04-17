@@ -1,48 +1,30 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fold-dwim-org: mark broken
-Date: Tue, 17 Apr 2018 11:25:32 +0000
-Message-ID: <39059.patch.529e7cf070ef@nixpkgs.nixlore.dev>
-In-Reply-To: <39059@nixpkgs.nixlore.dev>
-References: <39059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] error message honores nested dots in attribute path elements
+Date: Tue, 17 Apr 2018 11:29:29 +0000
+Message-ID: <39060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39059/commits/529e7cf070ef99447361bab37f4f4662d63e81e3
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39060
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missing upstream dependency
----
- pkgs/applications/editors/emacs-modes/melpa-packages.nix       | 3 +++
- .../applications/editors/emacs-modes/melpa-stable-packages.nix | 3 +++
- 2 files changed, 6 insertions(+)
+while using submodules we encountered that if the value is used but was not assigned
+one would see this incorrect error message:
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 268976179bc5..c21db447e397 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -94,6 +94,9 @@ self:
-       # Expects bash to be at /bin/bash
-       flycheck-rtags = markBroken super.flycheck-rtags;
- 
-+      # upstream issue: missing dependency
-+      fold-dwim-org = markBroken super.fold-dwim-org;
-+
-       # build timeout
-       graphene = markBroken super.graphene;
- 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-index 7592fdbcae11..33473ecad3f0 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-@@ -96,6 +96,9 @@ self:
-       # Expects bash to be at /bin/bash
-       flycheck-rtags = markBroken super.flycheck-rtags;
- 
-+      # upstream issue: missing dependency
-+      fold-dwim-org = markBroken super.fold-dwim-org;
-+
-       # build timeout
-       graphene = markBroken super.graphene;
- 
+  error: The option `nixcloud.TLS.certs.example.com.mode' is used but not defined.
+
+this patch fixes it to:
+
+  error: The option `nixcloud.TLS.certs."example.com".mode' is used but not defined.
+
+**please also backport to 18.03**
+
+# note
+
+i've checked this patch locally, see the error message. if wanted i can prepare a minimal example how to reproduce.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39060
+base-commit: 622745c3bf79054f99eb8b8a835f9a542fbc36b3
