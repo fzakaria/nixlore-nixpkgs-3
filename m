@@ -1,27 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: fix boot.consoleLogLevel description
-Date: Tue, 17 Apr 2018 01:43:27 +0000
-Message-ID: <39031.rc181931973@nixpkgs.nixlore.dev>
-In-Reply-To: <39031.patch.9f7eabcc21e1@nixpkgs.nixlore.dev>
-References: <39031@nixpkgs.nixlore.dev> <39031.patch.9f7eabcc21e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: 5.38 -> 5.39
+Date: Tue, 17 Apr 2018 01:45:32 +0000
+Message-ID: <39032.c381803184@nixpkgs.nixlore.dev>
+In-Reply-To: <39032@nixpkgs.nixlore.dev>
+References: <39032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39031#discussion_r181931973
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39032#issuecomment-381803184
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -77,8 +77,8 @@ in
->        type = types.int;
->        default = 4;
->        description = ''
-> -        The kernel console log level.  Log messages with a priority
-> -        numerically less than this will not appear on the console.
-> +        The kernel console `loglevel`. All Kernel Messages with a log level smaller
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39032&attempt_id=6353ce3a-1b1f-481e-a436-f8148f14c65f)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: xscreensaver
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
-`loglevel`
-```
-should probably be `<literal>loglevel</literal>`
