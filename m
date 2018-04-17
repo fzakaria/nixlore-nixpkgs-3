@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180304 -> 0.0.20180413
-Date: Tue, 17 Apr 2018 12:53:50 +0000
-Message-ID: <39035.c381981525@nixpkgs.nixlore.dev>
-In-Reply-To: <39035@nixpkgs.nixlore.dev>
-References: <39035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Youtrack package and service
+Date: Tue, 17 Apr 2018 12:55:53 +0000
+Message-ID: <39008.rc182061028@nixpkgs.nixlore.dev>
+In-Reply-To: <39008.rc181750489@nixpkgs.nixlore.dev>
+References: <39008@nixpkgs.nixlore.dev> <39008.rc181750489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39035#issuecomment-381981525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39008#discussion_r182061028
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-@GrahamcOfBorg build linuxPackages_latest_xen_dom0.wireguard linuxPackages_4_14.wireguard linuxPackages_samus_4_12.wireguard linuxPackages.wireguard linuxPackages_samus_latest.wireguard linuxPackages_latest.wireguard linuxPackages_hardened.wireguard linuxPackages_4_15.wireguard linuxPackages_xen_dom0_hardened.wireguard linuxPackages_copperhead_hardened.wireguard linuxPackages_4_16.wireguard linuxPackages_latest_xen_dom0_hardened.wireguard linuxPackages_latest_hardened.wireguard linuxPackages_xen_dom0.wireguard linuxPackages_4_9.wireguard linuxPackages_testing_bcachefs.wireguard wireguard linuxPackages_4_4.wireguard
-```
+> diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +      home = cfg.statePath;
+> +      createHome = true;
+> +      group = "youtrack";
+> +    };
+> +
+> +    users.groups.youtrack = {};
+> +
+> +    services.nginx = mkIf (cfg.virtualHost != null) {
+
+We really need https://github.com/NixOS/nixpkgs/issues/22067
