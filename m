@@ -1,20 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewall service: respect marks in rpfilter
-Date: Tue, 17 Apr 2018 23:09:08 +0000
-Message-ID: <39054.rc182268303@nixpkgs.nixlore.dev>
-In-Reply-To: <39054.rc182267702@nixpkgs.nixlore.dev>
-References: <39054@nixpkgs.nixlore.dev> <39054.rc182267702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockroachdb: 1.1.5 -> 2.0.0
+Date: Tue, 17 Apr 2018 23:12:03 +0000
+Message-ID: <38662.c382186382@nixpkgs.nixlore.dev>
+In-Reply-To: <38662@nixpkgs.nixlore.dev>
+References: <38662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39054#discussion_r182268303
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38662#issuecomment-382186382
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -123,7 +123,7 @@ let
->        # Perform a reverse-path test to refuse spoofers
->        # For now, we just drop, as the raw table doesn't have a log-refuse yet
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38662&attempt_id=888b2544-003d-4251-8ca6-75544d7232a5)
 
-cc @andir
+Attempted: cockroachdb
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
+shrinking /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/bin/cockroach
+gzipping man pages under /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin/bin
+patching script interpreter paths in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
+checking for references to /build in /nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin...
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+/nix/store/rw52f8x4h0h39b7ndnhcbfxzwmxlv8cv-cockroach-2.0.0-bin
+```
