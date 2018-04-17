@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-iris: 3.14.2 -> 3.16.3
-Date: Tue, 17 Apr 2018 02:30:34 +0000
-Message-ID: <39011.c381811478@nixpkgs.nixlore.dev>
-In-Reply-To: <39011@nixpkgs.nixlore.dev>
-References: <39011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2017-06-19 -> 2018-04-16
+Date: Tue, 17 Apr 2018 02:31:43 +0000
+Message-ID: <39016.c381811707@nixpkgs.nixlore.dev>
+In-Reply-To: <39016@nixpkgs.nixlore.dev>
+References: <39016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39011#issuecomment-381811478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39016#issuecomment-381811707
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39011&attempt_id=d565e63a-8295-4f50-9d74-89ec753d4d47)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39016&attempt_id=3ee96491-6e8f-4dbe-b42b-7b5e9747d12b)
 
-Attempted: mopidy-iris
+Attempted: linuxPackages_latest.exfat-nofuse, linuxPackages.exfat-nofuse
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/6lp6sf01jcw4cm5bprzmqdxf88zb1isx-gst-python-1.14.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/2rr9y4dr7x00s8i247pnayi512qr3dmn-stoken-v0.90' from 'https://cache.nixos.org'...
-copying path '/nix/store/b724ys808bzbl28ygpln1855pff0p6gk-openconnect-7.08' from 'https://cache.nixos.org'...
-copying path '/nix/store/f2qxbvbry58cx7gc5fsfmkj5kw118msb-network-manager-1.10.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/19ymizh5aigmv3gs1rh1d2mg8z7cm532-libproxy-0.4.15' from 'https://cache.nixos.org'...
-copying path '/nix/store/9k09xbngbkakb7lb0v552mla822ld9rb-glib-networking-2.56.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/xg1n1w5ssi36imnb265ylm792b812h8c-mopidy-2.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/yjxljp3fmyxdwqf648dyhl5l1lmp9kv3-mopidy-local-images-1.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/nahjs1k2mri8s2p8cfpas7lljb9fh3v9-Mopidy-Iris-3.16.3' from 'https://cache.nixos.org'...
-/nix/store/nahjs1k2mri8s2p8cfpas7lljb9fh3v9-Mopidy-Iris-3.16.3
+shrinking RPATHs of ELF executables and libraries in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
+shrinking /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34/lib/modules/4.14.34/kernel/fs/exfat/exfat.ko
+wrong ELF type
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34/lib
+patching script interpreter paths in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
+checking for references to /build in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34...
+wrong ELF type
+/nix/store/72gdg282f4wwfgcsrmmfdx5jqxd9mg96-exfat-nofuse-2018-04-16-4.16.2
+/nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
 ```
