@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gflags: alias to google-gflags
-Date: Tue, 17 Apr 2018 15:27:29 +0000
-Message-ID: <39075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gflags: alias to google-gflags
+Date: Tue, 17 Apr 2018 15:27:30 +0000
+Message-ID: <39075.patch.6c01c7fcff52@nixpkgs.nixlore.dev>
+In-Reply-To: <39075@nixpkgs.nixlore.dev>
+References: <39075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39075/commits/6c01c7fcff52b556b3ff12e2ee4ed27f42a58c21
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Both packages referred to the same repo (`gflags/gflags` at GitHub),
 both packages used almost the same version (2.2.1 and 2.2.0). Therefore
@@ -21,21 +21,68 @@ I decided to drop `gflags` originally packaged by @shlevy as it didn't
 contain testing support as `google-gflags` does. The package set refers
 from `gflags` to `google-gflags`, so both package names remain (to avoid
 any confusions), however the `gflags` expression is removed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gflags/default.nix | 19 -------------------
+ .../libraries/google-gflags/default.nix       |  4 ++--
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 3 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gflags/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39075
-base-commit: d30f7a5aa858bda7c9bc7f4b327fa7ecef20db48
+diff --git a/pkgs/development/libraries/gflags/default.nix b/pkgs/development/libraries/gflags/default.nix
+deleted file mode 100644
+index f9fc4366b7e4..000000000000
+--- a/pkgs/development/libraries/gflags/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{ stdenv, fetchurl, cmake }:
+-
+-stdenv.mkDerivation
+-  { name = "gflags-2.2.1";
+-    src = fetchurl
+-      { url = "https://github.com/gflags/gflags/archive/v2.2.1.tar.gz";
+-        sha256 = "03lxc2ah8i392kh1naq99iip34k4fpv22kwflyx3byd2ssycs9xf";
+-      };
+-    nativeBuildInputs = [ cmake ];
+-    # for case-insensitive filesystems
+-    prePatch = "mv BUILD BUILD.bazel";
+-
+-    meta = with stdenv.lib; {
+-      description = "C++ library that implements commandline flags processing";
+-      homepage = "https://github.com/gflags/gflags";
+-      license = licenses.bsd3;
+-      platforms = platforms.unix;
+-    };
+-  }
+diff --git a/pkgs/development/libraries/google-gflags/default.nix b/pkgs/development/libraries/google-gflags/default.nix
+index 1a3a16587274..dbcb0342156b 100644
+--- a/pkgs/development/libraries/google-gflags/default.nix
++++ b/pkgs/development/libraries/google-gflags/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "google-gflags-${version}";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gflags";
+     repo = "gflags";
+     rev = "v${version}";
+-    sha256 = "1y5808ky8qhjwv1nf134czz0h2p2faqvjhxa9zxf8mg8hn4ns9wp";
++    sha256 = "12wkihc4f07qmhyqk3cjylj8v5xz2bjrq75p7aq1vvvj60fbp58k";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c93910bf0619..be307992d659 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8921,7 +8921,7 @@ with pkgs;
+ 
+   gettext = callPackage ../development/libraries/gettext { };
+ 
+-  gflags = callPackage ../development/libraries/gflags { };
++  gflags = google-gflags;
+ 
+   gf2x = callPackage ../development/libraries/gf2x {};
+ 
