@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edbrowse: 3.7.2 -> 3.7.3
-Date: Tue, 17 Apr 2018 12:30:32 +0000
-Message-ID: <39065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edbrowse: 3.7.2 -> 3.7.3
+Date: Tue, 17 Apr 2018 12:30:33 +0000
+Message-ID: <39065.patch.8e5088593f67@nixpkgs.nixlore.dev>
+In-Reply-To: <39065@nixpkgs.nixlore.dev>
+References: <39065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39065/commits/8e5088593f670cc50bbaf0dd3e11d183f7feb7fa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.7.3 with grep in /nix/store/w057l445jk9l35d2z1pql5jwcp1p1y0y-edbrowse-3.7.3
 - directory tree listing: https://gist.github.com/8e186ea226866b6eec7612e33cf13c32
-
-
-
-cc @fkz @vrthra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39065
-base-commit: 683e2067d796f90cb9cff5a610d436afaa395302
+ pkgs/applications/editors/edbrowse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
+index a6611d2f167d..862739b4ed01 100644
+--- a/pkgs/applications/editors/edbrowse/default.nix
++++ b/pkgs/applications/editors/edbrowse/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "edbrowse-${version}";
+-  version = "3.7.2";
++  version = "3.7.3";
+ 
+   buildInputs = [ curl pcre readline openssl duktape perl html-tidy ];
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "CMB";
+     repo = "edbrowse";
+     rev = "v${version}";
+-    sha256 = "00wi0m91zf8p8wk4ixlz99dndgv4xqy93m2vsiwdr3khw3jwipp2";
++    sha256 = "19qdxigp0qv5vyy0hpn0czcc8papvivsjrxx7p367ihizm39yzla";
+   };
+   meta = with stdenv.lib; {
+     description = "Command Line Editor Browser";
