@@ -1,22 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gflags: alias to google-gflags
-Date: Tue, 17 Apr 2018 15:46:20 +0000
-Message-ID: <39075.c382041561@nixpkgs.nixlore.dev>
-In-Reply-To: <39075@nixpkgs.nixlore.dev>
-References: <39075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: 2.0.0-rc1 -> 2.0.0-rc2
+Date: Tue, 17 Apr 2018 15:52:32 +0000
+Message-ID: <39077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39075#issuecomment-382041561
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39077
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39075&attempt_id=878cd3e0-68ce-4a96-801d-3433124c95d8)
+###### Motivation for this change
 
-Attempted: gflags
+Old version fails on connecting to recently patched windows systems with strange ERRCONNECT_PASSWORD_CERTAINLY_EXPIRED error message.
 
-Partial log (click to expand)
-```
-/nix/store/r6pgrqz3yrhkjmm5bcllygzanj734vrd-google-gflags-2.2.1
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39077
+base-commit: 7f79a90502e4361acf3f84cacfebbb47ec9dd88a
