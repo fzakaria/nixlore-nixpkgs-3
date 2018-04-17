@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsigrokdecode: 0.5.0 -> 0.5.1
-Date: Tue, 17 Apr 2018 07:02:10 +0000
-Message-ID: <39044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsigrokdecode: 0.5.0 -> 0.5.1
+Date: Tue, 17 Apr 2018 07:02:11 +0000
+Message-ID: <39044.patch.feb3b111d283@nixpkgs.nixlore.dev>
+In-Reply-To: <39044@nixpkgs.nixlore.dev>
+References: <39044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39044/commits/feb3b111d2834b128c0dafa3cabbc8a70f01f998
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.1 with grep in /nix/store/bzy46mv9yqpqap2swy9gc25x0hdbq1ny-libsigrokdecode-0.5.1
 - directory tree listing: https://gist.github.com/4794e65a1bf494e590272e83866d9e95
-
-
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39044
-base-commit: 78b2345bf99390ef15daee692e5299da9696b65e
+ pkgs/development/tools/libsigrokdecode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/libsigrokdecode/default.nix b/pkgs/development/tools/libsigrokdecode/default.nix
+index 0099e574e4ae..9fd70cb60c96 100644
+--- a/pkgs/development/tools/libsigrokdecode/default.nix
++++ b/pkgs/development/tools/libsigrokdecode/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, glib, python3, libsigrok, check }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libsigrokdecode-0.5.0";
++  name = "libsigrokdecode-0.5.1";
+ 
+   src = fetchurl {
+     url = "https://sigrok.org/download/source/libsigrokdecode/${name}.tar.gz";
+-    sha256 = "1hfigfj1976qk11kfsgj75l20qvyq8c9p2h4mjw23d59rsg5ga2a";
++    sha256 = "07mmb6s62ncqqgsc6szilj2yxixf6gg99ggbzsjlbhp4b9aqnga9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
