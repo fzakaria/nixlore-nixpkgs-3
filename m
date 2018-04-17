@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: 4.90.1 -> 4.91
-Date: Tue, 17 Apr 2018 09:42:35 +0000
-Message-ID: <39053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: 4.90.1 -> 4.91
+Date: Tue, 17 Apr 2018 09:42:36 +0000
+Message-ID: <39053.patch.fd1ddcef00be@nixpkgs.nixlore.dev>
+In-Reply-To: <39053@nixpkgs.nixlore.dev>
+References: <39053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39053/commits/fd1ddcef00be49e92714f13bb1e2b4e1ad4c00f6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,11 +33,25 @@ These checks were done:
 - ran ‘/nix/store/8dn8r8szcjvgkaanp35ml2ms31r92jrd-exim-4.91/bin/exinext help’ got 0 exit code
 - found 4.91 with grep in /nix/store/8dn8r8szcjvgkaanp35ml2ms31r92jrd-exim-4.91
 - directory tree listing: https://gist.github.com/a7b6b20ca1752c6525abd8e6d0cef9cc
-
-
-
-cc @4z3 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39053
-base-commit: e0c9a255882e7a9da4604aeb561f28c72046fece
+ pkgs/servers/mail/exim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index b386fadabd46..393ce2c5cda9 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "exim-4.90.1";
++  name = "exim-4.91";
+ 
+   src = fetchurl {
+     url = "http://ftp.exim.org/pub/exim/exim4/${name}.tar.xz";
+-    sha256 = "09ppq8l7cah6dcqwdvpa6r12i6fdcd9lvxlfp18mggj3438xz62w";
++    sha256 = "066ip7a5lqfn9rcr14j4nm0kqysw6mzvbbb0ip50lmfm0fqsqmzc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
