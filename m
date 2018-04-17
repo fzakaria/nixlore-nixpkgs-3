@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2017-06-19 -> 2018-04-16
-Date: Tue, 17 Apr 2018 02:31:43 +0000
-Message-ID: <39016.c381811707@nixpkgs.nixlore.dev>
-In-Reply-To: <39016@nixpkgs.nixlore.dev>
-References: <39016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix clblas and libgpuarray on darwin
+Date: Tue, 17 Apr 2018 02:31:56 +0000
+Message-ID: <38971.c381811764@nixpkgs.nixlore.dev>
+In-Reply-To: <38971@nixpkgs.nixlore.dev>
+References: <38971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39016#issuecomment-381811707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38971#issuecomment-381811764
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39016&attempt_id=3ee96491-6e8f-4dbe-b42b-7b5e9747d12b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38971&attempt_id=7ee4efd3-ee56-4593-b1b8-99ab5f22a98f)
 
-Attempted: linuxPackages_latest.exfat-nofuse, linuxPackages.exfat-nofuse
+Attempted: python3Packages.Theano, python2Packages.Theano, python27Packages.libgpuarray, python3Packages.libgpuarray, clblas
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
-shrinking /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34/lib/modules/4.14.34/kernel/fs/exfat/exfat.ko
-wrong ELF type
+/build/Theano-1.0.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1
 strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34/lib
-patching script interpreter paths in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
-checking for references to /build in /nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34...
-wrong ELF type
-/nix/store/72gdg282f4wwfgcsrmmfdx5jqxd9mg96-exfat-nofuse-2018-04-16-4.16.2
-/nix/store/acxmswph8q2pb3j7qm3rakqi5k5xjvx5-exfat-nofuse-2018-04-16-4.14.34
+stripping (with command strip and flags -S) in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/lib  /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin
+patching script interpreter paths in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1
+/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/lib/python3.6/site-packages/theano/misc/check_blas_many.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1...
+wrapping `/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin/theano-cache'...
+wrapping `/nix/store/9af4c4hfrphrqdsl1gad9gss6d8vabfg-python3.6-Theano-1.0.1/bin/theano-nose'...
 ```
