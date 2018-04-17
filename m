@@ -1,15 +1,15 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: optionally preserve directory symlinks
-Date: Mon, 09 Apr 2018 21:46:30 +0000
-Message-ID: <25148.c379904196@nixpkgs.nixlore.dev>
-In-Reply-To: <25148@nixpkgs.nixlore.dev>
-References: <25148@nixpkgs.nixlore.dev>
+Subject: Re: darwin stable channel on top of release-XX.XX branches
+Date: Tue, 17 Apr 2018 21:01:34 +0000
+Message-ID: <25479.c382144611@nixpkgs.nixlore.dev>
+In-Reply-To: <25479@nixpkgs.nixlore.dev>
+References: <25479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25148#issuecomment-379904196
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25479#issuecomment-382144611
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilligan Those are very good points; I'm going to go ahead and merge, though, so that people can at least start using this if they want to.  I agree that we probably don't need to keep the old way (my guess is that it was actually a typo), so perhaps if enough people start using this, we can just eliminate the old way.
+So I'm going through old milestones and moving them to 18.09. But it looks like this is finished. Can we close it?
