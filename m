@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] munin: 2.0.34 -> 2.0.37
-Date: Tue, 17 Apr 2018 06:24:03 +0000
-Message-ID: <39042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] munin: 2.0.34 -> 2.0.37
+Date: Tue, 17 Apr 2018 06:24:04 +0000
+Message-ID: <39042.patch.66f077d84d94@nixpkgs.nixlore.dev>
+In-Reply-To: <39042@nixpkgs.nixlore.dev>
+References: <39042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39042/commits/66f077d84d94b349444cc95f1c1a1cf1e8ace48b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,28 @@ These checks were done:
 - ran ‘/nix/store/af5ja0gxnyhdhg8qgfnfbvxdf7zl110c-munin-2.0.37/bin/munin-node-configure help’ got 0 exit code
 - found 2.0.37 with grep in /nix/store/af5ja0gxnyhdhg8qgfnfbvxdf7zl110c-munin-2.0.37
 - directory tree listing: https://gist.github.com/44aa9c5969938bba7e7a4e9710568ae9
-
-
-
-cc @domenkozar @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39042
-base-commit: 78b2345bf99390ef15daee692e5299da9696b65e
+ pkgs/servers/monitoring/munin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
+index 98e86bf8e36f..62fc3c6f8f55 100644
+--- a/pkgs/servers/monitoring/munin/default.nix
++++ b/pkgs/servers/monitoring/munin/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.0.34";
++  version = "2.0.37";
+   name = "munin-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "munin-monitoring";
+     repo = "munin";
+     rev = version;
+-    sha256 = "0mb5m0nc3nr9781d3s99sjdssmvkv37gxyplzr6d73i4hi31m7fr";
++    sha256 = "10niyzckx90dwdr4d7vj07d1qjy3nk7xzp30nqnlxzbaww7n5v78";
+   };
+ 
+   buildInputs = [ 
