@@ -1,18 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminus not found by fontconfig in 18.03
-Date: Mon, 16 Apr 2018 22:13:12 +0000
-Message-ID: <38017.c381767034@nixpkgs.nixlore.dev>
-In-Reply-To: <38017@nixpkgs.nixlore.dev>
-References: <38017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi, nixos/unifi: support LTS (5.6.36) and release (5.7.20)
+Date: Tue, 17 Apr 2018 02:33:53 +0000
+Message-ID: <37799.rc181937768@nixpkgs.nixlore.dev>
+In-Reply-To: <37799.rc178353187@nixpkgs.nixlore.dev>
+References: <37799@nixpkgs.nixlore.dev> <37799.rc178353187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38017#issuecomment-381767034
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37799#discussion_r181937768
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# There's a fix!
-Nuking `~/.cache/fontconfig` fixed the issue for me. I'm guessing a GC following the update to 18.03 invalidated the path to [an intermediate reference to] terminus and fontconfig silently fell back on another font instead of reporting the error.
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -41,6 +41,30 @@ in
+> [...]
+> +      description = ''
+> +        The JRE package to use. Check the release notes to ensure it is supported.
+> +      '';
+> +    };
+> +
+> +    services.unifi.unifi = mkOption {
+> +      type = types.package;
+> +      default = pkgs.unifiLTS;
 
-To prevent this issue from recurring in the future, fontconfig could be fixed to drop a cache that contains invalid data, or perhaps we could somehow force all user-specific caches to be dropped.
+Thank you for pointing that out! I did not know about `defaultText`.
