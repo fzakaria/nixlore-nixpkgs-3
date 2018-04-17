@@ -1,29 +1,33 @@
-From: "ivann" <ivann@0xf.re>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koito: add known vulnerability CVE-2026-72591
-Date: Mon, 14 Dec 2026 13:47:34 +0000
-Message-ID: <602329.patch.b30544527892@nixpkgs.nixlore.dev>
-In-Reply-To: <602329@nixpkgs.nixlore.dev>
-References: <602329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jumanpp: init at 1.02
+Date: Tue, 17 Apr 2018 09:44:31 +0000
+Message-ID: <39056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602329/commits/b3054452789289fc0da632e7eda0d5958df18b21
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39056
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koito/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/ko/koito/package.nix b/pkgs/by-name/ko/koito/package.nix
-index ac0f34192312..ccc6f402ec7d 100644
---- a/pkgs/by-name/ko/koito/package.nix
-+++ b/pkgs/by-name/ko/koito/package.nix
-@@ -76,5 +76,6 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ iv-nn ];
-     mainProgram = "koito";
-+    knownVulnerabilities = [ "CVE-2026-72591" ];
-   };
- })
+Adds JUMAN++, a morphological analyzer for Japanese.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39056
+base-commit: e0c9a255882e7a9da4604aeb561f28c72046fece
