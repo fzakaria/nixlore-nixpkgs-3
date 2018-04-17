@@ -1,15 +1,31 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dante improvements
-Date: Tue, 17 Apr 2018 03:50:52 +0000
-Message-ID: <39005.c381828708@nixpkgs.nixlore.dev>
-In-Reply-To: <39005@nixpkgs.nixlore.dev>
-References: <39005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add option to build with gtk support
+Date: Tue, 17 Apr 2018 03:58:04 +0000
+Message-ID: <38930.c381829992@nixpkgs.nixlore.dev>
+In-Reply-To: <38930@nixpkgs.nixlore.dev>
+References: <38930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39005#issuecomment-381828708
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930#issuecomment-381829992
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar why remove `Restart = "always";`? In my experience using dante, it catches some corner cases with ephemeral failures, and systemd will still stop attempting restarts if too many occur in too short a timespan (5 in 10 seconds by default).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38930&attempt_id=4599cd35-1a51-4e2e-baa5-b52e4406b67f)
+
+Attempted: qemu_kvm
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yf2q1pf2x8bf8p02nd6n6sdcr1i5vql7-qemu-host-cpu-only-2.11.1/libexec  /nix/store/yf2q1pf2x8bf8p02nd6n6sdcr1i5vql7-qemu-host-cpu-only-2.11.1/bin
+patching script interpreter paths in /nix/store/yf2q1pf2x8bf8p02nd6n6sdcr1i5vql7-qemu-host-cpu-only-2.11.1
+checking for references to /build in /nix/store/yf2q1pf2x8bf8p02nd6n6sdcr1i5vql7-qemu-host-cpu-only-2.11.1...
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+/nix/store/yf2q1pf2x8bf8p02nd6n6sdcr1i5vql7-qemu-host-cpu-only-2.11.1
+```
