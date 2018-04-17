@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ethtool: 4.15 -> 4.16
-Date: Tue, 17 Apr 2018 09:41:42 +0000
-Message-ID: <39052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ethtool: 4.15 -> 4.16
+Date: Tue, 17 Apr 2018 09:41:43 +0000
+Message-ID: <39052.patch.50f568e2d5cf@nixpkgs.nixlore.dev>
+In-Reply-To: <39052@nixpkgs.nixlore.dev>
+References: <39052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39052/commits/50f568e2d5cfcbcbdbaad4ba6fc7133d9f422536
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,25 @@ These checks were done:
 - ran ‘/nix/store/gaiqa1ygxahd49bpb8zzc7fp4i1mml63-ethtool-4.16/bin/ethtool --version’ and found version 4.16
 - found 4.16 with grep in /nix/store/gaiqa1ygxahd49bpb8zzc7fp4i1mml63-ethtool-4.16
 - directory tree listing: https://gist.github.com/03539f0a0b1a6c9a35f832b19650ba47
-
-
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39052
-base-commit: 11fd378f73898fe53db75f2cf6e59bf351d6c187
+ pkgs/tools/misc/ethtool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
+index 2527c34feebb..62c782b26fec 100644
+--- a/pkgs/tools/misc/ethtool/default.nix
++++ b/pkgs/tools/misc/ethtool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ethtool-${version}";
+-  version = "4.15";
++  version = "4.16";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/software/network/ethtool/${name}.tar.xz";
+-    sha256 = "06pr3s7wg2pbvfbf7js61bgh3caff4qf50nqqk3cgz9z90rgvxvi";
++    sha256 = "00ss07jc7p276d83f6jpafgwyc9yiribciyqcgx9j86v49kpm5py";
+   };
+ 
+   meta = with stdenv.lib; {
