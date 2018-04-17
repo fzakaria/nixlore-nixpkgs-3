@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: fix CVE-2018-6951
-Date: Tue, 17 Apr 2018 07:34:22 +0000
-Message-ID: <39045.c381879609@nixpkgs.nixlore.dev>
-In-Reply-To: <39045@nixpkgs.nixlore.dev>
-References: <39045@nixpkgs.nixlore.dev>
+Subject: Keepalived fails silently
+Date: Tue, 17 Apr 2018 07:38:06 +0000
+Message-ID: <39046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39045#issuecomment-381879609
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39046
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39045&attempt_id=b7878f4f-65d5-4704-a949-a027a3fd2879)
+## Issue description
 
-Attempted: gnupatch
+I left keepalived running (while it generates quite some output), but after a couple of days it fails apparently with a successful exit status.
 
-Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/patch-2.7.6'
-make[1]: Leaving directory '/build/patch-2.7.6'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6
-shrinking /nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6/bin/patch
-gzipping man pages under /nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6/share/man/
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6/bin
-checking for references to /build in /nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6...
-/nix/store/h3wkr3m94hk8rxz20igsp71vm8qlpjm8-patch-2.7.6
+systemctl status keepalived
+● keepalived.service - Keepalive Daemon (LVS and VRRP)
+   Loaded: loaded (/nix/store/pi8klfbs9iljsxxkpnksmsj6kksqh1p6-unit-keepalived.service/keepalived.service; linked; vendor preset: enabled)
+   Active: inactive (dead) since Wed 2018-04-11 12:47:28 CEST; 5 days ago
+ Main PID: 16815 (code=exited, status=0/SUCCESS)
+    Tasks: 0 (limit: 4915)
+   CGroup: /system.slice/keepalived.service
+
+Warning: Journal has been rotated since unit was started. Log output is incomplete or unavailable.
 ```
+
+### Steps to reproduce
+
+Add non-existing real servers (for example thousands of them to speed up the crashing). (These will generate output.)
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.9.75, NixOS, 17.09.git.2169304 (Hummingbird)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39046
