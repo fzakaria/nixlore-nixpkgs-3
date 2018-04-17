@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
-Date: Tue, 17 Apr 2018 02:36:00 +0000
-Message-ID: <39026.c381812698@nixpkgs.nixlore.dev>
-In-Reply-To: <39026@nixpkgs.nixlore.dev>
-References: <39026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 331 -> 332
+Date: Tue, 17 Apr 2018 02:36:03 +0000
+Message-ID: <39028.c381812713@nixpkgs.nixlore.dev>
+In-Reply-To: <39028@nixpkgs.nixlore.dev>
+References: <39028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026#issuecomment-381812698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39028#issuecomment-381812713
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39026&attempt_id=1f685425-5374-45b5-ae6f-276b84a8dc2b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39028&attempt_id=23c9f3a3-8984-4770-aa7f-7813f4f98990)
 
-Attempted: gdk_pixbuf
+Attempted: xterm
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/l5vsyfqkbhi87lhym1zvi6zw1lczwzz7-gdk-pixbuf-2.36.12-man
-gzipping man pages under /nix/store/l5vsyfqkbhi87lhym1zvi6zw1lczwzz7-gdk-pixbuf-2.36.12-man/share/man/
-strip is /nix/store/65ir27a74jycbnjfn1w6n5z701js27di-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/l5vsyfqkbhi87lhym1zvi6zw1lczwzz7-gdk-pixbuf-2.36.12-man
-checking for references to /build in /nix/store/l5vsyfqkbhi87lhym1zvi6zw1lczwzz7-gdk-pixbuf-2.36.12-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/dbf52m9yzikfwymb0vabz0vrhgl4db27-gdk-pixbuf-2.36.12-devdoc
-strip is /nix/store/65ir27a74jycbnjfn1w6n5z701js27di-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/dbf52m9yzikfwymb0vabz0vrhgl4db27-gdk-pixbuf-2.36.12-devdoc
-checking for references to /build in /nix/store/dbf52m9yzikfwymb0vabz0vrhgl4db27-gdk-pixbuf-2.36.12-devdoc...
-/nix/store/p76sy2dabijz5k5yr8hx378zz07rhs2w-gdk-pixbuf-2.36.12
+shrinking /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin/.resize-wrapped
+shrinking /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin/.xterm-wrapped
+gzipping man pages under /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/lib  /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin
+patching script interpreter paths in /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332
+/nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin/.koi8rxterm-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332/bin/.uxterm-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332...
+/nix/store/z5digwa447rm08z7y1krc13km16lqwnl-xterm-332
 ```
