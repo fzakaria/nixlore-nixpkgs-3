@@ -1,33 +1,61 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "Masayuki Takeda" <mtakeda.enigsol@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jumanpp: init at 1.02
-Date: Tue, 17 Apr 2018 09:44:31 +0000
-Message-ID: <39056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] jumanpp: init at 1.02
+Date: Tue, 17 Apr 2018 09:44:32 +0000
+Message-ID: <39056.patch.4f784cd2da53@nixpkgs.nixlore.dev>
+In-Reply-To: <39056@nixpkgs.nixlore.dev>
+References: <39056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39056/commits/4f784cd2da53dc76cfd6438013d0e94f6016fd3c
 X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds JUMAN++, a morphological analyzer for Japanese.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/jumanpp/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/text/jumanpp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39056
-base-commit: e0c9a255882e7a9da4604aeb561f28c72046fece
+diff --git a/pkgs/tools/text/jumanpp/default.nix b/pkgs/tools/text/jumanpp/default.nix
+new file mode 100644
+index 000000000000..b30b33354541
+--- /dev/null
++++ b/pkgs/tools/text/jumanpp/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, boost, libunwind, gperftools }:
++stdenv.mkDerivation rec {
++  name = "jumanpp";
++  version = "1.02";
++  src = fetchurl {
++    url = "http://lotus.kuee.kyoto-u.ac.jp/nl-resource/jumanpp/jumanpp-${version}.tar.xz";
++    sha256 = "14768b419bak8h2px8chw4cbfscb0jj012bpr769qv5nn6f53yh1";
++  };
++  buildInputs = [ boost libunwind gperftools ];
++  meta = with stdenv.lib; {
++    description = "A Japanese morphological analyser using a recurrent neural network language model (RNNLM)";
++    longDescription = ''
++      JUMAN++ is a new morphological analyser that considers semantic
++      plausibility of word sequences by using a recurrent neural network
++      language model (RNNLM).
++    '';
++    homepage = http://nlp.ist.i.kyoto-u.ac.jp/index.php?JUMAN++;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mt-caret ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0345c91362e5..6d426e7c281a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3395,6 +3395,8 @@ with pkgs;
+ 
+   ispell = callPackage ../tools/text/ispell {};
+ 
++  jumanpp = callPackage ../tools/text/jumanpp {};
++
+   kindlegen = callPackage ../tools/typesetting/kindlegen { };
+ 
+   latex2html = callPackage ../tools/misc/latex2html { };
