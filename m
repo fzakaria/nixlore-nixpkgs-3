@@ -1,15 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networkd: fails non-deterministically with predictable interface names
-Date: Wed, 18 Apr 2018 08:17:24 +0000
-Message-ID: <39069.c382304363@nixpkgs.nixlore.dev>
-In-Reply-To: <39069@nixpkgs.nixlore.dev>
-References: <39069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcloud: 1.3.0 -> 1.4.0
+Date: Wed, 18 Apr 2018 08:20:39 +0000
+Message-ID: <39100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39069#issuecomment-382304363
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39100
+X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only relevant change to `udev` rules that I found so far is that we use a custom version of  `80-net-setup-link.rules` when predictable interface names are enabled. Not sure why the built-in upstream solution doesn't work for us.
+###### Motivation for this change
+
+hcloud: 1.3.0 -> 1.40
+
+Simple update to most recent version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39100
+base-commit: 5bd12c694bfebaef1d03eb7f74a6eca01b86f546
