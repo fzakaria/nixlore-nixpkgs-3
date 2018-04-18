@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashing: init at 2018-02-15
-Date: Wed, 18 Apr 2018 16:18:07 +0000
-Message-ID: <38813.c382444434@nixpkgs.nixlore.dev>
-In-Reply-To: <38813@nixpkgs.nixlore.dev>
-References: <38813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocksdb: package binary tools
+Date: Wed, 18 Apr 2018 16:33:47 +0000
+Message-ID: <38998.rc182491486@nixpkgs.nixlore.dev>
+In-Reply-To: <38998.rc181694269@nixpkgs.nixlore.dev>
+References: <38998@nixpkgs.nixlore.dev> <38998.rc181694269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38813#issuecomment-382444434
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38998#discussion_r182491486
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38813&attempt_id=fb637563-fea9-4420-8b83-d95384e7a28a)
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv
+> +{ stdenv, lib
 
-Attempted: dashing
-
-Partial log (click to expand)
-```
-shrinking /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin/bin/dashing
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin/bin
-patching script interpreter paths in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin
-checking for references to /build in /nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15
-checking for references to /build in /nix/store/aypw3aa1hc1717hslmbk1m1cziqyygjg-dashing-unstable-2018-02-15...
-/nix/store/7r3im9qp7g3c3a21l2agfpxij4q6gkin-dashing-unstable-2018-02-15-bin
-```
+@yegortimoshenko  I always write `lib` as a formal argument in my expressions; have we made a formal decision somewhere to prefer `stdenv.lib` over a separate `lib` argument?
