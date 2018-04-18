@@ -1,17 +1,49 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Wed, 18 Apr 2018 14:57:19 +0000
-Message-ID: <39076.c382416735@nixpkgs.nixlore.dev>
-In-Reply-To: <39076@nixpkgs.nixlore.dev>
-References: <39076@nixpkgs.nixlore.dev>
+Subject: vscode-utils from marketplace crash with space
+Date: Wed, 18 Apr 2018 15:13:20 +0000
+Message-ID: <39112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382416735
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39112
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can factor out and extend the metadata stuff from `nixos/modules/virtualisation/amazon-image.nix` and `nixos/modules/virtualisation/amazon-init.nix` into a separate module.
+## Issue description
 
-BTW I do have to wonder about the security implications of fetching stuff from 169.254.169.254 in arbitrary environments.
+When a file in the extension contains a space (ex: "./Color Semantics.md") it fails
+
+### Steps to reproduce
+
+```nix
+environment.systemPackages = [
+    (pkgs.vscode-with-extensions.override {
+        vscodeExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
+            {
+                name = "theme-panda";
+                publisher = "tinkertrain";
+                version = "1.2.0";
+                sha256 = "0nv71rv7rksqf4hdh7j9iaj4l0xipm67pg8wc5dbipv13liigxdq";
+            }
+        ];
+    })
+];
+```
+
+## Technical details
+
+```bash
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.15, NixOS, 18.03.131802.4b4bbce199d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(arnaud): `"nixpkgs-18.09pre135191.1034aa8e9cb"`
+ - channels(root): `"nixos-18.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39112
