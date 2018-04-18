@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: init at 0.2.3
-Date: Wed, 18 Apr 2018 20:24:44 +0000
-Message-ID: <39123.c382517567@nixpkgs.nixlore.dev>
-In-Reply-To: <39123@nixpkgs.nixlore.dev>
-References: <39123@nixpkgs.nixlore.dev>
+Subject: Re: nix install script errors on high sierra 10.13.4 (17E199)
+Date: Wed, 18 Apr 2018 20:31:14 +0000
+Message-ID: <39115.c382519461@nixpkgs.nixlore.dev>
+In-Reply-To: <39115@nixpkgs.nixlore.dev>
+References: <39115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123#issuecomment-382517567
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39115#issuecomment-382519461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39123&attempt_id=09161487-6127-49c6-a192-d0a4d75349d9)
-
-Attempted: du-dust
-
-Partial log (click to expand)
+So homebrew has been working. It was previously installed to my machine:
 ```
-cp: -r not specified; omitting directory 'target/release/native'
-cp: -r not specified; omitting directory 'target/release/deps'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3
-shrinking /nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3/bin/dust
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3/bin
-patching script interpreter paths in /nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3
-checking for references to /build in /nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3...
-/nix/store/r5rphzrj5878k231ri8a2yrg7dyj55k5-dust-0.2.3
+ brew --version
+Homebrew 1.6.1
+Homebrew/homebrew-core (git revision fe1bd; last commit 2018-04-18)
 ```
+Modifying system level paths with SIP seems like an uphill battle. I wonder if there could be a way to run the macOS installer for single users and install it entirely within their home directory? This could be an inordinate amount of work so am not sure if it is worth taking on. I like installers that operate entirely within the home directory given my working mac environment. I am quite restricted as to system level modifications, so keeping things isolated to my home directory makes installing packages easier.
