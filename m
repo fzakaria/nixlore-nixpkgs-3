@@ -1,19 +1,33 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Wed, 18 Apr 2018 09:10:34 +0000
-Message-ID: <39076.c382319488@nixpkgs.nixlore.dev>
-In-Reply-To: <39076@nixpkgs.nixlore.dev>
-References: <39076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] release-18.03: ELK 5.6.9 & 6.2.4 & fixes for elasticsearch6 and logstash6 not starting up
+Date: Wed, 18 Apr 2018 09:44:21 +0000
+Message-ID: <39104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382319488
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39104
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently using cloud-init to push ssh-keys but I think it would be better to push a `configuration.nix` and rebuild the system.
-There is a cloud-init module to write a file and another one to run a command. So, I think via user-data, we could write a `configuration.nix` file a run `nixos-rebuild switch`. But I never tryied.
+###### Motivation for this change
 
-Do you know the size of the cloud-init closure?
-Which cloud provider or IAAS stack are you using?
+Cherry-pick of https://github.com/NixOS/nixpkgs/pull/36456 on `release-18.03`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39104
+base-commit: 0a97eb36be86424973817c1b52c85e08e14d1589
