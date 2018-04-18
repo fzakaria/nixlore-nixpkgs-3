@@ -1,27 +1,27 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: refactor (fx, clenup, description, cosmetics, add maintainer)
-Date: Wed, 18 Apr 2018 17:55:07 +0000
-Message-ID: <39117.rc182515756@nixpkgs.nixlore.dev>
-In-Reply-To: <39117.patch.9b4b21c6abba@nixpkgs.nixlore.dev>
-References: <39117@nixpkgs.nixlore.dev> <39117.patch.9b4b21c6abba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visualvm: 1.3.9 -> 1.4
+Date: Wed, 18 Apr 2018 18:00:17 +0000
+Message-ID: <39095.rc182517309@nixpkgs.nixlore.dev>
+In-Reply-To: <39095.patch.a6ddd639500f@nixpkgs.nixlore.dev>
+References: <39095@nixpkgs.nixlore.dev> <39095.patch.a6ddd639500f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39117#discussion_r182515756
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39095#discussion_r182517309
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -97,13 +93,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
+> @@ -1,27 +1,26 @@
 > [...]
-> +      and containers. Very versatile and customizable.
-> +      Package provides:
-> +      CLI - `HandbrakeCLI`
-> +      GTK+ GUI - `ghb`
->      '';
->      license = licenses.gpl2;
-> -    maintainers = with maintainers; [ wmertens ];
-> +    maintainers = with maintainers; [ Anton-Latukha wmertens ];
+>  stdenv.mkDerivation rec {
+> -  name = "visualvm-1.3.9";
+> +  name = "visualvm-1.4";
+>  
+>    src = fetchzip {
+> -    url = "https://github.com/visualvm/visualvm.src/releases/download/1.3.9/visualvm_139.zip";
+> -    sha256 = "1gkdkxssh51jczhgv680i42jjrlia1vbpcqhxvf45xcq9xj95bm5";
+> +    url = "https://github.com/visualvm/visualvm.src/releases/download/1.4/visualvm_14.zip";
 
-Added myself as  a maintainer of package, by suggestion from _peterhoeg_ in https://github.com/NixOS/nixpkgs/pull/38811#issuecomment-382199827.
+Not a blocker but you could attempt to re-use the `version` attribute here to simplify bumps. It seems you could simply remove the dots in the version string for the archive basename.
