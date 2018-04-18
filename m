@@ -1,45 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq: 8.8+beta1 -> 8.8.0
-Date: Wed, 18 Apr 2018 08:34:56 +0000
-Message-ID: <39102.patch.fb20c4067483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: 8.8+beta1 -> 8.8.0
+Date: Wed, 18 Apr 2018 08:48:57 +0000
+Message-ID: <39102.c382313204@nixpkgs.nixlore.dev>
 In-Reply-To: <39102@nixpkgs.nixlore.dev>
 References: <39102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39102/commits/fb20c406748315d520f7985e8ea1140dd7a3d523
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39102#issuecomment-382313204
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 2 +-
- pkgs/top-level/coq-packages.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39102&attempt_id=2046b294-5433-46d1-a59e-f983d6ef722f)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 2c785472114a..b989b1eb9748 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -22,7 +22,7 @@ let
-    "8.7.0"     = "1h18b7xpnx3ix9vsi5fx4zdcbxy7bhra7gd5c5yzxmk53cgf1p9m";
-    "8.7.1"     = "0gjn59jkbxwrihk8fx9d823wjyjh5m9gvj9l31nv6z6bcqhgdqi8";
-    "8.7.2"     = "0a0657xby8wdq4aqb2xsxp3n7pmc2w4yxjmrb2l4kccs1aqvaj4w";
--   "8.8+beta1" = "19ipmx6bf8wjpk8y29hcginxk7hps4jh1bbihn5icx4qysm81165";
-+   "8.8.0" = "13a4fka22hdxsjk11mgjb9ffzplfxyxp1sg5v1c8nk1grxlscgw8";
-   }."${version}";
-   coq-version = builtins.substring 0 3 version;
-   camlp5 = ocamlPackages.camlp5_strict;
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 43d6d8d2dd5e..e21445b423d0 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -72,7 +72,7 @@ in rec {
-     version = "8.7.2";
-   };
-   coq_8_8 = callPackage ../applications/science/logic/coq {
--    version = "8.8+beta1";
-+    version = "8.8.0";
-   };
- 
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
+Attempted: coq
+
+Partial log (click to expand)
+```
+copying path '/nix/store/lin4g34s11aixyda6dsvcb85skysjav3-x11env' from 'https://cache.nixos.org'...
+copying path '/nix/store/j0m3482zw7vbh07qk1csbmp0j5cpjzj9-ocaml-4.05.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/90zhrm9nkzd5np9b9plqnmgvdbwasr3w-gtksourceview-2.10.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/gsap95rlc0akmbgrbhdicfrfaykj41n2-libglade-2.6.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/7i5i07aczdrv6nq049mf68k1cmc5ghsv-libgnomecanvas-2.30.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/pihiic3isqchj0w3d08vyw2g9l89ngxp-lablgtk-2.18.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/zm08xl2h0w48jvnisal4x23rj22d7np0-camlp5-7.05' from 'https://cache.nixos.org'...
+copying path '/nix/store/lwbai8bxnc84xars344d5jygpr7n7rb9-ocaml-findlib-1.7.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/drkcmnkvsm8m8185bc1n7psixb6xpmvc-coq-8.7.2' from 'https://cache.nixos.org'...
+/nix/store/drkcmnkvsm8m8185bc1n7psixb6xpmvc-coq-8.7.2
+```
