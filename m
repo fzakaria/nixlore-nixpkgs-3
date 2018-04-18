@@ -1,61 +1,47 @@
-From: "Giulio Eulisse" <giulio.eulisse@cern.ch>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.uproot: init at 2.8.23
-Date: Wed, 18 Apr 2018 19:49:05 +0000
-Message-ID: <39120.patch.54cf5d935893@nixpkgs.nixlore.dev>
-In-Reply-To: <39120@nixpkgs.nixlore.dev>
-References: <39120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass: refactor extension packaging
+Date: Wed, 18 Apr 2018 19:51:18 +0000
+Message-ID: <39121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120/commits/54cf5d935893a06c62ca7affd2ba95ea4c1f36e2
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39121
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uproot/default.nix         | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/uproot/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-new file mode 100644
-index 000000000000..e58bbde1353f
---- /dev/null
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -0,0 +1,22 @@
-+{lib, fetchPypi, buildPythonPackage, numpy}:
-+
-+buildPythonPackage rec {
-+  pname = "uproot";
-+  version = "2.8.23";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "121ggyl5s0q66yrbdfznvzrc793zq1w2xnr3baadlzfvqdlkhgj7";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  meta = with lib; {
-+    homepage = https://github.com/scikit-hep/uproot;
-+    description = "ROOT I/O in pure Python and Numpy";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ktf ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7748120cd49c..bef7cfc04800 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14744,6 +14744,8 @@ in {
- 
-   uritemplate = callPackage ../development/python-modules/uritemplate { };
- 
-+  uproot = callPackage ../development/python-modules/uproot {};
-+
-   uptime = buildPythonPackage rec {
-     name = "uptime-${version}";
-     version = "3.0.1";
+It was pointed out in a [`pass-otp` PR](https://github.com/NixOS/nixpkgs/pull/36308#issuecomment-380070642) that the `pass-otp` derivation doesn't actually work, because it's not included in the `pass` environment. For context, `pass` requires extension scripts to live in `${pass}/lib/password-store/extensions`, and those scripts can have external dependencies of their own.
+
+I looked at adding `pass-otp` to the existing `pass` derivation but it was looking a bit nasty to hack in there, as the derivation built a set of extensions unconditionally and included them in the `pass` output.
+
+So I refactored the derivation to clean up some things:
+
+- Build a `pass-extensions-env` environment and link that output to `${pass}/lib/password-store/extensions/`.
+- Split extension derivations into `extensions/*.nix`, which can include their own dependencies independently of the generic `pass` derivation.
+- Add a `pass.withExtensions` passthru function which builds `pass` with a configurable extensions environment, as in
+```nix
+pass.withExtensions (ext: with ext; [ pass-otp pass-tomb pass-import pass-update ])
+```
+- Add a top-level `passExtensions` attribute to facilitate discovering extensions.
+- Support the `pass-otp` attribute and the `tombPluginSupport ? false` argument for backwards-compatibility.
+- Fix `pass-import`, as it doesn't work currently without a `python.withPackages` python environment.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39121
+base-commit: c68dc2212e22899de52d470198c74abd51935dab
