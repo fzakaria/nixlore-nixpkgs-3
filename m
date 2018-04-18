@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "ktf" <ktf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: refactor extension packaging
-Date: Wed, 18 Apr 2018 20:03:14 +0000
-Message-ID: <39121.c382511462@nixpkgs.nixlore.dev>
-In-Reply-To: <39121@nixpkgs.nixlore.dev>
-References: <39121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.uproot: init at 2.8.23.
+Date: Wed, 18 Apr 2018 20:07:53 +0000
+Message-ID: <39120.c382512792@nixpkgs.nixlore.dev>
+In-Reply-To: <39120@nixpkgs.nixlore.dev>
+References: <39120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39121#issuecomment-382511462
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120#issuecomment-382512792
+X-GitHub-Login: ktf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build passExtensions.import passExtensions.otp passExtensions.tomb passExtensions.update
+I think I've addressed all the comments. Can you please check again?
