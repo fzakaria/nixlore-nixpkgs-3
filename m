@@ -1,15 +1,15 @@
-From: "LasseBlaauwbroek" <LasseBlaauwbroek@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into patch-1
-Date: Tue, 17 Apr 2018 23:02:29 +0000
-Message-ID: <39092.patch.07d3fe292994@nixpkgs.nixlore.dev>
-In-Reply-To: <39092@nixpkgs.nixlore.dev>
-References: <39092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal installer: support cloud-init
+Date: Wed, 18 Apr 2018 00:26:26 +0000
+Message-ID: <39088.c382202018@nixpkgs.nixlore.dev>
+In-Reply-To: <39088@nixpkgs.nixlore.dev>
+References: <39088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39092/commits/07d3fe292994c24f5249b2474014a9d0457bda5a
-X-GitHub-Login: LasseBlaauwbroek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39088#issuecomment-382202018
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 07d3fe292994c24f5249b2474014a9d0457bda5a is a merge and has no patch of its own.]
+Doesn't cloud-init block bootup until it manages to reach the metadata server? I can't recall exactly where I encountered that but IIRC it does.
