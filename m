@@ -1,37 +1,33 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] webstorm: 2018.1 -> 2018.1.2
-Date: Wed, 18 Apr 2018 08:33:26 +0000
-Message-ID: <39101.patch.2479b449b6db@nixpkgs.nixlore.dev>
-In-Reply-To: <39101@nixpkgs.nixlore.dev>
-References: <39101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq: 8.8+beta1 -> 8.8.0
+Date: Wed, 18 Apr 2018 08:34:55 +0000
+Message-ID: <39102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39101/commits/2479b449b6db3409abf7752e0455dc08a19805c3
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39102
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index e6c84a308e95..aedfb1fec3de 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -369,12 +369,12 @@ in
- 
-   webstorm = buildWebStorm rec {
-     name = "webstorm-${version}";
--    version = "2018.1"; /* updated by script */
-+    version = "2018.1.2"; /* updated by script */
-     description = "Professional IDE for Web and JavaScript development";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
--      sha256 = "1lx852gycrzajh58k1r2wfpwwjna6y3fsd5srw5fgzw58f120vn4"; /* updated by script */
-+      sha256 = "14fmny9i0cgkplna0li5q2c5wiqk71k6c5h480ia85jaqi2vm8jh"; /* updated by script */
-     };
-     wmClass = "jetbrains-webstorm";
-     update-channel = "WS_Release";
+[Coq 8.8.0 is out!](https://coq.inria.fr/news/145.html)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39102
+base-commit: 44c48fe752ab2eb7f6912bb590dc31eda0b5e445
