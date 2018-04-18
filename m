@@ -1,36 +1,44 @@
-From: "Jason Legler" <j@legler.io>
+From: "scode" <scode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwigstudio2: 2.3.1 -> 2.3.2
-Date: Wed, 18 Apr 2018 02:54:11 +0000
-Message-ID: <39097.patch.b50e628b153a@nixpkgs.nixlore.dev>
-In-Reply-To: <39097@nixpkgs.nixlore.dev>
-References: <39097@nixpkgs.nixlore.dev>
+Subject: asciidoctor fails to install
+Date: Wed, 18 Apr 2018 05:09:00 +0000
+Message-ID: <39098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39097/commits/b50e628b153abcd141d43ec547e1c9fe9cdb86a6
-X-GitHub-Login: smashedtoatoms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39098
+X-GitHub-Login: scode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-index 922acf9e3e00..5d9fe0edece5 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-@@ -3,11 +3,11 @@
- 
- bitwig-studio1.overrideAttrs (oldAttrs: rec {
-   name = "bitwig-studio-${version}";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchurl {
-     url    = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
--    sha256 = "18gghx0ygwh01cidj8mkf82l9qhq2dy1b3yc4ajksvj762yg6cf2";
-+    sha256 = "10ji4jqnnlhv4bgvhqwysprax6jcjk4759jskr9imwj6qjnj3vzn";
-   };
- 
-   buildInputs = bitwig-studio1.buildInputs ++ [ ffmpeg ];
+After a `nix-channel update --nixpkgs` today, asciidoctor fails to install:
+```
+building '/nix/store/6mkw1jif8rzm3798hg4164qfzgqkbm1d-user-environment.drv'...
+error: getting status of '/nix/store/158aqwxd4vpwmvbkhj3wajp6hm5gqlmz-asciidoctor-1.5.6.2/bin/asciidoctor-mathematical': No such file or directory
+builder for '/nix/store/6mkw1jif8rzm3798hg4164qfzgqkbm1d-user-environment.drv' failed with exit code 1
+error: build of '/nix/store/6mkw1jif8rzm3798hg4164qfzgqkbm1d-user-environment.drv' failed
+```
+I am afraid I have not spent time debugging, but this seemed worth reporting since the installation process itself fails which seems like it might be an infrastructure issue rather than a bug in the package?
+
+### Steps to reproduce
+
+Ubuntu 17.10:
+
+**WARNING** removes any other packages (just to show it happens regardless of other packages installed):
+```
+ nix-env -f '<nixpkgs>' -r -iA nix -A asciidoctor 
+```
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.0-38-generic, Ubuntu, 17.10 (Artful Aardvark)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(scode): `"nixpkgs-18.09pre137305.d91caac6c3e"`
+ - nixpkgs: `/home/scode/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39098
