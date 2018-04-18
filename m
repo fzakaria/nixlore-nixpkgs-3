@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 1.1.423 -> 1.1.442
-Date: Wed, 18 Apr 2018 11:24:02 +0000
-Message-ID: <39089.c382354126@nixpkgs.nixlore.dev>
-In-Reply-To: <39089@nixpkgs.nixlore.dev>
-References: <39089@nixpkgs.nixlore.dev>
+Subject: Re: shutter: can't export screenshots
+Date: Wed, 18 Apr 2018 11:37:59 +0000
+Message-ID: <39103.c382357227@nixpkgs.nixlore.dev>
+In-Reply-To: <39103@nixpkgs.nixlore.dev>
+References: <39103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39089#issuecomment-382354126
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39103#issuecomment-382357227
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39089&attempt_id=8de6507e-3912-4422-9708-11a3278342d9)
+This might be due to 
 
-Attempted: rstudio
+```
+$ shutter
+...
+### take screenshot
+### select screenshot -> export and select a provider
+*** unhandled exception in callback:
+***   Can't locate Encode/Locale.pm in @INC (you may need to install the Encode::Locale module) (@INC contains: /nix/store/...
+```
 
-Partial log (click to expand)
-```
-[ 71%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionAskPass.cpp.o
-[ 72%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionAsyncPackageInformation.cpp.o
-[ 72%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionAuthoring.cpp.o
-[ 72%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionBreakpoints.cpp.o
-[ 72%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionCodeSearch.cpp.o
-[ 72%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionUserCommands.cpp.o
-[ 73%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionConsole.cpp.o
-[ 73%] Building CXX object src/cpp/session/CMakeFiles/rsession.dir/modules/SessionDependencies.cpp.o
-building of '/nix/store/0vjj2wfxyka2zjvw4gdm59ffhgkb5c52-RStudio-1.1.442.drv' timed out after 3600 seconds
-error: build of '/nix/store/0vjj2wfxyka2zjvw4gdm59ffhgkb5c52-RStudio-1.1.442.drv' failed
-```
+I don't know what the "matching plugins" are. Loading plugins at startup seems slow, but it's always been like that for me.
