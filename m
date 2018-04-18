@@ -1,69 +1,61 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mixxx: 2.0.0 -> 2.1.0
-Date: Wed, 18 Apr 2018 10:19:37 +0000
-Message-ID: <39106.patch.f32c3c4c3764@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] use recursive attribute set
+Date: Wed, 18 Apr 2018 10:19:38 +0000
+Message-ID: <39106.patch.5a3a794875e7@nixpkgs.nixlore.dev>
 In-Reply-To: <39106@nixpkgs.nixlore.dev>
 References: <39106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39106/commits/f32c3c4c376416ce56a8595a4a089255466b8980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39106/commits/5a3a794875e7de0a4a0481b03c203b64ba0b1c22
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mixxx/default.nix | 32 +++++++++--------------
- 1 file changed, 12 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/audio/vamp/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index f511fa659149..80d9291ad8c6 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -1,34 +1,26 @@
--{ stdenv, fetchurl, chromaprint, fetchpatch, fftw, flac, faad2, mp4v2
-+{ stdenv, fetchFromGitHub, chromaprint, fetchpatch, fftw, flac, faad2, mp4v2
- , libid3tag, libmad, libopus, libshout, libsndfile, libusb1, libvorbis
- , pkgconfig, portaudio, portmidi, protobuf, qt4, rubberband, scons, sqlite
--, taglib, vampSDK
-+, taglib, vampSDK, libebur128, hidapi, opusfile, upower, libjack2, soundtouch, libogg
- }:
+diff --git a/pkgs/development/libraries/audio/vamp/default.nix b/pkgs/development/libraries/audio/vamp/default.nix
+index f8b1006d2eb7..593cc4094f23 100644
+--- a/pkgs/development/libraries/audio/vamp/default.nix
++++ b/pkgs/development/libraries/audio/vamp/default.nix
+@@ -1,31 +1,30 @@
+ # set VAMP_PATH ?
+-# plugins availible on sourceforge and http://www.vamp-plugins.org/download.html (various licenses)
++# plugins available on sourceforge and http://www.vamp-plugins.org/download.html (various licenses)
  
- stdenv.mkDerivation rec {
-   name = "mixxx-${version}";
--  version = "2.0.0";
--
--  src = fetchurl {
--    url = "http://downloads.mixxx.org/${name}/${name}-src.tar.gz";
--    sha256 = "0vb71w1yq0xwwsclrn2jj9bk8w4n14rfv5c0aw46c11mp8xz7f71";
-+  version = "2.1.0";
+ { stdenv, fetchFromGitHub, pkgconfig, libsndfile }:
+ 
+ rec {
+ 
+-  vampSDK = stdenv.mkDerivation {
+-    name = "vamp-sdk-2.7.1";
+-    # version = "2.7.1";
++  vampSDK = stdenv.mkDerivation rec {
++    name = "vamp-sdk-${version}";
+ 
+     src = fetchFromGitHub {
+       owner = "c4dm";
+       repo = "vamp-plugin-sdk";
+-      rev = "vamp-plugin-sdk-v2.7.1";
++      rev = "vamp-plugin-sdk-v${version}";
+       sha256 = "1ifd6l6b89pg83ss4gld5i72fr0cczjnl2by44z5jnndsg3sklw4";
+     };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig ];
 +
-+# The source is not in the usual location, see:
-+# https://bugs.launchpad.net/mixxx/+bug/1764840
-+  src = fetchFromGitHub {
-+      owner = "mixxxdj";
-+      repo = "mixxx";
-+      rev = "release-${version}";
-+      sha256 = "0mh2slj6c28kkzrir752harsmakn0v9h6hi6rj0yy6hygb5lq1wz";
+     buildInputs = [ libsndfile ];
+ 
+     meta = with stdenv.lib; {
+       description = "Audio processing plugin system for plugins that extract descriptive information from audio data";
+       homepage = https://sourceforge.net/projects/vamp;
+       license = licenses.bsd3;
+-      maintainers = [ maintainers.goibhniu maintainers.marcweber ];
++      maintainers = with maintainers; [ goibhniu marcweber ];
+       platforms = platforms.linux;
+     };
    };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.net/data/main/m/mixxx/2.0.0~dfsg-7.1/debian/patches/0007-fix_gcc6_issue.patch";
--      sha256 = "0kpyv10wcjcvbijk6vpq54gx9sqzrq4kq2qilc1czmisp9qdy5sd";
--    })
--    (fetchpatch {
--      url = "https://622776.bugs.gentoo.org/attachment.cgi?id=487284";
--      name = "sqlite.patch";
--      sha256 = "1qqbd8nrxrjcc1dwvyqfq1k2yz3l071sfcgd2dmpk6j8d4j5kx31";
--    })
-- ];
 -
-   buildInputs = [
-     chromaprint fftw flac faad2 mp4v2 libid3tag libmad libopus libshout libsndfile
-     libusb1 libvorbis pkgconfig portaudio portmidi protobuf qt4
--    rubberband scons sqlite taglib vampSDK
-+    rubberband scons sqlite taglib vampSDK libebur128 hidapi opusfile upower libjack2 soundtouch libogg
-   ];
- 
-   sconsFlags = [
+ }
