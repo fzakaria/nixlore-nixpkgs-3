@@ -1,43 +1,35 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nix: add a fromGit argument so it can be overridden
-Date: Wed, 18 Apr 2018 00:40:58 +0000
-Message-ID: <39093.patch.c07d5faec934@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nix: work around infinite recursion
+Date: Wed, 18 Apr 2018 00:40:59 +0000
+Message-ID: <39093.patch.d268450bbf20@nixpkgs.nixlore.dev>
 In-Reply-To: <39093@nixpkgs.nixlore.dev>
 References: <39093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39093/commits/c07d5faec93424bd1369e63690a6f68958837254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39093/commits/d268450bbf20f30d632894fd8a10d1344f460b6d
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no other way to override this attribute: override doesn't work
-since it's not an argument of a callPackage call, and
-overrideAttrs/overrideDerivation come in too late to change
-things. Therefore, since nixUnstable is commented out, this change is
-the only way to use fromGit and build from an unreleased git tag.
 ---
- pkgs/tools/package-management/nix/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index a2c30318072d..74c37c90e210 100644
+index 74c37c90e210..ef96d3d14963 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -6,13 +6,14 @@
- , storeDir ? "/nix/store"
- , stateDir ? "/nix/var"
- , confDir ? "/etc"
-+, fromGit ? false
+@@ -10,10 +10,10 @@
  }:
  
  let
- 
+-
    sh = busybox-sandbox-shell;
  
--  common = { name, suffix ? "", src, fromGit ? false }: stdenv.mkDerivation rec {
-+  common = { name, suffix ? "", src, fromGit ? fromGit }: stdenv.mkDerivation rec {
+-  common = { name, suffix ? "", src, fromGit ? fromGit }: stdenv.mkDerivation rec {
++  fromGit' = fromGit;
++  common = { name, suffix ? "", src, fromGit ? fromGit' }: stdenv.mkDerivation rec {
      inherit name src;
      version = lib.getVersion name;
  
