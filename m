@@ -1,52 +1,64 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dust: init at 0.2.3
-Date: Wed, 18 Apr 2018 20:18:23 +0000
-Message-ID: <39123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dust: init at 0.2.3
+Date: Wed, 18 Apr 2018 20:18:24 +0000
+Message-ID: <39123.patch.6026e43bceb6@nixpkgs.nixlore.dev>
+In-Reply-To: <39123@nixpkgs.nixlore.dev>
+References: <39123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123/commits/6026e43bceb66355f657e3d97bcbe7df173d2c79
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Recently having been [featured on lobste.rs frontpage](https://lobste.rs/s/dcflfz/like_du_more_intuitive) I was motivated to add dust to nixpkgs. It's a very simple CLI that outputs disk usage for a directory like this:
-```bash
-djin:git/dust> dust
-  65M  .
-  65M └─┬ ./target
-  49M   ├─┬ ./target/debug
-  26M   │ ├─┬ ./target/debug/deps
-  21M   │ │ └── ./target/debug/deps/libclap-9e6625ac8ff074ad.rlib
-  13M   │ ├── ./target/debug/dust
- 8.9M   │ └─┬ ./target/debug/incremental
- 6.7M   │   ├─┬ ./target/debug/incremental/dust-2748eiei2tcnp
- 6.7M   │   │ └─┬ ./target/debug/incremental/dust-2748eiei2tcnp/s-ezd6jnik5u-163pyem-1aab9ncf5glum
- 3.0M   │   │   └── ./target/debug/incremental/dust-2748eiei2tcnp/s-ezd6jnik5u-163pyem-1aab9ncf5glum/dep-graph.bin
- 2.2M   │   └─┬ ./target/debug/incremental/dust-1dlon65p8m3vl
- 2.2M   │     └── ./target/debug/incremental/dust-1dlon65p8m3vl/s-ezd6jncecv-1xsnfd0-4dw9l1r2th2t
-  15M   └─┬ ./target/release
- 9.2M     ├─┬ ./target/release/deps
- 6.7M     │ └── ./target/release/deps/libclap-87bc2534ea57f044.rlib
- 5.9M     └── ./target/release/dust
-```
-Since like on crates.io, the name `dust` is already taken in nixpkgs, I'm using `du-dust` as the package attribute instead, as is also the case for [dust's 0.2.3 release](https://github.com/bootandy/dust/releases/tag/v0.2.3).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/dust/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/misc/dust/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39123
-base-commit: b5ca7fefc45ecec8695685d573db39612e26ae87
+diff --git a/pkgs/tools/misc/dust/default.nix b/pkgs/tools/misc/dust/default.nix
+new file mode 100644
+index 000000000000..f34d05758cf4
+--- /dev/null
++++ b/pkgs/tools/misc/dust/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, cargo, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  name = "dust-${version}";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "bootandy";
++    repo = "dust";
++    rev = "v${version}";
++    sha256 = "1l8z1daiq2x92449p2ciblcwl0ddgr3vqj2dsd3z8jj3y0z8j51s";
++  };
++
++  cargoSha256 = "0x3ay440vbc64y3pd8zhd119sw8fih0njmkzpr7r8wdw3k48v96m";
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "du + rust = dust. Like du but more intuitive";
++    homepage = https://github.com/bootandy/dust;
++    license = licenses.asl20;
++    maintainers = [ maintainers.infinisil ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86eb873174c6..19be6e2e23e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15245,6 +15245,8 @@ with pkgs;
+ 
+   dunst = callPackage ../applications/misc/dunst { };
+ 
++  du-dust = callPackage ../tools/misc/dust { };
++
+   devede = callPackage ../applications/video/devede { };
+ 
+   denemo = callPackage ../applications/audio/denemo {
