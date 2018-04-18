@@ -1,33 +1,34 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "Giulio Eulisse" <giulio.eulisse@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.uproot: init at 2.8.23.
-Date: Wed, 18 Apr 2018 19:49:03 +0000
-Message-ID: <39120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add myself to the maintainers list
+Date: Wed, 18 Apr 2018 19:49:04 +0000
+Message-ID: <39120.patch.0d32d9318b00@nixpkgs.nixlore.dev>
+In-Reply-To: <39120@nixpkgs.nixlore.dev>
+References: <39120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120/commits/0d32d9318b00cae2f1956f5e0baaf75d13454606
 X-GitHub-Login: ktf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package uproot is missing from the distribution.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39120
-base-commit: 16677a6ead77b3751ac2b10c68ef416c6bbab20f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f05c363a656..c2d94898ab1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2001,6 +2001,11 @@
+     github = "kristoff3r";
+     name = "Kristoffer Søholm";
+   };
++  ktf = {
++    email = "giulio.eulisse@cern.ch";
++    github = "ktf";
++    name = "Giuluo Eulisse";
++ };
+   ktosiek = {
+     email = "tomasz.kontusz@gmail.com";
+     github = "ktosiek";
