@@ -1,41 +1,31 @@
-From: "Francesco Gazzetta" <francygazz@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-supergenpass: 2012-11-02 -> 2018-04-18
-Date: Wed, 18 Apr 2018 15:25:59 +0000
-Message-ID: <39113.patch.5a3d6efbe756@nixpkgs.nixlore.dev>
-In-Reply-To: <39113@nixpkgs.nixlore.dev>
-References: <39113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] parity: 1.9.5 -> 1.9.7; parity-beta: 1.10.0 -> 1.10.2
+Date: Wed, 18 Apr 2018 15:26:57 +0000
+Message-ID: <39111.c382427123@nixpkgs.nixlore.dev>
+In-Reply-To: <39111@nixpkgs.nixlore.dev>
+References: <39111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39113/commits/5a3d6efbe7561eaf37e75e125e89cf3ea91cdf95
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39111#issuecomment-382427123
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bash-supergenpass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39111&attempt_id=ab28d705-7448-44b7-bb28-9f0b78b7d88d)
 
-diff --git a/pkgs/tools/security/bash-supergenpass/default.nix b/pkgs/tools/security/bash-supergenpass/default.nix
-index f85d847f5f95..59be6ed0ec26 100644
---- a/pkgs/tools/security/bash-supergenpass/default.nix
-+++ b/pkgs/tools/security/bash-supergenpass/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   name = "bash-supergenpass-unstable-${version}";
--  version = "2012-11-02";
-+  version = "2018-04-18";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchFromGitHub {
-     owner = "lanzz";
-     repo = "bash-supergenpass";
--    rev = "c84eaa22fb59ab6c390e7f2de7984513347e3a9a";
--    sha256 = "0d3l55kdrf6arb98vwwz9ww55ing5w323fg7546v56hlq3hs5qc9";
-+    rev = "ece772b9ec095946ac4ea985cda5561b211e56f0";
-+    sha256 = "1gkbrycyyl7y3klbfx7xjvvfw5df1h4fj6x1f73gglfy6nk8ffnd";
-   };
- 
-   installPhase = ''
+Attempted: parity, parity-beta
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6
+shrinking /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6/bin/librlp_derive.so
+shrinking /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6/bin/parity
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6/bin
+patching script interpreter paths in /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6
+checking for references to /build in /nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6...
+/nix/store/nq4fzv8g7jxhf1sawrchlqgabdwsgdyi-parity-1.9.6
+/nix/store/d736gscllnhwqbxidsby0ayq67nbi5nz-parity-1.10.1
+```
