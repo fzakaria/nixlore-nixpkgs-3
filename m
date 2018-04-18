@@ -1,21 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix install script errors on high sierra 10.13.4 (17E199)
-Date: Wed, 18 Apr 2018 19:34:47 +0000
-Message-ID: <39115.c382503650@nixpkgs.nixlore.dev>
-In-Reply-To: <39115@nixpkgs.nixlore.dev>
-References: <39115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sherpa: 2.2.4 -> 2.2.5
+Date: Wed, 18 Apr 2018 19:35:42 +0000
+Message-ID: <39119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39115#issuecomment-382503650
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39119
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this @matthewbauer! We do use JAMF so I'd suspect that.
-```
-$ umask
-022
-$ spctl --status
-assessments enabled
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39119
+base-commit: b5ca7fefc45ecec8695685d573db39612e26ae87
