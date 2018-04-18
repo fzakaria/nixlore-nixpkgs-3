@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shutter: can't export screenshots
-Date: Wed, 18 Apr 2018 14:43:20 +0000
-Message-ID: <39103.c382411764@nixpkgs.nixlore.dev>
-In-Reply-To: <39103@nixpkgs.nixlore.dev>
-References: <39103@nixpkgs.nixlore.dev>
+Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
+Date: Wed, 18 Apr 2018 14:57:19 +0000
+Message-ID: <39076.c382416735@nixpkgs.nixlore.dev>
+In-Reply-To: <39076@nixpkgs.nixlore.dev>
+References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39103#issuecomment-382411764
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382416735
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently discovered shutter, (usually uses scrot + shell script) it is nice but it's not a huge concern, just thought I would let you know in case it is an easy fix.
+Maybe we can factor out and extend the metadata stuff from `nixos/modules/virtualisation/amazon-image.nix` and `nixos/modules/virtualisation/amazon-init.nix` into a separate module.
+
+BTW I do have to wonder about the security implications of fetching stuff from 169.254.169.254 in arbitrary environments.
