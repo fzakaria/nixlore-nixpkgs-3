@@ -1,63 +1,60 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml: init at 4.07.0+beta2
-Date: Wed, 18 Apr 2018 16:09:07 +0000
-Message-ID: <39114.patch.a18d09af33be@nixpkgs.nixlore.dev>
-In-Reply-To: <39114@nixpkgs.nixlore.dev>
-References: <39114@nixpkgs.nixlore.dev>
+Subject: nix install script errors on high sierra 10.13.4 (17E199)
+Date: Wed, 18 Apr 2018 17:08:37 +0000
+Message-ID: <39115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39114/commits/a18d09af33bed9641e1cd2b6ca12724a0ad403c5
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39115
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.07.nix    | 9 +++++++++
- pkgs/development/compilers/ocaml/generic.nix | 3 ++-
- pkgs/top-level/ocaml-packages.nix            | 2 ++
- 3 files changed, 13 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/ocaml/4.07.nix
+## Issue description
+I can file this in https://github.com/NixOS/nix if more appropriate.
+A recent high sierra update clobbered my nix install. I think this could be because it reset the system shell configurations. So I went to reinstall nix following the websites instruction.
+The installation failed at the following step:
+```
+---- sudo execution ------------------------------------------------------------
+I am executing:
 
-diff --git a/pkgs/development/compilers/ocaml/4.07.nix b/pkgs/development/compilers/ocaml/4.07.nix
-new file mode 100644
-index 000000000000..b39d57cc092b
---- /dev/null
-+++ b/pkgs/development/compilers/ocaml/4.07.nix
-@@ -0,0 +1,9 @@
-+import ./generic.nix {
-+  major_version = "4";
-+  minor_version = "07";
-+  patch_version = "0+beta2";
-+  sha256 = "0rrvl47kq982z2ns7cnasmlbj60mpmza2zyhl1kh45c5a3n7692n";
-+
-+  # If the executable is stripped it does not work
-+  dontStrip = true;
-+}
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index 03ae6e518d0b..d8af0722c941 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -45,7 +45,8 @@ stdenv.mkDerivation (args // rec {
-   ;
- 
-   buildFlags = "world" + optionalString useNativeCompilers " bootstrap world.opt";
--  buildInputs = [ncurses] ++ optionals useX11 [ libX11 xproto ];
-+  buildInputs = optional (!stdenv.lib.versionAtLeast version "4.07") ncurses
-+    ++ optionals useX11 [ libX11 xproto ];
-   installTargets = "install" + optionalString useNativeCompilers " installopt";
-   preConfigure = optionalString (!stdenv.lib.versionAtLeast version "4.04") ''
-     CAT=$(type -tp cat)
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 72bcc45c48e6..a5549ed4a766 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1044,6 +1044,8 @@ in rec
- 
-   ocamlPackages_4_06 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.06.nix { }) (self: super: { });
- 
-+  ocamlPackages_4_07 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.07.nix { }) (self: super: { });
-+
-   ocamlPackages_latest = ocamlPackages_4_06;
- 
-   ocamlPackages = ocamlPackages_4_05;
+    $ sudo HOME=/var/root /nix/store/xmi4fylvx4qc79ji9v5q3zfy9vfdy4sv-nix-2.0/bin/nix-env -i /nix/store/d2ayiz3l18l06w67jmc4lgz8b0v1dls4-nss-cacert-3.34.1
+
+to installing a bootstrapping SSL certificate just for Nix in to the default Profile
+
+installing 'nss-cacert-3.34.1'
+building '/nix/store/prp85yg27iy3xp7yrlnijzajwinmwhal-user-environment.drv'...
+created 9 symlinks in user environment
+
+---- sudo execution ------------------------------------------------------------
+I am executing:
+
+    $ sudo HOME=/var/root NIX_SSL_CERT_FILE=/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt /nix/store/xmi4fylvx4qc79ji9v5q3zfy9vfdy4sv-nix-2.0/bin/nix-channel --update nixpkgs
+
+to update the default channel in the default profile
+
+unpacking channels...
+dyld: Library not loaded: /nix/store/mzn9nskhyf6nn5nacwp851418x3b1z57-Libsystem-osx-10.11.6/lib/system/libsystem_c.dylib
+  Referenced from: /nix/store/mzn9nskhyf6nn5nacwp851418x3b1z57-Libsystem-osx-10.11.6/lib/libSystem.B.dylib
+  Reason: no suitable image found.  Did find:
+        /nix/store/mzn9nskhyf6nn5nacwp851418x3b1z57-Libsystem-osx-10.11.6/lib/system/libsystem_c.dylib: open() failed with errno=4
+        /nix/store/mzn9nskhyf6nn5nacwp851418x3b1z57-Libsystem-osx-10.11.6/lib/system/libsystem_c.dylib: stat() failed with errno=1
+        /nix/store/mzn9nskhyf6nn5nacwp851418x3b1z57-Libsystem-osx-10.11.6/lib/system/libsystem_c.dylib: open() failed with errno=4
+/nix/store/sgcz3d63ps5z3q80b4df8rjihvc1aawg-unpack-channel.sh: line 14: 45666 Abort trap: 6           mv * $out/$channelName
+builder for '/nix/store/g8275jr7p7afq9j31g4h8s1h9743gzz7-nixpkgs-18.09pre137305.d91caac6c3e.drv' failed with exit code 134
+error: build of '/nix/store/g8275jr7p7afq9j31g4h8s1h9743gzz7-nixpkgs-18.09pre137305.d91caac6c3e.drv' failed
+error: program '/nix/store/xmi4fylvx4qc79ji9v5q3zfy9vfdy4sv-nix-2.0/bin/nix-env' failed with exit code 100
+/var/folders/_3/wvs7d91d2ss55__qs6y6cbr80000gp/T/nix-binary-tarball-unpack.XXXXXXXXXX.UQyoILT4/unpack/nix-2.0-x86_64-darwin/install-darwin-multi-user: line 241: /bin/rm: Permission denied
+/dev/fd/63: line 16: /bin/rm: Permission denied
+bash-3.2$ nix-symlink-hook: error retrieving current directory: getcwd: cannot access parent directories: Permission denied
+```
+### Steps to reproduce
+1. have an existing nix install on macOS
+1. follow the remove installation steps
+1. run the nix install script `bash <(curl https://nixos.org/nix/install)`
+
+## Technical details
+nix is uninstalled atm so don't have nix-info stuff.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39115
