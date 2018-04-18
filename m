@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-manager-applet: add runtime dependency on gnome3.keyring
-Date: Wed, 18 Apr 2018 00:40:26 +0000
-Message-ID: <39091.r113046168@nixpkgs.nixlore.dev>
-In-Reply-To: <39091@nixpkgs.nixlore.dev>
-References: <39091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nix: add a fromGit argument so it can be overridden
+Date: Wed, 18 Apr 2018 00:40:57 +0000
+Message-ID: <39093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39091#pullrequestreview-113046168
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39093
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There's no other way to override this attribute: override doesn't work
+since it's not an argument of a callPackage call, and
+overrideAttrs/overrideDerivation come in too late to change
+things. Therefore, since nixUnstable is commented out, this change is
+the only way to use fromGit and build from an unreleased git tag.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39093
+base-commit: 332e8b40389e2511cd719e8a7167eb433c530d53
