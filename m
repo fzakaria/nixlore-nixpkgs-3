@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 1.1.423 -> 1.1.442
-Date: Wed, 18 Apr 2018 10:22:58 +0000
-Message-ID: <39089.c382339965@nixpkgs.nixlore.dev>
-In-Reply-To: <39089@nixpkgs.nixlore.dev>
-References: <39089@nixpkgs.nixlore.dev>
+Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
+Date: Wed, 18 Apr 2018 10:46:11 +0000
+Message-ID: <39076.c382345377@nixpkgs.nixlore.dev>
+In-Reply-To: <39076@nixpkgs.nixlore.dev>
+References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39089#issuecomment-382339965
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382345377
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39089&attempt_id=32b5ea26-6216-44aa-9a6d-60b81cef4079)
+* when running `nix-shell -p cloud-init` on a recent minimal ISO (300MB) it
+wanted to download 60MB
+* cloud provider: Vultr
+* the problem with just writing configuration.nix is that you need to have
+an already-nixos image, which is not available on all cloud providers. The
+ISO works almost anywhere.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: rstudio
+On Wed, Apr 18, 2018 at 11:10 AM lewo <notifications@github.com> wrote:
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+> I'm currently using cloud-init to push ssh-keys but I think it would be
+> better to push a configuration.nix and rebuild the system.
+> There is a cloud-init module to write a file and another one to run a
+> command. So, I think via user-data, we could write a configuration.nix
+> file a run nixos-rebuild switch. But I never tryied.
+>
+> Do you know the size of the cloud-init closure?
+> Which cloud provider or IAAS stack are you using?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382319488>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AADWluIeekwClERvtY8L5YQMUYdYz7k9ks5tpwMLgaJpZM4TYkgY>
+> .
+>
