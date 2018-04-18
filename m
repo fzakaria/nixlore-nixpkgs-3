@@ -1,31 +1,31 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] Remove unecessary option
-Date: Wed, 18 Apr 2018 21:24:12 +0000
-Message-ID: <39125.patch.1c9af2d89cde@nixpkgs.nixlore.dev>
-In-Reply-To: <39125@nixpkgs.nixlore.dev>
-References: <39125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wt: 3.3.9 -> 3.3.10, 4.0.2 -> 4.0.3
+Date: Wed, 18 Apr 2018 22:01:00 +0000
+Message-ID: <39126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125/commits/1c9af2d89cdeb62eef0c9d3798fdd2203f21f221
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39126
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/saga/lts.nix | 2 --
- 1 file changed, 2 deletions(-)
+The owner changed their username from `kdeforche` to `emweb`.
 
-diff --git a/pkgs/applications/gis/saga/lts.nix b/pkgs/applications/gis/saga/lts.nix
-index e69d52701be7..ca0034aa9708 100644
---- a/pkgs/applications/gis/saga/lts.nix
-+++ b/pkgs/applications/gis/saga/lts.nix
-@@ -14,8 +14,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  GDAL_CFLAGS = "-std=c++11";
--
-   CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11 -Wno-narrowing";
- 
-   sourceRoot = "code-b6f474f/saga-gis";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39126
+base-commit: b5ca7fefc45ecec8695685d573db39612e26ae87
