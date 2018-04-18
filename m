@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: make extensible
-Date: Wed, 18 Apr 2018 02:34:31 +0000
-Message-ID: <38522.c382229688@nixpkgs.nixlore.dev>
-In-Reply-To: <38522@nixpkgs.nixlore.dev>
-References: <38522@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 18.03 minimal fails fresh install (systemd-boot-builder)
+Date: Wed, 18 Apr 2018 13:56:09 +0000
+Message-ID: <38477.c382395080@nixpkgs.nixlore.dev>
+In-Reply-To: <38477@nixpkgs.nixlore.dev>
+References: <38477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38522#issuecomment-382229688
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38477#issuecomment-382395080
+X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I think I just came up with a use for this (or a bit modified version of this) directly in nixpkgs.
-
-Why not make `nixos/lib/*` into such an extension of the `lib`? That would save a lot of imports in nixos sources. Some duplicated code would be easier to move there too if it were a lib (I wanted to implement `nixoslib` or something eventually, but something like this seems fine too). And you could still evaluate `nixpkgs` against the default `lib` as before with some minimal modifications.
+Also seeing this when installing on vmware, but with custom install media built from the nixos-18.03channel as of today (c0c5571ec1a33a5109c122b8821eb15c36cbb1ec). No problems with 17.09. EFI is certainly enabled on the host.
