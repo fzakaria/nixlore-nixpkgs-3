@@ -1,49 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-utils from marketplace crash with space
-Date: Wed, 18 Apr 2018 15:13:20 +0000
-Message-ID: <39112@nixpkgs.nixlore.dev>
+Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
+Date: Wed, 18 Apr 2018 15:13:44 +0000
+Message-ID: <39076.c382422543@nixpkgs.nixlore.dev>
+In-Reply-To: <39076@nixpkgs.nixlore.dev>
+References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39112
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-382422543
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When a file in the extension contains a space (ex: "./Color Semantics.md") it fails
-
-### Steps to reproduce
-
-```nix
-environment.systemPackages = [
-    (pkgs.vscode-with-extensions.override {
-        vscodeExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-            {
-                name = "theme-panda";
-                publisher = "tinkertrain";
-                version = "1.2.0";
-                sha256 = "0nv71rv7rksqf4hdh7j9iaj4l0xipm67pg8wc5dbipv13liigxdq";
-            }
-        ];
-    })
-];
-```
-
-## Technical details
-
-```bash
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.15, NixOS, 18.03.131802.4b4bbce199d (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(arnaud): `"nixpkgs-18.09pre135191.1034aa8e9cb"`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39112
+Yeah, I'd generally support the idea of expanding the scope of the current "configure from userdata" implementation (I've wanted it on Packet.net, gcloud, etc.), but cloud-init never felt like a good fit to me for NixOS, since it tries to stick a pseudo-declarative interface on top of something that's actually declarative, but there's a lot of bad fits. That's largely why I didn't write a custom NixOS module for cloud-init (apart from it being terribly documented) and instead put the userdata handling natively into a NixOS module.
