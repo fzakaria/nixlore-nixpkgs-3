@@ -1,31 +1,47 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vamp-sdk: 2.5 -> 2.7.1
-Date: Wed, 18 Apr 2018 10:17:56 +0000
-Message-ID: <39105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vamp-sdk: 2.5 -> 2.7.1
+Date: Wed, 18 Apr 2018 10:17:57 +0000
+Message-ID: <39105.patch.85854ab24356@nixpkgs.nixlore.dev>
+In-Reply-To: <39105@nixpkgs.nixlore.dev>
+References: <39105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39105/commits/85854ab2435629c6cb127773f422e2309bf0eade
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/audio/vamp/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39105
-base-commit: bfd67ebc5685833df58c634a5f77b7c873a6bcad
+diff --git a/pkgs/development/libraries/audio/vamp/default.nix b/pkgs/development/libraries/audio/vamp/default.nix
+index 8098ac9f3efb..f8b1006d2eb7 100644
+--- a/pkgs/development/libraries/audio/vamp/default.nix
++++ b/pkgs/development/libraries/audio/vamp/default.nix
+@@ -1,16 +1,19 @@
+ # set VAMP_PATH ?
+ # plugins availible on sourceforge and http://www.vamp-plugins.org/download.html (various licenses)
+ 
+-{ stdenv, fetchurl, pkgconfig, libsndfile }:
++{ stdenv, fetchFromGitHub, pkgconfig, libsndfile }:
+ 
+ rec {
+ 
+   vampSDK = stdenv.mkDerivation {
+-    name = "vamp-sdk-2.5";
++    name = "vamp-sdk-2.7.1";
++    # version = "2.7.1";
+ 
+-    src = fetchurl {
+-      url = http://code.soundsoftware.ac.uk/attachments/download/690/vamp-plugin-sdk-2.5.tar.gz;
+-      sha256 = "178kfgq08cmgdzv7g8dwyjp4adwx8q04riimncq4nqkm8ng9ywbv";
++    src = fetchFromGitHub {
++      owner = "c4dm";
++      repo = "vamp-plugin-sdk";
++      rev = "vamp-plugin-sdk-v2.7.1";
++      sha256 = "1ifd6l6b89pg83ss4gld5i72fr0cczjnl2by44z5jnndsg3sklw4";
+     };
+ 
+   nativeBuildInputs = [ pkgconfig ];
