@@ -1,27 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sympow: init at 1.018.1
-Date: Wed, 18 Apr 2018 13:19:49 +0000
-Message-ID: <38804.rc182422857@nixpkgs.nixlore.dev>
-In-Reply-To: <38804.rc182096300@nixpkgs.nixlore.dev>
-References: <38804@nixpkgs.nixlore.dev> <38804.rc182096300@nixpkgs.nixlore.dev>
+Subject: Re: Kwin segfaults on trunk
+Date: Wed, 18 Apr 2018 13:36:28 +0000
+Message-ID: <38752.c382388694@nixpkgs.nixlore.dev>
+In-Reply-To: <38752@nixpkgs.nixlore.dev>
+References: <38752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r182422857
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38752#issuecomment-382388694
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +        cp -r ${placeholder "out"}/share/sympow/* "$SYMPOW_LOCAL"
-> +        chmod -R +xw "$SYMPOW_LOCAL"
-> +    fi' \
-> +      --run 'cd "$SYMPOW_LOCAL"'
-> +  '';
-> +
-> +  patches = [
-> +    # don't hardcode paths
+The problem indeed seems to be non-nixos-specific, it worked with a newly created user , also removing every KDE specific config file fixed it (although strangely not at first try, I have tried to remove (backup) every file starting with a dot in my home directory and it took several trials, I even removed /var and /tmp , before I got it to work finally.) 
 
-I added names (but also kept the comments, as they offer more freedom for explanation than a filename).
+Please comment if it doesn't solve it for you, but I think I can close it here.
