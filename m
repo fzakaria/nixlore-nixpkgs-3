@@ -1,21 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix install script errors on high sierra 10.13.4 (17E199)
-Date: Wed, 18 Apr 2018 20:31:14 +0000
-Message-ID: <39115.c382519461@nixpkgs.nixlore.dev>
-In-Reply-To: <39115@nixpkgs.nixlore.dev>
-References: <39115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dust: init at 0.2.3
+Date: Wed, 18 Apr 2018 20:31:17 +0000
+Message-ID: <39123.c382519475@nixpkgs.nixlore.dev>
+In-Reply-To: <39123@nixpkgs.nixlore.dev>
+References: <39123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39115#issuecomment-382519461
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123#issuecomment-382519475
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So homebrew has been working. It was previously installed to my machine:
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39123&attempt_id=900f0efc-2fed-4f55-a26f-3844768f544f)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: dust
+
+Partial log (click to expand)
 ```
- brew --version
-Homebrew 1.6.1
-Homebrew/homebrew-core (git revision fe1bd; last commit 2018-04-18)
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
-Modifying system level paths with SIP seems like an uphill battle. I wonder if there could be a way to run the macOS installer for single users and install it entirely within their home directory? This could be an inordinate amount of work so am not sure if it is worth taking on. I like installers that operate entirely within the home directory given my working mac environment. I am quite restricted as to system level modifications, so keeping things isolated to my home directory makes installing packages easier.
