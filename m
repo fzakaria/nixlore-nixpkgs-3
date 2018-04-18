@@ -1,51 +1,72 @@
 From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] Small fixes
-Date: Wed, 18 Apr 2018 21:24:09 +0000
-Message-ID: <39125.patch.5caa3fcae9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] Fixes for rebase
+Date: Wed, 18 Apr 2018 21:24:10 +0000
+Message-ID: <39125.patch.8a4661588af0@nixpkgs.nixlore.dev>
 In-Reply-To: <39125@nixpkgs.nixlore.dev>
 References: <39125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125/commits/5caa3fcae9a757d67d97caa0ada7732d79f6642e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125/commits/8a4661588af073fe6a3f8e90f66fdd2c11b99153
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/saga/default.nix           | 4 ++--
- pkgs/desktops/gnome-2/platform/GConf/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/gis/saga/finite.patch | 13 +++++++++++++
+ pkgs/applications/gis/saga/lts.nix      | 10 +++++++---
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/gis/saga/finite.patch
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index 02f2de64811a..b1ad81a6a3ff 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma, jasper,
-   libharu, opencv, vigra, postgresql, Cocoa,
--  unixODBC , poppler, hdf4, hdf5, netcdf, sqlite }:
-+  unixODBC , poppler, hdf4, hdf5, netcdf, sqlite, qhull }:
+diff --git a/pkgs/applications/gis/saga/finite.patch b/pkgs/applications/gis/saga/finite.patch
+new file mode 100644
+index 000000000000..7f60743534bd
+--- /dev/null
++++ b/pkgs/applications/gis/saga/finite.patch
+@@ -0,0 +1,13 @@
++diff --git a/saga-gis/src/modules/imagery/imagery_maxent/me.cpp b/saga-gis/src/modules/imagery/imagery_maxent/me.cpp
++index c5da854..d3e9cff 100755
++--- a/src/modules/imagery/imagery_maxent/me.cpp
+++++ b/src/modules/imagery/imagery_maxent/me.cpp
++@@ -21,7 +21,7 @@
++ #ifdef _SAGA_MSW
++ #define isinf(x) (!_finite(x))
++ #else
++-#define isinf(x) (!finite(x))
+++#define isinf(x) (!isfinite(x))
++ #endif
++
++ /** The input array contains a set of log probabilities lp1, lp2, lp3
+diff --git a/pkgs/applications/gis/saga/lts.nix b/pkgs/applications/gis/saga/lts.nix
+index ed2fb1a65ada..e69d52701be7 100644
+--- a/pkgs/applications/gis/saga/lts.nix
++++ b/pkgs/applications/gis/saga/lts.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchgit, gdal, wxGTK30, proj, libiodbc, lzma, jasper,
+   libharu, opencv, vigra, postgresql, autoreconfHook, Cocoa
+-  , unixODBC , poppler, hdf4, hdf5, netcdf, sqlite }:
++  , unixODBC , poppler, hdf4, hdf5, netcdf, sqlite, qhull, giflib }:
  
  stdenv.mkDerivation rec {
-   name = "saga-6.3.0";
- 
-   # See https://groups.google.com/forum/#!topic/nix-devel/h_vSzEJAPXs
+   name = "saga-2.3.2";
+@@ -9,14 +9,18 @@ stdenv.mkDerivation rec {
    # for why the have additional buildInputs on darwin
--  buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma jasper ]
-+  buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma jasper qhull ]
-                 ++ stdenv.lib.optionals stdenv.isDarwin
-                   [ Cocoa unixODBC poppler hdf4.out hdf5 netcdf sqlite ];
+   buildInputs = [ autoreconfHook gdal wxGTK30 proj libharu opencv vigra
+                   postgresql libiodbc lzma jasper
+-                  unixODBC poppler hdf4.out hdf5 netcdf sqlite ]
++                  unixODBC poppler hdf4.out hdf5 netcdf sqlite qhull giflib ]
+                 ++ stdenv.lib.optional stdenv.isDarwin Cocoa ;
  
-diff --git a/pkgs/desktops/gnome-2/platform/GConf/default.nix b/pkgs/desktops/gnome-2/platform/GConf/default.nix
-index dd9264514d4a..df3de11e738d 100644
---- a/pkgs/desktops/gnome-2/platform/GConf/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/GConf/default.nix
-@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = https://projects.gnome.org/gconf/;
-     description = "Deprecated system for storing application preferences";
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+   enableParallelBuilding = true;
+ 
++  GDAL_CFLAGS = "-std=c++11";
++
++  CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11 -Wno-narrowing";
++
+   sourceRoot = "code-b6f474f/saga-gis";
+ 
+-  patches = [ ./clang_patch.patch ];
++  patches = [ ./clang_patch.patch ./finite.patch];
+ 
+   src = fetchgit {
+     url = "https://git.code.sf.net/p/saga-gis/code.git";
