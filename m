@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rw: init at 1.0
-Date: Thu, 19 Apr 2018 17:19:08 +0000
-Message-ID: <39150.c382814262@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 17:19:34 +0000
+Message-ID: <39150.c382814385@nixpkgs.nixlore.dev>
 In-Reply-To: <39150@nixpkgs.nixlore.dev>
 References: <39150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382814262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382814385
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39150&attempt_id=4391167e-5968-4760-8fe2-025035fc06fa)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39150&attempt_id=70a4b283-7371-4d85-a777-3648e6c32363)
 
-Attempted: rw
+The following builds were skipped because they don't evaluate on x86_64-darwin: rw
 
 Partial log (click to expand)
 ```
-/nix/store/kv7lhqcpwnlccy39g58fdslpyfpk0yfj-rw-1.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
