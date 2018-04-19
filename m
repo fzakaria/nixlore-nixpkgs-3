@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleepyhead: init at 1.0.0-beta
-Date: Thu, 19 Apr 2018 04:13:50 +0000
-Message-ID: <38656.c382604954@nixpkgs.nixlore.dev>
-In-Reply-To: <38656@nixpkgs.nixlore.dev>
-References: <38656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: add install checks
+Date: Thu, 19 Apr 2018 04:43:45 +0000
+Message-ID: <38924.c382608764@nixpkgs.nixlore.dev>
+In-Reply-To: <38924@nixpkgs.nixlore.dev>
+References: <38924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38656#issuecomment-382604954
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38924#issuecomment-382608764
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38656&attempt_id=7019e80f-1d55-4bb5-b67e-62edd1d07468)
-
-Attempted: sleepyhead
-
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/qtwebkit-opensource-src-5.9.1/Source/WebKit2'
-cd Source/ && ( test -e Makefile.QtWebKit || /nix/store/rl71yj5vn76y3ivzlfk5rxkwh999gzxn-qtbase-5.10.1-dev/bin/qmake -o Makefile.QtWebKit /build/qtwebkit-opensource-src-5.9.1/Source/QtWebKit.pro PREFIX=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_OUT=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_DEV=/nix/store/khdd2xwms05ci1gm5kpjpmd68yvg3vc5-qtwebkit-5.9.1-dev NIX_OUTPUT_BIN=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_DOC=/nix/store/khdd2xwms05ci1gm5kpjpmd68yvg3vc5-qtwebkit-5.9.1-dev/share/doc/qt-5.10 NIX_OUTPUT_QML=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1/lib/qt-5.10/qml NIX_OUTPUT_PLUGIN=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1/lib/qt-5.10/plugins CONFIG+=release ) && make -f Makefile.QtWebKit
-make[1]: Entering directory '/build/qtwebkit-opensource-src-5.9.1/Source'
-( test -e Makefile.api || /nix/store/rl71yj5vn76y3ivzlfk5rxkwh999gzxn-qtbase-5.10.1-dev/bin/qmake -o Makefile.api /build/qtwebkit-opensource-src-5.9.1/Source/api.pri PREFIX=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_OUT=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_DEV=/nix/store/khdd2xwms05ci1gm5kpjpmd68yvg3vc5-qtwebkit-5.9.1-dev NIX_OUTPUT_BIN=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1 NIX_OUTPUT_DOC=/nix/store/khdd2xwms05ci1gm5kpjpmd68yvg3vc5-qtwebkit-5.9.1-dev/share/doc/qt-5.10 NIX_OUTPUT_QML=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1/lib/qt-5.10/qml NIX_OUTPUT_PLUGIN=/nix/store/jiixppzsl15nk0jyxfdrm7pnp8p7cv4m-qtwebkit-5.9.1/lib/qt-5.10/plugins CONFIG+=release ) && make -f Makefile.api
-make[2]: Entering directory '/build/qtwebkit-opensource-src-5.9.1/Source'
-rm -f libQt5WebKit.so.5.9.1 libQt5WebKit.so libQt5WebKit.so.5 libQt5WebKit.so.5.9
-g++ -Wl,--gc-sections -Wl,--no-undefined -Wl,--no-undefined -fdebug-types-section -Wl,-O1 -Wl,--enable-new-dtags -Wl,-z,origin -Wl,-rpath,\$ORIGIN/../../c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -shared -Wl,-soname,libQt5WebKit.so.5 -o libQt5WebKit.so.5.9.1   -L/nix/store/2mh6bd3z41fbfg01fbra2ah14k3lzg5h-libGL-1.0.0/lib -L/nix/store/c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -lQt5Gui -L/nix/store/2mh6bd3z41fbfg01fbra2ah14k3lzg5h-libGL-1.0.0/lib -L/lib -lQt5Core -lpthread -lQt5Network -L/lib -lQt5Core -lpthread -lQt5Core -lpthread -lpthread -Wl,-whole-archive -lWebKit1 -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/WebKit/ -Wl,-whole-archive -lWebKit2 -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/WebKit2/ -lrt -Wl,-whole-archive -lWebCore -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/WebCore/ -lz -lXrender -lXcomposite -lXrender -ljpeg -lpng -lwebp -Wl,-whole-archive -lANGLE -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/ThirdParty/ANGLE/ -Wl,-whole-archive -lleveldb -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/ThirdParty/leveldb/ -Wl,-whole-archive -lJavaScriptCore -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/JavaScriptCore/ -Wl,-whole-archive -lWTF -Wl,-no-whole-archive -L/build/qtwebkit-opensource-src-5.9.1/Source/WTF/ -lpthread -lXext -lX11 -lm -L/nix/store/zp0v7xml248pjk51sjfpm26rjzqgvzcj-libX11-1.6.5/lib -lX11 -L/nix/store/2hzpgjiqkh4a9pq9lqszmj0w8j5806fi-libxml2-2.9.7/lib -L/nix/store/ydcrl83jy9jpzdvag5k514rmn6jqg8vw-libxslt-1.1.32/lib -lxslt -lxml2 -lz -lm -ldl -lm -lxml2 -lxml2 -L/nix/store/yn3bbw1sxg19h07wzn16k0ja58wr9yiz-glib-2.56.0/lib -lglib-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -L/nix/store/y1ayc4fzbdh5j5dv221a2xzz8xvza9pw-gstreamer-1.14.0/lib -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -L/nix/store/68yl8986fw7qp1g06x1c8rk348m5a7h0-gst-plugins-base-1.14.0/lib -lgstapp-1.0 -lgstbase-1.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -lgstbase-1.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -lgstpbutils-1.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -lgstvideo-1.0 -lgstbase-1.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -lgstaudio-1.0 -lgstbase-1.0 -lgstreamer-1.0 -lgobject-2.0 -lglib-2.0 -L/nix/store/xrlhdyzs3v7iwyqkbam6xvkgmydxlwp6-sqlite-3.22.0/lib -lsqlite3 -L/nix/store/00f60wxmk51gbmfy7qcf15l8mvcilsyk-icu4c-59.1/lib -licui18n -licuuc -licudata -L/nix/store/sb7qljp5l7n6mxrd61ia1xbjdlip3nx9-qtsensors-5.10.1/lib -lQt5Sensors -L/nix/store/c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -lQt5Core -lpthread -L/nix/store/nxx2c5b7hyds55x4kwrvgyrlkvj1z76l-qtlocation-5.10.1/lib -lQt5Positioning -L/nix/store/c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -lQt5Core -lpthread -L/nix/store/ly3pxs3hgjja1pdazklw7dpi0l82ch9m-qtdeclarative-5.10.1/lib -lQt5Quick -L/nix/store/2mh6bd3z41fbfg01fbra2ah14k3lzg5h-libGL-1.0.0/lib -L/lib -lQt5Qml -L/nix/store/c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -L/lib -lQt5Gui -lQt5Network -lQt5Core -lpthread -lQt5Qml -L/nix/store/c4qzr14895mb4clkk4jm91rpsjqhh11r-qtbase-5.10.1/lib -lQt5Network -L/lib -lQt5Core -lpthread -lQt5Network -L/lib -lQt5Core -lpthread -lQt5Gui -L/nix/store/2mh6bd3z41fbfg01fbra2ah14k3lzg5h-libGL-1.0.0/lib -L/lib -lQt5Core -lpthread -lQt5Sql -L/lib -lQt5Core -lpthread -lQt5Core -lpthread -L/nix/store/b6phf6p7x06i297sr2sgzlyfg0ay75rs-libglvnd-1.0.0/lib -lGL
-building of '/nix/store/kc2rq5rd4086l0slrdrb140dyf8nj0pb-qtwebkit-5.9.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/xy2zqjw29a4zlgbm730ad7cgrrxfadav-sleepyhead-1.0.0-beta-git.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/xy2zqjw29a4zlgbm730ad7cgrrxfadav-sleepyhead-1.0.0-beta-git.drv' failed
-```
+You're a hero!
