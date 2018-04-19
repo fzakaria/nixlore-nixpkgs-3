@@ -1,17 +1,21 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install --chroot option
-Date: Thu, 19 Apr 2018 06:48:45 +0000
-Message-ID: <34033.c382629137@nixpkgs.nixlore.dev>
-In-Reply-To: <34033@nixpkgs.nixlore.dev>
-References: <34033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stumpwm: Work around dependency load errors during build
+Date: Thu, 19 Apr 2018 11:23:36 +0000
+Message-ID: <33734.c382700048@nixpkgs.nixlore.dev>
+In-Reply-To: <33734@nixpkgs.nixlore.dev>
+References: <33734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34033#issuecomment-382629137
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33734#issuecomment-382700048
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos-install's man page mentions the `--chroot` option, but it isn't currently implemented! This is quite confusing. Can we merge the code that re-enables it (https://github.com/NixOS/nixpkgs/commit/186c120bed6b5d4a9b1549159aa567005402000c)?
+@7c6f434c Thanks for the hint, I wasn't aware of this package. I've switched to this now and it works fine. The only difference is that the lisp package doesn't contain the contrib modules, but that's easily fixed by following the steps at https://github.com/stumpwm/stumpwm/wiki/Modules. There is one thing that doesn't work as advertised with the nix package, though. The documentation says that "`*module-dir*` will default to `${HOME}/.stumpwm.d/contrib`". For the nix package it points to a directory in the temporary build environment, so you need to set it in your `~/.stumpwmrc` like so:
 
-Luckily, there is now the separate `nixos-enter` utility that has the same functionality. So I suppose the proper course of actions would be to re-enable `nixos-install --chroot` but add a deprecation warning that points to `nixos-enter`.
+```lisp
+(set-module-dir (pathname-as-directory (concat (getenv "HOME") "/.stumpwm.d/contrib")))
+```
+
+Thanks again, I'm closing this PR then!
