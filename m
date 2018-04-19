@@ -1,17 +1,21 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Thu, 19 Apr 2018 12:54:23 +0000
-Message-ID: <33673.c382723301@nixpkgs.nixlore.dev>
-In-Reply-To: <33673@nixpkgs.nixlore.dev>
-References: <33673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stumpwm: Work around dependency load errors during build
+Date: Thu, 19 Apr 2018 13:31:56 +0000
+Message-ID: <33734.c382736459@nixpkgs.nixlore.dev>
+In-Reply-To: <33734@nixpkgs.nixlore.dev>
+References: <33734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-382723301
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33734#issuecomment-382736459
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to draft a sort of RFC issue for Nixpkgs where we could coordinate data science infrastructure work. I would like to provide an overview or stuff related to the Jupyter ecosystem, Python data science ecosystem and Haskell data science ecosystem; perhaps other stuff too, but scoping this is a little tricky, so I think that is an okay start.
+>The documentation says that "`*module-dir*` will default to `${HOME}/.stumpwm.d/contrib`". For the nix package it points to a directory in the temporary build environment, so you need to set it in your `~/.stumpwmrc` like so:
+>
+>```lisp
+>(set-module-dir (pathname-as-directory (concat (getenv "HOME") "/.stumpwm.d/contrib")))
+>```
 
-I plan to make a script to query nix search (which can return JSONs now) for a package list. datahaskell.org provides a nice overview of interesting Haskell stuff but I would still need to find a decent Python list.
+Argh. That looks like tey save it at th ebuild-time…
