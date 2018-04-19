@@ -1,13 +1,13 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zramSwap: default to 1 device
-Date: Thu, 19 Apr 2018 14:50:19 +0000
-Message-ID: <39155.rc182774125@nixpkgs.nixlore.dev>
-In-Reply-To: <39155.patch.8e3a14549ffd@nixpkgs.nixlore.dev>
-References: <39155@nixpkgs.nixlore.dev> <39155.patch.8e3a14549ffd@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 14:51:51 +0000
+Message-ID: <39155.rc182774784@nixpkgs.nixlore.dev>
+In-Reply-To: <39155.rc182774125@nixpkgs.nixlore.dev>
+References: <39155@nixpkgs.nixlore.dev> <39155.rc182774125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39155#discussion_r182774125
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39155#discussion_r182774784
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          number of CPU cores your system has.
 > +          number of CPU cores your system has for kernel < v3.15.
 
-We don't support kernels that old anymore.
+Ah, good, let me adjust the message.
