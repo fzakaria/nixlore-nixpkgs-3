@@ -1,31 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: build with gmime2 for now
-Date: Thu, 19 Apr 2018 10:14:11 +0000
-Message-ID: <39146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: build with gmime2 for now
+Date: Thu, 19 Apr 2018 10:14:12 +0000
+Message-ID: <39146.patch.a0464f349973@nixpkgs.nixlore.dev>
+In-Reply-To: <39146@nixpkgs.nixlore.dev>
+References: <39146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146/commits/a0464f349973e031e73f623ea8d5da0edf51ef62
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #39124
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+closes #39124
 ---
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39146
-base-commit: 12ce0db1bffb048fbf81a852aed7240aedc31757
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0345c91362e5..8c33ce8cc77e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17058,9 +17058,7 @@ with pkgs;
+ 
+   notbit = callPackage ../applications/networking/mailreaders/notbit { };
+ 
+-  notmuch = callPackage ../applications/networking/mailreaders/notmuch {
+-    gmime = gmime3;
+-  };
++  notmuch = callPackage ../applications/networking/mailreaders/notmuch { };
+ 
+   notmuch-mutt = callPackage ../applications/networking/mailreaders/notmuch/mutt.nix { };
+ 
