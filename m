@@ -1,70 +1,33 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "aidabeorn" <aidabeorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] toxvpn: 2017-06-25 -> 2018-04-17
-Date: Thu, 19 Apr 2018 10:28:37 +0000
-Message-ID: <39147.patch.8811d1d384d3@nixpkgs.nixlore.dev>
-In-Reply-To: <39147@nixpkgs.nixlore.dev>
-References: <39147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update license for VSCode
+Date: Thu, 19 Apr 2018 10:43:47 +0000
+Message-ID: <39148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/8811d1d384d38962927450cf8f69d675f72ee80a
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39148
+X-GitHub-Login: aidabeorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/toxvpn/default.nix | 19 ++++++++-----------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 9 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/toxvpn/default.nix b/pkgs/tools/networking/toxvpn/default.nix
-index c7fa1c7a2719..ccb9f3bc0d6b 100644
---- a/pkgs/tools/networking/toxvpn/default.nix
-+++ b/pkgs/tools/networking/toxvpn/default.nix
-@@ -1,25 +1,22 @@
- { stdenv, fetchFromGitHub, cmake, nlohmann_json,
--libtoxcore, libsodium, systemd, libcap, zeromq }:
-+  libtoxcore, libsodium, libcap, zeromq,
-+  systemd ? null }:
- 
- with stdenv.lib;
- 
--let
--  systemdOrNull = if stdenv.system == "x86_64-darwin" then null else systemd;
--  if_systemd = optional (systemdOrNull != null);
--in stdenv.mkDerivation rec {
--  name = "toxvpn-${version}";
--  version = "2017-06-25";
-+stdenv.mkDerivation rec {
-+  name = "toxvpn-2018-04-17";
- 
-   src = fetchFromGitHub {
-     owner  = "cleverca22";
-     repo   = "toxvpn";
--    rev    = "7bd6f169d69c511affa8c9672e8f794e4e205a44";
--    sha256 = "1km8hkrxmrnca1b49vbw5kyldayaln5plvz78vhf8325r6c5san0";
-+    rev    = "dc766f98888f500ea51f002f59007eac3f3a0a06";
-+    sha256 = "19br3fmrdm45fvymj9kvwikkn8m657yd5fkhx6grv35ckrj83mxz";
-   };
- 
-   buildInputs = [ libtoxcore nlohmann_json libsodium zeromq ]
--    ++ if_systemd systemd
--    ++ optional (stdenv.system != "x86_64-darwin") libcap;
-+    ++ optionals stdenv.isLinux [ libcap systemd ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = optional stdenv.isLinux [ "-DSYSTEMD=1" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9224ecbe66e..c60f99b82cb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5220,7 +5220,7 @@ with pkgs;
- 
-   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
- 
--  toxvpn = callPackage ../tools/networking/toxvpn { };
-+  toxvpn = callPackage ../tools/networking/toxvpn { libtoxcore = libtoxcore_0_1; };
- 
-   tpmmanager = callPackage ../applications/misc/tpmmanager { };
- 
+Easier to find the package, and since it's MIT licensed, it doesn't make sense to hide it behind the unfree license.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39148
+base-commit: aebd54c267c4f66eb2a39c5393279a4bd831c703
