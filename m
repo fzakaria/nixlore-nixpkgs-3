@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: refactor extension packaging
-Date: Thu, 19 Apr 2018 13:43:50 +0000
-Message-ID: <39121.c382740913@nixpkgs.nixlore.dev>
-In-Reply-To: <39121@nixpkgs.nixlore.dev>
-References: <39121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: build with gmime2 for now
+Date: Thu, 19 Apr 2018 13:43:57 +0000
+Message-ID: <39146.c382740954@nixpkgs.nixlore.dev>
+In-Reply-To: <39146@nixpkgs.nixlore.dev>
+References: <39146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39121#issuecomment-382740913
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146#issuecomment-382740954
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39121&attempt_id=4fbce543-0ddc-4357-9c77-ce319082990a)
+Yes, you could use that as well to test whether `notmuch show --decrypt` works as well.
 
-Attempted: pass, pass-otp
+If I understand [`id:87fu9nc59a.fsf@tethera.net`](https://notmuchmail.org/pipermail/notmuch/2017/025768.html) correctly, the SIGSEGV shouldn't happen with the current notmuch release and gmime 2:
+> This is fixed by either using gmime 3.0, notmuch 0.25.2, or notmuch master.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1
-gzipping man pages under /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1/lib  /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1/bin
-patching script interpreter paths in /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1
-/nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1/bin/pass: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1/bin/passmenu: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1...
-/nix/store/ljpsyxf3lnpfw1av0c4sb7b004ddf0n9-password-store-1.7.1
-/nix/store/njzkkgii26azm84h942mvk1h2r2ax2as-password-store-1.7.1
-```
+I followed the mailthread [`874lsn6c1h.fsf@oxij.org`](https://notmuchmail.org/pipermail/notmuch/2017/025211.html), seems like you already had similar problems some time ago :-)
+Back then, adding `gpgme` fixed it.
+
+It looks like recent gmime-3 doesn't call the `gpg` binary directly anymore (only in its testsuite), and uses `gpgme` exclusively, so not sure what's breaking here.
