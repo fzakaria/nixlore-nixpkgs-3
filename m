@@ -1,68 +1,92 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ratox: 0.4 -> 0.4.20180303
-Date: Thu, 19 Apr 2018 10:28:33 +0000
-Message-ID: <39147.patch.058df14f8148@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] qtox: 1.13.1 -> 1.15.0
+Date: Thu, 19 Apr 2018 10:28:34 +0000
+Message-ID: <39147.patch.88454d73b0c7@nixpkgs.nixlore.dev>
 In-Reply-To: <39147@nixpkgs.nixlore.dev>
 References: <39147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/058df14f81482e05fad93b017e8a8d45cea10db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/88454d73b0c72137eb04f30c0e053db139d71b2a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/ratox/default.nix       | 18 ++++++++++--------
- .../instant-messengers/ratox/ldlibs.patch      |  5 -----
- 2 files changed, 10 insertions(+), 13 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
+ .../instant-messengers/qtox/default.nix       | 31 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/ratox/default.nix b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-index 5d004db60e3a..add337d3f085 100644
---- a/pkgs/applications/networking/instant-messengers/ratox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-@@ -5,22 +5,24 @@ with stdenv.lib;
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index bbad5a681807..f7a56d47dbfa 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -1,19 +1,23 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig,
+-  libtoxcore,
+-  libpthreadstubs, libXdmcp, libXScrnSaver,
+-  qtbase, qtsvg, qttools, qttranslations,
+-  ffmpeg, filter-audio, libexif, libsodium, libopus,
+-  libvpx, openal, pcre, qrencode, sqlcipher }:
+-
+-mkDerivation rec {
++{ stdenv, mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
++, libtoxcore
++, libpthreadstubs, libXdmcp, libXScrnSaver
++, qtbase, qtsvg, qttools, qttranslations
++, ffmpeg, filter-audio, libexif, libsodium, libopus
++, libvpx, openal, pcre, qrencode, sqlcipher
++, AVFoundation ? null }:
++
++let
++  version = "1.15.0";
++  rev = "v${version}";
++
++in mkDerivation rec {
+   name = "qtox-${version}";
+-  version = "1.13.0";
  
- let
-   configFile = optionalString (conf!=null) (builtins.toFile "config.h" conf);
--in
- 
--stdenv.mkDerivation rec {
--  name = "ratox-0.4";
-+in stdenv.mkDerivation rec {
-+  name = "ratox-0.4.20180303";
- 
-   src = fetchgit {
-     url = "git://git.2f30.org/ratox.git";
--    rev = "0db821b7bd566f6cfdc0cc5a7bbcc3e5e92adb4c";
--    sha256 = "0wmf8hydbcq4bkpsld9vnqw4zfzf3f04vhgwy17nd4p5p389fbl5";
-+    rev = "269f7f97fb374a8f9c0b82195c21de15b81ddbbb";
-+    sha256 = "0bpn37h8jvsqd66fkba8ky42nydc8acawa5x31yxqlxc8mc66k74";
+   src = fetchFromGitHub {
+     owner  = "qTox";
+     repo   = "qTox";
+-    rev    = "v${version}";
+-    sha256 = "08x71p23d0sp0w11k8z3wf3k56iclmdq9x652n8ggidgyrdi9f6y";
++    sha256 = "1garwnlmg452b0bwx36rsh08s15q3zylb26l01iiwg4l9vcaldh9";
++    inherit rev;
    };
  
--  patches = [ ./ldlibs.patch ];
--
-   buildInputs = [ libtoxcore ];
+   buildInputs = [
+@@ -22,17 +26,18 @@ mkDerivation rec {
+     qtbase qtsvg qttranslations
+     ffmpeg filter-audio libexif libopus libsodium
+     libvpx openal pcre qrencode sqlcipher
+-  ];
++  ] ++ lib.optionals stdenv.isDarwin [ AVFoundation] ;
  
--  preConfigure = optionalString (conf!=null) "cp ${configFile} config.def.h";
-+  preConfigure = ''
-+    substituteInPlace config.mk \
-+      --replace '-lsodium -lopus -lvpx ' ""
-+
-+    ${optionalString (conf!=null) "cp ${configFile} config.def.h"}
-+  '';
+   nativeBuildInputs = [ cmake pkgconfig qttools ];
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   enableParallelBuilding = true;
  
-diff --git a/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch b/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
-deleted file mode 100644
-index 1406e7143107..000000000000
---- a/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
-+++ /dev/null
-@@ -1,5 +0,0 @@
----- a/config.mk
--+++ b/config.mk
--@@ -13 +13 @@ LDFLAGS  = -L/usr/local/lib
---LDLIBS   = -ltoxcore -ltoxav -ltoxencryptsave -lsodium -lopus -lvpx -lm -lpthread
--+LDLIBS   = -ltoxcore -ltoxav -ltoxencryptsave -lm -lpthread
+   cmakeFlags = [
+-    "-DGIT_DESCRIBE=${version}"
++    "-DGIT_DESCRIBE=${rev}"
+     "-DENABLE_STATUSNOTIFIER=False"
+     "-DENABLE_GTK_SYSTRAY=False"
+     "-DENABLE_APPINDICATOR=False"
++    "-DTIMESTAMP=1"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fea7f1e34415..e9224ecbe66e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17461,7 +17461,7 @@ with pkgs;
+ 
+   qtbitcointrader = callPackage ../applications/misc/qtbitcointrader { };
+ 
+-  qtox = libsForQt5.callPackage ../applications/networking/instant-messengers/qtox { ffmpeg = ffmpeg_2; };
++  qtox = libsForQt5.callPackage ../applications/networking/instant-messengers/qtox { };
+ 
+   qtpass = libsForQt5.callPackage ../applications/misc/qtpass { };
+ 
