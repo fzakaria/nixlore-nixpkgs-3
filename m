@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rw: init at 1.0
-Date: Thu, 19 Apr 2018 17:09:35 +0000
-Message-ID: <39150.c382811426@nixpkgs.nixlore.dev>
-In-Reply-To: <39150@nixpkgs.nixlore.dev>
-References: <39150@nixpkgs.nixlore.dev>
+Subject: Re: NixOS cloud images should not include references to regulatory.db
+Date: Thu, 19 Apr 2018 17:13:49 +0000
+Message-ID: <39107.c382812703@nixpkgs.nixlore.dev>
+In-Reply-To: <39107@nixpkgs.nixlore.dev>
+References: <39107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382811426
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39107#issuecomment-382812703
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes I think conditionally setting broken is the way to go, especially since it's *supposed" to work on Darwin.
-
-Great, thanks!
+AFAICT this is not a NixOS problem but rather kernel and/or ec2 problem since cfg80211 doesn't get loaded on e.g. QEMU (and that there's that non-NixOS thread you found).
