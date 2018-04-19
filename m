@@ -1,10 +1,12 @@
-From: "kamidon" <kamidon@users.noreply.github.com>
+From: "Keith Amidon" <keith@awakenetworks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome-boxes: fix USB redirection (#39129)
-Date: Thu, 19 Apr 2018 05:11:19 +0000
-Message-ID: <39133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome-boxes: fix USB redirection (#39129)
+Date: Thu, 19 Apr 2018 05:11:20 +0000
+Message-ID: <39133.patch.f63ddf903a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <39133@nixpkgs.nixlore.dev>
+References: <39133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39133/commits/f63ddf903a6d9b7f7fff675c4abb91c4ee998d34
 X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,34 @@ Content-Transfer-Encoding: 8bit
 This fixes USB redirection in gnome-boxes by ensuring that the
 required PolicyKit action policy file is installed in the spice-gtk
 package and adding that package to gnome-boxes propagatedUserEnvPkgs.
-
-###### Motivation for this change
-USB redirection stopped working for me and I needed it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I'm running with these modifications on my x86_64 NixOS laptop.
 ---
+ pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 2 ++
+ pkgs/development/libraries/spice-gtk/default.nix   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39133
-base-commit: 2d90138b3b90fb36db50a0954629b2f306795d5a
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+index 8921d70787ca..cd1b565409f2 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+@@ -24,6 +24,8 @@ in stdenv.mkDerivation rec {
+     meson ninja vala pkgconfig gettext itstool wrapGAppsHook gobjectIntrospection desktop-file-utils
+   ];
+ 
++  propagatedUserEnvPkgs = [ spice-gtk ];
++
+   buildInputs = [
+     libvirt-glib glib gtk3 gtkvnc libxml2
+     libvirt spice-gtk spice-protocol libsoup json-glib webkitgtk libosinfo systemd
+diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+index 0564459b24c0..05fd952eb2e8 100644
+--- a/pkgs/development/libraries/spice-gtk/default.nix
++++ b/pkgs/development/libraries/spice-gtk/default.nix
+@@ -52,7 +52,7 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig gettext libsoup autoreconfHook vala gobjectIntrospection ];
+ 
+-  PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "share/polkit-1/actions";
++  PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "$(out)/share/polkit-1/actions";
+ 
+   configureFlags = [
+     "--with-gtk3"
