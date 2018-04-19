@@ -1,15 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-utils from marketplace crash with space
-Date: Thu, 19 Apr 2018 04:06:17 +0000
-Message-ID: <39112.c382603907@nixpkgs.nixlore.dev>
-In-Reply-To: <39112@nixpkgs.nixlore.dev>
-References: <39112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Implement graphicsmagick-imagemagick-compat
+Date: Thu, 19 Apr 2018 04:37:15 +0000
+Message-ID: <39130.c382607945@nixpkgs.nixlore.dev>
+In-Reply-To: <39130@nixpkgs.nixlore.dev>
+References: <39130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39112#issuecomment-382603907
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39130#issuecomment-382607945
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LightDiscord: Indeed not good. Nice to see you already have a fix.
+Same motivation drove changes in https://github.com/NixOS/nixpkgs/pull/38181, FWIW.
+
+Haven't looked at this closely but at a high level I'm strongly in favor, esp with folks from Arch and Debian leading the way.
