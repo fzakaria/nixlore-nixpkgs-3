@@ -1,15 +1,18 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: procps-ng 3.3.13 source changed?
-Date: Thu, 19 Apr 2018 15:16:23 +0000
-Message-ID: <39154.c382774736@nixpkgs.nixlore.dev>
-In-Reply-To: <39154@nixpkgs.nixlore.dev>
-References: <39154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rw: init at 1.0
+Date: Thu, 19 Apr 2018 15:16:57 +0000
+Message-ID: <39150.c382774928@nixpkgs.nixlore.dev>
+In-Reply-To: <39150@nixpkgs.nixlore.dev>
+References: <39150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39154#issuecomment-382774736
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382774928
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too get `0l2xfm3vr8qpzvdnkcvmfj1rdw6lxx840zw9vp0z9f008y5fc31g`.
+We might be able to hack it in without updating. It's actually pretty simple and lots of things use clock_gettime.
+
+https://opensource.apple.com/source/Libc/Libc-1158.1.2/gen/clock_gettime.c.auto.html
+https://opensource.apple.com/source/Libc/Libc-1158.1.2/include/time.h.auto.html
