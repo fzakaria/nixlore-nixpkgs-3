@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: build broken with gnupg 2.2.6 (18.03)
-Date: Thu, 19 Apr 2018 09:31:04 +0000
-Message-ID: <39124.c382671838@nixpkgs.nixlore.dev>
-In-Reply-To: <39124@nixpkgs.nixlore.dev>
-References: <39124@nixpkgs.nixlore.dev>
+Subject: Re: teamviewer is out of date
+Date: Thu, 19 Apr 2018 09:34:02 +0000
+Message-ID: <39070.c382672669@nixpkgs.nixlore.dev>
+In-Reply-To: <39070@nixpkgs.nixlore.dev>
+References: <39070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39124#issuecomment-382671838
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39070#issuecomment-382672669
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems notmuch isn't able to get the `sigstatus` from `GMime`.
-
-I did not yet look on whether this is related to the changes documented in https://github.com/jstedfast/gmime/commit/80e7e96e26c1f0fe44b9a0237210f4d1298817c5.
-
-https://github.com/flokli/notmuch/commit/f7dc4cf8958702d338763364281802e9487f2eaf would mark those tests as broken, but this doesn't really help if `sigstatus` handling in notmuch is broken…
+I tried to do a quick version bump but it's not that simple. Looks like they made major changes in TeamViewer 13, including migration from qt4 to qt5 and some internal refactoring. Couldn't get it to build in the time I was willing to spend.
