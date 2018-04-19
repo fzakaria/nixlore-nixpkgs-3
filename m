@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible_2_5: init at 2.5.0
-Date: Thu, 19 Apr 2018 16:57:16 +0000
-Message-ID: <38109.merged.1524157036@nixpkgs.nixlore.dev>
-In-Reply-To: <38109@nixpkgs.nixlore.dev>
-References: <38109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: disable parallel building
+Date: Thu, 19 Apr 2018 17:23:56 +0000
+Message-ID: <38488.merged.1524158636@nixpkgs.nixlore.dev>
+In-Reply-To: <38488@nixpkgs.nixlore.dev>
+References: <38488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38109
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38488
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 443af66526b740572a5d309cbb8634f1bc9da5e9.
+Merged into release-18.03 as bee61947a2c93ffa4a77764cd5f51ce28f056602.
