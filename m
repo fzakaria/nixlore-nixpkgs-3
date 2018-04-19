@@ -1,36 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appdaemon: 3.0.0 -> 3.0.1
-Date: Thu, 19 Apr 2018 06:52:58 +0000
-Message-ID: <39139.patch.8886cadda9a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: 3.0.0 -> 3.0.1
+Date: Thu, 19 Apr 2018 07:03:11 +0000
+Message-ID: <39139.c382632260@nixpkgs.nixlore.dev>
 In-Reply-To: <39139@nixpkgs.nixlore.dev>
 References: <39139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39139/commits/8886cadda9a40bf6eef9ce7386849a7af36a4da7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39139#issuecomment-382632260
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/appdaemon.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39139&attempt_id=5f7a0c46-d194-45f4-9553-d5362078310a)
 
-diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
-index a6119e58d7cf..493131795034 100644
---- a/pkgs/servers/home-assistant/appdaemon.nix
-+++ b/pkgs/servers/home-assistant/appdaemon.nix
-@@ -33,11 +33,11 @@ let
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "appdaemon";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "ed925d3cb25db2c3f57304a0bca8fd0d9072d7ffe347ac5fcf68c4a30b7f1721";
-+    sha256 = "ad16773da21e34e258970bf5740d1634a36c8202ac72c6925d960308ef1c58cf";
-   };
- 
-   propagatedBuildInputs = with python.pkgs; [
+Attempted: appdaemon
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/1ar698053f9n18jincrxkw954ngx22mn-appdaemon-3.0.1
+head: error writing 'standard output': Broken pipe
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+head: write error: Broken pipe
+checking for references to /build in /nix/store/1ar698053f9n18jincrxkw954ngx22mn-appdaemon-3.0.1...
+wrapping `/nix/store/1ar698053f9n18jincrxkw954ngx22mn-appdaemon-3.0.1/bin/appdaemon'...
+/nix/store/1ar698053f9n18jincrxkw954ngx22mn-appdaemon-3.0.1
+```
