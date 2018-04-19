@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Implement graphicsmagick-imagemagick-compat
-Date: Wed, 18 Apr 2018 23:34:56 +0000
-Message-ID: <39130.c382561900@nixpkgs.nixlore.dev>
-In-Reply-To: <39130@nixpkgs.nixlore.dev>
-References: <39130@nixpkgs.nixlore.dev>
+Subject: Re: USB redirection not working in gnome-boxes, missing PolicyKit file from spice-gtk?
+Date: Thu, 19 Apr 2018 00:17:14 +0000
+Message-ID: <39129.c382569032@nixpkgs.nixlore.dev>
+In-Reply-To: <39129@nixpkgs.nixlore.dev>
+References: <39129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39130#issuecomment-382561900
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39129#issuecomment-382569032
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39130&attempt_id=596043ec-8b46-4352-9acc-a35987c7ecf9)
+The polkitdir path change was done by me in 82f626702314928c9c8f4ea309430e3aa0680d57, for make-based projects, using `$(out)` in the variable is acceptable solution (did the same e.g. in fe21f168572e7033257ddd83605a417ad3fa8954).
 
-Attempted: graphicsmagick-imagemagick-compat, rivet
+The path should be linked correctly with `security.polkit.enable = true;`.
 
-Partial log (click to expand)
-```
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-mkanalysis-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-findid-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-config-wrapped: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/bash"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-cmphistos-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-buildplugin-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/bash"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.rivet-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0/bin/.make-plots-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/pmsj5p5hj9ylj9lnpd0n1vr37m6kl4sa-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0...
-/nix/store/pclyka5k6y5ic8gbjj8z467r8skchj61-graphicsmagick-imagemagick-compat-1.3.28
-/nix/store/2crz2wghxhsdjkjxgvkjg1vczqv0d7wi-rivet-2.6.0
-```
+I if is not, `spice-gtk` is probably not listed in `systemPackages`, maybe we need to add it to `gnome-boxes`’s `propagatedUserEnvPkgs`.
