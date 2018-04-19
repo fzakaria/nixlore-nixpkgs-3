@@ -1,31 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rubiks: init at 20070917
-Date: Thu, 19 Apr 2018 17:29:58 +0000
-Message-ID: <38803.rc182825474@nixpkgs.nixlore.dev>
-In-Reply-To: <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
-References: <38803@nixpkgs.nixlore.dev> <38803.patch.1403a614b889@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 17:32:35 +0000
+Message-ID: <38803.c382818381@nixpkgs.nixlore.dev>
+In-Reply-To: <38803@nixpkgs.nixlore.dev>
+References: <38803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#discussion_r182825474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#issuecomment-382818381
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/rubiks/default.nix b/pkgs/development/libraries/science/math/rubiks/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "http://mirrors.mit.edu/sage/spkg/upstream/rubiks/rubiks-${version}.tar.bz2";
-> +    sha256 = "0zdmkb0j1kyspdpsszzb2k3279xij79jkx0dxd9f3ix1yyyg3yfq";
-> +  };
-> +
-> +  preConfigure = ''
-> +    export INSTALL="${coreutils}/bin/install"
+I'm inclined to merge this. 4 patches is a lot but not ridiculous. Eventually we will have "inclusion" rules for what can go in Nixpkgs but right now there are none AFAIK (except maybe against nonfree stuff).
 
-You can actually do this as an attribute instead of configure:
-
-```
-INSTALL="${coreutils}/bin/install";
-```
+@GrahamcOfBorg build rubiks
