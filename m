@@ -1,48 +1,83 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] musl-utils: init, group various utilities sometimes needed
-Date: Thu, 19 Apr 2018 22:42:17 +0000
-Message-ID: <39176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] musl-utils: init
+Date: Thu, 19 Apr 2018 22:42:18 +0000
+Message-ID: <39176.patch.19a3d97c9c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <39176@nixpkgs.nixlore.dev>
+References: <39176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39176/commits/19a3d97c9c5f0e4e63eccadb4feb93c5788aef4e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most important motivation was to provide the `iconv` utility
-to satisfy docbook2x's need for it, particularly because that
-package is now needed to build 'git' and so blocks many things.
-
-Instead of adding another file containing another almost-identical
-nix expression for building these tools, instead build them together
-in a new combined package.
-
-When #38822 is ready, we can just drop getconf/getent from this
-(and perhaps rename to musl-iconv or something).
-
-FWIW another alternative is to use `libiconvReal` as a nativeBuildInput
-for docbook2x -- however it seems that may cause some problems with
-mixing the utility from one libiconv with library from another.
-
-Honestly, not sure if that's a real concern but seems
-better to avoid it altogether with this instead :).
-
-In the future we may want a top-level `iconv` package or to
-provide this utility in the `libiconv` created for each platform.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Replaces musl-getconf, musl-getent, adds iconv util.
 ---
+ pkgs/os-specific/linux/musl/utils.nix | 33 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       | 12 ++--------
+ 2 files changed, 35 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/musl/utils.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39176
-base-commit: cd5dfa1f883c9e7183e493f4dc35cbe624082676
+diff --git a/pkgs/os-specific/linux/musl/utils.nix b/pkgs/os-specific/linux/musl/utils.nix
+new file mode 100644
+index 000000000000..3e8bb0b06479
+--- /dev/null
++++ b/pkgs/os-specific/linux/musl/utils.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl }:
++
++let
++  rev = "89a718d88ec7466e721f3bbe9ede5ffe58061d78";
++  fetchUtil = n: v: fetchurl {
++    name = "${n}.c";
++    url = "https://raw.githubusercontent.com/alpinelinux/aports/${rev}/main/musl/${n}.c";
++    sha256 = v;
++  };
++
++in stdenv.mkDerivation {
++  name = "musl-utils";
++
++  srcs = stdenv.lib.mapAttrsToList fetchUtil {
++    getconf = "0z14ml5343p5gapxw9fnbn2r72r7v2gk8662iifjrblh6sxhqzfq";
++    getent = "0b4jqnsmv1hjgcz7db3vd61k682aphl59c3yhwya2q7mkc6g48xk";
++    iconv = "1mzxnc2ncq8lw9x6n7p00fvfklc9p3wfv28m68j0dfz5l8q2k6pp";
++  };
++
++  unpackPhase = ":";
++
++  buildPhase = ''
++    mkdir -p bin
++    for x in $srcs; do
++      $CC $x -o bin/$(basename $(stripHash $x) .c)
++    done
++  '';
++
++  installPhase = ''
++    mkdir -p $out
++    mv bin $out/
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2618fce479d..95cd009126ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13734,16 +13734,8 @@ with pkgs;
+ 
+   musl = callPackage ../os-specific/linux/musl { };
+   musl-fts = callPackage ../os-specific/linux/musl/fts.nix { };
+-  musl-getconf = callPackage ../os-specific/linux/musl/getconf.nix { };
+-  musl-getent = callPackage ../os-specific/linux/musl/getent.nix { };
+-  getent =
+-    if hostPlatform.isMusl then musl-getent
+-    # This may not be right on other platforms, but preserves existing behavior
+-    else /* if hostPlatform.libc == "glibc" then */ glibc.bin;
+-
+-  getconf =
+-    if hostPlatform.isMusl then musl-getconf
+-    else lib.getBin stdenv.cc.libc;
++
++  musl-utils = callPackage ../os-specific/linux/musl/utils.nix { };
+ 
+   nettools = if stdenv.isLinux then callPackage ../os-specific/linux/net-tools { }
+              else unixtools.nettools;
