@@ -1,17 +1,24 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: build with gmime2 for now
-Date: Thu, 19 Apr 2018 16:35:24 +0000
-Message-ID: <39146.c382800748@nixpkgs.nixlore.dev>
-In-Reply-To: <39146@nixpkgs.nixlore.dev>
-References: <39146@nixpkgs.nixlore.dev>
+Subject: [requeste] gede: 2.0.4 -> latest (2.6.x?)
+Date: Thu, 19 Apr 2018 16:41:51 +0000
+Message-ID: <39162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146#issuecomment-382800748
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39162
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. Hm. I don't think it's likely that things will really break if some tests fail with small output differences.
+## Issue description
 
-We could also just keep the previous version of gmime3 just for notmuch. (Which is the best solution, IMHO.)
+Our gede seems rather old--can someone look at updating it? :grin:
+
+Currently, latest is here:
+
+http://acidron.com/gede/pmwiki.php?n=Blogge.2018-02-13-gede-2-6-1-0lambda15nd-2-4-3-0lambda15eleased
+
+Probably makes sense to move to qt5 in the process, assuming that's no trouble.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39162
