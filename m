@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: build with gmime2 for now
-Date: Thu, 19 Apr 2018 10:26:47 +0000
-Message-ID: <39146.c382686857@nixpkgs.nixlore.dev>
-In-Reply-To: <39146@nixpkgs.nixlore.dev>
-References: <39146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tox: libtoxcore and assorted tox client updates
+Date: Thu, 19 Apr 2018 10:28:31 +0000
+Message-ID: <39147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146#issuecomment-382686857
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39146&attempt_id=86ce26a4-edb3-4a71-af43-f37226306776)
+###### Motivation for this change
 
-Attempted: notmuch
+libtoxcore made breaking changes in 0.2 so we now carry both 0.1 and 0.2 for use by the various clients.
 
-Partial log (click to expand)
-```
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/23rzj0r9ppin4miz7bm437inz7gab7qq-notmuch-0.26.1
-```
+Cc @ehmry  @viric @jgeerds @akaWolf @domenkozar @cleverca22 @obadz
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39147
+base-commit: f12b93162a134cf9bfa4fcdaf10966922fbec6f7
