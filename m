@@ -1,27 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visualvm: 1.3.9 -> 1.4
-Date: Thu, 19 Apr 2018 14:40:23 +0000
-Message-ID: <39095.rc182770193@nixpkgs.nixlore.dev>
-In-Reply-To: <39095.rc182613891@nixpkgs.nixlore.dev>
-References: <39095@nixpkgs.nixlore.dev> <39095.rc182613891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: build with gmime2 for now
+Date: Thu, 19 Apr 2018 14:41:32 +0000
+Message-ID: <39146.c382762315@nixpkgs.nixlore.dev>
+In-Reply-To: <39146@nixpkgs.nixlore.dev>
+References: <39146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39095#discussion_r182770193
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146#issuecomment-382762315
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
-> @@ -1,27 +1,27 @@
-> [...]
-> -    url = "https://github.com/visualvm/visualvm.src/releases/download/1.3.9/visualvm_139.zip";
-> -    sha256 = "1gkdkxssh51jczhgv680i42jjrlia1vbpcqhxvf45xcq9xj95bm5";
-> +    url = "https://github.com/visualvm/visualvm.src/releases/download/${version}/visualvm_${builtins.replaceStrings ["."] [""]  version}.zip";
-> +    sha256 = "0qpkal3yc8c8di4dmdglq54a4m7hciqximn5n6hwx2zqnfwx909z";
-> +  };
-> +
-> +  desktopItem = makeDesktopItem {
-> +      name = "visualvm";
+Let me cite myself from the thread
 
-Per https://standards.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html the supported formats are png, xpm, and svg.
+> It fixes the SIGSEGV, but, as with my patch, without some more code
+> around those NULLs `notmuch search --format=sexp --decrypt` simply
+> produces empty bodies (`:body ()`) for suspect messages. That breaks
+> rendering of those messages in `notmuch.el` (it fails with some
+> exception and stops rendering the rest of the thread; which is better
+> than rendering no messages in the thread, but still very far from
+> ideal). This solution also doesn't print any content when it could (in
+> case of an invalid signature).
+>
+> Compiling with gmime-3.0.1, on the other hand, works perfectly. It just
+> shows that the signature is invalid and that's it, the rest of the
+> message and the rest of the thread renders perfectly. The problem with
+> gmime-3.0.1, as my other message still stuck in moderation shows, is
+> that a lot of other tests fail with some silly differences in the
+> produced JSONs.
+
+Did you check that encrypted threads render correctly with gmime2? Last time I checked, they did not.
