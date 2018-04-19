@@ -1,17 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tlevine" <tlevine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuild causes sudo to be required to adjust screen brightness
-Date: Mon, 16 Apr 2018 21:56:40 +0000
-Message-ID: <14168.c381763106@nixpkgs.nixlore.dev>
-In-Reply-To: <14168@nixpkgs.nixlore.dev>
-References: <14168@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: reports are displayed as HTML text rather than being rendered
+Date: Thu, 19 Apr 2018 14:20:56 +0000
+Message-ID: <14105.c382755026@nixpkgs.nixlore.dev>
+In-Reply-To: <14105@nixpkgs.nixlore.dev>
+References: <14105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14168#issuecomment-381763106
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14105#issuecomment-382755026
+X-GitHub-Login: tlevine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, GNOME Shell is using DBus to call `org.gnome.SettingsDaemon.Power.Screen` interface. The interface is provided by `${gnome3.gnome-settings-daemon}/libexec/gsd-power` but it is just a program ran by [XDG autostart](https://specifications.freedesktop.org/autostart-spec/autostart-spec-latest.html), not a systemd service, so it is not restarted when the service is updated. This might fix that: https://bugzilla.gnome.org/show_bug.cgi?id=758413
+John Ralls has responded to my inquiry:
+> > On Mar 31, 2018, at 11:18 AM, Thomas Levine <_@thomaslevine.com> wrote:
+> >
+> > We have managed to package GNUCash in Nix such that reports are rendered
+> > as text rather than HTML. That is, the HTML source code is displayed as
+> > text rather than as rendered tables and lines and styled text.
+> > https://github.com/NixOS/nixpkgs/issues/14105
+> >
+> > Does anyone have ideas of what we have done wrong?
 
-**Edit:** I tried killing `gsd-power` but it killed my session.
+> I'd have to guess that you're not getting webkit properly integrated or that there's something wrong with the webkit build. Start by looking closely at the build output for libgncmodule-html.
+>
+> Regards,
+> John Ralls
+
+I suggest that the next step is to follow Mr. Ralls's suggestion.
+That said, I personally will not look further at the GNUCash packaging
+at the moment.
