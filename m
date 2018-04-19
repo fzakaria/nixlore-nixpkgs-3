@@ -1,38 +1,71 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] toxic: 0.7.2 -> 0.8.2
-Date: Thu, 19 Apr 2018 10:28:35 +0000
-Message-ID: <39147.patch.3f454bc90f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] utox: 0.16.1 -> 0.17.0
+Date: Thu, 19 Apr 2018 10:28:36 +0000
+Message-ID: <39147.patch.8ce658796604@nixpkgs.nixlore.dev>
 In-Reply-To: <39147@nixpkgs.nixlore.dev>
 References: <39147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/3f454bc90f2c569f237b9df56db75bbedd2feae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/8ce6587966040ab03a2f7d1d26223bed59c65cbe
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/toxic/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/utox/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-index 4934a7374058..8a45e988c07d 100644
---- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+index 9c208dd52a83..e139904fee53 100644
+--- a/pkgs/applications/networking/instant-messengers/utox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
+@@ -1,16 +1,18 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
+-, libXrender, fontconfig, libXext, libXft, utillinux, git, libsodium, libopus, check }:
++{ stdenv, lib, fetchFromGitHub, check, cmake, pkgconfig
++, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
++, libXrender, fontconfig, libXext, libXft, utillinux, libsodium, libopus }:
  
  stdenv.mkDerivation rec {
-   name = "toxic-${version}";
--  version = "0.7.2";
-+  version = "0.8.2";
+   name = "utox-${version}";
+ 
+-  version = "0.16.1";
++  version = "0.17.0";
  
    src = fetchFromGitHub {
-     owner  = "Tox";
-     repo   = "toxic";
+     owner  = "uTox";
+     repo   = "uTox";
      rev    = "v${version}";
--    sha256 = "1kws6bx5va1wc0k6pqihrla91vicxk4zqghvxiylgfbjr1jnkvwc";
-+    sha256 = "0fwmk945nip98m3md58y3ibjmzfq25hns3xf0bmbc6fjpww8d5p5";
+-    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
++    sha256 = "12wbq883il7ikldayh8hm0cjfrkp45vn05xx9s1jbfz6gmkidyar";
++    fetchSubmodules = true;
    };
  
-   makeFlags = [ "PREFIX=$(out)"];
+   buildInputs = [
+@@ -20,16 +22,20 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    cmake git pkgconfig check
++    check cmake pkgconfig
+   ];
+ 
+   cmakeFlags = [
+-    "-DENABLE_UPDATER=OFF"
+-  ] ++ stdenv.lib.optional (!doCheck) "-DENABLE_TESTS=OFF";
++    "-DENABLE_AUTOUPDATE=OFF"
++  ] ++ lib.optional (doCheck) "-DENABLE_TESTS=ON";
+ 
+-  doCheck = true;
++  doCheck = stdenv.isLinux;
+ 
+-  checkTarget = "test";
++  checkPhase = ''
++    runHook preCheck
++    ctest -VV
++    runHook postCheck
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Lightweight Tox client";
