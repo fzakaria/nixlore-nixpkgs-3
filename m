@@ -1,65 +1,25 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The result of (nixos-install && nixos-enter) lacks the /tmp directory
-Date: Thu, 19 Apr 2018 07:57:19 +0000
-Message-ID: <39140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-small.nix: disable predictable-interface-names test
+Date: Thu, 19 Apr 2018 08:55:55 +0000
+Message-ID: <39141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39140
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39141
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I have a process that creates a "clean" NixOS filesystem tree for later usage. First, I create the minimal NixOS configuration files at $ROOT/etc/nixos, then I run:
-```
-nixos-install --no-bootloader --no-root-passwd --root "$ROOT"
-nixos-enter --root "$ROOT" -- true
-```
-(Before 18.03, it worked without `nixos-enter`. I'm not very happy that now I need an additional step, and I'll probably create a separate issue about this. But I can understand that `nixos-install` creates a minimal installation and `nixos-enter` activates it.)
+Remove `vm-test-run-predictableInterface-names-with-networkd` from `tested` job, as it failed non-deterministically due to a race condition (#39069), which kept the "small" nixos channels from updating.
 
-I expect to be able to chroot into the resulting filesystem tree and have a fully-working NixOS system. However, these steps don't create the `/tmp` directory, which prevents `nixos-rebuild` from working:
-```
-[root@nixos-seed:/]# nixos-rebuild dry-build
-mktemp: failed to create directory via template ‘/tmp/nixos-rebuild.XXXXXX’: No such file or directory
-```
-### Steps to reproduce
+This is a temporary fix and should be reverted after #39069 is fixed.
 
-Build the NixOS tree:
-```
-mkdir seed
-mkdir -p seed/etc/nixos
-cat >seed/etc/nixos/configuration.nix <<END
-{ config, pkgs, ... }:
-{
-  boot.loader.grub.enable = true;
-  boot.loader.grub.version = 2;
-  boot.loader.grub.device = "/dev/dummy";
-
-  fileSystems."/" =
-    { device = "/dev/dummy";
-      fsType = "ext4";
-    };
-}
-END
-nixos-install --no-bootloader --no-root-passwd --root $(realpath seed)
-nixos-enter --root $(realpath seed) -- true
-```
-Then try to work in it:
-```
-nixos-enter --root $(realpath seed) -- nixos-rebuild dry-build
-```
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.34, NixOS, 18.03.132021.c0c5571ec1a (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(paul): `""`
- - channels(root): `"nixos-18.03.132021.c0c5571ec1a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+The failing test is also part of the `nixos:release-combined` hydra jobset (but not a constituent of `tested` there) so it will still be run and allow us to track the issue.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39140
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39141
+base-commit: 12ce0db1bffb048fbf81a852aed7240aedc31757
