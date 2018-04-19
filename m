@@ -1,71 +1,70 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] utox: 0.16.1 -> 0.17.0
-Date: Thu, 19 Apr 2018 10:28:36 +0000
-Message-ID: <39147.patch.8ce658796604@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] toxvpn: 2017-06-25 -> 2018-04-17
+Date: Thu, 19 Apr 2018 10:28:37 +0000
+Message-ID: <39147.patch.8811d1d384d3@nixpkgs.nixlore.dev>
 In-Reply-To: <39147@nixpkgs.nixlore.dev>
 References: <39147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/8ce6587966040ab03a2f7d1d26223bed59c65cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147/commits/8811d1d384d38962927450cf8f69d675f72ee80a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/utox/default.nix       | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/tools/networking/toxvpn/default.nix | 19 ++++++++-----------
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
-index 9c208dd52a83..e139904fee53 100644
---- a/pkgs/applications/networking/instant-messengers/utox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
--, libXrender, fontconfig, libXext, libXft, utillinux, git, libsodium, libopus, check }:
-+{ stdenv, lib, fetchFromGitHub, check, cmake, pkgconfig
-+, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
-+, libXrender, fontconfig, libXext, libXft, utillinux, libsodium, libopus }:
+diff --git a/pkgs/tools/networking/toxvpn/default.nix b/pkgs/tools/networking/toxvpn/default.nix
+index c7fa1c7a2719..ccb9f3bc0d6b 100644
+--- a/pkgs/tools/networking/toxvpn/default.nix
++++ b/pkgs/tools/networking/toxvpn/default.nix
+@@ -1,25 +1,22 @@
+ { stdenv, fetchFromGitHub, cmake, nlohmann_json,
+-libtoxcore, libsodium, systemd, libcap, zeromq }:
++  libtoxcore, libsodium, libcap, zeromq,
++  systemd ? null }:
  
- stdenv.mkDerivation rec {
-   name = "utox-${version}";
+ with stdenv.lib;
  
--  version = "0.16.1";
-+  version = "0.17.0";
+-let
+-  systemdOrNull = if stdenv.system == "x86_64-darwin" then null else systemd;
+-  if_systemd = optional (systemdOrNull != null);
+-in stdenv.mkDerivation rec {
+-  name = "toxvpn-${version}";
+-  version = "2017-06-25";
++stdenv.mkDerivation rec {
++  name = "toxvpn-2018-04-17";
  
    src = fetchFromGitHub {
-     owner  = "uTox";
-     repo   = "uTox";
-     rev    = "v${version}";
--    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
-+    sha256 = "12wbq883il7ikldayh8hm0cjfrkp45vn05xx9s1jbfz6gmkidyar";
-+    fetchSubmodules = true;
+     owner  = "cleverca22";
+     repo   = "toxvpn";
+-    rev    = "7bd6f169d69c511affa8c9672e8f794e4e205a44";
+-    sha256 = "1km8hkrxmrnca1b49vbw5kyldayaln5plvz78vhf8325r6c5san0";
++    rev    = "dc766f98888f500ea51f002f59007eac3f3a0a06";
++    sha256 = "19br3fmrdm45fvymj9kvwikkn8m657yd5fkhx6grv35ckrj83mxz";
    };
  
-   buildInputs = [
-@@ -20,16 +22,20 @@ stdenv.mkDerivation rec {
-   ];
+   buildInputs = [ libtoxcore nlohmann_json libsodium zeromq ]
+-    ++ if_systemd systemd
+-    ++ optional (stdenv.system != "x86_64-darwin") libcap;
++    ++ optionals stdenv.isLinux [ libcap systemd ];
++
+   nativeBuildInputs = [ cmake ];
  
-   nativeBuildInputs = [
--    cmake git pkgconfig check
-+    check cmake pkgconfig
-   ];
+   cmakeFlags = optional stdenv.isLinux [ "-DSYSTEMD=1" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9224ecbe66e..c60f99b82cb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5220,7 +5220,7 @@ with pkgs;
  
-   cmakeFlags = [
--    "-DENABLE_UPDATER=OFF"
--  ] ++ stdenv.lib.optional (!doCheck) "-DENABLE_TESTS=OFF";
-+    "-DENABLE_AUTOUPDATE=OFF"
-+  ] ++ lib.optional (doCheck) "-DENABLE_TESTS=ON";
+   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
  
--  doCheck = true;
-+  doCheck = stdenv.isLinux;
+-  toxvpn = callPackage ../tools/networking/toxvpn { };
++  toxvpn = callPackage ../tools/networking/toxvpn { libtoxcore = libtoxcore_0_1; };
  
--  checkTarget = "test";
-+  checkPhase = ''
-+    runHook preCheck
-+    ctest -VV
-+    runHook postCheck
-+  '';
+   tpmmanager = callPackage ../applications/misc/tpmmanager { };
  
-   meta = with stdenv.lib; {
-     description = "Lightweight Tox client";
