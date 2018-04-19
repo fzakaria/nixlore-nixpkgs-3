@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysstat: 11.7.2 -> 11.7.3
-Date: Thu, 19 Apr 2018 03:00:51 +0000
-Message-ID: <38694.merged.1524106851@nixpkgs.nixlore.dev>
-In-Reply-To: <38694@nixpkgs.nixlore.dev>
-References: <38694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantailor-advanced: 1.0.12 -> 1.0.14
+Date: Thu, 19 Apr 2018 03:01:06 +0000
+Message-ID: <38697.merged.1524106866@nixpkgs.nixlore.dev>
+In-Reply-To: <38697@nixpkgs.nixlore.dev>
+References: <38697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38697
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66273cce0e9eaeb4b784d59c7c79de72862a7209.
+Merged into master as 117b79d2bf4cbfa8534dc85d271be813f051b13c.
