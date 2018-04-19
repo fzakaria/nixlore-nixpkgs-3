@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split up pkgs/development/libraries
-Date: Thu, 19 Apr 2018 19:50:49 +0000
-Message-ID: <39169.c382859666@nixpkgs.nixlore.dev>
-In-Reply-To: <39169@nixpkgs.nixlore.dev>
-References: <39169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.vulkan: Fix dependency for vulkan
+Date: Thu, 19 Apr 2018 19:52:01 +0000
+Message-ID: <39163.c382860014@nixpkgs.nixlore.dev>
+In-Reply-To: <39163@nixpkgs.nixlore.dev>
+References: <39163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39169#issuecomment-382859666
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39163#issuecomment-382860014
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, the flat structure would have to use keywords of some sort (meta.keywords = [ "networking" "videos" "gtk" ] ?) in the expression files to maintain the grouping we have today with hierarchy. It's a trade-off.
+Considering that this update is already in `haskell-updates` @ 69ede59f3d0a6de6dbd6771f522144944960d746, I think we can just wait a day or two until the branch gets merged into master. OK?
