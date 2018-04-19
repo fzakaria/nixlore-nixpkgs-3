@@ -1,21 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: refactor (fx, clenup, description, cosmetics, add maintainer)
-Date: Thu, 19 Apr 2018 00:20:08 +0000
-Message-ID: <39117.rc182605335@nixpkgs.nixlore.dev>
-In-Reply-To: <39117.patch.9b4b21c6abba@nixpkgs.nixlore.dev>
-References: <39117@nixpkgs.nixlore.dev> <39117.patch.9b4b21c6abba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visualvm: 1.3.9 -> 1.4
+Date: Thu, 19 Apr 2018 01:12:03 +0000
+Message-ID: <39095.rc182611585@nixpkgs.nixlore.dev>
+In-Reply-To: <39095.rc182517309@nixpkgs.nixlore.dev>
+References: <39095@nixpkgs.nixlore.dev> <39095.rc182517309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39117#discussion_r182605335
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39095#discussion_r182611585
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -37,15 +37,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "visualvm-1.3.9";
+> +  name = "visualvm-1.4";
 >  
->    nativeBuildInputs = [
->      cmake python2 pkgconfig yasm autoconf automake libtool m4
+>    src = fetchzip {
+> -    url = "https://github.com/visualvm/visualvm.src/releases/download/1.3.9/visualvm_139.zip";
+> -    sha256 = "1gkdkxssh51jczhgv680i42jjrlia1vbpcqhxvf45xcq9xj95bm5";
+> +    url = "https://github.com/visualvm/visualvm.src/releases/download/1.4/visualvm_14.zip";
 
-With cmake, it is a good idea to also use `ninja`.
+Ok I will try it out.
