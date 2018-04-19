@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split up pkgs/development/libraries
-Date: Thu, 19 Apr 2018 21:44:35 +0000
-Message-ID: <39169.c382890396@nixpkgs.nixlore.dev>
-In-Reply-To: <39169@nixpkgs.nixlore.dev>
-References: <39169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable some imake builds on darwin
+Date: Thu, 19 Apr 2018 21:46:19 +0000
+Message-ID: <39173.rc182894083@nixpkgs.nixlore.dev>
+In-Reply-To: <39173.rc182880496@nixpkgs.nixlore.dev>
+References: <39173@nixpkgs.nixlore.dev> <39173.rc182880496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39169#issuecomment-382890396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39173#discussion_r182894083
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess hierarchy kind of makes sense for applications, for example, you might want to test something in a multiple WMs. For libraries, however, it is less useful, since you generally know the library you want to use and there are not multiple implementations (maybe `libc` is an exception). Actually, it might be even kind of annoying – I was typing `less p/d/l/colord` and then pressing `tab` key like crazy but the library just was not where I would expect it.
+> diff --git a/pkgs/games/xskat/default.nix b/pkgs/games/xskat/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation {
+>    src = fetchurl {
+>      inherit (s) url sha256;
+>    };
+> +  preBuild = ''
+> +    substituteInPlace makefile --replace '/usr/bin/' "" \
+
+`-rw-r--r--   1 lnl  staff    1679 Mar  8  2000 Makefile`
