@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: init at 0.2.3
-Date: Thu, 19 Apr 2018 04:39:18 +0000
-Message-ID: <39123.c382608238@nixpkgs.nixlore.dev>
-In-Reply-To: <39123@nixpkgs.nixlore.dev>
-References: <39123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Implement graphicsmagick-imagemagick-compat
+Date: Thu, 19 Apr 2018 04:45:29 +0000
+Message-ID: <39130.c382608998@nixpkgs.nixlore.dev>
+In-Reply-To: <39130@nixpkgs.nixlore.dev>
+References: <39130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123#issuecomment-382608238
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39130#issuecomment-382608998
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fwiw `tree --du` or so produces something similar. But that doesn't mean dust isn't welcome!
+@dtzWill I was thinking about a similar solution to override imagemagick. I see you introduce ```imagemagick_tiff``` that branches off ```imagemagick_light```. In my case I would need a similar ```imagemagick_png```. Perhaps a more reusable attribute would be ```imagemagick_nosvg``` to come without librsvg.
