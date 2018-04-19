@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: build with gmime2 for now
-Date: Thu, 19 Apr 2018 13:56:42 +0000
-Message-ID: <39146.c382745646@nixpkgs.nixlore.dev>
-In-Reply-To: <39146@nixpkgs.nixlore.dev>
-References: <39146@nixpkgs.nixlore.dev>
+Subject: procps-ng 3.3.13 source changed?
+Date: Thu, 19 Apr 2018 13:57:28 +0000
+Message-ID: <39154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39146#issuecomment-382745646
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39154
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39146&attempt_id=ce4598ee-740a-4f71-95f4-a6feb61e888b)
+## Issue description
 
-Attempted: notmuch
+Building procps-ng from current master gives:
+```
+trying https://gitlab.com/procps-ng/procps/repository/archive.tar.gz?ref=v3.3.13
+unpacking source archive /dev/shm/nix-build-source.drv-0/archive.tar.gz?ref=v3.3.13
+fixed-output derivation produced path '/nix/store/djgz5mj4sw2d8wba3jh3zwk6kns5ravy-source' with sha256 hash '0l2xfm3vr8qpzvdnkcvmfj1rdw6lxx840zw9vp0z9f008y5fc31g' instead of the expected hash '0r3h9adhqi5fi62lx65z839fww35lfh2isnknhkaw71xndjpzr0q'
+```
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1
-shrinking /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1/lib/libnotmuch.so.5.1.0
-shrinking /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1/bin/notmuch
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1/lib  /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1/bin
-patching script interpreter paths in /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1
-/nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1/bin/notmuch-emacs-mua: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1...
-/nix/store/ywsblyfj23svbd0q75dmcjrjk1q73c10-notmuch-0.26.1
-```
+Just updating the sha256 in the fetch leads to a patch error later on, so it seems like the source must have changed.
+
+### Steps to reproduce
+
+`nix-build -A procps-ng`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-693.5.2.el7.x86_64, CentOS Linux, 7 (Core)`
+ - multi-user?: `no`
+ - sandbox: `yes` (not really -- not sure why nix-info thinks otherwise)
+ - version: `nix-env (Nix) 2.0`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39154
