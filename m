@@ -1,18 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rw: init at 1.0
-Date: Thu, 19 Apr 2018 15:16:57 +0000
-Message-ID: <39150.c382774928@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 15:27:10 +0000
+Message-ID: <39150.c382778408@nixpkgs.nixlore.dev>
 In-Reply-To: <39150@nixpkgs.nixlore.dev>
 References: <39150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382774928
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382778408
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might be able to hack it in without updating. It's actually pretty simple and lots of things use clock_gettime.
-
-https://opensource.apple.com/source/Libc/Libc-1158.1.2/gen/clock_gettime.c.auto.html
-https://opensource.apple.com/source/Libc/Libc-1158.1.2/include/time.h.auto.html
+I don't think we can because libSystem/Libc are impure. We explicity only reexport specific symbols so builds on 10.13 work on a 10.10 machine and the other way around.
