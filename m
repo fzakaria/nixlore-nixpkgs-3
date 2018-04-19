@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.vulkan: Fix dependency for vulkan
-Date: Thu, 19 Apr 2018 19:52:01 +0000
-Message-ID: <39163.c382860014@nixpkgs.nixlore.dev>
-In-Reply-To: <39163@nixpkgs.nixlore.dev>
-References: <39163@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling LLVM fails because llvm-tblgen must be run.
+Date: Thu, 19 Apr 2018 19:53:06 +0000
+Message-ID: <39170.c382860351@nixpkgs.nixlore.dev>
+In-Reply-To: <39170@nixpkgs.nixlore.dev>
+References: <39170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39163#issuecomment-382860014
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39170#issuecomment-382860351
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering that this update is already in `haskell-updates` @ 69ede59f3d0a6de6dbd6771f522144944960d746, I think we can just wait a day or two until the branch gets merged into master. OK?
+Also related: #33353
+
+Got here by trying to cross-compile GHC.
