@@ -1,31 +1,65 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.uproot: init at 2.8.23.
-Date: Thu, 19 Apr 2018 07:57:03 +0000
-Message-ID: <39120.c382645384@nixpkgs.nixlore.dev>
-In-Reply-To: <39120@nixpkgs.nixlore.dev>
-References: <39120@nixpkgs.nixlore.dev>
+Subject: The result of (nixos-install && nixos-enter) lacks the /tmp directory
+Date: Thu, 19 Apr 2018 07:57:19 +0000
+Message-ID: <39140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120#issuecomment-382645384
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39140
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39120&attempt_id=d90e691d-3966-4865-bf6e-bc6a6fce7103)
+## Issue description
 
-Attempted: python3.pkgs.uproot
+I have a process that creates a "clean" NixOS filesystem tree for later usage. First, I create the minimal NixOS configuration files at $ROOT/etc/nixos, then I run:
+```
+nixos-install --no-bootloader --no-root-passwd --root "$ROOT"
+nixos-enter --root "$ROOT" -- true
+```
+(Before 18.03, it worked without `nixos-enter`. I'm not very happy that now I need an additional step, and I'll probably create a separate issue about this. But I can understand that `nixos-install` creates a minimal installation and `nixos-enter` activates it.)
 
-Partial log (click to expand)
+I expect to be able to chroot into the resulting filesystem tree and have a fully-working NixOS system. However, these steps don't create the `/tmp` directory, which prevents `nixos-rebuild` from working:
 ```
-Processing ./uproot-2.8.16-py3-none-any.whl
-Requirement already satisfied: numpy in /nix/store/8jcsbs0m9hklh01mmh2ydnhw1mrgsy6i-python3.6-numpy-1.14.2/lib/python3.6/site-packages (from uproot==2.8.16)
-Installing collected packages: uproot
-Successfully installed uproot-2.8.16
-/private/tmp/nix-build-python3.6-uproot-2.8.16.drv-0/source
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0k4xajqzgiy4rahzi5bz69dsg1mq9xv2-python3.6-uproot-2.8.16/lib
-patching script interpreter paths in /nix/store/0k4xajqzgiy4rahzi5bz69dsg1mq9xv2-python3.6-uproot-2.8.16
-/nix/store/0k4xajqzgiy4rahzi5bz69dsg1mq9xv2-python3.6-uproot-2.8.16
+[root@nixos-seed:/]# nixos-rebuild dry-build
+mktemp: failed to create directory via template ‘/tmp/nixos-rebuild.XXXXXX’: No such file or directory
 ```
+### Steps to reproduce
+
+Build the NixOS tree:
+```
+mkdir seed
+mkdir -p seed/etc/nixos
+cat >seed/etc/nixos/configuration.nix <<END
+{ config, pkgs, ... }:
+{
+  boot.loader.grub.enable = true;
+  boot.loader.grub.version = 2;
+  boot.loader.grub.device = "/dev/dummy";
+
+  fileSystems."/" =
+    { device = "/dev/dummy";
+      fsType = "ext4";
+    };
+}
+END
+nixos-install --no-bootloader --no-root-passwd --root $(realpath seed)
+nixos-enter --root $(realpath seed) -- true
+```
+Then try to work in it:
+```
+nixos-enter --root $(realpath seed) -- nixos-rebuild dry-build
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.34, NixOS, 18.03.132021.c0c5571ec1a (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(paul): `""`
+ - channels(root): `"nixos-18.03.132021.c0c5571ec1a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39140
