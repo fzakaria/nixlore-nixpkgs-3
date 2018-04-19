@@ -1,31 +1,46 @@
-From: "zlatko17" <zlatko17@users.noreply.github.com>
+From: "mko" <mariokopic@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] storm: 1.0.1 -> 1.2.1
-Date: Thu, 19 Apr 2018 16:24:04 +0000
-Message-ID: <39161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] storm: 1.0.1 -> 1.2.1
+Date: Thu, 19 Apr 2018 16:24:05 +0000
+Message-ID: <39161.patch.b8b3fea5d8d4@nixpkgs.nixlore.dev>
+In-Reply-To: <39161@nixpkgs.nixlore.dev>
+References: <39161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39161/commits/b8b3fea5d8d4a5f347d4433c4c93ab71103b676f
 X-GitHub-Login: zlatko17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/computing/storm/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39161
-base-commit: f99c283f5093a3fb6f4bd608f08338418306fa78
+diff --git a/pkgs/servers/computing/storm/default.nix b/pkgs/servers/computing/storm/default.nix
+index 0219a1bf7ecb..90c87f8019d0 100644
+--- a/pkgs/servers/computing/storm/default.nix
++++ b/pkgs/servers/computing/storm/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "apache-storm-" + version;
+-  version = "1.0.1";
++  version = "1.2.1";
+   src = fetchurl {
+     url =
+     "mirror://apache/storm/${name}/${name}.tar.gz";
+-    sha256 = "1gr00s0fhf8ci0faf3x5dinkiw9mlnc1x1vqki8cfszvij6w0x0m";
++    sha256 = "177dqgbviagrpvalg8h67mwiwwgmiqsg0hh97hcqqcjg71ypnjkv";
+   };
+ 
+   buildInputs = [ zip unzip jzmq ];
+@@ -19,8 +19,7 @@ stdenv.mkDerivation rec {
+     mv examples $out/share/${name}/.
+ 
+     rm -f lib/jzmq* || exit 1
+-    mv lib $out/.
+-    mv external extlib* $out/lib/.
++    mv external extlib* lib $out/.
+     mv conf bin $out/.
+     mv log4j2 $out/conf/.
+   '';
