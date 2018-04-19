@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shutter: can't export screenshots
-Date: Thu, 19 Apr 2018 17:06:08 +0000
-Message-ID: <39103.c382810425@nixpkgs.nixlore.dev>
-In-Reply-To: <39103@nixpkgs.nixlore.dev>
-References: <39103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rw: init at 1.0
+Date: Thu, 19 Apr 2018 17:09:35 +0000
+Message-ID: <39150.c382811426@nixpkgs.nixlore.dev>
+In-Reply-To: <39150@nixpkgs.nixlore.dev>
+References: <39150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39103#issuecomment-382810425
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39150#issuecomment-382811426
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made some progress: 8a5b1425452e94db51398d0e31ec96a6e1817538. I think it's an upstream problem now (web APIs of upload providers have changed?). I don't plan to work anymore on this.
+> Yes I think conditionally setting broken is the way to go, especially since it's *supposed" to work on Darwin.
+
+Great, thanks!
