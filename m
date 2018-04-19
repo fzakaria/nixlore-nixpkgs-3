@@ -1,15 +1,33 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 1.1.423 -> 1.1.442
-Date: Thu, 19 Apr 2018 06:12:57 +0000
-Message-ID: <39089.merged.1524118377@nixpkgs.nixlore.dev>
-In-Reply-To: <39089@nixpkgs.nixlore.dev>
-References: <39089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appdaemon: 3.0.0 -> 3.0.1
+Date: Thu, 19 Apr 2018 06:52:57 +0000
+Message-ID: <39139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39089
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39139
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c0595f780d787b0ac1b9160ac9a2b80f0b07231.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39139
+base-commit: d8e5160b232775850b933a2ba5948d0cc0c1e918
