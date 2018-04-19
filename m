@@ -1,27 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gede: switch to qt5
-Date: Thu, 19 Apr 2018 21:43:13 +0000
-Message-ID: <39174.rc182893428@nixpkgs.nixlore.dev>
-In-Reply-To: <39174.rc182889923@nixpkgs.nixlore.dev>
-References: <39174@nixpkgs.nixlore.dev> <39174.rc182889923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable some imake builds on darwin
+Date: Thu, 19 Apr 2018 21:43:35 +0000
+Message-ID: <39173.rc182893501@nixpkgs.nixlore.dev>
+In-Reply-To: <39173.rc182880496@nixpkgs.nixlore.dev>
+References: <39173@nixpkgs.nixlore.dev> <39173.rc182880496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39174#discussion_r182893428
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39173#discussion_r182893501
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-> @@ -9,12 +9,14 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ qt4 ctags ];
-> +  buildInputs = [ ctags ];
-> +
-> +  dontUseQmakeConfigure = true;
->  
->    postPatch = ''
-> -    sed -i build.py -e 's,qmake-qt4,qmake,'
-> +    sed -i build.py -e 's,qmake-qt5,qmake,'
+> diff --git a/pkgs/games/xskat/default.nix b/pkgs/games/xskat/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation {
+>    src = fetchurl {
+>      inherit (s) url sha256;
+>    };
+> +  preBuild = ''
+> +    substituteInPlace makefile --replace '/usr/bin/' "" \
 
-Agree, but let's leave it for now since it's already merged.
+I only checked linux does it actually show up lowercase on darwin?
