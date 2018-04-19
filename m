@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 39 (master)
-Date: Thu, 19 Apr 2018 15:49:10 +0000
-Message-ID: <38993.c382786058@nixpkgs.nixlore.dev>
-In-Reply-To: <38993@nixpkgs.nixlore.dev>
-References: <38993@nixpkgs.nixlore.dev>
+Subject: Re: glibc 2.27 breaks locale support
+Date: Thu, 19 Apr 2018 16:37:55 +0000
+Message-ID: <38991.c382801548@nixpkgs.nixlore.dev>
+In-Reply-To: <38991@nixpkgs.nixlore.dev>
+References: <38991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38993#issuecomment-382786058
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38991#issuecomment-382801548
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda That's interesting - the CVEs list 0.4.2 as vulnerable. Probably they've got the version number wrong. Marking wildmidi as fixed on master. A backport to 17.09 would be sensible.
+Changing the environment variable name sounds a bit annoying. What about changing the locale archive patch to instead try loading from `"$LOCALE_ARCHIVE.$ABIVER"` (where `ABIVER` is some compile-time constant we pick and change each time the incompatible change happens) first if such file exists. Then there is no need to do any preparation like "(the controversial piece) In the release before we bump to an incompatible glibc, we should also set the next version-specific env var, requiring us to build the next version's glibcLocales."
