@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.isort: 4.2.5 -> 4.3.4
-Date: Thu, 19 Apr 2018 15:12:42 +0000
-Message-ID: <36426.c382773493@nixpkgs.nixlore.dev>
-In-Reply-To: <36426@nixpkgs.nixlore.dev>
-References: <36426@nixpkgs.nixlore.dev>
+Subject: Re: Intel i915: *ERROR* failed to enable link training
+Date: Thu, 19 Apr 2018 19:20:20 +0000
+Message-ID: <36392.c382851440@nixpkgs.nixlore.dev>
+In-Reply-To: <36392@nixpkgs.nixlore.dev>
+References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36426#issuecomment-382773493
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-382851440
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@couchemar the expression can be moved to `pkgs/development/python-modules/isort/default.nix` and then then called from `python-packages.nix` with `callPackage`.
+This started happening to my system on waking up from suspend. I am left with a black screen with reboot being the only option. No possibility to switch to a `tty`.
+It does not happen every time, but does very often and is extremely annoying.
