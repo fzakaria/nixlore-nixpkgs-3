@@ -1,13 +1,13 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Enable some imake builds on darwin
-Date: Thu, 19 Apr 2018 22:10:20 +0000
-Message-ID: <39173.rc182899203@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 22:17:31 +0000
+Message-ID: <39173.rc182900610@nixpkgs.nixlore.dev>
 In-Reply-To: <39173.rc182880496@nixpkgs.nixlore.dev>
 References: <39173@nixpkgs.nixlore.dev> <39173.rc182880496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39173#discussion_r182899203
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39173#discussion_r182900610
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  preBuild = ''
 > +    substituteInPlace makefile --replace '/usr/bin/' "" \
 
-Ok. How about `substituteInPlace ?akefile`?
+I guess, but does it actually need to run after the configurePhase? otherwise `prePatch`/`postPatch` are more appropriate IMHO.
