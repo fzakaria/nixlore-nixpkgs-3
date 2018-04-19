@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
-Date: Wed, 18 Apr 2018 23:11:08 +0000
-Message-ID: <37252.c382557599@nixpkgs.nixlore.dev>
-In-Reply-To: <37252@nixpkgs.nixlore.dev>
-References: <37252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg_original: 8d -> 9c
+Date: Thu, 19 Apr 2018 15:35:51 +0000
+Message-ID: <37476.c382781469@nixpkgs.nixlore.dev>
+In-Reply-To: <37476@nixpkgs.nixlore.dev>
+References: <37476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-382557599
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37476#issuecomment-382781469
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I planned to make `bool` into a non-mergable bool and split other uses into `types.any` and `types.all` since `bool` has two different monoids.
+Looks like the hash has changed?
 
-Ah, the `Monoid` remark is enlightening, yes. Merging is really just `<>` (the binary operator) and defaults are `mempty`, (the one-element). Awesome!
+https://hydra.nixos.org/build/72972836/nixlog/1
