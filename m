@@ -1,51 +1,47 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] musl-utils: comments, clean up a bit
-Date: Thu, 19 Apr 2018 22:42:21 +0000
-Message-ID: <39176.patch.7dc8ad720b73@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] docbook2x: provide "iconv" utility as nativeBuildInput, fix w/musl
+Date: Thu, 19 Apr 2018 22:42:22 +0000
+Message-ID: <39176.patch.b0f0dc1a7929@nixpkgs.nixlore.dev>
 In-Reply-To: <39176@nixpkgs.nixlore.dev>
 References: <39176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39176/commits/7dc8ad720b731576173e456c5589eece76430bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39176/commits/b0f0dc1a7929d01fc0b9195f17add39820024e37
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/musl/utils.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/tools/typesetting/docbook2x/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/musl/utils.nix b/pkgs/os-specific/linux/musl/utils.nix
-index 9eff62f1f1b2..0cb47b46adef 100644
---- a/pkgs/os-specific/linux/musl/utils.nix
-+++ b/pkgs/os-specific/linux/musl/utils.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libbsd }:
-+{ stdenv, fetchurl, libbsd, useLibBSDOverlay ? (stdenv.hostPlatform.libc == "glibc") }:
+diff --git a/pkgs/tools/typesetting/docbook2x/default.nix b/pkgs/tools/typesetting/docbook2x/default.nix
+index 9c802a1187a8..65fe51825c14 100644
+--- a/pkgs/tools/typesetting/docbook2x/default.nix
++++ b/pkgs/tools/typesetting/docbook2x/default.nix
+@@ -2,11 +2,12 @@
+ , XMLSAX, XMLSAXBase, XMLParser, XMLNamespaceSupport
+ , groff, libxml2, libxslt, gnused, libiconv, opensp
+ , docbook_xml_dtd_43
++, musl-utils # "iconv" binary -- not part of libiconv unless it's libiconvReal
+ , makeWrapper }:
  
- let
-   rev = "89a718d88ec7466e721f3bbe9ede5ffe58061d78";
-@@ -20,15 +20,17 @@ in stdenv.mkDerivation {
-   unpackPhase = ":";
+ stdenv.mkDerivation rec {
+   name = "docbook2X-0.8.8";
+-  
++
+   src = fetchurl {
+     url = "mirror://sourceforge/docbook2x/${name}.tar.gz";
+     sha256 = "0ifwzk99rzjws0ixzimbvs83x6cxqk1xzmg84wa1p7bs6rypaxs0";
+@@ -16,6 +17,10 @@ stdenv.mkDerivation rec {
+   # writes its output to stdout instead of creating a file.
+   patches = [ ./db2x_texixml-to-stdout.patch ];
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionals (stdenv.hostPlatform.libc == "glibc") [
--    "-D_XOPEN_SOURCE=700"
--    "-D_DEFAULT_SOURCE"
--
-+    "-D_XOPEN_SOURCE=700" # for LONG_BIT
-+    "-D_DEFAULT_SOURCE"   # for h_addr compat define
-+  ] ++ stdenv.lib.optionals useLibBSDOverlay [
-+    # for strlcpy
-+    # "overlay" forwards to normal headers and adds bsd functions
-     "-I${stdenv.lib.getDev libbsd}/include/bsd"
-     "-DLIBBSD_OVERLAY"
-   ];
--  NIX_LDFLAGS = stdenv.lib.optional (stdenv.hostPlatform.libc == "glibc") "-lbsd";
-+  NIX_LDFLAGS = stdenv.lib.optional useLibBSDOverlay "-lbsd";
- 
--  buildInputs = stdenv.lib.optional (stdenv.hostPlatform.libc == "glibc") libbsd;
-+  buildInputs = stdenv.lib.optional useLibBSDOverlay libbsd;
- 
-   buildPhase = ''
-     mkdir -p bin
++  # for 'iconv' utility
++  # With glibc, this is provided by libc, with musl use tool from musl-utils
++  nativeBuildInputs = stdenv.lib.optional stdenv.hostPlatform.isMusl musl-utils;
++
+   buildInputs = [ perl texinfo groff libxml2 libxslt makeWrapper
+                   XMLSAX XMLParser XMLNamespaceSupport opensp libiconv
+                 ];
