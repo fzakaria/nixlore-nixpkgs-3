@@ -1,32 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
-Date: Thu, 19 Apr 2018 13:45:47 +0000
-Message-ID: <39099.rc182750437@nixpkgs.nixlore.dev>
-In-Reply-To: <39099.patch.ca0604190e44@nixpkgs.nixlore.dev>
-References: <39099@nixpkgs.nixlore.dev> <39099.patch.ca0604190e44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dust: init at 0.2.3
+Date: Thu, 19 Apr 2018 13:46:57 +0000
+Message-ID: <39123.c382741983@nixpkgs.nixlore.dev>
+In-Reply-To: <39123@nixpkgs.nixlore.dev>
+References: <39123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r182750437
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39123#issuecomment-382741983
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  config = mkIf cfg.enable (mkMerge [
-> +    {
-> +
-> +      services.udev.extraRules = ''
-> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
-> +      '';
-> +
-> +      environment.systemPackages = [ pkgs.qemu ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39123&attempt_id=97e212f3-77a2-4724-960e-ac359428771a)
 
-This is problematic: 
+Attempted: du-dust
 
-1. It makes the guest depend on full `qemu` although it just needs the guest-agent.
-2. It's a hard reference to standard `qemu`. We have several variants like `qemu_test` and `qemu_kvm`, and it is difficult to tell from the guest config which one the host will use to run the vm. So this may build/download an additional `qemu` version ... just for the guest-agent.
-
-I think the cleanest solution is to create a separate small `qemu-guest-agent` package (as many other distros do), no variants needed for this.
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/.fingerprint'
+cp: -r not specified; omitting directory 'target/release/build'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3
+shrinking /nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3/bin/dust
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3/bin
+patching script interpreter paths in /nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3
+checking for references to /build in /nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3...
+/nix/store/jw231h5l94cfirn61dm0x2nqgxhqfbbl-dust-0.2.3
+```
