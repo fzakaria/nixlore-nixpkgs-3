@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dragonfly-reverb: init at 0.9.1
-Date: Thu, 19 Apr 2018 17:02:56 +0000
-Message-ID: <38806.c382809382@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 17:03:14 +0000
+Message-ID: <38806.c382809472@nixpkgs.nixlore.dev>
 In-Reply-To: <38806@nixpkgs.nixlore.dev>
 References: <38806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38806#issuecomment-382809382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38806#issuecomment-382809472
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38806&attempt_id=961ee5d4-aeb0-4208-8787-2d47cc48a77b)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38806&attempt_id=9e348f5f-e542-40a5-81e5-e19107d98604)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: dragonfly-reverb
+Attempted: dragonfly-reverb
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Switched to a new branch 'fetchgit'
+Deleted remote-tracking branch origin/master (was bfd41a9).
+Deleted remote-tracking branch origin/simplify-parameters (was 55a51f1).
+Deleted remote-tracking branch origin/spectrogram (was d021e57).
+Deleted remote-tracking branch origin/gh-pages (was c159351).
+Deleted remote-tracking branch origin/master (was 495cb5f).
+Deleted remote-tracking branch origin/vst-key-events (was 0393d1e).
+fixed-output derivation produced path '/nix/store/8zcmnqaf86z4rhggwf86hnkqyakjxagm-dragonfly-reverb' with sha256 hash '1dn54xs2zllrpfjd2870g8z8pzyhn9w7rmqvrr50zy9zqzlirvv1' instead of the expected hash '1hji62sdf87sz38qgk7m6r42ak2a6s59q387qiakhnnykh3bp7vg'
+cannot build derivation '/nix/store/p7zbqd158sb6z68k01mw3vbqx7a1j3ra-dragonfly-reverb-0.9.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/p7zbqd158sb6z68k01mw3vbqx7a1j3ra-dragonfly-reverb-0.9.0.drv' failed
 ```
