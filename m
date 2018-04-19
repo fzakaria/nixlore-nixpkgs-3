@@ -1,28 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Split up pkgs/development/libraries
-Date: Thu, 19 Apr 2018 19:01:29 +0000
-Message-ID: <39169@nixpkgs.nixlore.dev>
+Subject: Cross-compiling LLVM fails because llvm-tblgen must be run.
+Date: Thu, 19 Apr 2018 19:05:31 +0000
+Message-ID: <39170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39169
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39170
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-```pkgs/development/libraries``` has 1225 entries right now. It would be nice to split them up a little bit. At the least I want to get it below 1000 which is GitHub's max directory size.
+Cross-compiling LLVM for aarch64 like so(with nixpkgs HEAD):
 
-- [ ] Move all SDL stuff to pkgs/development/libraries/SDL (~10)
-- [ ] Move all QT stuff to pkgs/development/libraries/qt (~5)
-- [ ] Move all GTK stuff to pkgs/development/libraries/gtk (~5)
-- [ ] Move video stuff to pkgs/development/libraries/videos (~50)
-- [ ] Add pkgs/development/libraries/data for libraries related to XML, JSON, (~50)
-- [ ] Add pkgs/development/libraries/networking for libraries related to internet, networking, etc. (~50)
-- [ ] Cleanup miscellaneous things that can be combined (taglib, vapoursynth, polkit, libnetfilter, gupnp, at-spi2, mesa, pcre, libdbusmenu, etc.) (~10)
+```
+$ nix-build -E "with import ./default.nix {crossSystem = (import ./lib).systems.examples.aarch64-multiplatform;}; llvmPackages.llvm"
+```
 
-Any objections to this? Pull requests towards this would be appreciated!
+Eventually fails with
+
+```
+/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash: ../../../bin/llvm-tblgen: cannot execute binary file: Exec format error
+```
+
+Seems we need to use the host's`llvm-tblgen` when cross compiling.
+
+
+### Steps to reproduce
+
+`nix-build -E "with import ./default.nix {crossSystem = (import ./lib).systems.examples.aarch64-multiplatform;}; llvmPackages.llvm"`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39169
+GitHub: https://github.com/NixOS/nixpkgs/issues/39170
