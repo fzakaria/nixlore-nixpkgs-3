@@ -1,17 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rubiks: init at 20070917
-Date: Thu, 19 Apr 2018 17:32:35 +0000
-Message-ID: <38803.c382818381@nixpkgs.nixlore.dev>
+Date: Thu, 19 Apr 2018 17:33:12 +0000
+Message-ID: <38803.c382818607@nixpkgs.nixlore.dev>
 In-Reply-To: <38803@nixpkgs.nixlore.dev>
 References: <38803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#issuecomment-382818381
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#issuecomment-382818607
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm inclined to merge this. 4 patches is a lot but not ridiculous. Eventually we will have "inclusion" rules for what can go in Nixpkgs but right now there are none AFAIK (except maybe against nonfree stuff).
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38803&attempt_id=ce4c72ff-6faa-4173-8490-dade6704f669)
 
-@GrahamcOfBorg build rubiks
+The following builds were skipped because they don't evaluate on x86_64-darwin: rubiks
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
