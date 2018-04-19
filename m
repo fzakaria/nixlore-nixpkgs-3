@@ -1,31 +1,15 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.vulkan: Fix dependency for vulkan
-Date: Thu, 19 Apr 2018 17:15:34 +0000
-Message-ID: <39163.patch.7abfefaaf438@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge branch 'master' into hs-vulkan
+Date: Thu, 19 Apr 2018 17:15:35 +0000
+Message-ID: <39163.patch.6c577a37b68f@nixpkgs.nixlore.dev>
 In-Reply-To: <39163@nixpkgs.nixlore.dev>
 References: <39163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39163/commits/7abfefaaf43853e48ae9ab52a1eedc5b3cf4db36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39163/commits/6c577a37b68f719821e40b6399dc344c497aa4eb
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a3efc1e373b5..3935089cb798 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1020,6 +1020,8 @@ self: super: {
-     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
-   });
- 
-+  # This package refers to the wrong library (itself in fact!)
-+  vulkan = super.vulkan.override { vulkan = pkgs.vulkan-loader; };
- }
- 
- //
+[nixlore: commit 6c577a37b68f719821e40b6399dc344c497aa4eb is a merge and has no patch of its own.]
