@@ -1,27 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "avalent" <avalent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mixxx: 2.0.0 -> 2.1.0
-Date: Thu, 19 Apr 2018 06:00:48 +0000
-Message-ID: <39106.rc182640331@nixpkgs.nixlore.dev>
-In-Reply-To: <39106.rc182636153@nixpkgs.nixlore.dev>
-References: <39106@nixpkgs.nixlore.dev> <39106.rc182636153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] The Storage Performance Development Kit (SPDK)
+Date: Thu, 19 Apr 2018 06:04:38 +0000
+Message-ID: <39136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39106#discussion_r182640331
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39136
+X-GitHub-Login: avalent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/vamp/default.nix b/pkgs/development/libraries/audio/vamp/default.nix
-> @@ -1,16 +1,19 @@
-> [...]
->  # plugins availible on sourceforge and http://www.vamp-plugins.org/download.html (various licenses)
->  
-> -{ stdenv, fetchurl, pkgconfig, libsndfile }:
-> +{ stdenv, fetchFromGitHub, pkgconfig, libsndfile }:
->  
->  rec {
->  
->    vampSDK = stdenv.mkDerivation {
+###### Motivation for this change
 
-I have just pushed a commit to your branch.
+Added the Storage Performance Development Kit (SPDK) to support writing userspace storage drivers.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39136
+base-commit: 740bafa9a03edeb19f36820aed2453be61440fb1
