@@ -1,39 +1,31 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-init: reduce closure size
-Date: Fri, 20 Apr 2018 14:16:44 +0000
-Message-ID: <39254.patch.9e43ca5cb4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <39254@nixpkgs.nixlore.dev>
-References: <39254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: 3.0.16 -> 3.0.17
+Date: Fri, 20 Apr 2018 14:19:09 +0000
+Message-ID: <39249.c383111088@nixpkgs.nixlore.dev>
+In-Reply-To: <39249@nixpkgs.nixlore.dev>
+References: <39249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39254/commits/9e43ca5cb4e01382d09d233ad4d1b9c1fa4822cb
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39249#issuecomment-383111088
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We replace cloud-utils by e2fsprog since we only use growpart while
-cloud-utils brings also qemu (and more).
----
- pkgs/tools/virtualization/cloud-init/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39249&attempt_id=fc940bc4-471a-46ed-be76-4acc1008af3b)
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 60ccc0f4724a..c59541d11b09 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -1,4 +1,4 @@
--{ lib, pythonPackages, fetchurl, kmod, systemd, cloud-utils }:
-+{ lib, pythonPackages, fetchurl, kmod, systemd, e2fsprogs }:
- 
- let version = "0.7.9";
- 
-@@ -22,7 +22,7 @@ in pythonPackages.buildPythonApplication rec {
-       --replace 'self.init_system = ""' 'self.init_system = "systemd"'
- 
-     substituteInPlace cloudinit/config/cc_growpart.py \
--      --replace 'util.subp(["growpart"' 'util.subp(["${cloud-utils}/bin/growpart"'
-+      --replace 'util.subp(["growpart"' 'util.subp(["${e2fsprogs}/bin/growpart"'
- 
-     # Argparse is part of python stdlib
-     sed -i s/argparse// requirements.txt
+Attempted: freeradius
+
+Partial log (click to expand)
+```
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/bin/radlast: interpreter directive changed from " /bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/bin/radtest: interpreter directive changed from " /bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/bin/radzap: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/bin/radsqlrelay: interpreter directive changed from "/usr/bin/perl" to "/nix/store/cxdmh98g0lvl1dyq304c1lq7f90dh01f-perl-5.24.3/bin/perl"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/sbin/rc.radiusd: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/sbin/raddebug: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/etc/raddb/certs/bootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17...
+moving /nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/sbin/* to /nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17/bin
+/nix/store/cv4f8ca7dr9ikxqa5f44rkhhr9rajvyy-freeradius-3.0.17
+```
