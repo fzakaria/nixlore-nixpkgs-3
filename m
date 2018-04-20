@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uftp: 4.9.5 -> 4.9.6
-Date: Fri, 20 Apr 2018 05:43:21 +0000
-Message-ID: <39188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uftp: 4.9.5 -> 4.9.6
+Date: Fri, 20 Apr 2018 05:43:22 +0000
+Message-ID: <39188.patch.9b40680d4666@nixpkgs.nixlore.dev>
+In-Reply-To: <39188@nixpkgs.nixlore.dev>
+References: <39188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39188/commits/9b40680d466677e4fc77c6e8a40f7b4c0a191053
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/97wm1cjgqd5ih45689h2xmqfv7ywv8bi-uftp-4.9.6/bin/uftp_keymgt help’ got 0 exit code
 - found 4.9.6 with grep in /nix/store/97wm1cjgqd5ih45689h2xmqfv7ywv8bi-uftp-4.9.6
 - directory tree listing: https://gist.github.com/c08d432d7a238559a904561aa46161bd
-
-
-
-cc @fadenb for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39188
-base-commit: 1bba16fe1937b9fbc71ff54a1c4a57204cdcef59
+ pkgs/servers/uftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
+index 40bcbc50f0ca..d1ec31d6b856 100644
+--- a/pkgs/servers/uftp/default.nix
++++ b/pkgs/servers/uftp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "uftp-${version}";
+-  version = "4.9.5";
++  version = "4.9.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${version}.tar.gz";
+-    sha256 = "1alsha0mhscp0jha2wlb5mqqkx2967s7rpm0x8c2v7jws1d0m1w3";
++    sha256 = "0byg7ff39i32ljzqxn6rhiz3zs1b04y50xpvzmjx5v8pmdajn0sz";
+   };
+ 
+   buildInputs = [ openssl ];
