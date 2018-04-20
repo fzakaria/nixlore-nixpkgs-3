@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] safeeyes: 2.0.2 -> 2.0.5
-Date: Fri, 20 Apr 2018 06:15:14 +0000
-Message-ID: <39190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safeeyes: 2.0.2 -> 2.0.5
+Date: Fri, 20 Apr 2018 06:15:15 +0000
+Message-ID: <39190.patch.f110d54c7246@nixpkgs.nixlore.dev>
+In-Reply-To: <39190@nixpkgs.nixlore.dev>
+References: <39190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39190/commits/f110d54c72468d9fc594753c18daa38b2e36bd95
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,26 @@ These checks were done:
 - ran ‘/nix/store/gzc1ivdll8xp7mx7ii0l9xkhfjzw872a-safeeyes-2.0.5/bin/safeeyes --help’ got 0 exit code
 - found 2.0.5 with grep in /nix/store/gzc1ivdll8xp7mx7ii0l9xkhfjzw872a-safeeyes-2.0.5
 - directory tree listing: https://gist.github.com/748ac5c50858dc7c1d5736104b8970b3
-
-
-
-cc @srghma for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39190
-base-commit: 1bba16fe1937b9fbc71ff54a1c4a57204cdcef59
+ pkgs/applications/misc/safeeyes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
+index 7c3bda8c06de..d216a695a3c5 100644
+--- a/pkgs/applications/misc/safeeyes/default.nix
++++ b/pkgs/applications/misc/safeeyes/default.nix
+@@ -6,12 +6,12 @@ let inherit (python3Packages) python buildPythonApplication fetchPypi;
+ in buildPythonApplication rec {
+   name = "${pname}-${version}";
+   pname = "safeeyes";
+-  version = "2.0.2";
++  version = "2.0.5";
+   namePrefix = "";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1fx6zd4hnbc7gdpac6r7smxwdl1bifaxx3mnx0wrqfvhpnwr1ybv";
++    sha256 = "1q52ncqn18wb3d42dzsm7lh301w6g053a685i1cnismvp86amvfl";
+   };
+ 
+   buildInputs = [
