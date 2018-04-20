@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpid: 2.0.28 -> 2.0.29
-Date: Fri, 20 Apr 2018 18:06:49 +0000
-Message-ID: <39270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpid: 2.0.28 -> 2.0.29
+Date: Fri, 20 Apr 2018 18:06:50 +0000
+Message-ID: <39270.patch.b9e7649d4352@nixpkgs.nixlore.dev>
+In-Reply-To: <39270@nixpkgs.nixlore.dev>
+References: <39270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39270/commits/b9e7649d4352c43d43f56387c4fbdedc85d339f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +28,25 @@ These checks were done:
 - ran ‘/nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/bin/acpid --version’ and found version 2.0.29
 - found 2.0.29 with grep in /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29
 - directory tree listing: https://gist.github.com/48210d03059b65f940b06df3ebb636d1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39270
-base-commit: b5fd3a0bc70671904d1b99cd6ce55646b151bace
+ pkgs/os-specific/linux/acpid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/acpid/default.nix b/pkgs/os-specific/linux/acpid/default.nix
+index c209cf6e3162..7a234b16c913 100644
+--- a/pkgs/os-specific/linux/acpid/default.nix
++++ b/pkgs/os-specific/linux/acpid/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "acpid-2.0.28";
++  name = "acpid-2.0.29";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/acpid2/${name}.tar.xz";
+-    sha256 = "043igasvp1l6nv5rzh4sksmymay2qn20anl4zm4zvwnkn1a3l34q";
++    sha256 = "1zq38al07z92r2md18zivrzgjqnn7m2wahdpgri6wijwjwkknl2q";
+   };
+ 
+   meta = with stdenv.lib; {
