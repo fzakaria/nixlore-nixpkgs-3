@@ -1,54 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python.pkgs.portend: actually run tests
-Date: Fri, 20 Apr 2018 11:19:05 +0000
-Message-ID: <39224.patch.2446ff2aacdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python.pkgs.cheroot: clean up checkInputs
+Date: Fri, 20 Apr 2018 11:19:06 +0000
+Message-ID: <39224.patch.610ca3b95a73@nixpkgs.nixlore.dev>
 In-Reply-To: <39224@nixpkgs.nixlore.dev>
 References: <39224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39224/commits/2446ff2aacdd559e9787d9dabe6026d410fd2503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39224/commits/610ca3b95a73393cb896e8558335dda657d75664
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/portend/default.nix          | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/cheroot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/portend/default.nix b/pkgs/development/python-modules/portend/default.nix
-index bd13c63c4043..3559053481e1 100644
---- a/pkgs/development/python-modules/portend/default.nix
-+++ b/pkgs/development/python-modules/portend/default.nix
-@@ -1,20 +1,25 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest, pytest-sugar, pytest-warnings, setuptools_scm
--, tempora }:
-+, pytest, setuptools_scm, tempora }:
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+index d1ecfcc5c89c..7aa01623b085 100644
+--- a/pkgs/development/python-modules/cheroot/default.nix
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchPypi, buildPythonPackage
+ , more-itertools, six
+-, coverage, codecov, pytest, pytestcov, pytest-sugar, portend
++, pytest, pytestcov, portend
+ , backports_unittest-mock, setuptools_scm }:
  
  buildPythonPackage rec {
--  name = "${pname}-${version}";
-   pname = "portend";
-   version = "2.2";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
  
--  buildInputs = [ pytest pytest-sugar pytest-warnings setuptools_scm ];
--  propagatedBuildInputs = [ tempora ];
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "bc48d3d99e1eaf2e9406c729f8848bfdaf87876cd3560dc3ec6c16714f529586";
-   };
+   buildInputs = [ setuptools_scm ];
  
-+  nativeBuildInputs = [ setuptools_scm ];
-+
-+  propagatedBuildInputs = [ tempora ];
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Monitor TCP ports for bound or unbound states";
-     homepage = https://github.com/jaraco/portend;
+-  checkInputs = [ coverage codecov pytest pytestcov pytest-sugar portend backports_unittest-mock  ];
++  checkInputs = [ pytest pytestcov portend backports_unittest-mock ];
+ 
+   checkPhase = ''
+     py.test cheroot
