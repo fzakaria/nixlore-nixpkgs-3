@@ -1,36 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 2.25.1 -> 2.26
-Date: Fri, 20 Apr 2018 20:33:59 +0000
-Message-ID: <39283.patch.63de21fba184@nixpkgs.nixlore.dev>
-In-Reply-To: <39283@nixpkgs.nixlore.dev>
-References: <39283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.42 -> 2.44
+Date: Fri, 20 Apr 2018 20:36:43 +0000
+Message-ID: <39280.c383215263@nixpkgs.nixlore.dev>
+In-Reply-To: <39280@nixpkgs.nixlore.dev>
+References: <39280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39283/commits/63de21fba184da68c04fc32263f13a1a5dae0bc8
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39280#issuecomment-383215263
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/feh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39280&attempt_id=0d156798-c4cf-4ba7-b5f7-475d53acfa7e)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index d7f25fdd4261..475c8de97b91 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.25.1";
-+  version = "2.26";
- 
-   src = fetchurl {
-     url = "https://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "197sm78bm33dvahr5nxqkbmpmdn4b13ahc9mrgn1l7n104bg4phc";
-+    sha256 = "11kckzwk3b734l0n4j41k40liq1v2lbbj1gzir5qc386g7fvzmmi";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+Attempted: asymptote
+
+Partial log (click to expand)
+```
+   Compiling rustc_data_structures v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/librustc_data_structures)
+   Compiling rls-data v0.15.0
+   Compiling syntax_pos v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/libsyntax_pos)
+   Compiling rustc_errors v0.0.0 (file:///private/tmp/nix-build-rustc-1.25.0.drv-0/rustc-1.25.0-src/src/librustc_errors)
+building of '/nix/store/ay0ygjgzr3xashpglbsy51vw31n5r2dj-rustc-1.25.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/wafsyk6mrc2xd0af4whc9wfv7rgwpakk-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/0sji65xaf5rh18nx183lp28sw8r9yv4j-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1i1wxsqabhf1q4h1z23zqngqy0wbhzsl-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/n9i54cf3bi6y5lyzvbz1hgrqxclnw6km-asymptote-2.44.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/n9i54cf3bi6y5lyzvbz1hgrqxclnw6km-asymptote-2.44.drv' failed
+```
