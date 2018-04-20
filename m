@@ -1,29 +1,29 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Policy for outdated packages
-Date: Fri, 20 Apr 2018 20:27:58 +0000
-Message-ID: <39282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feh: 2.25.1 -> 2.26
+Date: Fri, 20 Apr 2018 20:33:58 +0000
+Message-ID: <39283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39282
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39283
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done
 
-Currently, it seems that outdated packages with known security issues are the default choice for some people. 
-
-Mono, as an example:
-
-The repo is full of versions and exactly the oldest from 2015 is the default.
-
-Packages like FSharp build on it.
-
-Someone in the IRC said it is the common policy, that the attribute without any version number added to its name is that one "which we are the least scared to use"
-
-I really hope that you are scared by an unmaintained software from 2015.
-Otherwise, I am.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39282
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39283
+base-commit: 58fd592019850d02e9b2131ad3f304e81d0338a6
