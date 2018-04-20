@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.2.5 -> 2.2.6
-Date: Fri, 20 Apr 2018 05:00:27 +0000
-Message-ID: <39183.c382976828@nixpkgs.nixlore.dev>
-In-Reply-To: <39183@nixpkgs.nixlore.dev>
-References: <39183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.youtube-dl: 2018.03.26.1 -> 2018.04.16
+Date: Fri, 20 Apr 2018 05:02:34 +0000
+Message-ID: <39184.c382977193@nixpkgs.nixlore.dev>
+In-Reply-To: <39184@nixpkgs.nixlore.dev>
+References: <39184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39183#issuecomment-382976828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39184#issuecomment-382977193
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39183&attempt_id=80684153-99b1-4b46-8c71-960ea0631bc6)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39184&attempt_id=72a1dbaf-c37a-4a53-a94d-79af79f699d7)
 
-Attempted: xpra
+Attempted: python27Packages.youtube-dl
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6
-/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/lib/cups/backend/xpraforwarder: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
-/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/udev_product_version: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/xpra_Xdummy: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6...
-wrapping `/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/xpra_signal_listener'...
-wrapping `/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/xpra_browser'...
-wrapping `/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/xpra_launcher'...
-wrapping `/nix/store/vjli0bhdd1ilyyzimijl7clw6d10xyn6-xpra-2.2.6/bin/.xpra-wrapped'...
-running install tests
+Processing ./youtube_dl-2018.4.16-py2.py3-none-any.whl
+Installing collected packages: youtube-dl
+Successfully installed youtube-dl-2018.4.16
+/private/tmp/nix-build-youtube-dl-2018.04.16.drv-0/youtube-dl
+post-installation fixup
+gzipping man pages under /nix/store/qmimnm6rrxaw010js6fscc6sixd60xj3-youtube-dl-2018.04.16/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qmimnm6rrxaw010js6fscc6sixd60xj3-youtube-dl-2018.04.16/lib  /nix/store/qmimnm6rrxaw010js6fscc6sixd60xj3-youtube-dl-2018.04.16/bin
+patching script interpreter paths in /nix/store/qmimnm6rrxaw010js6fscc6sixd60xj3-youtube-dl-2018.04.16
+wrapping `/nix/store/qmimnm6rrxaw010js6fscc6sixd60xj3-youtube-dl-2018.04.16/bin/youtube-dl'...
 ```
