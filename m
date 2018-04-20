@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] facter: 3.11.0 -> 3.11.1
-Date: Fri, 20 Apr 2018 13:46:15 +0000
-Message-ID: <39247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] facter: 3.11.0 -> 3.11.1
+Date: Fri, 20 Apr 2018 13:46:16 +0000
+Message-ID: <39247.patch.34b6eb93d274@nixpkgs.nixlore.dev>
+In-Reply-To: <39247@nixpkgs.nixlore.dev>
+References: <39247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39247/commits/34b6eb93d27454ede44a337e6e99972edc3f2480
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,24 @@ These checks were done:
 - ran ‘/nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/bin/facter help’ got 0 exit code
 - found 3.11.1 with grep in /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1
 - directory tree listing: https://gist.github.com/10738b9674532db0804dfba417c5d454
-
-
-
-cc @womfoo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39247
-base-commit: 2d44db519e17e10789c6bbcb65d94791cb7ef126
+ pkgs/tools/system/facter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+index 42d34c9a8230..22c25bfd567a 100644
+--- a/pkgs/tools/system/facter/default.nix
++++ b/pkgs/tools/system/facter/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "facter-${version}";
+-  version = "3.11.0";
++  version = "3.11.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "15cqn09ng23k6a70xvxbpjjqlxw46838k7qr9216lcvxwl2banih";
++    sha256 = "10ai59vyx1ssb3jyfwnmi4y5kchlnbi7vn7wbax36pa90l1j7jqk";
+     rev = version;
+     repo = "facter";
+     owner = "puppetlabs";
