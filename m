@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.8 -> 5.2.10
-Date: Fri, 20 Apr 2018 04:51:28 +0000
-Message-ID: <39182.c382975372@nixpkgs.nixlore.dev>
-In-Reply-To: <39182@nixpkgs.nixlore.dev>
-References: <39182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.2.5 -> 2.2.6
+Date: Fri, 20 Apr 2018 04:57:40 +0000
+Message-ID: <39183.c382976415@nixpkgs.nixlore.dev>
+In-Reply-To: <39183@nixpkgs.nixlore.dev>
+References: <39183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39182#issuecomment-382975372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39183#issuecomment-382976415
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39182&attempt_id=09358ac4-633b-4e4d-8624-5e10a652e3ee)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39183&attempt_id=611c6e7e-af46-4a57-841d-deb0ab8109ac)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: virtualbox
+The following builds were skipped because they don't evaluate on x86_64-darwin: xpra
 
 Partial log (click to expand)
 ```
