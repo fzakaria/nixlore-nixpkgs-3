@@ -1,16 +1,15 @@
-From: "wfranzini" <wfranzini@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeal-0.5.0 linked against missing libQt5Core.so.5
-Date: Thu, 19 Apr 2018 16:01:23 +0000
-Message-ID: <35031.c382790170@nixpkgs.nixlore.dev>
-In-Reply-To: <35031@nixpkgs.nixlore.dev>
-References: <35031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pybind11: init at 2.2.2
+Date: Fri, 20 Apr 2018 19:42:46 +0000
+Message-ID: <35027.c383201504@nixpkgs.nixlore.dev>
+In-Reply-To: <35027@nixpkgs.nixlore.dev>
+References: <35027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35031#issuecomment-382790170
-X-GitHub-Login: wfranzini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35027#issuecomment-383201504
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp installing zeal with nix-env works (at least on Debian),
-while I can confirm that running it both from nixos-unstable or nixpkgs-unstable fails with an error.
+any reason why this isn't merged?
