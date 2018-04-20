@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ircdHybrid: 8.2.22 -> 8.2.24
-Date: Fri, 20 Apr 2018 11:12:58 +0000
-Message-ID: <39221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ircdHybrid: 8.2.22 -> 8.2.24
+Date: Fri, 20 Apr 2018 11:12:59 +0000
+Message-ID: <39221.patch.5d4af08b2383@nixpkgs.nixlore.dev>
+In-Reply-To: <39221@nixpkgs.nixlore.dev>
+References: <39221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39221/commits/5d4af08b23836b2fe5c56b9c17aa9f570a93bbc8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,25 @@ These checks were done:
 - ran ‘/nix/store/ggb89l411451a7f99590qx4l374kjgbr-ircd-hybrid-8.2.24/bin/ircd help’ got 0 exit code
 - found 8.2.24 with grep in /nix/store/ggb89l411451a7f99590qx4l374kjgbr-ircd-hybrid-8.2.24
 - directory tree listing: https://gist.github.com/f272ead9b6591f5ffe113885b6151952
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39221
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/servers/irc/ircd-hybrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/irc/ircd-hybrid/default.nix b/pkgs/servers/irc/ircd-hybrid/default.nix
+index 656f0aa02233..c73c69e6ee5a 100644
+--- a/pkgs/servers/irc/ircd-hybrid/default.nix
++++ b/pkgs/servers/irc/ircd-hybrid/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ircd-hybrid-8.2.22";
++  name = "ircd-hybrid-8.2.24";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/ircd-hybrid/${name}.tgz";
+-    sha256 = "1i5iv5hc8gbaw74mz18zdjzv3dsvyvr8adldj8p1726h4i2xzn6p";
++    sha256 = "03nmzrhqfsxwry316nm80m9p285v65fz75ns7fg623hcy65jv97a";
+   };
+ 
+   buildInputs = [ openssl zlib ];
