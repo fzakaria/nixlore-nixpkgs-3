@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 3.1.1 -> 3.1.3
-Date: Fri, 20 Apr 2018 13:52:06 +0000
-Message-ID: <39250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 3.1.1 -> 3.1.3
+Date: Fri, 20 Apr 2018 13:52:07 +0000
+Message-ID: <39250.patch.7ff5880dee2a@nixpkgs.nixlore.dev>
+In-Reply-To: <39250@nixpkgs.nixlore.dev>
+References: <39250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39250/commits/7ff5880dee2a2b06c4ef65d3fc789ba004963b31
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/lwp0yd15d73bsnq54za1v9df8r8ryl9s-electrum-3.1.3/bin/electrum help’ got 0 exit code
 - found 3.1.3 with grep in /nix/store/lwp0yd15d73bsnq54za1v9df8r8ryl9s-electrum-3.1.3
 - directory tree listing: https://gist.github.com/db75e500a00674c62bfac3e757b1721c
-
-
-
-cc @joachifm @np for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39250
-base-commit: 2d44db519e17e10789c6bbcb65d94791cb7ef126
+ pkgs/applications/misc/electrum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 425203be01cc..383f73b62994 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "electrum-${version}";
+-  version = "3.1.1";
++  version = "3.1.3";
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "0ds3p7cjbavsbizm04rhzl8s59czynynpx1jvg367mwbi6gng59i";
++    sha256 = "05m28yd3zr9awjhaqikf4rg08j5i4ygm750ip1z27wl446sysniy";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
