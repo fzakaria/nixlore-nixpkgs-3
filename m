@@ -1,42 +1,39 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Enable command-not-found
-Date: Fri, 20 Apr 2018 11:49:49 +0000
-Message-ID: <39230.patch.7dd30f6b8249@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] nixUnstable: nix-1.12pre5663_c7af84ce -> nix-1.12pre5732_fd10f6f2
+Date: Fri, 20 Apr 2018 11:49:50 +0000
+Message-ID: <39230.patch.e93465c5f97f@nixpkgs.nixlore.dev>
 In-Reply-To: <39230@nixpkgs.nixlore.dev>
 References: <39230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/7dd30f6b824944989f7c9746a463b30e13681fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/e93465c5f97f8aa3333a38f6825eb235524c06b2
 X-GitHub-Login: joehealy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5a5db609e5bd83bc589f36eef394f3ad172d6648 disabled it by default, which
-may have been unintentional. mkEnableOption considered harmful.
-
-(cherry picked from commit 9df79de1a115920bd96a7d4e66bc3782865c8146)
+(cherry picked from commit d2df286df7657c5be9bb1801ff9d5d099d8b0d0d)
 ---
- .../programs/command-not-found/command-not-found.nix     | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-index 55529d73cb60..bbe7165c62fb 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.nix
-+++ b/nixos/modules/programs/command-not-found/command-not-found.nix
-@@ -25,7 +25,14 @@ in
- {
-   options.programs.command-not-found = {
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index e90f71780ebd..efe239224ae4 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -161,12 +161,12 @@ in rec {
  
--    enable = mkEnableOption "command-not-found hook for interactive shell";
-+    enable = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether interactive shells should show which Nix package (if
-+        any) provides a missing command.
-+      '';
-+    };
- 
-     dbPath = mkOption {
-       default = "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite" ;
+   nixUnstable = (lib.lowPrio (common rec {
+     name = "nix-1.12${suffix}";
+-    suffix = "pre5619_346aeee1";
++    suffix = "pre5732_fd10f6f2";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "346aeee1cb21b5cab5ddc3e8658c88321f513761";
+-      sha256 = "0lyrs0mqnh89w1nzrqpxvnh7bdjpg8j22xaidql47f1nwbblmn3f";
++      rev = "fd10f6f2414521947ca60b9d1508d909f50e9faa";
++      sha256 = "17561jll94c8hdpxnyvdbjslnwr9g7ii4wqvrla7gfza236j9hff";
+     };
+     fromGit = true;
+   })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
