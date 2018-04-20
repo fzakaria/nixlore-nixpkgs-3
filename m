@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-filters: 1.20.2 -> 1.20.3
-Date: Fri, 20 Apr 2018 14:02:30 +0000
-Message-ID: <39252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-filters: 1.20.2 -> 1.20.3
+Date: Fri, 20 Apr 2018 14:02:31 +0000
+Message-ID: <39252.patch.07900ec4aa94@nixpkgs.nixlore.dev>
+In-Reply-To: <39252@nixpkgs.nixlore.dev>
+References: <39252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39252/commits/07900ec4aa94e5cc17e6a6edae7b25f9403e8da8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ These checks were done:
 - ran ‘/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/bin/foomatic-rip --help’ got 0 exit code
 - found 1.20.3 with grep in /nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3
 - directory tree listing: https://gist.github.com/aa62a318dc23326b357322da3e567915
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39252
-base-commit: aea4fa35c737cc13c85d1aa8de3db7575ecb3853
+ pkgs/misc/cups/filters.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
+index 287451d338da..02a7ce219c4b 100644
+--- a/pkgs/misc/cups/filters.nix
++++ b/pkgs/misc/cups/filters.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "cups-filters-${version}";
+-  version = "1.20.2";
++  version = "1.20.3";
+ 
+   src = fetchurl {
+     url = "http://openprinting.org/download/cups-filters/${name}.tar.xz";
+-    sha256 = "1f6dw476m9gc94jy38f79a5aa40mk91yc81cdwrsz42wlz3nbdq2";
++    sha256 = "1g18qkvl9zdxickiblgs2vvkip4b6p2jalw4d30zzz3hh8f1g6iv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
