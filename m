@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.pluma: 1.20.1 -> 1.21.0
-Date: Fri, 20 Apr 2018 08:04:51 +0000
-Message-ID: <39201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.pluma: 1.20.1 -> 1.21.0
+Date: Fri, 20 Apr 2018 08:04:52 +0000
+Message-ID: <39201.patch.e128d300a959@nixpkgs.nixlore.dev>
+In-Reply-To: <39201@nixpkgs.nixlore.dev>
+References: <39201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39201/commits/e128d300a95962fb2bdf2b9d8d87841d8dc94ecc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/fb3vkl4s4sx82pld3anv8pfmb5axv05a-pluma-1.21.0/bin/.pluma-wrapped --help’ got 0 exit code
 - found 1.21.0 with grep in /nix/store/fb3vkl4s4sx82pld3anv8pfmb5axv05a-pluma-1.21.0
 - directory tree listing: https://gist.github.com/82bb4a3eafe7fd90b442f992b51bab3c
-
-
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39201
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/desktops/mate/pluma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+index bbff7d246978..c1b57504317d 100644
+--- a/pkgs/desktops/mate/pluma/default.nix
++++ b/pkgs/desktops/mate/pluma/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pluma-${version}";
+-  version = "1.20.1";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "09arzypdz6q1zpxd1qqnsn1ykvhmzlf7nylkz2vpwlvnnd3x8ip3";
++    sha256 = "1y3zl0rzp069pix1vgrhzkkfc3lvhq9ahfgbmc88cwqw9aw3mgk0";
+   };
+ 
+   nativeBuildInputs = [
