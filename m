@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbake: 2.6.0 -> 2.6.1
-Date: Fri, 20 Apr 2018 11:16:35 +0000
-Message-ID: <39222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbake: 2.6.0 -> 2.6.1
+Date: Fri, 20 Apr 2018 11:16:36 +0000
+Message-ID: <39222.patch.09b71cf7a3e4@nixpkgs.nixlore.dev>
+In-Reply-To: <39222@nixpkgs.nixlore.dev>
+References: <39222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39222/commits/09b71cf7a3e49ddfe2edc4ef311b288239739abb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,26 @@ These checks were done:
 - ran ‘/nix/store/l85kq1n5mv8shw19rd26vx1qh2q2xj98-jbake-2.6.1/bin/jbake help’ got 0 exit code
 - found 2.6.1 with grep in /nix/store/l85kq1n5mv8shw19rd26vx1qh2q2xj98-jbake-2.6.1
 - directory tree listing: https://gist.github.com/27e3a60a9041b9898ce150344a6c3db4
-
-
-
-cc @moaxcp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39222
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/tools/jbake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/jbake/default.nix b/pkgs/development/tools/jbake/default.nix
+index 70b8e7f26638..058ed1c82b96 100644
+--- a/pkgs/development/tools/jbake/default.nix
++++ b/pkgs/development/tools/jbake/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchzip, jre }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.6.0";
++  version = "2.6.1";
+   name = "jbake-${version}";
+ 
+   src = fetchzip {
+     url = "https://dl.bintray.com/jbake/binary/${name}-bin.zip";
+-    sha256 = "1k71rz82fwyi51xhyghg8laz794xyz06d5apmxa9psy7yz184ylk";
++    sha256 = "0zlh2azmv8gj3c4d4ndivar31wd42nmvhxq6xhn09cib9kffxbc7";
+   };
+ 
+   buildInputs = [ jre ];
