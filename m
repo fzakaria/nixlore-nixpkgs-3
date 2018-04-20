@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.caja: 1.20.1 -> 1.21.0
-Date: Fri, 20 Apr 2018 18:36:19 +0000
-Message-ID: <39272.c383185253@nixpkgs.nixlore.dev>
-In-Reply-To: <39272@nixpkgs.nixlore.dev>
-References: <39272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.37 -> 2.38
+Date: Fri, 20 Apr 2018 18:39:12 +0000
+Message-ID: <39273.c383186025@nixpkgs.nixlore.dev>
+In-Reply-To: <39273@nixpkgs.nixlore.dev>
+References: <39273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39272#issuecomment-383185253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39273#issuecomment-383186025
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39272&attempt_id=107452f5-4a45-4f2a-be2d-6c6ade6f460e)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39273&attempt_id=63c008eb-0491-491e-bd30-3496ea9fd1ae)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mate.caja
+Attempted: chromedriver
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rb1v70hlgqr311wjvg9gi8klkkliy8c3-chromedriver-2.38/bin
+patching script interpreter paths in /nix/store/rb1v70hlgqr311wjvg9gi8klkkliy8c3-chromedriver-2.38
+/nix/store/rb1v70hlgqr311wjvg9gi8klkkliy8c3-chromedriver-2.38
 ```
