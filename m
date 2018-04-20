@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peek: 1.3.0 -> 1.3.1
-Date: Fri, 20 Apr 2018 08:18:59 +0000
-Message-ID: <39205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peek: 1.3.0 -> 1.3.1
+Date: Fri, 20 Apr 2018 08:19:00 +0000
+Message-ID: <39205.patch.558464b8cb73@nixpkgs.nixlore.dev>
+In-Reply-To: <39205@nixpkgs.nixlore.dev>
+References: <39205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39205/commits/558464b8cb73b5de51054cf2c8144582e04458a6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/6qsj0hw5vl2i0398i0y2n9jjg0l28mz5-peek-1.3.1/bin/.peek-wrapped --help’ got 0 exit code
 - found 1.3.1 with grep in /nix/store/6qsj0hw5vl2i0398i0y2n9jjg0l28mz5-peek-1.3.1
 - directory tree listing: https://gist.github.com/d9ae1da7a87a6e5703b8ef273d0bab8a
-
-
-
-cc @puffnfresh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39205
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/applications/video/peek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/peek/default.nix b/pkgs/applications/video/peek/default.nix
+index 6a84154818b0..493cc66b8b39 100644
+--- a/pkgs/applications/video/peek/default.nix
++++ b/pkgs/applications/video/peek/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "peek-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "phw";
+     repo = "peek";
+     rev = version;
+-    sha256 = "0yizf55rzkm88bfjzwr8yyhm33yqp1mbih2ifwhvnjd1911db0x9";
++    sha256 = "1fnvlklmg6s5rs3ql74isa5fgdkqqrpsyf8k2spxj520239l4vgb";
+   };
+ 
+   nativeBuildInputs = [ cmake gettext pkgconfig libxml2.bin txt2man vala wrapGAppsHook ];
