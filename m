@@ -1,19 +1,16 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Fri, 20 Apr 2018 15:01:22 +0000
-Message-ID: <30881.c383124752@nixpkgs.nixlore.dev>
+Date: Fri, 20 Apr 2018 15:57:16 +0000
+Message-ID: <30881.c383141519@nixpkgs.nixlore.dev>
 In-Reply-To: <30881@nixpkgs.nixlore.dev>
 References: <30881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-383124752
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-383141519
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put this in a private overlay, and it was causing recompiles of all kinds of things, down to libgtk. I have no idea how bundler could possibly cause libgtk to recompile, but removing the overlay fixed it.
-
-I think the policy here should be to prefer updating core modules like bundler, and let dependants figure it out. Especially big bad stuff like Gitlab shouldn't cause this to be held back.
-
-I run into constant "you've already activated bundler 1.16.x but are trying to activate 1.14.x" while trying to work, even without that overlay.
+Generally, please use the `bundlerEnv{}.wrappedRuby` and also `bundlerEnv{}.bundler` instead of the global nixpkgs ones. That should alleviate 99% of the problems.
+Edit: also, never run `bundler exec`, it's evil!
