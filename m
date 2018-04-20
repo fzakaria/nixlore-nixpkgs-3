@@ -1,31 +1,31 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchFromGitLab: Fixes #39200
-Date: Fri, 20 Apr 2018 08:15:02 +0000
-Message-ID: <39203.patch.93e9b73b3aec@nixpkgs.nixlore.dev>
-In-Reply-To: <39203@nixpkgs.nixlore.dev>
-References: <39203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playerctl: 0.5.0 -> 0.6.0
+Date: Fri, 20 Apr 2018 08:15:09 +0000
+Message-ID: <39198.c383020326@nixpkgs.nixlore.dev>
+In-Reply-To: <39198@nixpkgs.nixlore.dev>
+References: <39198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39203/commits/93e9b73b3aec06f563ba01c50676d846c2328dbb
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39198#issuecomment-383020326
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39198&attempt_id=97b6a943-0ed4-4a81-a34c-0100ee055ca4)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2618fce479d..89a7ff6c5fe3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -288,7 +288,7 @@ with pkgs;
-     ... # For hash agility
-   }@args: fetchzip ({
-     inherit name;
--    url = "https://gitlab.com/${owner}/${repo}/repository/archive.tar.gz?ref=${rev}";
-+    url = "https://gitlab.com/${owner}/${repo}/-/archive/${rev}/${repo}-${rev}.tar.gz";
-     meta.homepage = "https://gitlab.com/${owner}/${repo}/";
-   } // removeAttrs args [ "owner" "repo" "rev" ]) // { inherit rev; };
- 
+Attempted: playerctl
+
+Partial log (click to expand)
+```
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-playerctl-0.6.0.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-playerctl-0.6.0.drv-0/source'
+glibPreFixupPhase
+post-installation fixup
+gzipping man pages under /nix/store/nqn6nn1vdarn80ag66z5d19y3avq7iws-playerctl-0.6.0/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nqn6nn1vdarn80ag66z5d19y3avq7iws-playerctl-0.6.0/lib  /nix/store/nqn6nn1vdarn80ag66z5d19y3avq7iws-playerctl-0.6.0/bin
+patching script interpreter paths in /nix/store/nqn6nn1vdarn80ag66z5d19y3avq7iws-playerctl-0.6.0
+/nix/store/nqn6nn1vdarn80ag66z5d19y3avq7iws-playerctl-0.6.0
+```
