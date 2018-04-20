@@ -1,37 +1,31 @@
-From: "adisbladis" <adis@blad.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] qcachegrind: Remove qt 5.10 build fix patch, now applied upstream
-Date: Fri, 20 Apr 2018 14:25:45 +0000
-Message-ID: <39257.patch.a2f617f49f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <39257@nixpkgs.nixlore.dev>
-References: <39257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.20.2 -> 1.20.3
+Date: Fri, 20 Apr 2018 14:26:39 +0000
+Message-ID: <39252.c383113503@nixpkgs.nixlore.dev>
+In-Reply-To: <39252@nixpkgs.nixlore.dev>
+References: <39252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257/commits/a2f617f49f7c256b6baba65d621ef660658733fe
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39252#issuecomment-383113503
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/qcachegrind/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39252&attempt_id=610da474-cd5b-4e80-a713-d9423df30af7)
 
-diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
-index 15be7554c198..30d82aca83ae 100644
---- a/pkgs/development/tools/analysis/qcachegrind/default.nix
-+++ b/pkgs/development/tools/analysis/qcachegrind/default.nix
-@@ -12,14 +12,6 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ qmake ];
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-qt5_10-build.patch";
--      url = https://github.com/KDE/kcachegrind/commit/c41607a.patch;
--      sha256 = "00kh5im3hpcarch8rc2dsgxsajfmd8vd7rry9x6mxrbkgr4ifq8y";
--    })
--  ];
--
-   postInstall = ''
-      mkdir -p $out/bin
-      cp -p converters/dprof2calltree $out/bin/dprof2calltree
+Attempted: cups-filters
+
+Partial log (click to expand)
+```
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.musicxmltobrf-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.rastertopclm-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.textbrftoindexv3-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.texttobrf-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.texttops-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.vectortobrf-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/lib/cups/filter/.vectortopdf-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3...
+moving /nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/sbin/* to /nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3/bin
+/nix/store/h8hpf5fjx7fg0p1sv9yyvg6b803k61k4-cups-filters-1.20.3
+```
