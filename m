@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 5.2.8 -> 5.2.10
-Date: Fri, 20 Apr 2018 04:39:52 +0000
-Message-ID: <39182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 5.2.8 -> 5.2.10
+Date: Fri, 20 Apr 2018 04:39:53 +0000
+Message-ID: <39182.patch.8af05826d457@nixpkgs.nixlore.dev>
+In-Reply-To: <39182@nixpkgs.nixlore.dev>
+References: <39182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39182/commits/8af05826d4574d7ecd357622cfc8bce89e26b93b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,22 @@ These checks were done:
 - ran ‘/nix/store/qns6igs74abfqm1bzqlw56x56yb80rxs-virtualbox-5.2.10/bin/VBoxBalloonCtrl --help’ got 0 exit code
 - found 5.2.10 with grep in /nix/store/qns6igs74abfqm1bzqlw56x56yb80rxs-virtualbox-5.2.10
 - directory tree listing: https://gist.github.com/5a061b0566c453136fc05c11252c80b0
-
-
-
-cc @flokli @svanderburg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39182
-base-commit: 1bba16fe1937b9fbc71ff54a1c4a57204cdcef59
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 29cb7c192b56..dd3895267811 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -23,8 +23,8 @@ let
+   # Do not forget to update the hash in ./guest-additions/default.nix!
+   extpack = "355ea5fe047f751534720c65398b44290d53f389e0f5f66818f3f36746631d26";
+   extpackRev = "121009";
+-  main = "ee2759d47b0b4ac81b8b671c9485c87fb2db12c097b3e7e69b94c1291a8084e8";
+-  version = "5.2.8";
++  main = "1k14ngz1gcz02qwbpzfp4kgxv8s24js8pwd5nyyqs6jpxx6557pd";
++  version = "5.2.10";
+ 
+   # See https://github.com/NixOS/nixpkgs/issues/672 for details
+   extensionPack = requireFile rec {
