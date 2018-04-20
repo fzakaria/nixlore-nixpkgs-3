@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmic: 2.2.1 -> 2.2.2
-Date: Fri, 20 Apr 2018 13:30:20 +0000
-Message-ID: <39245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmic: 2.2.1 -> 2.2.2
+Date: Fri, 20 Apr 2018 13:30:21 +0000
+Message-ID: <39245.patch.abffe7cc0339@nixpkgs.nixlore.dev>
+In-Reply-To: <39245@nixpkgs.nixlore.dev>
+References: <39245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39245/commits/abffe7cc03396ad4367bca174639634a4027b11b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.2.2 with grep in /nix/store/qzv9sav3110dnr7njx68l0mw2zs0qnbj-gmic-2.2.2
 - directory tree listing: https://gist.github.com/14930b0645c14a6b5025919b4983306b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39245
-base-commit: 7c1b8ac85f57afcfeb31f241bf778e1127515b71
+ pkgs/tools/graphics/gmic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+index a8c491b049ff..532633d0d4fb 100644
+--- a/pkgs/tools/graphics/gmic/default.nix
++++ b/pkgs/tools/graphics/gmic/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gmic-${version}";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   src = fetchurl {
+     url = "http://gmic.eu/files/source/gmic_${version}.tar.gz";
+-    sha256 = "0iac1zaix2zv1dfp45ca0wk9pj6k02gf8l1vmg820z8jd12pa19w";
++    sha256 = "0zqfj2ym5nn3ff93xh2wf9ayxqlznabbdi00xw4lm7vw3iwkzqnc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
