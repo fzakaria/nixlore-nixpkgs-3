@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180325 -> 20180412
-Date: Fri, 20 Apr 2018 18:27:28 +0000
-Message-ID: <39271.c383182920@nixpkgs.nixlore.dev>
-In-Reply-To: <39271@nixpkgs.nixlore.dev>
-References: <39271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpid: 2.0.28 -> 2.0.29
+Date: Fri, 20 Apr 2018 18:28:05 +0000
+Message-ID: <39270.c383183079@nixpkgs.nixlore.dev>
+In-Reply-To: <39270@nixpkgs.nixlore.dev>
+References: <39270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39271#issuecomment-383182920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39270#issuecomment-383183079
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39271&attempt_id=a5b6043d-cd11-45bf-9491-1d8ce1cbafb7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39270&attempt_id=d55cae8d-9d59-4f13-80de-24080d63dd8c)
 
-Attempted: chirp
+Attempted: acpid
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412
+shrinking /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/sbin/kacpimon
+shrinking /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/sbin/acpid
+shrinking /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/bin/acpi_listen
+gzipping man pages under /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/share/man/
 strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412/bin
-patching script interpreter paths in /nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412
-/nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
-/nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412...
-/nix/store/0y0scqrpwqy6jr6fpv1v3pnxsvlijr2w-chirp-daily-20180412
+stripping (with command strip and flags -S) in /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/bin  /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/sbin
+patching script interpreter paths in /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29
+checking for references to /build in /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29...
+moving /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/sbin/* to /nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29/bin
+/nix/store/vm7myzc830jgh1q5xmjc726xgw8fh933-acpid-2.0.29
 ```
