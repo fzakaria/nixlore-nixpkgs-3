@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] focuswriter: 1.6.11 -> 1.6.12
-Date: Fri, 20 Apr 2018 13:25:44 +0000
-Message-ID: <39244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] focuswriter: 1.6.11 -> 1.6.12
+Date: Fri, 20 Apr 2018 13:25:45 +0000
+Message-ID: <39244.patch.6809540815c7@nixpkgs.nixlore.dev>
+In-Reply-To: <39244@nixpkgs.nixlore.dev>
+References: <39244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39244/commits/6809540815c7b8742d6318c6d996f2473a65b721
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.6.12 with grep in /nix/store/5vxpci5k243yxhrks31rfgmdvcmw01cz-focuswriter-1.6.12
 - directory tree listing: https://gist.github.com/fe69e568c10ec79e4eaa27180b24e4c0
-
-
-
-cc @madjar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39244
-base-commit: 7c1b8ac85f57afcfeb31f241bf778e1127515b71
+ pkgs/applications/editors/focuswriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/focuswriter/default.nix b/pkgs/applications/editors/focuswriter/default.nix
+index 0e4a6a5bf207..b01532ae2881 100644
+--- a/pkgs/applications/editors/focuswriter/default.nix
++++ b/pkgs/applications/editors/focuswriter/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "focuswriter-${version}";
+-  version = "1.6.11";
++  version = "1.6.12";
+ 
+   src = fetchurl {
+     url = "https://gottcode.org/focuswriter/focuswriter-${version}-src.tar.bz2";
+-    sha256 = "0izbsm2vx24pnd92gf7ky8x47g324a8d16hy1s8kk3x1inxd80z1";
++    sha256 = "0vcr9dhfsdls2x493klv7w5kn08iqqfg2jwjcbz274mcnd07bpqj";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig qmake qttools ];
