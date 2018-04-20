@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inboxer: 1.0.4 -> 1.1.2
-Date: Fri, 20 Apr 2018 12:01:11 +0000
-Message-ID: <39233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inboxer: 1.0.4 -> 1.1.2
+Date: Fri, 20 Apr 2018 12:01:12 +0000
+Message-ID: <39233.patch.86980917f463@nixpkgs.nixlore.dev>
+In-Reply-To: <39233@nixpkgs.nixlore.dev>
+References: <39233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39233/commits/86980917f4630efc48827fd8d2b89ae64c4de824
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.2 with grep in /nix/store/dbk6jvgi9kc56yh5grh1d3yndcwd0965-inboxer-1.1.2
 - directory tree listing: https://gist.github.com/fd594eb2f8f8083359d8736e32edee72
-
-
-
-cc @mgttlinger for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39233
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/applications/networking/mailreaders/inboxer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/inboxer/default.nix b/pkgs/applications/networking/mailreaders/inboxer/default.nix
+index 95bdb6cb5813..c0f015944b0a 100644
+--- a/pkgs/applications/networking/mailreaders/inboxer/default.nix
++++ b/pkgs/applications/networking/mailreaders/inboxer/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "inboxer-${version}";
+-  version = "1.0.4";
++  version = "1.1.2";
+ 
+   meta = with stdenv.lib; {
+     description = "Unofficial, free and open-source Google Inbox Desktop App";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/denysdovhan/inboxer/releases/download/v${version}/inboxer_${version}_amd64.deb";
+-    sha256 = "0i6qmrnga80q8s6dabfgh0fcdnc2wpj948za04zi1ajv4fjwjh0n";
++    sha256 = "100185j10dj044mg5p9xlq7fj7n7xki9qw5xn845dgq0dpj8rkrm";
+   };
+ 
+   unpackPhase = ''
