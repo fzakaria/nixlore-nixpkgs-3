@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] closurecompiler: 20180319 -> 20180402
-Date: Fri, 20 Apr 2018 14:10:48 +0000
-Message-ID: <39253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] closurecompiler: 20180319 -> 20180402
+Date: Fri, 20 Apr 2018 14:10:49 +0000
+Message-ID: <39253.patch.5de182319921@nixpkgs.nixlore.dev>
+In-Reply-To: <39253@nixpkgs.nixlore.dev>
+References: <39253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39253/commits/5de1823199213f2629662a6e7d9624617fb3556d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - ran ‘/nix/store/gvch7ph5qinav24mdlb48b3lk833aiaf-closure-compiler-20180402/bin/closure-compiler --help’ got 0 exit code
 - found 20180402 with grep in /nix/store/gvch7ph5qinav24mdlb48b3lk833aiaf-closure-compiler-20180402
 - directory tree listing: https://gist.github.com/2858ac6d2346b885778eb695553956a0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39253
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+ pkgs/development/compilers/closure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+index de3126371bfa..e73871fcb095 100644
+--- a/pkgs/development/compilers/closure/default.nix
++++ b/pkgs/development/compilers/closure/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "closure-compiler-${version}";
+-  version = "20180319";
++  version = "20180402";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
+-    sha256 = "181cskxamq9vkrmb2c78v6hpknrzzp49vkzp53r9pisf5j0p7220";
++    sha256 = "1xbr2wvppzhq189z9m70zqry2a3hh6cdydwbc1jm2z7imsg1i6c1";
+   };
+ 
+   sourceRoot = ".";
