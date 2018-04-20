@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlib: 19.9 -> 19.10
-Date: Fri, 20 Apr 2018 14:20:38 +0000
-Message-ID: <39255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlib: 19.9 -> 19.10
+Date: Fri, 20 Apr 2018 14:20:39 +0000
+Message-ID: <39255.patch.106e61e52dae@nixpkgs.nixlore.dev>
+In-Reply-To: <39255@nixpkgs.nixlore.dev>
+References: <39255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39255/commits/106e61e52dae1fd1d7e702eefeb603f9be93a50f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 19.10 with grep in /nix/store/1rrcrcghnbimsn8rn7viyapsczw93vs8-dlib-19.10
 - directory tree listing: https://gist.github.com/227f969f6d6122a323fabf28fff29dd7
-
-
-
-cc @christopherpoole for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39255
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+ pkgs/development/libraries/dlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index eaae1f7ecdad..27599e6ee3f4 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "19.9";
++  version = "19.10";
+   name = "dlib-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "davisking";
+     repo = "dlib";
+     rev ="v${version}";
+-    sha256 = "0lc54r928j9dg7f2wn25m887z24d31wrc14v2hn6aknp1z084lrc";
++    sha256 = "0sgxblf4n33b8wgblyblmrkwydvy1yh7fzll1b6c4zgkz675w0m5";
+   };
+ 
+   postPatch = ''
