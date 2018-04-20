@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniguruma: 6.7.1 -> 6.8.2
-Date: Fri, 20 Apr 2018 08:51:51 +0000
-Message-ID: <39207.c383030792@nixpkgs.nixlore.dev>
-In-Reply-To: <39207@nixpkgs.nixlore.dev>
-References: <39207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.0.4 -> 1.0.5
+Date: Fri, 20 Apr 2018 09:01:20 +0000
+Message-ID: <39209.c383033535@nixpkgs.nixlore.dev>
+In-Reply-To: <39209@nixpkgs.nixlore.dev>
+References: <39209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39207#issuecomment-383030792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39209#issuecomment-383033535
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39207&attempt_id=1fdc9c6a-18e8-470e-8d87-17789a6f582c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39209&attempt_id=8ef0255c-3803-4e9a-bc76-b2f9d82c9a69)
 
-Attempted: oniguruma
+The following builds were skipped because they don't evaluate on x86_64-darwin: pam_u2f
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2/share/README.md
--- Installing: /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2/lib/pkgconfig/oniguruma.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2
-shrinking /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2/lib/libonig.so
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2/lib
-patching script interpreter paths in /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2
-checking for references to /build in /nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2...
-/nix/store/y093yayzpydalzxld9w9rbkqf0863xmd-onig-6.8.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
