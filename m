@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.10.0 -> 1.11.1
-Date: Fri, 20 Apr 2018 06:57:56 +0000
-Message-ID: <39193.c383000041@nixpkgs.nixlore.dev>
-In-Reply-To: <39193@nixpkgs.nixlore.dev>
-References: <39193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [RDY] Vdirsyncer update
+Date: Fri, 20 Apr 2018 07:07:16 +0000
+Message-ID: <39195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39193#issuecomment-383000041
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39193&attempt_id=3ec9916e-666c-4818-bba1-169750b571b5)
+###### Motivation for this change
+The new rust dependency kinda complicates things see https://github.com/NixOS/nixpkgs/issues/33050
 
-Attempted: qmapshack
+@matthiasbeyer and @pbogdan  made the patch, I just created the PR.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/bin/qmapshack
-shrinking /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/bin/qmaptool
-shrinking /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/bin/qmt_rgb2pct
-shrinking /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/bin/qmt_map2jnx
-gzipping man pages under /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1/bin
-patching script interpreter paths in /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1
-checking for references to /build in /nix/store/sqxk374yvsk762g44jbhsjx3n5vqrk8x-qmapshack-1.11.1...
-postPatchMkspecs
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39195
+base-commit: 54bcf06084254732e23104aed9636b011340b13e
