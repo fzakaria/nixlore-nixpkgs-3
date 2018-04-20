@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgroonga: 2.0.4 -> 2.0.5
-Date: Fri, 20 Apr 2018 08:25:56 +0000
-Message-ID: <39202.c383023479@nixpkgs.nixlore.dev>
+Date: Fri, 20 Apr 2018 08:26:14 +0000
+Message-ID: <39202.c383023576@nixpkgs.nixlore.dev>
 In-Reply-To: <39202@nixpkgs.nixlore.dev>
 References: <39202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39202#issuecomment-383023479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39202#issuecomment-383023576
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39202&attempt_id=d6bf819a-6551-43b8-b7d4-8ef8fa5e622d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39202&attempt_id=8b75a9b7-d97a-43cf-bb48-1fb24c50d4f8)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pgroonga
+Attempted: pgroonga
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[1]: Leaving directory '/build/pgroonga-2.0.5'
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5
+shrinking /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5/lib/pgroonga.so
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5/lib  /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5/bin
+patching script interpreter paths in /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5
+checking for references to /build in /nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5...
+/nix/store/v5h2gc178h7g3gg23syqdxmv4aw04pyp-pgroonga-2.0.5
 ```
