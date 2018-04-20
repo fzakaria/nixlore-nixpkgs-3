@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpegoptim: 1.4.5 -> 1.4.6
-Date: Fri, 20 Apr 2018 11:43:46 +0000
-Message-ID: <39229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpegoptim: 1.4.5 -> 1.4.6
+Date: Fri, 20 Apr 2018 11:43:47 +0000
+Message-ID: <39229.patch.13c8fbf63d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <39229@nixpkgs.nixlore.dev>
+References: <39229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39229/commits/13c8fbf63d7b4bfae6099887bdd22b2b6cbcc79f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,26 @@ These checks were done:
 - ran ‘/nix/store/c0w9l7rcn6kx098z11nx3x5q53dvcvmd-jpegoptim-1.4.6/bin/jpegoptim help’ got 0 exit code
 - found 1.4.6 with grep in /nix/store/c0w9l7rcn6kx098z11nx3x5q53dvcvmd-jpegoptim-1.4.6
 - directory tree listing: https://gist.github.com/ccc6411a2aca02d1769831b9c561f6b4
-
-
-
-cc @aristidb for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39229
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/applications/graphics/jpegoptim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/jpegoptim/default.nix b/pkgs/applications/graphics/jpegoptim/default.nix
+index 0cad1e1aabb6..b428be1a1ba3 100644
+--- a/pkgs/applications/graphics/jpegoptim/default.nix
++++ b/pkgs/applications/graphics/jpegoptim/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.5";
++  version = "1.4.6";
+   name = "jpegoptim-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.kokkonen.net/tjko/src/${name}.tar.gz";
+-    sha256 = "1mngi8c4mhzwa7i4wqrqq6i80cqj4adbacblfvk6dy573wywyxmi";
++    sha256 = "1dss7907fclfl8zsw0bl4qcw0hhz6fqgi3867w0jyfm3q9jfpcc8";
+   };
+ 
+   # There are no checks, it seems.
