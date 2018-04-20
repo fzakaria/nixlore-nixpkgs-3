@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supercollider: 3.9.2 -> 3.9.3
-Date: Fri, 20 Apr 2018 05:41:31 +0000
-Message-ID: <39187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supercollider: 3.9.2 -> 3.9.3
+Date: Fri, 20 Apr 2018 05:41:32 +0000
+Message-ID: <39187.patch.5257f8e5b4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <39187@nixpkgs.nixlore.dev>
+References: <39187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39187/commits/5257f8e5b4c927020491f1caf13ac53da99e4591
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,26 @@ These checks were done:
 - ran ‘/nix/store/4azhvz3aw8jkcs3vib2aaii15yq5rr8k-supercollider-3.9.3/bin/sclang -h’ got 0 exit code
 - found 3.9.3 with grep in /nix/store/4azhvz3aw8jkcs3vib2aaii15yq5rr8k-supercollider-3.9.3
 - directory tree listing: https://gist.github.com/1dcdb0888d56e74baf1a827e371acad1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39187
-base-commit: 1bba16fe1937b9fbc71ff54a1c4a57204cdcef59
+ pkgs/development/interpreters/supercollider/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 2d3509542135..2737fd6fae04 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -9,12 +9,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "supercollider-${version}";
+-  version = "3.9.2";
++  version = "3.9.3";
+ 
+ 
+   src = fetchurl {
+     url = "https://github.com/supercollider/supercollider/releases/download/Version-${version}/SuperCollider-${version}-Source-linux.tar.bz2";
+-    sha256 = "0d3cb6dw8jz7ijriqn3rlwin24gffczp69hl17pzxj1d5w57yj44";
++    sha256 = "1d8ixfl100jvlialxdizp8wqsl1mp5pi2bam25vp97bhjd59cfdr";
+   };
+ 
+   hardeningDisable = [ "stackprotector" ];
