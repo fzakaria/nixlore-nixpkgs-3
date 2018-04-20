@@ -1,34 +1,38 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
-Date: Fri, 20 Apr 2018 21:37:42 +0000
-Message-ID: <39285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] matrix-synapse: 0.27.2 -> 0.27.4
+Date: Fri, 20 Apr 2018 21:37:43 +0000
+Message-ID: <39285.patch.53bea54a651c@nixpkgs.nixlore.dev>
+In-Reply-To: <39285@nixpkgs.nixlore.dev>
+References: <39285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285/commits/53bea54a651c9a7c3f3a21af08779f806cd8735a
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-together with required dependency version bumps.
-
-Mainly brings performance improvements and some bugfixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39285
-base-commit: 0589b4aac5102240eb36ed23ba765d6ef34f79a5
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 3cf460539699..4c82f5cfdde8 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -26,13 +26,13 @@ let
+   };
+ in pythonPackages.buildPythonApplication rec {
+   name = "matrix-synapse-${version}";
+-  version = "0.27.2";
++  version = "0.27.4";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    sha256 = "00hcjs5hbayamckcsfd92s7f3da9jv5nm5ygvwinyc7ml7gn66i3";
++    sha256 = "051bwr4vz8mwglh1m9rqlljbn8g3alvd52f09ff887nsi6z3jc17";
+   };
+ 
+   patches = [
