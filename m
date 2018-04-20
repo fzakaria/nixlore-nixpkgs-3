@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.10.0 -> 1.11.1
-Date: Fri, 20 Apr 2018 07:54:46 +0000
-Message-ID: <39193.c383014761@nixpkgs.nixlore.dev>
-In-Reply-To: <39193@nixpkgs.nixlore.dev>
-References: <39193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.18.1 -> 2.18.2
+Date: Fri, 20 Apr 2018 07:54:55 +0000
+Message-ID: <39197.c383014807@nixpkgs.nixlore.dev>
+In-Reply-To: <39197@nixpkgs.nixlore.dev>
+References: <39197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39193#issuecomment-383014761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39197#issuecomment-383014807
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39193&attempt_id=60b0da0b-6a2d-4463-bb87-69169671e2a9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39197&attempt_id=54f00dfb-cde2-4e86-be84-5a44ba03f6e3)
 
-Attempted: qmapshack
+Attempted: picard-tools
 
 Partial log (click to expand)
 ```
-                  int16 *pspecial);
-                  ^~~~~
-                  int
-/build/hdf-4.2.13/hdf/src/hfile.h:274:7: error: unknown type name 'uint16'
-       uint16      maxref;       /* highest ref in this file */
-       ^~~~~~
-building of '/nix/store/i5jnsjnjf02gn92g3k89z9khb58wg2s4-hdf-4.2.13.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/w0d728049lfwcb21wvni4i10r9yyr9fd-gdal-2.2.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/h5dmm7lzkj0jk6cnbv60rhrl0fqf00si-qmapshack-1.11.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/h5dmm7lzkj0jk6cnbv60rhrl0fqf00si-qmapshack-1.11.1.drv' failed
+building '/nix/store/rk2qlhqhmj66m9kmdmmccp0dm89jg7x7-picard.jar.drv'...
+
+trying https://github.com/broadinstitute/picard/releases/download/2.18.2/picard.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   600    0   600    0     0   1176      0 --:--:-- --:--:-- --:--:--  1176
+100 12.6M  100 12.6M    0     0  3348k      0  0:00:03  0:00:03 --:--:-- 4341k
+building '/nix/store/rfcrhjpaf9xm6asm4ah2pzrpb3rq53ps-picard-tools-2.18.2.drv'...
+installing
+/nix/store/s3zhnncwwkafy3zvpxr9gigs5nk24fbp-picard-tools-2.18.2
 ```
