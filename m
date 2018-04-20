@@ -1,17 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.youtube-dl: 2018.03.26.1 -> 2018.04.16
-Date: Fri, 20 Apr 2018 10:08:48 +0000
-Message-ID: <39184.r113921020@nixpkgs.nixlore.dev>
-In-Reply-To: <39184@nixpkgs.nixlore.dev>
-References: <39184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix-prefetch-github
+Date: Fri, 20 Apr 2018 10:10:11 +0000
+Message-ID: <39214.rc183005872@nixpkgs.nixlore.dev>
+In-Reply-To: <39214.patch.aca3198c7008@nixpkgs.nixlore.dev>
+References: <39214@nixpkgs.nixlore.dev> <39214.patch.aca3198c7008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39184#pullrequestreview-113921020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39214#discussion_r183005872
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/nix-prefetch-github/default.nix b/pkgs/build-support/nix-prefetch-github/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    attrs
+> +    click
+> +    effect
+> +    jinja2
+> +    requests
+> +  ];
+> +  meta = with lib; {
+> +    description = "prefetch sources from github";
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
