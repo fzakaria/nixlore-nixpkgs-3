@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peek: 1.3.0 -> 1.3.1
-Date: Fri, 20 Apr 2018 21:39:10 +0000
-Message-ID: <39205.c383229792@nixpkgs.nixlore.dev>
-In-Reply-To: <39205@nixpkgs.nixlore.dev>
-References: <39205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
+Date: Fri, 20 Apr 2018 21:40:50 +0000
+Message-ID: <39285.c383230154@nixpkgs.nixlore.dev>
+In-Reply-To: <39285@nixpkgs.nixlore.dev>
+References: <39285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39205#issuecomment-383229792
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285#issuecomment-383230154
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This app needs ffmpeg to work outside the Gnome desktop.
+Maintainers: @Ralith @roblabla
