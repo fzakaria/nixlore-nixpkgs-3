@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq: fix installation of OCaml libraries
-Date: Fri, 20 Apr 2018 23:02:53 +0000
-Message-ID: <38969.merged.1524265373@nixpkgs.nixlore.dev>
-In-Reply-To: <38969@nixpkgs.nixlore.dev>
-References: <38969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd: fix broken test
+Date: Fri, 20 Apr 2018 23:04:00 +0000
+Message-ID: <38979.c383243881@nixpkgs.nixlore.dev>
+In-Reply-To: <38979@nixpkgs.nixlore.dev>
+References: <38979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38979#issuecomment-383243881
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d8e415d6bf904fc0316f0f860c06c9c5e31b13e.
+Thanks for theis! Definitely great to get rid of these failures. We used to just cross our fingers and hope everything falls correctly.
