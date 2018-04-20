@@ -1,10 +1,12 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-init: reduce closure size
-Date: Fri, 20 Apr 2018 14:16:43 +0000
-Message-ID: <39254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-init: reduce closure size
+Date: Fri, 20 Apr 2018 14:16:44 +0000
+Message-ID: <39254.patch.9e43ca5cb4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <39254@nixpkgs.nixlore.dev>
+References: <39254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39254/commits/9e43ca5cb4e01382d09d233ad4d1b9c1fa4822cb
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 We replace cloud-utils by e2fsprog since we only use growpart while
 cloud-utils brings also qemu (and more).
-
-###### Motivation for this change
-Just to reduce the closure size. See #39076
-
-###### Things done
-`nix-build nixos/tests/cloud-init.nix` passed.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/cloud-init/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39254
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index 60ccc0f4724a..c59541d11b09 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, pythonPackages, fetchurl, kmod, systemd, cloud-utils }:
++{ lib, pythonPackages, fetchurl, kmod, systemd, e2fsprogs }:
+ 
+ let version = "0.7.9";
+ 
+@@ -22,7 +22,7 @@ in pythonPackages.buildPythonApplication rec {
+       --replace 'self.init_system = ""' 'self.init_system = "systemd"'
+ 
+     substituteInPlace cloudinit/config/cc_growpart.py \
+-      --replace 'util.subp(["growpart"' 'util.subp(["${cloud-utils}/bin/growpart"'
++      --replace 'util.subp(["growpart"' 'util.subp(["${e2fsprogs}/bin/growpart"'
+ 
+     # Argparse is part of python stdlib
+     sed -i s/argparse// requirements.txt
