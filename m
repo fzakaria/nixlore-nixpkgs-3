@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easyloggingpp: 9.96.2 -> 9.96.4
-Date: Fri, 20 Apr 2018 14:37:40 +0000
-Message-ID: <39259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyloggingpp: 9.96.2 -> 9.96.4
+Date: Fri, 20 Apr 2018 14:37:41 +0000
+Message-ID: <39259.patch.3afd1e2fd8e1@nixpkgs.nixlore.dev>
+In-Reply-To: <39259@nixpkgs.nixlore.dev>
+References: <39259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39259/commits/3afd1e2fd8e11f524090b6110f6e8999763b31a6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 9.96.4 with grep in /nix/store/kfaknn3f1g5k8smzf4zj8glb5rg0s6xq-easyloggingpp-9.96.4
 - directory tree listing: https://gist.github.com/2590fabe21a830caf117e041adb89d1b
-
-
-
-cc @acowley for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39259
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+ pkgs/development/libraries/easyloggingpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/easyloggingpp/default.nix b/pkgs/development/libraries/easyloggingpp/default.nix
+index 89a34a988906..8c6337cfaf60 100644
+--- a/pkgs/development/libraries/easyloggingpp/default.nix
++++ b/pkgs/development/libraries/easyloggingpp/default.nix
+@@ -4,12 +4,12 @@
+ { stdenv, fetchFromGitHub, cmake, gtest }:
+ stdenv.mkDerivation rec {
+   name = "easyloggingpp-${version}";
+-  version = "9.96.2";
++  version = "9.96.4";
+   src = fetchFromGitHub {
+     owner = "muflihun";
+     repo = "easyloggingpp";
+     rev = "v${version}";
+-    sha256 = "0qhf93i2ks9v6rk6n4v3fn7xrkqdwgs6rm6wd0gx9sm2wlq4ancd";
++    sha256 = "0l0b8cssxkj0wlfqjj8hfnfvrjcxa81h947d54w86iadrilrsprb";
+   };
+ 
+   nativeBuildInputs = [cmake];
