@@ -1,35 +1,41 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: add separate output "ga" for qemu-ga guest agent
-Date: Fri, 20 Apr 2018 09:15:33 +0000
-Message-ID: <39212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: add separate output for qemu-ga guest agent
+Date: Fri, 20 Apr 2018 09:15:34 +0000
+Message-ID: <39212.patch.5be6943696ab@nixpkgs.nixlore.dev>
+In-Reply-To: <39212@nixpkgs.nixlore.dev>
+References: <39212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39212/commits/5be6943696ab515c85bec82870a15766a2b4afdd
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`qemu` guests shouldn't have to pull in the full `qemu` package just to use the small `qemu-ga` guest agent. Copy it into a separate output `ga` so guests can just install `qemu.ga`.
-
-This can be used in the proposed qemu-guest-agent module (#39099).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/qemu/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39212
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 7b246df01a93..f5cd661fbecb 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -67,6 +67,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  outputs = [ "out" "ga" ];
++
+   patches = [ ./no-etc-install.patch ./statfs-flags.patch (fetchpatch {
+     name = "glibc-2.27-memfd.patch";
+     url = "https://git.qemu.org/?p=qemu.git;a=patch;h=75e5b70e6b5dcc4f2219992d7cffa462aa406af0";
+@@ -122,6 +124,9 @@ stdenv.mkDerivation rec {
+       for exe in $out/bin/qemu-system-* ; do
+         paxmark m $exe
+       done
++      # copy qemu-ga (guest agent) to separate output
++      mkdir -p $ga/bin
++      cp $out/bin/qemu-ga $ga/bin/
+     '';
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
