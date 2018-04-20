@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmr-stak: 2.3.0 -> 2.4.3
-Date: Fri, 20 Apr 2018 05:17:40 +0000
-Message-ID: <39186.c382979699@nixpkgs.nixlore.dev>
-In-Reply-To: <39186@nixpkgs.nixlore.dev>
-References: <39186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: async_generator is missing from our version of aiohttp
+Date: Fri, 20 Apr 2018 05:19:34 +0000
+Message-ID: <39185.c382980010@nixpkgs.nixlore.dev>
+In-Reply-To: <39185@nixpkgs.nixlore.dev>
+References: <39185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39186#issuecomment-382979699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39185#issuecomment-382980010
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39186&attempt_id=f1e810c6-8249-4097-8089-3dd7dc058b47)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39185&attempt_id=bfa1ad7d-7169-460a-a61c-da40b66b34e9)
 
-Attempted: xmr-stak
+Attempted: home-assistant
 
 Partial log (click to expand)
 ```
-make[2]: *** [CMakeFiles/xmr-stak-c.dir/build.make:111: CMakeFiles/xmr-stak-c.dir/xmrstak/backend/cpu/crypto/c_jh.c.o] Error 1
-gcc: error: unrecognized command line option '-msse2'
-gcc: error: unrecognized command line option '-maes'
-make[2]: *** [CMakeFiles/xmr-stak-c.dir/build.make:159: CMakeFiles/xmr-stak-c.dir/xmrstak/backend/cpu/crypto/c_skein.c.o] Error 1
-make[2]: *** [CMakeFiles/xmr-stak-c.dir/build.make:87: CMakeFiles/xmr-stak-c.dir/xmrstak/backend/cpu/crypto/c_groestl.c.o] Error 1
-make[2]: *** [CMakeFiles/xmr-stak-c.dir/build.make:135: CMakeFiles/xmr-stak-c.dir/xmrstak/backend/cpu/crypto/c_keccak.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:68: CMakeFiles/xmr-stak-c.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/9xqm9a0kp90a1ql7vx7b94zi0hz6bx9n-xmr-stak-2.4.3.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/9xqm9a0kp90a1ql7vx7b94zi0hz6bx9n-xmr-stak-2.4.3.drv' failed
+
+=============================== warnings summary ===============================
+tests/components/test_init.py::TestComponentsCore::test_turn_on_to_not_block_for_domains_without_service
+  /nix/store/96wn2gz3mwi71gwcrvpfg39bsymd7gqx-python3-3.6.5/lib/python3.6/unittest/case.py:605: RuntimeWarning: coroutine 'test_turn_on_to_not_block_for_domains_without_serv' was never awaited
+    testMethod()
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============================== 1 tests deselected ==============================
+============= 165 passed, 1 deselected, 1 warnings in 4.54 seconds =============
+/nix/store/bkx2jf3fgxgjdmzd53q4i99y90d7kw51-homeassistant-0.67.1
 ```
