@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20180325 -> 20180412
-Date: Fri, 20 Apr 2018 18:15:19 +0000
-Message-ID: <39271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20180325 -> 20180412
+Date: Fri, 20 Apr 2018 18:15:20 +0000
+Message-ID: <39271.patch.a2e9a79c0317@nixpkgs.nixlore.dev>
+In-Reply-To: <39271@nixpkgs.nixlore.dev>
+References: <39271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39271/commits/a2e9a79c03173665bdf9040d723896addc87f709
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 20180412 with grep in /nix/store/abbw3jd7qa65a0r689dnbrcfngk106p6-chirp-daily-20180412
 - directory tree listing: https://gist.github.com/7b3f78dd8a3296dca074fbcc1ef9092c
-
-
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39271
-base-commit: 2a488c9758c0f673d7e971b9532a446e412be5ec
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index 068d8e794547..22d659dd10e4 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chirp-daily-${version}";
+-  version = "20180325";
++  version = "20180412";
+ 
+   src = fetchurl {
+     url = "http://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "0z2m74hhkxvxchxv819wy947v3wl13kxrdq4kjjazzrlyaky921y";
++    sha256 = "17wpxqzifz6grw9xzg9q9vr58vm2xd50fhd64c3ngdhxcnq2dpj9";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
