@@ -1,23 +1,15 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Online package viewer shows [object Object] instead of maintainer
-Date: Fri, 20 Apr 2018 09:58:59 +0000
-Message-ID: <39217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bonzomatic: init at 2018-03-29
+Date: Fri, 20 Apr 2018 09:59:06 +0000
+Message-ID: <39171.c383048383@nixpkgs.nixlore.dev>
+In-Reply-To: <39171@nixpkgs.nixlore.dev>
+References: <39171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39217
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39171#issuecomment-383048383
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-![screenshot_20180420_115824](https://user-images.githubusercontent.com/6344099/39045050-26a2eac2-4492-11e8-8ab8-f4b160b188b9.png)
-
-
-### Steps to reproduce
-
-https://nixos.org/nixos/packages.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39217
+@GrahamcOfBorg build bonzomatic
