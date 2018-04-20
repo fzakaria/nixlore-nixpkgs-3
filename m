@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binaryen: 45 -> 46
-Date: Fri, 20 Apr 2018 19:47:11 +0000
-Message-ID: <39281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binaryen: 45 -> 46
+Date: Fri, 20 Apr 2018 19:47:12 +0000
+Message-ID: <39281.patch.cd15247876d6@nixpkgs.nixlore.dev>
+In-Reply-To: <39281@nixpkgs.nixlore.dev>
+References: <39281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39281/commits/cd15247876d667bdf1ea679f18cc4e121795a0ea
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,11 +45,27 @@ These checks were done:
 - ran ‘/nix/store/7qnra6h2jspknh7hzmf25i7qmqkdagy5-binaryen-46/bin/wasm-reduce --help’ got 0 exit code
 - found 46 with grep in /nix/store/7qnra6h2jspknh7hzmf25i7qmqkdagy5-binaryen-46
 - directory tree listing: https://gist.github.com/a07fe1112dd09a4624c16445fa5bb6f8
-
-
-
-cc @asppsa for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39281
-base-commit: 77a1993b46c13ffd68c03ee19fa3088d8071a011
+ pkgs/development/compilers/binaryen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index fc75fe92c730..10ba8f5992f1 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, cmake, fetchFromGitHub, emscriptenRev ? null }:
+ 
+ let
+-  defaultVersion = "45";
++  defaultVersion = "46";
+ 
+   # Map from git revs to SHA256 hashes
+   sha256s = {
+-    "version_45" = "1wgzfzjjzkiaz0rf2lnwrcvlcsjvjhyvbyh58jxhqq43vi34zyjc";
+-    "1.37.36" = "1wgzfzjjzkiaz0rf2lnwrcvlcsjvjhyvbyh58jxhqq43vi34zyjc";
++    "version_46" = "1ak4nas848mdggqkc9wkwn5gc4i1kx7jw28c4rksf1if80yy9kxg";
++    "1.37.36" = "1ak4nas848mdggqkc9wkwn5gc4i1kx7jw28c4rksf1if80yy9kxg";
+   };
+ in
+ 
