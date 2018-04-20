@@ -1,27 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
-Date: Fri, 20 Apr 2018 06:24:16 +0000
-Message-ID: <39099.rc182955224@nixpkgs.nixlore.dev>
-In-Reply-To: <39099.rc182750437@nixpkgs.nixlore.dev>
-References: <39099@nixpkgs.nixlore.dev> <39099.rc182750437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safeeyes: 2.0.2 -> 2.0.5
+Date: Fri, 20 Apr 2018 06:26:22 +0000
+Message-ID: <39190.c382992739@nixpkgs.nixlore.dev>
+In-Reply-To: <39190@nixpkgs.nixlore.dev>
+References: <39190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r182955224
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39190#issuecomment-382992739
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  config = mkIf cfg.enable (mkMerge [
-> +    {
-> +
-> +      services.udev.extraRules = ''
-> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
-> +      '';
-> +
-> +      environment.systemPackages = [ pkgs.qemu ];
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39190&attempt_id=c822efbd-b7d5-4d32-8f89-7ad37e8c32b3)
 
-I'll try and package `qemu-guest-agent`, wanted to do that anyway.
+The following builds were skipped because they don't evaluate on x86_64-darwin: safeeyes
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
