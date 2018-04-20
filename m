@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gegl_0_3: 0.3.30 -> 0.3.34
-Date: Fri, 20 Apr 2018 12:54:16 +0000
-Message-ID: <39241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gegl_0_3: 0.3.30 -> 0.3.34
+Date: Fri, 20 Apr 2018 12:54:17 +0000
+Message-ID: <39241.patch.8c0ede86184d@nixpkgs.nixlore.dev>
+In-Reply-To: <39241@nixpkgs.nixlore.dev>
+References: <39241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39241/commits/8c0ede86184d280101ee227233fea50f1205d5c1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/2w7m19f387zkwhxbv6k2p8nrrlwqimpn-gegl-0.3.34/bin/gegl --help’ got 0 exit code
 - found 0.3.34 with grep in /nix/store/2w7m19f387zkwhxbv6k2p8nrrlwqimpn-gegl-0.3.34
 - directory tree listing: https://gist.github.com/96c792a5cd60943effce7884fc50cc3a
-
-
-
-cc @jtojnar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39241
-base-commit: 0e09510b0b098639fda254e528125e653f74bdcb
+ pkgs/development/libraries/gegl/3.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gegl/3.0.nix b/pkgs/development/libraries/gegl/3.0.nix
+index fee630c32a81..161153b7e3dc 100644
+--- a/pkgs/development/libraries/gegl/3.0.nix
++++ b/pkgs/development/libraries/gegl/3.0.nix
+@@ -3,11 +3,11 @@
+ , libwebp, gnome3, libintl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gegl-0.3.30";
++  name = "gegl-0.3.34";
+ 
+   src = fetchurl {
+     url = "http://download.gimp.org/pub/gegl/0.3/${name}.tar.bz2";
+-    sha256 = "0lg5j5kn24qvyb6fn7khxf3jadkacbpnb9nrqzy7w665s8xakd7q";
++    sha256 = "010k86wn8cmr07rqwa4lccrmiiqrwbnkxvic4lpapwgbamv258jw";
+   };
+ 
+   hardeningDisable = [ "format" ];
