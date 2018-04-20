@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 2.0.0-rc1 -> 2.0.0-rc2
-Date: Fri, 20 Apr 2018 00:43:42 +0000
-Message-ID: <39131.merged.1524185022@nixpkgs.nixlore.dev>
-In-Reply-To: <39131@nixpkgs.nixlore.dev>
-References: <39131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: 3.0.0 -> 3.0.1
+Date: Fri, 20 Apr 2018 00:44:07 +0000
+Message-ID: <39139.merged.1524185047@nixpkgs.nixlore.dev>
+In-Reply-To: <39139@nixpkgs.nixlore.dev>
+References: <39139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39139
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 52d8ffa8c709aa5cab7cc43109fd05f971e2f93a.
+Merged into master as 8bda4fa6cd9a9b7ff21559e9474815411e64abec.
