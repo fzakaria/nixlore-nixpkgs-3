@@ -1,46 +1,39 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Set $NIX_DEBUG_INFO_DIRS when environment.enableDebugInfo is enabled
-Date: Fri, 20 Apr 2018 11:49:51 +0000
-Message-ID: <39230.patch.d62f29a30ad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] bitcoin-abc: 0.15.0 -> 0.16.0
+Date: Fri, 20 Apr 2018 11:49:52 +0000
+Message-ID: <39230.patch.02b67d94b19e@nixpkgs.nixlore.dev>
 In-Reply-To: <39230@nixpkgs.nixlore.dev>
 References: <39230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/d62f29a30ad029091c20e8d9e7ca3f236737d2b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/02b67d94b19e8358a4e0a8a541ee887c855292bd
 X-GitHub-Login: joehealy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows it to co-exist with other debug info directories, such as
-the one used by dwarffs
-(https://github.com/edolstra/dwarffs/blob/master/module.nix).
-
-(cherry picked from commit ee9a15b32362d28b20704cb2e176dbe5f4421ffb)
+(cherry picked from commit a0f01a5f0b1dc7d0bd1794ea93380600f44e6a51)
 ---
- nixos/modules/config/debug-info.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/altcoins/bitcoin-abc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/debug-info.nix b/nixos/modules/config/debug-info.nix
-index 49991d22a933..2942ae5905d1 100644
---- a/nixos/modules/config/debug-info.nix
-+++ b/nixos/modules/config/debug-info.nix
-@@ -30,14 +30,15 @@ with lib;
+diff --git a/pkgs/applications/altcoins/bitcoin-abc.nix b/pkgs/applications/altcoins/bitcoin-abc.nix
+index d3800062b119..b0d49d80a993 100644
+--- a/pkgs/applications/altcoins/bitcoin-abc.nix
++++ b/pkgs/applications/altcoins/bitcoin-abc.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
+ stdenv.mkDerivation rec {
+ 
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-ABC";
+     repo = "bitcoin-abc";
+     rev = "v${version}";
+-    sha256 = "1fygn6cc99iasg5g5jyps5ps873hfnn4ln4hsmcwlwiqd591qxyv";
++    sha256 = "0wwcgvd8zgl5qh6z1sa3kdv1lr9cwwbs9j2gaad5mqr9sfwbbxdh";
    };
  
- 
--  config = {
-+  config = mkIf config.environment.enableDebugInfo {
- 
-     # FIXME: currently disabled because /lib is already in
-     # environment.pathsToLink, and we can't have both.
-     #environment.pathsToLink = [ "/lib/debug/.build-id" ];
- 
--    environment.extraOutputsToInstall =
--      optional config.environment.enableDebugInfo "debug";
-+    environment.extraOutputsToInstall = [ "debug" ];
-+
-+    environment.variables.NIX_DEBUG_INFO_DIRS = [ "/run/current-system/sw/lib/debug" ];
- 
-   };
- 
+   patches = [ ./fix-bitcoin-qt-build.patch ];
