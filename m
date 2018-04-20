@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeradius: 3.0.16 -> 3.0.17
-Date: Fri, 20 Apr 2018 13:50:19 +0000
-Message-ID: <39249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius: 3.0.16 -> 3.0.17
+Date: Fri, 20 Apr 2018 13:50:20 +0000
+Message-ID: <39249.patch.50512d176888@nixpkgs.nixlore.dev>
+In-Reply-To: <39249@nixpkgs.nixlore.dev>
+References: <39249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39249/commits/50512d17688882d1c2d8949f31d0692c534633b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,11 +35,25 @@ These checks were done:
 - ran ‘/nix/store/w85s8cwg1d1kblhqiqi1fqxka1lilfb5-freeradius-3.0.17/bin/rc.radiusd help’ got 0 exit code
 - found 3.0.17 with grep in /nix/store/w85s8cwg1d1kblhqiqi1fqxka1lilfb5-freeradius-3.0.17
 - directory tree listing: https://gist.github.com/0674f9c9bf80af589d86399e508dc604
-
-
-
-cc @sheenobu @willibutz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39249
-base-commit: 2d44db519e17e10789c6bbcb65d94791cb7ef126
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index c6ec3d46dda3..a3e83f4e069e 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -40,11 +40,11 @@ assert withCollectd -> collectd != null;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "freeradius-${version}";
+-  version = "3.0.16";
++  version = "3.0.17";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    sha256 = "062dw4ckaa7k2br16l3naz9dr7hvzqhpxdwam3klq1i44v4hvl1b";
++    sha256 = "0bc35knv46z729l4h22rirqns5v6jb0fzcffnjayhs8wjysfkfyy";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
