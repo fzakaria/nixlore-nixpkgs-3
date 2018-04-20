@@ -1,41 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eff: use fetchFromGitHub
-Date: Fri, 20 Apr 2018 15:58:30 +0000
-Message-ID: <39264.patch.23e260701016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eff: 20140928 -> 5.0
+Date: Fri, 20 Apr 2018 16:11:27 +0000
+Message-ID: <39264.c383145756@nixpkgs.nixlore.dev>
 In-Reply-To: <39264@nixpkgs.nixlore.dev>
 References: <39264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39264/commits/23e260701016bb0665446e74fc47f4dec40ddd44
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39264#issuecomment-383145756
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/eff/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39264&attempt_id=5b3e8f83-9c1d-49a6-a839-8a20cb4edb93)
 
-diff --git a/pkgs/development/interpreters/eff/default.nix b/pkgs/development/interpreters/eff/default.nix
-index 28b75fbfd6f0..258aebe81727 100644
---- a/pkgs/development/interpreters/eff/default.nix
-+++ b/pkgs/development/interpreters/eff/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, which, ocamlPackages }:
-+{ stdenv, fetchFromGitHub, which, ocamlPackages }:
- 
- let version = "5.0"; in
- 
-@@ -6,8 +6,10 @@ stdenv.mkDerivation {
- 
-   name = "eff-${version}";
- 
--  src = fetchzip {
--    url = "https://github.com/matijapretnar/eff/archive/v${version}.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "matijapretnar";
-+    repo = "eff";
-+    rev = "v${version}";
-     sha256 = "1fslfj5d7fhj3f7kh558b8mk5wllwyq4rnhfkyd96fpy144sdcka";
-   };
- 
+Attempted: eff
+
+Partial log (click to expand)
+```
+install flags: install SHELL=/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash
+ocaml setup.ml -install
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0
+shrinking /nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0/bin/eff
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0/bin
+patching script interpreter paths in /nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0
+checking for references to /build in /nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0...
+/nix/store/d5pskx2s9gac39kn31n1jj04fc82gvg3-eff-5.0
+```
