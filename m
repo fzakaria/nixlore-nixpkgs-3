@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inboxer: 1.0.4 -> 1.1.2
-Date: Fri, 20 Apr 2018 14:03:25 +0000
-Message-ID: <39233.merged.1524233005@nixpkgs.nixlore.dev>
-In-Reply-To: <39233@nixpkgs.nixlore.dev>
-References: <39233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facter: 3.11.0 -> 3.11.1
+Date: Fri, 20 Apr 2018 14:03:36 +0000
+Message-ID: <39247.c383106252@nixpkgs.nixlore.dev>
+In-Reply-To: <39247@nixpkgs.nixlore.dev>
+References: <39247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39233
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39247#issuecomment-383106252
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39247&attempt_id=47c53851-d49e-4188-94f2-a4928bf0985f)
+
+Attempted: facter
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1
+shrinking /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/lib/libfacter.so.3.11.1
+shrinking /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/bin/facter
+gzipping man pages under /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/lib  /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1/bin
+patching script interpreter paths in /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1
+checking for references to /build in /nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1...
+/nix/store/p374zrqr6q2q61jfkfmh1i56wrszhln4-facter-3.11.1
+```
