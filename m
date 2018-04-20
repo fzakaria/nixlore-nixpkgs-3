@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpid: 2.0.28 -> 2.0.29
-Date: Fri, 20 Apr 2018 18:31:15 +0000
-Message-ID: <39270.c383183917@nixpkgs.nixlore.dev>
-In-Reply-To: <39270@nixpkgs.nixlore.dev>
-References: <39270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnushogi: init at 1.4.2
+Date: Fri, 20 Apr 2018 18:35:39 +0000
+Message-ID: <39275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39270#issuecomment-383183917
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39275
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39270&attempt_id=e630b48b-db1b-4c36-99b4-b8663d2f6bd5)
+###### Motivation for this change
+add cli gnushogi game to nixpkgs
 
-Attempted: acpid
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/bin/acpi_listen
-shrinking /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/sbin/acpid
-shrinking /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/sbin/kacpimon
-gzipping man pages under /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/bin  /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/sbin
-patching script interpreter paths in /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29
-checking for references to /build in /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29...
-moving /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/sbin/* to /nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29/bin
-/nix/store/n1v667xckwc31fr4iwnnh5ymfkd18zw1-acpid-2.0.29
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39275
+base-commit: fdee4484861f9db0acafab0a1b13f1d81adc8ea7
