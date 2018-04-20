@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercollider: 3.9.2 -> 3.9.3
-Date: Fri, 20 Apr 2018 05:55:31 +0000
-Message-ID: <39187.c382986665@nixpkgs.nixlore.dev>
-In-Reply-To: <39187@nixpkgs.nixlore.dev>
-References: <39187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.2.5 -> 2.2.6
+Date: Fri, 20 Apr 2018 05:57:31 +0000
+Message-ID: <39183.c382987039@nixpkgs.nixlore.dev>
+In-Reply-To: <39183@nixpkgs.nixlore.dev>
+References: <39183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39187#issuecomment-382986665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39183#issuecomment-382987039
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39187&attempt_id=b48a5bab-c9e7-4c2f-914c-63cf749d4563)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39183&attempt_id=4c0bbc15-897d-486e-a1ed-fcadd0b11bd9)
 
-Attempted: supercollider
+Attempted: xpra
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/bin/scsynth
-shrinking /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/bin/supernova
-shrinking /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/bin/sclang
-shrinking /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/bin/scide
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/lib  /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3/bin
-patching script interpreter paths in /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3
-checking for references to /build in /nix/store/4df1kln3lsykm88ncw2pmjiafy2h8ma1-supercollider-3.9.3...
-postPatchMkspecs
-postPatchMkspecs
+                 from memoryviewattrs.cpp:580:
+/nix/store/savp4vc8d7i9nmb7wcsdx3prakp37vgv-python2.7-numpy-1.14.2/lib/python2.7/site-packages/numpy/core/include/numpy/npy_1_7_deprecated_api.h:15:2: warning: #warning "Using deprecated NumPy API, disable it by " "#defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION" [-Wcpp]
+ #warning "Using deprecated NumPy API, disable it by " \
+  ^~~~~~~
+acquired default
+acquired Global_A
+building of '/nix/store/g9ccyb85m5kxbfb3gy26840d90qxsf9k-python2.7-Cython-0.28.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/yvpfa7krv5nb0pikljii5l1wksg8f0k0-python2.7-rencode-git20150810.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/4f71mb09qmzzikifmwrfgc3j1fj8bwjl-xpra-2.2.6.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/4f71mb09qmzzikifmwrfgc3j1fj8bwjl-xpra-2.2.6.drv' failed
 ```
