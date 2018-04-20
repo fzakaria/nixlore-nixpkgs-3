@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Eclipse: how to pass -javaagent
-Date: Fri, 20 Apr 2018 21:35:45 +0000
-Message-ID: <39015.c383229017@nixpkgs.nixlore.dev>
+Date: Fri, 20 Apr 2018 22:07:32 +0000
+Message-ID: <39015.c383235154@nixpkgs.nixlore.dev>
 In-Reply-To: <39015@nixpkgs.nixlore.dev>
 References: <39015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39015#issuecomment-383229017
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39015#issuecomment-383235154
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this case home manager doesn't do very much, the eclipse module is a very thin wrapper around the `eclipseWithPlugins` function :-)
+@rycee Oh jeez I am so sorry. I was looking for an icon all along whereas I need to scroll and check for the last line ... It does work !
+
+Thanks so much for your patience and support !
