@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimon-ng: 1.1.4 -> 1.1.5
-Date: Fri, 20 Apr 2018 09:38:40 +0000
-Message-ID: <39215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimon-ng: 1.1.4 -> 1.1.5
+Date: Fri, 20 Apr 2018 09:38:41 +0000
+Message-ID: <39215.patch.0307ce3d0e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <39215@nixpkgs.nixlore.dev>
+References: <39215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39215/commits/0307ce3d0e7a2d82348c7edea52d1e7e8338c498
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.5 with grep in /nix/store/x3cfglkwjspjg0gv4vlalwzw7wykp2p3-multimon-ng-1.1.5
 - directory tree listing: https://gist.github.com/f266692b50ec442e1bb40052b1440be8
-
-
-
-cc @the-kenny for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39215
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/applications/misc/multimon-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/multimon-ng/default.nix b/pkgs/applications/misc/multimon-ng/default.nix
+index 953c4c1d9a94..99d511d413c0 100644
+--- a/pkgs/applications/misc/multimon-ng/default.nix
++++ b/pkgs/applications/misc/multimon-ng/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, qt4, qmake4Hook, libpulseaudio }:
+ let
+-  version = "1.1.4";
++  version = "1.1.5";
+ in
+ stdenv.mkDerivation {
+   name = "multimon-ng-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+     owner = "EliasOenal";
+     repo = "multimon-ng";
+     rev = "${version}";
+-    sha256 = "12z6f0ra2k0qh56pcvnwvlxd3msvr6yr97jvs7w5kf42jqbxdsga";
++    sha256 = "00h884hn5afrx5i52xmngpsv3204hgb7xpw9my3lm8sajmfrjj1g";
+   };
+ 
+   buildInputs = [ qt4 libpulseaudio ];
