@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] j: 806 -> 808
-Date: Fri, 20 Apr 2018 11:42:48 +0000
-Message-ID: <39228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] j: 806 -> 808
+Date: Fri, 20 Apr 2018 11:42:49 +0000
+Message-ID: <39228.patch.2061eefc388c@nixpkgs.nixlore.dev>
+In-Reply-To: <39228@nixpkgs.nixlore.dev>
+References: <39228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39228/commits/2061eefc388cbfdef426b350f282c7ed4a0354be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/s4j1rrnwdrrqdaiyqci4c0cqy3azlnl2-j-808/bin/jconsole help’ got 0 exit code
 - found 808 with grep in /nix/store/s4j1rrnwdrrqdaiyqci4c0cqy3azlnl2-j-808
 - directory tree listing: https://gist.github.com/3c6f38056c15de42a7496ff1f576064e
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39228
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/interpreters/j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+index 698986e6b402..cb351446301d 100644
+--- a/pkgs/development/interpreters/j/default.nix
++++ b/pkgs/development/interpreters/j/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "j-${version}";
+-  version = "806";
++  version = "808";
+   jtype = "release";
+   src = fetchFromGitHub {
+     owner = "jsoftware";
+     repo = "jsource";
+     rev = "j${version}-${jtype}";
+-    sha256 = "0b9sbd5hbyr5454k0p53f03lpf03sz8mqwszaqi0vcs73bsprdjs";
++    sha256 = "1sshm04p3yznlhfp6vyc7g8qxw95y67vhnh92cmz3lfy69n2q6bf";
+   };
+ 
+   buildInputs = [ readline libedit ];
