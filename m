@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmmp: 1.2.0 -> 1.2.1
-Date: Fri, 20 Apr 2018 06:55:58 +0000
-Message-ID: <39194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmmp: 1.2.0 -> 1.2.1
+Date: Fri, 20 Apr 2018 06:55:59 +0000
+Message-ID: <39194.patch.8defac9e454e@nixpkgs.nixlore.dev>
+In-Reply-To: <39194@nixpkgs.nixlore.dev>
+References: <39194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39194/commits/8defac9e454ecdae8b5e18b7f732289a20c20186
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.2.1 with grep in /nix/store/bdsg5rzda3rj5k535f56rkbjwsqy4h07-qmmp-1.2.1
 - directory tree listing: https://gist.github.com/fed0e3b824b6157facab85accd329d15
-
-
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39194
-base-commit: d7d692778cd04b923a57503516c5246791bc7626
+ pkgs/applications/audio/qmmp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
+index 6b816cdeec10..e2218f477a59 100644
+--- a/pkgs/applications/audio/qmmp/default.nix
++++ b/pkgs/applications/audio/qmmp/default.nix
+@@ -29,11 +29,11 @@
+ # handle that.
+ 
+ stdenv.mkDerivation rec {
+-  name = "qmmp-1.2.0";
++  name = "qmmp-1.2.1";
+ 
+   src = fetchurl {
+     url = "http://qmmp.ylsoftware.com/files/${name}.tar.bz2";
+-    sha256 = "17kci7srgbkk62dgxlmg3lv2y7z04jsinpgx6jmxjpnpblpcj840";
++    sha256 = "1ag8wh11dq394zjqdyz5g1srjnm4fnq4cwlhpb9k89gpmlk42cdr";
+   };
+ 
+   buildInputs =
