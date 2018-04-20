@@ -1,15 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shutter: can't export screenshots
-Date: Fri, 20 Apr 2018 01:14:20 +0000
-Message-ID: <39103.c382932066@nixpkgs.nixlore.dev>
-In-Reply-To: <39103@nixpkgs.nixlore.dev>
-References: <39103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
+Date: Fri, 20 Apr 2018 01:18:20 +0000
+Message-ID: <39099.rc182925253@nixpkgs.nixlore.dev>
+In-Reply-To: <39099.rc182370075@nixpkgs.nixlore.dev>
+References: <39099@nixpkgs.nixlore.dev> <39099.rc182370075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39103#issuecomment-382932066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r182925253
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for trying. np
+> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  ###### interface
+> +
+> +  options.services.qemu-guest-agent = {
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Whether to enable the dspam spam filter.";
+
+right, fixed locally
