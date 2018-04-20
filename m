@@ -1,39 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pythonPackages.django: 1.11.6 -> 1.11.7
-Date: Fri, 20 Apr 2018 11:49:44 +0000
-Message-ID: <39230.patch.f6b479a3f8f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
+Date: Fri, 20 Apr 2018 11:49:45 +0000
+Message-ID: <39230.patch.ee209416ba20@nixpkgs.nixlore.dev>
 In-Reply-To: <39230@nixpkgs.nixlore.dev>
 References: <39230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/f6b479a3f8f0ea6e7c26f44284ccc5e5e8d8a48b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/ee209416ba20baf5b2f4e645e2c142adf7c456e9
 X-GitHub-Login: joehealy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d0ece7fd9c24e1e8567a6a0c950bcd3910d9480)
 ---
- pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ pkgs/data/misc/hackage/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
-index 35845faced7f..8d095ee99433 100644
---- a/pkgs/development/python-modules/django/1_11.nix
-+++ b/pkgs/development/python-modules/django/1_11.nix
-@@ -6,13 +6,13 @@
- buildPythonPackage rec {
-   pname = "Django";
-   name = "${pname}-${version}";
--  version = "1.11.6";
-+  version = "1.11.7";
- 
-   disabled = pythonOlder "2.7";
- 
-   src = fetchurl {
-     url = "http://www.djangoproject.com/m/releases/1.11/${name}.tar.gz";
--    sha256 = "0q0cmwifa6c0k6kh8fpa3mjmqw7yqd616qz8m4ls3h51xyhjrd63";
-+    sha256 = "16ab3p6jj1da94wkz2b5fb128ycy4826bbsnbabcd3qdaf9f6649";
-   };
- 
-   patches = [
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index 3aef8f6017b0..eddc833da9d1 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -6,6 +6,6 @@
+ fetchFromGitHub {
+   owner = "commercialhaskell";
+   repo = "all-cabal-hashes";
+-  rev = "43b26c8a8f64f6caf7b4345eff0099798adcac28";
+-  sha256 = "1yfaxzgdrf7cifz4qq462amja2iq7r99nvpggggs8scwg4dz1i0b";
++  rev = "901c2522e6797270f5ded4495b1a529e6c16ef45";
++  sha256 = "0wng314y3yn6bbwa5ar254l7p8y99gsvm8ll4z7f3wg77v5fzish";
+ }
