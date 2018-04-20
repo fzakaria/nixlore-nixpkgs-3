@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmapshack: 1.10.0 -> 1.11.1
-Date: Fri, 20 Apr 2018 06:44:22 +0000
-Message-ID: <39193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmapshack: 1.10.0 -> 1.11.1
+Date: Fri, 20 Apr 2018 06:44:23 +0000
+Message-ID: <39193.patch.4b084d39331e@nixpkgs.nixlore.dev>
+In-Reply-To: <39193@nixpkgs.nixlore.dev>
+References: <39193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39193/commits/4b084d39331ef6c848b8fabdb0b238500c77f77e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/wddp26cbiivr7sfvh7r36bqj8wlvr5gx-qmapshack-1.11.1/bin/qmt_map2jnx help’ got 0 exit code
 - found 1.11.1 with grep in /nix/store/wddp26cbiivr7sfvh7r36bqj8wlvr5gx-qmapshack-1.11.1
 - directory tree listing: https://gist.github.com/1823f811dd1c8c3b648af3fc29d40605
-
-
-
-cc @dotlambda for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39193
-base-commit: d7d692778cd04b923a57503516c5246791bc7626
+ pkgs/applications/misc/qmapshack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
+index bc09d0b4d0ac..3b9e76aee4b8 100644
+--- a/pkgs/applications/misc/qmapshack/default.nix
++++ b/pkgs/applications/misc/qmapshack/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "qmapshack-${version}";
+-  version = "1.10.0";
++  version = "1.11.1";
+ 
+   src = fetchurl {
+     url = "https://bitbucket.org/maproom/qmapshack/downloads/${name}.tar.gz";
+-    sha256 = "10qk6c5myw5dhkbw7pcrx3900kiqhs32vy47xl2844nzb4fq2liw";
++    sha256 = "0yqilfldmfw8m18jbkffv4ar1px6kjs0zlgb216bnhahcr1y8r9y";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
