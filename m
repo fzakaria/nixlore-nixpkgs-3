@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atom: 1.25.1 -> 1.26.0
-Date: Fri, 20 Apr 2018 19:53:59 +0000
-Message-ID: <39279.c383204756@nixpkgs.nixlore.dev>
+Date: Fri, 20 Apr 2018 19:54:06 +0000
+Message-ID: <39279.c383204790@nixpkgs.nixlore.dev>
 In-Reply-To: <39279@nixpkgs.nixlore.dev>
 References: <39279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39279#issuecomment-383204756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39279#issuecomment-383204790
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39279&attempt_id=3317730e-5344-417f-8915-67c73990c8b8)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39279&attempt_id=2bccc49c-b6e0-4db4-9b2b-c4205afbc9b4)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: atom
+The following builds were skipped because they don't evaluate on aarch64-linux: atom
 
 Partial log (click to expand)
 ```
