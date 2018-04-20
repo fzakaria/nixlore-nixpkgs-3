@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fio: 3.5 -> 3.6
-Date: Fri, 20 Apr 2018 13:02:13 +0000
-Message-ID: <39242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fio: 3.5 -> 3.6
+Date: Fri, 20 Apr 2018 13:02:14 +0000
+Message-ID: <39242.patch.6c1ed68d6563@nixpkgs.nixlore.dev>
+In-Reply-To: <39242@nixpkgs.nixlore.dev>
+References: <39242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39242/commits/6c1ed68d656372c7ae5c90ddf0adbbceace165e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,22 @@ These checks were done:
 - ran ‘/nix/store/vh0z8j2hhmcf5xwhhn0jagc2d213761g-fio-3.6/bin/fio_jsonplus_clat2csv --help’ got 0 exit code
 - found 3.6 with grep in /nix/store/vh0z8j2hhmcf5xwhhn0jagc2d213761g-fio-3.6
 - directory tree listing: https://gist.github.com/0c7cb321a972c3e3e020645972a2d9f4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39242
-base-commit: 0e09510b0b098639fda254e528125e653f74bdcb
+ pkgs/tools/system/fio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
+index 9e2bd1a2e2c4..ee7c70240b0a 100644
+--- a/pkgs/tools/system/fio/default.nix
++++ b/pkgs/tools/system/fio/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, libaio, python, zlib }:
+ 
+ let
+-  version = "3.5";
+-  sha256 = "1h6qwvn0h3xz98420a19v8isfjkfnac9vvx8hsw8q4ycb35r8n3h";
++  version = "3.6";
++  sha256 = "1dilsn6r958skq1kpknm13fdzw7whb3bqa3wwnn2j9gba28599pq";
+ in
+ 
+ stdenv.mkDerivation rec {
