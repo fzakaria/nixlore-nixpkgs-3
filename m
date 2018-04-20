@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gqrx: 2.11.2 -> 2.11.4
-Date: Fri, 20 Apr 2018 12:23:17 +0000
-Message-ID: <39239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gqrx: 2.11.2 -> 2.11.4
+Date: Fri, 20 Apr 2018 12:23:18 +0000
+Message-ID: <39239.patch.143bc7f9d7f0@nixpkgs.nixlore.dev>
+In-Reply-To: <39239@nixpkgs.nixlore.dev>
+References: <39239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39239/commits/143bc7f9d7f033a8fded74a28b395d0d44bb66c2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.11.4 with grep in /nix/store/2gi018m21h77clr23y8a294baz3fq5ka-gqrx-2.11.4
 - directory tree listing: https://gist.github.com/303e59b969c4ee9b391f0431db675b0a
-
-
-
-cc @bjornfor @the-kenny @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39239
-base-commit: 0e09510b0b098639fda254e528125e653f74bdcb
+ pkgs/applications/misc/gqrx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gqrx/default.nix b/pkgs/applications/misc/gqrx/default.nix
+index 0092dac754a3..5c449451e704 100644
+--- a/pkgs/applications/misc/gqrx/default.nix
++++ b/pkgs/applications/misc/gqrx/default.nix
+@@ -8,13 +8,13 @@ assert pulseaudioSupport -> libpulseaudio != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "gqrx-${version}";
+-  version = "2.11.2";
++  version = "2.11.4";
+ 
+   src = fetchFromGitHub {
+     owner = "csete";
+     repo = "gqrx";
+     rev = "v${version}";
+-    sha256 = "0sndhzz2gnhsz41cp0zrsw3z10rqm1j3mvkzs1g1lsndrk12bcgy";
++    sha256 = "0a5w9b3fi4f95j34cqsbzxks0d9hmrz4cznc8pi9b0pwvx13hqhm";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
