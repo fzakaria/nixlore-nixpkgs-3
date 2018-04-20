@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flacon: 4.0.0 -> 4.1.0
-Date: Fri, 20 Apr 2018 12:49:50 +0000
-Message-ID: <39240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flacon: 4.0.0 -> 4.1.0
+Date: Fri, 20 Apr 2018 12:49:51 +0000
+Message-ID: <39240.patch.ef433059a023@nixpkgs.nixlore.dev>
+In-Reply-To: <39240@nixpkgs.nixlore.dev>
+References: <39240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39240/commits/ef433059a023f5351afac41f641e049852feb359
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/0m9jr6wv7w3imscxq1lha4q9nrajj7xx-flacon-4.1.0/bin/.flacon-wrapped --help’ got 0 exit code
 - found 4.1.0 with grep in /nix/store/0m9jr6wv7w3imscxq1lha4q9nrajj7xx-flacon-4.1.0
 - directory tree listing: https://gist.github.com/5db6cc1fd7c7f049d13a305eb9ab5199
-
-
-
-cc @ndowens @nico202 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39240
-base-commit: 0e09510b0b098639fda254e528125e653f74bdcb
+ pkgs/applications/audio/flacon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/flacon/default.nix b/pkgs/applications/audio/flacon/default.nix
+index cc453347aea4..a16593d4d1b0 100644
+--- a/pkgs/applications/audio/flacon/default.nix
++++ b/pkgs/applications/audio/flacon/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "flacon-${version}";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flacon";
+     repo = "flacon";
+     rev = "v${version}";
+-    sha256 = "0l0xbzpy4nnr08z7gqvb4ngrjwzpspa382cbcrpkya3nd40987kr";
++    sha256 = "1sw2v2w3s79lbzhkf96m8lwvag824am7rwfzzsi8bz6sa6krmj0m";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
