@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leatherman: 1.4.0 -> 1.4.1
-Date: Fri, 20 Apr 2018 11:23:55 +0000
-Message-ID: <39226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leatherman: 1.4.0 -> 1.4.1
+Date: Fri, 20 Apr 2018 11:23:56 +0000
+Message-ID: <39226.patch.8a28784618d6@nixpkgs.nixlore.dev>
+In-Reply-To: <39226@nixpkgs.nixlore.dev>
+References: <39226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39226/commits/8a28784618d68deac42801c9dfee2d3edaf7032d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4.1 with grep in /nix/store/9wbh0aq3a46hkm7ybz7mi5ns2s1hwsp9-leatherman-1.4.1
 - directory tree listing: https://gist.github.com/478abe4c1470eb6b45919b8e1eca9538
-
-
-
-cc @womfoo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39226
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/libraries/leatherman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index 44d527e1304b..7b6834166d8c 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "leatherman-${version}";
+-  version = "1.4.0";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0whlyzz0imv4lm69xkwhcd6jzh3s0rzlqjmwimbqz96p4771ivpd";
++    sha256 = "0n516gqv501ymj99bickbr2cbhr109azh9hc1hn7flbcjzz3aljc";
+     rev = version;
+     repo = "leatherman";
+     owner = "puppetlabs";
