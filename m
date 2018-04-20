@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PATH should prioritize user defined packages
-Date: Fri, 20 Apr 2018 15:44:50 +0000
-Message-ID: <38657.c383137928@nixpkgs.nixlore.dev>
-In-Reply-To: <38657@nixpkgs.nixlore.dev>
-References: <38657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitweb: add gitwebTheme option
+Date: Fri, 20 Apr 2018 16:17:40 +0000
+Message-ID: <38918.c383147668@nixpkgs.nixlore.dev>
+In-Reply-To: <38918@nixpkgs.nixlore.dev>
+References: <38918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38657#issuecomment-383137928
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38918#issuecomment-383147668
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/31414 started to fix it but I ran into errors with libcs and the like. Yet another thing that would be easier if compilers never built their own libraries.
+@wmertens What do you think? Thanks
