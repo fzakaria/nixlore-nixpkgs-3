@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oniguruma: 6.7.1 -> 6.8.2
-Date: Fri, 20 Apr 2018 08:32:44 +0000
-Message-ID: <39207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oniguruma: 6.7.1 -> 6.8.2
+Date: Fri, 20 Apr 2018 08:32:45 +0000
+Message-ID: <39207.patch.448624323950@nixpkgs.nixlore.dev>
+In-Reply-To: <39207@nixpkgs.nixlore.dev>
+References: <39207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39207/commits/448624323950b6649218def0b62c6aa1eae3b7d0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 6.8.2 with grep in /nix/store/ns5crqr9hb3l0p1l9865va71sv2xg6cz-onig-6.8.2
 - directory tree listing: https://gist.github.com/fef8043e3042d40389d1a1b025204060
-
-
-
-cc @fuuzetsu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39207
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/development/libraries/oniguruma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/oniguruma/default.nix b/pkgs/development/libraries/oniguruma/default.nix
+index 974c2e482ea5..3989ab42468d 100644
+--- a/pkgs/development/libraries/oniguruma/default.nix
++++ b/pkgs/development/libraries/oniguruma/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "onig-${version}";
+-  version = "6.7.1";
++  version = "6.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kkos";
+     repo = "oniguruma";
+     rev = "v${version}";
+-    sha256 = "07xbx4f3h1aqvy6587xbr8fgcn679ph3bd86pp144y0agzw0d0q2";
++    sha256 = "00ly5i26n7wajhyhq3xadsc7dxrf7qllhwilk8dza2qj5dhld4nd";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
