@@ -1,15 +1,16 @@
-From: "johnchandlerburnham" <johnchandlerburnham@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Taffybar 1.0.0 broken in master
-Date: Thu, 19 Apr 2018 23:58:08 +0000
-Message-ID: <38531.c382917657@nixpkgs.nixlore.dev>
-In-Reply-To: <38531@nixpkgs.nixlore.dev>
-References: <38531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: Skopeo pulls images by digest
+Date: Fri, 20 Apr 2018 13:52:11 +0000
+Message-ID: <38371.c383102796@nixpkgs.nixlore.dev>
+In-Reply-To: <38371@nixpkgs.nixlore.dev>
+References: <38371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38531#issuecomment-382917657
-X-GitHub-Login: johnchandlerburnham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38371#issuecomment-383102796
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar That's reasonable. When do you think this fix will make it into a channel bump?
+I would have liked more feedback on this... since my last attempt has been reverted!
+@Mic92 @puffnfresh @globin WDYT?
