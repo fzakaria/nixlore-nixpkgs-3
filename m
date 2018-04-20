@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grails: 3.3.3 -> 3.3.5
-Date: Fri, 20 Apr 2018 12:04:02 +0000
-Message-ID: <39234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grails: 3.3.3 -> 3.3.5
+Date: Fri, 20 Apr 2018 12:04:03 +0000
+Message-ID: <39234.patch.bbedc9871362@nixpkgs.nixlore.dev>
+In-Reply-To: <39234@nixpkgs.nixlore.dev>
+References: <39234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39234/commits/bbedc9871362c776b6c473377013be52edef2c03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.3.5 with grep in /nix/store/cy2fxxg1yjiksfkg4y3wn7r3dsdlijcz-grails-3.3.5
 - directory tree listing: https://gist.github.com/71c11340ad3d455500fb5228ea57ed71
-
-
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39234
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/web/grails/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index 80731de84fb2..a0d8a0b84bac 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "grails-${version}";
+-  version = "3.3.3";
++  version = "3.3.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
+-    sha256 = "087bd1vjpg0wghqbkyldmzma7ziqi7hf745chfr31x8cn5ys0jji";
++    sha256 = "0796jbcblr3vxdf6sngzcfs1m24d1ra1n8jc7cnfrfxpf8r0z15m";
+   };
+ 
+   buildInputs = [ unzip ];
