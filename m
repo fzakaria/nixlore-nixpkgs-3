@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debootstrap: 1.0.95 -> 1.0.97
-Date: Fri, 20 Apr 2018 14:32:21 +0000
-Message-ID: <39258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debootstrap: 1.0.95 -> 1.0.97
+Date: Fri, 20 Apr 2018 14:32:22 +0000
+Message-ID: <39258.patch.cff3153b23f4@nixpkgs.nixlore.dev>
+In-Reply-To: <39258@nixpkgs.nixlore.dev>
+References: <39258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39258/commits/cff3153b23f432845a7d9c012d01249647cf0333
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - ran ‘/nix/store/3xn6n1ldz25y4lnsy4p9g6m512f7vx96-debootstrap-1.0.97/bin/debootstrap --help’ got 0 exit code
 - found 1.0.97 with grep in /nix/store/3xn6n1ldz25y4lnsy4p9g6m512f7vx96-debootstrap-1.0.97
 - directory tree listing: https://gist.github.com/be7bb7552141923f8ef6cced5d4c16dc
-
-
-
-cc @marcweber for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39258
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+ pkgs/tools/misc/debootstrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
+index 9e3abaaedfca..7b143183bc0c 100644
+--- a/pkgs/tools/misc/debootstrap/default.nix
++++ b/pkgs/tools/misc/debootstrap/default.nix
+@@ -4,13 +4,13 @@
+ # There is also cdebootstrap now. Is that easier to maintain?
+ stdenv.mkDerivation rec {
+   name = "debootstrap-${version}";
+-  version = "1.0.95";
++  version = "1.0.97";
+ 
+   src = fetchurl {
+     # git clone git://git.debian.org/d-i/debootstrap.git
+     # I'd like to use the source. However it's lacking the lanny script ? (still true?)
+     url = "mirror://debian/pool/main/d/debootstrap/debootstrap_${version}.tar.gz";
+-    sha256 = "1xpd1yblcgwhri64hzgxhalpf5j8gqbmkrsm1fs0pbwiy0wdz0ry";
++    sha256 = "1w2wdiazfykjkwainxfk72rccqsh1l1i90h93phsvayv0gsbxrnk";
+   };
+ 
+   buildInputs = [ dpkg gettext gawk perl ];
