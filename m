@@ -1,39 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python.pkgs.cheroot: clean up checkInputs
-Date: Fri, 20 Apr 2018 11:19:06 +0000
-Message-ID: <39224.patch.610ca3b95a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python.pkgs.cherrypy: clean up checkInputs
+Date: Fri, 20 Apr 2018 11:19:07 +0000
+Message-ID: <39224.patch.a141b15e970f@nixpkgs.nixlore.dev>
 In-Reply-To: <39224@nixpkgs.nixlore.dev>
 References: <39224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39224/commits/610ca3b95a73393cb896e8558335dda657d75664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39224/commits/a141b15e970f4c96041f6957409b6fa84ac4ec31
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cheroot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cherrypy/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-index d1ecfcc5c89c..7aa01623b085 100644
---- a/pkgs/development/python-modules/cheroot/default.nix
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchPypi, buildPythonPackage
- , more-itertools, six
--, coverage, codecov, pytest, pytestcov, pytest-sugar, portend
-+, pytest, pytestcov, portend
- , backports_unittest-mock, setuptools_scm }:
+diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
+index 18c0ab826b3a..bb97a3a7e678 100644
+--- a/pkgs/development/python-modules/cherrypy/default.nix
++++ b/pkgs/development/python-modules/cherrypy/default.nix
+@@ -1,11 +1,10 @@
+ { lib, buildPythonPackage, fetchPypi
+ , cheroot, portend, routes, six
+ , setuptools_scm
+-, backports_unittest-mock, codecov, coverage, objgraph, pathpy, pytest, pytest-sugar, pytestcov
++, backports_unittest-mock, objgraph, pathpy, pytest, pytestcov
+ }:
  
  buildPythonPackage rec {
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "CherryPy";
+   version = "14.0.1";
+ 
+@@ -18,7 +17,7 @@ buildPythonPackage rec {
  
    buildInputs = [ setuptools_scm ];
  
--  checkInputs = [ coverage codecov pytest pytestcov pytest-sugar portend backports_unittest-mock  ];
-+  checkInputs = [ pytest pytestcov portend backports_unittest-mock ];
+-  checkInputs = [ backports_unittest-mock codecov coverage objgraph pathpy pytest pytest-sugar pytestcov ];
++  checkInputs = [ backports_unittest-mock objgraph pathpy pytest pytestcov ];
  
    checkPhase = ''
-     py.test cheroot
+     LANG=en_US.UTF-8 pytest
