@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-gtk-theme: 3.93.0.225 -> 3.93.0.258
-Date: Fri, 20 Apr 2018 18:28:12 +0000
-Message-ID: <39274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-gtk-theme: 3.93.0.225 -> 3.93.0.258
+Date: Fri, 20 Apr 2018 18:28:13 +0000
+Message-ID: <39274.patch.f373be6ebf86@nixpkgs.nixlore.dev>
+In-Reply-To: <39274@nixpkgs.nixlore.dev>
+References: <39274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39274/commits/f373be6ebf86f4951fb1396acb8b5d6ab2ce0483
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/213ec110793554e28f0630639c2d18bc
-
-
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39274
-base-commit: d65a6cc6c988665fa4bbda5d4da64d941054329c
+ pkgs/misc/themes/adapta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+index c62250b1124c..c0c67eeb6abe 100644
+--- a/pkgs/misc/themes/adapta/default.nix
++++ b/pkgs/misc/themes/adapta/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-gtk-theme-${version}";
+-  version = "3.93.0.225";
++  version = "3.93.0.258";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-gtk-theme";
+     rev = version;
+-    sha256 = "1mjdvfvx45pdypl34yghgi47bj86rwvryx9mwhwwb09psn9smp49";
++    sha256 = "114rryaqr97f7qlwxn3fdspzigxx1jgpsbhypdn265511rsh30hx";
+   };
+ 
+   preferLocalBuild = true;
