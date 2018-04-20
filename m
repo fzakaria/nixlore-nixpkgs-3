@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcelog: 156 -> 157
-Date: Fri, 20 Apr 2018 10:01:45 +0000
-Message-ID: <39218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcelog: 156 -> 157
+Date: Fri, 20 Apr 2018 10:01:46 +0000
+Message-ID: <39218.patch.0d4cf266dc64@nixpkgs.nixlore.dev>
+In-Reply-To: <39218@nixpkgs.nixlore.dev>
+References: <39218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39218/commits/0d4cf266dc646d6805780aa7abd29f96afa8a79d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,27 @@ These checks were done:
 - ran ‘/nix/store/8dyjjqwjjhzsdfzk8sk0v2qj8b72gc5l-mcelog-157/bin/mcelog --version’ and found version 157
 - found 157 with grep in /nix/store/8dyjjqwjjhzsdfzk8sk0v2qj8b72gc5l-mcelog-157
 - directory tree listing: https://gist.github.com/cc3e7a088b51c408fc98ae7bba0d57c3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39218
-base-commit: 095d578f226d8b79bcd267f3aa24f5af70915bd8
+ pkgs/os-specific/linux/mcelog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mcelog/default.nix b/pkgs/os-specific/linux/mcelog/default.nix
+index 30c2b05b8e1e..4ebc1c00f7af 100644
+--- a/pkgs/os-specific/linux/mcelog/default.nix
++++ b/pkgs/os-specific/linux/mcelog/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mcelog-${version}";
+-  version = "156";
++  version = "157";
+ 
+   src = fetchFromGitHub {
+     owner  = "andikleen";
+     repo   = "mcelog";
+     rev    = "v${version}";
+-    sha256 = "0mv4sxcysl3m9wqybg6b363mawr9amzhc9v53775p4p2a47z774r";
++    sha256 = "1965axyfizv2jg412a4wrrghgswwvvgymk7mbwaraw3xl9p21wgv";
+   };
+ 
+   postPatch = ''
