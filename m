@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: 2.8.5 -> 2.8.6
-Date: Fri, 20 Apr 2018 13:35:27 +0000
-Message-ID: <39246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdcm: 2.8.5 -> 2.8.6
+Date: Fri, 20 Apr 2018 13:35:28 +0000
+Message-ID: <39246.patch.8b13023a0a41@nixpkgs.nixlore.dev>
+In-Reply-To: <39246@nixpkgs.nixlore.dev>
+References: <39246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39246/commits/8b13023a0a416fcfb588e69d02b364e350a2ca91
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,7 +46,26 @@ These checks were done:
 - ran ‘/nix/store/6926apx6cz7dqak9i3mr8w3ccrvbkfpr-gdcm-2.8.6/bin/gdcmpap3 --help’ got 0 exit code
 - found 2.8.6 with grep in /nix/store/6926apx6cz7dqak9i3mr8w3ccrvbkfpr-gdcm-2.8.6
 - directory tree listing: https://gist.github.com/1accba5fab1e337154f40e3d49e54b54
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39246
-base-commit: 7c1b8ac85f57afcfeb31f241bf778e1127515b71
+ pkgs/development/libraries/gdcm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 47f9e9c66760..dcdb6a2297b2 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, vtk }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.8.5";
++  version = "2.8.6";
+   name = "gdcm-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gdcm/${name}.tar.bz2";
+-    sha256 = "0aiwmxwa67zsb2sbadf8r2p9018qhc8gycb04kfrsf7rskz3x2h5";
++    sha256 = "07q7w2qvpknvncp3g6m5f6b3m1ld4pzns52bqah8da7pabgwspjy";
+   };
+ 
+   dontUseCmakeBuildDir = true;
