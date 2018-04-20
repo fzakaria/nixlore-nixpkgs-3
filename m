@@ -1,27 +1,41 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubiks: init at 20070917
-Date: Fri, 20 Apr 2018 08:23:04 +0000
-Message-ID: <38803.rc182978524@nixpkgs.nixlore.dev>
-In-Reply-To: <38803.rc182825474@nixpkgs.nixlore.dev>
-References: <38803@nixpkgs.nixlore.dev> <38803.rc182825474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sympow: init at 1.018.1
+Date: Fri, 20 Apr 2018 08:26:28 +0000
+Message-ID: <38804.rc182979351@nixpkgs.nixlore.dev>
+In-Reply-To: <38804.rc182095530@nixpkgs.nixlore.dev>
+References: <38804@nixpkgs.nixlore.dev> <38804.rc182095530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38803#discussion_r182978524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r182979351
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/rubiks/default.nix b/pkgs/development/libraries/science/math/rubiks/default.nix
+> diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
 > @@ -0,0 +1,82 @@
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "http://mirrors.mit.edu/sage/spkg/upstream/rubiks/rubiks-${version}.tar.bz2";
-> +    sha256 = "0zdmkb0j1kyspdpsszzb2k3279xij79jkx0dxd9f3ix1yyyg3yfq";
 > +  };
 > +
-> +  preConfigure = ''
-> +    export INSTALL="${coreutils}/bin/install"
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +  ];
+> +
+> +  configurePhase = ''
+> +    ./Configure # doesn't take any options
 
-But is that better? It would clutter the attributes of the package and basically depend on a side-effect of how attributes are handled (and passed as environment variables) in nix, right?
+Alright that makes sense. Is there a reason `configurePhase` etc. are not defined somewhat like this:
+
+```
+configurePhase() { 
+	runHook preConfigure
+	if [[ -n "$configurePhase" ]]; then
+		eval "$configurePhase";
+	else
+		# what the default configure phase does
+	fi
+	runHook postConfigure
+}
+```
+
+That would remove this necessary boiler plate and would remove confusion about how to execut phases when using `nix-shell.
