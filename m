@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgroonga: 2.0.4 -> 2.0.5
-Date: Fri, 20 Apr 2018 08:05:51 +0000
-Message-ID: <39202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgroonga: 2.0.4 -> 2.0.5
+Date: Fri, 20 Apr 2018 08:05:52 +0000
+Message-ID: <39202.patch.fc7a9977f3df@nixpkgs.nixlore.dev>
+In-Reply-To: <39202@nixpkgs.nixlore.dev>
+References: <39202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39202/commits/fc7a9977f3df62cb4ac4b9f0d6b2c83e861c5efe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.0.5 with grep in /nix/store/k3jk6bdh9z57nngzfi737j30y146msb2-pgroonga-2.0.5
 - directory tree listing: https://gist.github.com/480386761e3d0a9251dceaf4f5707651
-
-
-
-cc @DerTim1 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39202
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/servers/sql/postgresql/pgroonga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/pgroonga/default.nix b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+index 1f612116ae3a..eb6f5f94810e 100644
+--- a/pkgs/servers/sql/postgresql/pgroonga/default.nix
++++ b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pgroonga-${version}";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchurl {
+     url = "http://packages.groonga.org/source/pgroonga/${name}.tar.gz";
+-    sha256 = "0hx7bzxmjv0rsvv6b77gpmwhw4ajy8sgjbmrg7hj3dc51kiyiai0";
++    sha256 = "1c4m1rg3122y8rndgz7sj9a49l3v9nm0qbpa04pls20pxzx21g5a";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
