@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gpaste: 3.28.1 -> 3.28.2
-Date: Fri, 20 Apr 2018 12:18:12 +0000
-Message-ID: <39238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gpaste: 3.28.1 -> 3.28.2
+Date: Fri, 20 Apr 2018 12:18:13 +0000
+Message-ID: <39238.patch.93c8af6a1b8c@nixpkgs.nixlore.dev>
+In-Reply-To: <39238@nixpkgs.nixlore.dev>
+References: <39238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39238/commits/93c8af6a1b8cbeb5cc646ae0965b9194e832aa07
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,11 +33,26 @@ These checks were done:
 - ran ‘/nix/store/qaadzk12f4bcqas0x09h89w74r6s740z-gpaste-3.28.2/bin/.gpaste-client-wrapped version’ and found version 3.28.2
 - found 3.28.2 with grep in /nix/store/qaadzk12f4bcqas0x09h89w74r6s740z-gpaste-3.28.2
 - directory tree listing: https://gist.github.com/528b9d74e22700cfa3bb92a21baa9f09
-
-
-
-cc @lethalman @jtojnar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39238
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/desktops/gnome-3/misc/gpaste/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+index 361b1ac97f62..a01820578733 100644
+--- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+@@ -2,12 +2,12 @@
+ , pango, gtk3, gnome3, dbus, clutter, appstream-glib, wrapGAppsHook, systemd, gobjectIntrospection }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.28.1";
++  version = "3.28.2";
+   name = "gpaste-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/Keruspe/GPaste/archive/v${version}.tar.gz";
+-    sha256 = "19rdi2syshrk32hqnjh63fm0wargw546j5wlsnsg1axml0x1xww9";
++    sha256 = "1zfx73qpw976hyzp5k569lywsq2b6dbnnzf2cvhjvn3mvkw8pin2";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig vala wrapGAppsHook ];
