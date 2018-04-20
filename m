@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotlin: 1.2.31 -> 1.2.40
-Date: Fri, 20 Apr 2018 11:30:49 +0000
-Message-ID: <39227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotlin: 1.2.31 -> 1.2.40
+Date: Fri, 20 Apr 2018 11:30:50 +0000
+Message-ID: <39227.patch.f3b049330fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <39227@nixpkgs.nixlore.dev>
+References: <39227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39227/commits/f3b049330fc4f91dbbcb3dd874508795780cbe13
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,28 @@ These checks were done:
 - ran ‘/nix/store/w1k17lqv3cc8sszxnmzg8g6lcc1pxkk8-kotlin-1.2.40/bin/.kotlin-wrapped -h’ got 0 exit code
 - found 1.2.40 with grep in /nix/store/w1k17lqv3cc8sszxnmzg8g6lcc1pxkk8-kotlin-1.2.40
 - directory tree listing: https://gist.github.com/886158de7b36d9a61fcbc13d2638779a
-
-
-
-cc @nequissimus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39227
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/compilers/kotlin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+index 62c1c2c96708..d5ce240b4a5f 100644
+--- a/pkgs/development/compilers/kotlin/default.nix
++++ b/pkgs/development/compilers/kotlin/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, makeWrapper, jre, unzip }:
+ 
+ let
+-  version = "1.2.31";
++  version = "1.2.40";
+ in stdenv.mkDerivation rec {
+   inherit version;
+   name = "kotlin-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
+-    sha256 = "09l0vjff9kkiprf5irgq1sb9cils8plbzbrf55ajj8m5fyxcd6fs";
++    sha256 = "0n4na0ddnjgc573szk5bpd34v5gib71pah62xq7vwdf34q8mg61l";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
