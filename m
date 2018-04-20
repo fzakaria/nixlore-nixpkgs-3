@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playerctl: 0.5.0 -> 0.6.0
-Date: Fri, 20 Apr 2018 08:02:10 +0000
-Message-ID: <39198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playerctl: 0.5.0 -> 0.6.0
+Date: Fri, 20 Apr 2018 08:02:11 +0000
+Message-ID: <39198.patch.0ffe5fac72f2@nixpkgs.nixlore.dev>
+In-Reply-To: <39198@nixpkgs.nixlore.dev>
+References: <39198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39198/commits/0ffe5fac72f232113935f45341a9e8af4dd581c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/bin/playerctl --version’ and found version 0.6.0
 - found 0.6.0 with grep in /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0
 - directory tree listing: https://gist.github.com/0d015359b346703f7434ab698e4ad496
-
-
-
-cc @puffnfresh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39198
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/tools/audio/playerctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/playerctl/default.nix b/pkgs/tools/audio/playerctl/default.nix
+index b04e449835d4..b8f39a03083c 100644
+--- a/pkgs/tools/audio/playerctl/default.nix
++++ b/pkgs/tools/audio/playerctl/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "playerctl-${version}";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "acrisci";
+     repo = "playerctl";
+     rev = "v${version}";
+-    sha256 = "0b4pg5pwblgbf6kvvynzh9dshfikxy5c2ks7733n7wza5wkpgmng";
++    sha256 = "1sxy87syrfk485f2x556rl567j6rph4ss0xahf04bv26bzj3mqrp";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
