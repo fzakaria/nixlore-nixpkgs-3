@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediainfo: 18.03 -> 18.03.1
-Date: Fri, 20 Apr 2018 09:29:05 +0000
-Message-ID: <39213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediainfo: 18.03 -> 18.03.1
+Date: Fri, 20 Apr 2018 09:29:06 +0000
+Message-ID: <39213.patch.42d543d3294b@nixpkgs.nixlore.dev>
+In-Reply-To: <39213@nixpkgs.nixlore.dev>
+References: <39213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39213/commits/42d543d3294bd15059f5285a1feb6525c5173d53
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,25 @@ These checks were done:
 - ran ‘/nix/store/jw7xbadzlavx5k13ij9686f8cyylbhyz-mediainfo-18.03.1/bin/mediainfo --version’ and found version 18.03.1
 - found 18.03.1 with grep in /nix/store/jw7xbadzlavx5k13ij9686f8cyylbhyz-mediainfo-18.03.1
 - directory tree listing: https://gist.github.com/1f4582abcedfafe5a1c8e26b5a4af4f9
-
-
-
-cc @devhell for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39213
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/applications/misc/mediainfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index 18eb1800a7b1..dcc2a1bf43ce 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.03";
++  version = "18.03.1";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "171xv1qn6lbzybhx471j5a3rdqdj3xn0xc7gs181624r1kslxyn1";
++    sha256 = "1mpwbqvw6awni5jq7i5yqvf6wgwjc37sl42q20rdq2agdlslqrkr";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
