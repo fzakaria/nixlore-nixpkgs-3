@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.libpinyin: 1.9.3 -> 1.10.0
-Date: Fri, 20 Apr 2018 11:51:58 +0000
-Message-ID: <39231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.libpinyin: 1.9.3 -> 1.10.0
+Date: Fri, 20 Apr 2018 11:51:59 +0000
+Message-ID: <39231.patch.8539dec47a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <39231@nixpkgs.nixlore.dev>
+References: <39231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39231/commits/8539dec47a5e2370c69995aa32f355bdceb29b18
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.10.0 with grep in /nix/store/4ya0a61mnwzvlphi2a39q3wz8srak0g5-ibus-libpinyin-1.10.0
 - directory tree listing: https://gist.github.com/920acb2f5a3bfd5b8d50bff07772754e
-
-
-
-cc @ericsagnes for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39231
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ .../inputmethods/ibus-engines/ibus-libpinyin/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
+index bd22aefe2a95..3bdb69391cc4 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ibus-libpinyin-${version}";
+-  version = "1.9.3";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "libpinyin";
+     repo   = "ibus-libpinyin";
+     rev    = version;
+-    sha256 = "02rwddv1lxzk70946v3rjsx1p7hx1d9bnwb7cx406cbws73yb2r9";
++    sha256 = "0zkzz6ig74nws8phqxbsggnpf5g5f2hxi0mdyn2m3s4nm14q3ma6";
+   };
+ 
+   buildInputs = [ ibus glib sqlite libpinyin python3 gtk3 db ];
