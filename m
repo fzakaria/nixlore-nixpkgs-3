@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cli-visualizer: 1.6 -> 1.7
-Date: Fri, 20 Apr 2018 14:23:23 +0000
-Message-ID: <39256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cli-visualizer: 1.6 -> 1.7
+Date: Fri, 20 Apr 2018 14:23:24 +0000
+Message-ID: <39256.patch.9d8a8959e5d5@nixpkgs.nixlore.dev>
+In-Reply-To: <39256@nixpkgs.nixlore.dev>
+References: <39256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39256/commits/9d8a8959e5d5dbbf66579b0a748fc0f67c68651f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +25,28 @@ These checks were done:
 - ran ‘/nix/store/mjifmz701jz9zxicim6wqgjgvjrhm47f-cli-visualizer-1.7/bin/.vis-wrapped --help’ got 0 exit code
 - found 1.7 with grep in /nix/store/mjifmz701jz9zxicim6wqgjgvjrhm47f-cli-visualizer-1.7
 - directory tree listing: https://gist.github.com/544d33e8edd7362d66363d64c8cabf80
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39256
-base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
+ pkgs/applications/misc/cli-visualizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cli-visualizer/default.nix b/pkgs/applications/misc/cli-visualizer/default.nix
+index fa9d3e2fdf48..7aecc8f823ee 100644
+--- a/pkgs/applications/misc/cli-visualizer/default.nix
++++ b/pkgs/applications/misc/cli-visualizer/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, fftw, ncurses5, libpulseaudio, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6";
++  version = "1.7";
+   name = "cli-visualizer-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "dpayne";
+     repo = "cli-visualizer";
+     rev = version;
+-    sha256 = "0mirp8bk398di5xyq95iprmdyvplfghxqmrfj7jdnpy554vx7ppc";
++    sha256 = "06z6vj87xjmacppcxvgm47wby6mv1hnbqav8lpdk9v5s1hmmp1cr";
+   };
+ 
+   postPatch = ''
