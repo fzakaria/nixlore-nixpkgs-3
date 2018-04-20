@@ -1,35 +1,41 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Merge pull request #39062 from vaibhavsagar/bump-all-cabal-hashes
-Date: Fri, 20 Apr 2018 08:03:32 +0000
-Message-ID: <39199.patch.4a73c1fa1a05@nixpkgs.nixlore.dev>
-In-Reply-To: <39199@nixpkgs.nixlore.dev>
-References: <39199@nixpkgs.nixlore.dev>
+Subject: `fetchFromGitLab` uses an URL endpoint, which is broken at the moment for gitlab.com
+Date: Fri, 20 Apr 2018 08:04:40 +0000
+Message-ID: <39200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39199/commits/4a73c1fa1a055f038b033eaa38477d46a99de84f
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39200
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all-cabal-hashes: bump to 2018-04-19T00:28:09Z
-(cherry picked from commit eb0943feb08078e94b34e377af094fcf3a036330)
+## Issue description
+`fetchFromGitLab` uses
 
-This allows us to use newer packages from Hackage.
+url = "https://gitlab.com/${owner}/${repo}/repository/archive.tar.gz?ref=${rev}";
+
+which always downloads tip of default branch at the moment. According to
+gitlab.com documentation `sha` should be used as url parameter instead
+of `ref` but that doesn't work either.
+
+### Steps to reproduce
+
+`wget https://gitlab.com/procps-ng/procps/repository/archive.tar.gz?ref=v3.3.13`
+and look at the NEWS file in the archive, it mentions v3.3.14.
+
+Change one digit in the hash for procps-ng in nixpkgs, to make nix-build redownload
+the source and watch the hash change completely.
+
+## Technical details
+
+It is not really i nixpkgs issue, but we need to work around here. The URL
+`url = "https://gitlab.com/${owner}/${repo}/-/archive/${rev}/${repo}-${rev}.tar.gz"`
+works correctly, but isn't documented. I will make a pr to use that url instead.
+
+https://gitlab.com/gitlab-org/gitlab-ce/issues/38830#note_68374704
+
+suggests it will become the official url for fetching archives from gitlab.com.
+
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 7cf4988771a2..e7dbf947815b 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/30eca1c57b9358eff984ab93dbfd213d6b08706b.tar.gz";
--  sha256 = "0kd5y2jlydbr1jv2ckdpsn2ialbxk2aj19c8i0brzz0wwzirg7q5";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/61de1110af16fa0645a8cc8bbaf4a9c6fca9d8e8.tar.gz";
-+  sha256 = "0vwfm1imwcffyliaama572ksjgqmwxk48py0wgvgpi2vg08w7a12";
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/39200
