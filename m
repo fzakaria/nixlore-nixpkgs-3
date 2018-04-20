@@ -1,30 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypari2: init at 1.1.4
-Date: Fri, 20 Apr 2018 08:44:26 +0000
-Message-ID: <38782.rc182983585@nixpkgs.nixlore.dev>
-In-Reply-To: <38782.rc182822410@nixpkgs.nixlore.dev>
-References: <38782@nixpkgs.nixlore.dev> <38782.rc182822410@nixpkgs.nixlore.dev>
+Subject: Re: Google cloud image for 18.03 is not public.
+Date: Fri, 20 Apr 2018 09:21:28 +0000
+Message-ID: <38623.c383038740@nixpkgs.nixlore.dev>
+In-Reply-To: <38623@nixpkgs.nixlore.dev>
+References: <38623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38782#discussion_r182983585
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38623#issuecomment-383038740
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "0n0mp8qmvvzmfaawg39d3mkyzf65q2zkz7bnqyk4sfjbz4xwc6mb";
-> +  };
-> +
-> +  # This differs slightly from the default python installPhase in that it pip-installs
-> +  # "." instead of "*.whl".
-> +  # That is because while the default install phase succeeds to build the package,
-> +  # it fails to generate the file "auto_paridecl.pxd".
+This page https://nixos.wiki/wiki/Install_NixOS_on_GCE
+```
+$ gsutil ls -l gs://nixos-images
+ 256556736  2014-12-17T10:51:00Z  gs://nixos-images/nixos-14.10pre-git-x86_64-linux.raw.tar.gz
+ 291081495  2015-01-16T16:36:46Z  gs://nixos-images/nixos-14.12.323.91643074-x86_64-linux.raw.tar.gz
+ 290985235  2014-12-19T12:45:58Z  gs://nixos-images/nixos-14.12.542.4c9ef9f7-x86_64-linux.raw.tar.gz
+ 262259697  2018-04-06T08:25:44Z  gs://nixos-images/nixos-image-18.03.131802.4b4bbce199d-x86_64-linux.raw.tar.gz
+```
 
-That doesn't work. The default `installPhase` runs:
-```
-    ${bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags} --build tmpbuild
-```
+There is definitely a new image someone added too.
+
+The bucket url you listed is not public either. To be honest, I didn't trust those images and built my own. I made this issue to benefit other people.
