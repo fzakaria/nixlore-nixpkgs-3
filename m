@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mypy: 0.580 -> 0.590
-Date: Fri, 20 Apr 2018 09:04:33 +0000
-Message-ID: <39211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mypy: 0.580 -> 0.590
+Date: Fri, 20 Apr 2018 09:04:34 +0000
+Message-ID: <39211.patch.26789f3d9b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <39211@nixpkgs.nixlore.dev>
+References: <39211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39211/commits/26789f3d9b2b5013536342acf1049b36817c6ebc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,11 +41,28 @@ These checks were done:
 - ran ‘/nix/store/949glp2ll51fziqzy2xnma6zvvn6ihlq-mypy-0.590/bin/stubgen help’ got 0 exit code
 - found 0.590 with grep in /nix/store/949glp2ll51fziqzy2xnma6zvvn6ihlq-mypy-0.590
 - directory tree listing: https://gist.github.com/28a5c2600f864ea85373e565ced612c6
-
-
-
-cc @martingms @lnl7 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39211
-base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
+ pkgs/development/tools/mypy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/mypy/default.nix b/pkgs/development/tools/mypy/default.nix
+index e0288b686efe..fd21a8a23d34 100644
+--- a/pkgs/development/tools/mypy/default.nix
++++ b/pkgs/development/tools/mypy/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "mypy";
+-  version = "0.580";
++  version = "0.590";
+ 
+   # Tests not included in pip package.
+   doCheck = false;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3bd95a1369810f7693366911d85be9f0a0bd994f6cb7162b7a994e5ded90e3d9";
++    sha256 = "0ynyrrj0wjyw130ay9x1ca88lbhbblp06bfsjrpzbcvp4grgxgq4";
+   };
+ 
+   propagatedBuildInputs = [ lxml typed-ast psutil ];
