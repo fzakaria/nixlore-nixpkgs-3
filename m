@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 2.37 -> 2.38
-Date: Fri, 20 Apr 2018 18:23:55 +0000
-Message-ID: <39273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 2.37 -> 2.38
+Date: Fri, 20 Apr 2018 18:23:56 +0000
+Message-ID: <39273.patch.6b91b0d09f58@nixpkgs.nixlore.dev>
+In-Reply-To: <39273@nixpkgs.nixlore.dev>
+References: <39273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39273/commits/6b91b0d09f582f308a8ad4de526df494ff363622
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,29 @@ These checks were done:
 - ran ‘/nix/store/bnjr4qgd68lh8fdz2hxz7qrc1zvvxkni-chromedriver-2.38/bin/chromedriver --help’ got 0 exit code
 - found 2.38 with grep in /nix/store/bnjr4qgd68lh8fdz2hxz7qrc1zvvxkni-chromedriver-2.38
 - directory tree listing: https://gist.github.com/8ba491f60826e1ad2389e69f92fb6116
-
-
-
-cc @cillianderoiste for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39273
-base-commit: 2a488c9758c0f673d7e971b9532a446e412be5ec
+ pkgs/development/tools/selenium/chromedriver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index cc56e57794a2..d865a20fbb9f 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,7 +6,7 @@ let
+   allSpecs = {
+     "x86_64-linux" = {
+       system = "linux64";
+-      sha256 = "1pryrz4ry0pk6kawvj8sxhpqh6c6npxhm187412y2l598dcf9pwl";
++      sha256 = "1h7avlns00hd44ayi53lvdj2l85h9higky0jk7bad07hm39nagks";
+     };
+ 
+     "x86_64-darwin" = {
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "chromedriver-${version}";
+-  version = "2.37";
++  version = "2.38";
+ 
+   src = fetchurl {
+     url = "http://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
