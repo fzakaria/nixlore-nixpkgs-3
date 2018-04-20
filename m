@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] SAGA, SAGA LTS release, dependencies and QGIS SAGA plugin
-Date: Fri, 20 Apr 2018 21:30:25 +0000
-Message-ID: <39125.c383227975@nixpkgs.nixlore.dev>
-In-Reply-To: <39125@nixpkgs.nixlore.dev>
-References: <39125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
+Date: Fri, 20 Apr 2018 21:37:42 +0000
+Message-ID: <39285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125#issuecomment-383227975
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39125&attempt_id=0e680dd6-69e5-4566-85ee-1cd34dd2c493)
+###### Motivation for this change
+together with required dependency version bumps.
 
-Attempted: saga_2_3_2
+Mainly brings performance improvements and some bugfixes.
 
-Partial log (click to expand)
-```
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libta_morphometry.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libgrid_calculus_bsl.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libsim_hydrology.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libio_table.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libta_channels.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libshapes_tools.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libgrid_gridding.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/saga/libshapes_points.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2/lib/libsaga_gdi-2.3.2.dylib: fixing dylib
-/nix/store/a2frfj41gwx1gsf0p6dlyxb7pck3717i-saga-2.3.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39285
+base-commit: 0589b4aac5102240eb36ed23ba765d6ef34f79a5
