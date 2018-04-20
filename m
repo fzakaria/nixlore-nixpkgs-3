@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.9.3 -> 1.10.0
-Date: Fri, 20 Apr 2018 12:08:57 +0000
-Message-ID: <39231.c383075850@nixpkgs.nixlore.dev>
-In-Reply-To: <39231@nixpkgs.nixlore.dev>
-References: <39231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulnix: 1.4.0 -> 1.6.1
+Date: Fri, 20 Apr 2018 12:10:31 +0000
+Message-ID: <39236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39231#issuecomment-383075850
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39236
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39231&attempt_id=04ea013a-4609-4b7d-a09e-1f6f3de19774)
+###### Motivation for this change
 
-Attempted: ibus-engines.libpinyin
+Update to current vulnix which features greatly improved whitelist handling among others.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0
-shrinking /nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0/libexec/ibus-engine-libpinyin
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0/libexec
-patching script interpreter paths in /nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0
-/nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0/libexec/ibus-setup-libpinyin: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0...
-/nix/store/8bm2z09pd6nr8isz7c9gpm35x33n3vqs-ibus-libpinyin-1.10.0
-```
+- Temporarly disable flake8 until #39206 is solved.
+- Split docs into own output.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions: Ubuntu
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39236
+base-commit: 951d6a9f93f95b500f37d3c2dbb27f8b7dc512c3
