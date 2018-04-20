@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: 1.25.1 -> 1.26.0
-Date: Fri, 20 Apr 2018 19:39:38 +0000
-Message-ID: <39279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom: 1.25.1 -> 1.26.0
+Date: Fri, 20 Apr 2018 19:39:39 +0000
+Message-ID: <39279.patch.19742d0bafbf@nixpkgs.nixlore.dev>
+In-Reply-To: <39279@nixpkgs.nixlore.dev>
+References: <39279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39279/commits/19742d0bafbfb56c037e4c1b01cbc3895f7481ab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/q560gnycgnl44jmldg5y2a9akg47q8kb-atom-1.26.0/bin/.atom-wrapped help’ got 0 exit code
 - found 1.26.0 with grep in /nix/store/q560gnycgnl44jmldg5y2a9akg47q8kb-atom-1.26.0
 - directory tree listing: https://gist.github.com/10c433ad7807e5aeaa581f442b89dd6c
-
-
-
-cc @offlinehacker @nequissimus for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39279
-base-commit: 77a1993b46c13ffd68c03ee19fa3088d8071a011
+ pkgs/applications/editors/atom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 9fbf4431f602..7b989f8df1f9 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+-  version = "1.25.1";
++  version = "1.26.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "0h0kr4w26c6i89rb9y4aw4l8f63al42i2cy3ddk16m1irzij9fk4";
++    sha256 = "1gyxys3mwwizc88vlb6j769b6r4ibjnqs6pg5iv336b13f9acyvr";
+     name = "${name}.deb";
+   };
+ 
