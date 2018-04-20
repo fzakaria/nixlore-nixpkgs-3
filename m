@@ -1,45 +1,40 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] vscode: 1.17.2 -> 1.18.0
-Date: Fri, 20 Apr 2018 11:50:32 +0000
-Message-ID: <39230.patch.4726f810ee14@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] libtiger: fix on darwin
+Date: Fri, 20 Apr 2018 11:50:33 +0000
+Message-ID: <39230.patch.a656bcbe67e2@nixpkgs.nixlore.dev>
 In-Reply-To: <39230@nixpkgs.nixlore.dev>
 References: <39230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/4726f810ee1441fa7c26ce3d5daef449ef96ecc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39230/commits/a656bcbe67e20207fef81b73a71d1bf0d18f12b7
 X-GitHub-Login: joehealy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34b8a980728e3ee106cc8fdd389de62f54e5513f)
+(cherry picked from commit 5882cc203c81d811df6946c5938fbbc6904984e6)
 ---
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libtiger/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 23bcdae5fb21..66ff8b5a91c8 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -2,7 +2,7 @@
-   makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
+diff --git a/pkgs/development/libraries/libtiger/default.nix b/pkgs/development/libraries/libtiger/default.nix
+index deab30430359..b2361a1eb8d4 100644
+--- a/pkgs/development/libraries/libtiger/default.nix
++++ b/pkgs/development/libraries/libtiger/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libkate, pango, cairo, pkgconfig }:
++{ stdenv, lib, fetchurl, libkate, pango, cairo, pkgconfig, darwin }:
  
- let
--  version = "1.17.2";
-+  version = "1.18.0";
-   channel = "stable";
+ stdenv.mkDerivation rec {
+   name = "libtiger-0.3.4";
+@@ -8,7 +8,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0rj1bmr9kngrgbxrjbn4f4f9pww0wmf6viflinq7ava7zdav4hkk";
+   };
  
-   plat = {
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.system};
+-  buildInputs = [ libkate pango cairo pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libkate pango cairo ]
++    ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.ApplicationServices;
  
-   sha256 = {
--    "i686-linux" = "04mnj74pqkgfgdacq4643qrd7ybka1366lr7mwn0f70lk05wb2h2";
--    "x86_64-linux" = "0y37wwvq6flaa2fh2r6b9cplbcszq726zrx6b8slzq6s5wl2lgmr";
--    "x86_64-darwin" = "1cqyir7ijwafy68d5vbw47cs1x2lqs1wjnvhhw15yi2d7c14fq7q";
-+    "i686-linux" = "0xwfnw15792lxr5npc71yyw5yyaqi3nifqgv6vpi8ibl6c8zs97d";
-+    "x86_64-linux" = "0qzj2qrzbdk27mggh0f9fs3s99bffvnrnbsparbzdag5jjmry2py";
-+    "x86_64-darwin" = "1g5rf6g9q9hh4gzg6nb37pyq9dpjj0wapivv5dsvmn0j3cp69cv4";
-   }.${stdenv.system};
- 
-   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
+   meta = {
+     homepage = http://code.google.com/p/libtiger/;
