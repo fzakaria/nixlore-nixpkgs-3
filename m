@@ -1,34 +1,114 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] kde_applications: 17.12.3 -> 18.04.0
-Date: Fri, 20 Apr 2018 14:25:40 +0000
-Message-ID: <39257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] kholidays: Move from kde_applications to kde_frameworks
+Date: Fri, 20 Apr 2018 14:25:41 +0000
+Message-ID: <39257.patch.b933157f44b5@nixpkgs.nixlore.dev>
+In-Reply-To: <39257@nixpkgs.nixlore.dev>
+References: <39257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257/commits/b933157f44b5b432d248fec56151ba0646a00e69
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release.
-
-@ttuegel @adisbladis @peterhoeg
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/default.nix                |  1 -
+ pkgs/applications/kde/kholidays.nix              | 16 ----------------
+ .../libraries/kde-frameworks/default.nix         |  1 +
+ .../libraries/kde-frameworks/kholidays.nix       | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                  |  4 ++--
+ 5 files changed, 19 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/kde/kholidays.nix
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kholidays.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39257
-base-commit: 45f1205bab6650ebb33de392308922703070082e
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 36dd1773b39e..451fdbe151f4 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -107,7 +107,6 @@ let
+       kget = callPackage ./kget.nix {};
+       kgpg = callPackage ./kgpg.nix {};
+       khelpcenter = callPackage ./khelpcenter.nix {};
+-      kholidays = callPackage ./kholidays.nix {};
+       kidentitymanagement = callPackage ./kidentitymanagement.nix {};
+       kig = callPackage ./kig.nix {};
+       kimap = callPackage ./kimap.nix {};
+diff --git a/pkgs/applications/kde/kholidays.nix b/pkgs/applications/kde/kholidays.nix
+deleted file mode 100644
+index 352bec094922..000000000000
+--- a/pkgs/applications/kde/kholidays.nix
++++ /dev/null
+@@ -1,16 +0,0 @@
+-{
+-  mkDerivation, lib, kdepimTeam,
+-  extra-cmake-modules, kdoctools,
+-  qtbase, qtdeclarative, qttools,
+-}:
+-
+-mkDerivation {
+-  name = "kholidays";
+-  meta = {
+-    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+-    maintainers = kdepimTeam;
+-  };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ qtbase qtdeclarative qttools ];
+-  outputs = [ "out" "dev" ];
+-}
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 08eebfd83aee..f54139836b1d 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -129,6 +129,7 @@ let
+       syntax-highlighting = callPackage ./syntax-highlighting.nix {};
+       threadweaver = callPackage ./threadweaver.nix {};
+       kirigami2 = callPackage ./kirigami2.nix {};
++      kholidays = callPackage ./kholidays.nix {};
+ 
+     # TIER 2
+       kactivities = callPackage ./kactivities.nix {};
+diff --git a/pkgs/development/libraries/kde-frameworks/kholidays.nix b/pkgs/development/libraries/kde-frameworks/kholidays.nix
+new file mode 100644
+index 000000000000..2ede69e74953
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kholidays.nix
+@@ -0,0 +1,16 @@
++{
++  mkDerivation, lib,
++  extra-cmake-modules, kdoctools,
++  qtbase, qtdeclarative, qttools,
++}:
++
++mkDerivation {
++  name = "kholidays";
++  meta = {
++    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
++    maintainers = with lib.maintainers; [ bkchr ];
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [ qtbase qtdeclarative qttools ];
++  outputs = [ "out" "dev" ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9bc008b7beb6..78b8cff8215c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11153,7 +11153,7 @@ with pkgs;
+       kservice ktexteditor ktextwidgets kunitconversion kwallet kwayland
+       kwidgetsaddons kwindowsystem kxmlgui kxmlrpcclient modemmanager-qt
+       networkmanager-qt plasma-framework prison solid sonnet syntax-highlighting
+-      threadweaver kirigami2;
++      threadweaver kirigami2 kholidays;
+ 
+     ### KDE PLASMA 5
+ 
+@@ -11163,7 +11163,7 @@ with pkgs;
+     ### KDE APPLICATIONS
+ 
+     inherit (kdeApplications.override { libsForQt5 = self; })
+-      kholidays libkdcraw libkexiv2 libkipi libkomparediff2 libksane;
++      libkdcraw libkexiv2 libkipi libkomparediff2 libksane;
+ 
+     ### LIBRARIES
+ 
