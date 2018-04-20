@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playerctl: 0.5.0 -> 0.6.0
-Date: Fri, 20 Apr 2018 08:14:57 +0000
-Message-ID: <39198.c383020268@nixpkgs.nixlore.dev>
-In-Reply-To: <39198@nixpkgs.nixlore.dev>
-References: <39198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchFromGitLab: Fixes #39200
+Date: Fri, 20 Apr 2018 08:15:01 +0000
+Message-ID: <39203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39198#issuecomment-383020268
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39203
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39198&attempt_id=c8fa3403-c859-4344-b7d5-22c193a68553)
+###### Motivation for this change
 
-Attempted: playerctl
+Getting the desired commits from gitlab.com instead of tip of default branch.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0
-shrinking /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/lib/libplayerctl-1.0.so.0.0.0
-shrinking /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/bin/playerctl
-gzipping man pages under /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/lib  /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0/bin
-patching script interpreter paths in /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0
-checking for references to /build in /nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0...
-/nix/store/p0qhcjwl78w4rwdqwkh7zzifpc2v60p3-playerctl-0.6.0
-```
+###### Things done
+
+checked for procps-ng/procps that the correct source is downloaded, by triggering
+a redownload of the source, by changing a digit in the hash. Otherwise it is hard
+to test, as this seems to be the only way to really force nix to redownload the source,
+as the hashes don't change (as they should).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39203
+base-commit: 651239d5ee66d6fe8e5e8c7b7a0eb54d2f4d8621
