@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpqxx: 6.1.1 -> 6.2.2
-Date: Fri, 20 Apr 2018 10:46:51 +0000
-Message-ID: <39219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: 6.1.1 -> 6.2.2
+Date: Fri, 20 Apr 2018 10:46:52 +0000
+Message-ID: <39219.patch.3e49b097ce02@nixpkgs.nixlore.dev>
+In-Reply-To: <39219@nixpkgs.nixlore.dev>
+References: <39219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39219/commits/3e49b097ce02d2ec745d75d3734f731b6b14ad73
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/hzcqfnjvh2k4zdqzqd4wpqwcm07ykfj1-libpqxx-6.2.2/bin/pqxx-config help’ got 0 exit code
 - found 6.2.2 with grep in /nix/store/hzcqfnjvh2k4zdqzqd4wpqwcm07ykfj1-libpqxx-6.2.2
 - directory tree listing: https://gist.github.com/1762ec20b50f90dcc2837560c260d785
-
-
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39219
-base-commit: a9cd8ef23e0ff0af88c2ed547f8ce1e32b3de74d
+ pkgs/development/libraries/libpqxx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
+index eb70677b3e95..a6dd719a3812 100644
+--- a/pkgs/development/libraries/libpqxx/default.nix
++++ b/pkgs/development/libraries/libpqxx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libpqxx-${version}";
+-  version = "6.1.1";
++  version = "6.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = "libpqxx";
+     rev = version;
+-    sha256 = "0yw0wvnpw0j560f5zv4gvmafi19d9hrknwjzl7qrss926aqx65jq";
++    sha256 = "0f7mkl29v6d47kkdpl2gkb9xc5lnih2pq9pk3cq6nc2j6w758yp5";
+   };
+ 
+   nativeBuildInputs = [ gnused python2 ];
