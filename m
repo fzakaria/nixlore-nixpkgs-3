@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zipkin-server: init at 1.28.1
-Date: Sat, 21 Apr 2018 20:19:47 +0000
-Message-ID: <27257.c383326898@nixpkgs.nixlore.dev>
+Date: Sat, 21 Apr 2018 20:20:15 +0000
+Message-ID: <27257.c383326936@nixpkgs.nixlore.dev>
 In-Reply-To: <27257@nixpkgs.nixlore.dev>
 References: <27257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27257#issuecomment-383326898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27257#issuecomment-383326936
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.27257&attempt_id=1157f728-bedb-4a22-a636-a5844be1c116)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.27257&attempt_id=40e75908-07b5-4c6f-96f0-54601ccab79e)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: zipkin
+Attempted: zipkin
 
 Partial log (click to expand)
 ```
+  /nix/store/i06gvdipz6jmp4d7q8xqr3ansbcdrgsc-zipkin-server-1.28.1-exec.jar.drv
+  /nix/store/mnaai9mrkx1ia22ma85indgbvs64ngwv-zipkin-server-1.28.1.drv
+building '/nix/store/i06gvdipz6jmp4d7q8xqr3ansbcdrgsc-zipkin-server-1.28.1-exec.jar.drv'...
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+trying https://search.maven.org/remotecontent?filepath=io/zipkin/java/zipkin-server/1.28.1/zipkin-server-1.28.1-exec.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 51.1M  100 51.1M    0     0  1461k      0  0:00:35  0:00:35 --:--:-- 1797k
+building '/nix/store/mnaai9mrkx1ia22ma85indgbvs64ngwv-zipkin-server-1.28.1.drv'...
+/nix/store/cq4qlbkh8wbbgcrgm0n63yafdsi1p39c-zipkin-server-1.28.1
 ```
