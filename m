@@ -1,31 +1,31 @@
-From: "Dirk Lemstra" <dirk@git.imagemagick.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixed repo for ImageMagick 6 (#39276)
-Date: Sat, 21 Apr 2018 08:44:50 +0000
-Message-ID: <39294.patch.5d3c7ff2e101@nixpkgs.nixlore.dev>
-In-Reply-To: <39294@nixpkgs.nixlore.dev>
-References: <39294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.4 -> 7.6.6
+Date: Sat, 21 Apr 2018 08:57:20 +0000
+Message-ID: <39292.c383279258@nixpkgs.nixlore.dev>
+In-Reply-To: <39292@nixpkgs.nixlore.dev>
+References: <39292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39294/commits/5d3c7ff2e101ec155b025ff4ffe409a16dba9706
-X-GitHub-Login: dlemstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39292#issuecomment-383279258
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39292&attempt_id=37f090c1-6feb-4f8f-aa47-55179e92ed6f)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index be3a369c28b6..4bbc34bb7bb6 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
--    repo = "ImageMagick";
-+    repo = "ImageMagick6";
-     rev = cfg.version;
-     inherit (cfg) sha256;
-   };
+Attempted: nix
+
+Partial log (click to expand)
+```
+running test tests/fetchGit.sh... [SKIP]
+running test tests/fetchMercurial.sh... [SKIP]
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+All tests succeeded
+/nix/store/7znczdsla4v157ia2yd37d9hl44f7vk6-nix-2.0
+```
