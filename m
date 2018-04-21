@@ -1,38 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdf4store: mark as broken
-Date: Sat, 21 Apr 2018 20:19:58 +0000
-Message-ID: <39312.patch.35eccff44e94@nixpkgs.nixlore.dev>
-In-Reply-To: <39312@nixpkgs.nixlore.dev>
-References: <39312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxHash: 0.6.3.20171018 -> 0.6.4.20171222
+Date: Sat, 21 Apr 2018 20:25:32 +0000
+Message-ID: <39109.c383327238@nixpkgs.nixlore.dev>
+In-Reply-To: <39109@nixpkgs.nixlore.dev>
+References: <39109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39312/commits/35eccff44e949e20da6ce5a0bb2c61189c52e5f3
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39109#issuecomment-383327238
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/4store/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39109&attempt_id=e779a9b4-64c4-46ad-b5cd-804b4e98d1af)
 
-diff --git a/pkgs/servers/http/4store/default.nix b/pkgs/servers/http/4store/default.nix
-index 186b0790e4a1..664953ca34dc 100644
---- a/pkgs/servers/http/4store/default.nix
-+++ b/pkgs/servers/http/4store/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     sed -e 's@#! */bin/bash@#! ${stdenv.shell}@' -i configure
-     find . -name Makefile -exec sed -e "s@/usr/local@$out@g" -i '{}' ';'
- 
--    rm src/utilities/4s-backend 
-+    rm src/utilities/4s-backend
-     sed -e 's@/var/lib/4store@${db_dir}@g' -i configure.ac src/utilities/*
-     sed -e '/FS_STORE_ROOT/d' -i src/utilities/Makefile*
-   '';
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = https://4store.danielknoell.de/;
-     maintainers = with maintainers; [ raskin ];
-     platforms = platforms.linux;
-+    broken = true; # since 2018-04-11
-   };
- }
+Attempted: root, haskellPackages.xxhash-ffi
+
+Partial log (click to expand)
+```
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootdrawtree: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rooteventselector: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootls: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootmkdir: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootmv: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootprint: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootrm: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/rootslimtree: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
+/nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06/bin/prepareHistFactory: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/8cy515vlxlpxhdvz11fjn78ys945zi4r-root-6.12.06...
+```
