@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: add a few knobs and make config YAML
-Date: Sat, 21 Apr 2018 20:53:56 +0000
-Message-ID: <39304.rc183219053@nixpkgs.nixlore.dev>
-In-Reply-To: <39304.patch.e4a6e320bb8f@nixpkgs.nixlore.dev>
-References: <39304@nixpkgs.nixlore.dev> <39304.patch.e4a6e320bb8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: sign kernel modules; add security.enforceModuleSignature option
+Date: Sat, 21 Apr 2018 20:55:10 +0000
+Message-ID: <39286.c383329328@nixpkgs.nixlore.dev>
+In-Reply-To: <39286@nixpkgs.nixlore.dev>
+References: <39286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304#discussion_r183219053
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39286#issuecomment-383329328
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -107,7 +118,9 @@ in {
->        after = [ "network.target" ];
->        preStart = lib.optionalString (cfg.config != null) ''
->          rm -f ${cfg.configDir}/configuration.yaml
-
-Is this line still needed?
+@matthewbauer : since the modules are compressed, I believe nix's substitution logic wouldn't touch them, thus preserving the signatures
