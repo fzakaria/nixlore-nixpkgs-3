@@ -1,15 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnushogi: init at 1.4.2
-Date: Sat, 21 Apr 2018 06:46:40 +0000
-Message-ID: <39275.merged.1524293200@nixpkgs.nixlore.dev>
-In-Reply-To: <39275@nixpkgs.nixlore.dev>
-References: <39275@nixpkgs.nixlore.dev>
+Subject: Re: Policy for outdated packages
+Date: Sat, 21 Apr 2018 06:54:35 +0000
+Message-ID: <39282.c383272918@nixpkgs.nixlore.dev>
+In-Reply-To: <39282@nixpkgs.nixlore.dev>
+References: <39282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39275
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39282#issuecomment-383272918
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f55d6bbefe3f5c4eb8196969a063c37c0e3e1b8c.
+To be honest, when a software is unmaintained since years, it is very likely that there are security issues with it.
+
+One guy in the IRC said Hydra broke on Mono one month ago, this is what I was referring to.
+
+I suggest an `outdated` repo, where those packages get transferred automatically once broken on Hydra and untouched afterwards for a specific period of time.
+
+I suggest one up to two months 
+
+Then one mail again to the maintainer and one notification into the IRC, that the package is moved now.
+
+What is your opinion?
