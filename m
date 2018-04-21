@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jasonmj" <jasonmj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add extraFlags option
-Date: Sat, 21 Apr 2018 13:16:50 +0000
-Message-ID: <35541.merged.1524316610@nixpkgs.nixlore.dev>
-In-Reply-To: <35541@nixpkgs.nixlore.dev>
-References: <35541@nixpkgs.nixlore.dev>
+Subject: Re: dropbox-cli refuses to sync
+Date: Sat, 21 Apr 2018 17:46:53 +0000
+Message-ID: <35303.c383315973@nixpkgs.nixlore.dev>
+In-Reply-To: <35303@nixpkgs.nixlore.dev>
+References: <35303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35303#issuecomment-383315973
+X-GitHub-Login: jasonmj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862f5b0b34bd2af8176a2755d26aecaf7e475f63.
+Dropbox.com warns of a version incompatibility. Apparently v40.4.46 does not sync correctly/at all.
