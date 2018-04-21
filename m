@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd.nspawn: fix missing suffix
-Date: Sat, 21 Apr 2018 20:53:30 +0000
-Message-ID: <27117.c383329112@nixpkgs.nixlore.dev>
-In-Reply-To: <27117@nixpkgs.nixlore.dev>
-References: <27117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simpleitk: init at 1.1.0 (note this only builds the C++ libs, not the Python/Lua/... bindings)
+Date: Sat, 21 Apr 2018 20:58:57 +0000
+Message-ID: <27451.c383329916@nixpkgs.nixlore.dev>
+In-Reply-To: <27451@nixpkgs.nixlore.dev>
+References: <27451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27117#issuecomment-383329112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27451#issuecomment-383329916
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.27117&attempt_id=bd3f9a55-0d28-409a-a312-345b5a564ffc)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.27451&attempt_id=1393243f-62b1-4785-8399-5a11499131eb)
 
-Attempted: tests.systemd
+Attempted: simpleitk
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/7rs76yyzh3mk16szy62qisaw8vz4dmhh-etc.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6c4pwhsc261y2vs7zc0k9iffdvw34kw7-stage-1-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3rrynni5rxzzm09v3cr1yc400wiv744m-initrd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jilgjy09lckzrqnzcq82k20b7r6ipg4b-nixos-system-machine-18.09.git.abf05f1.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/k4ay996c426yrg0xkan6azspj63m2vgb-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ajd69i5fc2il575j8d0xv8rz1mcc7ffp-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/21awjgl7mhpp7xq8sm62gnvv3djq2qmg-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/4mbjbzsjp3agpxjrlz33y5ag693lrai2-nixos-test-driver-systemd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/y27v0cxmv4ijn359s6fv36ixg046fifa-vm-test-run-systemd.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/y27v0cxmv4ijn359s6fv36ixg046fifa-vm-test-run-systemd.drv' failed
+-- Found Lua: /nix/store/vhgy8bnnzynvaqp4y9w2c0x9j1n9fm6c-lua-5.1.5/bin/lua (found version "5.1.5")
+-- Could NOT find Tclsh (missing: TCL_TCLSH)
+-- Processing json files...
+-- Processing json files...done
+-- Found SWIG: /nix/store/pwf1b58icrb0hkmdwbsfli8kiginb9rm-swig-3.0.12/bin/swig (found suitable version "3.0.12", minimum required is "3")
+-- Configuring incomplete, errors occurred!
+See also "/tmp/nix-build-simpleitk-1.0.0.drv-0/SimpleITK-1.0.0/build/CMakeFiles/CMakeOutput.log".
+See also "/tmp/nix-build-simpleitk-1.0.0.drv-0/SimpleITK-1.0.0/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/81jfdd9i2manfig8m8sfwr6rbkylyrhg-simpleitk-1.0.0.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/81jfdd9i2manfig8m8sfwr6rbkylyrhg-simpleitk-1.0.0.drv' failed
 ```
