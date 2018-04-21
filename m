@@ -1,27 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sympow: init at 1.018.1
-Date: Sat, 21 Apr 2018 07:09:31 +0000
-Message-ID: <38804.rc183202459@nixpkgs.nixlore.dev>
-In-Reply-To: <38804.rc182095530@nixpkgs.nixlore.dev>
-References: <38804@nixpkgs.nixlore.dev> <38804.rc182095530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/restic: init
+Date: Sat, 21 Apr 2018 07:47:07 +0000
+Message-ID: <38948.rc183203219@nixpkgs.nixlore.dev>
+In-Reply-To: <38948.patch.59c498d91e39@nixpkgs.nixlore.dev>
+References: <38948@nixpkgs.nixlore.dev> <38948.patch.59c498d91e39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r183202459
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38948#discussion_r183203219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -0,0 +1,133 @@
 > [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +  ];
-> +
-> +  configurePhase = ''
-> +    ./Configure # doesn't take any options
+> +        repository = mkOption {
+> +          type = types.str;
+> +          description = ''
+> +            repository to backup to.
+> +          '';
+> +          example = "sftp:backup@192.168.1.100:/backups/${name}";
+> +        };
+> +        directories = mkOption {
 
-I'm not sure.  It's probably just because of history; I suspect it comes from beginnings of nixpkgs.  In time it turned out you usually only want to override the inside and not pre/post, and now it's much more difficult to change such basic things.
+Can't you backup single files? I think a name like `paths` would be more appropriate.
