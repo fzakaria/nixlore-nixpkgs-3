@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180325 -> 20180412
-Date: Sat, 21 Apr 2018 09:32:19 +0000
-Message-ID: <39271.merged.1524303139@nixpkgs.nixlore.dev>
-In-Reply-To: <39271@nixpkgs.nixlore.dev>
-References: <39271@nixpkgs.nixlore.dev>
+Subject: Re: rustc.x86_64-darwin broken on master
+Date: Sat, 21 Apr 2018 09:48:56 +0000
+Message-ID: <39177.c383281917@nixpkgs.nixlore.dev>
+In-Reply-To: <39177@nixpkgs.nixlore.dev>
+References: <39177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39271
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39177#issuecomment-383281917
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 255a833e841628c0b834575664eae373e28cdc27.
+Not sure, these are usually either timing issues when a builder is under load or cases where eg. a test tries to use the same ports as a different different build.
+
+https://hydra.nixos.org/build/73034383
