@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jumanpp: init at 1.02
-Date: Sat, 21 Apr 2018 09:27:58 +0000
-Message-ID: <39056.merged.1524302878@nixpkgs.nixlore.dev>
-In-Reply-To: <39056@nixpkgs.nixlore.dev>
-References: <39056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20180325 -> 20180412
+Date: Sat, 21 Apr 2018 09:32:19 +0000
+Message-ID: <39271.merged.1524303139@nixpkgs.nixlore.dev>
+In-Reply-To: <39271@nixpkgs.nixlore.dev>
+References: <39271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39271
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a769ffc85c5f824fcb089974948291af655621ae.
+Merged into master as 255a833e841628c0b834575664eae373e28cdc27.
