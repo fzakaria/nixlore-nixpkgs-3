@@ -1,44 +1,15 @@
-From: "John Mercier" <moaxcp@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbake: wrap script
-Date: Sat, 21 Apr 2018 12:55:42 +0000
-Message-ID: <39303.patch.411523731259@nixpkgs.nixlore.dev>
-In-Reply-To: <39303@nixpkgs.nixlore.dev>
-References: <39303@nixpkgs.nixlore.dev>
+Subject: Re: kernel panic on AWS nano
+Date: Sat, 21 Apr 2018 13:02:48 +0000
+Message-ID: <39078.c383294177@nixpkgs.nixlore.dev>
+In-Reply-To: <39078@nixpkgs.nixlore.dev>
+References: <39078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39303/commits/4115237312597b1ae944d24670a028ee6c6ccfef
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39078#issuecomment-383294177
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream script now uses JAVA_HOME. This change wraps the script so JAVA_HOME is set.
----
- pkgs/development/tools/jbake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/jbake/default.nix b/pkgs/development/tools/jbake/default.nix
-index 058ed1c82b96..f4fb1b5a9e9c 100644
---- a/pkgs/development/tools/jbake/default.nix
-+++ b/pkgs/development/tools/jbake/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, jre }:
-+{ stdenv, fetchzip, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
-   version = "2.6.1";
-@@ -9,12 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0zlh2azmv8gj3c4d4ndivar31wd42nmvhxq6xhn09cib9kffxbc7";
-   };
- 
--  buildInputs = [ jre ];
-+  buildInputs = [ makeWrapper jre ];
- 
-   installPhase = ''
--    substituteInPlace bin/jbake --replace "java" "${jre}/bin/java" 
-     mkdir -p $out
-     cp -vr * $out
-+    wrapProgram $out/bin/jbake --set JAVA_HOME "${jre}"
-   '';
- 
-   meta = with stdenv.lib; {
+Should be reported to upstream instead.
