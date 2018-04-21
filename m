@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban's docs install to wrong path
-Date: Tue, 17 Apr 2018 11:46:25 +0000
-Message-ID: <28145.c381962000@nixpkgs.nixlore.dev>
-In-Reply-To: <28145@nixpkgs.nixlore.dev>
-References: <28145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration: use Net::DBus to retrieve the list of units
+Date: Sat, 21 Apr 2018 20:32:23 +0000
+Message-ID: <28206.c383327612@nixpkgs.nixlore.dev>
+In-Reply-To: <28206@nixpkgs.nixlore.dev>
+References: <28206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28145#issuecomment-381962000
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28206#issuecomment-383327612
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome!
+Honestly looks good to me. It's usually good to merge these things before they go stale. Any objections?
+
+@GrahamcOfBorg eval
