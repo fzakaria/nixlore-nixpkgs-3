@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.6.1 -> 1.7.0
-Date: Fri, 20 Apr 2018 23:46:23 +0000
-Message-ID: <37668.c383249163@nixpkgs.nixlore.dev>
-In-Reply-To: <37668@nixpkgs.nixlore.dev>
-References: <37668@nixpkgs.nixlore.dev>
+Subject: Re: systemd 238 breaks my mouse
+Date: Sat, 21 Apr 2018 07:40:43 +0000
+Message-ID: <37744.c383275239@nixpkgs.nixlore.dev>
+In-Reply-To: <37744@nixpkgs.nixlore.dev>
+References: <37744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37668#issuecomment-383249163
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37744#issuecomment-383275239
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me! Failures are hopefully unrelated. Any objections to merging?
+I believe we have all upstream fixes on master (and 18.03 was downgraded to systemd-237).  The details seem better discussed upstream.
