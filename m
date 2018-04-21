@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtmultimedia broken on darwin by gstreamer update
-Date: Sat, 21 Apr 2018 01:30:05 +0000
-Message-ID: <39289.c383257539@nixpkgs.nixlore.dev>
-In-Reply-To: <39289@nixpkgs.nixlore.dev>
-References: <39289@nixpkgs.nixlore.dev>
+Subject: Re: Spotify is broken
+Date: Sat, 21 Apr 2018 01:32:52 +0000
+Message-ID: <39208.c383257714@nixpkgs.nixlore.dev>
+In-Reply-To: <39208@nixpkgs.nixlore.dev>
+References: <39208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39289#issuecomment-383257539
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39208#issuecomment-383257714
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, I think we don't want to revert things on unstable just because things break. We call it unstable because we expect things on it to break. The nixpkgs-18.03-darwin channel has [a working qt.qtmultimedia](https://hydra.nixos.org/build/72653518) (sadly [qt.qtwebengine is still broken](https://hydra.nixos.org/build/72653343) and we should definitely cherry-pick a fix if we can find a reliable one). I definitely agree it should be a high priority to fix and hopefully someone can look into it. But if we don't let things break no one will ever fix them.
+Sorry, I am the author of that update, but I don't have any insights about what is going on, it works on my system. 
+
+I just updated the version, it complained about not finding `libcurl-gnutls.so.4`, and I overrode `curl` to have `gnutls` support. I don't think reverting the patch is an option since Spotify already deleted the old version from their repository.
