@@ -1,20 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: patch exportfs path for sharenfs functionality
-Date: Sat, 21 Apr 2018 18:35:28 +0000
-Message-ID: <39122.c383319054@nixpkgs.nixlore.dev>
-In-Reply-To: <39122@nixpkgs.nixlore.dev>
-References: <39122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: haskell: allow overriding all package sets at once
+Date: Sat, 21 Apr 2018 18:44:50 +0000
+Message-ID: <39309.r114180314@nixpkgs.nixlore.dev>
+In-Reply-To: <39309@nixpkgs.nixlore.dev>
+References: <39309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39122#issuecomment-383319054
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39309#pullrequestreview-114180314
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.03:
+Approved.
 
-[detached HEAD f4fdebf685f] zfs: patch exportfs path for sharenfs functionality
- Author: Richard Marko <srk@48.io>
- Date: Wed Apr 18 22:07:42 2018 +0200
- 1 file changed, 2 insertions(+)
+Very cool, I like it!
+
+The only minor nitpick I have is that `haskell.overrides` sounds like it would be applied to all attribute sets inside of `haskell`, which includes `haskell.compiler` in particular, but the overrides are not applied there. And they shouldn't be! I'm just wondering whether people will be confused by name of the function.
+
+`packageOverrides`, maybe?
+
+Anyhow, I don't feel strongly about this issue.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
