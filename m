@@ -1,17 +1,15 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify is broken
-Date: Sat, 21 Apr 2018 01:32:52 +0000
-Message-ID: <39208.c383257714@nixpkgs.nixlore.dev>
-In-Reply-To: <39208@nixpkgs.nixlore.dev>
-References: <39208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell Packages: Use correct version of indexed-list-literals for vector-sized-1.0.0.0
+Date: Sat, 21 Apr 2018 01:48:37 +0000
+Message-ID: <39265.c383258583@nixpkgs.nixlore.dev>
+In-Reply-To: <39265@nixpkgs.nixlore.dev>
+References: <39265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39208#issuecomment-383257714
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39265#issuecomment-383258583
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I am the author of that update, but I don't have any insights about what is going on, it works on my system. 
-
-I just updated the version, it complained about not finding `libcurl-gnutls.so.4`, and I overrode `curl` to have `gnutls` support. I don't think reverting the patch is an option since Spotify already deleted the old version from their repository.
+@peti, done, thanks.
