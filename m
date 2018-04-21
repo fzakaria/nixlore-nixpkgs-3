@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
-Date: Sat, 21 Apr 2018 08:57:54 +0000
-Message-ID: <39285.c383279297@nixpkgs.nixlore.dev>
-In-Reply-To: <39285@nixpkgs.nixlore.dev>
-References: <39285@nixpkgs.nixlore.dev>
+Subject: Re: go_1_10.x86_64-darwin broken on master
+Date: Sat, 21 Apr 2018 08:58:05 +0000
+Message-ID: <39291.c383279302@nixpkgs.nixlore.dev>
+In-Reply-To: <39291@nixpkgs.nixlore.dev>
+References: <39291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285#issuecomment-383279297
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39291#issuecomment-383279302
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Moving out of `pythonPackages`, like `flake8 = callPackage ../development/python-modules/flake8 { };`?
+is it reproducible?
