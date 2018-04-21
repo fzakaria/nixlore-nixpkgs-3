@@ -1,40 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boehmgc: 7.6.4 -> 7.6.6
-Date: Sat, 21 Apr 2018 02:18:13 +0000
-Message-ID: <39292.patch.a23c0c577c0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.4 -> 7.6.6
+Date: Sat, 21 Apr 2018 02:29:38 +0000
+Message-ID: <39292.c383260755@nixpkgs.nixlore.dev>
 In-Reply-To: <39292@nixpkgs.nixlore.dev>
 References: <39292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39292/commits/a23c0c577c0ba8b4f492a5d61a677c68036983b3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39292#issuecomment-383260755
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ivmai/bdwgc/releases/tag/v7.6.6
----
- pkgs/development/libraries/boehm-gc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39292&attempt_id=90fc8aaf-e1e6-470d-b623-d445e94a4070)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index d4e91deb7449..14479a560913 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "boehm-gc-${version}";
--  version = "7.6.4";
-+  version = "7.6.6";
- 
-   src = fetchurl {
-     urls = [
-       "http://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
-       "https://github.com/ivmai/bdwgc/releases/download/v${version}/gc-${version}.tar.gz"
-     ];
--    sha256 = "076dzsqqyxd3nlzs0z277vvhqjp8nv5dqi763s0m90zr6ljiyk5r";
-+    sha256 = "1p1r015a7jbpvkkbgzv1y8nxrbbp6dg0mq3ksi6ji0qdz3wfss79";
-   };
- 
-   buildInputs = [ libatomic_ops ];
+Attempted: boehmgc
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/kcwkfw58qk2izjad996i3sf3zjah6cnq-boehm-gc-7.6.6-dev
+patching script interpreter paths in /nix/store/kcwkfw58qk2izjad996i3sf3zjah6cnq-boehm-gc-7.6.6-dev
+checking for references to /build in /nix/store/kcwkfw58qk2izjad996i3sf3zjah6cnq-boehm-gc-7.6.6-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9jwfp43yfdjnqls26rqlr1yggnyqj4q7-boehm-gc-7.6.6-doc
+patching script interpreter paths in /nix/store/9jwfp43yfdjnqls26rqlr1yggnyqj4q7-boehm-gc-7.6.6-doc
+checking for references to /build in /nix/store/9jwfp43yfdjnqls26rqlr1yggnyqj4q7-boehm-gc-7.6.6-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/95a14ads6hzsd4zga8g92iw5fakyh7i3-boehm-gc-7.6.6-debug
+patching script interpreter paths in /nix/store/95a14ads6hzsd4zga8g92iw5fakyh7i3-boehm-gc-7.6.6-debug
+checking for references to /build in /nix/store/95a14ads6hzsd4zga8g92iw5fakyh7i3-boehm-gc-7.6.6-debug...
+/nix/store/q295gikx5yl5nws2vyvzq9gl0605qvdc-boehm-gc-7.6.6
+```
