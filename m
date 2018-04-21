@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.10.0
-Date: Sat, 21 Apr 2018 21:51:19 +0000
-Message-ID: <39313.c383334231@nixpkgs.nixlore.dev>
-In-Reply-To: <39313@nixpkgs.nixlore.dev>
-References: <39313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdf4store: mark as broken
+Date: Sat, 21 Apr 2018 21:54:39 +0000
+Message-ID: <39312.merged.1524347679@nixpkgs.nixlore.dev>
+In-Reply-To: <39312@nixpkgs.nixlore.dev>
+References: <39312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39313#issuecomment-383334231
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39312
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Won't the dependency hash change every time some dependency has a newer version? Because a Cargo.toml file doesn't specify exact dependencies.
+Merged into master as e3dbbb21b4b5c152fb85e630e78d3164104ba704.
