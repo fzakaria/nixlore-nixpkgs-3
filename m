@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "hexacardic" <hexacardic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stable channel on top of release-XX.XX branches
-Date: Tue, 17 Apr 2018 21:06:14 +0000
-Message-ID: <25479.closed.1523999174@nixpkgs.nixlore.dev>
-In-Reply-To: <25479@nixpkgs.nixlore.dev>
-References: <25479@nixpkgs.nixlore.dev>
+Subject: Re: Disabling x11-ssh-askpass while still using Xserver
+Date: Sat, 21 Apr 2018 07:59:14 +0000
+Message-ID: <25290.c383276151@nixpkgs.nixlore.dev>
+In-Reply-To: <25290@nixpkgs.nixlore.dev>
+References: <25290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25479
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25290#issuecomment-383276151
+X-GitHub-Login: hexacardic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This seems related to #24311
