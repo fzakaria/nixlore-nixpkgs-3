@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] visualvm: 1.3.9 -> 1.4
-Date: Sat, 21 Apr 2018 19:40:24 +0000
-Message-ID: <39095.c383324476@nixpkgs.nixlore.dev>
-In-Reply-To: <39095@nixpkgs.nixlore.dev>
-References: <39095@nixpkgs.nixlore.dev>
+Date: Sat, 21 Apr 2018 19:40:31 +0000
+Message-ID: <39095.rc183217382@nixpkgs.nixlore.dev>
+In-Reply-To: <39095.rc182613891@nixpkgs.nixlore.dev>
+References: <39095@nixpkgs.nixlore.dev> <39095.rc182613891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39095#issuecomment-383324476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39095#discussion_r183217382
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build visualvm
+> diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
+> @@ -1,27 +1,27 @@
+> [...]
+> -    url = "https://github.com/visualvm/visualvm.src/releases/download/1.3.9/visualvm_139.zip";
+> -    sha256 = "1gkdkxssh51jczhgv680i42jjrlia1vbpcqhxvf45xcq9xj95bm5";
+> +    url = "https://github.com/visualvm/visualvm.src/releases/download/${version}/visualvm_${builtins.replaceStrings ["."] [""]  version}.zip";
+> +    sha256 = "0qpkal3yc8c8di4dmdglq54a4m7hciqximn5n6hwx2zqnfwx909z";
+> +  };
+> +
+> +  desktopItem = makeDesktopItem {
+> +      name = "visualvm";
+
+No idea, sorry
