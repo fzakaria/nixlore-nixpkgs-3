@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: use an FHS environment (CI now passing)
-Date: Sat, 21 Apr 2018 20:25:59 +0000
-Message-ID: <30908.merged.1524342359@nixpkgs.nixlore.dev>
-In-Reply-To: <30908@nixpkgs.nixlore.dev>
-References: <30908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
+Date: Sat, 21 Apr 2018 23:35:09 +0000
+Message-ID: <30833.c383341364@nixpkgs.nixlore.dev>
+In-Reply-To: <30833@nixpkgs.nixlore.dev>
+References: <30833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30908
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#issuecomment-383341364
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29dc27c5a3df21565dd7e5f94d2f1a614a64a96f.
+@matthewbauer @FRidh I'll take a crack at the conversion.
