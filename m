@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cocoapods: init at 1.3.1
-Date: Sat, 21 Apr 2018 19:35:14 +0000
-Message-ID: <32583.c383323852@nixpkgs.nixlore.dev>
+Date: Sat, 21 Apr 2018 19:36:00 +0000
+Message-ID: <32583.c383323959@nixpkgs.nixlore.dev>
 In-Reply-To: <32583@nixpkgs.nixlore.dev>
 References: <32583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32583#issuecomment-383323852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32583#issuecomment-383323959
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32583&attempt_id=d0af3e20-3eae-42ac-a4c3-62cabef29b15)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32583&attempt_id=eb473a00-bd61-46ab-a7da-751e90e8e17b)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: cocoapods
+The following builds were skipped because they don't evaluate on x86_64-linux: cocoapods
 
 Partial log (click to expand)
 ```
