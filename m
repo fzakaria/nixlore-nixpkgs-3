@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: idiomatic nix filetype plugin
-Date: Sat, 21 Apr 2018 09:19:57 +0000
-Message-ID: <39260.c383280471@nixpkgs.nixlore.dev>
-In-Reply-To: <39260@nixpkgs.nixlore.dev>
-References: <39260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] pijul: 0.8.0 -> 0.10.0
+Date: Sat, 21 Apr 2018 09:22:19 +0000
+Message-ID: <39287.rc183205271@nixpkgs.nixlore.dev>
+In-Reply-To: <39287.patch.a0bdaa401ddb@nixpkgs.nixlore.dev>
+References: <39287@nixpkgs.nixlore.dev> <39287.patch.a0bdaa401ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39260#issuecomment-383280471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39287#discussion_r183205271
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @LnL7
+> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+> @@ -1,24 +1,30 @@
+> [...]
+> +  version = "0.10.0";
+> +
+> +  src = fetchCrate {
+> +    crateName = "pijul";
+> +    version = version;
+> +    sha256 = "0q2hmavsnmmpb1lmq774wdz9yy3m7j2j47l0s2n1715yg7pv42jg";
+> +    extraPostFetch = ''
+> +      cp ${./Cargo.lock} $out/Cargo.lock
+
+I would like to avoid adding large files to nixpkgs. Can you make this a gist or git source?
