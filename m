@@ -1,33 +1,44 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "John Mercier" <moaxcp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbake: wrap script
-Date: Sat, 21 Apr 2018 12:55:41 +0000
-Message-ID: <39303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbake: wrap script
+Date: Sat, 21 Apr 2018 12:55:42 +0000
+Message-ID: <39303.patch.411523731259@nixpkgs.nixlore.dev>
+In-Reply-To: <39303@nixpkgs.nixlore.dev>
+References: <39303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39303/commits/4115237312597b1ae944d24670a028ee6c6ccfef
 X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Upstream script now uses JAVA_HOME. This change wraps the script so JAVA_HOME is set.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/jbake/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39303
-base-commit: 1330f66d3b2f558195a0da8e0716ea24327d8df3
+diff --git a/pkgs/development/tools/jbake/default.nix b/pkgs/development/tools/jbake/default.nix
+index 058ed1c82b96..f4fb1b5a9e9c 100644
+--- a/pkgs/development/tools/jbake/default.nix
++++ b/pkgs/development/tools/jbake/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, jre }:
++{ stdenv, fetchzip, makeWrapper, jre }:
+ 
+ stdenv.mkDerivation rec {
+   version = "2.6.1";
+@@ -9,12 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0zlh2azmv8gj3c4d4ndivar31wd42nmvhxq6xhn09cib9kffxbc7";
+   };
+ 
+-  buildInputs = [ jre ];
++  buildInputs = [ makeWrapper jre ];
+ 
+   installPhase = ''
+-    substituteInPlace bin/jbake --replace "java" "${jre}/bin/java" 
+     mkdir -p $out
+     cp -vr * $out
++    wrapProgram $out/bin/jbake --set JAVA_HOME "${jre}"
+   '';
+ 
+   meta = with stdenv.lib; {
