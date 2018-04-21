@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Trezor GPG Agent
-Date: Fri, 13 Apr 2018 16:37:51 +0000
-Message-ID: <32773.closed.1523637471@nixpkgs.nixlore.dev>
-In-Reply-To: <32773@nixpkgs.nixlore.dev>
-References: <32773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cocoapods: init at 1.3.1
+Date: Sat, 21 Apr 2018 19:34:14 +0000
+Message-ID: <32583.c383323727@nixpkgs.nixlore.dev>
+In-Reply-To: <32583@nixpkgs.nixlore.dev>
+References: <32583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32773
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32583#issuecomment-383323727
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build cocoapods
