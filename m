@@ -1,39 +1,31 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: refactor (fx, clenup, description, cosmetics, add maintainer)
-Date: Sat, 21 Apr 2018 10:20:10 +0000
-Message-ID: <39117.c383283434@nixpkgs.nixlore.dev>
-In-Reply-To: <39117@nixpkgs.nixlore.dev>
-References: <39117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: enable parallel building
+Date: Sat, 21 Apr 2018 10:23:43 +0000
+Message-ID: <39251.c383283609@nixpkgs.nixlore.dev>
+In-Reply-To: <39251@nixpkgs.nixlore.dev>
+References: <39251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39117#issuecomment-383283434
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39251#issuecomment-383283609
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is for the later PRs.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39251&attempt_id=c7a4b1a2-8c17-44cd-abea-703f2d81a103)
 
-Everything gradually.
-I just waiting on this merge.
+Attempted: openssl
 
-Ok, long story.
-
-`1.0.7` works from GitHub.
-
-In `1.1.0` they changed the versioning model. Now they include different versions of different things for project. That makes manual patching, as was done in an old package, that I removed, - it makes manual patching a very cumbersome model.
-
-And now, with `1.1.0` - distribution package build needs to take info from GitHub meta by itself during config/build.
-Or build from URL that has versioning info with it in `version.txt` file.
-
-Upstream wants that we used their-own bundle of libraries they distribute with sources, Windows-like. And that requirement is contrary to how we do things here.
-
-`1.1.0` falls during build in Nix with C++ error. And it has nothing to do with versioning. It stumbles on undefined variables in C++ code.
-
-I created a new bugreport there on HB, where I talk about this code-library issue in C++.
-And I am negotiating with them.
-I am preparing package until we solve that in upstream.
-
-HandBrake team does everything in their-own way, and most distributions AFAIK got softly banned from upstream support.
-
-It is a pretty thin margin to collaborate with them.
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/9904a01p6y3m3vm5b4djb91wvp874xxr-openssl-1.0.2o
+checking for references to /build in /nix/store/9904a01p6y3m3vm5b4djb91wvp874xxr-openssl-1.0.2o...
+shrinking RPATHs of ELF executables and libraries in /nix/store/m1yz70b9m83i0nik05hpf924r5dbl4d2-openssl-1.0.2o-man
+gzipping man pages under /nix/store/m1yz70b9m83i0nik05hpf924r5dbl4d2-openssl-1.0.2o-man/share/man/
+patching script interpreter paths in /nix/store/m1yz70b9m83i0nik05hpf924r5dbl4d2-openssl-1.0.2o-man
+checking for references to /build in /nix/store/m1yz70b9m83i0nik05hpf924r5dbl4d2-openssl-1.0.2o-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/qx7f2n9c6g3c9f523r2zqpqsdh1d5j69-openssl-1.0.2o-debug
+patching script interpreter paths in /nix/store/qx7f2n9c6g3c9f523r2zqpqsdh1d5j69-openssl-1.0.2o-debug
+checking for references to /build in /nix/store/qx7f2n9c6g3c9f523r2zqpqsdh1d5j69-openssl-1.0.2o-debug...
+/nix/store/j70d7f9f0y0b1qm6qmzy0yaa6yh1s4cs-openssl-1.0.2o-bin
+```
