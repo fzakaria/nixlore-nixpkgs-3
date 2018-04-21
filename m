@@ -1,36 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: simplify definition of configFile
-Date: Sat, 21 Apr 2018 14:43:56 +0000
-Message-ID: <39304.patch.e4a6e320bb8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: add a few knobs and make config YAML
+Date: Sat, 21 Apr 2018 14:57:21 +0000
+Message-ID: <39304.c383303146@nixpkgs.nixlore.dev>
 In-Reply-To: <39304@nixpkgs.nixlore.dev>
 References: <39304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304/commits/e4a6e320bb8f2adb79a3c9b83478da753de4eedb
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304#issuecomment-383303146
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/home-assistant.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39304&attempt_id=e0a3ce29-dba0-4296-b85c-c133efebea48)
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index b9a972967792..1dc7b44ee37b 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -5,9 +5,10 @@ with lib;
- let
-   cfg = config.services.home-assistant;
- 
--  configFile = pkgs.writeText "configuration.json" (builtins.toJSON (if cfg.applyDefaultConfig
--    then (lib.recursiveUpdate defaultConfig (if (isNull cfg.config) then {} else cfg.config))
--    else cfg.config));
-+  # cfg.config != null can be assumed here
-+  configFile = pkgs.writeText "configuration.json"
-+    (builtins.toJSON (if cfg.applyDefaultConfig then
-+    (lib.recursiveUpdate defaultConfig cfg.config) else cfg.config));
- 
-   availableComponents = pkgs.home-assistant.availableComponents;
- 
+Attempted: home-assistant, remarshal
+
+Partial log (click to expand)
+```
+test_yaml_style_gt (tests.test_remarshal.TestRemarshal) ... ok
+test_yaml_style_pipe (tests.test_remarshal.TestRemarshal) ... ok
+test_yaml_style_single_quote (tests.test_remarshal.TestRemarshal) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.234s
+
+OK
+/nix/store/1pz9ah4b6z5fi9hka0jmhcvnfy989acw-homeassistant-0.67.1
+/nix/store/0fjnwd63ypji8m0cnsp01x451vzylrm8-remarshal-0.7.0
+```
