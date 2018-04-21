@@ -1,23 +1,27 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify is broken
-Date: Sat, 21 Apr 2018 09:24:09 +0000
-Message-ID: <39208.c383280671@nixpkgs.nixlore.dev>
-In-Reply-To: <39208@nixpkgs.nixlore.dev>
-References: <39208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] pijul: 0.8.0 -> 0.10.0
+Date: Sat, 21 Apr 2018 09:24:44 +0000
+Message-ID: <39287.rc183205318@nixpkgs.nixlore.dev>
+In-Reply-To: <39287.rc183205271@nixpkgs.nixlore.dev>
+References: <39287@nixpkgs.nixlore.dev> <39287.rc183205271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39208#issuecomment-383280671
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39287#discussion_r183205318
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, here's what I found out, once connected to:
-- only WiFi: crashes
-- only Ethernet: crashes
-- Wifi and Ethernet: works fine (could be because it chooses the 'inactive' interface?)
-- none: works fine
+> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+> @@ -1,24 +1,30 @@
+> [...]
+> +  version = "0.10.0";
+> +
+> +  src = fetchCrate {
+> +    crateName = "pijul";
+> +    version = version;
+> +    sha256 = "0q2hmavsnmmpb1lmq774wdz9yy3m7j2j47l0s2n1715yg7pv42jg";
+> +    extraPostFetch = ''
+> +      cp ${./Cargo.lock} $out/Cargo.lock
 
-`--force-unicast-discovery` indeed does not help.
-
-I'm using Network Manager and am not doing this from behind a `tun` interface.
+Ideally also with a comment on how to update it.
