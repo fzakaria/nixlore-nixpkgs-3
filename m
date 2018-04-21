@@ -1,49 +1,22 @@
-From: "xeji" <xeji@cat3.de>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/gnome3-gdm: fix broken test
-Date: Sat, 21 Apr 2018 10:18:35 +0000
-Message-ID: <39297.patch.4c14202bd1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <39297@nixpkgs.nixlore.dev>
-References: <39297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: enable parallel building
+Date: Sat, 21 Apr 2018 10:20:00 +0000
+Message-ID: <39251.rc183206455@nixpkgs.nixlore.dev>
+In-Reply-To: <39251.rc183206350@nixpkgs.nixlore.dev>
+References: <39251@nixpkgs.nixlore.dev> <39251.rc183206350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39297/commits/4c14202bd1e0384daeb8e241af20414dd8bf12e3
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39251#discussion_r183206455
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test always failed due to multiple bugs
----
- nixos/tests/gnome3-gdm.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -71,8 +71,7 @@ let
+>  
+>      makeFlags = [ "MANDIR=$(man)/share/man" ];
+>  
+> -    # Parallel building is broken in OpenSSL.
 
-diff --git a/nixos/tests/gnome3-gdm.nix b/nixos/tests/gnome3-gdm.nix
-index 4b459e93e1be..71ae1709d526 100644
---- a/nixos/tests/gnome3-gdm.nix
-+++ b/nixos/tests/gnome3-gdm.nix
-@@ -26,15 +26,22 @@ import ./make-test.nix ({ pkgs, ...} : {
- 
-   testScript =
-     ''
-+      # wait for gdm to start and bring up X
-+      $machine->waitForUnit("display-manager.service");
-       $machine->waitForX;
--      $machine->sleep(15);
-+
-+      # wait for alice to be logged in
-+      $machine->waitForUnit("default.target","alice");
- 
-       # Check that logging in has given the user ownership of devices.
-       $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
- 
--      $machine->succeed("su - alice -c 'DISPLAY=:0.0 gnome-terminal &'");
--      $machine->succeed("xauth merge ~alice/.Xauthority");
-+      # open a terminal and check it's there
-+      $machine->succeed("su - alice -c 'DISPLAY=:0.0 XAUTHORITY=/run/user/\$UID/gdm/Xauthority gnome-terminal'");
-+      $machine->succeed("xauth merge /run/user/1000/gdm/Xauthority");
-       $machine->waitForWindow(qr/Terminal/);
-+
-+      # wait to get a nice screenshot
-       $machine->sleep(20);
-       $machine->screenshot("screen");
-     '';
+Yes, I'm certain that there is no issue. The only thing is that there is no improvement for openssl 1.0 when parallel building is enabled, but also no negative impact.
