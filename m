@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2018.03.26.00 -> 2018.04.16.00
-Date: Sat, 21 Apr 2018 11:00:25 +0000
-Message-ID: <39243.merged.1524308425@nixpkgs.nixlore.dev>
-In-Reply-To: <39243@nixpkgs.nixlore.dev>
-References: <39243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eff: 20140928 -> 5.0
+Date: Sat, 21 Apr 2018 11:02:29 +0000
+Message-ID: <39264.rc183207187@nixpkgs.nixlore.dev>
+In-Reply-To: <39264.rc183205374@nixpkgs.nixlore.dev>
+References: <39264@nixpkgs.nixlore.dev> <39264.rc183205374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39243
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39264#discussion_r183207187
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb13f077aff6c72fdcb6a382ae25f1fc281d55f1.
+> diff --git a/pkgs/development/interpreters/eff/default.nix b/pkgs/development/interpreters/eff/default.nix
+> @@ -1,20 +1,19 @@
+> [...]
+> -  name = "eff-20140928";
+> +  name = "eff-${version}";
+>  
+> -  src = fetchgit {
+> -    url = "https://github.com/matijapretnar/eff.git";
+> -    rev = "90f884a790fddddb51d4d1d3b7c2edf1e8aabb64";
+> -    sha256 = "0cqqrpvfw0nrk5d28mkzfvc8yzqxcss0k46bkmqhqjkqq886n2mm";
+> +  src = fetchzip {
+
+Why?
