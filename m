@@ -1,36 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tor: Service does not start
-Date: Sat, 21 Apr 2018 01:08:39 +0000
-Message-ID: <39290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: sign kernel modules; add security.enforceModuleSignature option
+Date: Sat, 21 Apr 2018 01:20:31 +0000
+Message-ID: <39286.c383257011@nixpkgs.nixlore.dev>
+In-Reply-To: <39286@nixpkgs.nixlore.dev>
+References: <39286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39290
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39286#issuecomment-383257011
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Tor.service does not start. Request repeated too quickly.
-`tor.service: Service hold-off time over, scheduling restart.`
-`tor.service: Scheduled restart job, restart counter is at 5.`
-`Stopped Tor Daemon.`
-`tor.service: Start request repeated too quickly.`
-`tor.service: Failed with result 'exit-code'.`
-`Failed to start Tor Daemon.`
-
-
-### Steps to reproduce
-Install TOR, enable the daemon. (In my case, the client too)
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0, NixOS, 18.09pre135256.6c064e6b1f3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre135256.6c064e6b1f3, nixpkgs-18.09pre137724.0e09510b0b0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39290
+So a question on signatures in Linux kernel- what makes the signature invalid? Does the kernel just have 1 valid signature that it accepts for modules? I have concerns that this could break Nix's substitution logic.
