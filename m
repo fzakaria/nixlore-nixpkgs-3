@@ -1,15 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] pijul: 0.8.0 -> 0.10.0
-Date: Sat, 21 Apr 2018 21:49:05 +0000
-Message-ID: <39287.c383333951@nixpkgs.nixlore.dev>
-In-Reply-To: <39287@nixpkgs.nixlore.dev>
-References: <39287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.10.0
+Date: Sat, 21 Apr 2018 21:51:19 +0000
+Message-ID: <39313.c383334231@nixpkgs.nixlore.dev>
+In-Reply-To: <39313@nixpkgs.nixlore.dev>
+References: <39313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39287#issuecomment-383333951
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39313#issuecomment-383334231
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's an alternative attempt to implement this: #39313 (based on my previous work on 0.8.3 migration)
+Won't the dependency hash change every time some dependency has a newer version? Because a Cargo.toml file doesn't specify exact dependencies.
