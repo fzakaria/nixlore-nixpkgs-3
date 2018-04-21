@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/restic: init
-Date: Sat, 21 Apr 2018 08:25:51 +0000
-Message-ID: <38948.rc183204102@nixpkgs.nixlore.dev>
+Date: Sat, 21 Apr 2018 08:27:34 +0000
+Message-ID: <38948.rc183204142@nixpkgs.nixlore.dev>
 In-Reply-To: <38948.rc183203596@nixpkgs.nixlore.dev>
 References: <38948@nixpkgs.nixlore.dev> <38948.rc183203596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38948#discussion_r183204102
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38948#discussion_r183204142
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        let
 > +          extraArguments = concatMapStringsSep " " (arg: "-o ${arg}") backup.extraArguments;
 
-Can be each key only specified once?
+Don't know about that but when reading `extraArguments` I think of something like `restic --extra-arg`.
