@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libLAS: build with LASzip support
-Date: Sat, 21 Apr 2018 10:07:04 +0000
-Message-ID: <39284.c383282848@nixpkgs.nixlore.dev>
-In-Reply-To: <39284@nixpkgs.nixlore.dev>
-References: <39284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano-wallet: init at 12.1
+Date: Sat, 21 Apr 2018 10:08:26 +0000
+Message-ID: <39295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39284#issuecomment-383282848
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39295
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39284&attempt_id=88225cdc-2183-43c2-99e6-27d7f7844ee0)
+###### Motivation for this change
 
-Attempted: libLAS
+~~**NOTE: This is work in progress. Hope to get some help and feedback here.**~~
 
-Partial log (click to expand)
-```
-   (int32 vgid, intn attrindex, int32 *offset, int32 *length);
-    ^~~~~
-    int
-/build/hdf-4.2.13/hdf/src/tbbt.h:289:11: error: unknown type name 'VOID'
- HDFLIBAPI VOID        tbbtfree
-           ^~~~
-building of '/nix/store/i5jnsjnjf02gn92g3k89z9khb58wg2s4-hdf-4.2.13.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/yqwjb71n7criz7fxwhhq1k7bwcdni3wj-gdal-2.2.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vrfqidnw2jwli71d6qygq5wys4520q3g-libLAS-1.8.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/vrfqidnw2jwli71d6qygq5wys4520q3g-libLAS-1.8.1.drv' failed
-```
+**Ready to merge now**
+
+This is a wallet for the Nano cryptocurrency (previously known as Raiblocks).
+- https://nano.org/en/wallet/
+- https://github.com/nanocurrency/raiblocks
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39295
+base-commit: c94a1e6158ec63fdbbdf3886d24243a999d3e724
