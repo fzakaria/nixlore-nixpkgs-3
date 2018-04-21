@@ -1,15 +1,19 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vim: idiomatic nix filetype plugin
-Date: Sat, 21 Apr 2018 22:20:22 +0000
-Message-ID: <39260.c383336123@nixpkgs.nixlore.dev>
+Date: Sat, 21 Apr 2018 22:25:32 +0000
+Message-ID: <39260.r114184806@nixpkgs.nixlore.dev>
 In-Reply-To: <39260@nixpkgs.nixlore.dev>
 References: <39260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39260#issuecomment-383336123
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39260#pullrequestreview-114184806
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 using vim-nix instead. So I modify my suggestion to the following: merge this patch right now (quick win/quick fix), merge vim-nix into vim, and remove this patch when a version of vim is released that includes vim-nix. :)
+Approved.
+
+[vim-nix](https://github.com/LnL7/vim-nix/blob/0b345d830940f5837d4e0f0e1e0bb7598288ddd8/ftdetect/nix.vim#L7) basically does the same
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
