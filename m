@@ -1,47 +1,95 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] remarshal: use python3 instead of python2
-Date: Sat, 21 Apr 2018 14:43:53 +0000
-Message-ID: <39304.patch.3e3b5895ca20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] home-assistant: make port configurable so we can use it elsewhere
+Date: Sat, 21 Apr 2018 14:43:54 +0000
+Message-ID: <39304.patch.4cd88807d843@nixpkgs.nixlore.dev>
 In-Reply-To: <39304@nixpkgs.nixlore.dev>
 References: <39304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304/commits/3e3b5895ca2088126219559768e412902b137ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304/commits/4cd88807d8434efdc3fb666767098e2b3ee0b812
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Officially both python2 and 3 are supported.
----
- pkgs/development/tools/remarshal/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Additionally, some settings based on NixOS configuation is set via defaultConfig
+which is then merged with the user provided configration.
 
-diff --git a/pkgs/development/tools/remarshal/default.nix b/pkgs/development/tools/remarshal/default.nix
-index baba4fd75ea9..23c9768f7e05 100644
---- a/pkgs/development/tools/remarshal/default.nix
-+++ b/pkgs/development/tools/remarshal/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, pythonPackages, fetchFromGitHub }:
-+{ stdenv, python3Packages, fetchFromGitHub }:
+For now that just means http port and time zone but others can easily be added.
+---
+ .../modules/services/misc/home-assistant.nix  | 35 ++++++++++++++++---
+ 1 file changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index ac37c11106ef..07b14bb67643 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -5,7 +5,9 @@ with lib;
+ let
+   cfg = config.services.home-assistant;
  
--pythonPackages.buildPythonApplication rec {
--  name = "remarshal-${version}";
-+python3Packages.buildPythonApplication rec {
-+  pname = "remarshal";
-   version = "0.7.0";
+-  configFile = pkgs.writeText "configuration.yaml" (builtins.toJSON cfg.config);
++  configFile = pkgs.writeText "configuration.json" (builtins.toJSON (if cfg.applyDefaultConfig
++    then (lib.recursiveUpdate defaultConfig (if (isNull cfg.config) then {} else cfg.config))
++    else cfg.config));
  
-   src = fetchFromGitHub {
-@@ -11,10 +11,8 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "1wsgvzfp40lvly7nyyhv9prip4vi32rfc8kdji587jpw28zc1dfb";
-   };
+   availableComponents = pkgs.home-assistant.availableComponents;
  
--  propagatedBuildInputs = with pythonPackages; [
--    dateutil
--    pytoml
--    pyyaml
-+  propagatedBuildInputs = with python3Packages; [
-+    dateutil pytoml pyyaml
-   ];
+@@ -38,6 +40,12 @@ let
+     then (cfg.package.override { inherit extraComponents; })
+     else cfg.package;
  
-   meta = with stdenv.lib; {
++  # If you are changing this, please update the description in applyDefaultConfig
++  defaultConfig = {
++    homeassistant.time_zone = config.time.timeZone;
++    http.server_port = (toString cfg.port);
++  };
++
+ in {
+   meta.maintainers = with maintainers; [ dotlambda ];
+ 
+@@ -50,6 +58,26 @@ in {
+       description = "The config directory, where your <filename>configuration.yaml</filename> is located.";
+     };
+ 
++    port = mkOption {
++      default = 8123;
++      type = types.int;
++      description = "The port on which to listen.";
++    };
++
++    applyDefaultConfig = mkOption {
++      default = true;
++      type = types.bool;
++      description = ''
++        Setting this option enables a few configuration options for HA based on NixOS configuration (such as time zone) to avoid having to manually specify configuration we already have.
++        </para>
++        <para>
++        Currently one side effect of enabling this is that the <literal>http</literal> component will be enabled.
++        </para>
++        <para>
++        This only takes effect if <literal>config != null</literal> in order to ensure that a manually managed <filename>configuration.yaml</filename> is not overwritten.
++      '';
++    };
++
+     config = mkOption {
+       default = null;
+       type = with types; nullOr attrs;
+@@ -110,15 +138,14 @@ in {
+         ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+       '';
+       serviceConfig = {
+-        ExecStart = ''
+-          ${package}/bin/hass --config "${cfg.configDir}"
+-        '';
++        ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
+         User = "hass";
+         Group = "hass";
+         Restart = "on-failure";
+         ProtectSystem = "strict";
+         ReadWritePaths = "${cfg.configDir}";
+         PrivateTmp = true;
++        RemoveIPC = true;
+       };
+       path = [
+         "/run/wrappers" # needed for ping
