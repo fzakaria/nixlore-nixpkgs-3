@@ -1,38 +1,32 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa_drivers: fix drirc install path
-Date: Sat, 21 Apr 2018 15:00:24 +0000
-Message-ID: <39305.patch.ee1778de783a@nixpkgs.nixlore.dev>
-In-Reply-To: <39305@nixpkgs.nixlore.dev>
-References: <39305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monetdb: init at 11.29.3
+Date: Sat, 21 Apr 2018 15:03:19 +0000
+Message-ID: <39306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39305/commits/ee1778de783a4ad24656b6901ad447a979d4061c
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39306
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will install drirc to the location where mesa expects to find it.
+###### Motivation for this change
+New package
 
-You can test with:
+###### Things done
 
-    LIBGL_DEBUG=1 glxgears
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-An error message will be printed if drirc can't be found.
 ---
- pkgs/development/libraries/mesa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index e77a4e1414e9..fae83a95f3ca 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -160,7 +160,7 @@ let self = stdenv.mkDerivation {
-   doCheck = false;
- 
-   installFlags = [
--    "sysconfdir=\${out}/etc"
-+    "sysconfdir=\${drivers}/etc"
-     "localstatedir=\${TMPDIR}"
-     "vendorjsondir=\${out}/share/glvnd/egl_vendor.d"
-   ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39306
+base-commit: 8d58b1a0a019bb00ac6fb1792fe36e81847b7c92
