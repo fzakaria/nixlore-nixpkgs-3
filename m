@@ -1,33 +1,49 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/gnome3-gdm: fix broken test
-Date: Sat, 21 Apr 2018 10:18:34 +0000
-Message-ID: <39297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/gnome3-gdm: fix broken test
+Date: Sat, 21 Apr 2018 10:18:35 +0000
+Message-ID: <39297.patch.4c14202bd1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <39297@nixpkgs.nixlore.dev>
+References: <39297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39297/commits/4c14202bd1e0384daeb8e241af20414dd8bf12e3
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`nixos.tests.gnome3-gdm` failed due to bugs in the test case.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+test always failed due to multiple bugs
 ---
+ nixos/tests/gnome3-gdm.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39297
-base-commit: 6db2057f00c0629dae7677674eeb5faaa53c5ed6
+diff --git a/nixos/tests/gnome3-gdm.nix b/nixos/tests/gnome3-gdm.nix
+index 4b459e93e1be..71ae1709d526 100644
+--- a/nixos/tests/gnome3-gdm.nix
++++ b/nixos/tests/gnome3-gdm.nix
+@@ -26,15 +26,22 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+   testScript =
+     ''
++      # wait for gdm to start and bring up X
++      $machine->waitForUnit("display-manager.service");
+       $machine->waitForX;
+-      $machine->sleep(15);
++
++      # wait for alice to be logged in
++      $machine->waitForUnit("default.target","alice");
+ 
+       # Check that logging in has given the user ownership of devices.
+       $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
+ 
+-      $machine->succeed("su - alice -c 'DISPLAY=:0.0 gnome-terminal &'");
+-      $machine->succeed("xauth merge ~alice/.Xauthority");
++      # open a terminal and check it's there
++      $machine->succeed("su - alice -c 'DISPLAY=:0.0 XAUTHORITY=/run/user/\$UID/gdm/Xauthority gnome-terminal'");
++      $machine->succeed("xauth merge /run/user/1000/gdm/Xauthority");
+       $machine->waitForWindow(qr/Terminal/);
++
++      # wait to get a nice screenshot
+       $machine->sleep(20);
+       $machine->screenshot("screen");
+     '';
