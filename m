@@ -1,15 +1,15 @@
-From: "burjui" <burjui@users.noreply.github.com>
+From: "pedrolcl" <pedrolcl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDK_PIXBUF_MODULE_FILE should not be set in DE modules (KDE, Xfce)
-Date: Sat, 21 Apr 2018 11:26:14 +0000
-Message-ID: <33231.c383286979@nixpkgs.nixlore.dev>
-In-Reply-To: <33231@nixpkgs.nixlore.dev>
-References: <33231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: vmpk: 0.5.1 -> 0.6.2
+Date: Sat, 21 Apr 2018 12:37:59 +0000
+Message-ID: <33491.c383291881@nixpkgs.nixlore.dev>
+In-Reply-To: <33491@nixpkgs.nixlore.dev>
+References: <33491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33231#issuecomment-383286979
-X-GitHub-Login: burjui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33491#issuecomment-383291881
+X-GitHub-Login: pedrolcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a problem. Is there any solution?
+If you need an explanation, just read it [here](http://midi-clorianos.blogspot.com/2018/04/vmpk-070-released.html).
