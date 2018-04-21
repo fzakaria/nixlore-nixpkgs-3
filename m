@@ -1,17 +1,20 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monetdb: init at 11.29.3
-Date: Sat, 21 Apr 2018 18:35:25 +0000
-Message-ID: <39306.c383319049@nixpkgs.nixlore.dev>
-In-Reply-To: <39306@nixpkgs.nixlore.dev>
-References: <39306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: patch exportfs path for sharenfs functionality
+Date: Sat, 21 Apr 2018 18:35:28 +0000
+Message-ID: <39122.c383319054@nixpkgs.nixlore.dev>
+In-Reply-To: <39122@nixpkgs.nixlore.dev>
+References: <39122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39306#issuecomment-383319049
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39122#issuecomment-383319054
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StillerHarpo, given this package is for a DBMS, how will the services/servers (`monetdbd` and `mserver5`) be handled?  
+18.03:
 
-On NixOS you'll need a NixOS module to create the `systemd` unit(s) to start `monetdbd` and `mserver5`. You can take a look at these modules to get ideas: https://github.com/NixOS/nixpkgs/tree/8f3091939b00674e0aedbaaef76cc06591dd7ede/nixos/modules/services/databases
+[detached HEAD f4fdebf685f] zfs: patch exportfs path for sharenfs functionality
+ Author: Richard Marko <srk@48.io>
+ Date: Wed Apr 18 22:07:42 2018 +0200
+ 1 file changed, 2 insertions(+)
