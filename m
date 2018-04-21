@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: add a few knobs and make config YAML
-Date: Sat, 21 Apr 2018 14:57:45 +0000
-Message-ID: <39304.c383303169@nixpkgs.nixlore.dev>
-In-Reply-To: <39304@nixpkgs.nixlore.dev>
-References: <39304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mesa drirc fix
+Date: Sat, 21 Apr 2018 15:00:23 +0000
+Message-ID: <39305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304#issuecomment-383303169
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39305
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39304&attempt_id=ae1d8953-2d27-4221-8b31-7faeacf92a79)
+This will install drirc to the location where mesa expects to find it.
 
-Attempted: home-assistant, remarshal
+You can test with:
 
-Partial log (click to expand)
-```
-test_yaml_style_gt (tests.test_remarshal.TestRemarshal) ... ok
-test_yaml_style_pipe (tests.test_remarshal.TestRemarshal) ... ok
-test_yaml_style_single_quote (tests.test_remarshal.TestRemarshal) ... ok
+    LIBGL_DEBUG=1 glxgears
 
-----------------------------------------------------------------------
-Ran 21 tests in 0.034s
+An error message will be printed if drirc can't be found.
 
-OK
-/nix/store/zq14zsfjvhfy651qr043dz25zahxci53-homeassistant-0.67.1
-/nix/store/1pw16l84gycjbssvk20xxxw2mvdjp90q-remarshal-0.7.0
-```
+The driver sysconf data will end up symlinked to `/run/opengl-driver[-32]/etc`, which is where it's configured to find it.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39305
+base-commit: cd50540d7c168d3e203bb6dd8184cf72fd99b504
