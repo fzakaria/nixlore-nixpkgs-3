@@ -1,15 +1,33 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge remote-tracking branch 'upstream/master'
-Date: Sat, 21 Apr 2018 12:51:07 +0000
-Message-ID: <39302.patch.2fac01b087b1@nixpkgs.nixlore.dev>
-In-Reply-To: <39302@nixpkgs.nixlore.dev>
-References: <39302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbake: wrap script
+Date: Sat, 21 Apr 2018 12:55:41 +0000
+Message-ID: <39303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39302/commits/2fac01b087b16d23a6e140f8d83e8efb9389fda8
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39303
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2fac01b087b16d23a6e140f8d83e8efb9389fda8 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Upstream script now uses JAVA_HOME. This change wraps the script so JAVA_HOME is set.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39303
+base-commit: 1330f66d3b2f558195a0da8e0716ea24327d8df3
