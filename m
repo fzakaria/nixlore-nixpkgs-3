@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rustup can't find crate "std"
-Date: Sat, 21 Apr 2018 09:30:18 +0000
-Message-ID: <25863.closed.1524303018@nixpkgs.nixlore.dev>
-In-Reply-To: <25863@nixpkgs.nixlore.dev>
-References: <25863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-image: remove qemu-220
+Date: Sat, 21 Apr 2018 20:19:57 +0000
+Message-ID: <25661.r114182287@nixpkgs.nixlore.dev>
+In-Reply-To: <25661@nixpkgs.nixlore.dev>
+References: <25661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25863
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25661#pullrequestreview-114182287
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+merge conflict/see @fadenb's concerns
