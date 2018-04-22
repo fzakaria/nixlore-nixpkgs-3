@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "baroncharlus" <baroncharlus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add option to build with gtk support
-Date: Sun, 22 Apr 2018 12:30:56 +0000
-Message-ID: <38930.c383378140@nixpkgs.nixlore.dev>
-In-Reply-To: <38930@nixpkgs.nixlore.dev>
-References: <38930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
+Date: Sun, 22 Apr 2018 14:46:43 +0000
+Message-ID: <38667.c383386672@nixpkgs.nixlore.dev>
+In-Reply-To: <38667@nixpkgs.nixlore.dev>
+References: <38667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38930#issuecomment-383378140
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667#issuecomment-383386672
+X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry. Github or email bugged out, I guess. I didn't get the merge notification and my local patch tracker (which parses github mail) still marks this as unmerged. I wonder how many more "open" issues are actually closed... =/
+🎉🎉! thanks for your help, @infinisil and @wizeman.
