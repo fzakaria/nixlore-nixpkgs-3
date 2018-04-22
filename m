@@ -1,15 +1,25 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kde_applications: 17.12.3 -> 18.04.0
-Date: Sun, 22 Apr 2018 03:19:47 +0000
-Message-ID: <39257.c383352200@nixpkgs.nixlore.dev>
-In-Reply-To: <39257@nixpkgs.nixlore.dev>
-References: <39257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
+Date: Sun, 22 Apr 2018 03:20:25 +0000
+Message-ID: <39285.rc183224386@nixpkgs.nixlore.dev>
+In-Reply-To: <39285.patch.63901546df7b@nixpkgs.nixlore.dev>
+References: <39285@nixpkgs.nixlore.dev> <39285.patch.63901546df7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257#issuecomment-383352200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285#discussion_r183224386
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build okteta
+> diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, buildPythonPackage, fetchPypi
+> +, frozendict, simplejson, six
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "canonicaljson";
+> +  name = "${pname}-${version}";
+
+Please drop ```name```.
