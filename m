@@ -1,15 +1,15 @@
-From: "forgemo" <forgemo@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 18.03 minimal fails fresh install (systemd-boot-builder)
-Date: Sat, 21 Apr 2018 21:36:56 +0000
-Message-ID: <38477.c383333268@nixpkgs.nixlore.dev>
-In-Reply-To: <38477@nixpkgs.nixlore.dev>
-References: <38477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Updates gstreamer and plugins to 1.14.0
+Date: Sun, 22 Apr 2018 00:02:45 +0000
+Message-ID: <38149.c383342429@nixpkgs.nixlore.dev>
+In-Reply-To: <38149@nixpkgs.nixlore.dev>
+References: <38149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38477#issuecomment-383333268
-X-GitHub-Login: forgemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38149#issuecomment-383342429
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue when tying a fresh install of nixos-minimal-18.03.132021.c0c5571ec1a-x86_64-linux.iso on VirtualBox.  "EFI" option in virtual machine system settings is enabled. I followed the install instructions as closely as possible.
+@bkchr To run `gnome-music` you will need to enable `services.gnome3.tracker.enable` and `services.gnome3.tracker-miners.enable`.
