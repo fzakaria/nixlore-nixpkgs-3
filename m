@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "baroncharlus" <baroncharlus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 14.6.1 -> 15.3.0, 13.17.1 -> 13.20.0
-Date: Sun, 22 Apr 2018 01:56:05 +0000
-Message-ID: <38889.merged.1524362165@nixpkgs.nixlore.dev>
-In-Reply-To: <38889@nixpkgs.nixlore.dev>
-References: <38889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
+Date: Sun, 22 Apr 2018 01:58:31 +0000
+Message-ID: <38667.rc183223491@nixpkgs.nixlore.dev>
+In-Reply-To: <38667.rc183222755@nixpkgs.nixlore.dev>
+References: <38667@nixpkgs.nixlore.dev> <38667.rc183222755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38889
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667#discussion_r183223491
+X-GitHub-Login: baroncharlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4de9e0d2c81ea8b0cfd10e98b57f6d1d825c25c.
+> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +  cfg = config.services.stubby;
+> +
+> +  fallbacks = concatMapStringsSep "\n  " (x: "- ${x}") cfg.fallbackProtocols;
+> +  listeners = concatMapStringsSep "\n  " (x: "- ${x}") cfg.listenAddresses;
+> +
+> +  # By default, the recursive resolvers maintained by the getdns
+> +  # project itself are enabled. More information about both getdns's servers,
+> +  # # as well as third party options for upstream resolvers, can be found here:
+
+oh dear... what are we going to do with me
