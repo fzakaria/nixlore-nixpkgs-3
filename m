@@ -1,39 +1,25 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmpi: 3.0.0 -> 3.0.1
-Date: Sun, 22 Apr 2018 16:12:13 +0000
-Message-ID: <39333.patch.ae4dac3e5c78@nixpkgs.nixlore.dev>
-In-Reply-To: <39333@nixpkgs.nixlore.dev>
-References: <39333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-mini-greeter: init at 0.3.2
+Date: Sun, 22 Apr 2018 16:23:02 +0000
+Message-ID: <39153.c383393493@nixpkgs.nixlore.dev>
+In-Reply-To: <39153@nixpkgs.nixlore.dev>
+References: <39153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39333/commits/ae4dac3e5c787044ef9639be61d6a22f087541c2
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39153#issuecomment-383393493
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nice :grin: 
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 9aca076c5dcb..2d3b9780090d 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -9,14 +9,14 @@
- 
- let
-   majorVersion = "3.0";
--  minorVersion = "0";
-+  minorVersion = "1";
- 
- in stdenv.mkDerivation rec {
-   name = "openmpi-${majorVersion}.${minorVersion}";
- 
-   src = fetchurl {
-     url = "http://www.open-mpi.org/software/ompi/v${majorVersion}/downloads/${name}.tar.bz2";
--    sha256 = "1mw2d94k6mp4scg1wnkj50vdh734fy5m2ygyrj65s4mh3prbz6gn";
-+    sha256 = "0pbqrm5faf57nasy1s81wqivl7zvxmv8lzjh8hvb0f3qxv8m0d36";
-   };
- 
-   postPatch = ''
+In the `lightdm-mini-greeter` documentation it says:
+
+> If you have multiple Desktop Environments or Window Mangers installed, you can specify the one to start by changing the user-session option as well(look in /usr/share/xsession for possible values).
+
+In my case, although I only have `i3` installed as the window manager `lightdm-mini-greeter` doesn't know to use it and instead simply runs `xterm`. How can/will the desktop environment or window manager be configured with this greeter on NixOS?
+
+Other than that, I'm liking this! Here it is running in a VM built with `nixos-rebuild build-vm`:
+
+![lightdm-mini-greeter](https://user-images.githubusercontent.com/13485450/39097250-c4649a26-4627-11e8-8ed6-e9a29588ea7b.png)
