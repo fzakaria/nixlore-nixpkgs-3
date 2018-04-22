@@ -1,29 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zn_poly: init at 0.9
-Date: Sun, 22 Apr 2018 18:44:32 +0000
-Message-ID: <38805.rc183246821@nixpkgs.nixlore.dev>
-In-Reply-To: <38805.rc182818623@nixpkgs.nixlore.dev>
-References: <38805@nixpkgs.nixlore.dev> <38805.rc182818623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: fix rename.nix bugs
+Date: Sun, 22 Apr 2018 19:17:11 +0000
+Message-ID: <39048.c383405404@nixpkgs.nixlore.dev>
+In-Reply-To: <39048@nixpkgs.nixlore.dev>
+References: <39048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38805#discussion_r183246821
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39048#issuecomment-383405404
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/zn_poly/default.nix b/pkgs/development/libraries/science/math/zn_poly/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    python2 # needed by ./configure to create the makefile
-> +  ];
-> +
-> +  # Tuning (either autotuning or with hand-written paramters) is possible
-> +  # but not implemented here.
-> +  # It seems buggy anyways (see homepage).
-> +  buildFlags = "all libzn_poly.so";
-
-Great! I changed that.
-
-It should be `targetPlatform` though, right?
+Thanks!
