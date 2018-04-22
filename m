@@ -1,27 +1,15 @@
-From: "giraffito" <giraffito@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
-Date: Sun, 22 Apr 2018 20:07:24 +0000
-Message-ID: <38535.rc183249421@nixpkgs.nixlore.dev>
-In-Reply-To: <38535.rc179910220@nixpkgs.nixlore.dev>
-References: <38535@nixpkgs.nixlore.dev> <38535.rc179910220@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Oni (react based IDE)
+Date: Sun, 22 Apr 2018 22:49:44 +0000
+Message-ID: <38231.c383418546@nixpkgs.nixlore.dev>
+In-Reply-To: <38231@nixpkgs.nixlore.dev>
+References: <38231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#discussion_r183249421
-X-GitHub-Login: giraffito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-383418546
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -69,7 +69,7 @@ in
->  
->        promptInit = mkOption {
->          default = ''
-> -          autoload -U promptinit && promptinit && prompt walters
-> +          autoload -U promptinit && promptinit
-
-I'm not enough of a zsh expert to know how to write an idiomatic configuration, but I would like to avoid having a prompt theme injected by default since this changes the effect of dotfiles atop a regular install compared to other distros.
-
-To me, it seems like automated deploys using zsh will also have custom configuration for it, since zsh is not a default shell in the first place (opinionated sysadmins tend to come with their own dotfiles :P).
-
-Unless someone knows of a way to make the default zsh configuration friendly which will *not* interfere with other nixos-provided zsh configuration nor user dotfiles, I think we should merge this as-is. Users are used to adding their own config, but shouldn't have to contend with unexpected pre-existing configuration that isn't familiar from other distros or zsh experience.
+I too have encountered this issue, probably should have looked here first but I also ended up discovering yarn2nix and getting the same problems. I also tried to install all the dependencies into my user profile and manually run the yarn commands myself so I can start getting used to Oni however this also fails due to <node_version.h> missing when node package is installed.
