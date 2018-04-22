@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: refactor extension packaging
-Date: Sun, 22 Apr 2018 21:45:12 +0000
-Message-ID: <39121.c383414826@nixpkgs.nixlore.dev>
-In-Reply-To: <39121@nixpkgs.nixlore.dev>
-References: <39121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mono: add vulnerabilities
+Date: Sun, 22 Apr 2018 21:47:02 +0000
+Message-ID: <39344.c383414934@nixpkgs.nixlore.dev>
+In-Reply-To: <39344@nixpkgs.nixlore.dev>
+References: <39344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39121#issuecomment-383414826
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39344#issuecomment-383414934
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadfisher pass-import?
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39344&attempt_id=f56bf803-5fe2-4abb-a4c5-015f832fc489)
+
+Attempted: mono
+
+Partial log (click to expand)
+```
+make[5]: *** [build/rules.make:224: all-recursive] Error 1
+make[4]: *** [Makefile:53: profile-do--basic--all] Error 2
+make[3]: *** [Makefile:49: profiles-do--all] Error 2
+make[2]: *** [Makefile:636: all-local] Error 2
+make[2]: Leaving directory '/build/mono-5.8.0.108/runtime'
+make[1]: *** [Makefile:549: all-recursive] Error 1
+make[1]: Leaving directory '/build/mono-5.8.0.108'
+make: *** [Makefile:479: all] Error 2
+builder for '/nix/store/010lh76nz4w1lziyzyb61s2ixhcn729x-mono-5.8.0.108.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/010lh76nz4w1lziyzyb61s2ixhcn729x-mono-5.8.0.108.drv' failed
+```
