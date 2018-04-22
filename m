@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdk: init at 18.04-pre
-Date: Sun, 22 Apr 2018 01:33:56 +0000
-Message-ID: <39138.r114187247@nixpkgs.nixlore.dev>
-In-Reply-To: <39138@nixpkgs.nixlore.dev>
-References: <39138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwigstudio2: 2.3.1 -> 2.3.2
+Date: Sun, 22 Apr 2018 01:49:58 +0000
+Message-ID: <39097.c383348173@nixpkgs.nixlore.dev>
+In-Reply-To: <39097@nixpkgs.nixlore.dev>
+References: <39097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39138#pullrequestreview-114187247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39097#issuecomment-383348173
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg build bitwigstudio2
