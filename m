@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Sun, 22 Apr 2018 17:55:27 +0000
-Message-ID: <39336.c383399827@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procps-ng: 3.3.13 -> 3.3.14
+Date: Sun, 22 Apr 2018 17:57:33 +0000
+Message-ID: <39337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383399827
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39337
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39336&attempt_id=415b962d-128e-469f-8561-91bf0bcdba74)
+###### Motivation for this change
+The sha256 on the package was wrong when building from source, and after fixing the sha256 I noticed the patches no longer applied.  I suspect the upstream maintainer backported the fixes into the 3.3.13 release.
 
-Attempted: osquery
+At any rate, the new release fixes issue 88:
+https://gitlab.com/procps-ng/procps/tags
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/3n12pzp1znfsr07a7r8a9g9ywwqm160b-aws-sdk-cpp-1.4.33
-checking for references to /build in /nix/store/3n12pzp1znfsr07a7r8a9g9ywwqm160b-aws-sdk-cpp-1.4.33...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ldc79lsmj10r3imijlddwdi2ks4gj4s7-aws-sdk-cpp-1.4.33-dev
-patching script interpreter paths in /nix/store/ldc79lsmj10r3imijlddwdi2ks4gj4s7-aws-sdk-cpp-1.4.33-dev
-checking for references to /build in /nix/store/ldc79lsmj10r3imijlddwdi2ks4gj4s7-aws-sdk-cpp-1.4.33-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/3jcnvd0va0xvh9fkzv433wyj9gfi93bn-aws-sdk-cpp-1.4.33-debug
-patching script interpreter paths in /nix/store/3jcnvd0va0xvh9fkzv433wyj9gfi93bn-aws-sdk-cpp-1.4.33-debug
-checking for references to /build in /nix/store/3jcnvd0va0xvh9fkzv433wyj9gfi93bn-aws-sdk-cpp-1.4.33-debug...
-cannot build derivation '/nix/store/hbjqnqb230fhpc0js447z1ihxbvph4zg-osquery-3.2.2.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/hbjqnqb230fhpc0js447z1ihxbvph4zg-osquery-3.2.2.drv' failed
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39337
+base-commit: 36d58a2cd239dad826e9a86338862f2c49caf1a1
