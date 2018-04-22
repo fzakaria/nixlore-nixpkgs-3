@@ -1,15 +1,15 @@
-From: "jasonmj" <jasonmj@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox-cli refuses to sync
-Date: Sat, 21 Apr 2018 17:46:53 +0000
-Message-ID: <35303.c383315973@nixpkgs.nixlore.dev>
-In-Reply-To: <35303@nixpkgs.nixlore.dev>
-References: <35303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.8.3
+Date: Sun, 22 Apr 2018 15:33:14 +0000
+Message-ID: <35225.c383389946@nixpkgs.nixlore.dev>
+In-Reply-To: <35225@nixpkgs.nixlore.dev>
+References: <35225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35303#issuecomment-383315973
-X-GitHub-Login: jasonmj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35225#issuecomment-383389946
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropbox.com warns of a version incompatibility. Apparently v40.4.46 does not sync correctly/at all.
+Superseded by #39317
