@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pybind11: init at 2.2.2
-Date: Fri, 20 Apr 2018 19:42:46 +0000
-Message-ID: <35027.c383201504@nixpkgs.nixlore.dev>
-In-Reply-To: <35027@nixpkgs.nixlore.dev>
-References: <35027@nixpkgs.nixlore.dev>
+Subject: Re: [request] vlc 3.0
+Date: Sun, 22 Apr 2018 05:16:06 +0000
+Message-ID: <34774.c383356174@nixpkgs.nixlore.dev>
+In-Reply-To: <34774@nixpkgs.nixlore.dev>
+References: <34774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35027#issuecomment-383201504
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34774#issuecomment-383356174
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any reason why this isn't merged?
+Also https://github.com/NixOS/nixpkgs/pull/39037
