@@ -1,36 +1,35 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos/tests/predicatble-interface-names: stateVersion = 18.09
-Date: Sun, 22 Apr 2018 09:26:48 +0000
-Message-ID: <39329.patch.f689b511495f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos/networkd: don't wait for systemd-udev-settle
+Date: Sun, 22 Apr 2018 09:26:49 +0000
+Message-ID: <39329.patch.dcb5a9e42677@nixpkgs.nixlore.dev>
 In-Reply-To: <39329@nixpkgs.nixlore.dev>
 References: <39329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329/commits/f689b511495f2b8c386094febc5c07e8f17a2cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329/commits/dcb5a9e426775f0f60e1789b029f95a14cfc792a
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- test new implementation with system.stateVersion = 18.09
-- enable initrd networking to see interface names in logs
+not necessary if stateVersion >= 18.09
+as devices are already renamed in stage 1
 ---
- nixos/tests/predictable-interface-names.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 0d73436c1c3f..4b13d4072289 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -13,6 +13,11 @@ in pkgs.lib.listToAttrs (pkgs.lib.crossLists (predictable: withNetworkd: {
-       networking.usePredictableInterfaceNames = lib.mkForce predictable;
-       networking.useNetworkd = withNetworkd;
-       networking.dhcpcd.enable = !withNetworkd;
-+      # So we can see the initrd device names in the log
-+      # although we don't add an automated test here
-+      boot.initrd.network.enable = true;
-+      # test new behavior for 18.09
-+      system.stateVersion = "18.09";
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index c11aaeaeb6dc..79eb69ff1c99 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -844,7 +844,10 @@ in
+     systemd.services.systemd-networkd = {
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = map (f: f.source) (unitFiles);
++    } // optionalAttrs (versionOlder config.system.stateVersion "18.09") {
+       # prevent race condition with interface renaming (#39069)
++      # This is not necessary for newer configs (stateVersion>=18.09)
++      # since they do interface renaming in stage 1
+       requires = [ "systemd-udev-settle.service" ];
+       after = [ "systemd-udev-settle.service" ];
      };
- 
-     testScript = ''
