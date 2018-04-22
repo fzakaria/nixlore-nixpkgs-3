@@ -1,42 +1,35 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-pin: add `passthru.updateScript`
-Date: Sun, 22 Apr 2018 05:26:07 +0000
-Message-ID: <39323.patch.146dabd4aca9@nixpkgs.nixlore.dev>
-In-Reply-To: <39323@nixpkgs.nixlore.dev>
-References: <39323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gup: simplify build expression
+Date: Sun, 22 Apr 2018 05:32:20 +0000
+Message-ID: <39324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39323/commits/146dabd4aca9794f685528d2b247cb72f2fc54bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39324
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-pin/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/nix-pin/default.nix b/pkgs/tools/package-management/nix-pin/default.nix
-index e2c18f33d61d..72cea4de5021 100644
---- a/pkgs/tools/package-management/nix-pin/default.nix
-+++ b/pkgs/tools/package-management/nix-pin/default.nix
-@@ -20,6 +20,19 @@ let self = stdenv.mkDerivation rec {
-     let api = import "${self}/share/nix/api.nix" { inherit pkgs; }; in
-     {
-       inherit (api) augmentedPkgs pins callPackage;
-+      updateScript = ''
-+        set -e
-+        echo
-+        cd ${toString ./.}
-+        ${pkgs.nix-update-source}/bin/nix-update-source \
-+          --prompt version \
-+          --replace-attr version \
-+          --set owner timbertson \
-+          --set repo nix-pin \
-+          --set type fetchFromGitHub \
-+          --set rev 'version-{version}' \
-+          --modify-nix default.nix
-+      '';
-     };
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/timbertson/nix-pin";
+The original build script is a bit weird, as it was split into a separate `default.nix` and `build.nix`. I've figured out a way to make it idiomatic and still reuse the same file upstream (https://github.com/timbertson/gup/blob/55d4fce3ce390f678e99d45fc8fa683666fde96c/nix/gup-python.nix).
+
+Also added an updateScript for automating updates
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39324
+base-commit: b4baad53e77841a69867bd683fde5fb554a3d92c
