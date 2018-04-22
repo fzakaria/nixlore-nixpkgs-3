@@ -1,16 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "drvink" <drvink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Add a better description to enable options.
-Date: Sun, 22 Apr 2018 11:37:29 +0000
-Message-ID: <9306.c383375198@nixpkgs.nixlore.dev>
-In-Reply-To: <9306@nixpkgs.nixlore.dev>
-References: <9306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Sun, 22 Apr 2018 12:07:11 +0000
+Message-ID: <9250.c383376772@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9306#issuecomment-383375198
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-383376772
+X-GitHub-Login: drvink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be closed as fixed. See #32424 and #33898.
-@nbp, or did you also mean some other feature in the OP?
+Is there a reason this has remained unmerged after nearly three years? The author's work is going to waste--it already needs *another* rebase and forward-porting effort now. It would be nice to at least hear from the Nix maintainers whether there are plans to integrate similar functionality.
