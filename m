@@ -1,31 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtwebengine: Can not play h264 video.
-Date: Sun, 22 Apr 2018 17:29:11 +0000
-Message-ID: <39334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] memtest86plus: fix, switch to using coreboot's branch
+Date: Sun, 22 Apr 2018 17:34:35 +0000
+Message-ID: <39335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39334
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39335
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm using Falkon, which uses qtwebengine, and it is not compiled with the proprietary codecs.
-Probably related to #36729
-Is there something I can enable in my config?
+###### Motivation for this change
 
-### Steps to reproduce
-Install a browser that uses qtwebengine and attempt to play a h264 video.
+It failed to work on my Thinkpad X230. This fixes it both with Lenovo BIOS and with coreboot. I think the first patch should be backported to 18.03.
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0, NixOS, 18.09pre135256.6c064e6b1f3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.09pre135256.6c064e6b1f3, nixpkgs-18.09pre137816.255a833e841"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] other Linux distributions
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39334
+GitHub: https://github.com/NixOS/nixpkgs/pull/39335
+base-commit: a3a2ae65d7ee0ace9e316125b85422fd02937a3a
