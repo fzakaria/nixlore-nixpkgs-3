@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Sun, 22 Apr 2018 22:43:45 +0000
-Message-ID: <39336.c383418224@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Subject: Re: zfs is broken on kernel 4.16
+Date: Sun, 22 Apr 2018 22:46:04 +0000
+Message-ID: <39225.c383418358@nixpkgs.nixlore.dev>
+In-Reply-To: <39225@nixpkgs.nixlore.dev>
+References: <39225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383418224
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-383418358
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Good point, but even in the full strace it doesn't show up: https://gist.github.com/Infinisil/eb224302b74d3d56a1a4ef2cfce46208 (search for "osq.log"). I think it's the `clone` call that does something in another thread or something (I'm no syscall expert).
+I marked it as broken for 4.16 for the time being:
+
+[detached HEAD bc7c7b2b09e] zfs: mark as broken for 4.16
+ Date: Sun Apr 22 23:44:29 2018 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
