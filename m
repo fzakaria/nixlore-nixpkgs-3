@@ -1,15 +1,32 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
-Date: Sun, 22 Apr 2018 15:45:08 +0000
-Message-ID: <39317.c383390783@nixpkgs.nixlore.dev>
-In-Reply-To: <39317@nixpkgs.nixlore.dev>
-References: <39317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octopus: 7.2 -> 7.3
+Date: Sun, 22 Apr 2018 15:45:49 +0000
+Message-ID: <39332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317#issuecomment-383390783
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39332
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@P-E-Meunier really looking forward to having pijul 0.10.1 in nixpkgs! :heart_eyes:
+###### Motivation for this change
+Version bump with minor bug fixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39332
+base-commit: 94d92fd046feeb8d56c8ad88b2916005ef6305ae
