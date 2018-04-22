@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fox_1_6: 1.6.56 -> 1.6.57
-Date: Sun, 22 Apr 2018 15:57:17 +0000
-Message-ID: <38730.merged.1524412637@nixpkgs.nixlore.dev>
-In-Reply-To: <38730@nixpkgs.nixlore.dev>
-References: <38730@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 39 (release-18.03)
+Date: Sun, 22 Apr 2018 16:00:42 +0000
+Message-ID: <38994.c383391872@nixpkgs.nixlore.dev>
+In-Reply-To: <38994@nixpkgs.nixlore.dev>
+References: <38994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38730
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38994#issuecomment-383391872
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a2ae65d7ee0ace9e316125b85422fd02937a3a.
+jaspers vulnerability was fixed in 32f08fe6c502d04b6350364a626634d425706bb1.
