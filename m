@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simpleitk: init at 1.1.0 (note this only builds the C++ libs, not the Python/Lua/... bindings)
-Date: Sat, 21 Apr 2018 21:11:14 +0000
-Message-ID: <27451.c383331570@nixpkgs.nixlore.dev>
-In-Reply-To: <27451@nixpkgs.nixlore.dev>
-References: <27451@nixpkgs.nixlore.dev>
+Subject: Re: Tinc -netdev systemd service can fail with ioctl(TUNSETIFF): Device or resource busy
+Date: Sun, 22 Apr 2018 13:08:56 +0000
+Message-ID: <27070.c383380464@nixpkgs.nixlore.dev>
+In-Reply-To: <27070@nixpkgs.nixlore.dev>
+References: <27070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27451#issuecomment-383331570
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27070#issuecomment-383380464
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to look into this soon.
+For me, this still happens on NixOS 18.03 and tinc 1.0.
