@@ -1,34 +1,35 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] predictable interface names: shorten release notes entry
-Date: Sun, 22 Apr 2018 09:26:53 +0000
-Message-ID: <39329.patch.f1979dc07578@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] networking.usePredictableInterfaceNames: document new behavior (update)
+Date: Sun, 22 Apr 2018 09:26:54 +0000
+Message-ID: <39329.patch.381ba55bf0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <39329@nixpkgs.nixlore.dev>
 References: <39329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329/commits/f1979dc075784281087b86e4d5a093a7e50a7828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329/commits/381ba55bf0bd30e76118d30ea28bb35152a9381c
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1809.xml | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/hardware/udev.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 44ba9a3e80f8..c977aa389695 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -209,8 +209,9 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
-     <itemizedlist>
-      <listitem>
-       <para>
--        If predictable interface names are enabled (<literal>networking.usePredictableInterfaceNames = true </literal>), interfaces are already renamed in Stage 1 (initrd).
--        <emphasis role="strong">This may break existing configurations that require networking in Stage 1 (initrd) to boot. In the worst case, your system may become unbootable.</emphasis> Before updating <literal>stateVersion</literal> to 18.09 or higher, make sure your configuration is not affected.
-+        If predictable interface names are enabled (<literal>networking.usePredictableInterfaceNames = true </literal>),
-+        interfaces are already renamed in Stage 1 (initrd). <emphasis role="strong">This may break existing configurations
-+        that require networking in Stage 1 (initrd) to boot. In the worst case, your system may become unbootable.</emphasis>
-       </para>
-      </listitem>
-     </itemizedlist>
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 27756cb3c50b..5094be3997fa 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -266,9 +266,9 @@ in
+         change randomly across reboots; for instance, you may find
+         <literal>eth0</literal> and <literal>eth1</literal> flipping
+         unpredictably.
+-        For newer configurations with <literal>system.stateVersion >= 18.09</literal>,
+-        interfaces are renamed to predictable names in Stage 1 (initrd), and
+-        changing this option's value requires a reboot to take effect.
++        For configurations with <literal>system.stateVersion >= 18.09</literal>,
++        interfaces are renamed to predictable names in Stage 1 (initrd).
++        Changing this option's value may require a reboot to take effect.
+       '';
+     };
+ 
