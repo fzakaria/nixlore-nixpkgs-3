@@ -1,46 +1,42 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-enter: Ensures presence of full /sys tree. (for efivarfs)
-Date: Sun, 22 Apr 2018 20:18:12 +0000
-Message-ID: <39342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-enter: Ensures presence of full /sys tree.
+Date: Sun, 22 Apr 2018 20:18:13 +0000
+Message-ID: <39342.patch.14cab1ac57b4@nixpkgs.nixlore.dev>
+In-Reply-To: <39342@nixpkgs.nixlore.dev>
+References: <39342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39342/commits/14cab1ac57b44decdbf12a854f9cddd02af54004
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts a change from e88f28965a7d76e83478d3ae6fcddc165b1c94f1 which removed the `mount --rbind /sys`.
+This partially reverts a change from e88f28965a7d76e83478d3ae6fcddc165b1c94f1
+which removed the `mount --rbind /sys`.
 
-While true that the activation scripts will mount `sysfs` at `/sys`, none of the mountpoints lower in the `/sys` tree are handled by the activation script, which includes `efivarfs`.
+While true that the activation scripts will mount `sysfs` at `/sys`,
+none of the mountpoints lower in the `/sys` tree are handled by the
+activation script, which includes `efivarfs`.
 
-###### Motivation for this change
-
-This fixes #38477 since it ensures the presence of `efivarfs` in the `/sys` tree, which is why the systemd-boot installation failed.
-
-###### Things done
-
-- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ☑️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ☑️ Tested execution of all binary files (usually in `./result/bin/`)
-- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested by:
-
- * Executing in qemu with efi `exec qemu-system-x86_64 --enable-kvm -bios /nix/store/qcc1qxnmzg4phgij3ap7v3yq4yhaxiqc-OVMF-2017-12-05-fd/FV/OVMF.fd -device e1000,netdev=net0 -netdev user,id=net0 -m 4G -cdrom /nix/store/i6a4v4jpn1016iipzsqlw9f83a9vh2f7-nixos-18.03.git.06c576b-x86_64-linux.iso/iso/nixos-18.03.git.06c576b-x86_64-linux.iso -hda hdd.img`; The actual path for the OVMF bios will change.
- * Ensuring both `nixos-install` and `nixos-enter` work, without any warning or weirdness.
-
-###### Things to do
-
- * [x] **Cherry-pick to 18.03 !**
-
+This fixes #38477 since it ensures the presence of `efivarfs` in the
+`/sys` tree, which is why the systemd-boot installation failed.
 ---
+ nixos/modules/installer/tools/nixos-enter.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39342
-base-commit: 6a819c8f8c9100eb1a79515f10ad2d0d49b42ed5
+diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+index 679391189612..518dbbbf21e3 100644
+--- a/nixos/modules/installer/tools/nixos-enter.sh
++++ b/nixos/modules/installer/tools/nixos-enter.sh
+@@ -51,8 +51,9 @@ if [[ ! -e $mountPoint/etc/NIXOS ]]; then
+     exit 126
+ fi
+ 
+-mkdir -m 0755 -p "$mountPoint/dev"
++mkdir -m 0755 -p "$mountPoint/dev" "$mountPoint/sys"
+ mount --rbind /dev "$mountPoint/dev"
++mount --rbind /sys "$mountPoint/sys"
+ 
+ # Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
+ LOCALE_ARCHIVE=$system/sw/lib/locale/locale-archive chroot "$mountPoint" "$system/activate" >&2 || true
