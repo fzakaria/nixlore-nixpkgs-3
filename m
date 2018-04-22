@@ -1,33 +1,37 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "Balletie" <skip_meesie@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.html5-parser: 0.4.4 -> 0.4.5
-Date: Sun, 22 Apr 2018 20:46:51 +0000
-Message-ID: <39343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.html5-parser: 0.4.4 -> 0.4.5
+Date: Sun, 22 Apr 2018 20:46:52 +0000
+Message-ID: <39343.patch.ef47a5846ca5@nixpkgs.nixlore.dev>
+In-Reply-To: <39343@nixpkgs.nixlore.dev>
+References: <39343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39343/commits/ef47a5846ca56df999235c8ba7da04eda6d8f7af
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates to latest version released today.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/html5-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39343
-base-commit: 6a819c8f8c9100eb1a79515f10ad2d0d49b42ed5
+diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
+index faddfe2bfddb..ae036d33f9ed 100644
+--- a/pkgs/development/python-modules/html5-parser/default.nix
++++ b/pkgs/development/python-modules/html5-parser/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "html5-parser";
+-  version = "0.4.4";
++  version = "0.4.5";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b9f3a1d4cdb8742e8e4ecafab04bff541bde4ff09af233293ed0b94028ec1ab5";
++    sha256 = "01mx33sx4dhl4kj6wc48nj6jz7ry60rkhjv0s6k8h5xmjf5yy0x9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
