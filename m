@@ -1,25 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introducing NetBSD userland
-Date: Sun, 22 Apr 2018 20:49:34 +0000
-Message-ID: <38822.c383411259@nixpkgs.nixlore.dev>
-In-Reply-To: <38822@nixpkgs.nixlore.dev>
-References: <38822@nixpkgs.nixlore.dev>
+Subject: Re: KDE not showing any window borders in 18.03
+Date: Sun, 22 Apr 2018 21:59:42 +0000
+Message-ID: <38870.c383415677@nixpkgs.nixlore.dev>
+In-Reply-To: <38870@nixpkgs.nixlore.dev>
+References: <38870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-383411259
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-383415677
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38822&attempt_id=fb51304d-7483-4f7f-aaf7-c6ab2a68d95f)
+I will try that and let you know.
 
-Attempted: cvs
+On Apr 22, 2018 15:36, "Bastian Köcher" <notifications@github.com> wrote:
 
-Partial log (click to expand)
-```
-these paths will be fetched (0.59 MiB download, 1.74 MiB unpacked):
-  /nix/store/idjck5bgl5sxzlrs05achryb1224ppcx-cvs-1.12.13
-copying path '/nix/store/idjck5bgl5sxzlrs05achryb1224ppcx-cvs-1.12.13' from 'https://cache.nixos.org'...
-/nix/store/idjck5bgl5sxzlrs05achryb1224ppcx-cvs-1.12.13
-```
+@chreekat <https://github.com/chreekat> did it fix your installation to
+delete the config folder?
+
+—
+You are receiving this because you were mentioned.
+Reply to this email directly, view it on GitHub
+<https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-383406631>, or mute
+the thread
+<https://github.com/notifications/unsubscribe-auth/AAg3qg7P1kXZrDcEhwcIsWxj8XNA6Myzks5trNu4gaJpZM4TSekx>
+.
