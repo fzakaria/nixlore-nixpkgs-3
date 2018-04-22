@@ -1,37 +1,36 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diskrsync: fix argv0
-Date: Sun, 22 Apr 2018 19:48:47 +0000
-Message-ID: <39339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diskrsync: fix argv0
+Date: Sun, 22 Apr 2018 19:48:48 +0000
+Message-ID: <39339.patch.0f92afdd6d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <39339@nixpkgs.nixlore.dev>
+References: <39339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39339/commits/0f92afdd6d4ead5abc929e6954350e684edbc843
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 When using diskrsync over SSH, on the remote machine it calls an executable
 equal to argv0. Typically, this is just diskrsync but now that diskrsync is
 wrapped, the wrapper uses absolute path to diskrsync and that path doesn't most
 likely work on the remote machine. Thus, we need to force argv0 to "diskrsync"
 so that it works on the remote machine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/diskrsync/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39339
-base-commit: 6a819c8f8c9100eb1a79515f10ad2d0d49b42ed5
+diff --git a/pkgs/tools/backup/diskrsync/default.nix b/pkgs/tools/backup/diskrsync/default.nix
+index 2e86ad0deda8..3a5ffc30f8f2 100644
+--- a/pkgs/tools/backup/diskrsync/default.nix
++++ b/pkgs/tools/backup/diskrsync/default.nix
+@@ -19,7 +19,7 @@ buildGoPackage rec {
+   buildInputs = [ makeWrapper ];
+ 
+   preFixup = ''
+-    wrapProgram "$bin/bin/diskrsync" --prefix PATH : ${openssh}/bin
++    wrapProgram "$bin/bin/diskrsync" --argv0 diskrsync --prefix PATH : ${openssh}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
