@@ -1,33 +1,34 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Adds cargo-release
-Date: Sun, 22 Apr 2018 23:16:42 +0000
-Message-ID: <39349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Adds gerschtli to maintainer-list
+Date: Sun, 22 Apr 2018 23:16:43 +0000
+Message-ID: <39349.patch.ea6475900cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <39349@nixpkgs.nixlore.dev>
+References: <39349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39349/commits/ea6475900cd6bc92b6d7948ea40626d024e53f85
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Inits cargo-release at version 0.10.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39349
-base-commit: 0edbc54b4f0429275b24e54cf51f01b0bf8bea25
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1cd73469e78a..80a45d07fd1b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1453,6 +1453,11 @@
+     github = "georgewhewell";
+     name = "George Whewell";
+   };
++  gerschtli = {
++    email = "tobias.happ@gmx.de";
++    github = "Gerschtli";
++    name = "Tobias Happ";
++  };
+   gilligan = {
+     email = "tobias.pflug@gmail.com";
+     github = "gilligan";
