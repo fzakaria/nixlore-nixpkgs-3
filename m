@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 39 (release-17.09)
-Date: Sun, 22 Apr 2018 16:02:53 +0000
-Message-ID: <38996.c383392014@nixpkgs.nixlore.dev>
-In-Reply-To: <38996@nixpkgs.nixlore.dev>
-References: <38996@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 39 (release-18.03)
+Date: Sun, 22 Apr 2018 16:11:26 +0000
+Message-ID: <38994.c383392586@nixpkgs.nixlore.dev>
+In-Reply-To: <38994@nixpkgs.nixlore.dev>
+References: <38994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38996#issuecomment-383392014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38994#issuecomment-383392586
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libXfixes (CVE-2016-7944): bca2ee28db44bc2d2d1b5e97866ca4052d88e94f
+exempi: update to 2.4.5 (bae7df6943b8f595131356141e34d19caba949f1) fixes CVE-2018-7728, CVE-2018-7729,CVE-2018-7730,CVE-2018-7731.
