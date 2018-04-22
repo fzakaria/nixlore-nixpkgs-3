@@ -1,81 +1,47 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Sun, 22 Apr 2018 17:39:39 +0000
-Message-ID: <39336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .version: remove final newline
+Date: Sun, 22 Apr 2018 17:39:40 +0000
+Message-ID: <39336.patch.e109784f84d4@nixpkgs.nixlore.dev>
+In-Reply-To: <39336@nixpkgs.nixlore.dev>
+References: <39336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336/commits/e109784f84d44cc73abeaa6c96c5a5d5bf9e3e06
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+When reading the `nixpkgs` version from `.version` you always have a
+`\n` at the end because of the final newline.
 
-The package was originally broken as reported in #38940 and
-facebook/osquery#4257. The latest version (3.x) contains several
-important fixes for GCC 7, so now we can compile without a much less
-complicated patches.
+This issue exists since b7d15ed and had to be fixed several times
+according to the history of `.version`.
 
-The following changes were needed to fix the derivation:
-
-* Upgrade `osquery/third-party` to the latest rev to be compliant with
-  osquery 3.
-
-* Keep using an override for the AWS SDK (for a lower closure size and
-  less compile time), but make the `ec2` API available.
-
-* Added the dependencies `fpm`, `zstd`, `rdkafka`, `rapidjson` to the
-  build. `linenoise-ng` is obsolete as it's directly bundled with
-  `osquery/third-party`.
-
-* Fixed the linking issue with `gflags` as recommended in the mailing
-  list: https://groups.google.com/d/msg/nix-devel/l1blj-mWxtI/J3CwPATBCAAJ
-
-* Dropped the obsolete dependencies `cpp-netlib`, `lz4`, `apt` and
-  `devicemapper` (thanks @Infinisil).
-
-* Applied the patch from facebook/osquery#4267 for NixOS support during
-  configure phase, override `OSQUERY_PLATFORM` to provide `nixos:version`
-  for sandbox and non-NixOS based builds. The `platform-nixos.patch`
-  file is now obsolete (thanks @flokli).
-
-* Dropped the newline character from `.version` to avoid `\n` in the
-  distro version provided by `osquery`
-
-The patch was rebased against the 3.x branch of `osquery` and contains
-mostly old changes. Additionally several testing targets were skipped as
-they broke the build.
-
-The functionality has been testing using the following command:
-```
-mkdir /tmp/osq.log/
-./result/bin/osqueryd --pidfile /tmp/osq.pid \
-  --database_path /tmp/test.db --logger_path /tmp/osq.log
-```
-With the daemon running the database can be queried easily using
-`./result/bin/osqueryi`.
-
-Fixes ticket #38940
-See ticket #36453
-
-Further reference can be gathered from the affected Hydra logs for
-the master branch: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.osquery.x86_64-linux
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Furthermore @Infinisil recommended I explicitly configured
+`.editorconfig` to avoid newlines in `.version`.
 ---
+ .editorconfig | 4 ++++
+ .version      | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39336
-base-commit: f2ad8b295c1c9443f6ba837686005de01d0e573f
+diff --git a/.editorconfig b/.editorconfig
+index 7b40ff1ff568..f5df33889e6b 100644
+--- a/.editorconfig
++++ b/.editorconfig
+@@ -26,3 +26,7 @@ indent_size = 4
+ # Match diffs, avoid to trim trailing whitespace
+ [*.{diff,patch}]
+ trim_trailing_whitespace = false
++
++# https://github.com/NixOS/nixpkgs/pull/39336#discussion_r183387754
++[.version]
++insert_final_newline = false
+diff --git a/.version b/.version
+index 770bde1f44b3..c1b80a502792 100644
+--- a/.version
++++ b/.version
+@@ -1 +1 @@
+-18.09
++18.09
+\ No newline at end of file
