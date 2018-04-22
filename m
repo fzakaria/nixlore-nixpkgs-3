@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kde_applications: 17.12.3 -> 18.04.0
-Date: Sun, 22 Apr 2018 03:25:29 +0000
-Message-ID: <39257.c383352393@nixpkgs.nixlore.dev>
-In-Reply-To: <39257@nixpkgs.nixlore.dev>
-References: <39257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sweep-visualizer: ffmpeg library clash fix
+Date: Sun, 22 Apr 2018 03:26:27 +0000
+Message-ID: <39320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257#issuecomment-383352393
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39320
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39257&attempt_id=9b7c7f2c-eddf-4642-86f5-9338afb792ad)
+###### Motivation for this change
 
-Attempted: okteta
+sweep-visualizer exposed libffmpeg.so and libnode.so in $out/lib, conflicting with ffmpeg proper.
+This PR fixes the problem.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/lib/libkasten3okteta1gui.so.0.3.1
-shrinking /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/lib/libkasten3okteta1controllers.so.0.3.1
-shrinking /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/bin/okteta
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/lib  /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/bin
-patching script interpreter paths in /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta
-/nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta/bin/struct2osd: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/3dh084djlsdix3cdmzqf1cykqjz8css8-okteta...
-postPatchMkspecs
-postPatchMkspecs
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39320
+base-commit: b4baad53e77841a69867bd683fde5fb554a3d92c
