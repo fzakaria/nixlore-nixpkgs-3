@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
-Date: Sat, 21 Apr 2018 22:17:27 +0000
-Message-ID: <39026.merged.1524349047@nixpkgs.nixlore.dev>
-In-Reply-To: <39026@nixpkgs.nixlore.dev>
-References: <39026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
+Date: Sun, 22 Apr 2018 00:43:11 +0000
+Message-ID: <38667.rc183222755@nixpkgs.nixlore.dev>
+In-Reply-To: <38667.patch.16fbe8a0d24d@nixpkgs.nixlore.dev>
+References: <38667@nixpkgs.nixlore.dev> <38667.patch.16fbe8a0d24d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667#discussion_r183222755
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50953c3cbcbe26498a5c9f13e3a49946803f7801.
+> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +  cfg = config.services.stubby;
+> +
+> +  fallbacks = concatMapStringsSep "\n  " (x: "- ${x}") cfg.fallbackProtocols;
+> +  listeners = concatMapStringsSep "\n  " (x: "- ${x}") cfg.listenAddresses;
+> +
+> +  # By default, the recursive resolvers maintained by the getdns
+> +  # project itself are enabled. More information about both getdns's servers,
+> +  # # as well as third party options for upstream resolvers, can be found here:
+
+Now there's two `#` here :)
