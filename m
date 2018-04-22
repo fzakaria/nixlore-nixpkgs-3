@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
-Date: Sun, 22 Apr 2018 06:31:50 +0000
-Message-ID: <30833.c383359046@nixpkgs.nixlore.dev>
-In-Reply-To: <30833@nixpkgs.nixlore.dev>
-References: <30833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xl2tpd: add the xl2tpOptions
+Date: Sun, 22 Apr 2018 15:49:02 +0000
+Message-ID: <30677.c383391034@nixpkgs.nixlore.dev>
+In-Reply-To: <30677@nixpkgs.nixlore.dev>
+References: <30677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#issuecomment-383359046
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30677#issuecomment-383391034
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyarly argparse is part of the standard library of Python since 2.7. There is no reason for packages to any longer depend on it. The solution here is to patch the (typically) `setup.py` file to remove that dependency.
+Let's close this one. I'll PR something else when I get the time.
