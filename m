@@ -1,19 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: Added Trezor Model-T (v2) udev rules
-Date: Sun, 22 Apr 2018 15:49:27 +0000
-Message-ID: <39322.r114205830@nixpkgs.nixlore.dev>
-In-Reply-To: <39322@nixpkgs.nixlore.dev>
-References: <39322@nixpkgs.nixlore.dev>
+Subject: Re: jbake version bump failed
+Date: Sun, 22 Apr 2018 15:52:28 +0000
+Message-ID: <39132.c383391268@nixpkgs.nixlore.dev>
+In-Reply-To: <39132@nixpkgs.nixlore.dev>
+References: <39132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39322#pullrequestreview-114205830
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39132#issuecomment-383391268
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-utACK 4bf61fa67adfc39e3ee53934ef2a2cf505137a8c
-
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+Seems like you have already fixed it in 4115237312597b1ae944d24670a028ee6c6ccfef.
