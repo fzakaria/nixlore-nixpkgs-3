@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
-Date: Sun, 22 Apr 2018 00:43:11 +0000
-Message-ID: <38667.rc183222755@nixpkgs.nixlore.dev>
-In-Reply-To: <38667.patch.16fbe8a0d24d@nixpkgs.nixlore.dev>
-References: <38667@nixpkgs.nixlore.dev> <38667.patch.16fbe8a0d24d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamcmd: init at 20180104
+Date: Sun, 22 Apr 2018 01:27:06 +0000
+Message-ID: <38878.rc183223216@nixpkgs.nixlore.dev>
+In-Reply-To: <38878.patch.0b2b7b2d537d@nixpkgs.nixlore.dev>
+References: <38878@nixpkgs.nixlore.dev> <38878.patch.0b2b7b2d537d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667#discussion_r183222755
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38878#discussion_r183223216
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +  cfg = config.services.stubby;
-> +
-> +  fallbacks = concatMapStringsSep "\n  " (x: "- ${x}") cfg.fallbackProtocols;
-> +  listeners = concatMapStringsSep "\n  " (x: "- ${x}") cfg.listenAddresses;
-> +
-> +  # By default, the recursive resolvers maintained by the getdns
-> +  # project itself are enabled. More information about both getdns's servers,
-> +  # # as well as third party options for upstream resolvers, can be found here:
+> diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
+> @@ -19,6 +19,7 @@ let
+>          then pkgs.pkgsi686Linux.steamPackages.steam-runtime-wrapped
+>          else null;
+>      };
+> +    steamcmd = callPackage ./steamcmd.nix;
 
-Now there's two `#` here :)
+I think we want to initialize it here with ```callPackage ./steamcmd.nix {}```. That way you should be able to get rid of the inherit steam thing below.
