@@ -1,21 +1,15 @@
-From: "xylo" <xylo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify is broken
-Date: Mon, 23 Apr 2018 12:44:09 +0000
-Message-ID: <39208.c383561732@nixpkgs.nixlore.dev>
-In-Reply-To: <39208@nixpkgs.nixlore.dev>
-References: <39208@nixpkgs.nixlore.dev>
+Subject: Re: notmuch: build broken with gnupg 2.2.6 (18.03)
+Date: Mon, 23 Apr 2018 12:50:22 +0000
+Message-ID: <39124.c383563523@nixpkgs.nixlore.dev>
+In-Reply-To: <39124@nixpkgs.nixlore.dev>
+References: <39124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39208#issuecomment-383561732
-X-GitHub-Login: xylo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39124#issuecomment-383563523
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using NixOS but I discovered the same bug with the spotify client since my last update:
-
-> what():  set_option: Cannot assign requested address
-
-So the latest 64 bit version of the spotify deb seems to be broken (at least for users of libcurl3): 
-* https://community.spotify.com/t5/Desktop-Linux/1-0-77-core-dumps/m-p/4451694
-* https://community.spotify.com/t5/Desktop-Linux/Spotify-apt-hangs-on-startup-in-Ubuntu-18-04/m-p/4461877
+18.03 uses systemd 237 (master: 238). Anyway, making a change that rebuilds systemd to fix notmuch sounds a little scary on a stable release. Maybe there's another way to fix this...
