@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qlcplus: 4.11.1 -> 4.11.2
-Date: Mon, 23 Apr 2018 17:22:13 +0000
-Message-ID: <39376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qlcplus: 4.11.1 -> 4.11.2
+Date: Mon, 23 Apr 2018 17:22:14 +0000
+Message-ID: <39376.patch.dc61a487c905@nixpkgs.nixlore.dev>
+In-Reply-To: <39376@nixpkgs.nixlore.dev>
+References: <39376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39376/commits/dc61a487c90580144919512f019905b06816bd44
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.11.2 with grep in /nix/store/4qhjfvk9i1hi3q4jqzic5ajndnqschfi-qlcplus-4.11.2
 - directory tree listing: https://gist.github.com/2877914d9c008fd955d2946bfd21926e
-
-
-
-cc @globin for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39376
-base-commit: 18f28a6413e33416576f632367f0a4816c74c188
+ pkgs/applications/misc/qlcplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
+index e162d0d317f7..2fa4887a0f0f 100644
+--- a/pkgs/applications/misc/qlcplus/default.nix
++++ b/pkgs/applications/misc/qlcplus/default.nix
+@@ -5,13 +5,13 @@
+ 
+ mkDerivation rec {
+   name = "qlcplus-${version}";
+-  version = "4.11.1";
++  version = "4.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mcallegari";
+     repo = "qlcplus";
+     rev = "QLC+_${version}";
+-    sha256 = "0lb1mdp7kbnkja14phgyknr65irwkxcmzk96rqacysvwrvzvfzyd";
++    sha256 = "0ry7j8d5mm3h3mzd49xqlagnldmfhfr6plwk73pz62hxr4j58s6w";
+   };
+ 
+   nativeBuildInputs = [ qmake pkgconfig ];
