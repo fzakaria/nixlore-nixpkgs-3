@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: refactor (fx, clenup, description, cosmetics, add maintainer)
-Date: Mon, 23 Apr 2018 13:47:24 +0000
-Message-ID: <39117.merged.1524491244@nixpkgs.nixlore.dev>
-In-Reply-To: <39117@nixpkgs.nixlore.dev>
-References: <39117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jira: init at 1.0.17
+Date: Mon, 23 Apr 2018 13:50:49 +0000
+Message-ID: <39363.c383582328@nixpkgs.nixlore.dev>
+In-Reply-To: <39363@nixpkgs.nixlore.dev>
+References: <39363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39117
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39363#issuecomment-383582328
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3dc2f53fc837be79426f11c9133f73d15a05c4.
+Thanks for reviewing @nlewo. I've added the changes as you suggested and added myself as a maintainer.
