@@ -1,15 +1,31 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: Fixes #39200
-Date: Mon, 23 Apr 2018 13:21:57 +0000
-Message-ID: <39203.c383572886@nixpkgs.nixlore.dev>
-In-Reply-To: <39203@nixpkgs.nixlore.dev>
-References: <39203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldeveloper: add desktop item
+Date: Mon, 23 Apr 2018 13:26:25 +0000
+Message-ID: <39368.c383574308@nixpkgs.nixlore.dev>
+In-Reply-To: <39368@nixpkgs.nixlore.dev>
+References: <39368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39203#issuecomment-383572886
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39368#issuecomment-383574308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin See the discussion in #39200 and also https://gitlab.com/gitlab-org/gitlab-ce/issues/45586#note_69828451. I think we should change again, to the api url, as it should have "guarantied stability". What do you think?
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39368&attempt_id=a5c638b6-5ca2-405e-99b1-0b19564385b9)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: sqldeveloper
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
