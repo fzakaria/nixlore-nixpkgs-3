@@ -1,31 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] zfs: mark as broken for 4.16
-Date: Mon, 23 Apr 2018 02:36:38 +0000
-Message-ID: <39353.patch.bc7c7b2b09ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] cc-wrapper: use xargs
+Date: Mon, 23 Apr 2018 02:36:39 +0000
+Message-ID: <39353.patch.cc36674a6001@nixpkgs.nixlore.dev>
 In-Reply-To: <39353@nixpkgs.nixlore.dev>
 References: <39353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/bc7c7b2b09ed93910a24645e284250351c9d023d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/cc36674a6001cd6abe4ca5e31bd9b05b767807e0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes #39175
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index a467b457f236..bdc43a092f7f 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -153,7 +153,7 @@ in {
-   # to be adapted
-   zfsStable = common {
-     # comment/uncomment if breaking kernel versions are known
--    incompatibleKernelVersion = null;
-+    incompatibleKernelVersion = "4.16";
+(hopefully)
+---
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index c2e6c1406358..7ba8750e93f2 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -180,7 +180,6 @@ fi
  
-     # this package should point to the latest release.
-     version = "0.7.8";
+ PATH="$path_backup"
+ # Old bash workaround, see above.
+-exec @prog@ \
+-    ${extraBefore+"${extraBefore[@]}"} \
+-    ${params+"${params[@]}"} \
+-    ${extraAfter+"${extraAfter[@]}"}
++(echo ${extraBefore+"${extraBefore[@]}"}; \
++ echo ${params+"${params[@]}"}; \
++ echo ${extraAfter+"${extraAfter[@]}"}) | xargs -x @prog@
