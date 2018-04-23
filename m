@@ -1,15 +1,17 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: add a few knobs and make config YAML
-Date: Mon, 23 Apr 2018 14:05:30 +0000
-Message-ID: <39304.c383587254@nixpkgs.nixlore.dev>
-In-Reply-To: <39304@nixpkgs.nixlore.dev>
-References: <39304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tox: libtoxcore and assorted tox client updates
+Date: Mon, 23 Apr 2018 14:10:33 +0000
+Message-ID: <39147.c383588964@nixpkgs.nixlore.dev>
+In-Reply-To: <39147@nixpkgs.nixlore.dev>
+References: <39147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304#issuecomment-383587254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39147#issuecomment-383588964
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gents, you made some excellent points - all changes have been made.
+> evaluation error should be fixed.
+
+Indeed @Mic92, I just don't have a mac so it's going to be trial and error from here.
