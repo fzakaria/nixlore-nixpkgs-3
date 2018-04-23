@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniguruma: remove darwin install_name patch
-Date: Mon, 23 Apr 2018 22:47:21 +0000
-Message-ID: <39393.merged.1524523641@nixpkgs.nixlore.dev>
-In-Reply-To: <39393@nixpkgs.nixlore.dev>
-References: <39393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl_16_1_2: Adopt upstream error handling patch
+Date: Mon, 23 Apr 2018 22:48:26 +0000
+Message-ID: <39380.c383746992@nixpkgs.nixlore.dev>
+In-Reply-To: <39380@nixpkgs.nixlore.dev>
+References: <39380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39393
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39380#issuecomment-383746992
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f220f1874bdbe3bc65b07bed0cec0588a740cb36.
+Did you have the page open? It might JS-push the comment and decide there is no need to further notify you.
