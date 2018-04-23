@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Mon, 23 Apr 2018 13:37:46 +0000
-Message-ID: <39336.c383578007@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: add a few knobs and make config YAML
+Date: Mon, 23 Apr 2018 13:42:19 +0000
+Message-ID: <39304.c383579526@nixpkgs.nixlore.dev>
+In-Reply-To: <39304@nixpkgs.nixlore.dev>
+References: <39304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383578007
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39304#issuecomment-383579526
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the suggestions, I'll make the requested changes tonight :-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39304&attempt_id=17a7aaee-228a-4ae9-95aa-fb911616c86f)
+
+Attempted: home-assistant, remarshal
+
+Partial log (click to expand)
+```
+/nix/store/zq14zsfjvhfy651qr043dz25zahxci53-homeassistant-0.67.1
+/nix/store/csqcqnnl00mx2pq7aw441ddvwfra1pry-remarshal-0.7.0
+```
