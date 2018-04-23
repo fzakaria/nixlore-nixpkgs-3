@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: cleanup expression
-Date: Mon, 23 Apr 2018 00:12:47 +0000
-Message-ID: <39351.c383423345@nixpkgs.nixlore.dev>
-In-Reply-To: <39351@nixpkgs.nixlore.dev>
-References: <39351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
+Date: Mon, 23 Apr 2018 01:00:57 +0000
+Message-ID: <39099.rc183259296@nixpkgs.nixlore.dev>
+In-Reply-To: <39099.rc182750437@nixpkgs.nixlore.dev>
+References: <39099@nixpkgs.nixlore.dev> <39099.rc182750437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39351#issuecomment-383423345
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r183259296
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39351&attempt_id=9cabeca4-7d5c-4727-9d3b-6d70e576c124)
+> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  config = mkIf cfg.enable (mkMerge [
+> +    {
+> +
+> +      services.udev.extraRules = ''
+> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
+> +      '';
+> +
+> +      environment.systemPackages = [ pkgs.qemu ];
 
-Attempted: calc
+thanks for the agent
+Regarding your comment
+> It's a hard reference to standard qemu. We have several variants like qemu_test and qemu_kvm, and it is difficult to tell from the guest config which one the host will use to run the vm. So this may build/download an additional qemu version ... just for the guest-agent.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6
-shrinking /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/lib/libcustcalc.so.2.12.6.6
-shrinking /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/lib/libcalc.so.2.12.6.6
-shrinking /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/bin/calc
-gzipping man pages under /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/lib  /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6/bin
-patching script interpreter paths in /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6
-checking for references to /build in /nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6...
-/nix/store/bzxg2ppbbxnw3y0v0h236ff0q1ida8zi-calc-2.12.6.6
-```
+How do you propose to solve it ?
+Should I use another option qemuPackage ?
