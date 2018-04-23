@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel: 20180322 -> 20180422
-Date: Mon, 23 Apr 2018 18:06:11 +0000
-Message-ID: <39378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel: 20180322 -> 20180422
+Date: Mon, 23 Apr 2018 18:06:12 +0000
+Message-ID: <39378.patch.14eeba83fa62@nixpkgs.nixlore.dev>
+In-Reply-To: <39378@nixpkgs.nixlore.dev>
+References: <39378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39378/commits/14eeba83fa62db164b7f3fe114d32fc2ed62417a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,11 +44,25 @@ These checks were done:
 - ran ‘/nix/store/hbg2f2hd6lzzhndcpvlvimf9g7n3zwcj-parallel-20180422/bin/.parallel-wrapped help’ got 0 exit code
 - found 20180422 with grep in /nix/store/hbg2f2hd6lzzhndcpvlvimf9g7n3zwcj-parallel-20180422
 - directory tree listing: https://gist.github.com/1d25708a872478041161c30dc54e53fb
-
-
-
-cc @pSub @vrthra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39378
-base-commit: 65e92d19d286ccce3ee7bf3d74609ed7224dc66f
+ pkgs/tools/misc/parallel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
+index 093633e21142..9bb09d227c4c 100644
+--- a/pkgs/tools/misc/parallel/default.nix
++++ b/pkgs/tools/misc/parallel/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, perl, makeWrapper, procps }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "parallel-20180322";
++  name = "parallel-20180422";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/parallel/${name}.tar.bz2";
+-    sha256 = "15v46pv4z98xm3fkwy7335faw4r7pilrxp4xis5a4zi4319sv2b3";
++    sha256 = "0xsfpbxwgd4197gra981iv0nmjfk58c0d88dxx6dh6yrqz523klx";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper perl ];
