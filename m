@@ -1,32 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
-Date: Mon, 23 Apr 2018 01:00:57 +0000
-Message-ID: <39099.rc183259296@nixpkgs.nixlore.dev>
-In-Reply-To: <39099.rc182750437@nixpkgs.nixlore.dev>
-References: <39099@nixpkgs.nixlore.dev> <39099.rc182750437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmTools: update Debian 9 names and hashes
+Date: Mon, 23 Apr 2018 01:40:54 +0000
+Message-ID: <39352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r183259296
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39352
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  config = mkIf cfg.enable (mkMerge [
-> +    {
-> +
-> +      services.udev.extraRules = ''
-> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
-> +      '';
-> +
-> +      environment.systemPackages = [ pkgs.qemu ];
+###### Motivation for this change
 
-thanks for the agent
-Regarding your comment
-> It's a hard reference to standard qemu. We have several variants like qemu_test and qemu_kvm, and it is difficult to tell from the guest config which one the host will use to run the vm. So this may build/download an additional qemu version ... just for the guest-agent.
+Since the release of Debian 9.4, the package archives in `vmTools` have been out of date.  This PR fixes their hashes and updates their names.
 
-How do you propose to solve it ?
-Should I use another option qemuPackage ?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39352
+base-commit: bc7c7b2b09ed93910a24645e284250351c9d023d
