@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify is broken
-Date: Mon, 23 Apr 2018 23:13:27 +0000
-Message-ID: <39208.c383751540@nixpkgs.nixlore.dev>
-In-Reply-To: <39208@nixpkgs.nixlore.dev>
-References: <39208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: Use boehmgc
+Date: Mon, 23 Apr 2018 23:14:06 +0000
+Message-ID: <39391.c383751652@nixpkgs.nixlore.dev>
+In-Reply-To: <39391@nixpkgs.nixlore.dev>
+References: <39391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39208#issuecomment-383751540
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39391#issuecomment-383751652
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, someone [here](https://community.spotify.com/t5/Desktop-Linux/Spotify-apt-hangs-on-startup-in-Ubuntu-18-04/m-p/4462130/highlight/true#M16345) came up with [an LD_PRELOAD hack](https://gist.github.com/mdierolf/7751f9c4535a6d402438e219617cf4c3), which seems to work for me.
+For reproducibility!
 
-Overriding setsockopt isn't the nicest thing, but then, what about this application is?
+@GrahamcOfBorg build maxima-ecl
