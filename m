@@ -1,36 +1,37 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Balletie" <skip_meesie@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] diskrsync: fix argv0
-Date: Mon, 23 Apr 2018 02:36:23 +0000
-Message-ID: <39353.patch.0f92afdd6d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] pythonPackages.html5-parser: 0.4.4 -> 0.4.5
+Date: Mon, 23 Apr 2018 02:36:24 +0000
+Message-ID: <39353.patch.ef47a5846ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <39353@nixpkgs.nixlore.dev>
 References: <39353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/0f92afdd6d4ead5abc929e6954350e684edbc843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/ef47a5846ca56df999235c8ba7da04eda6d8f7af
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using diskrsync over SSH, on the remote machine it calls an executable
-equal to argv0. Typically, this is just diskrsync but now that diskrsync is
-wrapped, the wrapper uses absolute path to diskrsync and that path doesn't most
-likely work on the remote machine. Thus, we need to force argv0 to "diskrsync"
-so that it works on the remote machine.
 ---
- pkgs/tools/backup/diskrsync/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/html5-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/diskrsync/default.nix b/pkgs/tools/backup/diskrsync/default.nix
-index 2e86ad0deda8..3a5ffc30f8f2 100644
---- a/pkgs/tools/backup/diskrsync/default.nix
-+++ b/pkgs/tools/backup/diskrsync/default.nix
-@@ -19,7 +19,7 @@ buildGoPackage rec {
-   buildInputs = [ makeWrapper ];
+diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
+index faddfe2bfddb..ae036d33f9ed 100644
+--- a/pkgs/development/python-modules/html5-parser/default.nix
++++ b/pkgs/development/python-modules/html5-parser/default.nix
+@@ -2,12 +2,12 @@
  
-   preFixup = ''
--    wrapProgram "$bin/bin/diskrsync" --prefix PATH : ${openssh}/bin
-+    wrapProgram "$bin/bin/diskrsync" --argv0 diskrsync --prefix PATH : ${openssh}/bin
-   '';
+ buildPythonPackage rec {
+   pname = "html5-parser";
+-  version = "0.4.4";
++  version = "0.4.5";
+   name = "${pname}-${version}";
  
-   meta = with stdenv.lib; {
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b9f3a1d4cdb8742e8e4ecafab04bff541bde4ff09af233293ed0b94028ec1ab5";
++    sha256 = "01mx33sx4dhl4kj6wc48nj6jz7ry60rkhjv0s6k8h5xmjf5yy0x9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
