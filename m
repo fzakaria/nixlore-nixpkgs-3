@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmime3: 3.0.5 -> 3.2.0
-Date: Mon, 23 Apr 2018 07:55:22 +0000
-Message-ID: <39357.c383486988@nixpkgs.nixlore.dev>
-In-Reply-To: <39357@nixpkgs.nixlore.dev>
-References: <39357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] (hitch + nixos/services/hitch): (init at 1.4.8)
+Date: Mon, 23 Apr 2018 07:55:55 +0000
+Message-ID: <39358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39357#issuecomment-383486988
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39358
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39357&attempt_id=196fb3e8-db6f-4cf1-ba79-268f8e6d7750)
+###### Motivation for this change
+Add the Hitch TLS reverse proxy as an option for TLS termination.
 
-Attempted: notmuch
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1/lib/libnotmuch.5.1.0.dylib: fixing dylib
-/nix/store/d0j1mhfmgz6xbv3fabz92aq9gj3zm3y6-notmuch-0.26.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [n/a] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39358
+base-commit: 8b6fe6680f4debea72f0fb652174b6d1b0ee77e9
