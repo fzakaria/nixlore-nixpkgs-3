@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Mesa drirc fix
-Date: Mon, 23 Apr 2018 07:29:21 +0000
-Message-ID: <39305.c383480691@nixpkgs.nixlore.dev>
-In-Reply-To: <39305@nixpkgs.nixlore.dev>
-References: <39305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_pypy.withPackages_can=E2=80=99t_import_packages?=
+Date: Mon, 23 Apr 2018 07:30:25 +0000
+Message-ID: <39356.c383480967@nixpkgs.nixlore.dev>
+In-Reply-To: <39356@nixpkgs.nixlore.dev>
+References: <39356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39305#issuecomment-383480691
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39356#issuecomment-383480967
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~It's really weird how the GitHub UI doesn't show the commit removing my comment.  I had to check with local `git` command.~
+If you mean `pkgs/development/interpreters/python/setup-hook.sh`, I don’t think that’s involved, as none of `DETERMINISTIC_BUILD`, `PYTHONHASHSEED`, nor `PYTHONNOUSERSITE` are set in either the non-working `nix-shell --pure -p 'pypy.withPackages (ps: [ps.setuptools])'` or the working `nix-shell --pure -p 'python.withPackages (ps: [ps.setuptools])'`.
