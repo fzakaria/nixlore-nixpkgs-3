@@ -1,15 +1,15 @@
-From: "couchemar" <couchemar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.isort: 4.2.5 -> 4.3.4
-Date: Fri, 20 Apr 2018 08:04:41 +0000
-Message-ID: <36426.c383017444@nixpkgs.nixlore.dev>
-In-Reply-To: <36426@nixpkgs.nixlore.dev>
-References: <36426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: 2.2.2 -> 2.3.2
+Date: Mon, 23 Apr 2018 16:52:56 +0000
+Message-ID: <36437.c383645626@nixpkgs.nixlore.dev>
+In-Reply-To: <36437@nixpkgs.nixlore.dev>
+References: <36437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36426#issuecomment-383017444
-X-GitHub-Login: couchemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36437#issuecomment-383645626
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, i will change soon
+@GrahamcOfBorg build fflas-ffpack
