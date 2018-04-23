@@ -1,18 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE not showing any window borders in 18.03
-Date: Mon, 23 Apr 2018 15:19:55 +0000
-Message-ID: <38870.c383613729@nixpkgs.nixlore.dev>
-In-Reply-To: <38870@nixpkgs.nixlore.dev>
-References: <38870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 9 -> 13.2.1
+Date: Mon, 23 Apr 2018 16:41:33 +0000
+Message-ID: <38964.c383642082@nixpkgs.nixlore.dev>
+In-Reply-To: <38964@nixpkgs.nixlore.dev>
+References: <38964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-383613729
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38964#issuecomment-383642082
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chreekat which GPU are you using? 
+Btw, the old version isn't working anymore. If you want to use Mediatheview in the meantime you can use it with the Oracle JRE, as it has JavaFX bundled.
 
-I found a similar bug report for gnome: https://bugzilla.redhat.com/show_bug.cgi?id=1462507
-Do you also use wayland?
+That might be a solution for the package as well until openjfx is working.
