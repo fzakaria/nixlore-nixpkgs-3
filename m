@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eff: 20140928 -> 5.0
-Date: Mon, 23 Apr 2018 07:16:04 +0000
-Message-ID: <39264.merged.1524467764@nixpkgs.nixlore.dev>
-In-Reply-To: <39264@nixpkgs.nixlore.dev>
-References: <39264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revamp Agda builder, add documentation
+Date: Mon, 23 Apr 2018 07:17:50 +0000
+Message-ID: <39318.c383477846@nixpkgs.nixlore.dev>
+In-Reply-To: <39318@nixpkgs.nixlore.dev>
+References: <39318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39264
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39318#issuecomment-383477846
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f82c322d64eaa2c10ff6bbcd3a00b6025632bbb.
+@Fuuzetsu Can you point that part out to me? Is it the `passthru` bit? Thanks for taking a look.
