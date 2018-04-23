@@ -1,24 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: wait for udev to settle before starting networkd
-Date: Mon, 23 Apr 2018 09:45:47 +0000
-Message-ID: <39340.rc183333760@nixpkgs.nixlore.dev>
-In-Reply-To: <39340.rc183332451@nixpkgs.nixlore.dev>
-References: <39340@nixpkgs.nixlore.dev> <39340.rc183332451@nixpkgs.nixlore.dev>
+Subject: Re: ImageMagick tarball is no longer available 6.9.9-34
+Date: Mon, 23 Apr 2018 09:50:04 +0000
+Message-ID: <39276.c383518950@nixpkgs.nixlore.dev>
+In-Reply-To: <39276@nixpkgs.nixlore.dev>
+References: <39276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39340#discussion_r183333760
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39276#issuecomment-383518950
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -712,6 +712,9 @@ in
->      systemd.services.systemd-networkd = {
->        wantedBy = [ "multi-user.target" ];
->        restartTriggers = map (f: f.source) (unitFiles);
-> +      # prevent race condition with interface renaming (#39069)
-> +      requires = [ "systemd-udev-settle.service" ];
-> +      after = [ "systemd-udev-settle.service" ];
-
-I agree this is not ideal but the best we can do in stage 2 to prevent the race condition. We can revert this as soon as we do the renaming in stage 1.
+It can take a little time until the channel is updated.
