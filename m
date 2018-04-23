@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vonpost" <vonpost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gpgme: 1.10.0 -> 1.11.1
-Date: Mon, 23 Apr 2018 20:43:25 +0000
-Message-ID: <39369.c383716282@nixpkgs.nixlore.dev>
-In-Reply-To: <39369@nixpkgs.nixlore.dev>
-References: <39369@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine: Can not play h264 video.
+Date: Mon, 23 Apr 2018 20:45:24 +0000
+Message-ID: <39334.c383716868@nixpkgs.nixlore.dev>
+In-Reply-To: <39334@nixpkgs.nixlore.dev>
+References: <39334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39369#issuecomment-383716282
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39334#issuecomment-383716868
+X-GitHub-Login: vonpost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this PR to `staging-18.03` for now. I'll leave it up to you to decide whether we should merge this together with the CVE fix or afterwards ;-)
+Like I said in #36729 the commit here vonpost/nixpkgs@94c2c9b fixes it. But it's a really ugly hack that requires you to rebuild Qt (which takes a while). If you desperately want h264 then that's an option until someone with more knowledge properly fixes this.
