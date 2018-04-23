@@ -1,15 +1,15 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Sun, 22 Apr 2018 13:12:56 +0000
-Message-ID: <9250.c383380701@nixpkgs.nixlore.dev>
-In-Reply-To: <9250@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Add a better description to enable options.
+Date: Mon, 23 Apr 2018 22:16:35 +0000
+Message-ID: <9306.c383740564@nixpkgs.nixlore.dev>
+In-Reply-To: <9306@nixpkgs.nixlore.dev>
+References: <9306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-383380701
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9306#issuecomment-383740564
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally think home-manager would be a better basis for this, as it is more featureful and actively developped
+@oxij While I agree that #32424 and #33898 add the feature to solve this issue, as far as I can tell, this only applies to only 4 options, and there is a lot of remaining `enable` option to be documented properly.
