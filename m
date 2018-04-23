@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sc-controller: 0.4.1 -> 0.4.2
-Date: Mon, 23 Apr 2018 15:27:44 +0000
-Message-ID: <39373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sc-controller: 0.4.1 -> 0.4.2
+Date: Mon, 23 Apr 2018 15:27:45 +0000
+Message-ID: <39373.patch.69746047cdfd@nixpkgs.nixlore.dev>
+In-Reply-To: <39373@nixpkgs.nixlore.dev>
+References: <39373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39373/commits/69746047cdfd464c82413027061ed5c6443eb6ac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,27 @@ These checks were done:
 - ran ‘/nix/store/d6a2kmmbi7lw8xq2yk7si8qd4af897lx-sc-controller-0.4.2/bin/.scc-wrapped help’ got 0 exit code
 - found 0.4.2 with grep in /nix/store/d6a2kmmbi7lw8xq2yk7si8qd4af897lx-sc-controller-0.4.2
 - directory tree listing: https://gist.github.com/3f673ef175fbb295f67a2384aef61ede
-
-
-
-cc @orivej @rnhmjoj for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39373
-base-commit: 67920d3d4cdb3f75769916a329c171120b8e5de1
+ pkgs/misc/drivers/sc-controller/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
+index 93e8ffbc3ca8..d4ed749ca9cc 100644
+--- a/pkgs/misc/drivers/sc-controller/default.nix
++++ b/pkgs/misc/drivers/sc-controller/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "sc-controller";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "kozec";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "0zal8sl3j17gqmynig8jhqrhj7zfqql8vci4whn19gymchwjalzi";
++    sha256 = "19i9z5cjjgi3a94hrz5g3a6m4vj71p1gs6mhklc6dq8ydwsadwzz";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
