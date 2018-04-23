@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: build broken with gnupg 2.2.6 (18.03)
-Date: Mon, 23 Apr 2018 11:37:02 +0000
-Message-ID: <39124.c383545007@nixpkgs.nixlore.dev>
-In-Reply-To: <39124@nixpkgs.nixlore.dev>
-References: <39124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
+Date: Mon, 23 Apr 2018 11:46:13 +0000
+Message-ID: <39336.c383547039@nixpkgs.nixlore.dev>
+In-Reply-To: <39336@nixpkgs.nixlore.dev>
+References: <39336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39124#issuecomment-383545007
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383547039
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to cherry-pick `gpgme` bump from f76c8427063 , but that alone doesn't build on 18.03.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39336&attempt_id=7ae350db-e2f0-4d1e-9a77-55dbac853fed)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: osquery
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
