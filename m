@@ -1,31 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmime3: 3.0.5 -> 3.2.0
-Date: Mon, 23 Apr 2018 07:53:27 +0000
-Message-ID: <39357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmime3: 3.0.5 -> 3.2.0
+Date: Mon, 23 Apr 2018 07:53:28 +0000
+Message-ID: <39357.patch.e7ee85199310@nixpkgs.nixlore.dev>
+In-Reply-To: <39357@nixpkgs.nixlore.dev>
+References: <39357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39357/commits/e7ee85199310071d899d73709534f1055d1a17f6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gmime/3.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39357
-base-commit: 54bcf06084254732e23104aed9636b011340b13e
+diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
+index 66d0cf88bd02..124fc08cf3bd 100644
+--- a/pkgs/development/libraries/gmime/3.nix
++++ b/pkgs/development/libraries/gmime/3.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, glib, zlib, gpgme, libidn, gobjectIntrospection }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.0.5";
++  version = "3.2.0";
+   name = "gmime-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gmime/3.0/${name}.tar.xz";
+-    sha256 = "1q45gd1ahnz9q1milc2lqqwl7j3q0wd6kiswhp25iak222n56lrg";
++    url = "mirror://gnome/sources/gmime/3.2/${name}.tar.xz";
++    sha256 = "1q6palbpf6lh6bvy9ly26q5apl5k0z0r4mvl6zzqh90rz4rn1v3m";
+   };
+ 
+   outputs = [ "out" "dev" ];
