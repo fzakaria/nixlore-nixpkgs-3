@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: Use boehmgc
-Date: Mon, 23 Apr 2018 22:46:42 +0000
-Message-ID: <39391.c383746665@nixpkgs.nixlore.dev>
-In-Reply-To: <39391@nixpkgs.nixlore.dev>
-References: <39391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl_16_1_2: Adopt upstream error handling patch
+Date: Mon, 23 Apr 2018 22:46:58 +0000
+Message-ID: <39380.c383746709@nixpkgs.nixlore.dev>
+In-Reply-To: <39380@nixpkgs.nixlore.dev>
+References: <39380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39391#issuecomment-383746665
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39380#issuecomment-383746709
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39391&attempt_id=bcbd0d78-5c1e-4286-918e-96087c2433a9)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: maxima-ecl
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Off topic: Github suddenly seems to flip a coin to decide wether or not to notify me about things. I didn't get a notify for your reply for example. Is that only me?
