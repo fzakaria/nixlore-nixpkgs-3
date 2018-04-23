@@ -1,30 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sabnzbd: 2.3.2 -> 2.3.3
-Date: Mon, 23 Apr 2018 16:21:50 +0000
-Message-ID: <39374.c383635696@nixpkgs.nixlore.dev>
+Date: Mon, 23 Apr 2018 16:21:52 +0000
+Message-ID: <39374.c383635708@nixpkgs.nixlore.dev>
 In-Reply-To: <39374@nixpkgs.nixlore.dev>
 References: <39374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39374#issuecomment-383635696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39374#issuecomment-383635708
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39374&attempt_id=643fe70c-12fe-4609-96ac-9b2d242097df)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39374&attempt_id=18ba9b15-03f7-4027-b8fa-ddc9aaa4a8dd)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sabnzbd
+The following builds were skipped because they don't evaluate on x86_64-linux: sabnzbd
 
 Partial log (click to expand)
 ```
 
 a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
+  { nixpkgs.config.allowUnfree = true; }
 in configuration.nix to override this.
 
 b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
+  { allowUnfree = true; }
 to ~/.config/nixpkgs/config.nix.
 
 
