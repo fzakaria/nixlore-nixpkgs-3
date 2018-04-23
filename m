@@ -1,37 +1,47 @@
-From: "Balletie" <skip_meesie@hotmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] pythonPackages.html5-parser: 0.4.4 -> 0.4.5
-Date: Mon, 23 Apr 2018 02:36:24 +0000
-Message-ID: <39353.patch.ef47a5846ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] mono: allow custom meta in generic
+Date: Mon, 23 Apr 2018 02:36:25 +0000
+Message-ID: <39353.patch.b577f3292ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <39353@nixpkgs.nixlore.dev>
 References: <39353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/ef47a5846ca56df999235c8ba7da04eda6d8f7af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39353/commits/b577f3292ebc98de91297fb24ed6ef3c2a95cb93
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/html5-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/mono/generic.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
-index faddfe2bfddb..ae036d33f9ed 100644
---- a/pkgs/development/python-modules/html5-parser/default.nix
-+++ b/pkgs/development/python-modules/html5-parser/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index 3b476bce0273..a62f2f24dd87 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -5,13 +5,15 @@
+ , version, sha256
+ , withLLVM ? false
+ , enableParallelBuilding ? true
++, meta ? {}
+ }:
  
- buildPythonPackage rec {
-   pname = "html5-parser";
--  version = "0.4.4";
-+  version = "0.4.5";
-   name = "${pname}-${version}";
+ let
+   llvm     = callPackage ./llvm.nix { };
+-in
+-stdenv.mkDerivation rec {
+   name = "mono-${version}";
++in
++stdenv.mkDerivation {
++  inherit name;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b9f3a1d4cdb8742e8e4ecafab04bff541bde4ff09af233293ed0b94028ec1ab5";
-+    sha256 = "01mx33sx4dhl4kj6wc48nj6jz7ry60rkhjv0s6k8h5xmjf5yy0x9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+   src = fetchurl {
+     inherit sha256;
+@@ -91,5 +93,5 @@ stdenv.mkDerivation rec {
+     platforms = stdenv.lib.platforms.x86;
+     maintainers = with stdenv.lib.maintainers; [ viric thoughtpolice obadz vrthra ];
+     license = stdenv.lib.licenses.free; # Combination of LGPL/X11/GPL ?
+-  };
++  } // meta;
+ }
