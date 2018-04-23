@@ -1,20 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Mon, 23 Apr 2018 21:12:54 +0000
-Message-ID: <39336.rc183539477@nixpkgs.nixlore.dev>
-In-Reply-To: <39336.rc183387754@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev> <39336.rc183387754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpk: Add gmp support
+Date: Mon, 23 Apr 2018 21:22:51 +0000
+Message-ID: <39381.c383727670@nixpkgs.nixlore.dev>
+In-Reply-To: <39381@nixpkgs.nixlore.dev>
+References: <39381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#discussion_r183539477
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39381#issuecomment-383727670
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.version b/.version
-> @@ -1 +1 @@
-> -18.09
-> +18.09
-
-can this be addressed in a different commit or PR for the git history?
+For some reason `nox-review` fails because of `octaveFull` which fails because of `qscintilla-qt4`. I can't imagine that being caused by this PR, but I'll investigate.
