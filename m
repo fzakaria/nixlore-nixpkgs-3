@@ -1,23 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Mon, 23 Apr 2018 05:32:22 +0000
-Message-ID: <39336.c383459019@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-pin: 0.1.2 -> 0.2.2 and add updateScript
+Date: Mon, 23 Apr 2018 05:43:52 +0000
+Message-ID: <39355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383459019
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39355
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I run your command as root for the daemon (and having corrected --database-path to --database_path) it gives me this error:
+###### Motivation for this change
 
-Ouch, that's been an avoidable typo, thx! :/
+Reattempting https://github.com/NixOS/nixpkgs/pull/39323 (/cc @Mic92). I've squashed the commits together into one for easy reverting if hydra chokes on it again, but I don't think it'll be necessary since I've moved the import-from-derivation behind a function.
 
-> It seems to have the logger path set to "" at that point :/
+With this branch:
+```
+$ env NIX_PATH=nixpkgs=$HOME/dev/nix/nixpkgs/ nix-instantiate maintainers/scripts/find-tarballs.nix --eval --strict --arg expr '(import <nixpkgs> {}).nix-pin' --show-trace --restrict-eval
+# ( lots of tarballs )
+```
+On the previous PR, the above command failed with the same error as hydra (https://hydra.nixos.org/build/73131644/nixlog/1)
 
-As stated in the docs (https://github.com/facebook/osquery/blob/3.2.3/docs/wiki/deployment/logging.md) they write files into the `logger_path`, so they expect it to be a directory.
+###### Things done
 
-The module creates the `logger_path` in the *preStart* hook of the `systemd` service as well, so I guess that this is the expected behavior.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39355
+base-commit: 23ccc6904a5cd6f958a35e0e547bd65ed086f2bb
