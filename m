@@ -1,44 +1,31 @@
-From: "Jens Binkert" <jensbin+git@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 0.9.44 -> 0.9.47
-Date: Mon, 23 Apr 2018 20:03:55 +0000
-Message-ID: <39385.patch.e304b6b216ef@nixpkgs.nixlore.dev>
-In-Reply-To: <39385@nixpkgs.nixlore.dev>
-References: <39385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: Drop liblapack dependency
+Date: Mon, 23 Apr 2018 20:04:00 +0000
+Message-ID: <39384.c383704597@nixpkgs.nixlore.dev>
+In-Reply-To: <39384@nixpkgs.nixlore.dev>
+References: <39384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39385/commits/e304b6b216ef77c7c19fae799e282c94a4b32506
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39384#issuecomment-383704597
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/typora/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39384&attempt_id=beb48679-83b4-4239-9b00-09b77ec2e113)
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index 7c6d186b8830..d687712fc08a 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -3,18 +3,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "typora-${version}";
--  version = "0.9.44";
-+  version = "0.9.47";
- 
-   src =
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://www.typora.io/linux/typora_${version}_amd64.deb";
--        sha256 = "9442c090bf2619d270890228abd7dabb9e217c0b200615f8ed3cb255efd122d5";
-+        sha256 = "431741948f5a2faba04984c495bea56b4a800c6dbb7e21e24ad3124fb8ffcbc9";
-       }
-     else
-       fetchurl {
-         url = "https://www.typora.io/linux/typora_${version}_i386.deb";
--        sha256 = "ae228ca946d03940b85df30c995c4de3f942a780e32d4dcab872dec671c66ef3";
-+        sha256 = "a95c8c1e296d8587a4dc6182af3b24253c3c2abc991badb7c758cd6d1bf5b1b6";
-       }
-     ;
- 
+The following builds were skipped because they don't evaluate on x86_64-darwin: fflas-ffpack
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
