@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: update Debian 9 names and hashes
-Date: Mon, 23 Apr 2018 05:59:03 +0000
-Message-ID: <39352.r114250405@nixpkgs.nixlore.dev>
-In-Reply-To: <39352@nixpkgs.nixlore.dev>
-References: <39352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eff: 20140928 -> 5.0
+Date: Mon, 23 Apr 2018 06:29:50 +0000
+Message-ID: <39264.c383468447@nixpkgs.nixlore.dev>
+In-Reply-To: <39264@nixpkgs.nixlore.dev>
+References: <39264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39352#pullrequestreview-114250405
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39264#issuecomment-383468447
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated to use `fetchFromGitHub`.
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+I don’t think the tests need fixing: their failure shows a problem with the tests, not with the software under test.
