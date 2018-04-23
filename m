@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: Use boehmgc
-Date: Mon, 23 Apr 2018 23:14:48 +0000
-Message-ID: <39391.c383751800@nixpkgs.nixlore.dev>
-In-Reply-To: <39391@nixpkgs.nixlore.dev>
-References: <39391@nixpkgs.nixlore.dev>
+Subject: Re: inkscape 0.92.3 failing to build an Darwin with "Argument list too long"
+Date: Mon, 23 Apr 2018 23:21:52 +0000
+Message-ID: <39175.c383753037@nixpkgs.nixlore.dev>
+In-Reply-To: <39175@nixpkgs.nixlore.dev>
+References: <39175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39391#issuecomment-383751800
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39175#issuecomment-383753037
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39391&attempt_id=e0990824-0cce-48ca-86e7-c428f1cb780e)
+Note that I've now added inkscape to the nixpkgs-unstable release in cf758a5aa4f089f86e82bf6224864fc63cb3d08e. Hopefully this will get us better UI support on Darwin.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: maxima-ecl
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
+It looks like this is caused by just having a huge number of flags passed into the cc-wrapper (hardening has added lots of these). I don't know of a good solution. The one thing I've found to try is passing this to cmake:
 
 ```
+-DCMAKE_CXX_USE_RESPONSE_FILE_FOR_OBJECTS=ON
+```
+
+Don't have time to try it now - but it might fix the issue at least with Inkscape (of course not for non CXX stuff though).
