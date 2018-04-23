@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networkd: wait for udev to settle before starting networkd
-Date: Mon, 23 Apr 2018 09:41:32 +0000
-Message-ID: <39340.rc183332451@nixpkgs.nixlore.dev>
-In-Reply-To: <39340.patch.236703f9f3ac@nixpkgs.nixlore.dev>
-References: <39340@nixpkgs.nixlore.dev> <39340.patch.236703f9f3ac@nixpkgs.nixlore.dev>
+Date: Mon, 23 Apr 2018 09:45:47 +0000
+Message-ID: <39340.rc183333760@nixpkgs.nixlore.dev>
+In-Reply-To: <39340.rc183332451@nixpkgs.nixlore.dev>
+References: <39340@nixpkgs.nixlore.dev> <39340.rc183332451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39340#discussion_r183332451
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39340#discussion_r183333760
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,11 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      requires = [ "systemd-udev-settle.service" ];
 > +      after = [ "systemd-udev-settle.service" ];
 
-Personally I have:
-
-```
-systemd.services.systemd-udev-settle.serviceConfig.ExecStart = ["" "${pkgs.coreutils}/bin/true"];
-```
-
-in my configuration because `systemd-udev-settle` timeouts on my machine sometimes.
-That's why I would be glad if we could get rid of that service sometimes.
+I agree this is not ideal but the best we can do in stage 2 to prevent the race condition. We can revert this as soon as we do the renaming in stage 1.
