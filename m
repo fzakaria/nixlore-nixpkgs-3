@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Mon, 23 Apr 2018 11:46:13 +0000
-Message-ID: <39336.c383547039@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Date: Mon, 23 Apr 2018 11:47:24 +0000
+Message-ID: <39336.rc183365750@nixpkgs.nixlore.dev>
+In-Reply-To: <39336.patch.3cd2707e370e@nixpkgs.nixlore.dev>
+References: <39336@nixpkgs.nixlore.dev> <39336.patch.3cd2707e370e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383547039
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#discussion_r183365750
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39336&attempt_id=7ae350db-e2f0-4d1e-9a77-55dbac853fed)
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -1,59 +1,68 @@
+> [...]
+> -
+> -    lvm2 libgcrypt libarchive libgpgerror libuuid iptables.dev apt dpkg
+> -    lzma lz4 bzip2 rpm beecrypt augeas libxml2 sleuthkit
+> -    yara lldpd google-gflags thrift boost
+> -    cpp-netlib glog gbenchmark snappy openssl linenoise-ng
+> -    file doxygen devicemapper cryptsetup
+> -    gtest sqlite
+> +    }).dev
 
-The following builds were skipped because they don't evaluate on aarch64-linux: osquery
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Why .dev specifically? I'm pretty sure that's not needed
