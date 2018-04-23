@@ -1,17 +1,15 @@
-From: "johnchildren" <johnchildren@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Oni (react based IDE)
-Date: Mon, 23 Apr 2018 07:19:36 +0000
-Message-ID: <38231.c383478229@nixpkgs.nixlore.dev>
-In-Reply-To: <38231@nixpkgs.nixlore.dev>
-References: <38231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: Skopeo pulls images by digest
+Date: Mon, 23 Apr 2018 07:54:33 +0000
+Message-ID: <38371.c383486801@nixpkgs.nixlore.dev>
+In-Reply-To: <38371@nixpkgs.nixlore.dev>
+References: <38371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-383478229
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38371#issuecomment-383486801
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking again at this, it seems Oni has tarball releases which we could use in a similar way to VSCode's nix expression: https://github.com/thorerik/nixpkgs/blob/master/pkgs/applications/editors/vscode/default.nix
-
-This should be all we need to "build" it, but I'm not sure how much of the VSCode expression we would need to duplicate.
+@puffnfresh Skopeo is not related to Nix. It is used by many others project to manipulate container images (Docker, OCI, ...) across container image registries. One advantages of Hocker is that each layer is stored in the Nix store. This means if several images shares the same layer, it only exists one time. This is not currently the case with our implementation of `pullImage`, but I would like to also provide this with Skopeo (it can pull layer one per one).
