@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdf-quench: init at 1.0.5
-Date: Mon, 23 Apr 2018 18:54:12 +0000
-Message-ID: <39379.c383683998@nixpkgs.nixlore.dev>
-In-Reply-To: <39379@nixpkgs.nixlore.dev>
-References: <39379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecl_16_1_2: Adopt upstream error handling patch
+Date: Mon, 23 Apr 2018 18:57:52 +0000
+Message-ID: <39380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39379#issuecomment-383683998
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39380
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39379&attempt_id=bc091fdc-035e-4615-9040-b264942ebc65)
+###### Motivation for this change
 
-Attempted: pdf-quench
+Adopt an upstream fix for a infinite loop bug. This also disables `threadSupport` by default, since the package is only used by `maxima-ecl` anyways and that seems to work better (or at least the only package that depends on *that*, sage) without threading.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5/bin/pdf-quench
-shrinking RPATHs of ELF executables and libraries in /nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5/bin
-patching script interpreter paths in /nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5
-checking for references to /build in /nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5...
-wrapping `/nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5/bin/.pdf-quench-wrapped'...
-/nix/store/z9y161jh26s386qibwn3j0k5jyyhkp2m-pdf-quench-1.0.5
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39380
+base-commit: 42a9ba28d116420424e935668890d4d1e810d982
