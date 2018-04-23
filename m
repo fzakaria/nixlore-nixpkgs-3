@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
-Date: Mon, 23 Apr 2018 07:51:33 +0000
-Message-ID: <39195.c383486076@nixpkgs.nixlore.dev>
-In-Reply-To: <39195@nixpkgs.nixlore.dev>
-References: <39195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmime3: 3.0.5 -> 3.2.0
+Date: Mon, 23 Apr 2018 07:53:27 +0000
+Message-ID: <39357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#issuecomment-383486076
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39357
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39195&attempt_id=27d8e778-b124-4f31-8a47-5f90d0b05be7)
+###### Motivation for this change
 
-Attempted: vdirsyncer
+###### Things done
 
-Partial log (click to expand)
-```
-tests/storage/dav/test_carddav.py ssssssssssssssssssssssssssss           [ 91%]
-tests/storage/dav/test_main.py .................................         [100%]
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-=========================== slowest 3 test durations ===========================
-1.18s call     tests/storage/test_filesystem.py::TestFilesystemStorage::test_generic[VCARD]
-0.98s call     tests/storage/test_singlefile.py::TestSingleFileStorage::test_generic[VTODO]
-0.95s call     tests/storage/test_filesystem.py::TestFilesystemStorage::test_update_others_stay_the_same[VCARD]
-=================== 250 passed, 137 skipped in 30.93 seconds ===================
-bash codecov.sh -c -F storage
-/nix/store/q18mlwp6rhbp7dv51bvmw7785q6ajxwn-vdirsyncer-0.17.0a2
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39357
+base-commit: 54bcf06084254732e23104aed9636b011340b13e
