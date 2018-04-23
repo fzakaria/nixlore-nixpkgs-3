@@ -1,15 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools.pullImage: Skopeo pulls images by digest
-Date: Mon, 23 Apr 2018 03:18:34 +0000
-Message-ID: <38371.c383443223@nixpkgs.nixlore.dev>
-In-Reply-To: <38371@nixpkgs.nixlore.dev>
-References: <38371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
+Date: Mon, 23 Apr 2018 04:48:19 +0000
+Message-ID: <38535.c383453190@nixpkgs.nixlore.dev>
+In-Reply-To: <38535@nixpkgs.nixlore.dev>
+References: <38535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38371#issuecomment-383443223
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-383453190
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch really cool, thank you!
+There exists a magical tool `git blame` that shows who to mention.
+
+Anyway, as the author of that line, this LGTM. I guess zsh is usable without any custom prompt set now? When I wrote the module I borrowed that line from somewhere (Debian or Arch, I don't remember), so I wonder, do they not set it now too?
