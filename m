@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urh: 2.0.1 -> 2.0.2
-Date: Mon, 23 Apr 2018 14:53:06 +0000
-Message-ID: <39372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urh: 2.0.1 -> 2.0.2
+Date: Mon, 23 Apr 2018 14:53:07 +0000
+Message-ID: <39372.patch.5960919876e2@nixpkgs.nixlore.dev>
+In-Reply-To: <39372@nixpkgs.nixlore.dev>
+References: <39372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39372/commits/5960919876e2ae24fde9979587e7e936fd926610
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/bin/urh --version’ and found version 2.0.2
 - found 2.0.2 with grep in /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2
 - directory tree listing: https://gist.github.com/fd267c85c4f90f14b9af167c50b169a0
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39372
-base-commit: 7c3dc2f53fc837be79426f11c9133f73d15a05c4
+ pkgs/applications/misc/urh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/urh/default.nix b/pkgs/applications/misc/urh/default.nix
+index d2463616d677..fa2f16166446 100644
+--- a/pkgs/applications/misc/urh/default.nix
++++ b/pkgs/applications/misc/urh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urh-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jopohl";
+     repo = "urh";
+     rev = "v${version}";
+-    sha256 = "0mnnrxm49s77s1qg7zbfciw0525ipsl010sciqdw8a22jg1rfjh8";
++    sha256 = "1qqb31y65rd85rf3gvxxxy06hm89ary00km1ac84qz5bwm6n5fyb";
+   };
+ 
+   buildInputs = [ hackrf rtl-sdr ];
