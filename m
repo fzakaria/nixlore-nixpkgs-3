@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todo-txt-cli: 2.10 -> 2.11.0
-Date: Mon, 23 Apr 2018 15:05:23 +0000
-Message-ID: <39371.c383608636@nixpkgs.nixlore.dev>
-In-Reply-To: <39371@nixpkgs.nixlore.dev>
-References: <39371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.0.1 -> 2.0.2
+Date: Mon, 23 Apr 2018 15:06:04 +0000
+Message-ID: <39372.c383608848@nixpkgs.nixlore.dev>
+In-Reply-To: <39372@nixpkgs.nixlore.dev>
+References: <39372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39371#issuecomment-383608636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39372#issuecomment-383608848
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39371&attempt_id=a5cea47d-e94e-4638-a5fa-310bb9f2b4df)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39372&attempt_id=d35def70-2e12-4fac-9e88-00780a950cb5)
 
-Attempted: todo-txt-cli
+Attempted: urh
 
 Partial log (click to expand)
 ```
-install: creating directory '/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/etc/bash_completion.d'
-'todo_completion' -> '/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/etc/bash_completion.d/todo'
-install: creating directory '/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/etc/todo'
-'todo.cfg' -> '/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/etc/todo/config'
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/bin
-patching script interpreter paths in /nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0
-/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0/bin/todo.sh: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/z2h836mrg6ixqpxfnwk9r96xrji05lag-todo.txt-cli-2.11.0
+shrinking /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/lib/python3.6/site-packages/urh/dev/native/lib/hackrf.cpython-36m-x86_64-linux-gnu.so
+shrinking /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/lib/python3.6/site-packages/urh/cythonext/signalFunctions.cpython-36m-x86_64-linux-gnu.so
+shrinking /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/lib/python3.6/site-packages/urh/cythonext/util.cpython-36m-x86_64-linux-gnu.so
+shrinking /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/lib/python3.6/site-packages/urh/cythonext/path_creator.cpython-36m-x86_64-linux-gnu.so
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/lib  /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/bin
+patching script interpreter paths in /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2
+checking for references to /build in /nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2...
+wrapping `/nix/store/cs9vqxk0xqcpqcs10bbqhq6h7vdbmyny-urh-2.0.2/bin/urh'...
+postPatchMkspecs
 ```
