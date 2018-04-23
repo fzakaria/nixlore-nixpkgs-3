@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl_16_1_2: Adopt upstream error handling patch
-Date: Mon, 23 Apr 2018 22:45:47 +0000
-Message-ID: <39380.c383746504@nixpkgs.nixlore.dev>
-In-Reply-To: <39380@nixpkgs.nixlore.dev>
-References: <39380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: Use boehmgc
+Date: Mon, 23 Apr 2018 22:46:10 +0000
+Message-ID: <39391.c383746570@nixpkgs.nixlore.dev>
+In-Reply-To: <39391@nixpkgs.nixlore.dev>
+References: <39391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39380#issuecomment-383746504
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39391#issuecomment-383746570
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right. Well the current sage doesn't depend on this and the new version might build within the timeslot. Its tests will probably time out though, but not by a lot (its split in `sagelib` and `sage`, where `sage` just glues everything together and runs the testsuite).
+@GrahamcOfBorg build maxima-ecl
