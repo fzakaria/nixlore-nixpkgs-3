@@ -1,27 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
-Date: Mon, 23 Apr 2018 07:19:02 +0000
-Message-ID: <39195.rc183295416@nixpkgs.nixlore.dev>
-In-Reply-To: <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
-References: <39195@nixpkgs.nixlore.dev> <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: wait for udev to settle before starting networkd
+Date: Mon, 23 Apr 2018 07:19:16 +0000
+Message-ID: <39340.c383478168@nixpkgs.nixlore.dev>
+In-Reply-To: <39340@nixpkgs.nixlore.dev>
+References: <39340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#discussion_r183295416
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39340#issuecomment-383478168
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-> @@ -1,33 +1,61 @@
-> [...]
->    pythonPackages = python3Packages;
-> -in
-> -pythonPackages.buildPythonApplication rec {
-> -  version = "0.16.4";
-> +  version = "0.17.0a2";
->    name = "vdirsyncer-${version}";
-> -
->    src = fetchurl {
-
-`fetchPypi`
+Upstream systemd-networkd now renames network interfaces itself, which seems like a good idea, no?
+That would prevent race conditions, but require us to have different udev rules, when networkd is enabled vs. disabled.
