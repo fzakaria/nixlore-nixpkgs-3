@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: Use boehmgc
-Date: Mon, 23 Apr 2018 22:56:55 +0000
-Message-ID: <39391.c383748631@nixpkgs.nixlore.dev>
-In-Reply-To: <39391@nixpkgs.nixlore.dev>
-References: <39391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniguruma: remove darwin install_name patch
+Date: Mon, 23 Apr 2018 22:57:46 +0000
+Message-ID: <39393.c383748802@nixpkgs.nixlore.dev>
+In-Reply-To: <39393@nixpkgs.nixlore.dev>
+References: <39393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39391#issuecomment-383748631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39393#issuecomment-383748802
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39391&attempt_id=1f7ce12c-bf98-426b-aaf9-78c32245c5a9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39393&attempt_id=76ee6b2e-332a-41ae-996f-582fea1600bc)
 
-Attempted: maxima-ecl
+Attempted: oniguruma
 
 Partial log (click to expand)
 ```
-============================================================================
-make[3]: *** [Makefile:558: test-suite.log] Error 1
-make[3]: Leaving directory '/build/maxima-5.41.0/tests'
-make[2]: *** [Makefile:666: check-TESTS] Error 2
-make[2]: Leaving directory '/build/maxima-5.41.0/tests'
-make[1]: *** [Makefile:792: check-am] Error 2
-make[1]: Leaving directory '/build/maxima-5.41.0/tests'
-make: *** [Makefile:457: check-recursive] Error 1
-builder for '/nix/store/6d0rkj9myrdd2q4fh21v41rg6l9nvwjc-maxima-5.41.0.drv' failed with exit code 2
-error: build of '/nix/store/6d0rkj9myrdd2q4fh21v41rg6l9nvwjc-maxima-5.41.0.drv' failed
+-- Installing: /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2/share/README.md
+-- Installing: /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2/lib/pkgconfig/oniguruma.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2
+shrinking /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2/lib/libonig.so
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2/lib
+patching script interpreter paths in /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2
+checking for references to /build in /nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2...
+/nix/store/v8j1yh4bk663j1j4s0m2v6304zvx78l7-onig-6.8.2
 ```
