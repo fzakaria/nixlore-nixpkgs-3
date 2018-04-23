@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calc: cleanup expression
-Date: Mon, 23 Apr 2018 00:00:08 +0000
-Message-ID: <39351.c383422411@nixpkgs.nixlore.dev>
+Date: Mon, 23 Apr 2018 00:00:33 +0000
+Message-ID: <39351.c383422439@nixpkgs.nixlore.dev>
 In-Reply-To: <39351@nixpkgs.nixlore.dev>
 References: <39351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39351#issuecomment-383422411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39351#issuecomment-383422439
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39351&attempt_id=c4c8daef-7c95-41ff-9c43-c03491db3057)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39351&attempt_id=a89ed725-f53e-4813-ab15-03315b94d837)
 
 Attempted: calc
 
 Partial log (click to expand)
 ```
- E_FUNC size_t memsize(VALUE *vp);
-        ^~~~~~
-../value.h:526:47: error: unknown type name 'size_t'
- E_FUNC STRING *stringncpy(STRING *, STRING *, size_t);
-                                               ^~~~~~
-make[1]: *** [<builtin>: c_devnull.o] Error 1
-make[1]: Leaving directory '/build/calc-2.12.6.6/custom'
-make: *** [Makefile:3786: custom/.all] Error 2
-builder for '/nix/store/3c83l4syxv83faqqdgn5bwdcgymsh9k6-calc-2.12.6.6.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/3c83l4syxv83faqqdgn5bwdcgymsh9k6-calc-2.12.6.6.drv' failed
+installed /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/include/have_rusage.h
+installed /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/include/have_strdup.h
+installed /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/include/have_unused.h
+installed /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/share/man/man1/calc.1
+post-installation fixup
+gzipping man pages under /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/lib  /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6/bin
+patching script interpreter paths in /nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6
+/nix/store/ad5lqzrway8fk15vp4fr9yda9njnr4cf-calc-2.12.6.6
 ```
