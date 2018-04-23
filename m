@@ -1,31 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pdf-quench: use poppler_gi from top-level
-Date: Mon, 23 Apr 2018 18:39:52 +0000
-Message-ID: <39379.patch.1478878caba8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pdf-quench: init at 1.0.5
+Date: Mon, 23 Apr 2018 18:51:32 +0000
+Message-ID: <39379.c383683153@nixpkgs.nixlore.dev>
 In-Reply-To: <39379@nixpkgs.nixlore.dev>
 References: <39379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39379/commits/1478878caba8c9c73780d3615cd1dea6a1686593
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39379#issuecomment-383683153
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdf-quench/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39379&attempt_id=abf1dff6-641b-4fa6-926f-d08fc63e61ce)
 
-diff --git a/pkgs/applications/misc/pdf-quench/default.nix b/pkgs/applications/misc/pdf-quench/default.nix
-index 291ab241b084..c567a7903b81 100644
---- a/pkgs/applications/misc/pdf-quench/default.nix
-+++ b/pkgs/applications/misc/pdf-quench/default.nix
-@@ -16,7 +16,7 @@ pythonPackages.buildPythonApplication rec {
-     gtk3
-     gobjectIntrospection
-     goocanvas2
--    (poppler.override { introspectionSupport = true; })
-+    poppler_gi
-   ];
-   propagatedBuildInputs = with pythonPackages; [ pygobject3 pypdf2 ];
- 
+Attempted: pdf-quench
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5/bin/pdf-quench
+shrinking RPATHs of ELF executables and libraries in /nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5/bin
+patching script interpreter paths in /nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5
+checking for references to /build in /nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5...
+wrapping `/nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5/bin/.pdf-quench-wrapped'...
+/nix/store/jb47xxiriik09drlprdpsxvc9dqa2wbg-pdf-quench-1.0.5
+```
