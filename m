@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqldeveloper: add desktop item
-Date: Mon, 23 Apr 2018 13:27:31 +0000
-Message-ID: <39368.c383574665@nixpkgs.nixlore.dev>
-In-Reply-To: <39368@nixpkgs.nixlore.dev>
-References: <39368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
+Date: Mon, 23 Apr 2018 13:37:24 +0000
+Message-ID: <39336.rc183396884@nixpkgs.nixlore.dev>
+In-Reply-To: <39336.rc183365750@nixpkgs.nixlore.dev>
+References: <39336@nixpkgs.nixlore.dev> <39336.rc183365750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39368#issuecomment-383574665
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#discussion_r183396884
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39368&attempt_id=476e4e58-86a1-4c29-9a5f-8ef2dd73a0fa)
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -1,59 +1,68 @@
+> [...]
+> -
+> -    lvm2 libgcrypt libarchive libgpgerror libuuid iptables.dev apt dpkg
+> -    lzma lz4 bzip2 rpm beecrypt augeas libxml2 sleuthkit
+> -    yara lldpd google-gflags thrift boost
+> -    cpp-netlib glog gbenchmark snappy openssl linenoise-ng
+> -    file doxygen devicemapper cryptsetup
+> -    gtest sqlite
+> +    }).dev
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sqldeveloper
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+`.dev` is the output of the derivation which contains the development headers. Just search with `rg "\.dev"` the `nixpkgs` repo and you'll see that this is needed sometimes (Obviously the `aws-sdk` doesn't provide the headers in `out`)
