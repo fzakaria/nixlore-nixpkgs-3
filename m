@@ -1,82 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abootimg: init at 0.6
-Date: Mon, 23 Apr 2018 11:54:35 +0000
-Message-ID: <39362.patch.1b4027c6fcaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abootimg: init at 0.6
+Date: Mon, 23 Apr 2018 12:04:57 +0000
+Message-ID: <39362.c383551448@nixpkgs.nixlore.dev>
 In-Reply-To: <39362@nixpkgs.nixlore.dev>
 References: <39362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39362/commits/1b4027c6fcaf73b7e1ed83bbe728827a83f1be47
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39362#issuecomment-383551448
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/abootimg/default.nix | 43 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/mobile/abootimg/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39362&attempt_id=25701f26-aefc-4f1e-94a2-bf1983d99f86)
 
-diff --git a/pkgs/development/mobile/abootimg/default.nix b/pkgs/development/mobile/abootimg/default.nix
-new file mode 100644
-index 000000000000..a2ddda34347a
---- /dev/null
-+++ b/pkgs/development/mobile/abootimg/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, coreutils, cpio, findutils, gzip, makeWrapper, utillinux }:
-+
-+let
-+  version = "0.6";
-+in
-+stdenv.mkDerivation {
-+  name = "abootimg-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "ggrandou";
-+    repo = "abootimg";
-+    rev = "7e127fee6a3981f6b0a50ce9910267cd501e09d4";
-+    sha256 = "1qgx9fxwhylgnixzkz2mzv2707f65qq7rar2rsqak536vhig1z9a";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper utillinux ];
-+
-+  postPatch = ''
-+    cat <<EOF > version.h
-+    #define VERSION_STR "${version}"
-+    EOF
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install -D -m 755 abootimg $out/bin
-+    install -D -m444 ./debian/abootimg.1 $out/share/man/man1/abootimg.1;
-+
-+    install -D -m 755 abootimg-pack-initrd $out/bin
-+    wrapProgram $out/bin/abootimg-pack-initrd --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils cpio findutils gzip ]}
-+
-+    install -D -m 755 abootimg-unpack-initrd $out/bin
-+    wrapProgram $out/bin/abootimg-unpack-initrd --prefix PATH : ${stdenv.lib.makeBinPath [ cpio gzip ]}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/ggrandou/abootimg;
-+    description = "Manipulate Android Boot Images";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.flokli ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35e320dc31fc..940a3672f198 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -688,6 +688,8 @@ with pkgs;
-     pkgs_i686 = pkgsi686Linux;
-   };
- 
-+  abootimg = callPackage ../development/mobile/abootimg {};
-+
-   adbfs-rootless = callPackage ../development/mobile/adbfs-rootless {
-     adb = androidenv.platformTools;
-   };
+Attempted: abootimg
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6
+shrinking /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6/bin/abootimg
+gzipping man pages under /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6/bin
+patching script interpreter paths in /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6
+/nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6/bin/.abootimg-pack-initrd-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6/bin/.abootimg-unpack-initrd-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6...
+/nix/store/hjgzr3z5g7lmqf5hk18jylhhp16nsq77-abootimg-0.6
+```
