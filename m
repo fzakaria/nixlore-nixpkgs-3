@@ -1,15 +1,25 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub inconsistent hash
-Date: Mon, 23 Apr 2018 07:11:55 +0000
-Message-ID: <39308.c383476476@nixpkgs.nixlore.dev>
-In-Reply-To: <39308@nixpkgs.nixlore.dev>
-References: <39308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
+Date: Mon, 23 Apr 2018 07:12:11 +0000
+Message-ID: <39195.rc183293983@nixpkgs.nixlore.dev>
+In-Reply-To: <39195.rc182997745@nixpkgs.nixlore.dev>
+References: <39195@nixpkgs.nixlore.dev> <39195.rc182997745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39308#issuecomment-383476476
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#discussion_r183293983
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eg. https://github.com/NixOS/nixpkgs/pull/26280#issuecomment-305994443
+> diff --git a/pkgs/development/python-modules/milksnake/default.nix b/pkgs/development/python-modules/milksnake/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, buildPythonPackage, fetchurl, cffi }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "milksnake";
+> +  version = "0.1.1";
+> +
+> +  src = fetchurl {
+
+found a fix
