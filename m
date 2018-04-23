@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sabnzbd: 2.3.2 -> 2.3.3
-Date: Mon, 23 Apr 2018 16:06:14 +0000
-Message-ID: <39374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sabnzbd: 2.3.2 -> 2.3.3
+Date: Mon, 23 Apr 2018 16:06:15 +0000
+Message-ID: <39374.patch.ffd428b5a099@nixpkgs.nixlore.dev>
+In-Reply-To: <39374@nixpkgs.nixlore.dev>
+References: <39374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39374/commits/ffd428b5a099838697e9d6c6da0bf40163dccda2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,29 @@ These checks were done:
 - ran ‘/nix/store/rl41iqq34y5lbia598awnnr5zlqvn7p0-sabnzbd-2.3.3/bin/sabnzbd --help’ got 0 exit code
 - found 2.3.3 with grep in /nix/store/rl41iqq34y5lbia598awnnr5zlqvn7p0-sabnzbd-2.3.3
 - directory tree listing: https://gist.github.com/06ad54e65a99a41896933852c69b59c1
-
-
-
-cc @fridh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39374
-base-commit: d0b24f28fa364ff758f86f2f742f80e0f0e603a2
+ pkgs/servers/sabnzbd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
+index d46f5677b9f0..1b5a8c24424a 100644
+--- a/pkgs/servers/sabnzbd/default.nix
++++ b/pkgs/servers/sabnzbd/default.nix
+@@ -4,7 +4,7 @@ let
+   pythonEnv = python2.withPackages(ps: with ps; [ cryptography cheetah yenc ]);
+   path = stdenv.lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
+ in stdenv.mkDerivation rec {
+-  version = "2.3.2";
++  version = "2.3.3";
+   pname = "sabnzbd";
+   name = "${pname}-${version}";
+ 
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "0c0ap8bygvz643fgfvvmwshcyfblq2c5jziqwgpf30g6rsbfv2v0";
++    sha256 = "0za4xjc4x44f7i30r86bbza3zppid333ifwzp5h526w3zak1lal8";
+   };
+ 
+   buildInputs = [ pythonEnv makeWrapper ];
