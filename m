@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todo-txt-cli: 2.10 -> 2.11.0
-Date: Mon, 23 Apr 2018 14:48:33 +0000
-Message-ID: <39371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todo-txt-cli: 2.10 -> 2.11.0
+Date: Mon, 23 Apr 2018 14:48:34 +0000
+Message-ID: <39371.patch.ccffc7a5dda7@nixpkgs.nixlore.dev>
+In-Reply-To: <39371@nixpkgs.nixlore.dev>
+References: <39371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39371/commits/ccffc7a5dda79caa29bb62ce27d5cca8056e5d03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.11.0 with grep in /nix/store/ws0k0b3kcl4j2aainnn8xg1vnx803s9c-todo.txt-cli-2.11.0
 - directory tree listing: https://gist.github.com/37dad7ad49e196a469453b0b6a4ddb16
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39371
-base-commit: 7c3dc2f53fc837be79426f11c9133f73d15a05c4
+ pkgs/applications/office/todo.txt-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/todo.txt-cli/default.nix b/pkgs/applications/office/todo.txt-cli/default.nix
+index faecc3f4227b..77a602954438 100644
+--- a/pkgs/applications/office/todo.txt-cli/default.nix
++++ b/pkgs/applications/office/todo.txt-cli/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ let
+-  version = "2.10";
++  version = "2.11.0";
+ in stdenv.mkDerivation {
+   name = "todo.txt-cli-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/ginatrapani/todo.txt-cli/releases/download/v${version}/todo.txt_cli-${version}.tar.gz";
+-    sha256 = "1agn4zzbizrrylvbfi053b5mpb39bvl1gzziw08xibzfdyi1g55m";
++    sha256 = "0majx8lcvhh8ji54qi0sxr833wchdss95fjc92byd8g3lfz27rsz";
+   };
+ 
+   installPhase = ''
