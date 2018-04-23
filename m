@@ -1,37 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motuclient: 1.4.00 -> 1.5.00
-Date: Mon, 23 Apr 2018 08:53:04 +0000
-Message-ID: <39360.patch.9b5793790eb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motuclient: 1.4.00 -> 1.5.00
+Date: Mon, 23 Apr 2018 09:03:34 +0000
+Message-ID: <39360.c383505608@nixpkgs.nixlore.dev>
 In-Reply-To: <39360@nixpkgs.nixlore.dev>
 References: <39360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39360/commits/9b5793790eb1b12fe4aa6b2ec259b3b5f9e8ba01
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39360#issuecomment-383505608
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/motu-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39360&attempt_id=945377bc-b355-4edc-a23b-4fa57e353572)
 
-diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
-index 0d5c79fde900..0994bb1ca38d 100644
---- a/pkgs/applications/science/misc/motu-client/default.nix
-+++ b/pkgs/applications/science/misc/motu-client/default.nix
-@@ -1,11 +1,11 @@
- { python27Packages, fetchurl, lib } :
- python27Packages.buildPythonApplication rec {
--  name = "motu-client-${version}";
--  version = "1.4.00";
-+  pname = "motu-client";
-+  version = "1.5.00";
- 
-   src = fetchurl {
-     url = "https://github.com/quiet-oceans/motuclient-setuptools/archive/${version}.tar.gz";
--    sha256 = "0v0h90mylhaamd1vm4nc64q63vmlafhijm47hs0xfam33y1q2yvb";
-+    sha256 = "1iqsws3wa2gpb36ms21xmaxfi83i8p8cdya4cxpn4r47c8mz74x8";
-   };
- 
-   meta = with lib; {
+Attempted: motuclient
+
+Partial log (click to expand)
+```
+writing dependency_links to motu_client.egg-info/dependency_links.txt
+reading manifest file 'motu_client.egg-info/SOURCES.txt'
+writing manifest file 'motu_client.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/2c39j76xsqykirmnf8jcw3knmnv3b6fj-motu-client-1.5.00
+```
