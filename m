@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
-Date: Mon, 23 Apr 2018 07:58:14 +0000
-Message-ID: <39195.rc183304166@nixpkgs.nixlore.dev>
-In-Reply-To: <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
-References: <39195@nixpkgs.nixlore.dev> <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.6.0 -> 0.6.1
+Date: Mon, 23 Apr 2018 07:58:42 +0000
+Message-ID: <39359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#discussion_r183304166
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39359
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-> @@ -1,33 +1,61 @@
-> [...]
-> +  version = "0.17.0a2";
-> +  pname = "vdirsyncer";
-> +  src = pythonPackages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0y464rsx5la6bp94z2g0nnkbl4nwfya08abynvifw4c84vs1gr4q";
->    };
-> +  native = rustPlatform.buildRustPackage {
-> +    name = pname + "-native";
+###### Things done
 
-`+ "-" + version`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39359
+base-commit: 54bcf06084254732e23104aed9636b011340b13e
