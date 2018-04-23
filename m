@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd doesn't work for EFI updates
-Date: Mon, 23 Apr 2018 21:39:57 +0000
-Message-ID: <39386.c383732018@nixpkgs.nixlore.dev>
-In-Reply-To: <39386@nixpkgs.nixlore.dev>
-References: <39386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-enter: Ensures presence of full /sys tree. (for efivarfs)
+Date: Mon, 23 Apr 2018 21:42:12 +0000
+Message-ID: <39342.merged.1524519732@nixpkgs.nixlore.dev>
+In-Reply-To: <39342@nixpkgs.nixlore.dev>
+References: <39342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-383732018
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39342
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dtzWill, @moredtea since they investigated the UEFI support in https://github.com/NixOS/nixpkgs/pull/35065
-
-By the way, fwupd is not really my area of interest, I am mostly touching it because GNOME Software depends on it. Would someone be willing to become a dedicated maintainer for it?
+Merged into master as 6048470df168fd146b4c7b96c6254fd9646611e5.
