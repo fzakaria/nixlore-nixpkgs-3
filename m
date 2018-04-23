@@ -1,19 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: 2.5.2 -> 3.2.2
-Date: Mon, 23 Apr 2018 08:25:08 +0000
-Message-ID: <39336.c383494869@nixpkgs.nixlore.dev>
-In-Reply-To: <39336@nixpkgs.nixlore.dev>
-References: <39336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
+Date: Mon, 23 Apr 2018 08:39:42 +0000
+Message-ID: <39195.c383499012@nixpkgs.nixlore.dev>
+In-Reply-To: <39195@nixpkgs.nixlore.dev>
+References: <39195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39336#issuecomment-383494869
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#issuecomment-383499012
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Thanks a lot for doing that bump! I'll soon give this a try as well :-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39195&attempt_id=b0210818-39bf-4476-a178-3839f24f2053)
 
-I recently filed https://github.com/facebook/osquery/pull/4267 adding support for NixOS to `tools/get_platform.py`, mainly for building osquery outside the sandbox (as `/etc/os-release` shouldn't be accessible from the sandbox anyways), but this might help upstreaming some other patches as well, and also get some insight in the "quite odd dependency management" mentioned there - for example, we use `sqlite` from nixpkgs instead of the one from `third-party`.
+Attempted: vdirsyncer
 
-Can you set `OSQUERY_PLATFORM` instead of applying `pkgs/tools/system/osquery/platform-nixos.patch`?
+Partial log (click to expand)
+```
+tests/storage/dav/test_carddav.py ssssssssssssssssssssssssssss           [ 91%]
+tests/storage/dav/test_main.py .................................         [100%]
+
+=========================== slowest 3 test durations ===========================
+2.26s call     tests/storage/test_filesystem.py::TestFilesystemStorage::test_generic[VEVENT]
+1.04s call     tests/storage/test_singlefile.py::TestSingleFileStorage::test_generic[VEVENT]
+0.98s call     tests/storage/test_http_with_singlefile.py::TestHttpStorage::test_generic[VTODO]
+=================== 250 passed, 137 skipped in 33.28 seconds ===================
+bash codecov.sh -c -F storage
+/nix/store/x0lxcgpl5zw8lli149zrp5ws6aq4mmzh-vdirsyncer-0.17.0a2
+```
