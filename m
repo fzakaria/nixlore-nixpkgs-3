@@ -1,17 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "johnchildren" <johnchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
-Date: Mon, 23 Apr 2018 04:58:54 +0000
-Message-ID: <38535.c383454420@nixpkgs.nixlore.dev>
-In-Reply-To: <38535@nixpkgs.nixlore.dev>
-References: <38535@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Oni (react based IDE)
+Date: Mon, 23 Apr 2018 07:19:36 +0000
+Message-ID: <38231.c383478229@nixpkgs.nixlore.dev>
+In-Reply-To: <38231@nixpkgs.nixlore.dev>
+References: <38231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-383454420
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-383478229
+X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Your snippet works well only for a very small number of prompts.
+Looking again at this, it seems Oni has tarball releases which we could use in a similar way to VSCode's nix expression: https://github.com/thorerik/nixpkgs/blob/master/pkgs/applications/editors/vscode/default.nix
 
-Something like this should be done by inspecting terminfo. `walters` was a nice single-line prompt that did all the right things on `linux`, `rxvt*`, `tmux`, and the serial tty (e.g. picocom) by default (before they broke it).
+This should be all we need to "build" it, but I'm not sure how much of the VSCode expression we would need to duplicate.
