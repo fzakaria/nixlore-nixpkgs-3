@@ -1,15 +1,27 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revamp Agda builder, add documentation
-Date: Mon, 23 Apr 2018 07:17:50 +0000
-Message-ID: <39318.c383477846@nixpkgs.nixlore.dev>
-In-Reply-To: <39318@nixpkgs.nixlore.dev>
-References: <39318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] Vdirsyncer update
+Date: Mon, 23 Apr 2018 07:18:38 +0000
+Message-ID: <39195.rc183295333@nixpkgs.nixlore.dev>
+In-Reply-To: <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
+References: <39195@nixpkgs.nixlore.dev> <39195.patch.49f55fa33759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39318#issuecomment-383477846
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39195#discussion_r183295333
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu Can you point that part out to me? Is it the `passthru` bit? Thanks for taking a look.
+> diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
+> @@ -1,33 +1,61 @@
+> [...]
+> +    name = name + "-native";
+> +    inherit src;
+> +    sourceRoot = name + "/rust";
+> +    cargoSha256 = "1cr7xs11gbsc3x5slga9qahchwc22qq49amf28g4jgs9lzf57qis";
+> +    postInstall = ''
+> +      mkdir $out/include $out/lib
+> +      cp $out/bin/libvdirsyncer_rustext* $out/lib
+> +      rm -r $out/bin
+
+`rmdir`?
