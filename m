@@ -1,30 +1,26 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gpgme: 1.10.0 -> 1.11.1
-Date: Mon, 23 Apr 2018 15:20:29 +0000
-Message-ID: <39369.c383613890@nixpkgs.nixlore.dev>
+Date: Mon, 23 Apr 2018 15:25:58 +0000
+Message-ID: <39369.c383615759@nixpkgs.nixlore.dev>
 In-Reply-To: <39369@nixpkgs.nixlore.dev>
 References: <39369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39369#issuecomment-383613890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39369#issuecomment-383615759
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39369&attempt_id=cfd145be-9928-404d-8771-48b6df6fb754)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39369&attempt_id=b3a60133-8a26-4715-a602-db97cb1bcf66)
 
-Attempted: gpgme
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: systemd
+Attempted: gpgme, systemd
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `systemd' because:
-[31;1merror:[0m while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13896:13:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/systemd/default.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/systemd/default.nix[0m:14:1
-
-/nix/store/8ymxi6i81sajfxzqva190940ha8a8rkl-gpgme-1.11.1
+these derivations will be built:
+  /nix/store/9wjc5y14kgjl84zzwxjajjnrwsc1z985-gpgme-1.11.1.drv
+waiting for locks or build slots...
+/nix/store/612wj1c67xrvwpw7lzf0dw87mhxh56kj-gpgme-1.11.1
+/nix/store/q3rcqzh06sz3li8p5wrq8wbzavk6mll5-systemd-237
 ```
