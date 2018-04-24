@@ -1,19 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/keymap: improve keymap tests
-Date: Tue, 24 Apr 2018 19:39:29 +0000
-Message-ID: <39400.c384054627@nixpkgs.nixlore.dev>
-In-Reply-To: <39400@nixpkgs.nixlore.dev>
-References: <39400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
+Date: Tue, 24 Apr 2018 19:41:11 +0000
+Message-ID: <39420.rc183855740@nixpkgs.nixlore.dev>
+In-Reply-To: <39420.rc183850137@nixpkgs.nixlore.dev>
+References: <39420@nixpkgs.nixlore.dev> <39420.rc183850137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39400#issuecomment-384054627
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r183855740
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're not dreaming, I saw the error too ... But I doubt someone restarted that job. No idea what happened.
+> diff --git a/pkgs/os-specific/linux/tcp-wrappers/default.nix b/pkgs/os-specific/linux/tcp-wrappers/default.nix
+> @@ -20,6 +20,7 @@ in stdenv.mkDerivation rec {
+>    prePatch = ''
+>      tar -xaf $debian
+>      patches="$(cat debian/patches/series | sed 's,^,debian/patches/,') $patches"
+> +    substituteInPlace Makefile --replace "AR	= ar" "AR = ${stdenv.cc.targetPrefix}ar"
 
-> And I'm not sure it looked to me like a deterministic error. Could it be that the property in question does not exist if we ask too fast?
-
-Maybe. The only thing I found in xdotool doc is that `windowactivate` may not work with all window managers.
+FWIW it might be best (if you disagree nevermind it's basically the same) if instead of patching the Makefile we just add `"AR:=${stdenv.cc.targetPrefix}ar"`,  or `"AR:=$(AR)"` actually, to makeFlags?
