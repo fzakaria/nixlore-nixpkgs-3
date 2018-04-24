@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maxima-ecl: Disable failing tests
-Date: Tue, 24 Apr 2018 09:47:05 +0000
-Message-ID: <39398.c383871720@nixpkgs.nixlore.dev>
+Date: Tue, 24 Apr 2018 09:47:09 +0000
+Message-ID: <39398.c383871746@nixpkgs.nixlore.dev>
 In-Reply-To: <39398@nixpkgs.nixlore.dev>
 References: <39398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39398#issuecomment-383871720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39398#issuecomment-383871746
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39398&attempt_id=66e875f5-7242-4a4d-9467-994f415ed80f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39398&attempt_id=2f89874a-9c98-437e-bed4-938e8a3b2c67)
 
-Attempted: maxima-ecl
+The following builds were skipped because they don't evaluate on x86_64-darwin: maxima-ecl
 
 Partial log (click to expand)
 ```
-/nix/store/l8gljz8wjh8s996j0ygsv08r75kk1vv1-maxima-5.41.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
