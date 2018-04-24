@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latte-dock: 0.7.4 -> 0.7.5
-Date: Tue, 24 Apr 2018 18:47:45 +0000
-Message-ID: <39418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-dock: 0.7.4 -> 0.7.5
+Date: Tue, 24 Apr 2018 18:47:46 +0000
+Message-ID: <39418.patch.a5e9b8dadc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <39418@nixpkgs.nixlore.dev>
+References: <39418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39418/commits/a5e9b8dadc3e9ffd923f08861b9f88e572d31d7d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,29 @@ These checks were done:
 - ran ‘/nix/store/6nvkkskm7j4ngqfy722ajp289gqhg1a9-latte-dock-0.7.5/bin/latte-dock --help’ got 0 exit code
 - found 0.7.5 with grep in /nix/store/6nvkkskm7j4ngqfy722ajp289gqhg1a9-latte-dock-0.7.5
 - directory tree listing: https://gist.github.com/8f58b4f85d4c80752b6d66e912ce92c0
-
-
-
-cc @benley for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39418
-base-commit: e630e9da793adc42294f91fae2a4ab6dc682c569
+ pkgs/applications/misc/latte-dock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+index 1867ec3a9c62..eafe0b9b5c64 100644
+--- a/pkgs/applications/misc/latte-dock/default.nix
++++ b/pkgs/applications/misc/latte-dock/default.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation, lib, cmake, xorg, plasma-framework, fetchFromGitHub
+ , extra-cmake-modules, karchive, kwindowsystem, qtx11extras, kcrash }:
+ 
+-let version = "0.7.4"; in
++let version = "0.7.5"; in
+ 
+ mkDerivation {
+   name = "latte-dock-${version}";
+@@ -10,7 +10,7 @@ mkDerivation {
+     owner = "psifidotos";
+     repo = "Latte-Dock";
+     rev = "v${version}";
+-    sha256 = "0w4fphgpdvql31wrypxyfahmr4cv5ap96wjc4270yyawnrqrx0y6";
++    sha256 = "0fblbx6qk4miag1mhiyns7idsw03p9pj3xc3xxxnb5rpj1fy0ifv";
+   };
+ 
+   buildInputs = [ plasma-framework xorg.libpthreadstubs xorg.libXdmcp xorg.libSM ];
