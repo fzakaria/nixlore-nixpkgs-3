@@ -1,40 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnfsidmap: add missing include, fix w/musl
-Date: Tue, 24 Apr 2018 22:02:13 +0000
-Message-ID: <39443.patch.8d5d09da21ce@nixpkgs.nixlore.dev>
-In-Reply-To: <39443@nixpkgs.nixlore.dev>
-References: <39443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: use local copy of patch to fix w/musl
+Date: Tue, 24 Apr 2018 22:08:15 +0000
+Message-ID: <39442.c384095697@nixpkgs.nixlore.dev>
+In-Reply-To: <39442@nixpkgs.nixlore.dev>
+References: <39442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39443/commits/8d5d09da21ceaf3a9d4fccd610ed85ee7adc27af
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39442#issuecomment-384095697
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnfsidmap/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39442&attempt_id=e325d9a1-4496-42f5-ac10-601d59a74722)
 
-diff --git a/pkgs/development/libraries/libnfsidmap/default.nix b/pkgs/development/libraries/libnfsidmap/default.nix
-index 74562ebe1326..ce21cda4a5d4 100644
---- a/pkgs/development/libraries/libnfsidmap/default.nix
-+++ b/pkgs/development/libraries/libnfsidmap/default.nix
-@@ -2,12 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "libnfsidmap-0.25";
--  
-+
-   src = fetchurl {
-     url = "http://www.citi.umich.edu/projects/nfsv4/linux/libnfsidmap/${name}.tar.gz";
-     sha256 = "1kzgwxzh83qi97rblcm9qj80cdvnv8kml2plz0q103j0hifj8vb5";
-   };
- 
-+  postPatch = ''
-+    sed -i '1i#include <sys/types.h>' cfg.h
-+  '';
-+
-   preConfigure =
-     ''
-       configureFlags="--with-pluginpath=$out/lib/libnfsidmap"
+The following builds were skipped because they don't evaluate on x86_64-darwin: glibc
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `glibc' because:
+[31;1merror:[0m while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:9009:11:
+while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
+while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/glibc/default.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
+assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/glibc/default.nix[0m:8:1
+
+```
