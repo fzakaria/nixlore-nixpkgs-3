@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appstream-glib: 0.7.7 -> 0.7.8
-Date: Tue, 24 Apr 2018 22:35:51 +0000
-Message-ID: <39451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appstream-glib: 0.7.7 -> 0.7.8
+Date: Tue, 24 Apr 2018 22:35:52 +0000
+Message-ID: <39451.patch.b5bfd8a17317@nixpkgs.nixlore.dev>
+In-Reply-To: <39451@nixpkgs.nixlore.dev>
+References: <39451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39451/commits/b5bfd8a173175d7a36e4399db3dde4e0e4cb4408
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.7.8 with grep in /nix/store/52vkj80m85n3jhzbqhw5abxdrqqac2yk-appstream-glib-0.7.8
 - directory tree listing: https://gist.github.com/c3d5906e2b4ff1a38510f114a6c58819
-
-
-
-cc @lethalman @matthewbauer for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39451
-base-commit: 7139c65c88bb24095fac1af34a1e4780eb224dfd
+ pkgs/development/libraries/appstream-glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
+index 2499a424c85c..6ad6b158826f 100644
+--- a/pkgs/development/libraries/appstream-glib/default.nix
++++ b/pkgs/development/libraries/appstream-glib/default.nix
+@@ -4,7 +4,7 @@
+ , libuuid, json-glib, meson, gperf, ninja
+ }:
+ stdenv.mkDerivation rec {
+-  name = "appstream-glib-0.7.7";
++  name = "appstream-glib-0.7.8";
+ 
+   outputs = [ "out" "dev" "man" "installedTests" ];
+   outputBin = "dev";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     owner = "hughsie";
+     repo = "appstream-glib";
+     rev = stdenv.lib.replaceStrings ["." "-"] ["_" "_"] name;
+-    sha256 = "127m5ds355i1vfvmn9nd4zqqnqm16jpqcn4p2p2pvn7i4wqxra40";
++    sha256 = "10hcl3sl3g8ajg9mssq3g4dbzz0d4b2ybimrcq71cpycqrqhilhx";
+   };
+ 
+   nativeBuildInputs = [
