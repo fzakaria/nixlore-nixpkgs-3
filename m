@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdupes: 1.9 -> 1.10
-Date: Tue, 24 Apr 2018 20:08:16 +0000
-Message-ID: <39434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdupes: 1.9 -> 1.10
+Date: Tue, 24 Apr 2018 20:08:17 +0000
+Message-ID: <39434.patch.2aa4c1514e93@nixpkgs.nixlore.dev>
+In-Reply-To: <39434@nixpkgs.nixlore.dev>
+References: <39434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39434/commits/2aa4c1514e93f286a72588d42d7d3b926efc2222
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - ran ‘/nix/store/dcdj2ipjj5qa0sspf0p5nxdxhsv9j5g8-jdupes-1.10/bin/jdupes help’ got 0 exit code
 - found 1.10 with grep in /nix/store/dcdj2ipjj5qa0sspf0p5nxdxhsv9j5g8-jdupes-1.10
 - directory tree listing: https://gist.github.com/1c1bb095e8f7237f06f927b1c89ffa23
-
-
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39434
-base-commit: 4aefe8a48aa3ab50e8bd44482b67d0d8601c2b45
+ pkgs/tools/misc/jdupes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
+index 4410d1e3cd4e..789835c2edad 100644
+--- a/pkgs/tools/misc/jdupes/default.nix
++++ b/pkgs/tools/misc/jdupes/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jdupes-${version}";
+-  version = "1.9";
++  version = "1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "jbruchon";
+     repo  = "jdupes";
+     rev   = "v${version}";
+-    sha256 = "0z6hb4jva0pnk5fb1p59qwyglgrpxgpnz4djq3g00y5yxv3sj9z9";
++    sha256 = "11anlfgssiykfzi3xg7r7kgni15y74ag2b5d5j2kawsa3kb166vf";
+     # Unicode file names lead to different checksums on HFS+ vs. other
+     # filesystems because of unicode normalisation. The testdir
+     # directories have such files and will be removed.
