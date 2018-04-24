@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introducing NetBSD userland
-Date: Tue, 24 Apr 2018 19:46:01 +0000
-Message-ID: <38822.merged.1524599161@nixpkgs.nixlore.dev>
+Date: Tue, 24 Apr 2018 19:48:57 +0000
+Message-ID: <38822.c384057267@nixpkgs.nixlore.dev>
 In-Reply-To: <38822@nixpkgs.nixlore.dev>
 References: <38822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-384057267
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab92a474a9e38c5edb8ece0dd6774d966cd4557d.
+yay!!
+
+If you weren't already, can you make a PR with your unix-tools changes? I'd like to keep track of them and was planning to build on them once I have some time.  Mark `[WIP]` or w/e as appropriate, I'm not sure where they stand exactly.
+
+Woohoo re:NetBSD!
