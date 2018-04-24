@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Node: Init mathjax, threejs
-Date: Tue, 24 Apr 2018 13:42:41 +0000
-Message-ID: <39405.c383935152@nixpkgs.nixlore.dev>
-In-Reply-To: <39405@nixpkgs.nixlore.dev>
-References: <39405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jira: init at 1.0.17
+Date: Tue, 24 Apr 2018 13:43:12 +0000
+Message-ID: <39363.c383935342@nixpkgs.nixlore.dev>
+In-Reply-To: <39363@nixpkgs.nixlore.dev>
+References: <39363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39405#issuecomment-383935152
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39363#issuecomment-383935342
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nox-review` fails evaluation of `base16-builder` in `node-packages-generated.nix`.
+Sure thing @nlewo. All done now :)
