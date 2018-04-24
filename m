@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.entrypoints: Fix buildInputs
-Date: Tue, 24 Apr 2018 22:42:08 +0000
-Message-ID: <39449.c384102737@nixpkgs.nixlore.dev>
-In-Reply-To: <39449@nixpkgs.nixlore.dev>
-References: <39449@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty using separate repository?
+Date: Tue, 24 Apr 2018 22:45:32 +0000
+Message-ID: <39446.c384103332@nixpkgs.nixlore.dev>
+In-Reply-To: <39446@nixpkgs.nixlore.dev>
+References: <39446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39449#issuecomment-384102737
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39446#issuecomment-384103332
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but I would've removed the `[ ]` instead.
+/cc @Mic92
