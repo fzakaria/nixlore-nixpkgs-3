@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osrm-backend: 5.16.4 -> 5.17.2
-Date: Tue, 24 Apr 2018 17:18:16 +0000
-Message-ID: <39411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osrm-backend: 5.16.4 -> 5.17.2
+Date: Tue, 24 Apr 2018 17:18:17 +0000
+Message-ID: <39411.patch.378630f477cc@nixpkgs.nixlore.dev>
+In-Reply-To: <39411@nixpkgs.nixlore.dev>
+References: <39411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39411/commits/378630f477cc6e141bcc447982116da4d3a085f2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,11 +45,27 @@ These checks were done:
 - ran ‘/nix/store/y0779ksgxhvysi6ha717axl7v06grmar-osrm-backend-5.17.2/bin/osrm-routed --version’ and found version 5.17.2
 - found 5.17.2 with grep in /nix/store/y0779ksgxhvysi6ha717axl7v06grmar-osrm-backend-5.17.2
 - directory tree listing: https://gist.github.com/82e852d822486a83285e755488f6d056
-
-
-
-cc @erictapen for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39411
-base-commit: 51a345c6bb5010fda083ed7e1467b1b5e267fe4e
+ pkgs/servers/osrm-backend/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index b7c85a8f9a4b..3b11f26d6ce2 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "osrm-backend-${version}";
+-  version = "5.16.4";
++  version = "5.17.2";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner  = "Project-OSRM";
+     repo   = "osrm-backend";
+-    sha256 = "01wghly0rqv4f9lfabmbfddjp2pclcfip45rmn0fvnj5c6x23v6v";
++    sha256 = "0ar94wpsc2vr6pn4x5wy7mkpjlilgnyw545wm0l78174q43460y9";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
