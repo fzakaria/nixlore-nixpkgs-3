@@ -1,33 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngx_brotli: -> 0.1.1
-Date: Tue, 24 Apr 2018 18:14:06 +0000
-Message-ID: <39414.patch.bec9726946da@nixpkgs.nixlore.dev>
-In-Reply-To: <39414@nixpkgs.nixlore.dev>
-References: <39414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.mathcomp: 1.6.4 -> 1.7.0
+Date: Tue, 24 Apr 2018 18:17:39 +0000
+Message-ID: <39415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39414/commits/bec9726946daada8e14d2c329c53dbb69ce79fae
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39415
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 95e156f96275..0e53b35e06d0 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -5,8 +5,8 @@
-     src = let gitsrc = pkgs.fetchFromGitHub {
-       owner = "eustas";
-       repo = "ngx_brotli";
--      rev = "6a1174446f5a866d3d13615dd2824177570f0a69";
--      sha256 = "148xfh6w1wgql2jj922ryiddrs93dyacs903j2hnil67cpia45p6";
-+      rev = "37ab9b2933a0b756ba3447000b7f31d432ed8228"; # v0.1.1
-+      sha256 = "114ai8v9ns23qm12wp9dgdjvldqjnrmb3cmarkn0d3k6n3bm01bf";
-     }; in pkgs.runCommandNoCC "ngx_brotli-src" {} ''
-       cp -a ${gitsrc} $out
-       substituteInPlace $out/config \
+New release, compatible with Coq 8.8.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39415
+base-commit: e630e9da793adc42294f91fae2a4ab6dc682c569
