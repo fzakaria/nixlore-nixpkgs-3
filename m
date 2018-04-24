@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typora: 0.9.44 -> 0.9.47
-Date: Tue, 24 Apr 2018 11:43:23 +0000
-Message-ID: <39385.c383900884@nixpkgs.nixlore.dev>
+Date: Tue, 24 Apr 2018 11:43:47 +0000
+Message-ID: <39385.c383900985@nixpkgs.nixlore.dev>
 In-Reply-To: <39385@nixpkgs.nixlore.dev>
 References: <39385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39385#issuecomment-383900884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39385#issuecomment-383900985
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39385&attempt_id=a76db36d-2e71-42a0-a456-e69ceab833a7)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39385&attempt_id=be9353b0-9846-40c3-8331-9895f8567457)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: typora
+The following builds were skipped because they don't evaluate on x86_64-darwin: typora
 
 Partial log (click to expand)
 ```
