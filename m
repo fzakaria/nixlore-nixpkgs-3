@@ -1,21 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
-Date: Tue, 24 Apr 2018 19:09:06 +0000
-Message-ID: <39420.c384046179@nixpkgs.nixlore.dev>
-In-Reply-To: <39420@nixpkgs.nixlore.dev>
-References: <39420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleearth: remove
+Date: Tue, 24 Apr 2018 19:12:04 +0000
+Message-ID: <39426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#issuecomment-384046179
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39426
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! And bumping initial heap size might help there?
+it's broken, and even after adjusting the derivation to the currently
+available downloads it does not run well for me and it is rather
+annoying to adjust the derivation to the moving
+google-earth-stable_current source download link
 
-Apologies for not checking myself, but just making sure: have you checked if these are still needed?
+###### Motivation for this change
 
-I think AR fixes, and curl fix (why do we set cc/cxx at all?) are needed, but itd be good to know what is/isn't.  I trust they were needed when you wrote them but lots has changed :D.
+###### Things done
 
-On mobile, will look through these when at a computer next :).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39426
+base-commit: 78d9bffc0a69fcf7acf40674211b395908aa39db
