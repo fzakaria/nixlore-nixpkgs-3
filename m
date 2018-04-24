@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-daemon: optionally (on by default) check nix.conf can be read
-Date: Tue, 24 Apr 2018 15:24:39 +0000
-Message-ID: <39407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-daemon: optionally (on by default) check nix.conf can be read
+Date: Tue, 24 Apr 2018 15:24:40 +0000
+Message-ID: <39407.patch.fa1d1eec6e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <39407@nixpkgs.nixlore.dev>
+References: <39407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39407/commits/fa1d1eec6e5ef9f248416bec9df10ee2c9ed0e15
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,26 +21,47 @@ Content-Transfer-Encoding: 8bit
 This does rely on Nix2 but not by the builder.
 Since we only offer Nix2+ in-tree this should be fine,
 and may otherwise be required anyway.
-
-https://github.com/NixOS/nixpkgs/issues/29592
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/nix-daemon.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Seems to work well on a handful of NixOS tests and when introducing
-errors into my configuration and such.
-
-Review and suggestions for testing requested! :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39407
-base-commit: e815efb8249d581b0bd6284a2b9ea98c7782c3ff
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index f2d34560a718..9c428d7a422d 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -33,7 +33,7 @@ let
+       sh = pkgs.runtimeShell;
+       binshDeps = pkgs.writeReferencesToFile sh;
+     in
+-      pkgs.runCommand "nix.conf" { extraOptions = cfg.extraOptions; } ''
++      pkgs.runCommand "nix.conf" { extraOptions = cfg.extraOptions; } (''
+         ${optionalString (!isNix20) ''
+           extraPaths=$(for i in $(cat ${binshDeps}); do if test -d $i; then echo $i; fi; done)
+         ''}
+@@ -62,7 +62,11 @@ let
+         ''}
+         $extraOptions
+         END
+-      '';
++      '' + optionalString cfg.checkConfig ''
++        echo "Checking that Nix can read nix.conf..."
++        ln -s $out ./nix.conf
++        NIX_CONF_DIR=$PWD ${cfg.package}/bin/nix show-config >/dev/null
++      '');
+ 
+ in
+ 
+@@ -349,6 +353,13 @@ in
+         '';
+       };
+ 
++      checkConfig = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          If enabled (the default), checks that Nix can parse the generated nix.conf.
++        '';
++      };
+     };
+ 
+   };
