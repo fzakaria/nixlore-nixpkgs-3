@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow git to be cross-compiled
-Date: Tue, 24 Apr 2018 23:16:42 +0000
-Message-ID: <39425.c384109833@nixpkgs.nixlore.dev>
-In-Reply-To: <39425@nixpkgs.nixlore.dev>
-References: <39425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.entrypoints: Fix buildInputs
+Date: Tue, 24 Apr 2018 23:23:45 +0000
+Message-ID: <39449.merged.1524612225@nixpkgs.nixlore.dev>
+In-Reply-To: <39449@nixpkgs.nixlore.dev>
+References: <39449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39425#issuecomment-384109833
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39449
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already in evaluation 1451298 so probably too late:
-
-https://hydra.nixos.org/eval/1451298
+Merged into master as b75b5cdc792970957cf828a95a5340b5f414a6f4.
