@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librem: 0.5.2 -> 0.5.3
-Date: Tue, 24 Apr 2018 18:54:47 +0000
-Message-ID: <39421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librem: 0.5.2 -> 0.5.3
+Date: Tue, 24 Apr 2018 18:54:48 +0000
+Message-ID: <39421.patch.78a2238c5068@nixpkgs.nixlore.dev>
+In-Reply-To: <39421@nixpkgs.nixlore.dev>
+References: <39421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39421/commits/78a2238c506882c44e5b891f991c074f51c0ec6f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.3 with grep in /nix/store/x20d9fh0yfyzm28p3sghxq01c3f2wrmw-librem-0.5.3
 - directory tree listing: https://gist.github.com/b80b5c5f4dc93169cf0cfc46f4306e73
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39421
-base-commit: e630e9da793adc42294f91fae2a4ab6dc682c569
+ pkgs/development/libraries/librem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librem/default.nix b/pkgs/development/libraries/librem/default.nix
+index f6e041e57322..b173eddda7d0 100644
+--- a/pkgs/development/libraries/librem/default.nix
++++ b/pkgs/development/libraries/librem/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, zlib, openssl, libre}:
+ stdenv.mkDerivation rec {
+-  version = "0.5.2";
++  version = "0.5.3";
+   name = "librem-${version}";
+   src=fetchurl {
+     url = "http://www.creytiv.com/pub/rem-${version}.tar.gz";
+-    sha256 = "1sv4986yyq42irk9alwp20gc3r5y0r6kix15sl8qmljgxn0lxigv";
++    sha256 = "0l401sn8lkzz9gvnvww6839xa0ys1q7w66krln194w6l8ycsg64z";
+   };
+   buildInputs = [zlib openssl libre];
+   makeFlags = [
