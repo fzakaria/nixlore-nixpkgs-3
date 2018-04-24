@@ -1,34 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fio: fuse substituteInPlace invocations
-Date: Tue, 24 Apr 2018 22:53:07 +0000
-Message-ID: <39452.patch.650dbdffe957@nixpkgs.nixlore.dev>
-In-Reply-To: <39452@nixpkgs.nixlore.dev>
-References: <39452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nfs-utils, tcp_wrappers, libnfsidmap: cleanup, fix w/musl
+Date: Tue, 24 Apr 2018 22:54:38 +0000
+Message-ID: <39448.c384105002@nixpkgs.nixlore.dev>
+In-Reply-To: <39448@nixpkgs.nixlore.dev>
+References: <39448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39452/commits/650dbdffe95744f9fa9570167794fb0bf0375f7a
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39448#issuecomment-384105002
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fio/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index 6a6158f7c07f..6e63f467f600 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -21,8 +21,9 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   postPatch = ''
--    substituteInPlace Makefile --replace "mandir = /usr/share/man" "mandir = \$(prefix)/man"
--    substituteInPlace Makefile --replace "sharedir = /usr/share/fio" "sharedir = \$(prefix)/share/fio"
-+    substituteInPlace Makefile \
-+      --replace "mandir = /usr/share/man" "mandir = \$(prefix)/man" \
-+      --replace "sharedir = /usr/share/fio" "sharedir = \$(prefix)/share/fio"
-     substituteInPlace tools/plot/fio2gnuplot --replace /usr/share/fio $out/share/fio
-   '';
- 
+FWIW there's a newer nfs-utils version but I had trouble making it work properly so I suppose that'll be a problem for another day :).
