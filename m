@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxima-ecl: Disable failing tests
-Date: Tue, 24 Apr 2018 09:48:59 +0000
-Message-ID: <39398.merged.1524563339@nixpkgs.nixlore.dev>
-In-Reply-To: <39398@nixpkgs.nixlore.dev>
-References: <39398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/keymap: improve keymap tests
+Date: Tue, 24 Apr 2018 09:49:41 +0000
+Message-ID: <39400.c383872470@nixpkgs.nixlore.dev>
+In-Reply-To: <39400@nixpkgs.nixlore.dev>
+References: <39400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39398
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39400#issuecomment-383872470
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 023543ca9c8e30ce38461ac5f72aa1179f2ca841.
+Looks excellent! Thanks!
