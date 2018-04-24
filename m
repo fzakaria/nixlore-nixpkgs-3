@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa, libglvnd, xorg: disable tls w/musl
-Date: Tue, 24 Apr 2018 22:12:33 +0000
-Message-ID: <39441.c384096610@nixpkgs.nixlore.dev>
-In-Reply-To: <39441@nixpkgs.nixlore.dev>
-References: <39441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tcp_wrappers: minor fixes, patch to fix includes, fix w/musl
+Date: Tue, 24 Apr 2018 22:12:42 +0000
+Message-ID: <39445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39441#issuecomment-384096610
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39445
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39441&attempt_id=71da8c61-960c-4365-8ebd-bc5294deed50)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: libglvnd
+---
 
-Partial log (click to expand)
-```
-/nix/store/b6phf6p7x06i297sr2sgzlyfg0ay75rs-libglvnd-1.0.0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39445
+base-commit: 3f42a6eb84cfc56790c1347f081551650f7701f3
