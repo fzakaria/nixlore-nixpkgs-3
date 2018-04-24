@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcmanfm: 1.2.5 -> 1.3.0
-Date: Tue, 24 Apr 2018 17:20:20 +0000
-Message-ID: <39412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcmanfm: 1.2.5 -> 1.3.0
+Date: Tue, 24 Apr 2018 17:20:21 +0000
+Message-ID: <39412.patch.3c546c2da99d@nixpkgs.nixlore.dev>
+In-Reply-To: <39412@nixpkgs.nixlore.dev>
+References: <39412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39412/commits/3c546c2da99d62584186d2e9b4945eebdb255096
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,24 @@ These checks were done:
 - ran ‘/nix/store/z37gyw9vskaby2caizkzghjd7ikafv64-pcmanfm-1.3.0/bin/.pcmanfm-wrapped --help’ got 0 exit code
 - found 1.3.0 with grep in /nix/store/z37gyw9vskaby2caizkzghjd7ikafv64-pcmanfm-1.3.0
 - directory tree listing: https://gist.github.com/f15deaa66af5124a632abbca797f7240
-
-
-
-cc @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39412
-base-commit: 51a345c6bb5010fda083ed7e1467b1b5e267fe4e
+ pkgs/applications/misc/pcmanfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pcmanfm/default.nix b/pkgs/applications/misc/pcmanfm/default.nix
+index 148dd427fbc7..a77b2d17ecb4 100644
+--- a/pkgs/applications/misc/pcmanfm/default.nix
++++ b/pkgs/applications/misc/pcmanfm/default.nix
+@@ -7,10 +7,10 @@ let
+   inherit (stdenv.lib) optional;
+ in
+ stdenv.mkDerivation rec {
+-  name = "pcmanfm-1.2.5";
++  name = "pcmanfm-1.3.0";
+   src = fetchurl {
+     url = "mirror://sourceforge/pcmanfm/${name}.tar.xz";
+-    sha256 = "0rxdh0dfzc84l85c54blq42gczygq8adhr3l9hqzy1dp530cm1hc";
++    sha256 = "1ywgfyklms5hqkapsbjps4kyx20ac0d1qk16ww74yagkyfdkwsas";
+   };
+ 
+   buildInputs = [ glib gtk libfm' libX11 pango gnome3.defaultIconTheme ];
