@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragonfly-reverb: init at 0.9.1
-Date: Tue, 24 Apr 2018 13:04:36 +0000
-Message-ID: <38806.merged.1524575076@nixpkgs.nixlore.dev>
-In-Reply-To: <38806@nixpkgs.nixlore.dev>
-References: <38806@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 39 (release-17.09)
+Date: Tue, 24 Apr 2018 13:50:53 +0000
+Message-ID: <38996.c383938096@nixpkgs.nixlore.dev>
+In-Reply-To: <38996@nixpkgs.nixlore.dev>
+References: <38996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38806
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38996#issuecomment-383938096
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b959c6ed60865ee0d9c28b03b3d42f4c0c64ddad.
+libjpeg-turbo submitted in PR #39406
