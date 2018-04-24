@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfortivpn: 1.6.0 -> 1.7.0
-Date: Tue, 24 Apr 2018 16:59:35 +0000
-Message-ID: <39410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfortivpn: 1.6.0 -> 1.7.0
+Date: Tue, 24 Apr 2018 16:59:36 +0000
+Message-ID: <39410.patch.6d9eb6c8a9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <39410@nixpkgs.nixlore.dev>
+References: <39410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39410/commits/6d9eb6c8a9aedfc6d5fe5f8a5ad6d791588dacf6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,29 @@ These checks were done:
 - ran ‘/nix/store/p02dl9fy2g9f6dddm4i0z1nbi4b4vk7j-openfortivpn-1.7.0/bin/openfortivpn --version’ and found version 1.7.0
 - found 1.7.0 with grep in /nix/store/p02dl9fy2g9f6dddm4i0z1nbi4b4vk7j-openfortivpn-1.7.0
 - directory tree listing: https://gist.github.com/34708b90f0d4fc975a7b9dbd4670bfee
-
-
-
-cc @madjar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39410
-base-commit: 51a345c6bb5010fda083ed7e1467b1b5e267fe4e
+ pkgs/tools/networking/openfortivpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+index 6eafdde10824..b265cdb4c326 100644
+--- a/pkgs/tools/networking/openfortivpn/default.nix
++++ b/pkgs/tools/networking/openfortivpn/default.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ let repo = "openfortivpn";
+-    version = "1.6.0";
++    version = "1.7.0";
+ 
+ in stdenv.mkDerivation {
+   name = "${repo}-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "adrienverge";
+     inherit repo;
+     rev = "v${version}";
+-    sha256 = "0ca80i8m88f4vhwiq548wjyqwwszpbap92l83bl0wdppvp4nk192";
++    sha256 = "1qfz5igry7fhrkz5iyzqpffldhpdvcw98k06yb6acwc1jyv87nh0";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
