@@ -1,20 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdot: disable for python 2.x
-Date: Tue, 24 Apr 2018 18:59:42 +0000
-Message-ID: <39326.c384043350@nixpkgs.nixlore.dev>
-In-Reply-To: <39326@nixpkgs.nixlore.dev>
-References: <39326@nixpkgs.nixlore.dev>
+Subject: krb5Full has lots of "non-dev" binaries in the dev output
+Date: Tue, 24 Apr 2018 19:00:07 +0000
+Message-ID: <39424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39326#issuecomment-384043350
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39424
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.03:
+Somehow it seems like `kinit` ended up in the `krb5Full.dev` output rather than its `.out` output, which seems unexpected to me. @vcunat I think you were the last one in that space. Was that intentional?
 
-[detached HEAD 33913f22bd6] xdot: disable for python 2.x
- Author: Linus Heckemann <git@sphalerite.org>
- Date: Sun Apr 22 08:55:10 2018 +0100
- 1 file changed, 3 insertions(+), 1 deletion(-)
+(this is true on both 18.03 and master as far as I can tell)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39424
