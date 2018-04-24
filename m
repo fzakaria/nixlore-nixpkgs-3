@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebp: 0.6.1 -> 1.0.0
-Date: Tue, 24 Apr 2018 19:35:26 +0000
-Message-ID: <39429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebp: 0.6.1 -> 1.0.0
+Date: Tue, 24 Apr 2018 19:35:27 +0000
+Message-ID: <39429.patch.bc26105522dd@nixpkgs.nixlore.dev>
+In-Reply-To: <39429@nixpkgs.nixlore.dev>
+References: <39429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39429/commits/bc26105522dd71b0fc3b1035a53b26dba9ac8646
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,25 @@ These checks were done:
 - ran ‘/nix/store/7rlf92q1g4sxv0g1gj8sf8310zm9na88-libwebp-1.0.0/bin/webpinfo -h’ got 0 exit code
 - found 1.0.0 with grep in /nix/store/7rlf92q1g4sxv0g1gj8sf8310zm9na88-libwebp-1.0.0
 - directory tree listing: https://gist.github.com/a09e2cd5f3d318ac588ecdf308cc9898
-
-
-
-cc @codyopel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39429
-base-commit: a4585468d17466d6e77fd2f5aaab31ac772bac01
+ pkgs/development/libraries/libwebp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index f7d4fc3b3675..8cd0536e2946 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libwebp-${version}";
+-  version = "0.6.1";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+     url = "http://downloads.webmproject.org/releases/webp/${name}.tar.gz";
+-    sha256 = "1ayq2zq0zbgf5yizbm32zh7p1vb8kibw74am6am1n5cz5mw3ql06";
++    sha256 = "0nr2hd4iv61fphdbx49g96a56jkmdm9n2qss7jpkg1pii11rq9c4";
+   };
+ 
+   configureFlags = [
