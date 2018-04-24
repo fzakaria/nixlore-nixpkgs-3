@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Various GNOME updates
-Date: Tue, 24 Apr 2018 11:30:06 +0000
-Message-ID: <39402.c383897745@nixpkgs.nixlore.dev>
-In-Reply-To: <39402@nixpkgs.nixlore.dev>
-References: <39402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxima-ecl: Disable failing tests
+Date: Tue, 24 Apr 2018 11:34:03 +0000
+Message-ID: <39398.c383898685@nixpkgs.nixlore.dev>
+In-Reply-To: <39398@nixpkgs.nixlore.dev>
+References: <39398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39402#issuecomment-383897745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39398#issuecomment-383898685
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39402&attempt_id=b2263bad-2390-4ea1-a6e1-ccfaf2986c12)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39398&attempt_id=9ade5a8b-c1cd-4118-9e07-323a88489d22)
 
-Attempted: gnome3.epiphany, gnome3.sushi, libhttpseverywhere, orca
+Attempted: maxima-ecl
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/lib/epiphany/libephymain.so
-shrinking /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/libexec/epiphany/.ephy-profile-migrator-wrapped
-shrinking /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/libexec/.epiphany-search-provider-wrapped
-shrinking /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/bin/.epiphany-wrapped
-gzipping man pages under /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/lib  /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/libexec  /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1/bin
-patching script interpreter paths in /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1
-checking for references to /build in /nix/store/q2ihpk4d8w77f1smggidjkga2351d4d6-epiphany-3.28.1.1...
-error: build of '/nix/store/kkjl1ac9vk8b49gd7354ih0hc8nzjjr0-orca-3.28.1.drv' failed
+gzipping man pages under /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/share/man/
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/lib  /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/libexec  /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/bin
+patching script interpreter paths in /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0
+/nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/libexec/maxima/5.41.0/mgnuplot: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/bin/.xmaxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/bin/.rmaxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+/nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0/bin/.maxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0...
+/nix/store/r9pb1sbbvx2726hc8pd62zkwllpkjqwa-maxima-5.41.0
 ```
