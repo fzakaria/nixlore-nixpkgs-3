@@ -1,15 +1,31 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compilation of Haskell packages with custom setup program
-Date: Tue, 24 Apr 2018 22:10:19 +0000
-Message-ID: <39417.c384096113@nixpkgs.nixlore.dev>
-In-Reply-To: <39417@nixpkgs.nixlore.dev>
-References: <39417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa, libglvnd, xorg: disable tls w/musl
+Date: Tue, 24 Apr 2018 22:12:11 +0000
+Message-ID: <39441.c384096521@nixpkgs.nixlore.dev>
+In-Reply-To: <39441@nixpkgs.nixlore.dev>
+References: <39441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39417#issuecomment-384096113
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39441#issuecomment-384096521
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible that @angerman fixes this in #37254.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39441&attempt_id=962d9174-1cbb-499f-8247-72c8b040632f)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: libglvnd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
