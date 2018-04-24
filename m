@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] baresip: 0.5.8 -> 0.5.9
-Date: Tue, 24 Apr 2018 22:33:10 +0000
-Message-ID: <39450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] baresip: 0.5.8 -> 0.5.9
+Date: Tue, 24 Apr 2018 22:33:11 +0000
+Message-ID: <39450.patch.85161629c523@nixpkgs.nixlore.dev>
+In-Reply-To: <39450@nixpkgs.nixlore.dev>
+References: <39450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39450/commits/85161629c5239f70db8711d9190795edc0264c51
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.9 with grep in /nix/store/qh69vw5jdwnw82vb6gkwz4f0k8gpjjry-baresip-0.5.9
 - directory tree listing: https://gist.github.com/f67689bcf18570ad0408e54fa06db37c
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39450
-base-commit: 7139c65c88bb24095fac1af34a1e4780eb224dfd
+ .../networking/instant-messengers/baresip/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+index 225d622c69f9..538e9a3786be 100644
+--- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+@@ -4,11 +4,11 @@
+ , gsm, speex, portaudio, spandsp, libuuid, ccache, libvpx
+ }:
+ stdenv.mkDerivation rec {
+-  version = "0.5.8";
++  version = "0.5.9";
+   name = "baresip-${version}";
+   src=fetchurl {
+     url = "http://www.creytiv.com/pub/baresip-${version}.tar.gz";
+-    sha256 = "0qk6y83mm7cz4j66d7zy72l7890k7ifqnqbqnjd3bjfn1yjivwfr";
++    sha256 = "02bf4fwirf3b7h3cr1jqm0xsjzza4fi9kg88424js2l0xywwzpgf";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [zlib openssl libre librem
