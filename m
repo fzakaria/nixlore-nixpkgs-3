@@ -1,22 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (really) Package ibtool
-Date: Tue, 24 Apr 2018 20:03:31 +0000
-Message-ID: <39433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexectools: 2.0.16 -> 2.0.17
+Date: Tue, 24 Apr 2018 20:04:27 +0000
+Message-ID: <39430.c384061845@nixpkgs.nixlore.dev>
+In-Reply-To: <39430@nixpkgs.nixlore.dev>
+References: <39430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39433
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39430#issuecomment-384061845
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39430&attempt_id=fc365f1d-4326-41cb-91dd-b2876555e1ec)
 
-Apple has two formats for UI layouts: .xib and .nib. ```.nib``` is the old style binary layout that can be used natively by Cocoa/Carbon. ```.xib``` is an XML file that is designed to be checked into Git repositories and can be compiled into ```.nib```. Lots of repos will just provide the ```.xib``` file and compile it as a build step using ```ibtool```. Unfortunately for us, Apple has never released the source for ```ibtool``` which means that we cannot package most UI apps. A while back I worked to get Microsoft's xib2nib tool to work only to discover later that it only works with CocoaTouch interfaces. Three possible solutions are available to us:
+Attempted: kexectools
 
-- Work with WinObjC to add Cocoa support to xib2nib.
-- Provide an "impure" ibtool scraped from Apple's XCode.
-- Kindly ask package maintainers to ship tarballs with the .nib file included.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39433
+Partial log (click to expand)
+```
+/nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17
+shrinking /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/lib/kexec-tools/kexec_test
+cannot find section .dynamic
+gzipping man pages under /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/lib  /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/sbin
+patching script interpreter paths in /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17
+checking for references to /build in /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17...
+cannot find section .dynamic
+moving /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/sbin/* to /nix/store/fs7vc5d6vw26v0502smh2dhg6390d1za-kexec-tools-2.0.17/bin
+```
