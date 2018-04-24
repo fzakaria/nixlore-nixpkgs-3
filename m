@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: 2.7.0 -> 2.7.3
-Date: Tue, 24 Apr 2018 22:30:25 +0000
-Message-ID: <39444.c384100439@nixpkgs.nixlore.dev>
-In-Reply-To: <39444@nixpkgs.nixlore.dev>
-References: <39444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.entrypoints: Fix buildInputs
+Date: Tue, 24 Apr 2018 22:31:07 +0000
+Message-ID: <39449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39444#issuecomment-384100439
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39449
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39444&attempt_id=74afa239-ad61-43b1-a44c-c601111dc792)
+###### Motivation for this change
 
-Attempted: eccodes
+Using `lib.optional` implicitly wraps the value in a list, resulting in `propagatedBuildInputs = [[configparser]]`.
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib1.tmpl
--- Installing: /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib2.tmpl
--- Installing: /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib1.tmpl
--- Installing: /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib2.tmpl
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/lib  /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/bin
-patching script interpreter paths in /nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3
-/nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3/bin/bufr_filter: interpreter directive changed from "/bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-/nix/store/6qwanksnawx38makzq8m3j9dsisvdvqz-eccodes-2.7.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39449
+base-commit: 7139c65c88bb24095fac1af34a1e4780eb224dfd
