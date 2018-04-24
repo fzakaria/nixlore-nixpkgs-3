@@ -1,26 +1,26 @@
-From: "monokrome" <monokrome@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alacritty using separate repository?
-Date: Tue, 24 Apr 2018 22:20:30 +0000
-Message-ID: <39446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos: warn on missing `stateVersion`
+Date: Tue, 24 Apr 2018 22:20:35 +0000
+Message-ID: <39447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39446
-X-GitHub-Login: monokrome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39447
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Alacritty is using a repository that is out-of-date and is not the actual alacritty repository. This seems dangerous, since I assume that most users will expect the package to be built from the package maintainer's distribution itself.
+The first patch is OCD. The last patch is the part of #35366 everyone agreed upon. The middle one is plumbing.
 
-Installing alacritty uses the repository as defined here: 
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/1b480c8538303f4e987278b259e0f0decd14bf18/pkgs/applications/misc/alacritty/default.nix#L40
-
-The actual source repository for alacritty is at:
-
-https://github.com/jwilm/alacritty
+- [X] It works.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39446
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39447
+base-commit: 92b7a814f26ee1d37e989431c18518c67285a332
