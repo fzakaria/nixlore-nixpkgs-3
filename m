@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/keymap: improve keymap tests
-Date: Tue, 24 Apr 2018 09:58:54 +0000
-Message-ID: <39400.c383875164@nixpkgs.nixlore.dev>
-In-Reply-To: <39400@nixpkgs.nixlore.dev>
-References: <39400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.5.3 -> 1.6.1
+Date: Tue, 24 Apr 2018 10:01:29 +0000
+Message-ID: <39401.c383875945@nixpkgs.nixlore.dev>
+In-Reply-To: <39401@nixpkgs.nixlore.dev>
+References: <39401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39400#issuecomment-383875164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39401#issuecomment-383875945
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39400&attempt_id=c947bdde-b469-4cda-8e12-e160b5844d52)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39401&attempt_id=d6319e7a-4e37-4a97-ad45-48e824c662ba)
 
-Attempted: tests.keymap.colemak
+The following builds were skipped because they don't evaluate on x86_64-darwin: telegraf
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/6fs5pcs38yk83zshbwpd19h067w4llrx-etc.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4r9i25dqkzfyjflqy9xh7p569jnvi61f-stage-1-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/z1hpnas8mh2jhz6z8qy7715hpv971l6i-initrd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7d870isrnxysjiryzdfx3z63xh7b7xp0-nixos-system-machine-18.09.git.dd4d1a4.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/srdj9y73bdxf0m12gcirwa0jjsa9vd6f-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/kqam08i23b5cjblaynj6apxvg344dhiq-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/2nsagj1fqjkn0nb2cp7ywcdav1ymsb0r-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/cl4kasd95x05d38rzl2vrqsk7ap2mp52-nixos-test-driver-keymap-colemak.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/m26z62v6hi9qvvmq25sqy7q29fg7rsnd-vm-test-run-keymap-colemak.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/m26z62v6hi9qvvmq25sqy7q29fg7rsnd-vm-test-run-keymap-colemak.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
