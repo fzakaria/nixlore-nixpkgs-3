@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: 0.6.1 -> 1.0.0
-Date: Tue, 24 Apr 2018 20:11:05 +0000
-Message-ID: <39429.c384063784@nixpkgs.nixlore.dev>
-In-Reply-To: <39429@nixpkgs.nixlore.dev>
-References: <39429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
+Date: Tue, 24 Apr 2018 20:11:40 +0000
+Message-ID: <39420.rc183864274@nixpkgs.nixlore.dev>
+In-Reply-To: <39420.rc183851739@nixpkgs.nixlore.dev>
+References: <39420@nixpkgs.nixlore.dev> <39420.rc183851739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39429#issuecomment-384063784
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r183864274
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39429&attempt_id=de168252-7302-45ef-b3a8-4055f3cbb0d1)
+> diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+> @@ -19,6 +19,8 @@ stdenv.mkDerivation {
+>        sha256 = "0dd7xxikib201i99k2if066hh7gwf2i4ffckrjplq6lr206jn00r";
+>      });
+>  
+> +  enableParallelBuilding = true;
 
-Attempted: libwebp
+> not fixing errors but making the rebuild/rebuild/rebuild go a bit faster and reduces the toll on your sanity!
 
-Partial log (click to expand)
-```
-shrinking /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/lib/libwebpdemux.so.2.0.4
-shrinking /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/lib/libwebpmux.so.3.0.2
-shrinking /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/lib/libwebpdecoder.so.3.0.2
-shrinking /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/lib/libwebp.so.7.0.2
-gzipping man pages under /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/share/man/
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/lib  /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0/bin
-patching script interpreter paths in /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0
-checking for references to /build in /nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0...
-/nix/store/bvw3g9rhw3yjsy9shpvwvkd5k3akdyjr-libwebp-1.0.0
-```
+Couldn't have said it better myself.
