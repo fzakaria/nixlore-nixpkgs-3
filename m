@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa: 2.2.4 -> 2.2.5
-Date: Tue, 24 Apr 2018 07:22:52 +0000
-Message-ID: <39119.c383830154@nixpkgs.nixlore.dev>
-In-Reply-To: <39119@nixpkgs.nixlore.dev>
-References: <39119@nixpkgs.nixlore.dev>
+Subject: Re: python amqplib outdated
+Date: Tue, 24 Apr 2018 07:23:29 +0000
+Message-ID: <39299.c383830308@nixpkgs.nixlore.dev>
+In-Reply-To: <39299@nixpkgs.nixlore.dev>
+References: <39299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39119#issuecomment-383830154
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39299#issuecomment-383830308
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl was this ever intended to run on aarch64-linux or x86-darwin or did the original package author forget to specify platform restrictions in the meta section?
+You can create a PR here: https://github.com/NixOS/nixpkgs/compare
+You need to click on "Compare across forks" however.
