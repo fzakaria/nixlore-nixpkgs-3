@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "saksmt" <saksmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added macOS compatibility to portmidi-3.17
-Date: Sat, 21 Apr 2018 21:02:02 +0000
-Message-ID: <24855.r114183140@nixpkgs.nixlore.dev>
-In-Reply-To: <24855@nixpkgs.nixlore.dev>
-References: <24855@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
+Date: Tue, 24 Apr 2018 18:18:43 +0000
+Message-ID: <24711.c384030824@nixpkgs.nixlore.dev>
+In-Reply-To: <24711@nixpkgs.nixlore.dev>
+References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24855#pullrequestreview-114183140
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-384030824
+X-GitHub-Login: saksmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-See @lnl7's suggestions
+@lheckemann did you manage to find any acceptable solution to use _only_ nvidia card for everything without integrated card at all? (have same hardware myself)
