@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R: update to 3.5.0 (and update package set)
-Date: Tue, 24 Apr 2018 07:26:49 +0000
-Message-ID: <39382.c383831180@nixpkgs.nixlore.dev>
-In-Reply-To: <39382@nixpkgs.nixlore.dev>
-References: <39382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-mini-greeter: init at 0.3.2
+Date: Tue, 24 Apr 2018 07:27:12 +0000
+Message-ID: <39153.c383831298@nixpkgs.nixlore.dev>
+In-Reply-To: <39153@nixpkgs.nixlore.dev>
+References: <39153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39382#issuecomment-383831180
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39153#issuecomment-383831298
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39382&attempt_id=c18427aa-e7b4-43dd-b2d5-801896e5f3eb)
+Ahh I was wrong. `~/.dmrc` is ignored. [Mini greeter seems to start only the default session.](https://github.com/prikhi/lightdm-mini-greeter/blob/a28ff60ace80b9e8804bfbf370393ded290e8d02/src/callbacks.c#L12)
 
-Attempted: rPackages.data_table
+> Given this, the only recommendation I have is to document what is needed to set the window/desktop manager (since this greeter doesn't provide a way to do so via the GUI). Better yet, an option which simply takes care of it. Something like this:
+> 
+> services.xserver.displayManager.lightdm.greeters.mini.userSession = "i3";
 
-Partial log (click to expand)
+To document something like ``For using this greeter, you need to set the default session by ...'' would be sufficiently helpful IMHO. 
+
+> This is what it took to make it work with i3:
+> 
+> services.xserver.windowManager.default = "i3";
+> services.xserver.desktopManager.xterm.enable = false;
+
+I tested
 ```
-** installing vignettes
-** testing if installed package can be loaded
-* DONE (data.table)
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qfn4z3kv5fbb44iz6hrwzc0hxr2yr3jy-r-data.table-1.10.4-3
-shrinking /nix/store/qfn4z3kv5fbb44iz6hrwzc0hxr2yr3jy-r-data.table-1.10.4-3/library/data.table/libs/datatable.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/qfn4z3kv5fbb44iz6hrwzc0hxr2yr3jy-r-data.table-1.10.4-3
-checking for references to /build in /nix/store/qfn4z3kv5fbb44iz6hrwzc0hxr2yr3jy-r-data.table-1.10.4-3...
-/nix/store/qfn4z3kv5fbb44iz6hrwzc0hxr2yr3jy-r-data.table-1.10.4-3
+services.xserver.desktopManager.default = "none";
+services.xserver.windowManager.default = "i3";
 ```
+and it worked fine. I did not need to set `services.xserver.desktopManager.xterm.enable = false`.
