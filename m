@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-ltc: 3.1.2.1 -> 3.1.3.1
-Date: Tue, 24 Apr 2018 21:39:12 +0000
-Message-ID: <39440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum-ltc: 3.1.2.1 -> 3.1.3.1
+Date: Tue, 24 Apr 2018 21:39:13 +0000
+Message-ID: <39440.patch.118642e52b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <39440@nixpkgs.nixlore.dev>
+References: <39440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39440/commits/118642e52b0c1cdfceafdef84902582c7ef5f872
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/j1k6vy1aswd5nm2h1y5b5807jwv5lvz8-electrum-ltc-3.1.3.1/bin/electrum-ltc help’ got 0 exit code
 - found 3.1.3.1 with grep in /nix/store/j1k6vy1aswd5nm2h1y5b5807jwv5lvz8-electrum-ltc-3.1.3.1
 - directory tree listing: https://gist.github.com/b26f1ac3c0cbfa08852ab2610031bb4c
-
-
-
-cc @asymmetric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39440
-base-commit: d3d41b51f17c733cd5bf3250fdd1b33ae1a1f39c
+ pkgs/applications/misc/electrum/ltc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index 7852e6eb790e..45c448804626 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -5,11 +5,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "electrum-ltc-${version}";
+-  version = "3.1.2.1";
++  version = "3.1.3.1";
+ 
+   src = fetchurl {
+     url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
+-    sha256 = "0sdql4k8g3py941rzdskm3k4hkwam4hzvg4qlvs0b5pw139mri86";
++    sha256 = "0kxcx1xf6h9z8x0k483d6ykpnmfr30n6z3r6lgqxvbl42pq75li7";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
