@@ -1,43 +1,36 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "shosti" <shosti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source-and-tags: fix default.nix
-Date: Tue, 24 Apr 2018 21:23:06 +0000
-Message-ID: <39437.patch.40bb3374e91c@nixpkgs.nixlore.dev>
-In-Reply-To: <39437@nixpkgs.nixlore.dev>
-References: <39437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: Add the kvm2 driver
+Date: Tue, 24 Apr 2018 21:24:57 +0000
+Message-ID: <39438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39437/commits/40bb3374e91cbdbace29594a0f620d4402bc703c
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438
+X-GitHub-Login: shosti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by observing that the following command produces a correctly
-looking TAGS file:
+###### Motivation for this change
 
-$ nix-shell -E 'let pkgs = import ./. {}; in pkgs.myEnvFun {name = "myEnvFun-htags-test"; buildInputs = [(pkgs.sourceAndTags.sourceWithTagsDerivation (pkgs.sourceAndTags.addHasktagsTaggingInfo pkgs.haskellPackages.scientific).passthru.sourceWithTags)];}' --run 'cat $TAG_FILES'
+The docker-machine-kvm driver is considered deprecated should be replaced with
+the docker-machine-kvm2 driver (which is maintained by the minikube team).
+
+See NixOS/nixpkgs#34448
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/misc/source-and-tags/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/source-and-tags/default.nix b/pkgs/misc/source-and-tags/default.nix
-index 981c01e2b4a7..7c082cbbbb0f 100644
---- a/pkgs/misc/source-and-tags/default.nix
-+++ b/pkgs/misc/source-and-tags/default.nix
-@@ -1,4 +1,4 @@
--args: with args; {
-+{ stdenv, lib, glibcLocales, unzip, hasktags, ctags } : {
-   # optional srcDir
-   annotatedWithSourceAndTagInfo = x : (x ? passthru && x.passthru ? sourceWithTags 
-                                       || x ? meta && x.meta ? sourceWithTags );
-@@ -59,8 +59,8 @@ args: with args; {
-                     # without this creating tag files for lifted-base fails
-                     export LC_ALL=en_US.UTF-8
-                     export LANG=en_US.UTF-8
--                    ${if args.stdenv.isLinux then "export LOCALE_ARCHIVE=${args.pkgs.glibcLocales}/lib/locale/locale-archive;" else ""}
-- 
-+                    ${if stdenv.isLinux then "export LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive;" else ""}
-+
-                     ${toString hasktags}/bin/hasktags --ignore-close-implementation --ctags .
-                     mv tags \$TAG_FILE
-                    }";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39438
+base-commit: f54a9994e3fd6e3942b3c761615f106eca2d8965
