@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.6.4 -> 1.7.0
-Date: Tue, 24 Apr 2018 18:56:34 +0000
-Message-ID: <39415.c384042396@nixpkgs.nixlore.dev>
-In-Reply-To: <39415@nixpkgs.nixlore.dev>
-References: <39415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.7.4 -> 0.7.5
+Date: Tue, 24 Apr 2018 18:57:33 +0000
+Message-ID: <39418.c384042698@nixpkgs.nixlore.dev>
+In-Reply-To: <39418@nixpkgs.nixlore.dev>
+References: <39418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39415#issuecomment-384042396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39418#issuecomment-384042698
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39415&attempt_id=58a6dc65-6d0f-4130-bd77-77b1a3d012f7)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39418&attempt_id=5b30a432-7096-4f45-b315-85b84a0d0449)
 
-Attempted: coqPackages.ssreflect
+The following builds were skipped because they don't evaluate on x86_64-darwin: latte-dock
 
 Partial log (click to expand)
 ```
-make[1]: *** [Makefile:465: opt.opt] Error 2
-make[1]: Leaving directory '/build/ocaml-4.05.0'
-make: *** [Makefile:531: world.opt] Error 2
-builder for '/nix/store/ajqgdzi3mmwacpk8mzfja0ivpxhdxwsh-ocaml-4.05.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/7jxml82rf7wmiy5q8s2mgvlr75fn3cdw-camlp5-7.05.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5x5n70dmc57054071j059pk0gpjdhvp3-ocaml-findlib-1.7.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/v6c7iad3d7pq047z1bh2fcmc21abq19d-lablgtk-2.18.5.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/6hr9fswrh237lcngn185j8r27zr70h22-coq-8.7.2.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/aar9pnkd64mnh9w6pcvvd8r7w82lgag5-coq8.7-ssreflect-1.7.0.drv': 4 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/aar9pnkd64mnh9w6pcvvd8r7w82lgag5-coq8.7-ssreflect-1.7.0.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
