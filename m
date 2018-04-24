@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Various GNOME updates
-Date: Tue, 24 Apr 2018 11:35:29 +0000
-Message-ID: <39402.merged.1524569729@nixpkgs.nixlore.dev>
-In-Reply-To: <39402@nixpkgs.nixlore.dev>
-References: <39402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde_applications: 17.12.3 -> 18.04.0
+Date: Tue, 24 Apr 2018 11:35:51 +0000
+Message-ID: <39257.c383899106@nixpkgs.nixlore.dev>
+In-Reply-To: <39257@nixpkgs.nixlore.dev>
+References: <39257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39402
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257#issuecomment-383899106
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3565ca206831caac47758f4415ec1502e1f5d0.
+Had some time to look at the remaining failure.
+Maintainers in `kholidays` was not a list.
+
+Fixed and squashed with the commit that moved `kholidays`.
