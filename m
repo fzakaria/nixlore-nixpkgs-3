@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liblouis broken
-Date: Tue, 24 Apr 2018 20:01:09 +0000
-Message-ID: <39427.c384060850@nixpkgs.nixlore.dev>
-In-Reply-To: <39427@nixpkgs.nixlore.dev>
-References: <39427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/keymap: improve keymap tests
+Date: Tue, 24 Apr 2018 20:01:21 +0000
+Message-ID: <39400.c384060904@nixpkgs.nixlore.dev>
+In-Reply-To: <39400@nixpkgs.nixlore.dev>
+References: <39400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39427#issuecomment-384060850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39400#issuecomment-384060904
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed it from orca in d48e9ff92a111482676504ff244663ca049ec841
+Thanks again for your help!
