@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R: update to 3.5.0 (and update package set)
-Date: Tue, 24 Apr 2018 07:21:49 +0000
-Message-ID: <39382.c383829903@nixpkgs.nixlore.dev>
-In-Reply-To: <39382@nixpkgs.nixlore.dev>
-References: <39382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde_applications: 17.12.3 -> 18.04.0
+Date: Tue, 24 Apr 2018 07:22:39 +0000
+Message-ID: <39257.c383830101@nixpkgs.nixlore.dev>
+In-Reply-To: <39257@nixpkgs.nixlore.dev>
+References: <39257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39382#issuecomment-383829903
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39257#issuecomment-383830101
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39382&attempt_id=993400c8-9ce3-4c39-ae1d-d5e32e62d57a)
+@bkchr `pkgs/applications/kde/default.nix` was still referencing `okteta.nix`.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: rPackages.data_table
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I removed the import and created an alias to `okteta` in the `kdeApplications` attribute set.
+Feel free to squash this commit if you want to.
