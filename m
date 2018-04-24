@@ -1,25 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
-Date: Tue, 24 Apr 2018 19:42:45 +0000
-Message-ID: <39420.rc183856179@nixpkgs.nixlore.dev>
-In-Reply-To: <39420.rc183850392@nixpkgs.nixlore.dev>
-References: <39420@nixpkgs.nixlore.dev> <39420.rc183850392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.7.4 -> 0.7.5
+Date: Tue, 24 Apr 2018 19:43:07 +0000
+Message-ID: <39418.c384055642@nixpkgs.nixlore.dev>
+In-Reply-To: <39418@nixpkgs.nixlore.dev>
+References: <39418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r183856179
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39418#issuecomment-384055642
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
-> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
->      sha256 = "13h7lc8wl9khhvkr0i3bl5j9bapf8anhqis1lcnwxg1vc2v058b0";
->    };
->  
-> +  # For cross-compilation
-> +  configureFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace "AR = ar" ""
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39418&attempt_id=96f93671-db06-4ed1-b91b-69763b1c3c1b)
 
-Also, since AR in the environment is already target-prefixed, are the configureFlags needed?
+Attempted: latte-dock
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5
+shrinking /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5/bin/latte-dock
+shrinking /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5/lib/qt-5.10/qml/org/kde/latte/liblattedockplugin.so
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5/lib  /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5/bin
+patching script interpreter paths in /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5
+checking for references to /build in /nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/8165fc87bwnzbybdixs753v2pxvi9dmm-latte-dock-0.7.5
+```
