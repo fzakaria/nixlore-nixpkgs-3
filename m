@@ -1,34 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nfs-utils, tcp_wrappers, libnfsidmap: cleanup, fix w/musl
-Date: Tue, 24 Apr 2018 22:29:25 +0000
-Message-ID: <39448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tcp-wrappers: rename conflicting variable instead of clearing it
+Date: Tue, 24 Apr 2018 22:29:26 +0000
+Message-ID: <39448.patch.092a4fff400a@nixpkgs.nixlore.dev>
+In-Reply-To: <39448@nixpkgs.nixlore.dev>
+References: <39448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39448/commits/092a4fff400a06d2b82b8fb9722bcc05c9e89566
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces previous PR's for these on master.
-
-Can't build nfs-utils on this branch just yet
-until systemd bits are upstreamed.
-
-Testing done on branch with those fixes.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/tcp-wrappers/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39448
-base-commit: a4585468d17466d6e77fd2f5aaab31ac772bac01
+diff --git a/pkgs/os-specific/linux/tcp-wrappers/default.nix b/pkgs/os-specific/linux/tcp-wrappers/default.nix
+index 7da4e39ca6c0..667189009ccb 100644
+--- a/pkgs/os-specific/linux/tcp-wrappers/default.nix
++++ b/pkgs/os-specific/linux/tcp-wrappers/default.nix
+@@ -20,11 +20,14 @@ in stdenv.mkDerivation rec {
+   prePatch = ''
+     tar -xaf $debian
+     patches="$(cat debian/patches/series | sed 's,^,debian/patches/,') $patches"
++
++    substituteInPlace Makefile --replace STRINGS STRINGDEFS
++    substituteInPlace debian/patches/13_shlib_weaksym --replace STRINGS STRINGDEFS
+   '';
+ 
+   buildInputs = [ libnsl ];
+ 
+-  makeFlags = [ "STRINGS=" "REAL_DAEMON_DIR=$(out)/bin" "linux" ];
++  makeFlags = [ "REAL_DAEMON_DIR=$(out)/bin" "linux" ];
+ 
+   installPhase = ''
+     mkdir -p "$out/bin"
