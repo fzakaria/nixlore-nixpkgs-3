@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eccodes: 2.7.0 -> 2.7.3
-Date: Tue, 24 Apr 2018 22:12:27 +0000
-Message-ID: <39444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eccodes: 2.7.0 -> 2.7.3
+Date: Tue, 24 Apr 2018 22:12:28 +0000
+Message-ID: <39444.patch.3e53f00a1f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <39444@nixpkgs.nixlore.dev>
+References: <39444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39444/commits/3e53f00a1f5ca65b5740e6974bed118e993ac18c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -58,11 +60,25 @@ These checks were done:
 - ran ‘/nix/store/i6m5cl0plmsnll3n90h88vcnjc269vh9-eccodes-2.7.3/bin/bufr_filter -V’ and found version 2.7.3
 - found 2.7.3 with grep in /nix/store/i6m5cl0plmsnll3n90h88vcnjc269vh9-eccodes-2.7.3
 - directory tree listing: https://gist.github.com/f485bc3b3d6105246360c970ac7462e1
-
-
-
-cc @knedlsepp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39444
-base-commit: 3f42a6eb84cfc56790c1347f081551650f7701f3
+ pkgs/development/libraries/eccodes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+index 49dcb31c0478..a453a70dcad7 100644
+--- a/pkgs/development/libraries/eccodes/default.nix
++++ b/pkgs/development/libraries/eccodes/default.nix
+@@ -6,11 +6,11 @@
+ with stdenv.lib; 
+ stdenv.mkDerivation rec {
+   name = "eccodes-${version}";
+-  version = "2.7.0";
++  version = "2.7.3";
+ 
+   src = fetchurl {
+     url = "https://software.ecmwf.int/wiki/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
+-    sha256 = "0slfim64wdyd97nwv7ry0xwhiarphl93ij2v19c8a1c0dz7ld3qi";
++    sha256 = "1nvip0cmbhzmgzyi65qw8406p460alw1842dw2r4nq1lpcyi9avg";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
