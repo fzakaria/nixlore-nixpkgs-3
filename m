@@ -1,33 +1,38 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.entrypoints: Fix buildInputs
-Date: Tue, 24 Apr 2018 22:31:07 +0000
-Message-ID: <39449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.entrypoints: Fix buildInputs
+Date: Tue, 24 Apr 2018 22:31:08 +0000
+Message-ID: <39449.patch.5ab0b34b5c44@nixpkgs.nixlore.dev>
+In-Reply-To: <39449@nixpkgs.nixlore.dev>
+References: <39449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39449/commits/5ab0b34b5c44507a5d44f88948c3a6a2fb758c02
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using `lib.optional` implicitly wraps the value in a list, resulting in `propagatedBuildInputs = [[configparser]]`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/entrypoints/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39449
-base-commit: 7139c65c88bb24095fac1af34a1e4780eb224dfd
+diff --git a/pkgs/development/python-modules/entrypoints/default.nix b/pkgs/development/python-modules/entrypoints/default.nix
+index c4f5410bc518..1ecf1b756731 100644
+--- a/pkgs/development/python-modules/entrypoints/default.nix
++++ b/pkgs/development/python-modules/entrypoints/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pytest];
+ 
+-  propagatedBuildInputs = [] ++ lib.optional (!isPy3k) [ configparser ];
++  propagatedBuildInputs = [] ++ lib.optionals (!isPy3k) [ configparser ];
+ 
+   checkPhase = ''
+     py.test tests
+@@ -28,4 +28,4 @@ buildPythonPackage rec {
+     homepage = https://github.com/takluyver/entrypoints;
+     license = lib.licenses.mit;
+   };
+-}
+\ No newline at end of file
++}
