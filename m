@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grib-api: 1.26.0 -> 1.26.1
-Date: Tue, 24 Apr 2018 20:23:58 +0000
-Message-ID: <39435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grib-api: 1.26.0 -> 1.26.1
+Date: Tue, 24 Apr 2018 20:23:59 +0000
+Message-ID: <39435.patch.f827bd40072c@nixpkgs.nixlore.dev>
+In-Reply-To: <39435@nixpkgs.nixlore.dev>
+References: <39435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39435/commits/f827bd40072c7f275a09ccc57d36a468941c618e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,11 +45,25 @@ These checks were done:
 - ran ‘/nix/store/60krazh9fxzn8n99nx9rxx8mi78hf9sx-grib-api-1.26.1/bin/grib_list_keys help’ and found version 1.26.1
 - found 1.26.1 with grep in /nix/store/60krazh9fxzn8n99nx9rxx8mi78hf9sx-grib-api-1.26.1
 - directory tree listing: https://gist.github.com/e201ebaf6d3662af211ceca919f68df1
-
-
-
-cc @knedlsepp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39435
-base-commit: 4aefe8a48aa3ab50e8bd44482b67d0d8601c2b45
+ pkgs/development/libraries/grib-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
+index 61409279ded7..9113b6716649 100644
+--- a/pkgs/development/libraries/grib-api/default.nix
++++ b/pkgs/development/libraries/grib-api/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec{
+   name = "grib-api-${version}";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   src = fetchurl {
+     url = "https://software.ecmwf.int/wiki/download/attachments/3473437/grib_api-${version}-Source.tar.gz";
+-    sha256 = "00cmmj44bhdlzhqbvwb3bb4xks3bpva669m6g3g6ffjaqm25b90c";
++    sha256 = "1v1apx9421m8zkjmych5yr66mvqjrrygc98bvyl4miasmsb4ndfs";
+   };
+ 
+   preConfigure = ''
