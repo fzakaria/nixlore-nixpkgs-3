@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introducing NetBSD userland
-Date: Tue, 24 Apr 2018 19:54:45 +0000
-Message-ID: <38822.c384059032@nixpkgs.nixlore.dev>
-In-Reply-To: <38822@nixpkgs.nixlore.dev>
-References: <38822@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
+Date: Tue, 24 Apr 2018 23:50:08 +0000
+Message-ID: <39026.c384115605@nixpkgs.nixlore.dev>
+In-Reply-To: <39026@nixpkgs.nixlore.dev>
+References: <39026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-384059032
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026#issuecomment-384115605
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38822&attempt_id=52ab47d6-d7f1-4507-aeaa-d11cae45533f)
-
-Attempted: cvs
-
-Partial log (click to expand)
-```
-/nix/store/idjck5bgl5sxzlrs05achryb1224ppcx-cvs-1.12.13
-```
+Merged again in 4b2f3971981272b79da7f87b639ca8854a6ea89c
