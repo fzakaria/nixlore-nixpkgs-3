@@ -1,35 +1,58 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clementine: each output should hav a wrapped `GST_PLUGIN_SYSTEM_PATH_1_0`
-Date: Tue, 24 Apr 2018 21:30:58 +0000
-Message-ID: <39439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: each output should hav a wrapped `GST_PLUGIN_SYSTEM_PATH_1_0`
+Date: Tue, 24 Apr 2018 21:30:59 +0000
+Message-ID: <39439.patch.a4ba8c654403@nixpkgs.nixlore.dev>
+In-Reply-To: <39439@nixpkgs.nixlore.dev>
+References: <39439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39439/commits/a4ba8c654403c1f1e6ba006533e3306dd32a638e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 see https://github.com/NixOS/nixpkgs/commit/ef5e212d20959d4d883df2ff2a54e5ef4b2512a5#r28723596
 
 /cc @jtojnar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/clementine/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39439
-base-commit: f54a9994e3fd6e3942b3c761615f106eca2d8965
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index b8ff3daec606..6379975e951c 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -70,7 +70,9 @@ let
+ 
+   free = stdenv.mkDerivation {
+     name = "clementine-free-${version}";
+-    inherit src patches nativeBuildInputs buildInputs postPatch;
++    inherit src patches nativeBuildInputs postPatch;
++
++    buildInputs = buildInputs ++ [ makeWrapper ];
+ 
+     cmakeFlags = [ "-DUSE_SYSTEM_PROJECTM=ON" ];
+ 
+@@ -78,6 +80,11 @@ let
+ 
+     passthru.unfree = unfree;
+ 
++    postInstall = ''
++      wrapProgram $out/bin/clementine \
++        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++    '';
++
+     meta = with stdenv.lib; {
+       homepage = http://www.clementine-player.org;
+       description = "A multiplatform music player";
+@@ -108,8 +115,7 @@ let
+       rmdir $out/bin
+ 
+       makeWrapper ${free}/bin/clementine $out/bin/clementine \
+-        --set CLEMENTINE_SPOTIFYBLOB $out/libexec/clementine \
+-        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++        --set CLEMENTINE_SPOTIFYBLOB $out/libexec/clementine
+ 
+       mkdir -p $out/share
+       for dir in applications icons kde4; do
