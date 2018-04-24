@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libre: 0.5.7 -> 0.5.8
-Date: Tue, 24 Apr 2018 18:51:30 +0000
-Message-ID: <39419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libre: 0.5.7 -> 0.5.8
+Date: Tue, 24 Apr 2018 18:51:31 +0000
+Message-ID: <39419.patch.daea65c8e21c@nixpkgs.nixlore.dev>
+In-Reply-To: <39419@nixpkgs.nixlore.dev>
+References: <39419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39419/commits/daea65c8e21c5cf02b97ea4df00d38fd55cc7085
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.5.8 with grep in /nix/store/rqyqr2gb6pxqqah435xznnqwr9zi0xi2-libre-0.5.8
 - directory tree listing: https://gist.github.com/a84247052706f314827aca34a1869d10
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39419
-base-commit: e630e9da793adc42294f91fae2a4ab6dc682c569
+ pkgs/development/libraries/libre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libre/default.nix b/pkgs/development/libraries/libre/default.nix
+index ebe765a0d0d4..c996c5c25f94 100644
+--- a/pkgs/development/libraries/libre/default.nix
++++ b/pkgs/development/libraries/libre/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, zlib, openssl}:
+ stdenv.mkDerivation rec {
+-  version = "0.5.7";
++  version = "0.5.8";
+   name = "libre-${version}";
+   src = fetchurl {
+     url = "http://www.creytiv.com/pub/re-${version}.tar.gz";
+-    sha256 = "0f8h224xfzvnb2ngvhxz8gzxqjlkkfr6d0nj8zqivzr81ihibk2x";
++    sha256 = "0w0f8j43j0nzgvkmv3ayzrssppgjmsh6z8mpa5iqsz8nv99dc3qr";
+   };
+   buildInputs = [ zlib openssl ];
+   makeFlags = [ "USE_ZLIB=1" "USE_OPENSSL=1" "PREFIX=$(out)" ]
