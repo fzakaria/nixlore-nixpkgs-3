@@ -1,25 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
-Date: Tue, 24 Apr 2018 19:20:13 +0000
-Message-ID: <39420.rc183850392@nixpkgs.nixlore.dev>
-In-Reply-To: <39420.patch.a09aa86ece6b@nixpkgs.nixlore.dev>
-References: <39420@nixpkgs.nixlore.dev> <39420.patch.a09aa86ece6b@nixpkgs.nixlore.dev>
+Subject: Re: krb5Full has lots of "non-dev" binaries in the dev output
+Date: Tue, 24 Apr 2018 19:20:37 +0000
+Message-ID: <39424.c384049325@nixpkgs.nixlore.dev>
+In-Reply-To: <39424@nixpkgs.nixlore.dev>
+References: <39424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r183850392
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39424#issuecomment-384049325
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
-> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
->      sha256 = "13h7lc8wl9khhvkr0i3bl5j9bapf8anhqis1lcnwxg1vc2v058b0";
->    };
->  
-> +  # For cross-compilation
-> +  configureFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace "AR = ar" ""
-
-Maybe `"AR ?= ar"` to be consistent with the above?
+See https://github.com/NixOS/nixpkgs/pull/31832#issuecomment-368646405  I'm not sure it's worth having this as a separate ticket (no strong opinion here).
