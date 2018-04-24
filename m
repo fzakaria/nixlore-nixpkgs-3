@@ -1,61 +1,38 @@
-From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teseq: init at 1.1.1
-Date: Tue, 24 Apr 2018 09:27:35 +0000
-Message-ID: <39399.patch.847196143df8@nixpkgs.nixlore.dev>
-In-Reply-To: <39399@nixpkgs.nixlore.dev>
-References: <39399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/keymap: improve keymap tests
+Date: Tue, 24 Apr 2018 09:33:12 +0000
+Message-ID: <39400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39399/commits/847196143df811918b4a9cdb5da07364b30f7a92
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39400
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/teseq/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/misc/teseq/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/teseq/default.nix b/pkgs/applications/misc/teseq/default.nix
-new file mode 100644
-index 000000000000..9502b3a0abe7
---- /dev/null
-+++ b/pkgs/applications/misc/teseq/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl }:
-+
-+let
-+  version = "1.1.1";
-+in
-+stdenv.mkDerivation {
-+  name = "teseq-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/teseq/teseq-${version}.tar.gz";
-+    sha256 = "08ln005qciy7f3jhv980kfhhfmh155naq59r5ah9crz1q4mx5yrj";
-+  };
-+
-+  meta = {
-+    homepage = https://www.gnu.org/software/teseq/;
-+    description = "Escape sequence illuminator";
-+    license = stdenv.lib.licenses.gpl3;
-+
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.vaibhavsagar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 946be093765d..1a088d6644b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21364,6 +21364,8 @@ with pkgs;
- 
-   wire-desktop = callPackage ../applications/networking/instant-messengers/wire-desktop { };
- 
-+  teseq = callPackage ../applications/misc/teseq {  };
-+
-   # Unix tools
-   unixtools = recurseIntoAttrs (callPackages ./unix-tools.nix { });
-   inherit (unixtools) hexdump ps logger eject umount
+Fix #39330.  Simplify tests, prevent timeouts and non-deterministic hydra failures.
+Hopefully this will stabilize the tests on hydra - let's try and see.
+
+Please backport to 18.03 because failing keymap tests have delayed the channels there as well.
+
+###### Things done
+
+- Simplify and redesign test logic: a single reader script now waits for all test characters to be typed (previously, a new reader script was started on the guest for each character)
+- Improve host-guest synchronization to reduce waiting and timeout risks
+- Xorg test: wait for xterm window to open (`waitForWindow()`)
+- Xorg test: use `xdotool` to make sure xterm has focus (from #33719, thanks @srhb)
+- Add some logging to help future debugging
+- Verify that all 6 keymap tests pass locally, even when run in parallel with high CPU load (since I don't own a hydra simulator :grinning:)
+
+###### Things that could be done later
+
+- Flatten test data sets  - I chose to keep test data unchanged for now and have nix flatten it
+- Add a standard synchronization mechanism to the test framework; having to sync by creating and waiting for marker files is a pain and error-prone, and everyone rolls their own...
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39400
+base-commit: 62529a693b137c0ea7c1805a6f83205b408fd748
