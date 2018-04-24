@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zn_poly: init at 0.9
-Date: Tue, 24 Apr 2018 11:32:55 +0000
-Message-ID: <38805.c383898413@nixpkgs.nixlore.dev>
-In-Reply-To: <38805@nixpkgs.nixlore.dev>
-References: <38805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragonfly-reverb: init at 0.9.1
+Date: Tue, 24 Apr 2018 13:04:36 +0000
+Message-ID: <38806.merged.1524575076@nixpkgs.nixlore.dev>
+In-Reply-To: <38806@nixpkgs.nixlore.dev>
+References: <38806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38805#issuecomment-383898413
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38806
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since github apparently doesn't allow me to mark a change request as resolved: It should be resolved. The target is still there, but more portable.
+Merged into master as b959c6ed60865ee0d9c28b03b3d42f4c0c64ddad.
