@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armadillo: 8.400.0 -> 8.500.0
-Date: Tue, 24 Apr 2018 23:02:47 +0000
-Message-ID: <39454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armadillo: 8.400.0 -> 8.500.0
+Date: Tue, 24 Apr 2018 23:02:48 +0000
+Message-ID: <39454.patch.1e0d2306fc9f@nixpkgs.nixlore.dev>
+In-Reply-To: <39454@nixpkgs.nixlore.dev>
+References: <39454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39454/commits/1e0d2306fc9f4d59bb5fab8781f1b17f76347820
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 8.500.0 with grep in /nix/store/4b5v6xvxsbdqgwlqnj421wa0cwhdpw4p-armadillo-8.500.0
 - directory tree listing: https://gist.github.com/5849376cdd72ab243c8f004589cb24ec
-
-
-
-cc @juliendehos @knedlsepp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39454
-base-commit: cf68bb33cb797d4e6802ef5f3e6b68715fca1e7b
+ pkgs/development/libraries/armadillo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index a5ca79c0d82e..4c98bbc182c8 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, openblasCompat, superlu, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "8.400.0";
++  version = "8.500.0";
+   name = "armadillo-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "16yxhn904ll48879vmycv84rja28im0mrcfgb03nm7bs8lpvrdjw";
++    sha256 = "1wdvii5sncq3d8dh272s1n79mpcwzz437lyyfwy7gm7vbks6j77m";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
