@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: replace default ftNix patch with sources from vim-nix
-Date: Tue, 24 Apr 2018 21:14:36 +0000
-Message-ID: <39436.c384082282@nixpkgs.nixlore.dev>
-In-Reply-To: <39436@nixpkgs.nixlore.dev>
-References: <39436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebp: 0.6.1 -> 1.0.0
+Date: Tue, 24 Apr 2018 21:16:11 +0000
+Message-ID: <39429.c384082701@nixpkgs.nixlore.dev>
+In-Reply-To: <39429@nixpkgs.nixlore.dev>
+References: <39429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39436#issuecomment-384082282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39429#issuecomment-384082701
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39436&attempt_id=7146d91c-dd20-4933-949c-1cdda59ac6a6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39429&attempt_id=ca513d32-4462-4708-a987-9c83a51a349f)
 
-Attempted: vim_configurable
+Attempted: libwebp
 
 Partial log (click to expand)
 ```
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/share/vim/vim80/tools/demoserver.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/share/vim/vim80/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/share/vim/vim80/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/share/vim/vim80/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655/bin/gvimtutor: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655...
-/nix/store/dy2vlkvblmafdmfkh3qxw9s0iix919h0-vim_configurable-8.0.1655
+shrinking /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/lib/libwebpdemux.so.2.0.4
+shrinking /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/lib/libwebpmux.so.3.0.2
+shrinking /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/lib/libwebpdecoder.so.3.0.2
+shrinking /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/lib/libwebp.so.7.0.2
+gzipping man pages under /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/share/man/
+strip is /nix/store/g6ppn3cjscxg0jw5wcnc7413wwx1fn77-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/lib  /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0/bin
+patching script interpreter paths in /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0
+checking for references to /build in /nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0...
+/nix/store/mfnb20kx7vfil8r9ari14zb6641g3l05-libwebp-1.0.0
 ```
