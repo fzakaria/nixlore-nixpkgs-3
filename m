@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pytaglib: init at 1.4.3
-Date: Wed, 25 Apr 2018 21:34:28 +0000
-Message-ID: <39498.rc184212941@nixpkgs.nixlore.dev>
-In-Reply-To: <39498.patch.60d6fcdbe1c0@nixpkgs.nixlore.dev>
-References: <39498@nixpkgs.nixlore.dev> <39498.patch.60d6fcdbe1c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix: 0.36.1 -> 0.37.0
+Date: Wed, 25 Apr 2018 21:34:32 +0000
+Message-ID: <39494.c384441736@nixpkgs.nixlore.dev>
+In-Reply-To: <39494@nixpkgs.nixlore.dev>
+References: <39494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39498#discussion_r184212941
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39494#issuecomment-384441736
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ taglib cython ];
-> +
-> +  meta = {
-> +    homepage = https://github.com/supermihi/pytaglib;
-> +    description = "Python 2.x/3.x bindings for the Taglib audio metadata library";
-> +    license = lib.licenses.gpl3;
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39494&attempt_id=f43ca58e-f3c6-4d70-879f-ecd02006d100)
 
-Do you want to maintain this package? https://nixos.wiki/wiki/Nixpkgs#Becoming_a_Nixpkgs_maintainer
+The following builds were skipped because they don't evaluate on x86_64-darwin: guitarix
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
