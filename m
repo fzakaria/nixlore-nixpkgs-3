@@ -1,38 +1,38 @@
 From: "Yucheng Zhang" <yu@cheng.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] inziu-iosevka: init at 1.13.2
-Date: Wed, 25 Apr 2018 11:52:51 +0000
-Message-ID: <39477.patch.42ecb0dd949c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sarasa-gothic: init at 0.5.2
+Date: Wed, 25 Apr 2018 11:52:52 +0000
+Message-ID: <39477.patch.cbbcd2920d4b@nixpkgs.nixlore.dev>
 In-Reply-To: <39477@nixpkgs.nixlore.dev>
 References: <39477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477/commits/42ecb0dd949cac7040878882904dfb07db3e7894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477/commits/cbbcd2920d4bb715f239fe3aeda6e7e2dca7887f
 X-GitHub-Login: ChengCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/inziu-iosevka/default.nix | 31 +++++++++++++++++++++++
+ pkgs/data/fonts/sarasa-gothic/default.nix | 30 +++++++++++++++++++++++
  pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/data/fonts/inziu-iosevka/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/data/fonts/sarasa-gothic/default.nix
 
-diff --git a/pkgs/data/fonts/inziu-iosevka/default.nix b/pkgs/data/fonts/inziu-iosevka/default.nix
+diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
 new file mode 100644
-index 000000000000..536f5cb0c61d
+index 000000000000..8d2afbcf80dd
 --- /dev/null
-+++ b/pkgs/data/fonts/inziu-iosevka/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/data/fonts/sarasa-gothic/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv, fetchurl, p7zip }:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.13.2";
-+  name = "inziu-iosevka-${version}";
++  version = "0.5.2";
++  name = "sarasa-gothic-${version}";
 +
 +  package = fetchurl {
-+    url = "http://7xpdnl.dl1.z0.glb.clouddn.com/inziu-iosevka-ttfs-${version}.7z";
-+    sha256 = "1i7qqcv1x6s1xkp687wq79zqg9ly6a7l5mnmg1iqgfgcbglgjbaw";
++    url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttf-${version}.7z";
++    sha256 = "18ycw57k7yhrbb8njzhzk6x32xnjal61wr48qxkqy4lh9zfy0p22";
 +  };
 +
 +  nativeBuildInputs = [ p7zip ];
@@ -47,24 +47,23 @@ index 000000000000..536f5cb0c61d
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Inziu Iosevka font";
-+    homepage = https://be5invis.github.io/Iosevka/inziu;
-+    # license is clarified here: https://github.com/be5invis/Iosevka/issues/265
++    description = "SARASA GOTHIC is a Chinese & Japanese programming font based on Iosevka and Source Han Sans";
++    homepage = https://github.com/be5invis/Sarasa-Gothic;
 +    license = licenses.ofl;
 +    maintainers = [ maintainers.ChengCat ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9bbbbf396c5..7518ed65a7a9 100644
+index 7518ed65a7a9..4d5bedfa7917 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14365,6 +14365,8 @@ with pkgs;
+@@ -14524,6 +14524,8 @@ with pkgs;
  
-   input-fonts = callPackage ../data/fonts/input-fonts { };
+   sampradaya = callPackage ../data/fonts/sampradaya { };
  
-+  inziu-iosevka = callPackage ../data/fonts/inziu-iosevka { };
++  sarasa-gothic = callPackage ../data/fonts/sarasa-gothic { };
 +
-   iosevka = callPackage ../data/fonts/iosevka {
-     nodejs = nodejs-8_x;
-   };
+   scowl = callPackage ../data/misc/scowl { };
+ 
+   shaderc = callPackage ../development/compilers/shaderc { };
