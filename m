@@ -1,27 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fio: 3.5 -> 3.6, enable on darwin
-Date: Wed, 25 Apr 2018 04:21:51 +0000
-Message-ID: <39452.rc183939786@nixpkgs.nixlore.dev>
-In-Reply-To: <39452.rc183939700@nixpkgs.nixlore.dev>
-References: <39452@nixpkgs.nixlore.dev> <39452.rc183939700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: fix build with gcc7
+Date: Wed, 25 Apr 2018 04:38:19 +0000
+Message-ID: <39462.c384158433@nixpkgs.nixlore.dev>
+In-Reply-To: <39462@nixpkgs.nixlore.dev>
+References: <39462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39452#discussion_r183939786
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39462#issuecomment-384158433
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-> @@ -15,11 +15,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ libaio python zlib ];
-> +  buildInputs = [ python zlib ]
-> +    ++ stdenv.lib.optional (!stdenv.isDarwin) libaio;
->  
->    enableParallelBuilding = true;
->  
->    postPatch = ''
-> +    substituteInPlace Makefile --replace "ifeq (\$(CONFIG_TARGET_OS), Darwin)" "ifeq (0,1)"
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39462&attempt_id=e7855ad7-e69e-4f44-bf4b-e13f689b3633)
 
-https://github.com/axboe/fio/blob/master/Makefile#L315
+Attempted: flashrom
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0
+shrinking /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0/sbin/flashrom
+gzipping man pages under /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0/sbin
+patching script interpreter paths in /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0
+checking for references to /build in /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0...
+moving /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0/sbin/* to /nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0/bin
+/nix/store/szw21swcxwaaqm7wdjayb72sa4zqfmqf-flashrom-1.0
+```
