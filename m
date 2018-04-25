@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ChengCat" <ChengCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: 1.9 -> 1.10
-Date: Wed, 25 Apr 2018 13:45:44 +0000
-Message-ID: <39434.c384292079@nixpkgs.nixlore.dev>
-In-Reply-To: <39434@nixpkgs.nixlore.dev>
-References: <39434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add new fonts
+Date: Wed, 25 Apr 2018 13:46:31 +0000
+Message-ID: <39477.rc184064520@nixpkgs.nixlore.dev>
+In-Reply-To: <39477.rc184033368@nixpkgs.nixlore.dev>
+References: <39477@nixpkgs.nixlore.dev> <39477.rc184033368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39434#issuecomment-384292079
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184064520
+X-GitHub-Login: ChengCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't see any differences in the source r-ryantm used and the current download, so maybe it's something with how fetchFromGitHub works or some git metadata/tags.
+> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/truetype
+> +    cp *.ttf $out/share/fonts/truetype
+> +  '';
+> +
+> +  phases = [ "unpackPhase" "installPhase" ];
+
+Oh, I got it. I'll do another update.
