@@ -1,30 +1,49 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] musl-stdenv: don't add special allowance for libiconv
-Date: Wed, 25 Apr 2018 14:31:42 +0000
-Message-ID: <39486.patch.97698b0d6d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] musl: build iconv using just-built pieces
+Date: Wed, 25 Apr 2018 14:31:43 +0000
+Message-ID: <39486.patch.2d54f8f91516@nixpkgs.nixlore.dev>
 In-Reply-To: <39486@nixpkgs.nixlore.dev>
 References: <39486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486/commits/97698b0d6d644cc6d59495e339f6fbf44ff8ac64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486/commits/2d54f8f915166dbdc93ed9497f622799e930bf9b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a bit unusual for a package,
+but not libc's as they should stand alone.
 ---
- pkgs/stdenv/linux/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/musl/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 2eb55ae439b5..92da0d7873d0 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -362,7 +362,6 @@ in
-         ++  [ /*propagated from .dev*/ linuxHeaders
-             binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params
-           ]
--          ++ lib.optional (localSystem.libc == "musl") libiconv
-           ++ lib.optionals localSystem.isAarch64
-             [ prevStage.updateAutotoolsGnuConfigScriptsHook prevStage.gnu-config ];
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 0912f427430b..cd102cca00f1 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -68,6 +68,8 @@ stdenv.mkDerivation rec {
+   dontDisableStatic = true;
+   separateDebugInfo = true;
  
++  NIX_DONT_SET_RPATH = true;
++
+   postInstall = ''
+     # Not sure why, but link in all but scsi directory as that's what uclibc/glibc do.
+     # Apparently glibc provides scsi itself?
+@@ -88,8 +90,13 @@ stdenv.mkDerivation rec {
+     substituteInPlace $dev/bin/musl-gcc \
+       --replace $out/lib/musl-gcc.specs $dev/lib/musl-gcc.specs
+ 
+-    # provide 'iconv' utility
+-    $CC ${iconv_c} -o $out/bin/iconv
++    # provide 'iconv' utility, using just-built headers, libc/ldso
++    $CC ${iconv_c} -o $out/bin/iconv \
++      -I$dev/include \
++      -L$out/lib -Wl,-rpath=$out/lib \
++      -lc \
++      -B $out/lib \
++      -Wl,-dynamic-linker=$(ls $out/lib/ld-*)
+   '' + lib.optionalString useBSDCompatHeaders ''
+     install -D ${queue_h} $dev/include/sys/queue.h
+     install -D ${cdefs_h} $dev/include/sys/cdefs.h
