@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onestepback: init at 0.98
-Date: Wed, 25 Apr 2018 19:13:30 +0000
-Message-ID: <38883.c384402028@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 19:13:56 +0000
+Message-ID: <38883.c384402147@nixpkgs.nixlore.dev>
 In-Reply-To: <38883@nixpkgs.nixlore.dev>
 References: <38883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38883#issuecomment-384402028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38883#issuecomment-384402147
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38883&attempt_id=38fc2a39-bda3-4ce2-ad5b-f67a41a4d78c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38883&attempt_id=3ea16cab-a8a7-4684-b195-57695cad1291)
 
 Attempted: onestepback
 
 Partial log (click to expand)
 ```
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/img/arrow-left.png
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/img/menuitem-check-checked.png
+ extracting: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/img/radio-unchecked.png
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/img/arrow-right.png
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/index.theme
+   creating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/gtk-2.0/
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/gtk-2.0/gtkrc
+   creating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/gtk-3.0/
+  inflating: /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98/share/themes/OneStepBack/gtk-3.0/gtk.css
 /nix/store/fafwsnh5hgp51fkwganjjnsc9l1m75wv-onestepback-0.98
 ```
