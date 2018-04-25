@@ -1,35 +1,66 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/keymap: wait for xdotool to succeed
-Date: Wed, 25 Apr 2018 08:48:33 +0000
-Message-ID: <39473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/keymap: wait for xdotool to succeed
+Date: Wed, 25 Apr 2018 08:48:34 +0000
+Message-ID: <39473.patch.6891bda37071@nixpkgs.nixlore.dev>
+In-Reply-To: <39473@nixpkgs.nixlore.dev>
+References: <39473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39473/commits/6891bda37071bbecdb343ff941ba893511f5fd70
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After merging #39400 we hit another non-deterministic failure:  `xdotool` could fail when a new window was already created but not yet decorated by the window manager (thanks @srhb for catching on to this).
-
-Fix this by waiting for `xdotool` to succeed. Also prevent a never observed but possible race condition elsewhere in the code.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+xdotool failed in rare cases when a window was already created
+but not yet decorated by the window manager.
+also prevent a (never observed but possible) race condition
 ---
+ nixos/tests/keymap.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39473
-base-commit: ab5e6073d9378e10b693790f25b078fc9df4163f
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index abff90d5047d..be880388314c 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -8,17 +8,19 @@ let
+ 
+   testReader = pkgs.writeScript "test-input-reader" ''
+     #!${pkgs.stdenv.shell}
+-    rm -f ${resultFile}
++    rm -f ${resultFile} ${resultFile}.tmp
+     logger "testReader: START: Waiting for $1 characters, expecting '$2'."
+     touch ${readyFile}
+     read -r -N $1 chars
+     rm -f ${readyFile}
+ 
+     if [ "$chars" == "$2" ]; then
+-      logger -s "testReader: PASS: Got '$2' as expected." 2>${resultFile}
++      logger -s "testReader: PASS: Got '$2' as expected." 2>${resultFile}.tmp
+     else
+-      logger -s "testReader: FAIL: Expected '$2' but got '$chars'." 2>${resultFile}
++      logger -s "testReader: FAIL: Expected '$2' but got '$chars'." 2>${resultFile}.tmp
+     fi
++    # rename after the file is written to prevent a race condition
++    mv  ${resultFile}.tmp ${resultFile}
+   '';
+ 
+ 
+@@ -52,7 +54,7 @@ let
+           if ($desc eq "Xorg keymap") {
+             # make sure the xterm window is open and has focus
+             $machine->waitForWindow(qr/testterm/);
+-            $machine->succeed("${pkgs.xdotool}/bin/xdotool search --name testterm windowactivate --sync");
++            $machine->waitUntilSucceeds("${pkgs.xdotool}/bin/xdotool search --sync --onlyvisible --class testterm windowfocus --sync");
+           }
+ 
+           # wait for reader to be ready
+@@ -71,7 +73,7 @@ let
+       $machine->waitForX;
+ 
+       mkTest "VT keymap", "openvt -sw --";
+-      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -fullscreen -e";
++      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -class testterm -fullscreen -e";
+     '';
+   };
+ 
