@@ -1,22 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
-Date: Wed, 25 Apr 2018 20:28:34 +0000
-Message-ID: <39502.c384423409@nixpkgs.nixlore.dev>
-In-Reply-To: <39502@nixpkgs.nixlore.dev>
-References: <39502@nixpkgs.nixlore.dev>
+Subject: Re: Slow chromium build is blocking channels
+Date: Wed, 25 Apr 2018 20:28:45 +0000
+Message-ID: <39476.c384423453@nixpkgs.nixlore.dev>
+In-Reply-To: <39476@nixpkgs.nixlore.dev>
+References: <39476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-384423409
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384423453
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=f06727e4-91a5-4ff1-b885-6592996a15e9)
+Great, let's try that.  Two different (less elegant) ideas if it doesn't work out:
 
-Attempted: harfbuzz
+1. ($$) use dedicated high-performance Hydra builders for these few massive jobs, maybe disposable cloud instances created per job.
 
-Partial log (click to expand)
-```
-/nix/store/lhz23pj0bds0fqp08hvvp1m7lnsr993m-harfbuzz-1.7.6
-```
+2. Split the build into stages internally, each with its own derivation. Stage 1 starts from source, builds some sub-target and outputs a tarball of the build tree for Stage 2,... Not faster but prevents timeouts.
