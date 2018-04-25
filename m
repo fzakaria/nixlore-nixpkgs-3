@@ -1,32 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radiotray-ng: disable tests, they now want to download unconditionally
-Date: Wed, 25 Apr 2018 13:42:39 +0000
-Message-ID: <39484.patch.2236f418f5b6@nixpkgs.nixlore.dev>
-In-Reply-To: <39484@nixpkgs.nixlore.dev>
-References: <39484@nixpkgs.nixlore.dev>
+Subject: Re: fwupd doesn't work for EFI updates
+Date: Wed, 25 Apr 2018 13:42:56 +0000
+Message-ID: <39386.c384291079@nixpkgs.nixlore.dev>
+In-Reply-To: <39386@nixpkgs.nixlore.dev>
+References: <39386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39484/commits/2236f418f5b6a1b04871b96b37959fb5e22fea86
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-384291079
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/radiotray-ng/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
-index 695a5b36dbf0..2ce82eb6a0a0 100644
---- a/pkgs/applications/audio/radiotray-ng/default.nix
-+++ b/pkgs/applications/audio/radiotray-ng/default.nix
-@@ -78,7 +78,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
-+ # XXX: as of 0.2.2, tries to download gmock instead of checking for provided
-+  doCheck = false;
- 
-   checkPhase = "ctest";
- 
+@Anton-Latukha yes, once it is started it will continue running, see the [upstream issue](https://github.com/hughsie/fwupd/issues/417). It does not run **before** it is needed, though.
