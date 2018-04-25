@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
-Date: Wed, 25 Apr 2018 19:12:37 +0000
-Message-ID: <39502.c384401752@nixpkgs.nixlore.dev>
-In-Reply-To: <39502@nixpkgs.nixlore.dev>
-References: <39502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacrifice: fix runtime on darwin
+Date: Wed, 25 Apr 2018 19:18:44 +0000
+Message-ID: <39503.c384403500@nixpkgs.nixlore.dev>
+In-Reply-To: <39503@nixpkgs.nixlore.dev>
+References: <39503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-384401752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39503#issuecomment-384403500
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=b0315c1b-ed15-4a66-b86c-f014d44e1922)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39503&attempt_id=1aba9c9f-fa65-47e1-8ed4-cfe8350854de)
 
-Attempted: harfbuzz
+Attempted: sacrifice
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev
-shrinking /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/bin/hb-ot-shape-closure
-shrinking /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/bin/hb-subset
-shrinking /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/bin/hb-shape
-shrinking /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/bin/hb-view
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/lib  /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev/bin
-patching script interpreter paths in /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev
-checking for references to /build in /nix/store/18hzsj3rsvz1m3q75yiisafwvx3z3ch1-harfbuzz-1.7.6-dev...
-/nix/store/161fcy6c8pn4ni1xlqz30qj8k95gvzqk-harfbuzz-1.7.6
+make[2]: Entering directory '/private/tmp/nix-build-sacrifice-1.0.0.drv-0/Sacrifice-1.0.0'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-sacrifice-1.0.0.drv-0/Sacrifice-1.0.0'
+make[1]: Leaving directory '/private/tmp/nix-build-sacrifice-1.0.0.drv-0/Sacrifice-1.0.0'
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vj9swj39jn82jn08sxdsibmvg2yfdgg5-sacrifice-1.0.0/lib  /nix/store/vj9swj39jn82jn08sxdsibmvg2yfdgg5-sacrifice-1.0.0/bin
+patching script interpreter paths in /nix/store/vj9swj39jn82jn08sxdsibmvg2yfdgg5-sacrifice-1.0.0
+/nix/store/vj9swj39jn82jn08sxdsibmvg2yfdgg5-sacrifice-1.0.0
 ```
