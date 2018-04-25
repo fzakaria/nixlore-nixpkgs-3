@@ -1,31 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] musl: provide 'iconv' utility like other libc's
-Date: Wed, 25 Apr 2018 14:45:31 +0000
-Message-ID: <39486.c384313404@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 14:46:11 +0000
+Message-ID: <39486.c384313673@nixpkgs.nixlore.dev>
 In-Reply-To: <39486@nixpkgs.nixlore.dev>
 References: <39486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486#issuecomment-384313404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486#issuecomment-384313673
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39486&attempt_id=c1a2c5b1-a86e-4b77-9654-92aa91d98ba4)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39486&attempt_id=3f183a30-2b8b-4b47-bc73-1d1ac2b04feb)
 
-Attempted: musl
+The following builds were skipped because they don't evaluate on x86_64-darwin: musl
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev
-patching script interpreter paths in /nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev
-/nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev/bin/ld.musl-clang: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
-/nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev/bin/musl-clang: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
-/nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev/bin/musl-gcc: interpreter directive changed from "/bin/sh" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/9x1nkkbphxc29xj5j1j6c8y04s8cvk4w-musl-1.1.19-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/l3c79lr7dzwhcqygwzmsghclfx7ybd4n-musl-1.1.19-debug
-patching script interpreter paths in /nix/store/l3c79lr7dzwhcqygwzmsghclfx7ybd4n-musl-1.1.19-debug
-checking for references to /build in /nix/store/l3c79lr7dzwhcqygwzmsghclfx7ybd4n-musl-1.1.19-debug...
-/nix/store/v79r27r77vynjbxvl5qz96lc09d9vrbj-musl-1.1.19
+Cannot nix-instantiate `musl' because:
+error: while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13748:10:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
+while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/musl/default.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
+while evaluating 'mkDerivation' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:15:5, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/musl/default.nix:31:1:
+while evaluating 'extendDerivation' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:135:43, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:248:7:
+while evaluating 'optionalAttrs' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/attrsets.nix:321:25, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:196:14:
+assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:120:36
+
 ```
