@@ -1,48 +1,50 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libdbusmenu-gtk3-16.04.0 broken
-Date: Wed, 25 Apr 2018 17:44:37 +0000
-Message-ID: <39495@nixpkgs.nixlore.dev>
+Subject: ecryptfs: broken with lsof 4.90
+Date: Wed, 25 Apr 2018 17:45:30 +0000
+Message-ID: <39496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39495
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39496
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-```
-Generation succeeded - 0 warning(s)
-make[3]: Leaving directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/libdbusmenu-gtk'
-make[2]: Leaving directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/libdbusmenu-gtk'
-Making all in tools
-make[2]: Entering directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/tools'
-Making all in testapp
-make[3]: Entering directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/tools/testapp'
-  CC       dbusmenu_testapp-main.o
-main.c:31:10: fatal error: json-glib/json-glib.h: No such file or directory
- #include <json-glib/json-glib.h>
-          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[3]: *** [Makefile:507: dbusmenu_testapp-main.o] Error 1
-make[3]: Leaving directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/tools/testapp'
-make[2]: *** [Makefile:668: all-recursive] Error 1
-make[2]: Leaving directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0/tools'
-make[1]: *** [Makefile:486: all-recursive] Error 1
-make[1]: Leaving directory '/tmp/nix-build-libdbusmenu-gtk3-16.04.0.drv-0/libdbusmenu-16.04.0'
-make: *** [Makefile:417: all] Error 2
-builder for '/nix/store/lq6vsc7z096pzsj43c2j7a2vzwkb3475-libdbusmenu-gtk3-16.04.0.drv' failed with exit code 2
-```
-Seems to be missing json-glib dependency.
+
+`lsof: 4.98 -> 4.90` bump seems to have broken `ecryptfs` on master - it builds but does not work properly. Looks to me like this is a bug in `lsof`, see below. 
+
+Edit: `nixos.tests.ecryptfs` is a blocker for the `nixos-unstable` channel.
+
+`ecryptfs` upstream release is 2 yrs old.
+A newer version of `lsof  4.91` is available, I'll try if a bump would solve this.
+
+/cc @shlevy @dtzWill @dezgeg who did the most recent work on `lsof`.
 
 ### Steps to reproduce
 
-nix-env -k -iA nixos.remmina
+Run the nixos test `nix-build nixos/tests/ecryptfs.nix` and check test log.
+`ecryptfs` fails, claiming open files where there are none.
+
+### Initial analysis
+
+ `ecryptfs` calls `lsof +D /home/alice` on an empty home directory, and `lsof` returns:
+
+```
+    COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+    sh        679 root    0r   CHR  229,0      0t0 8337 /dev/hvc0
+    sh        679 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
+    sh        808 root    0r   CHR  229,0      0t0 8337 /dev/hvc0
+    sh        808 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
+    .ecryptfs 810 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
+    sed       833 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
+```
+
+Looks to me like a faulty `lsof` since `/dev/hvc0` is definitely not under `/home/alice`.
 
 ## Technical details
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+nixos-unstable-small 49d97c34958c1b31c509fe1cb52d97c998bd6184
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39495
+GitHub: https://github.com/NixOS/nixpkgs/issues/39496
