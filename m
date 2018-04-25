@@ -1,10 +1,12 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.26 -> 0.26.1
-Date: Wed, 25 Apr 2018 14:52:52 +0000
-Message-ID: <39487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.26 -> 0.26.1
+Date: Wed, 25 Apr 2018 14:52:53 +0000
+Message-ID: <39487.patch.35f3da5a1296@nixpkgs.nixlore.dev>
+In-Reply-To: <39487@nixpkgs.nixlore.dev>
+References: <39487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39487/commits/35f3da5a1296e8efa7e4d9d064e84f831b694bba
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,26 +24,29 @@ These checks were done:
 - ran ‘/nix/store/05v4k89ni4phwyxvqskr0hji49b5fmck-notmuch-0.26.1/bin/notmuch --version’ and found version 0.26.1
 - found 0.26.1 with grep in /nix/store/05v4k89ni4phwyxvqskr0hji49b5fmck-notmuch-0.26.1
 - directory tree listing: https://gist.github.com/adeae189f9ac416571a7c0e3beca712f
-
-###### Motivation for this change
-
-While fixing notmuch, minor version bump.
-Checked building on staging-18.03 and rebuilding muchsync and neomutt against it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39487
-base-commit: df29e697fde09363f7a2fbf6016986cd983f77b1
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index a3de728ce415..20e8071b1211 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.26";
++  version = "0.26.1";
+   name = "notmuch-${version}";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://notmuchmail.org/releases/${name}.tar.gz";
+-    sha256 = "1pvn1n7giv8n3xlazi3wpscdqhd2yak0fgv68aj23myr5bnr9s6k";
++    sha256 = "0dx8nhdmkaqabxcgxfa757m99fi395y76h9ynx8539yh9m7y9xyk";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
