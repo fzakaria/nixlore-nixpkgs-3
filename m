@@ -1,33 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeApplications.mbox-importer: fix hydra build [18.03]
-Date: Wed, 25 Apr 2018 21:40:11 +0000
-Message-ID: <39508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeApplications.mbox-importer: fix hydra build
+Date: Wed, 25 Apr 2018 21:40:12 +0000
+Message-ID: <39508.patch.74d8daf2fdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <39508@nixpkgs.nixlore.dev>
+References: <39508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39508/commits/74d8daf2fdbedd0fc5a5bcf39f5b6b3556f47e97
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+build failed with "log limit exceeded", disable verbose logging
 
-Backport of #39018.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 223aad2053adb88e7ada0fc94f54a97c63249cb0)
 ---
+ pkgs/applications/kde/mbox-importer.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39508
-base-commit: c9ab6a583538fc4c076d7f9a82eada7fd001eaff
+diff --git a/pkgs/applications/kde/mbox-importer.nix b/pkgs/applications/kde/mbox-importer.nix
+index aa637d440bd9..0704003353ae 100644
+--- a/pkgs/applications/kde/mbox-importer.nix
++++ b/pkgs/applications/kde/mbox-importer.nix
+@@ -14,7 +14,4 @@ mkDerivation {
+   buildInputs = [
+     akonadi akonadi-search kconfig kservice kio mailcommon mailimporter messagelib
+   ];
+-  preHook = ''
+-    set -x
+-  '';
+ }
