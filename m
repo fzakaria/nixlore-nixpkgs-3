@@ -1,49 +1,46 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] musl: build iconv using just-built pieces
-Date: Wed, 25 Apr 2018 14:31:43 +0000
-Message-ID: <39486.patch.2d54f8f91516@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] musl: make libc -> {ldso,ldd} symlinks relative
+Date: Wed, 25 Apr 2018 14:31:44 +0000
+Message-ID: <39486.patch.558f7424f260@nixpkgs.nixlore.dev>
 In-Reply-To: <39486@nixpkgs.nixlore.dev>
 References: <39486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486/commits/2d54f8f915166dbdc93ed9497f622799e930bf9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486/commits/558f7424f26076e1bb2260f13c04a9eb88127f97
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit unusual for a package,
-but not libc's as they should stand alone.
+Minor touchup while rebuilding things anyway.
 ---
- pkgs/os-specific/linux/musl/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/musl/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 0912f427430b..cd102cca00f1 100644
+index cd102cca00f1..3d515f7b762f 100644
 --- a/pkgs/os-specific/linux/musl/default.nix
 +++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -68,6 +68,8 @@ stdenv.mkDerivation rec {
-   dontDisableStatic = true;
-   separateDebugInfo = true;
+@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
+       --replace -fno-asynchronous-unwind-tables ""
+   '';
  
-+  NIX_DONT_SET_RPATH = true;
-+
-   postInstall = ''
-     # Not sure why, but link in all but scsi directory as that's what uclibc/glibc do.
-     # Apparently glibc provides scsi itself?
-@@ -88,8 +90,13 @@ stdenv.mkDerivation rec {
-     substituteInPlace $dev/bin/musl-gcc \
-       --replace $out/lib/musl-gcc.specs $dev/lib/musl-gcc.specs
++  patches = [
++    # Minor touchup to build system making dynamic linker symlink relative
++    (fetchurl {
++      url = https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch;
++      sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
++    })
++  ];
+   preConfigure = ''
+     configureFlagsArray+=("--syslibdir=$out/lib")
+   '';
+@@ -80,7 +87,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
  
--    # provide 'iconv' utility
--    $CC ${iconv_c} -o $out/bin/iconv
-+    # provide 'iconv' utility, using just-built headers, libc/ldso
-+    $CC ${iconv_c} -o $out/bin/iconv \
-+      -I$dev/include \
-+      -L$out/lib -Wl,-rpath=$out/lib \
-+      -lc \
-+      -B $out/lib \
-+      -Wl,-dynamic-linker=$(ls $out/lib/ld-*)
-   '' + lib.optionalString useBSDCompatHeaders ''
-     install -D ${queue_h} $dev/include/sys/queue.h
-     install -D ${cdefs_h} $dev/include/sys/cdefs.h
+     # Create 'ldd' symlink, builtin
+-    ln -s $out/lib/libc.so $out/bin/ldd
++    ln -rs $out/lib/libc.so $out/bin/ldd
+ 
+     # (impure) cc wrapper around musl for interactive usuage
+     for i in musl-gcc musl-clang ld.musl-clang; do
