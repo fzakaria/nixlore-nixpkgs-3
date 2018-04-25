@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
-Date: Wed, 25 Apr 2018 19:22:53 +0000
-Message-ID: <39481.c384404621@nixpkgs.nixlore.dev>
-In-Reply-To: <39481@nixpkgs.nixlore.dev>
-References: <39481@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling LLVM fails because llvm-tblgen must be run.
+Date: Wed, 25 Apr 2018 19:27:43 +0000
+Message-ID: <39170.c384405978@nixpkgs.nixlore.dev>
+In-Reply-To: <39170@nixpkgs.nixlore.dev>
+References: <39170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481#issuecomment-384404621
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39170#issuecomment-384405978
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39481&attempt_id=964aef53-17c0-43d8-8d48-79a0af2eabe0)
+Sorry for the delay.
 
-Attempted: notmuch
+I know I've approached this a few ways-- here's one that might have useful bits (this branch was never meant to be public, but just pushed in case useful... apologies for hackery and such O:))
 
-Partial log (click to expand)
-```
-/nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26
-```
+https://github.com/dtzWill/nixpkgs/commits/experimental/cross-llvm
+
+Relevant to this issue in particular, it tries to avoid having to do full builds of LLVM on the buildPlatform just to get the tables generated for the LLVM you care about-- in particular, introduces special derivations that build **just** tablegen.  I also added a dummy `llvm-config`-- which actually I think was explored in Nixpkgs at some point? Not sure.
+
+Anyway hope this helps, LMK if you have any questions.
