@@ -2,14 +2,14 @@ From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ecryptfs: broken with lsof 4.90
 Date: Wed, 25 Apr 2018 18:11:32 +0000
-Message-ID: <39496.c384382404@nixpkgs.nixlore.dev>
+Message-ID: <39496.closed.1524679892@nixpkgs.nixlore.dev>
 In-Reply-To: <39496@nixpkgs.nixlore.dev>
 References: <39496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39496#issuecomment-384382404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39496
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #39497
+Closed.
