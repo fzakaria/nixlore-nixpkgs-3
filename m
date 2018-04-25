@@ -1,15 +1,27 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: Use API archive download endpoint.
-Date: Wed, 25 Apr 2018 05:55:02 +0000
-Message-ID: <39467.c384168917@nixpkgs.nixlore.dev>
-In-Reply-To: <39467@nixpkgs.nixlore.dev>
-References: <39467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] (hitch + nixos/services/hitch): (init at 1.4.8)
+Date: Wed, 25 Apr 2018 06:01:52 +0000
+Message-ID: <39358.rc183948644@nixpkgs.nixlore.dev>
+In-Reply-To: <39358.rc183666793@nixpkgs.nixlore.dev>
+References: <39358@nixpkgs.nixlore.dev> <39358.rc183666793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39467#issuecomment-384168917
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39358#discussion_r183948644
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes and no. It is necessary to write it as %2F for gitlab.com's api. The difference is, written as %2F it doesn't count as path separator of the URL but as a character of the path component.
+> diff --git a/nixos/modules/services/web-servers/hitch/default.nix b/nixos/modules/services/web-servers/hitch/default.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      preStart = ''
+> +        ${pkgs.hitch}/sbin/hitch -t --config ${hitchConfig}
+> +        mkdir -p ${cfg.ocspStaplingDir}
+> +        chown -R hitch:hitch ${cfg.ocspStaplingDir}
+> +      '';
+> +      postStop = ''
+> +        rm -rf ${cfg.ocspStaplingDir}
+> +      '';
+
+`RuntimeDirectory = [ "hitch" "hitch/ocsp-cache" ];` maybe then?
