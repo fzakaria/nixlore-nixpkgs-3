@@ -1,15 +1,33 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "MichielDerhaeg" <MichielDerhaeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent3: init at 3.0.1
-Date: Wed, 25 Apr 2018 13:02:14 +0000
-Message-ID: <39471.c384278241@nixpkgs.nixlore.dev>
-In-Reply-To: <39471@nixpkgs.nixlore.dev>
-References: <39471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verifast: 14.5 -> 18.02
+Date: Wed, 25 Apr 2018 13:11:27 +0000
+Message-ID: <39480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39471#issuecomment-384278241
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39480
+X-GitHub-Login: MichielDerhaeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Motivation for this change
+
+Old version is terribly out of date.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39480
+base-commit: a3502ba765ed5634b62d2440d342f81f68a67a8b
