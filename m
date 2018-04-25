@@ -1,21 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Wed, 25 Apr 2018 07:27:43 +0000
-Message-ID: <36274.c384187118@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 07:36:06 +0000
+Message-ID: <36274.c384189164@nixpkgs.nixlore.dev>
 In-Reply-To: <36274@nixpkgs.nixlore.dev>
 References: <36274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#issuecomment-384187118
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#issuecomment-384189164
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36274&attempt_id=44e9ed88-4e9a-415d-9aa5-7ba20a479682)
 
-Most frequently changing things are now gone to the configuration.nix(5). I left some of the DE setup in because xfce and slim are the most stable pieces of DE software ever, they are not going to change frequently (unlike Gnome and KDE). If you want to remove those lines I suggest we remove all DE setup then starting with KDE, since it's the most frequently changing thing in this config.
+The following builds were skipped because they don't evaluate on aarch64-linux: hello-unfree
 
-Unfree examples use "hello-unfree" package and so they are very un-corporate now.
+Partial log (click to expand)
+```
 
-I think I answered to all other nitpicks, feel free to reiterate if you disagree with the current state of the file.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
