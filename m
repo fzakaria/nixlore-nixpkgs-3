@@ -1,27 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
-Date: Wed, 25 Apr 2018 05:33:03 +0000
-Message-ID: <30833.rc183945587@nixpkgs.nixlore.dev>
-In-Reply-To: <30833.patch.51f4a46af29c@nixpkgs.nixlore.dev>
-References: <30833@nixpkgs.nixlore.dev> <30833.patch.51f4a46af29c@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 21:54:46 +0000
+Message-ID: <30833.rc184217602@nixpkgs.nixlore.dev>
+In-Reply-To: <30833.rc183945386@nixpkgs.nixlore.dev>
+References: <30833@nixpkgs.nixlore.dev> <30833.rc183945386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#discussion_r183945587
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#discussion_r184217602
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jira_cli/default.nix b/pkgs/development/tools/jira_cli/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +    postPatch = ''
-> +      substituteInPlace requirements/main.txt --replace "argparse" ""
-> +    '';
-> +
-> +    # Tests rely on VCR cassettes being written during tests. R/O nix store prevents this.
-> +    doCheck = false;
-> +    #checkInputs = with pythonPackages; [ vcrpy mock hiro ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2993,6 +2993,23 @@ in {
+>  
+>    };
+>  
+> +  hiro = buildPythonPackage rec {
 
-uncomment
+Aha - I'd misunderstood as applying to the keyrings set until you'd realized that alt was only a child to get the `.`. I'll take this on presently.
