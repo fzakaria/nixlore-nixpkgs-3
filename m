@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matrix-synapse: 0.27.2 -> 0.27.4
-Date: Wed, 25 Apr 2018 06:39:18 +0000
-Message-ID: <39285.c384176643@nixpkgs.nixlore.dev>
-In-Reply-To: <39285@nixpkgs.nixlore.dev>
-References: <39285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.contribs.containers: make available for Coq 8.8
+Date: Wed, 25 Apr 2018 06:44:40 +0000
+Message-ID: <39469.c384177672@nixpkgs.nixlore.dev>
+In-Reply-To: <39469@nixpkgs.nixlore.dev>
+References: <39469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39285#issuecomment-384176643
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39469#issuecomment-384177672
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to everyone, learned alot about python packaging. :smile:
+@GrahamcOfBorg build coqPackages_8_8.contribs.containers
