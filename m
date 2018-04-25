@@ -1,21 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: change texinfo bootstrap handling; texinfo, bash: simplify expressions
-Date: Wed, 25 Apr 2018 01:36:33 +0000
-Message-ID: <39457.c384133414@nixpkgs.nixlore.dev>
-In-Reply-To: <39457@nixpkgs.nixlore.dev>
-References: <39457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git: 2.16.3 -> 2.17.0, again, installCheck
+Date: Wed, 25 Apr 2018 01:37:15 +0000
+Message-ID: <39461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39457#issuecomment-384133414
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39461
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks okay to me. I assume 4.13a doesn't work with common.nix?
+installCheck work from #38924.
 
-One concern I have with the "generic" style is that it's not always clear how to add stuff to them. For instance, what do we do when we want to add a known vulnerability or mark as broken a specific version of texinfo? I think overrideAttrs would probably work as well as adding an optional argument to common.nix but it's not exactly obvious how to do it. I had to do this with Mono recently and still not sure whether it was the right way to go about it:
+Wowza, what a ride.
 
-https://github.com/NixOS/nixpkgs/pull/39344/files
+Wouldn't mind some eyes on this to spot anything missed,
+let's get this right and move onwards! :)
 
-Definitely not a reason not to merge this because it's used elsewhere - just a concern with this style.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39461
+base-commit: f07f0c6009bb4c2653350fac8db2eee29e09bd1b
