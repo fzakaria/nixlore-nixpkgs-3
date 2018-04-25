@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.12?=
-Date: Tue, 24 Apr 2018 23:50:08 +0000
-Message-ID: <39026.c384115605@nixpkgs.nixlore.dev>
-In-Reply-To: <39026@nixpkgs.nixlore.dev>
-References: <39026@nixpkgs.nixlore.dev>
+Subject: Re: glibc 2.27 breaks locale support
+Date: Wed, 25 Apr 2018 10:21:15 +0000
+Message-ID: <38991.c384238296@nixpkgs.nixlore.dev>
+In-Reply-To: <38991@nixpkgs.nixlore.dev>
+References: <38991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39026#issuecomment-384115605
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38991#issuecomment-384238296
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged again in 4b2f3971981272b79da7f87b639ca8854a6ea89c
+A simple NixOS module that works around this issue by providing version-specific `LOCALE_ARCHIVE` environment variables is available at https://gist.github.com/peti/2c818d6cb49b0b0f2fd7c300f8386bc3.
