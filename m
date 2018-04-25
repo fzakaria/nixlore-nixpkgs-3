@@ -1,32 +1,17 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch: fix /bin/sh impurity in ./configure
-Date: Wed, 25 Apr 2018 13:13:48 +0000
-Message-ID: <39481.patch.a9252c6a63dc@nixpkgs.nixlore.dev>
-In-Reply-To: <39481@nixpkgs.nixlore.dev>
-References: <39481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: add vulkanSupport option
+Date: Wed, 25 Apr 2018 13:14:18 +0000
+Message-ID: <39404.c384281810@nixpkgs.nixlore.dev>
+In-Reply-To: <39404@nixpkgs.nixlore.dev>
+References: <39404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481/commits/a9252c6a63dc191bc2c9c3fc044887c7299a22a1
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39404#issuecomment-384281810
+X-GitHub-Login: marcinfalkiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d97416198a035ed983e8195bca0493f6eee3f8ae)
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I've used LunarG VulkanSDK sample binaries to test it, e.g. cube.exe.
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index a3de728ce415..d5572b16529c 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
-   ++ optionals (!stdenv.isDarwin) [ gdb man ]; # test dependencies
- 
-   postPatch = ''
-+    patchShebangs configure
-+
-     find test/ -type f -exec \
-       sed -i \
-         -e "1s|#!/usr/bin/env bash|#!${bash}/bin/bash|" \
+It works on Intel's Haswell IGPU as well as NVIDIA using binary blob.
