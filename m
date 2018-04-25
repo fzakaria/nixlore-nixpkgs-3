@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nfs-utils, tcp_wrappers, libnfsidmap: cleanup, fix w/musl
-Date: Tue, 24 Apr 2018 23:58:29 +0000
-Message-ID: <39448.c384116919@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 00:14:32 +0000
+Message-ID: <39448.c384119854@nixpkgs.nixlore.dev>
 In-Reply-To: <39448@nixpkgs.nixlore.dev>
 References: <39448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39448#issuecomment-384116919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39448#issuecomment-384119854
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39448&attempt_id=1152a89f-d653-480b-8f27-9130676c9ca7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39448&attempt_id=e9a2d96f-2eeb-421b-a9f3-24a88f469bbe)
 
-Attempted: libnfsidmap, nfs-utils
+Attempted: libnfsidmap
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: nfs-utils
 
 Partial log (click to expand)
 ```
-these derivations will be built:
-  /nix/store/0jpckfqy82zwz7p5bbjl6vnd6mqkpik4-gnutls-3.6.2.drv
-  /nix/store/i2jvxjjq6vnd04p3ym5aszkvhrmidpzz-libmicrohttpd-0.9.59.drv
-  /nix/store/5yjy1fcqbdxnl6halvmfkpr12qqnj8hx-systemd-238.drv
-  /nix/store/bn520wxpbianpw4lx7g04ph8mvc169d4-util-linux-2.31.1.drv
-  /nix/store/dh51impz41apd76q6gqr7321p2257xz1-lvm2-2.02.177.drv
-  /nix/store/gcg4bzi5fhv7s6j6w1349bzmyp2ih8hx-nfs-utils-2.1.1.drv
-waiting for locks or build slots...
-/nix/store/qh5pczmmcf5rb4yim0m88aq518vaakn5-libnfsidmap-0.25
-/nix/store/z83x9d1hhbzs9jwsw4fnzx3i0jksjksv-nfs-utils-2.1.1
+cannot build derivation '/nix/store/7b0p1a9dqn1dk0i67sy87mvizk9xyrmc-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/q500dd5l84zrj0hw0jm9y4n6dak2sd3h-ICU-osx-10.10.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/rdbzgs9cmklpzk18cd49ij88pb1mixyc-cctools-binutils-darwin.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/x2yj5y9nb4bjr87b27vfpd13safcghaj-gnutar-1.30.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/q2zzmkl4zcvl9k8hihks9k0qjw8i9cnw-CF-osx-10.10.5.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/1j384dcqvb1x1vhf11lrfid6jxanf6p6-cctools-binutils-darwin-wrapper.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/8ii2lppgg70ss83jz3pgdkqfnnz10r0w-clang-wrapper-5.0.1.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/v8mqjfhxh2vz1m9gd6mc9s5v4w69rlcq-stdenv-darwin.drv': 35 dependencies couldn't be built
+cannot build derivation '/nix/store/h688c1vq7d0szs3sag74306s9bmnpkl3-libnfsidmap-0.25.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/h688c1vq7d0szs3sag74306s9bmnpkl3-libnfsidmap-0.25.drv' failed
 ```
