@@ -1,27 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add new fonts
-Date: Wed, 25 Apr 2018 12:05:05 +0000
-Message-ID: <39477.rc184033569@nixpkgs.nixlore.dev>
-In-Reply-To: <39477.patch.0c02d1539465@nixpkgs.nixlore.dev>
-References: <39477@nixpkgs.nixlore.dev> <39477.patch.0c02d1539465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/infinoted: Abstract over libinfinity version
+Date: Wed, 25 Apr 2018 12:05:09 +0000
+Message-ID: <39478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184033569
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39478
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/truetype
-> +    cp *.ttf $out/share/fonts/truetype
-> +  '';
-> +
-> +  phases = [ "unpackPhase" "installPhase" ];
-> +
-> +  meta = {
+###### Motivation for this change
+The NixOS service referred to `infinoted-0.6` which broke with the bump to `0.7.1`.
 
-To avoid having to prefix `stdenv.lib` to the lines below, you can use `meta = with stdenv.lib; {` here instead.
+###### Things done
+Instead of hardcoding `0.6` we now `passthru` the relevant version and use it to generate the name of the executable.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39478
+base-commit: d97d463d190936da38e6be5f842fa160a878ba7e
