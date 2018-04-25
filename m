@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ngortheone" <ngortheone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: disable `doCheck` and `doInstallCheck` where it fails
-Date: Wed, 25 Apr 2018 15:28:55 +0000
-Message-ID: <39463.c384329189@nixpkgs.nixlore.dev>
-In-Reply-To: <39463@nixpkgs.nixlore.dev>
-References: <39463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix root volume resizing on EC2 KVM instances (M5, C5, etc)
+Date: Wed, 25 Apr 2018 15:29:31 +0000
+Message-ID: <39488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39463#issuecomment-384329189
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39488
+X-GitHub-Login: ngortheone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c, yes, sure. I am happy with the direction of this PR.
+This is a backport of https://github.com/NixOS/nixpkgs/pull/39164
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39488
+base-commit: 159b63aac0d05abd5438fd894dd2698b01d3e531
