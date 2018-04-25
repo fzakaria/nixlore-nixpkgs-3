@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent3: init at 3.0.1
-Date: Wed, 25 Apr 2018 10:34:11 +0000
-Message-ID: <39471.c384241669@nixpkgs.nixlore.dev>
-In-Reply-To: <39471@nixpkgs.nixlore.dev>
-References: <39471@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Standardizing and documenting config options
+Date: Wed, 25 Apr 2018 10:36:01 +0000
+Message-ID: <39394.c384242134@nixpkgs.nixlore.dev>
+In-Reply-To: <39394@nixpkgs.nixlore.dev>
+References: <39394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39471#issuecomment-384241669
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39394#issuecomment-384242134
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be fair the generic.nix + callPackage is the current pattern used by a lot of packages so don't feel like you are forced to re-think this.
+It also would be good, if questions like this would be gathered in Kanban project.
+"Enhancements to distribution".
+`Backlog | Discussion | WIP | Take a notice - Migration`
+
+As just for people to know and have an eagle-eye view.
+And possibility to get the pulse and life of the community.
+
+People would know what is going on. And participate a way more.
