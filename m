@@ -1,63 +1,15 @@
-From: "Yucheng Zhang" <yu@cheng.cat>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx-libpinyin: fix data path
-Date: Wed, 25 Apr 2018 07:48:13 +0000
-Message-ID: <39472.patch.19f6fe6e9c61@nixpkgs.nixlore.dev>
-In-Reply-To: <39472@nixpkgs.nixlore.dev>
-References: <39472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-init: reduce closure size
+Date: Wed, 25 Apr 2018 08:29:44 +0000
+Message-ID: <39254.c384204759@nixpkgs.nixlore.dev>
+In-Reply-To: <39254@nixpkgs.nixlore.dev>
+References: <39254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39472/commits/19f6fe6e9c616ff64ace9ae2c2a13068732a0bcb
-X-GitHub-Login: ChengCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39254#issuecomment-384204759
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fcitx-engines/fcitx-libpinyin/datapath.patch | 16 ++++++++++++++++
- .../fcitx-engines/fcitx-libpinyin/default.nix    | 10 ++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/datapath.patch
-
-diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/datapath.patch b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/datapath.patch
-new file mode 100644
-index 000000000000..84dd5fc8f462
---- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/datapath.patch
-@@ -0,0 +1,16 @@
-+--- a/src/utils.cpp
-++++ b/src/utils.cpp
-+@@ -9,12 +9,7 @@ char* FcitxLibPinyinGetSysPath(LIBPINYIN_LANGUAGE_TYPE type)
-+ #ifdef LIBPINYIN_TOOLS_FOUND
-+     if (type == LPLT_Simplified) {
-+ #endif
-+-        /* portable detect here */
-+-        if (getenv("FCITXDIR")) {
-+-            syspath = fcitx_utils_get_fcitx_path_with_filename("datadir", "libpinyin/data");
-+-        } else {
-+-            syspath = strdup(LIBPINYIN_PKGDATADIR "/data");
-+-        }
-++        syspath = strdup(LIBPINYIN_PKGDATADIR "/data");
-+ #ifdef LIBPINYIN_TOOLS_FOUND
-+     }
-+     else {
-diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-index f2610efd2eb4..4468f1fa263a 100644
---- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-@@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig  ];
-   buildInputs = [ fcitx-qt5 qtbase qtwebengine.dev cmake fcitx gettext libpinyin glib pcre dbus ];
- 
-+  # With a typical installation via NixOS option i18n.inputMethod.fcitx.engines,
-+  # the FCITXDIR environment variable is set to $out of fcitx-with-plugins,
-+  # which leads to an incorrect path for pinyin data.
-+  #
-+  # It is impossible or difficult to fix this issue without patching. We want
-+  # FCITXDIR to point into libpinyin, which is currently not symlinked within
-+  # fcitx-with-plugins (only fcitx-libpinyin is symlinked). Also, FCITXDIR
-+  # doesn't accept multiple directories.
-+  patches = [ ./datapath.patch ];
-+
-   preInstall = ''
-     substituteInPlace src/cmake_install.cmake \
-       --replace ${fcitx} $out
+@phile314 Since you added the growpart support in cloud-init, what do you think about this PR?
