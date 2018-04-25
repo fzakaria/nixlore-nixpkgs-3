@@ -1,32 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
-Date: Wed, 25 Apr 2018 13:13:47 +0000
-Message-ID: <39481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: fix /bin/sh impurity in ./configure
+Date: Wed, 25 Apr 2018 13:13:48 +0000
+Message-ID: <39481.patch.a9252c6a63dc@nixpkgs.nixlore.dev>
+In-Reply-To: <39481@nixpkgs.nixlore.dev>
+References: <39481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481/commits/a9252c6a63dc191bc2c9c3fc044887c7299a22a1
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is on master as well, and fixes last failing notmuch test
-"Ignore files and directories specified in new.ignore (regexp)"
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d97416198a035ed983e8195bca0493f6eee3f8ae)
 ---
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39481
-base-commit: df29e697fde09363f7a2fbf6016986cd983f77b1
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index a3de728ce415..d5572b16529c 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
+   ++ optionals (!stdenv.isDarwin) [ gdb man ]; # test dependencies
+ 
+   postPatch = ''
++    patchShebangs configure
++
+     find test/ -type f -exec \
+       sed -i \
+         -e "1s|#!/usr/bin/env bash|#!${bash}/bin/bash|" \
