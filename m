@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: 0.6.3 -> 0.7.5
-Date: Wed, 25 Apr 2018 19:48:57 +0000
-Message-ID: <36055.merged.1524685737@nixpkgs.nixlore.dev>
-In-Reply-To: <36055@nixpkgs.nixlore.dev>
-References: <36055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
+Date: Wed, 25 Apr 2018 19:53:03 +0000
+Message-ID: <35841.c384413223@nixpkgs.nixlore.dev>
+In-Reply-To: <35841@nixpkgs.nixlore.dev>
+References: <35841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#issuecomment-384413223
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 160d9ed652a56c804b3aaa012c9dec2aafef42df.
+Hey all. Checking in on the status of this. Any objections to merging?
