@@ -1,45 +1,35 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ecryptfs nixos test fails due to ecryptfs-migrate-home failure
-Date: Wed, 25 Apr 2018 23:43:55 +0000
-Message-ID: <39510.c384467658@nixpkgs.nixlore.dev>
-In-Reply-To: <39510@nixpkgs.nixlore.dev>
-References: <39510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qemu: 2.11.1 -> 2.12.0
+Date: Wed, 25 Apr 2018 23:46:33 +0000
+Message-ID: <39513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39510#issuecomment-384467658
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39513
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to manually run `ecryptfs-migrate-home` in a VM works fine:
+###### Motivation for this change
 
-vm.nix:
-```nix
-{ config, pkgs, ... }:
+Bump and  remove obsolete patches. Closes #39423 .
 
-{
-  virtualisation.graphics = false;
+Edit: also include a fix by @dtzWill for musl and remove the now obsolete `qemu-riscv` package.
 
-  security.pam.enableEcryptfs = true;
-  boot.kernelModules = [ "ecryptfs" ];
+###### Things done
 
-  environment.systemPackages = with pkgs; [ vim lsof ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  users.extraUsers = {
-    root.initialHashedPassword = "";
+---
 
-    guest = {
-      isNormalUser = true;
-      uid = 1000;
-      initialPassword = "foobar";
-      extraGroups = [ "users" "wheel" ];
-    };
-  };
-}
-```
-Then:
-```
-nix-build -E 'with import <nixpkgs/nixos> { configuration = import ./vm.nix; }; vm' && rm -vf nixos.qcow2 && ./result/bin/run-nixos-vm 
-```
-And `ecryptfs-migrate-home -u guest` (logged in as root) then logout and login as guest. Everything works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39513
+base-commit: 7673593c85623fa7065ea7ef56bcd0a50f2fbea1
