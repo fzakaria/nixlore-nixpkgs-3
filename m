@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: fix build with gcc7
-Date: Wed, 25 Apr 2018 04:54:24 +0000
-Message-ID: <39462.c384160360@nixpkgs.nixlore.dev>
-In-Reply-To: <39462@nixpkgs.nixlore.dev>
-References: <39462@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Various work on broken packages
+Date: Wed, 25 Apr 2018 05:01:05 +0000
+Message-ID: <39465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39462#issuecomment-384160360
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39465
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+These are some random packages I've been working on. Hopefully they should be pretty straightforward. Mostly just want to get the rebuild count and whether it evals.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39465
+base-commit: fefbc047d23c1a4b4f00c1a009edb56075e995ab
