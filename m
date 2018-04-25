@@ -1,42 +1,20 @@
-From: "Okina Matara" <okinan@chiru.no>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] meguca: 2018-05-25 -> 2018-05-26
-Date: Wed, 25 Apr 2018 13:18:43 +0000
-Message-ID: <39482.patch.6ba3b2f962de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Wed, 25 Apr 2018 13:20:18 +0000
+Message-ID: <39482.c384283658@nixpkgs.nixlore.dev>
 In-Reply-To: <39482@nixpkgs.nixlore.dev>
 References: <39482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482/commits/6ba3b2f962defb1aaad419b590069aea2be855c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#issuecomment-384283658
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/meguca/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That said, putting together this package I'm pretty sure there are things in it that can be done better.
+If you know any ways to improve it and make it "safer", please do tell.
 
-diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
-index 30e0433ae865..bfe21543555d 100644
---- a/pkgs/servers/meguca/default.nix
-+++ b/pkgs/servers/meguca/default.nix
-@@ -3,8 +3,8 @@
- 
- buildGoPackage rec {
-   name = "meguca-unstable-${version}";
--  version = "2018-05-25";
--  rev = "a97b2e9c875ecc9752a53b0ea8c8122c3966073e";
-+  version = "2018-05-26";
-+  rev = "9f3d902fb899dbc874c1a91298d86fda7da59b1e";
-   goPackagePath = "github.com/bakape/meguca";
-   goDeps = ./server_deps.nix;
-   enableParallelBuilding = true;
-@@ -14,7 +14,7 @@ buildGoPackage rec {
-   src = fetchgit {
-     inherit rev;
-     url = "https://github.com/bakape/meguca";
--    sha256 = "01y9cm1pcihq1ghf0fvqnkg75dbybrn5hjyi3x4ccqmyzsvylbsg";
-+    sha256 = "0qblllf23pxcwi5fhaq8xc77iawll7v7xpk2mf9ngks3h8p7gddq";
-     fetchSubmodules = true;
-   };
- 
+If there's a way to include cmake in the buildinputs without it autofiring cmake, I'd like to know so that I can add an option to compile the WASM (optional) client, that uses emscripten.
+
+I also can't do the `checkPhase` because the tests require a postgresql connection and temporary database, in which I don't have the permissions. Is there a way to be able to do the tests?
