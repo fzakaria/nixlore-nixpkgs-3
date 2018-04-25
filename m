@@ -1,74 +1,45 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] live555: supports darwin
-Date: Wed, 25 Apr 2018 05:01:06 +0000
-Message-ID: <39465.patch.dad3714ec16c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] libmtp: supports darwin
+Date: Wed, 25 Apr 2018 05:01:07 +0000
+Message-ID: <39465.patch.db6cc5623945@nixpkgs.nixlore.dev>
 In-Reply-To: <39465@nixpkgs.nixlore.dev>
 References: <39465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39465/commits/dad3714ec16c96b4512d5ebdff84f88867dfb291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39465/commits/db6cc5623945c6594475303a838accce41a9729a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/live555/default.nix | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/libmtp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/live555/default.nix b/pkgs/development/libraries/live555/default.nix
-index 1479f7b6153b..69c16878fdf5 100644
---- a/pkgs/development/libraries/live555/default.nix
-+++ b/pkgs/development/libraries/live555/default.nix
+diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
+index 88ef55715a7c..c3061626a6ae 100644
+--- a/pkgs/development/libraries/libmtp/default.nix
++++ b/pkgs/development/libraries/libmtp/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, lib, darwin }:
+-{ stdenv, fetchurl, pkgconfig, libusb1 }:
++{ stdenv, fetchurl, pkgconfig, libusb1, libiconv }:
  
- # Based on https://projects.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD
- let
-@@ -12,19 +12,22 @@ stdenv.mkDerivation {
-     sha256 = "0zi47asv1qmb09g321m02q684i3c90vci0mgkdh1mlmx2rbg1d1d";
-   };
+ stdenv.mkDerivation rec {
+   name = "libmtp-1.1.15";
+@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
  
--  postPatch = "sed 's,/bin/rm,rm,g' -i genMakefiles"
--  + stdenv.lib.optionalString (stdenv ? glibc) ''
--
-+  postPatch = ''
-+    sed 's,/bin/rm,rm,g' -i genMakefiles
-+    sed \
-+      -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
-+      -i config.linux
-+  '' + stdenv.lib.optionalString (stdenv ? glibc) ''
-     substituteInPlace liveMedia/include/Locale.hh \
-       --replace '<xlocale.h>' '<locale.h>'
-   '';
+   outputs = [ "bin" "dev" "out" ];
  
-   configurePhase = ''
--    sed \
--      -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
--      -i config.linux
--
--    ./genMakefiles linux
-+    ./genMakefiles ${{
-+      x86_64-darwin = "macosx";
-+      i686-linux = "linux";
-+      x86_64-linux = "linux-64bit";
-+    }.${stdenv.system}}
-   '';
++  buildInputs = [ libiconv ];
+   propagatedBuildInputs = [ libusb1 ];
+   nativeBuildInputs = [ pkgconfig ];
  
-   installPhase = ''
-@@ -35,10 +38,12 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  meta = with stdenv.lib; {
-+  nativeBuildInputs = lib.optional stdenv.isDarwin darwin.cctools;
-+
-+  meta = with lib; {
-     description = "Set of C++ libraries for multimedia streaming, using open standard protocols (RTP/RTCP, RTSP, SIP)";
-     homepage = http://www.live555.com/liveMedia/;
-     license = licenses.lgpl21Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+@@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
+       in the form of a library suitable primarily for POSIX compliant operating
+       systems. We implement MTP Basic, the stuff proposed for standardization.
+       '';
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+     maintainers = [ ];
    };
  }
