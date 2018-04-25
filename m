@@ -1,15 +1,33 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-zsh-completions: 0.3.8 -> 0.3.9 , nix-bash-completions: 0.6.5 -> 0.6.6
-Date: Wed, 25 Apr 2018 17:02:08 +0000
-Message-ID: <39475.c384360397@nixpkgs.nixlore.dev>
-In-Reply-To: <39475@nixpkgs.nixlore.dev>
-References: <39475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-nix: 2018-04-15 -> 2018-04-24
+Date: Wed, 25 Apr 2018 17:09:04 +0000
+Message-ID: <39492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39475#issuecomment-384360397
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39492
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :) yeah, been putting it off for too long :slightly_frowning_face:
+###### Motivation for this change
+
+Fixes highlighting of escapes like `''\n` in multiline strings.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39492
+base-commit: 43c837b578b5ce08dd08c41bfece83fd5e652755
