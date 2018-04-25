@@ -1,50 +1,41 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ecryptfs: broken with lsof 4.90
-Date: Wed, 25 Apr 2018 17:45:30 +0000
-Message-ID: <39496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsof: 4.90 -> 4.91
+Date: Wed, 25 Apr 2018 17:51:29 +0000
+Message-ID: <39497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39496
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39497
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Issue mentioned bump may help, untested.
 
-`lsof: 4.98 -> 4.90` bump seems to have broken `ecryptfs` on master - it builds but does not work properly. Looks to me like this is a bug in `lsof`, see below. 
+https://github.com/NixOS/nixpkgs/issues/39496
 
-Edit: `nixos.tests.ecryptfs` is a blocker for the `nixos-unstable` channel.
+FWIW, snippet from `00DIST` (4.90 -> 4.91):
 
-`ecryptfs` upstream release is 2 yrs old.
-A newer version of `lsof  4.91` is available, I'll try if a bump would solve this.
+                A bug has been reported in the PTY endpoint processing of
+                Linux lsof 4.90 by Peter Wu <peter@lekensteyn.nl>, making it
+                necessary for me to release another revision of lsof.
 
-/cc @shlevy @dtzWill @dezgeg who did the most recent work on `lsof`.
+                This revision applies two fixes that correct the Linux PTY
+                endpoint processing bug. Masatake YAMATO <yamato@redhat.com>
+                supplied the fixes.
 
-### Steps to reproduce
-
-Run the nixos test `nix-build nixos/tests/ecryptfs.nix` and check test log.
-`ecryptfs` fails, claiming open files where there are none.
-
-### Initial analysis
-
- `ecryptfs` calls `lsof +D /home/alice` on an empty home directory, and `lsof` returns:
-
-```
-    COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
-    sh        679 root    0r   CHR  229,0      0t0 8337 /dev/hvc0
-    sh        679 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
-    sh        808 root    0r   CHR  229,0      0t0 8337 /dev/hvc0
-    sh        808 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
-    .ecryptfs 810 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
-    sed       833 root    1w   CHR  229,0      0t0 8337 /dev/hvc0
-```
-
-Looks to me like a faulty `lsof` since `/dev/hvc0` is definitely not under `/home/alice`.
-
-## Technical details
-
-nixos-unstable-small 49d97c34958c1b31c509fe1cb52d97c998bd6184
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39496
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39497
+base-commit: 43c837b578b5ce08dd08c41bfece83fd5e652755
