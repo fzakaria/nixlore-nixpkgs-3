@@ -1,17 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krb5Full has lots of "non-dev" binaries in the dev output
-Date: Wed, 25 Apr 2018 15:46:31 +0000
-Message-ID: <39424.c384335359@nixpkgs.nixlore.dev>
-In-Reply-To: <39424@nixpkgs.nixlore.dev>
-References: <39424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 8.400.0 -> 8.500.0
+Date: Wed, 25 Apr 2018 15:52:13 +0000
+Message-ID: <39454.c384337382@nixpkgs.nixlore.dev>
+In-Reply-To: <39454@nixpkgs.nixlore.dev>
+References: <39454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39424#issuecomment-384335359
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39454#issuecomment-384337382
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin - as part of that PR I'm moving the binaries back to the standard output because I had exactly the same issue. Specifically commit a772b51.
-
-Hopefully that one is being merged soon, otherwise it might be worth cherry-picking and merging that separately.
+Tested on a small example. Seems ok. :thumbsup:
