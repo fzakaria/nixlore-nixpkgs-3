@@ -1,27 +1,31 @@
-From: "ChengCat" <ChengCat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add new fonts
-Date: Wed, 25 Apr 2018 13:46:31 +0000
-Message-ID: <39477.rc184064520@nixpkgs.nixlore.dev>
-In-Reply-To: <39477.rc184033368@nixpkgs.nixlore.dev>
-References: <39477@nixpkgs.nixlore.dev> <39477.rc184033368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radiotray-ng: 0.2.1 -> 0.2.2
+Date: Wed, 25 Apr 2018 13:54:15 +0000
+Message-ID: <39484.c384295175@nixpkgs.nixlore.dev>
+In-Reply-To: <39484@nixpkgs.nixlore.dev>
+References: <39484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184064520
-X-GitHub-Login: ChengCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39484#issuecomment-384295175
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/truetype
-> +    cp *.ttf $out/share/fonts/truetype
-> +  '';
-> +
-> +  phases = [ "unpackPhase" "installPhase" ];
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39484&attempt_id=3e695544-e5bf-4e44-9595-2f753a145656)
 
-Oh, I got it. I'll do another update.
+The following builds were skipped because they don't evaluate on x86_64-darwin: radiotray-ng
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
