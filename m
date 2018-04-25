@@ -1,37 +1,40 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-zsh-completions: 0.3.8 -> 0.3.9 , nix-bash-completions: 0.6.5 -> 0.6.6
-Date: Wed, 25 Apr 2018 09:32:03 +0000
-Message-ID: <39475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-zsh-completions: 0.3.8 -> 0.3.9
+Date: Wed, 25 Apr 2018 09:32:04 +0000
+Message-ID: <39475.patch.2848b5db7d30@nixpkgs.nixlore.dev>
+In-Reply-To: <39475@nixpkgs.nixlore.dev>
+References: <39475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39475/commits/2848b5db7d303fcb276958dbc4a78c185f5e1264
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For ZSH this adds stuff like `nix-build channel:<tab>` and the new `--option`s to the legacy commands (this was already fixed for Bash).
-
-Also a few bug fixes. For both shells this fixes a bug in darwin where completing attribute paths of urls would fail if the user hadn't installed `sha256sum` to the PATH (thanks to @LnL7).
-
-Please backport to 18.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/nix-zsh-completions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39475
-base-commit: 25abc29f4748128f8a05fd73eb14a44608712908
+diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+index 2bcff6b809dc..8e15476451a8 100644
+--- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
++++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub }:
+ 
+ let
+-  version = "0.3.8";
++  version = "0.3.9";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "spwhitt";
+     repo = "nix-zsh-completions";
+     rev = "${version}";
+-    sha256 = "05ynd38br2kn657g7l01jg1q8ja9xwrdyb95w02gh7j9cww2k06w";
++    sha256 = "1ysc9g72yj63ygm915a316f1hcklmgswyrwsq5abwwj48001y01n";
+   };
+ 
+   installPhase = ''
