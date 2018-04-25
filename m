@@ -1,33 +1,35 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipmicfg: fix patchelf args
-Date: Wed, 25 Apr 2018 14:12:51 +0000
-Message-ID: <39485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipmicfg: fix patchelf args
+Date: Wed, 25 Apr 2018 14:12:52 +0000
+Message-ID: <39485.patch.ec371a5d98f1@nixpkgs.nixlore.dev>
+In-Reply-To: <39485@nixpkgs.nixlore.dev>
+References: <39485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39485/commits/ec371a5d98f1d1dd9ccf06cd923050b2afe976b3
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Somehow it got broken and reordering fixed it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ipmicfg/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39485
-base-commit: e1235e0fb6f2f48a811ddacaf1656feab7471467
+diff --git a/pkgs/applications/misc/ipmicfg/default.nix b/pkgs/applications/misc/ipmicfg/default.nix
+index 2efd0ee969f1..af7d257eed6e 100644
+--- a/pkgs/applications/misc/ipmicfg/default.nix
++++ b/pkgs/applications/misc/ipmicfg/default.nix
+@@ -15,9 +15,10 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/bin" "$out/opt/ipmicfg"
+     cp Linux/64bit/* "$out/opt/ipmicfg"
+ 
+-    patchelf "$out/opt/ipmicfg/IPMICFG-Linux.x86_64" \
++    patchelf \
+        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-       --set-rpath "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ]}"
++       --set-rpath "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ]}" \
++       "$out/opt/ipmicfg/IPMICFG-Linux.x86_64"
+ 
+     ln -s "$out/opt/ipmicfg/IPMICFG-Linux.x86_64" "$out/bin/ipmicfg"
+   '';
