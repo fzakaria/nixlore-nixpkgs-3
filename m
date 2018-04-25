@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gpgme: 1.10.0 -> 1.11.1
-Date: Wed, 25 Apr 2018 10:50:20 +0000
-Message-ID: <39369.c384245589@nixpkgs.nixlore.dev>
-In-Reply-To: <39369@nixpkgs.nixlore.dev>
-References: <39369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent3: init at 3.0.1
+Date: Wed, 25 Apr 2018 10:51:23 +0000
+Message-ID: <39471.c384245819@nixpkgs.nixlore.dev>
+In-Reply-To: <39471@nixpkgs.nixlore.dev>
+References: <39471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39369#issuecomment-384245589
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39471#issuecomment-384245819
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-notmuch build failed with this on staging-18.03: https://hydra.nixos.org/eval/1451405.
-@flokli maybe there's something missing on the staging branch?
+@GrahamcOfBorg build buildkite-agent2 buildkite-agent3
