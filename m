@@ -1,46 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] musl: make libc -> {ldso,ldd} symlinks relative
-Date: Wed, 25 Apr 2018 14:31:44 +0000
-Message-ID: <39486.patch.558f7424f260@nixpkgs.nixlore.dev>
-In-Reply-To: <39486@nixpkgs.nixlore.dev>
-References: <39486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngx_brotli: -> 0.1.1
+Date: Wed, 25 Apr 2018 14:34:56 +0000
+Message-ID: <39414.merged.1524666896@nixpkgs.nixlore.dev>
+In-Reply-To: <39414@nixpkgs.nixlore.dev>
+References: <39414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39486/commits/558f7424f26076e1bb2260f13c04a9eb88127f97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39414
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor touchup while rebuilding things anyway.
----
- pkgs/os-specific/linux/musl/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index cd102cca00f1..3d515f7b762f 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
-       --replace -fno-asynchronous-unwind-tables ""
-   '';
- 
-+  patches = [
-+    # Minor touchup to build system making dynamic linker symlink relative
-+    (fetchurl {
-+      url = https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch;
-+      sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-+    })
-+  ];
-   preConfigure = ''
-     configureFlagsArray+=("--syslibdir=$out/lib")
-   '';
-@@ -80,7 +87,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
- 
-     # Create 'ldd' symlink, builtin
--    ln -s $out/lib/libc.so $out/bin/ldd
-+    ln -rs $out/lib/libc.so $out/bin/ldd
- 
-     # (impure) cc wrapper around musl for interactive usuage
-     for i in musl-gcc musl-clang ld.musl-clang; do
+Merged into master as 542f3dba06b8750f0875ed4e6fd72f7d4a53cf24.
