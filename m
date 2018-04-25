@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Run check phase by default
-Date: Wed, 25 Apr 2018 04:30:13 +0000
-Message-ID: <33599.c384157470@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 04:47:27 +0000
+Message-ID: <33599.c384159541@nixpkgs.nixlore.dev>
 In-Reply-To: <33599@nixpkgs.nixlore.dev>
 References: <33599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33599#issuecomment-384157470
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33599#issuecomment-384159541
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory, this sounds good but in practice I agree that this will break a lot of things. Especially because most devs intend "make check" to only be run by them in their own environments. Maybe it would be nice to experiment with as an overlay/jobset or something.
+My implementation breaks nothing, it just makes broken things explicit. If you look at #39463, then, firstly, it's enormous, and, secondly, there are at least a couple cases where there's clearly a bug in nixpkgs expression that the testing found (but I wasn't able to fix it, things that I did fix will go into a separate PR).
 
-If you think about it, each dependency listed in Nixpkgs is weird kind of integration test in its own right (if its actually used of course). I would be interested in seeing whether big distros like Debian or Arch do testing in an  automatic way at all. I would bet our build farm runs more tests right now than most (of course a large userbase is the ultimate integration test).
+I wanted to implement this for a while, then I saw this issue and @edolstra's comment several months ago and though to myself "well, maybe @edolstra's right, but what if its not 'massive', surely, nobody actually tried" and decided to bite the bullet and actually run the experiment. And running the experiment turned out to be useful. Firstly, I fixed a bunch of bugs, and secondly the blowup turned out not to be really "massive", it's less that 2x for my system, which hurts, I agree, but not "massively" :)
+
+My implementation just adds an option `config.doCheckByDefault` which I would now keep set when I'm not doing experiments that require long sequences of mass rebuilds.
