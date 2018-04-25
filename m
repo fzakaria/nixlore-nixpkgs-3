@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
-Date: Wed, 25 Apr 2018 05:31:09 +0000
-Message-ID: <30833.rc183945395@nixpkgs.nixlore.dev>
+Date: Wed, 25 Apr 2018 05:31:17 +0000
+Message-ID: <30833.rc183945401@nixpkgs.nixlore.dev>
 In-Reply-To: <30833.patch.51f4a46af29c@nixpkgs.nixlore.dev>
 References: <30833@nixpkgs.nixlore.dev> <30833.patch.51f4a46af29c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#discussion_r183945395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#discussion_r183945401
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,6 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  keyrings-alt = buildPythonPackage rec {
+> +    name = "${pname}-${version}";
 
-We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
-
-Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
+The `name` attribute is added by `buildPython*` and should therefore be removed.
