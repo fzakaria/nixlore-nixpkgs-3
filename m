@@ -1,43 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.contribs.containers: make available for Coq 8.8
-Date: Wed, 25 Apr 2018 06:33:53 +0000
-Message-ID: <39469.patch.72ec248eda74@nixpkgs.nixlore.dev>
-In-Reply-To: <39469@nixpkgs.nixlore.dev>
-References: <39469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Various work on broken packages
+Date: Wed, 25 Apr 2018 06:33:59 +0000
+Message-ID: <39465.c384175576@nixpkgs.nixlore.dev>
+In-Reply-To: <39465@nixpkgs.nixlore.dev>
+References: <39465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39469/commits/72ec248eda744ccdf1233cebbeeb176355f4b0d8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39465#issuecomment-384175576
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/contribs/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39465&attempt_id=83e0c0f6-5545-42ab-afea-9ce221feaef1)
 
-diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
-index 82d1f7a4746b..7b274812737e 100644
---- a/pkgs/development/coq-modules/contribs/default.nix
-+++ b/pkgs/development/coq-modules/contribs/default.nix
-@@ -189,7 +189,7 @@ let mkContrib = repo: revs: param:
-     sha256 = "1ddwzg12pbzpnz3njin4zhpph92kscrbsn3bzds26yj8fp76zc33";
-   };
- 
--  containers = mkContrib "containers" [ "8.6" "8.7" ] {
-+  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" ] {
-     "8.6" = {
-       version = "8.6.0";
-       rev = "fa1fec7";
-@@ -200,6 +200,11 @@ let mkContrib = repo: revs: param:
-       rev = "77ac16366529c9e558f70ba86f0168a76ca76b8f";
-       sha256 = "01gp8injb0knaxgqsdc4x9h8714k7qxg7j5w7y6i45dnpd81ndr4";
-     };
-+    "8.8" = {
-+      version = "20180330";
-+      rev = "52b86bed1671321b25fe4d7495558f9f221b12aa";
-+      sha256 = "0hbnrwdgryr52170cfrlbiymr88jsyxilnpr343vnprqq3zk1xz0";
-+    };
-   }."${coq.coq-version}";
- 
-   continuations = mkContrib "continuations" [ ] {
+Attempted: glibmm, gn, inkscape, libdvdnav, libmtp, live555, schroedinger
+
+Partial log (click to expand)
+```
+   Compiling cssparser-macros v0.3.0
+   Compiling cssparser v0.13.7
+   Compiling kuchiki v0.6.0
+   Compiling html-diff v0.0.6
+building of '/nix/store/yrdzsljmnrfy5aknvy0djn75z3ryrs6z-rustc-1.25.0.drv' timed out after 4000 seconds
+cannot build derivation '/nix/store/azl0im4i5plgca68vnppd8b43n0pjwq4-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/l5qphvvvbw71y02wnfzwsiqyl33xa8k4-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/p91avcrllkpvynibyjgif4pr7s7kg8h0-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/aag22d6jlyvslq4yl6yqv3k6wsy5kbyz-inkscape-0.92.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6j0lwlhif57m01pl7wy30fg6bmg8hkgc-gn.drv', '/nix/store/aag22d6jlyvslq4yl6yqv3k6wsy5kbyz-inkscape-0.92.3.drv' failed
+```
