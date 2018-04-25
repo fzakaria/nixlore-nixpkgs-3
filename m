@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gpgme: 1.10.0 -> 1.11.1
-Date: Wed, 25 Apr 2018 13:14:23 +0000
-Message-ID: <39369.c384281846@nixpkgs.nixlore.dev>
-In-Reply-To: <39369@nixpkgs.nixlore.dev>
-References: <39369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
+Date: Wed, 25 Apr 2018 13:17:23 +0000
+Message-ID: <39481.c384282769@nixpkgs.nixlore.dev>
+In-Reply-To: <39481@nixpkgs.nixlore.dev>
+References: <39481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39369#issuecomment-384281846
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481#issuecomment-384282769
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji https://github.com/NixOS/nixpkgs/pull/39481 should fix the last test, at least it did for me.
+Huh. What version of Nix this happens with?
