@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
-Date: Wed, 25 Apr 2018 13:37:31 +0000
-Message-ID: <39481.c384289204@nixpkgs.nixlore.dev>
-In-Reply-To: <39481@nixpkgs.nixlore.dev>
-References: <39481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent3: init at 3.0.1
+Date: Wed, 25 Apr 2018 13:41:45 +0000
+Message-ID: <39471.c384290653@nixpkgs.nixlore.dev>
+In-Reply-To: <39471@nixpkgs.nixlore.dev>
+References: <39471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481#issuecomment-384289204
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39471#issuecomment-384290653
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39481&attempt_id=04f8f64e-10a0-4810-ac30-9d038ef65d6a)
+What if the package and src derivations were completely separate.
 
-Attempted: notmuch
+all-packages.nix
+```nix
+mkBuildkiteAgent = callPackage ../development/tools/continuous-integration/buildkite-agent/builder.nix {}; # this was generic.nix, getting all the build dependencies upfront
+buildkite-agent2 = mkBuildkiteAgent {
+  src = callPackage ../development/tools/continuous-integration/buildkite-agent/2.x-src.nix {};
+};
+```
 
-Partial log (click to expand)
+2.x-src.nix:
+```nix
+{ fetchFromGitHub }:
+let version = "2.6.10";
+fetchFromGitHub {
+   owner = "buildkite";
+   repo = "agent";
+   rev = "v${version}";
+   sha256 = "07065hhhb418w5qlqnyiap45r59paysysbwz1l7dmaw3j4q8m8rg";
+   # the src informs the builder
+   meta = {
+      inherit version;
+      goPackagePath = "github.com/buildkite/agent";
+      hasBootstrapScript = true;
+   };
+}
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26
-shrinking /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26/bin/notmuch
-shrinking /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26/lib/libnotmuch.so.5.0.0
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26/lib  /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26/bin
-patching script interpreter paths in /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26
-/nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26/bin/notmuch-emacs-mua: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26...
-/nix/store/w2391clnxay9xra369gs533midiq20b1-notmuch-0.26
-```
+
+just a thought
