@@ -1,33 +1,22 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sacrifice: fix runtime on darwin
-Date: Wed, 25 Apr 2018 18:59:52 +0000
-Message-ID: <39503.patch.c1f45f76ad0c@nixpkgs.nixlore.dev>
-In-Reply-To: <39503@nixpkgs.nixlore.dev>
-References: <39503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
+Date: Wed, 25 Apr 2018 19:06:57 +0000
+Message-ID: <39502.c384400143@nixpkgs.nixlore.dev>
+In-Reply-To: <39502@nixpkgs.nixlore.dev>
+References: <39502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39503/commits/c1f45f76ad0c84f4e5a3f968de08f97c2150f9ac
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-384400143
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/physics/sacrifice/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=f6549bfd-f45d-4393-8584-5f294ba72908)
 
-diff --git a/pkgs/applications/science/physics/sacrifice/default.nix b/pkgs/applications/science/physics/sacrifice/default.nix
-index d6aeeedc086d..99d6df77f853 100644
---- a/pkgs/applications/science/physics/sacrifice/default.nix
-+++ b/pkgs/applications/science/physics/sacrifice/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
-     "--with-pythia=${pythia}"
-   ];
- 
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -add_rpath ${pythia}/lib "$out"/bin/run-pythia
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+/nix/store/819rrkr1ncdwl83b8r0s7kwivkll4i02-harfbuzz-1.7.6
+```
