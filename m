@@ -1,22 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pleroma
-Date: Wed, 25 Apr 2018 12:33:45 +0000
-Message-ID: <39479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/infinoted: Abstract over libinfinity version
+Date: Wed, 25 Apr 2018 12:41:20 +0000
+Message-ID: <39478.r115156625@nixpkgs.nixlore.dev>
+In-Reply-To: <39478@nixpkgs.nixlore.dev>
+References: <39478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39479
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39478#pullrequestreview-115156625
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @erictapen suggested in https://github.com/NixOS/nixpkgs/issues/24600, it might be easier to write a nixpkg for Pleroma than it has proven to be for Mastodon.
+Approved.
 
-As I need to get Pleroma on my VPS running NixOS as soon as possible, I'm willing to try and write the nixpkg myself.
+Looks good to me, but why does this package use a different binary name for different versions?
 
-I still have an awful lot to learn about NixOS so I'm definitely going to ask many questions, a good share of which might be really stupid, and my PR will probably need some tough reviewing.
+Edit: You need to remove those 7 other commits though, they don't seem to do anything.
 
-どうぞよろしくお願いします。
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39479
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
