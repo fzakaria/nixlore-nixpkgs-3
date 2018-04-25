@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
-Date: Wed, 25 Apr 2018 14:30:38 +0000
-Message-ID: <39481.c384307840@nixpkgs.nixlore.dev>
-In-Reply-To: <39481@nixpkgs.nixlore.dev>
-References: <39481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq: 3.6.15 -> 3.7.4
+Date: Wed, 25 Apr 2018 14:31:24 +0000
+Message-ID: <39466.c384308132@nixpkgs.nixlore.dev>
+In-Reply-To: <39466@nixpkgs.nixlore.dev>
+References: <39466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481#issuecomment-384307840
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39466#issuecomment-384308132
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whatever, the patch shouldn't hurt and is consistent with master, so let's get this merged and see.
+I’m sorry, this is a duplicate of https://github.com/NixOS/nixpkgs/pull/34265.
+
+Also see https://groups.google.com/forum/#!msg/rabbitmq-users/kXkI-f3pgEw/UFowJIK4BQAJ, it makes sense to keep `3.6` around a while longer still.
