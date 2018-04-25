@@ -1,43 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enrich PATH of networkmanager dispatcher
-Date: Wed, 25 Apr 2018 07:25:35 +0000
-Message-ID: <39468.c384186600@nixpkgs.nixlore.dev>
-In-Reply-To: <39468@nixpkgs.nixlore.dev>
-References: <39468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fio: 3.5 -> 3.6, enable on darwin
+Date: Wed, 25 Apr 2018 07:25:47 +0000
+Message-ID: <39452.c384186656@nixpkgs.nixlore.dev>
+In-Reply-To: <39452@nixpkgs.nixlore.dev>
+References: <39452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39468#issuecomment-384186600
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39452#issuecomment-384186656
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I use this
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39452&attempt_id=6f2b9492-13be-4dc4-aff6-f14abf976fd3)
+
+Attempted: fio
+
+Partial log (click to expand)
 ```
-    dispatcherScripts = [
-      {
-        source = hookUp;
-        type = "up";
-      }
-      {
-        source = hookDown;
-        type = "down";
-      }
-    ];
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin
+patching script interpreter paths in /nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/fio_jsonplus_clat2csv: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/10f4qxb00wk9j6cicd9h1qzwqgnc36ji-python-2.7.14/bin/python2.7"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/fio_generate_plots: interpreter directive changed from "/bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/fiologparser_hist.py: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/10f4qxb00wk9j6cicd9h1qzwqgnc36ji-python-2.7.14/bin/python2.7"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/genfio: interpreter directive changed from "/usr/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/fio2gnuplot: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/10f4qxb00wk9j6cicd9h1qzwqgnc36ji-python-2.7.14/bin/python2.7"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6/bin/fiologparser.py: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/10f4qxb00wk9j6cicd9h1qzwqgnc36ji-python-2.7.14/bin/python2.7"
+/nix/store/1ivn2rvs8qs3qqa06n9h1qindsva3cjm-fio-3.6
 ```
-with hookUp = ./myHook.sh since source. I don't mind copy/pasting 4/5 lines hooks and modifying them but as they grow in size it's a bother. I suppose I could rewrite them with
-hook.sh:
-```
-IP=${IP:-ip}
-$IP route add .....
-```
-and then do
-```
-    dispatcherScripts = [
-      {
-        source = writeScript hook.sh ''IP=${pkgs.iproute}/bin/ip'' + builtins.readfile ./raw_hook.sh;
-        type = "up";
-      }
-    ];
-```
-but it seems convoluted to access a binary that your hooks are very likely to call.
