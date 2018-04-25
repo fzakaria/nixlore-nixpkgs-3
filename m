@@ -1,19 +1,20 @@
-From: "ChengCat" <ChengCat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add new fonts
-Date: Wed, 25 Apr 2018 13:25:04 +0000
-Message-ID: <39477.rc184056753@nixpkgs.nixlore.dev>
-In-Reply-To: <39477.rc184032647@nixpkgs.nixlore.dev>
-References: <39477@nixpkgs.nixlore.dev> <39477.rc184032647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: add missing "patchShebangs configure"
+Date: Wed, 25 Apr 2018 13:28:16 +0000
+Message-ID: <39481.c384286210@nixpkgs.nixlore.dev>
+In-Reply-To: <39481@nixpkgs.nixlore.dev>
+References: <39481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184056753
-X-GitHub-Login: ChengCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39481#issuecomment-384286210
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-> @@ -0,0 +1,32 @@
-> +{stdenv, fetchurl, p7zip}:
+I was able to reproduce locally with a checkout of df29e697fde09363f7a2fbf6016986cd983f77b1, and a
+```
+nix-build -A notmuch -I nixpkgs=/path/to/checkout .
+```
 
-Thanks for pointing out these improvements, I'll do an update.
+`Nix 2.0.1` here.
