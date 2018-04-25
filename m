@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: 2.11.1 -> 2.12.0
-Date: Wed, 25 Apr 2018 23:48:03 +0000
-Message-ID: <39513.c384468315@nixpkgs.nixlore.dev>
-In-Reply-To: <39513@nixpkgs.nixlore.dev>
-References: <39513@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs nixos test fails due to ecryptfs-migrate-home failure
+Date: Wed, 25 Apr 2018 23:49:30 +0000
+Message-ID: <39510.c384468549@nixpkgs.nixlore.dev>
+In-Reply-To: <39510@nixpkgs.nixlore.dev>
+References: <39510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39513#issuecomment-384468315
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39510#issuecomment-384468549
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill I didn't check the musl patches, feel free to look at them now or fix whatever breaks later :smile:
+It seems to be that the `lsof` release 4.90 was broken: https://github.com/NixOS/nixpkgs/issues/39496
