@@ -1,17 +1,24 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
-Date: Wed, 25 Apr 2018 14:06:35 +0000
-Message-ID: <37252.c384299471@nixpkgs.nixlore.dev>
-In-Reply-To: <37252@nixpkgs.nixlore.dev>
-References: <37252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
+Date: Wed, 25 Apr 2018 19:30:04 +0000
+Message-ID: <37401.rc184180115@nixpkgs.nixlore.dev>
+In-Reply-To: <37401.patch.ba52ae50488d@nixpkgs.nixlore.dev>
+References: <37401@nixpkgs.nixlore.dev> <37401.patch.ba52ae50488d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-384299471
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#discussion_r184180115
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij I have just pushed a branch which does away with the in-file changes of `check-meta.nix` and gives you a type that can check derivation & meta fields: https://github.com/Profpatsch/nixpkgs/commit/7a2caa0d0a3cc99c02cc2b51293c852fb5992089
+> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+> @@ -41,6 +41,9 @@ rec {
+>  
+>      isEfi          = map (family: { cpu.family = family; })
+>                         [ "x86" "arm" "aarch64" ];
+> +
+> +    # Deprecated
+> +    isArm = isAarch32;
 
-I intend to commit all improvements to that branch ([types-simple-standalone](https://github.com/NixOS/nixpkgs/compare/master...Profpatsch:types-simple-standalone)) first.
+For @dezgeg
