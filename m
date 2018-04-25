@@ -1,17 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-gi Haskell package fails to build
-Date: Wed, 25 Apr 2018 18:21:30 +0000
-Message-ID: <37724.c384385711@nixpkgs.nixlore.dev>
-In-Reply-To: <37724@nixpkgs.nixlore.dev>
-References: <37724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hdbscan: init at 0.8.12
+Date: Wed, 25 Apr 2018 18:49:25 +0000
+Message-ID: <37762.c384394695@nixpkgs.nixlore.dev>
+In-Reply-To: <37762@nixpkgs.nixlore.dev>
+References: <37762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37724#issuecomment-384385711
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37762#issuecomment-384394695
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `taffybar` in the most recent build:
-https://hydra.nixos.org/job/nixpkgs/trunk/taffybar.x86_64-linux
-This is quite unfortunate because the release of `taffybar` fix an annoying memory bug from the `1.0.1` release
+@dotlambda numpy fixes are in so I reverted to fetchPypi and enabled the tests. I think its ready now.
