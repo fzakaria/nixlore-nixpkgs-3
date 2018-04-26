@@ -1,15 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] .version: don't read from `.version` and deduplicate `.version-suffix` references
-Date: Thu, 26 Apr 2018 08:35:20 +0000
-Message-ID: <39416.c384559330@nixpkgs.nixlore.dev>
-In-Reply-To: <39416@nixpkgs.nixlore.dev>
-References: <39416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.0.7 -> 1.1.0, according changes
+Date: Thu, 26 Apr 2018 08:37:48 +0000
+Message-ID: <39512.rc184310723@nixpkgs.nixlore.dev>
+In-Reply-To: <39512.rc184234703@nixpkgs.nixlore.dev>
+References: <39512@nixpkgs.nixlore.dev> <39512.rc184234703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39416#issuecomment-384559330
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39512#discussion_r184310723
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz I just did the renames you suggested (and @globin agreed on). I thought that the ACK of two core maintainers should be sufficiently fair, it's currently in another commit to make reverts easier in case several folks are against that change %)
+> diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
+> @@ -41,7 +41,10 @@ let
+>        inherit sha1; # upstream directly provides sha1 of releases over https
+>      };
+>  
+> -    patches = []
+> +    patches = [
+> +      # From Handbrake
+> +      ./A21-mp4-sdtp.patch
+
+@jtojnar 
+Also HandBrake in the next stable (`1.2.0`) would [switch to FFMPEG](https://github.com/HandBrake/HandBrake/pull/1078), ETA is unknown.
+
+So. Do I try to gather some of the patches originated from HandBrake and scattered across NixPkgs in overrides to package of origin in the next PRs?
