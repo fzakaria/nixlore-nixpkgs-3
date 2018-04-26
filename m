@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicale: 2.1.8 -> 2.1.9
-Date: Thu, 26 Apr 2018 06:12:54 +0000
-Message-ID: <39525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: 2.1.8 -> 2.1.9
+Date: Thu, 26 Apr 2018 06:12:55 +0000
+Message-ID: <39525.patch.566d7531e55a@nixpkgs.nixlore.dev>
+In-Reply-To: <39525@nixpkgs.nixlore.dev>
+References: <39525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39525/commits/566d7531e55af3b5c8659e2a2850a275f8ddd09f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,22 @@ These checks were done:
 - ran ‘/nix/store/rbymr2y0pbx8n8b8bfz2gscafmby904x-radicale-2.1.9/bin/radicale --version’ and found version 2.1.9
 - found 2.1.9 with grep in /nix/store/rbymr2y0pbx8n8b8bfz2gscafmby904x-radicale-2.1.9
 - directory tree listing: https://gist.github.com/e41acc1e5d5f2db9d8498cf5a989eb7f
-
-
-
-cc @edwtjo @pSub @aneeshusa @infinisil for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39525
-base-commit: d97d463d190936da38e6be5f842fa160a878ba7e
+ pkgs/servers/radicale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
+index 937bf327995f..171fcc887d21 100644
+--- a/pkgs/servers/radicale/default.nix
++++ b/pkgs/servers/radicale/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, python3Packages }:
+ 
+ let
+-  version = "2.1.8";
+-  sha256 = "0fnsk61s328dg16iv0chqxayni8ahkbcb84z012w0d9417i806lc";
++  version = "2.1.9";
++  sha256 = "1sywxn7j9bq39qwq74h327crc44j9049cykai1alv44agx8s1nhz";
+ in
+ 
+ python3Packages.buildPythonApplication {
