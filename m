@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwjs: 0.23.6 -> 0.30.1
-Date: Thu, 26 Apr 2018 08:09:16 +0000
-Message-ID: <39530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwjs: 0.23.6 -> 0.30.1
+Date: Thu, 26 Apr 2018 08:09:17 +0000
+Message-ID: <39530.patch.5ad3001b82ea@nixpkgs.nixlore.dev>
+In-Reply-To: <39530@nixpkgs.nixlore.dev>
+References: <39530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39530/commits/5ad3001b82ea71759ae99c10d1f447ddbd937e0c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.30.1 with grep in /nix/store/rcinwwb899y6pnvplpzprhbkl601sxir-nwjs-0.30.1
 - directory tree listing: https://gist.github.com/319a6c15b54ad811bcebb7107c4877ff
-
-
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39530
-base-commit: 5c6f84550f6314adb82970ffa738c5e76749bccd
+ pkgs/development/tools/nwjs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+index 6a2995b2bbe0..ea6bd33d3b60 100644
+--- a/pkgs/development/tools/nwjs/default.nix
++++ b/pkgs/development/tools/nwjs/default.nix
+@@ -30,12 +30,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nwjs-${version}";
+-  version = "0.23.6";
++  version = "0.30.1";
+ 
+   src = fetchurl {
+     url = "http://dl.nwjs.io/v${version}/nwjs-v${version}-linux-${bits}.tar.gz";
+     sha256 = if bits == "x64" then
+-      "0ppyjspdvacarhdn4xd5i1pqgmf4z1bxnh1cry780489h25rcjgj" else
++      "10gp8ixc9bmbs4h6i4cs8gw60gbz2kmz4n8377bs1dn6ccw6qwkv" else
+       "0c0j73vnzhsry5rdx41d954a29jmjnvzli728cfbjybfr51zdybg";
+   };
+ 
