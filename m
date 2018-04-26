@@ -1,107 +1,67 @@
 From: "Olivier Bourdoux" <olivier.bourdoux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] yarssr: init at git-2017-12-01
-Date: Thu, 26 Apr 2018 01:11:40 +0000
-Message-ID: <39515.patch.7654f8fa3a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] postman : 5.5.2 -> 5.5.3
+Date: Thu, 26 Apr 2018 01:11:41 +0000
+Message-ID: <39515.patch.844c468b8f53@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/7654f8fa3a144847be04c071354eb8ba10d2612f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/844c468b8f53e8bb84c75bb944ee9b4ad6b025ce
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/yarssr/default.nix | 68 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/applications/misc/yarssr/default.nix
+ pkgs/development/web/postman/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/yarssr/default.nix b/pkgs/applications/misc/yarssr/default.nix
-new file mode 100644
-index 000000000000..cadf5ccb6a48
---- /dev/null
-+++ b/pkgs/applications/misc/yarssr/default.nix
-@@ -0,0 +1,68 @@
-+{
-+fetchFromGitHub, stdenv, lib,
-+autoreconfHook, intltool, pkgconfig, makeWrapper, pkgs,
-+perl, perlPackages,
-+gnome2 }:
-+
-+let
-+  perlDeps = with perlPackages; [
-+    Glib Gtk2 Gnome2 Pango Cairo Gnome2Canvas Gnome2VFS Gtk2GladeXML Gtk2TrayIcon
-+    XMLLibXML XMLSAXBase XMLParser XMLRSS
-+    HTMLParser
-+    DateTime DateTimeFormatMail DateTimeFormatW3CDTF DateTimeLocale DateTimeTimeZone
-+    ParamsValidate
-+    ModuleImplementation ModuleRuntime
-+    TryTiny
-+    ClassSingleton
-+    URI
-+    AnyEvent AnyEventHTTP
-+    CommonSense
-+    FileSlurp
-+    JSON
-+    Guard
-+    LocaleGettext
-+  ];
-+  libs = [
-+    stdenv.cc.cc.lib
-+    pkgs.gtk2
-+  ];
-+in
-+stdenv.mkDerivation rec {
-+  version = "git-2017-12-01";
-+  name = "yarssr-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "JGRennison";
-+    repo = "yarssr";
-+    rev = "e70eb9fc6563599bfb91c6de6a79654de531c18d";
-+    sha256 = "0x7hz8x8qyp3i1vb22zhcnvwxm3jhmmmlr22jqc5b09vpmbw1l45";
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+index 605e5de03119..eb5287a3ece9 100644
+--- a/pkgs/development/web/postman/default.nix
++++ b/pkgs/development/web/postman/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "postman-${version}";
+-  version = "5.5.2";
++  version = "5.5.3";
+ 
+   src = fetchurl {
+     url = "https://dl.pstmn.io/download/version/${version}/linux64";
+-    sha1 = "68886197A8375E860AB880547838FEFC9E12FC64";
++    sha1 = "BC0C6117BEC6D1638FD18A0E2A580617669A9297";
+     name = "${name}.tar.gz";
+   };
+ 
+@@ -16,10 +16,15 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ":";   # nothing to build
+ 
++  icon = fetchurl {
++    url = "https://www.getpostman.com/img-rebrand/logo.png";
++    sha256 = "0jdhl9c07b1723j2f172z3s5p5lh8sqa1rcvdzz3h6z5zwn21g7v";
 +  };
 +
-+  nativeBuildInputs = [ perl pkgs.gettext makeWrapper ];
-+  buildInputs = perlDeps ++ [gnome2.libglade];
-+  propagatedBuildInputs = libs ++ perlDeps;
-+
-+  installPhase = ''
-+    DESTDIR=$out make install
-+    mv $out/usr/* $out/
-+    rm -R $out/usr
-+    sed -i -r "s!use lib [^;]+;!use lib '$out/share/yarssr';!" $out/bin/yarssr
-+    sed -i -r "s!$Yarssr::PREFIX = [^;]+;!$Yarssr::PREFIX = '$out';!" $out/bin/yarssr
-+    sed -i -r "s!use Yarssr::Browser;!!" $out/share/yarssr/Yarssr/GUI.pm
-+    chmod a+x $out/bin/yarssr
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/yarssr \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath libs} \
-+      --set PERL5LIB "${lib.makePerlPath perlDeps}"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/tsyrogit/zxcvbn-c;
-+    description = "A fork of Yarssr (a RSS reader for the GNOME Tray) from http://yarssr.sf.net with various fixes.";
-+    license = licenses.gpl1;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ xurei ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffc8abcdf236..b10c0e790f1e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18310,6 +18310,8 @@ with pkgs;
+   desktopItem = makeDesktopItem {
+     name = "postman";
+     exec = "postman";
+-    icon = "$out/share/postman/resources/app/assets/icon.png";
++    icon = "${icon}";
+     comment = "API Development Environment";
+     desktopName = "Postman";
+     genericName = "Postman";
+@@ -28,10 +33,12 @@ stdenv.mkDerivation rec {
  
-   yarp = callPackage ../applications/science/robotics/yarp {};
- 
-+  yarssr = callPackage ../applications/misc/yarssr { };
+   installPhase = ''
+     mkdir -p $out/share/postman
+-    mkdir -p $out/share/applications
+     cp -R * $out/share/postman
 +
-   yate = callPackage ../applications/misc/yate { };
+     mkdir -p $out/bin
+     ln -s $out/share/postman/Postman $out/bin/postman
++
++    mkdir -p $out/share/applications
+     ln -s ${desktopItem}/share/applications/* $out/share/applications/
+   '';
  
-   yed = callPackage ../applications/graphics/yed {};
