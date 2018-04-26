@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwps: 0.4.8 -> 0.4.9
-Date: Thu, 26 Apr 2018 09:54:13 +0000
-Message-ID: <39533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwps: 0.4.8 -> 0.4.9
+Date: Thu, 26 Apr 2018 09:54:14 +0000
+Message-ID: <39533.patch.89fb95b93fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <39533@nixpkgs.nixlore.dev>
+References: <39533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39533/commits/89fb95b93fd4710755bcbb062f383cca63144925
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +29,25 @@ These checks were done:
 - ran ‘/nix/store/ffxxsf65d1lgwg2v456z97waagpn3ng0-libwps-0.4.9/bin/wks2text -v’ and found version 0.4.9
 - found 0.4.9 with grep in /nix/store/ffxxsf65d1lgwg2v456z97waagpn3ng0-libwps-0.4.9
 - directory tree listing: https://gist.github.com/a3fdf5973402ddf0aa6d1a0ecd058d41
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39533
-base-commit: 903f694e34c5ab9169eff2be1fcd48d2c11d3bf6
+ pkgs/development/libraries/libwps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwps/default.nix b/pkgs/development/libraries/libwps/default.nix
+index 84748d601a64..2f89c0abdfc6 100644
+--- a/pkgs/development/libraries/libwps/default.nix
++++ b/pkgs/development/libraries/libwps/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libwps-${version}";
+-  version = "0.4.8";
++  version = "0.4.9";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libwps/${name}.tar.bz2";
+-    sha256 = "163gdqaanqfs767aj6zdzagqldngn8i7f0hbmhhxlxr0wmvx6c9q";
++    sha256 = "1wn5lvx7c9dp98d9akqjhkv5fk94725hbvqzbjpy1v8y4mm9knb6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
