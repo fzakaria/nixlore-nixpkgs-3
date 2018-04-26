@@ -1,34 +1,31 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure image needs to configure `sudo` to be password-less
-Date: Thu, 26 Apr 2018 05:07:57 +0000
-Message-ID: <39523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 18.3.0 -> 18.4.0
+Date: Thu, 26 Apr 2018 05:15:00 +0000
+Message-ID: <39522.c384515450@nixpkgs.nixlore.dev>
+In-Reply-To: <39522@nixpkgs.nixlore.dev>
+References: <39522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39523
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39522#issuecomment-384515450
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The image generated for Azure does not configure sudo to be password-less. When users create VMs with an SSH key only, they are then unable to elevate via `sudo`.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39522&attempt_id=b11dc59b-0ffe-4258-892a-1a06e1cbe82a)
 
+The following builds were skipped because they don't evaluate on x86_64-darwin: smplayer
 
-### Steps to reproduce
-Boot an Azure VM without an admin password, attempt to use `sudo`.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
-warning: Nix search path entry ‘/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs’ does not exist, ignoring
-warning: Nix search path entry ‘/nix/var/nix/profiles/per-user/root/channels’ does not exist, ignoring
-error: file ‘nixpkgs’ was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:13
+Partial log (click to expand)
 ```
 
-(It's using the only public working NixOS image for Azure, which is: https://nixos.blob.core.windows.net/images/nixos-image-16.09.1694.019dcc3-x86_64-linux.vhd)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39523
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
