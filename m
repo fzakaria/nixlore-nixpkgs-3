@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler_data: 0.4.8 -> 0.4.9
-Date: Thu, 26 Apr 2018 16:18:48 +0000
-Message-ID: <39527.c384701916@nixpkgs.nixlore.dev>
-In-Reply-To: <39527@nixpkgs.nixlore.dev>
-References: <39527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
+Date: Thu, 26 Apr 2018 16:19:37 +0000
+Message-ID: <39464.c384702166@nixpkgs.nixlore.dev>
+In-Reply-To: <39464@nixpkgs.nixlore.dev>
+References: <39464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39527#issuecomment-384701916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#issuecomment-384702166
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39527&attempt_id=8913edcd-397f-494f-a888-b34bc9e6163e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39464&attempt_id=b30c968d-b8b5-483b-b28b-076f35950c4e)
 
-Attempted: poppler_data
+Attempted: stdenv
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-GB1
--- Installing: /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-CNS1
--- Installing: /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Japan1
--- Installing: /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Korea1
--- Installing: /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9/share/pkgconfig/poppler-data.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9
-strip is /nix/store/i3k26ygq416sr5ng9f87041f3zcid9di-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9
-checking for references to /build in /nix/store/s1xcgq2sz9b9spry0nl0pcz8fy7kbl51-poppler-data-0.4.9...
+shrinking /nix/store/c55hcpkrf5xh3ghqwk0sq1704qgf8mnd-findutils-4.6.0/bin/find
+gzipping man pages under /nix/store/c55hcpkrf5xh3ghqwk0sq1704qgf8mnd-findutils-4.6.0/share/man/
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c55hcpkrf5xh3ghqwk0sq1704qgf8mnd-findutils-4.6.0/libexec  /nix/store/c55hcpkrf5xh3ghqwk0sq1704qgf8mnd-findutils-4.6.0/bin
+checking for references to /build in /nix/store/c55hcpkrf5xh3ghqwk0sq1704qgf8mnd-findutils-4.6.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/lwhk1sbawiw4df9y657l650j58qbgl3l-findutils-4.6.0-info
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/lwhk1sbawiw4df9y657l650j58qbgl3l-findutils-4.6.0-info...
+building '/nix/store/pg7629bbv8h9nr3ygy3ysi3v2d6770i7-stdenv-linux.drv'...
+/nix/store/l6gqww4gk0g72ah025pvgzj8xj4h75ia-stdenv-linux
 ```
