@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Thu, 26 Apr 2018 17:04:48 +0000
-Message-ID: <30881.c384716293@nixpkgs.nixlore.dev>
+Date: Thu, 26 Apr 2018 17:04:49 +0000
+Message-ID: <30881.closed.1524762289@nixpkgs.nixlore.dev>
 In-Reply-To: <30881@nixpkgs.nixlore.dev>
 References: <30881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-384716293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look at https://github.com/NixOS/nixpkgs/pull/37611 instead.
+Closed without merging.
