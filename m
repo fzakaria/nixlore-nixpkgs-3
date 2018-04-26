@@ -1,163 +1,258 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/dhparams: Introduce a 'stateful' option
-Date: Thu, 26 Apr 2018 06:13:41 +0000
-Message-ID: <39526.patch.3e11ff6e0d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/dhparams: Clean up module expression
+Date: Thu, 26 Apr 2018 06:13:42 +0000
+Message-ID: <39526.patch.ce8777386786@nixpkgs.nixlore.dev>
 In-Reply-To: <39526@nixpkgs.nixlore.dev>
 References: <39526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39526/commits/3e11ff6e0d9fb21a962408407f24b465b30fe96f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39526/commits/ce8777386786f5a38fb0bc8728515a66c82c3d04
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option allows us to turn off stateful generation of Diffie-Hellman
-parameters, which in some way is still stateful as the generated DH
-params file is non-deterministic.
+First of all let's start with a clean up the multiline string
+indentation for descriptions, because having two indentation levels
+after description is a waste of screen estate.
 
-However what we can avoid with this is to have an increased surface for
-failures during system startup, because generation of the parameters is
-done during build-time.
+A quick survey in the form of the following also reveals that the
+majority of multiline strings in nixpkgs is starting the two beginning
+quotes in the same line:
 
-Another advantage of this is that we no longer need to take care of
-cleaning up the files that are no longer used and in my humble opinion I
-would have preferred that #11505 (which puts the dhparams in the Nix
-store) would have been merged instead of #22634 (which we have now).
+$ find -name '*.nix' -exec sed -n -e '/=$/ { n; /'\'\''/p }' {} + | wc -l
+817
+$ find -name '*.nix' -exec grep "= *'' *\$" {} + | wc -l
+14818
 
-Luckily we can still change that and this change gives the user the
-option to put the dhparams into the Nix store.
+The next point is to get the type, default and example attributes on top
+of the description because that's the way it's rendered in the manual.
 
-Beside of the more obvious advantages pointed out here, this also
-effects test runtime if more services are starting to use this (for
-example see #39507 and #39288), because generating DH params could take
-a long time depending on the bit size which adds up to test runtime.
+Most services have their enable option close to the beginning of the
+file, so let's move it to the top.
 
-If we generate the DH params in a separate derivation, subsequent test
-runs won't need to wait for DH params generation during bootup.
+Also, I found the script attribute for dhparams-init.service a bit hard
+to read as it was using string concatenation to split a "for" loop.
 
-Of course, tests could still mock this by force-disabling the service
-and adding a service or activation script that places pre-generated DH
-params in /var/lib/dhparams but this would make tests less readable and
-the workaround would have to be made for each test affected.
+Now for the more substantial clean ups rather than just code style:
 
-Note that the 'stateful' option is still true by default so that we are
-backwards-compatible with existing systems.
+  * Remove the "with lib;" at the beginning of the module, because it
+    makes it easier to do a quick check with "nix-instantiate --parse".
+  * Use ConditionPathExists instead of test -e for checking whether we
+    need to generate the dhparams file. This avoids spawning a shell if
+    the file exists already and it's probably more common that it will
+    exist, except for the initial creation of course.
+  * When cleaning up old dhparams file, use RemainAfterExit so that the
+    unit won't be triggered again whenever we stop and start a service
+    depending on it.
+  * Capitalize systemd unit descriptions to be more in par with most
+    other unit descriptions (also see 0c5e837b66f58265ce2b66a33d0f47a3).
+  * Use "=" instead of "==" for conditionals using []. It's just a very
+    small nitpick though and it will only fail for POSIX shells. Bash on
+    the other side accepts it anyway.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-Cc: @Ekleog, @abbradar, @fpletz
+Cc: @Ekleog
 ---
- nixos/modules/security/dhparams.nix | 39 +++++++++++++++++++++++------
- nixos/tests/dhparams.nix            | 21 ++++++++++++++++
- 2 files changed, 52 insertions(+), 8 deletions(-)
+ nixos/modules/security/dhparams.nix | 154 ++++++++++++++--------------
+ 1 file changed, 75 insertions(+), 79 deletions(-)
 
 diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
-index 7c9fe986e576..64b296eea5b8 100644
+index 64b296eea5b8..481d4c5db512 100644
 --- a/nixos/modules/security/dhparams.nix
 +++ b/nixos/modules/security/dhparams.nix
-@@ -29,7 +29,11 @@ let
-       '';
-     };
+@@ -1,8 +1,7 @@
+ { config, lib, pkgs, ... }:
  
--    config.path = "${cfg.path}/${name}.pem";
-+    config.path = let
-+      generated = pkgs.runCommand "dhparams-${name}.pem" {
-+        nativeBuildInputs = [ pkgs.openssl ];
-+      } "openssl dhparam -out \"$out\" ${toString config.bits}";
-+    in if cfg.stateful then "${cfg.path}/${name}.pem" else generated;
-   };
+-with lib;
+-
+ let
++  inherit (lib) mkOption types;
+   cfg = config.security.dhparams;
  
+   paramsSubmodule = { name, config, ... }: {
+@@ -39,32 +38,39 @@ let
  in {
-@@ -52,7 +56,9 @@ in {
-             have to leave <option>security.dhparams.enable</option> for at
-             least one activation in order to have them be cleaned up. This also
-             means if you rollback to a version without any dhparams the
--            existing ones won't be cleaned up.</para></warning>
-+            existing ones won't be cleaned up. Of course this only applies if
-+            <option>security.dhparams.stateful</option> is
-+            <literal>true</literal>.</para></warning>
-           '';
-         type = with types; let
-           coerce = bits: { inherit bits; };
-@@ -61,12 +67,29 @@ in {
-         example = literalExample "{ nginx.bits = 3072; }";
-       };
- 
-+      stateful = mkOption {
+   options = {
+     security.dhparams = {
++      enable = mkOption {
 +        type = types.bool;
-+        default = true;
++        default = false;
 +        description = ''
-+          Whether generation of Diffie-Hellman parameters should be stateful or
-+          not. If this is enabled, PEM-encoded files for Diffie-Hellman
-+          parameters are placed in the directory specified by
-+          <option>security.dhparams.path</option>. Otherwise the files are
-+          created within the Nix store.
-+
-+          <note><para>If this is <literal>false</literal> the resulting store
-+          path will be non-deterministic and will be rebuilt every time the
-+          <package>openssl</package> package changes.</para></note>
++          Whether to generate new DH params and clean up old DH params.
 +        '';
 +      };
 +
-       path = mkOption {
+       params = mkOption {
 -        description =
 -          ''
--            Path to the directory in which Diffie-Hellman parameters will be
--            stored.
+-            Diffie-Hellman parameters to generate.
+-
+-            The value is the size (in bits) of the DH params to generate. The
+-            generated DH params path can be found in
+-            <literal>config.security.dhparams.params.<replaceable>name</replaceable>.path</literal>.
+-
+-            <note><para>The name of the DH params is taken as being the name of
+-            the service it serves and the params will be generated before the
+-            said service is started.</para></note>
+-
+-            <warning><para>If you are removing all dhparams from this list, you
+-            have to leave <option>security.dhparams.enable</option> for at
+-            least one activation in order to have them be cleaned up. This also
+-            means if you rollback to a version without any dhparams the
+-            existing ones won't be cleaned up. Of course this only applies if
+-            <option>security.dhparams.stateful</option> is
+-            <literal>true</literal>.</para></warning>
 -          '';
+         type = with types; let
+           coerce = bits: { inherit bits; };
+-        in attrsOf (coercedTo types.int coerce (submodule paramsSubmodule));
++        in attrsOf (coercedTo int coerce (submodule paramsSubmodule));
+         default = {};
+-        example = literalExample "{ nginx.bits = 3072; }";
++        example = lib.literalExample "{ nginx.bits = 3072; }";
 +        description = ''
-+          Path to the directory in which Diffie-Hellman parameters will be
-+          stored. This only is relevant if
++          Diffie-Hellman parameters to generate.
++
++          The value is the size (in bits) of the DH params to generate. The
++          generated DH params path can be found in
++          <literal>config.security.dhparams.params.<replaceable>name</replaceable>.path</literal>.
++
++          <note><para>The name of the DH params is taken as being the name of
++          the service it serves and the params will be generated before the
++          said service is started.</para></note>
++
++          <warning><para>If you are removing all dhparams from this list, you
++          have to leave <option>security.dhparams.enable</option> for at
++          least one activation in order to have them be cleaned up. This also
++          means if you rollback to a version without any dhparams the
++          existing ones won't be cleaned up. Of course this only applies if
 +          <option>security.dhparams.stateful</option> is
-+          <literal>true</literal>.
++          <literal>true</literal>.</para></warning>
 +        '';
-         type = types.str;
-         default = "/var/lib/dhparams";
        };
-@@ -82,7 +105,7 @@ in {
+ 
+       stateful = mkOption {
+@@ -84,77 +90,67 @@ in {
+       };
+ 
+       path = mkOption {
++        type = types.str;
++        default = "/var/lib/dhparams";
+         description = ''
+           Path to the directory in which Diffie-Hellman parameters will be
+           stored. This only is relevant if
+           <option>security.dhparams.stateful</option> is
+           <literal>true</literal>.
+         '';
+-        type = types.str;
+-        default = "/var/lib/dhparams";
+-      };
+-
+-      enable = mkOption {
+-        description =
+-          ''
+-            Whether to generate new DH params and clean up old DH params.
+-          '';
+-        default = false;
+-        type = types.bool;
+       };
      };
    };
  
--  config = mkIf cfg.enable {
-+  config = mkIf (cfg.enable && cfg.stateful) {
+-  config = mkIf (cfg.enable && cfg.stateful) {
++  config = lib.mkIf (cfg.enable && cfg.stateful) {
      systemd.services = {
        dhparams-init = {
-         description = "Cleanup old Diffie-Hellman parameters";
-diff --git a/nixos/tests/dhparams.nix b/nixos/tests/dhparams.nix
-index ead5f2efce7c..da75391e4ce5 100644
---- a/nixos/tests/dhparams.nix
-+++ b/nixos/tests/dhparams.nix
-@@ -47,6 +47,13 @@ in import ./make-test.nix {
- 
-   nodes.generation3 = common;
- 
-+  nodes.generation4 = {
-+    imports = [ common ];
-+    security.dhparams.stateful = false;
-+    security.dhparams.params.foo2.bits = 18;
-+    security.dhparams.params.bar2.bits = 19;
-+  };
+-        description = "Cleanup old Diffie-Hellman parameters";
+-        wantedBy = [ "multi-user.target" ]; # Clean up even when no DH params is set
++        description = "Clean Up Old Diffie-Hellman Parameters";
 +
-   testScript = { nodes, ... }: let
-     getParamPath = gen: name: let
-       node = "generation${toString gen}";
-@@ -105,5 +112,19 @@ in import ./make-test.nix {
-         'test -e ${nodes.generation3.config.security.dhparams.path}'
-       );
-     };
++        # Clean up even when no DH params is set
++        wantedBy = [ "multi-user.target" ];
 +
-+    ${switchToGeneration 4}
++        serviceConfig.RemainAfterExit = true;
+         serviceConfig.Type = "oneshot";
+-        script =
+-          # Create directory
+-          ''
+-            if [ ! -d ${cfg.path} ]; then
+-              mkdir -p ${cfg.path}
+-            fi
+-          '' +
 +
-+    subtest "check bit sizes dhparam files", sub {
-+      ${assertParamBits 4 "foo2" 18}
-+      ${assertParamBits 4 "bar2" 19}
-+    };
++        script = ''
++          if [ ! -d ${cfg.path} ]; then
++            mkdir -p ${cfg.path}
++          fi
 +
-+    subtest "check whether dhparam files are in the Nix store", sub {
-+      $machine->succeed(
-+        'expr match ${getParamPath 4 "foo2"} ${builtins.storeDir}',
-+        'expr match ${getParamPath 4 "bar2"} ${builtins.storeDir}',
-+      );
-+    };
-   '';
+           # Remove old dhparams
+-          ''
+-            for file in ${cfg.path}/*; do
+-              if [ ! -f "$file" ]; then
+-                continue
+-              fi
+-          '' + concatStrings (mapAttrsToList (name: { bits, ... }:
+-          ''
+-              if [ "$file" == "${cfg.path}/${name}.pem" ] && \
+-                  ${pkgs.openssl}/bin/openssl dhparam -in "$file" -text | head -n 1 | grep "(${toString bits} bit)" > /dev/null; then
++          for file in ${cfg.path}/*; do
++            if [ ! -f "$file" ]; then
++              continue
++            fi
++            ${lib.concatStrings (lib.mapAttrsToList (name: { bits, path, ... }: ''
++              if [ "$file" = ${lib.escapeShellArg path} ] && \
++                 ${pkgs.openssl}/bin/openssl dhparam -in "$file" -text \
++                 | head -n 1 | grep "(${toString bits} bit)" > /dev/null; then
+                 continue
+               fi
+-          ''
+-          ) cfg.params) +
+-          ''
+-              rm $file
+-            done
+-
+-            # TODO: Ideally this would be removing the *former* cfg.path, though this
+-            # does not seem really important as changes to it are quite unlikely
+-            rmdir --ignore-fail-on-non-empty ${cfg.path}
+-          '';
++            '') cfg.params)}
++            rm $file
++          done
++
++          # TODO: Ideally this would be removing the *former* cfg.path, though
++          # this does not seem really important as changes to it are quite
++          # unlikely
++          rmdir --ignore-fail-on-non-empty ${cfg.path}
++        '';
+       };
+-    } //
+-      mapAttrs' (name: { bits, ... }: nameValuePair "dhparams-gen-${name}" {
+-        description = "Generate Diffie-Hellman parameters for ${name} if they don't exist yet";
+-        after = [ "dhparams-init.service" ];
+-        before = [ "${name}.service" ];
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig.Type = "oneshot";
+-        script =
+-          ''
+-            mkdir -p ${cfg.path}
+-            if [ ! -f ${cfg.path}/${name}.pem ]; then
+-              ${pkgs.openssl}/bin/openssl dhparam -out ${cfg.path}/${name}.pem ${toString bits}
+-            fi
+-          '';
+-      }) cfg.params;
++    } // lib.mapAttrs' (name: { bits, path, ... }: lib.nameValuePair "dhparams-gen-${name}" {
++      description = "Generate Diffie-Hellman Parameters for ${name}";
++      after = [ "dhparams-init.service" ];
++      before = [ "${name}.service" ];
++      wantedBy = [ "multi-user.target" ];
++      unitConfig.ConditionPathExists = "!${path}";
++      serviceConfig.Type = "oneshot";
++      script = ''
++        mkdir -p ${lib.escapeShellArg cfg.path}
++        ${pkgs.openssl}/bin/openssl dhparam -out ${lib.escapeShellArg path} \
++          ${toString bits}
++      '';
++    }) cfg.params;
+   };
  }
