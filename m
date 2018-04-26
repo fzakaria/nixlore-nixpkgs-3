@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ott: 0.27 -> 0.28
-Date: Thu, 26 Apr 2018 07:52:35 +0000
-Message-ID: <39529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ott: 0.27 -> 0.28
+Date: Thu, 26 Apr 2018 07:52:36 +0000
+Message-ID: <39529.patch.769093b867c7@nixpkgs.nixlore.dev>
+In-Reply-To: <39529@nixpkgs.nixlore.dev>
+References: <39529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39529/commits/769093b867c79608b52e415086617bc907f8c38b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/2lbl8zpp2lrrh9pgh2gnyhimq6i86rl1-ott-0.28/bin/ott.opt --help’ got 0 exit code
 - found 0.28 with grep in /nix/store/2lbl8zpp2lrrh9pgh2gnyhimq6i86rl1-ott-0.28
 - directory tree listing: https://gist.github.com/177f63b8c23bae6301ced29fb0e617c4
-
-
-
-cc @jwiegley for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39529
-base-commit: d479f3aa8e2c72459b016fa7874bd91c99040125
+ pkgs/applications/science/logic/ott/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/ott/default.nix b/pkgs/applications/science/logic/ott/default.nix
+index 6fcc8f9c111f..d21487ef92fa 100644
+--- a/pkgs/applications/science/logic/ott/default.nix
++++ b/pkgs/applications/science/logic/ott/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ott-${version}";
+-  version = "0.27";
++  version = "0.28";
+ 
+   src = fetchFromGitHub {
+     owner = "ott-lang";
+     repo = "ott";
+     rev = version;
+-    sha256 = "12hzpyinswqaxwp6y793h7ywrv6289cw4911ah2yzq04ji095pfb";
++    sha256 = "0mzbrvqayqpns9zzg4m1scxx24dv9askhn51dawyb9pisvlyvai0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
