@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bdf2psf: 1.178 -> 1.184
-Date: Thu, 26 Apr 2018 14:24:44 +0000
-Message-ID: <39557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bdf2psf: 1.178 -> 1.184
+Date: Thu, 26 Apr 2018 14:24:45 +0000
+Message-ID: <39557.patch.1cbbf3088e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <39557@nixpkgs.nixlore.dev>
+References: <39557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39557/commits/1cbbf3088e8bfe9c09795327d1e81e6a9628e2cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184/bin/bdf2psf --help’ got 0 exit code
 - found 1.184 with grep in /nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184
 - directory tree listing: https://gist.github.com/8810c5939feee7c4840d8eae52e98832
-
-
-
-cc @rnhmjoj @vrthra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39557
-base-commit: bea11a34fbcefe24a66cf64c7388124db567a17d
+ pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
+index e06c2dee000d..5e4b6994094a 100644
+--- a/pkgs/tools/misc/bdf2psf/default.nix
++++ b/pkgs/tools/misc/bdf2psf/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bdf2psf-${version}";
+-  version = "1.178";
++  version = "1.184";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
+-    sha256 = "1ngxa7hzfhvfhkvyc2qib3qyql5zz8rjg559wpi2jsi4hibj84vc";
++    sha256 = "0lyxiwm0586b8gyl13ks2rqqa6abkqaxc4i08hvwyza1k1cqm2jc";
+   };
+ 
+   buildInputs = [ dpkg ];
