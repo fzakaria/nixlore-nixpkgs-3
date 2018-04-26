@@ -1,39 +1,76 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] radiotray-ng: 0.2.1 -> 0.2.2
-Date: Thu, 26 Apr 2018 01:12:59 +0000
-Message-ID: <39515.patch.4f16b36fedb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nginx: allow basic auth passwords to be specified in a file
+Date: Thu, 26 Apr 2018 01:13:00 +0000
+Message-ID: <39515.patch.4d40adb86d03@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/4f16b36fedb9157bff36984d88338b3e80bee2e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/4d40adb86d03b856e12984048ced8902e3f73fd3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ebruck/radiotray-ng/releases/tag/v0.2.2
 ---
- pkgs/applications/audio/radiotray-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/web-servers/nginx/default.nix    | 20 +++++++++----------
+ .../web-servers/nginx/vhost-options.nix       |  8 ++++++++
+ 2 files changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
-index 60c8f90b6d15..695a5b36dbf0 100644
---- a/pkgs/applications/audio/radiotray-ng/default.nix
-+++ b/pkgs/applications/audio/radiotray-ng/default.nix
-@@ -40,13 +40,13 @@ let
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 938a8a1fe334..815c3147e647 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -218,7 +218,10 @@ let
+             ssl_certificate_key ${vhost.sslCertificateKey};
+           ''}
+ 
+-          ${optionalString (vhost.basicAuth != {}) (mkBasicAuth vhostName vhost.basicAuth)}
++          ${optionalString (vhost.basicAuthFile != null || vhost.basicAuth != {}) ''
++            auth_basic secured;
++            auth_basic_user_file ${if vhost.basicAuthFile != null then vhost.basicAuthFile else mkHtpasswd vhostName vhost.basicAuth};
++          ''}
+ 
+           ${mkLocations vhost.locations}
+ 
+@@ -248,16 +251,11 @@ let
+       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
+     }
+   '') locations);
+-  mkBasicAuth = vhostName: authDef: let
+-    htpasswdFile = pkgs.writeText "${vhostName}.htpasswd" (
+-      concatStringsSep "\n" (mapAttrsToList (user: password: ''
+-        ${user}:{PLAIN}${password}
+-      '') authDef)
+-    );
+-  in ''
+-    auth_basic secured;
+-    auth_basic_user_file ${htpasswdFile};
+-  '';
++  mkHtpasswd = vhostName: authDef: pkgs.writeText "${vhostName}.htpasswd" (
++    concatStringsSep "\n" (mapAttrsToList (user: password: ''
++      ${user}:{PLAIN}${password}
++    '') authDef)
++  );
  in
- stdenv.mkDerivation rec {
-   name = "radiotray-ng-${version}";
--  version = "0.2.1";
-+  version = "0.2.2";
  
-   src = fetchFromGitHub {
-     owner = "ebruck";
-     repo = "radiotray-ng";
-     rev = "v${version}";
--    sha256 = "0hqg6vn8hv5pic96klf1d9vj8fibrgiqnqb5vwrg3wvakx0y32kr";
-+    sha256 = "0q8k7nsjm6m0r0zs1br60niaqlwvd3myqalb5sqijzanx41aq2l6";
-   };
+ {
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index bf18108a1a3c..f014d817e80e 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -193,6 +193,14 @@ with lib;
+       '';
+     };
  
-   nativeBuildInputs = [ cmake pkgconfig wrapGAppsHook makeWrapper ];
++    basicAuthFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Basic Auth password file for a vhost.
++      '';
++    };
++
+     locations = mkOption {
+       type = types.attrsOf (types.submodule (import ./location-options.nix {
+         inherit lib;
