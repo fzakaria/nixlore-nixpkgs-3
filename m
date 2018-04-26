@@ -1,21 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slow chromium build is blocking channels
-Date: Thu, 26 Apr 2018 20:18:24 +0000
-Message-ID: <39476.c384775845@nixpkgs.nixlore.dev>
-In-Reply-To: <39476@nixpkgs.nixlore.dev>
-References: <39476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monetdb: init at 11.29.3
+Date: Thu, 26 Apr 2018 20:18:39 +0000
+Message-ID: <39306.c384775902@nixpkgs.nixlore.dev>
+In-Reply-To: <39306@nixpkgs.nixlore.dev>
+References: <39306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384775845
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39306#issuecomment-384775902
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just want to clear up a few misconceptions in this thread.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39306&attempt_id=490db7af-bae5-4ad4-8936-904c1d1faf26)
 
-First, I want to make sure that everyone understands that disabling chromium in the tested set *does likely mean* that every user would have to rebuild chromium, because if the *build* fails (which is what we are seeing) there is no longer anything holding back the channel bump.
+Attempted: monetdb
 
-Second, there is no one that disputes that this would be absolutely horrendous UX and bound to cause users to be quite angry -- with reason. The possibility of disabling it was mentioned because at the time, there was no likely solution being worked on by anyone, and if we don't find a fix, we can't just hold back 18.03 indefinitely. We just don't have the necessary kind of release granularity. If this doesn't work, and no one else has a solution in the works, we'll still have to discuss it. I'll reopen this if that is the case. Let's hope not. :)
-
-Also thanks everyone for their thoughts on the matter!
+Partial log (click to expand)
+```
+shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/tachograph
+shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/tomograph
+shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/mserver5
+shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/monetdb
+shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/monetdbd
+gzipping man pages under /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/lib  /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin
+patching script interpreter paths in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3
+checking for references to /build in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3...
+```
