@@ -1,45 +1,45 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] logkeys.service: Add 'device' option
-Date: Thu, 26 Apr 2018 01:11:43 +0000
-Message-ID: <39515.patch.1c3c80360b91@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] thin-provisioning-tools: 0.6.3 -> 0.7.5
+Date: Thu, 26 Apr 2018 01:11:44 +0000
+Message-ID: <39515.patch.76a1e39e1213@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/1c3c80360b914ff8eacdabeb6d05565721121b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/76a1e39e1213f6d0ce262226445c18747cc64294
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/logkeys.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Semi-automatic update. These checks were performed:
 
-diff --git a/nixos/modules/services/misc/logkeys.nix b/nixos/modules/services/misc/logkeys.nix
-index df0b3ae24c90..ad13d9eaa674 100644
---- a/nixos/modules/services/misc/logkeys.nix
-+++ b/nixos/modules/services/misc/logkeys.nix
-@@ -7,6 +7,13 @@ let
- in {
-   options.services.logkeys = {
-     enable = mkEnableOption "logkeys service";
-+
-+    device = mkOption {
-+      description = "Use the given device as keyboard input event device instead of /dev/input/eventX default.";
-+      default = null;
-+      type = types.nullOr types.string;
-+      example = "/dev/input/event15";
-+    };
+- built on NixOS
+- found 0.7.5 with grep in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
+- found 0.7.5 in filename of file in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
+
+cc "@globin"
+---
+ pkgs/tools/misc/thin-provisioning-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+index 5d43679b6fe6..8b9fa4f2f3fc 100644
+--- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
++++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "thin-provisioning-tools-${version}";
+-  version = "0.6.3";
++  version = "0.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "jthornber";
+     repo = "thin-provisioning-tools";
+     rev = "v${version}";
+-    sha256 = "0glwhfzwj9afbqdv59ppgfqy7rik8m0vcap7279fpnvwpr1c2p5n";
++    sha256 = "1ibg5wxrbqg4pr3f6aacqm42fxpwn5q00j8ldy9mw4an3ck41cwa";
    };
  
-   config = mkIf cfg.enable {
-@@ -14,7 +21,7 @@ in {
-       description = "LogKeys Keylogger Daemon";
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${pkgs.logkeys}/bin/logkeys -s";
-+        ExecStart = "${pkgs.logkeys}/bin/logkeys -s${lib.optionalString (cfg.device != null) " -d ${cfg.device}"}";
-         ExecStop = "${pkgs.logkeys}/bin/logkeys -k";
-         Type = "forking";
-       };
+   nativeBuildInputs = [ autoreconfHook ];
