@@ -1,87 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: in nix-shell, 'pipenv install' etc. fail with "ModuleNotFoundError: No module named 'pip._internal'"
-Date: Thu, 26 Apr 2018 14:42:05 +0000
-Message-ID: <39558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.178 -> 1.184
+Date: Thu, 26 Apr 2018 14:44:01 +0000
+Message-ID: <39557.c384666703@nixpkgs.nixlore.dev>
+In-Reply-To: <39557@nixpkgs.nixlore.dev>
+References: <39557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39558
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39557#issuecomment-384666703
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39557&attempt_id=5d08e59f-e3ca-4b9f-9fc0-99c118072c20)
 
-pipenv commands that use `pip` internally or explicitly fail.
+Attempted: bdf2psf
 
-### Steps to reproduce
-
-1. make sure we're in a pristine and safely disposable directory
-   ```bash
-   cd $(mktemp -d)
-   ```
-2. run a pipenv command that uses `pip` explicitly
-   ```bash
-   nix-shell -p pipenv --run 'pipenv run pip --version'
-   ```
-#### Expected
-
-* Virtualenv is created
-* Pipfile is created
-* Version of `pip` in that virtualenv is displayed
-
-#### Observed
-
-* :heavy_check_mark: Virtualenv is created
-  ```
-   Creating a virtualenv for this project…
-   ⠋Using base prefix '/nix/store/ljhgdba6n8ag6f8clpi4m9zizm7b8mx3-python3-3.6.5'
-   New python executable in /home/das-g/.local/share/virtualenvs/tmp.btSs5gvz0u-HGofKOag/bin/python3.6m
-   Also creating executable in /home/das-g/.local/share/virtualenvs/tmp.btSs5gvz0u-HGofKOag/bin/python
-   Installing setuptools, pip, wheel...done.
-   Virtualenv location: /home/das-g/.local/share/virtualenvs/tmp.btSs5gvz0u-HGofKOag
-   ```
-* :heavy_check_mark: Pipfile is created
-   ```
-   Creating a Pipfile for this project…
-   ```
-* :heavy_multiplication_x: Then, a **`ModuleNotFoundError` error** is displayed:
-   ```
-   Traceback (most recent call last):
-     File "/home/das-g/.local/share/virtualenvs/tmp.btSs5gvz0u-HGofKOag/bin/pip", line 7, in <module>
-       from pip._internal import main
-   ModuleNotFoundError: No module named 'pip._internal'
-   ```
-#### Cleanup after reproducing
-
-In this order:
-1. Remove the virtualenv:
-   ```bash
-   nix-shell -p pipenv --run 'pipenv --rm'
-   ```
-2. `cd -` and remove the temporary directory with its content
-
-#### Variations
-
-Similar observations for
-* pipenv commands using `pip` internally, e.g. `pipenv install requests`
-* invoking `pip` in a pipenv shell:
-   ```bash
-   nix-shell -p pipenv --run 'pipenv shell'
-   pip --version
-   ```
-* doing any of the above in an interactive nix-shell with `pipenv`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.35, NixOS, 18.03.132083.06c576b0525 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03.132083.06c576b0525"`
- - channels(das-g): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39558
+Partial log (click to expand)
+```
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/arl1g787716rb1jb27i7ych0mr0k9rrd-bdf2psf-1.184
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/arl1g787716rb1jb27i7ych0mr0k9rrd-bdf2psf-1.184/bin
+patching script interpreter paths in /nix/store/arl1g787716rb1jb27i7ych0mr0k9rrd-bdf2psf-1.184
+checking for references to /build in /nix/store/arl1g787716rb1jb27i7ych0mr0k9rrd-bdf2psf-1.184...
+/nix/store/arl1g787716rb1jb27i7ych0mr0k9rrd-bdf2psf-1.184
+```
