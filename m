@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smplayer: 18.3.0 -> 18.4.0
-Date: Thu, 26 Apr 2018 15:36:47 +0000
-Message-ID: <39522.merged.1524757007@nixpkgs.nixlore.dev>
-In-Reply-To: <39522@nixpkgs.nixlore.dev>
-References: <39522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
+Date: Thu, 26 Apr 2018 15:37:52 +0000
+Message-ID: <39464.rc184435335@nixpkgs.nixlore.dev>
+In-Reply-To: <39464.rc184417806@nixpkgs.nixlore.dev>
+References: <39464@nixpkgs.nixlore.dev> <39464.rc184417806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39522
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#discussion_r184435335
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42bf1d5db0e3120ecd9352f5f264ddcd8d91d25d.
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -1005,6 +1005,13 @@ but only if the <varname>doCheck</varname> variable is enabled.</para>
+>      </para></listitem>
+>    </varlistentry>
+> 
+> +  <varlistentry>
+> +    <term><varname>checkInputs</varname></term>
+
+Makes sense :).
