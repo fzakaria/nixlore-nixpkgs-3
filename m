@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: add install checks
-Date: Thu, 26 Apr 2018 13:53:17 +0000
-Message-ID: <38924.closed.1524750797@nixpkgs.nixlore.dev>
-In-Reply-To: <38924@nixpkgs.nixlore.dev>
-References: <38924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introducing NetBSD userland
+Date: Thu, 26 Apr 2018 15:46:35 +0000
+Message-ID: <38822.c384690819@nixpkgs.nixlore.dev>
+In-Reply-To: <38822@nixpkgs.nixlore.dev>
+References: <38822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38924
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-384690819
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just want to say great job! So much more maintainable than what Alpine linux does I gather.
