@@ -1,24 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: isArm -> isAarch32
-Date: Wed, 25 Apr 2018 19:56:48 +0000
-Message-ID: <37401.rc184187137@nixpkgs.nixlore.dev>
-In-Reply-To: <37401.rc184180115@nixpkgs.nixlore.dev>
-References: <37401@nixpkgs.nixlore.dev> <37401.rc184180115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Thu, 26 Apr 2018 14:12:17 +0000
+Message-ID: <37252.c384655508@nixpkgs.nixlore.dev>
+In-Reply-To: <37252@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37401#discussion_r184187137
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-384655508
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-> @@ -41,6 +41,9 @@ rec {
->  
->      isEfi          = map (family: { cpu.family = family; })
->                         [ "x86" "arm" "aarch64" ];
-> +
-> +    # Deprecated
-> +    isArm = isAarch32;
-
-And also for the principle of back-compat
+@Profpatsch awesome, thanks!
