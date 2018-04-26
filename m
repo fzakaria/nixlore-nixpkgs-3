@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: better names for cc and bintools
-Date: Thu, 26 Apr 2018 15:26:04 +0000
-Message-ID: <39458.c384682985@nixpkgs.nixlore.dev>
-In-Reply-To: <39458@nixpkgs.nixlore.dev>
-References: <39458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: 2.11.1 -> 2.12.0
+Date: Thu, 26 Apr 2018 15:26:32 +0000
+Message-ID: <39513.c384683182@nixpkgs.nixlore.dev>
+In-Reply-To: <39513@nixpkgs.nixlore.dev>
+References: <39513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39458#issuecomment-384682985
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39513#issuecomment-384683182
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39458&attempt_id=7ce0fabd-64ad-43fb-988a-50a112077878)
-
-Attempted: gcc
-
-Partial log (click to expand)
-```
-/nix/store/18r2ixnwxgh04pvm4izg5zwxvj0jz9hj-gcc-wrapper-7.3.0
-```
+Does this version include the riscv support?
