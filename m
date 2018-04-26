@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-personalization: 1.18.1 -> 1.19.0
-Date: Thu, 26 Apr 2018 03:40:19 +0000
-Message-ID: <39519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-personalization: 1.18.1 -> 1.19.0
+Date: Thu, 26 Apr 2018 03:40:20 +0000
+Message-ID: <39519.patch.3a8fb1194982@nixpkgs.nixlore.dev>
+In-Reply-To: <39519@nixpkgs.nixlore.dev>
+References: <39519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39519/commits/3a8fb11949826e7730f3a11cecd4dd0e86069491
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,11 +31,25 @@ These checks were done:
 - ran ‘/nix/store/gbg5yr1p726q33f057gwcjgq35jc8qg3-yubikey-personalization-1.19.0/bin/ykinfo -V’ and found version 1.19.0
 - found 1.19.0 with grep in /nix/store/gbg5yr1p726q33f057gwcjgq35jc8qg3-yubikey-personalization-1.19.0
 - directory tree listing: https://gist.github.com/6592e44c4a66c1b7cf2c9f4c2a75c3ab
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39519
-base-commit: ca52152a9198ae42e894829f8f192d39ac173356
+ pkgs/tools/misc/yubikey-personalization/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
+index 462f8d8e99a2..48827ec0aae4 100644
+--- a/pkgs/tools/misc/yubikey-personalization/default.nix
++++ b/pkgs/tools/misc/yubikey-personalization/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yubikey-personalization-${version}";
+-  version = "1.18.1";
++  version = "1.19.0";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/yubikey-personalization/Releases/ykpers-${version}.tar.gz";
+-    sha256 = "0mjjkk6p8d0kblj6vzld4v188y40ynprvd2hnfh7m1hs28wbkzcz";
++    sha256 = "104lc0nnqdr365fa7c4vrq67rxp1dp8idndsh9jlhnj9dnhszj1b";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
