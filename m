@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #35201 from xurei/app/postman
-Date: Thu, 26 Apr 2018 01:13:19 +0000
-Message-ID: <39515.patch.edf55489582a@nixpkgs.nixlore.dev>
-In-Reply-To: <39515@nixpkgs.nixlore.dev>
-References: <39515@nixpkgs.nixlore.dev>
+Subject: Re: fwupd doesn't work for EFI updates
+Date: Thu, 26 Apr 2018 01:25:23 +0000
+Message-ID: <39386.c384483332@nixpkgs.nixlore.dev>
+In-Reply-To: <39386@nixpkgs.nixlore.dev>
+References: <39386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/edf55489582a66272fd77d269969a2ea3d95c46f
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-384483332
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit edf55489582a66272fd77d269969a2ea3d95c46f is a merge and has no patch of its own.]
+@superm1 I think that would cause the service not to start with a cryptic error. But since the `bootdir` is prefixed with `-`, it should not matter according to `systemd.exex(5)`.
