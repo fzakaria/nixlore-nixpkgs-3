@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler_data: 0.4.8 -> 0.4.9
-Date: Thu, 26 Apr 2018 19:46:11 +0000
-Message-ID: <39527.c384766984@nixpkgs.nixlore.dev>
-In-Reply-To: <39527@nixpkgs.nixlore.dev>
-References: <39527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal: 4.11.1 -> 4.12
+Date: Thu, 26 Apr 2018 19:55:39 +0000
+Message-ID: <39554.c384769571@nixpkgs.nixlore.dev>
+In-Reply-To: <39554@nixpkgs.nixlore.dev>
+References: <39554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39527#issuecomment-384766984
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39554#issuecomment-384769571
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39527&attempt_id=6305461c-a600-432f-9d68-975603460938)
-
-Attempted: poppler_data
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-GB1
--- Installing: /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-CNS1
--- Installing: /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Japan1
--- Installing: /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Korea1
--- Installing: /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9/share/pkgconfig/poppler-data.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9
-strip is /nix/store/jfnxjmhyjin5h5mz8w26g9mq0x8gy5kg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9
-checking for references to /build in /nix/store/yj9ag1fp3px7937vv61znqxvmfishsxc-poppler-data-0.4.9...
-```
+@GrahamcOfBorg build openscad
