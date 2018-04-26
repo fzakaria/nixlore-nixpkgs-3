@@ -1,64 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ocamlPackages.findlib: 1.7.3 -> 1.8.0
-Date: Thu, 26 Apr 2018 01:13:07 +0000
-Message-ID: <39515.patch.c4b7bbf77e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] ocaml: init at 4.07.0+beta2
+Date: Thu, 26 Apr 2018 01:13:08 +0000
+Message-ID: <39515.patch.5c4ee2a3ab9f@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/c4b7bbf77e15b9e7d0cf8a76ecffde0e5893fe74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/5c4ee2a3ab9f278b12d9196e59307e65f5fed88c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/findlib/default.nix           | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/ocaml/4.07.nix    | 9 +++++++++
+ pkgs/development/compilers/ocaml/generic.nix | 3 ++-
+ pkgs/top-level/ocaml-packages.nix            | 2 ++
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/ocaml/4.07.nix
 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 6f136a7ef289..e25b94714b68 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -1,22 +1,33 @@
- { stdenv, fetchurl, fetchpatch, m4, ncurses, ocaml, writeText }:
- 
-+let param =
-+  if stdenv.lib.versionAtLeast ocaml.version "4"
-+  then {
-+    version = "1.8.0";
-+    sha256 = "1b97zqjdriqd2ikgh4rmqajgxwdwn013riji5j53y3xvcmnpsyrb";
-+  } else {
-+    version = "1.7.3";
-+    sha256 = "12xx8si1qv3xz90qsrpazjjk4lc1989fzm97rsmc4diwla7n15ni";
-+    patches = [ (fetchpatch {
-+      url = "https://raw.githubusercontent.com/ocaml/opam-repository/1f29c5ef8eccd373e5ff2169a30bfd95a9ae6050/packages/ocamlfind/ocamlfind.1.7.3-1/files/threads.patch";
-+      sha256 = "0cqgpjqpmfbr0ph3jr25gw8hgckj4qlfwmir6vkgi5hvn2qnjpx3";
-+    }) ];
-+  };
-+in
+diff --git a/pkgs/development/compilers/ocaml/4.07.nix b/pkgs/development/compilers/ocaml/4.07.nix
+new file mode 100644
+index 000000000000..b39d57cc092b
+--- /dev/null
++++ b/pkgs/development/compilers/ocaml/4.07.nix
+@@ -0,0 +1,9 @@
++import ./generic.nix {
++  major_version = "4";
++  minor_version = "07";
++  patch_version = "0+beta2";
++  sha256 = "0rrvl47kq982z2ns7cnasmlbj60mpmza2zyhl1kh45c5a3n7692n";
 +
- stdenv.mkDerivation rec {
-   name = "ocaml-findlib-${version}";
--  version = "1.7.3";
-+  inherit (param) version;
++  # If the executable is stripped it does not work
++  dontStrip = true;
++}
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+index 03ae6e518d0b..d8af0722c941 100644
+--- a/pkgs/development/compilers/ocaml/generic.nix
++++ b/pkgs/development/compilers/ocaml/generic.nix
+@@ -45,7 +45,8 @@ stdenv.mkDerivation (args // rec {
+   ;
  
-   src = fetchurl {
-     url = "http://download.camlcity.org/download/findlib-${version}.tar.gz";
--    sha256 = "12xx8si1qv3xz90qsrpazjjk4lc1989fzm97rsmc4diwla7n15ni";
-+    inherit (param) sha256;
-   };
+   buildFlags = "world" + optionalString useNativeCompilers " bootstrap world.opt";
+-  buildInputs = [ncurses] ++ optionals useX11 [ libX11 xproto ];
++  buildInputs = optional (!stdenv.lib.versionAtLeast version "4.07") ncurses
++    ++ optionals useX11 [ libX11 xproto ];
+   installTargets = "install" + optionalString useNativeCompilers " installopt";
+   preConfigure = optionalString (!stdenv.lib.versionAtLeast version "4.04") ''
+     CAT=$(type -tp cat)
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f095ccb34ab5..741a58ce588a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1042,6 +1042,8 @@ in rec
  
-   buildInputs = [m4 ncurses ocaml];
+   ocamlPackages_4_06 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.06.nix { }) (self: super: { });
  
--  patches = [ ./ldconf.patch ./install_topfind.patch
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/ocaml/opam-repository/1f29c5ef8eccd373e5ff2169a30bfd95a9ae6050/packages/ocamlfind/ocamlfind.1.7.3-1/files/threads.patch";
--      sha256 = "0cqgpjqpmfbr0ph3jr25gw8hgckj4qlfwmir6vkgi5hvn2qnjpx3";
--    })
--  ];
-+  patches = [ ./ldconf.patch ./install_topfind.patch ]
-+  ++ (param.patches or []);
++  ocamlPackages_4_07 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.07.nix { }) (self: super: { });
++
+   ocamlPackages_latest = ocamlPackages_4_06;
  
-   dontAddPrefix=true;
- 
+   ocamlPackages = ocamlPackages_4_05;
