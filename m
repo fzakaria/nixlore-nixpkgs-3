@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale: 2.1.8 -> 2.1.9
-Date: Thu, 26 Apr 2018 18:49:12 +0000
-Message-ID: <39525.c384751193@nixpkgs.nixlore.dev>
-In-Reply-To: <39525@nixpkgs.nixlore.dev>
-References: <39525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler_data: 0.4.8 -> 0.4.9
+Date: Thu, 26 Apr 2018 18:49:38 +0000
+Message-ID: <39527.c384751327@nixpkgs.nixlore.dev>
+In-Reply-To: <39527@nixpkgs.nixlore.dev>
+References: <39527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39525#issuecomment-384751193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39527#issuecomment-384751327
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39525&attempt_id=3dd5e798-b6bd-4602-960d-7198ea87cca6)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39527&attempt_id=f527cd4b-dd62-4045-ae73-c572be08776a)
 
-Attempted: radicale
+Attempted: poppler_data
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.75 MiB download, 3.75 MiB unpacked):
-  /nix/store/0fdwja3zxircc0h6kmyz0bd7m8zfppcg-python3.6-passlib-1.7.1
-  /nix/store/70zs89jv4v8v6532l6cwvnly0cwm3wa9-python3.6-argon2_cffi-18.1.0
-  /nix/store/bdp5wc6aimpyijrr4gjrv83inm8w070c-python3.6-vobject-0.9.5
-  /nix/store/rbymr2y0pbx8n8b8bfz2gscafmby904x-radicale-2.1.9
-copying path '/nix/store/70zs89jv4v8v6532l6cwvnly0cwm3wa9-python3.6-argon2_cffi-18.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/bdp5wc6aimpyijrr4gjrv83inm8w070c-python3.6-vobject-0.9.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/0fdwja3zxircc0h6kmyz0bd7m8zfppcg-python3.6-passlib-1.7.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/rbymr2y0pbx8n8b8bfz2gscafmby904x-radicale-2.1.9' from 'https://cache.nixos.org'...
-/nix/store/rbymr2y0pbx8n8b8bfz2gscafmby904x-radicale-2.1.9
+-- Installing: /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-GB1
+-- Installing: /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-CNS1
+-- Installing: /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Japan1
+-- Installing: /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Korea1
+-- Installing: /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9/share/pkgconfig/poppler-data.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9
+checking for references to /build in /nix/store/vcpqkfixqx9gdd3mf07lqil5q7kivlfm-poppler-data-0.4.9...
 ```
