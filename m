@@ -1,31 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Shrink all-packages.nix
-Date: Thu, 26 Apr 2018 15:06:11 +0000
-Message-ID: <39561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.178 -> 1.184
+Date: Thu, 26 Apr 2018 15:12:34 +0000
+Message-ID: <39557.c384677507@nixpkgs.nixlore.dev>
+In-Reply-To: <39557@nixpkgs.nixlore.dev>
+References: <39557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39561
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39557#issuecomment-384677507
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39557&attempt_id=b926bca3-4ce4-4d02-a00b-8ad88b3dc916)
 
-I think everyone agrees that all-packages.nix has become too difficult to maintain. I hope we can look into moving some of it into separate files. My goal would be to get it to under 15,000 lines which is the max GitHub will display. Right now it is 21,380 lines. This is related to #39169.
+Attempted: bdf2psf
 
-### Easy changes
-- [ ] Merge common "inherit (x)" uses
-- [ ] Move "nixpkgs.windows" attribute to its own file
-- [ ] Move "nixpkgs.linuxPackagesFor" to its own file
-- [ ] Move "nixpkgs.tests" to its own file
-- [ ] Get rid of legacy "emacsPackagesGen" stuff (emacsPackagesNg has replaced it)
-- [X] Move some aliases to aliases.nix
-- [ ] Move fetchFromGitHub to its own file.
-
-### Hard changes
-- [ ] Move "stdenv" stuff to its own stdenv-packages.nix file
-- [ ] Get rid of overrides in all-packages.nix (#39515)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39561
+Partial log (click to expand)
+```
+unpacking sources
+patching sources
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yds28jhk19zjyi4qspr9kl4ixmg6y08v-bdf2psf-1.184/bin
+patching script interpreter paths in /nix/store/yds28jhk19zjyi4qspr9kl4ixmg6y08v-bdf2psf-1.184
+/nix/store/yds28jhk19zjyi4qspr9kl4ixmg6y08v-bdf2psf-1.184
+```
