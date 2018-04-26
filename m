@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sympow: init at 1.018.1
-Date: Thu, 26 Apr 2018 20:52:29 +0000
-Message-ID: <38804.rc184527352@nixpkgs.nixlore.dev>
+Date: Thu, 26 Apr 2018 20:56:16 +0000
+Message-ID: <38804.rc184528322@nixpkgs.nixlore.dev>
 In-Reply-To: <38804.rc184517267@nixpkgs.nixlore.dev>
 References: <38804@nixpkgs.nixlore.dev> <38804.rc184517267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r184527352
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r184528322
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        mkdir -p "$SYMPOW_LOCAL" 
 > +        cp -r ${placeholder "out"}/share/sympow/* "$SYMPOW_LOCAL"
 
-Fixed in https://github.com/NixOS/nixpkgs/commit/bae15c811f182132c77f3c20b6785c9297e8498f
+Sorry, I didn't know we're still maintaining compatibility. Is that documented somewhere? How long?
