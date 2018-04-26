@@ -1,34 +1,17 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release notes: mention iproute2 module
-Date: Thu, 26 Apr 2018 10:29:00 +0000
-Message-ID: <39536.patch.b75a9599b4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <39536@nixpkgs.nixlore.dev>
-References: <39536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.30.1
+Date: Thu, 26 Apr 2018 10:31:10 +0000
+Message-ID: <39530.c384592056@nixpkgs.nixlore.dev>
+In-Reply-To: <39530@nixpkgs.nixlore.dev>
+References: <39530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536/commits/b75a9599b4e858244caa0979f8fa224b5ca36c54
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39530#issuecomment-384592056
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1809.xml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I think nwjs is supposed to be removed as per https://github.com/NixOS/nixpkgs/issues/37361
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 01b5e9d77460..34b5435f9d4e 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -53,7 +53,10 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
- 
-   <itemizedlist>
-    <listitem>
--    <para></para>
-+     <para>When enabled the <literal>iproute2</literal> will copy the files
-+       expected by ip route (e.g., <filename>rt_tables</filename>) in
-+       <filename>/run/iproute2</filename>. This allows to write aliases for
-+       routing tables for instance.</para>
-    </listitem>
-   </itemizedlist>
-  </section>
+Edit: oh, that was node-webkit.
