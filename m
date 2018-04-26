@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handbrake: 1.0.7 -> 1.1.0, according changes
-Date: Thu, 26 Apr 2018 00:15:48 +0000
-Message-ID: <39512.rc184241337@nixpkgs.nixlore.dev>
+Date: Thu, 26 Apr 2018 00:19:46 +0000
+Message-ID: <39512.rc184241792@nixpkgs.nixlore.dev>
 In-Reply-To: <39512.rc184234703@nixpkgs.nixlore.dev>
 References: <39512@nixpkgs.nixlore.dev> <39512.rc184234703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39512#discussion_r184241337
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39512#discussion_r184241792
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,17 +22,16 @@ Content-Transfer-Encoding: 8bit
 > +      # From Handbrake
 > +      ./A21-mp4-sdtp.patch
 
-Or add patch to libav but disable it by default similarly to the fdk_aac codec:
+@jtojnar 
+Ok. I would parse that line tomorrow.
+I thought to use `fetchpatch`. But since filename is the same - `fetchurl`.
 
-```nix
-  patches = stdenv.lib.optionals withRandomHandbreakPatches [
-    # taken from: https://github.com/HandBrake/HandBrake/pull/1006
-    # upstream bug: xxx
-    (fetchurl {
-      url = https://github.com/HandBrake/HandBrake/raw/7a49ab6e54a1fe6f33cf1e1ccbf46c8dd59015d1/contrib/ffmpeg/A21-mp4-sdtp.patch;
-      sha256 = "xxx";
-    })
-  ];
-```
+Also I can gather HandBrake patches into this package overrides.
+For example: https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=handbrake+patch&type=
+And also find patches from HandBrake upstream itself.
 
-and use it with `(libav.override { withRandomHandbreakPatches = true; })`
+I saw how other HandBrake patches was done in NixPkgs and did the same way.
+
+I am learning.
+
+Thank you.
