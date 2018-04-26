@@ -1,45 +1,50 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] thin-provisioning-tools: 0.6.3 -> 0.7.5
-Date: Thu, 26 Apr 2018 01:11:44 +0000
-Message-ID: <39515.patch.76a1e39e1213@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] deluge: use mkEnableOption
+Date: Thu, 26 Apr 2018 01:11:45 +0000
+Message-ID: <39515.patch.8fccc7e1df9a@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/76a1e39e1213f6d0ce262226445c18747cc64294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/8fccc7e1df9a984d41e6feb6bf677365eaaeabf0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 0.7.5 with grep in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
-- found 0.7.5 in filename of file in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
-
-cc "@globin"
 ---
- pkgs/tools/misc/thin-provisioning-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/torrent/deluge.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-index 5d43679b6fe6..8b9fa4f2f3fc 100644
---- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
-+++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+index ec1e97f4125e..bff22cd13594 100644
+--- a/nixos/modules/services/torrent/deluge.nix
++++ b/nixos/modules/services/torrent/deluge.nix
+@@ -11,10 +11,7 @@ in {
+   options = {
+     services = {
+       deluge = {
+-        enable = mkOption {
+-          default = false;
+-          description = "Start the Deluge daemon";
+-        };
++        enable = mkEnableOption "Deluge daemon";
  
- stdenv.mkDerivation rec {
-   name = "thin-provisioning-tools-${version}";
--  version = "0.6.3";
-+  version = "0.7.5";
+         openFilesLimit = mkOption {
+           default = openFilesLimit;
+@@ -25,14 +22,7 @@ in {
+         };
+       };
  
-   src = fetchFromGitHub {
-     owner = "jthornber";
-     repo = "thin-provisioning-tools";
-     rev = "v${version}";
--    sha256 = "0glwhfzwj9afbqdv59ppgfqy7rik8m0vcap7279fpnvwpr1c2p5n";
-+    sha256 = "1ibg5wxrbqg4pr3f6aacqm42fxpwn5q00j8ldy9mw4an3ck41cwa";
+-      deluge.web = {
+-        enable = mkOption {
+-          default = false;
+-          description = ''
+-            Start Deluge Web daemon.
+-          '';
+-        };
+-      };
++      deluge.web.enable = mkEnableOption "Deluge Web daemon";
+     };
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
