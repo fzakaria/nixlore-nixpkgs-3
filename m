@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkbashism: 2.18.1 -> 2.18.2
-Date: Thu, 26 Apr 2018 13:49:12 +0000
-Message-ID: <39552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkbashism: 2.18.1 -> 2.18.2
+Date: Thu, 26 Apr 2018 13:49:13 +0000
+Message-ID: <39552.patch.f2836dd535ae@nixpkgs.nixlore.dev>
+In-Reply-To: <39552@nixpkgs.nixlore.dev>
+References: <39552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39552/commits/f2836dd535ae9c9747ef57cf1484a4df733f132f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/ea2cf4b4e04e6661e511fbcfa2b971ad
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39552
-base-commit: 17e5dcd3ddc4a9731ca2cfc72032c1c7ed846133
+ pkgs/development/tools/misc/checkbashisms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/checkbashisms/default.nix b/pkgs/development/tools/misc/checkbashisms/default.nix
+index 6f4330ef0a9a..0035a269c114 100644
+--- a/pkgs/development/tools/misc/checkbashisms/default.nix
++++ b/pkgs/development/tools/misc/checkbashisms/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl }:
+ stdenv.mkDerivation rec {
+-  version = "2.18.1";
++  version = "2.18.2";
+   name = "checkbashisms-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/d/devscripts/devscripts_${version}.tar.xz";
+-    sha256 = "1yaygfzv5jzvcbahz6sdfnzhch9mxgsrlsym2ad62nk0svsnp24n";
++    sha256 = "0dflfy94bycqsymszpbia3biypk4kiniz4zi7m7iz7bspqa5hnv4";
+   };
+ 
+   buildInputs = [ perl ];
