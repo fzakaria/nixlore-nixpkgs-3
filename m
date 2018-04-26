@@ -1,19 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
-Date: Thu, 26 Apr 2018 11:18:05 +0000
-Message-ID: <39534.rc184353332@nixpkgs.nixlore.dev>
-In-Reply-To: <39534.rc184347558@nixpkgs.nixlore.dev>
-References: <39534@nixpkgs.nixlore.dev> <39534.rc184347558@nixpkgs.nixlore.dev>
+Date: Thu, 26 Apr 2018 11:19:09 +0000
+Message-ID: <39534.rc184353560@nixpkgs.nixlore.dev>
+In-Reply-To: <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
+References: <39534@nixpkgs.nixlore.dev> <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184353332
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184353560
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
-> @@ -51,6 +84,18 @@ in stdenv.mkDerivation rec {
->      };
+> @@ -1,47 +1,81 @@
+> [...]
+>  
+>    patches = [
+>      (substituteAll {
+>        src = ./fix-paths.patch;
+>        inherit (gnome3) tracker;
+>      })
+> +    (fetchurl {
+> +      url = https://bugzilla.gnome.org/attachment.cgi?id=371422;
 
-Done!
+Could you at least add a link to the tracking bug, see #39392
