@@ -1,43 +1,45 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] logkeys: 2017-10-10 -> 2018-01-22
-Date: Thu, 26 Apr 2018 01:11:42 +0000
-Message-ID: <39515.patch.c26bf1cb6004@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] logkeys.service: Add 'device' option
+Date: Thu, 26 Apr 2018 01:11:43 +0000
+Message-ID: <39515.patch.1c3c80360b91@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/c26bf1cb6004e2f4d3535c8def72bf9963fea071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/1c3c80360b914ff8eacdabeb6d05565721121b1e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/logkeys/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ nixos/modules/services/misc/logkeys.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/logkeys/default.nix b/pkgs/tools/security/logkeys/default.nix
-index e30ad30a4dc1..8a73d056b1ed 100644
---- a/pkgs/tools/security/logkeys/default.nix
-+++ b/pkgs/tools/security/logkeys/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, fetchgit, autoconf, automake, which, procps, kbd }:
-+{ stdenv, fetchFromGitHub, autoconf, automake, which, procps, kbd }:
- 
- stdenv.mkDerivation rec {
-   name = "logkeys-${version}";
--  version = "2017-10-10";
-+  version = "2018-01-22";
- 
--  src = fetchgit {
--    url = https://github.com/kernc/logkeys;
--    rev = "5c368327a2cd818efaed4794633c260b90b87abf";
--    sha256 = "0akj7j775y9c0p53zq5v12jk3fy030fpdvn5m1x9w4rdj47vxdpg";
-+  src = fetchFromGitHub {
-+    owner = "kernc";
-+    repo = "logkeys";
-+    rev = "7a9f19fb6b152d9f00a0b3fe29ab266ff1f88129";
-+    sha256 = "1k6kj0913imwh53lh6hrhqmrpygqg2h462raafjsn7gbd3vkgx8n";
+diff --git a/nixos/modules/services/misc/logkeys.nix b/nixos/modules/services/misc/logkeys.nix
+index df0b3ae24c90..ad13d9eaa674 100644
+--- a/nixos/modules/services/misc/logkeys.nix
++++ b/nixos/modules/services/misc/logkeys.nix
+@@ -7,6 +7,13 @@ let
+ in {
+   options.services.logkeys = {
+     enable = mkEnableOption "logkeys service";
++
++    device = mkOption {
++      description = "Use the given device as keyboard input event device instead of /dev/input/eventX default.";
++      default = null;
++      type = types.nullOr types.string;
++      example = "/dev/input/event15";
++    };
    };
  
-   buildInputs = [ autoconf automake which procps kbd ];
+   config = mkIf cfg.enable {
+@@ -14,7 +21,7 @@ in {
+       description = "LogKeys Keylogger Daemon";
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+-        ExecStart = "${pkgs.logkeys}/bin/logkeys -s";
++        ExecStart = "${pkgs.logkeys}/bin/logkeys -s${lib.optionalString (cfg.device != null) " -d ${cfg.device}"}";
+         ExecStop = "${pkgs.logkeys}/bin/logkeys -k";
+         Type = "forking";
+       };
