@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: 4.11.1 -> 4.12
-Date: Thu, 26 Apr 2018 20:15:49 +0000
-Message-ID: <39554.c384775071@nixpkgs.nixlore.dev>
-In-Reply-To: <39554@nixpkgs.nixlore.dev>
-References: <39554@nixpkgs.nixlore.dev>
+Subject: Re: Slow chromium build is blocking channels
+Date: Thu, 26 Apr 2018 20:18:24 +0000
+Message-ID: <39476.c384775845@nixpkgs.nixlore.dev>
+In-Reply-To: <39476@nixpkgs.nixlore.dev>
+References: <39476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39554#issuecomment-384775071
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384775845
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39554&attempt_id=78b1bdfa-da04-468c-b2a6-013864d7f371)
+I just want to clear up a few misconceptions in this thread.
 
-Attempted: openscad
+First, I want to make sure that everyone understands that disabling chromium in the tested set *does likely mean* that every user would have to rebuild chromium, because if the *build* fails (which is what we are seeing) there is no longer anything holding back the channel bump.
 
-Partial log (click to expand)
-```
-     void *interface_cast(QAccessible::InterfaceType t);
-           ^~~~~~~~~~~~~~
-SciAccessibility.h:80:53: error: expected ')' before 't'
-     void *interface_cast(QAccessible::InterfaceType t);
-                                                     ^
-make: *** [Makefile:988: qsciscintillabase.o] Error 1
-make: *** Waiting for unfinished jobs....
-builder for '/nix/store/y12hmi8wn3vp7fycpqdqw1dw0g60yix7-qscintilla-qt4-2.10.3.drv' failed with exit code 2
-cannot build derivation '/nix/store/622kds06ch2xxa8yzrizsziabdjns8jb-openscad-2015.03-3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/622kds06ch2xxa8yzrizsziabdjns8jb-openscad-2015.03-3.drv' failed
-```
+Second, there is no one that disputes that this would be absolutely horrendous UX and bound to cause users to be quite angry -- with reason. The possibility of disabling it was mentioned because at the time, there was no likely solution being worked on by anyone, and if we don't find a fix, we can't just hold back 18.03 indefinitely. We just don't have the necessary kind of release granularity. If this doesn't work, and no one else has a solution in the works, we'll still have to discuss it. I'll reopen this if that is the case. Let's hope not. :)
+
+Also thanks everyone for their thoughts on the matter!
