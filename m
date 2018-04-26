@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] accountsservice: 0.6.46 -> 0.6.47
-Date: Thu, 26 Apr 2018 15:19:38 +0000
-Message-ID: <39559.c384680413@nixpkgs.nixlore.dev>
-In-Reply-To: <39559@nixpkgs.nixlore.dev>
-References: <39559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux bootstrap: remove assertion failure from dev, fixes 'nix eval'
+Date: Thu, 26 Apr 2018 15:30:55 +0000
+Message-ID: <39562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39559#issuecomment-384680413
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39562
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39559&attempt_id=524c3401-cf8a-4604-a53f-ab30ce7fd465)
+As in:
 
-Attempted: accountsservice
+$ nix eval -f . bash
 
-Partial log (click to expand)
-```
-Removing /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/share/gtk-doc
-rmdir: failed to remove '/nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/share': Directory not empty
-shrinking RPATHs of ELF executables and libraries in /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47
-shrinking /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/lib/libaccountsservice.so.0.0.0
-shrinking /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/libexec/.accounts-daemon-wrapped
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/lib  /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47/libexec
-patching script interpreter paths in /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47
-checking for references to /build in /nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47...
-/nix/store/laksps0wkwn68ziqvclk7j3vbc7wlhb9-accountsservice-0.6.47
-```
+Also remove the glibc propagation inherit that made these necessary,
+stages handle propagating libc themselves (apparently) and
+AFAICT no hashes are changed as a result of this.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This doesn't seem to change hashes or break anything,
+testing less-common confgurations appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39562
+base-commit: 5e1603f1fde4c2b77ec3f1c560fde30c735efb81
