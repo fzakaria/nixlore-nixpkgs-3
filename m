@@ -1,45 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pspg: 1.0.0 -> 1.1.0
-Date: Thu, 26 Apr 2018 18:30:39 +0000
-Message-ID: <39568.patch.a95a0a932ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <39568@nixpkgs.nixlore.dev>
-References: <39568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.178 -> 1.184
+Date: Thu, 26 Apr 2018 19:34:09 +0000
+Message-ID: <39557.c384763785@nixpkgs.nixlore.dev>
+In-Reply-To: <39557@nixpkgs.nixlore.dev>
+References: <39557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39568/commits/a95a0a932ba7d57e30b19377b90099e439e866d0
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39557#issuecomment-384763785
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pspg/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39557&attempt_id=d19916d5-4dcf-44b9-88db-7d22e06dc5fa)
 
-diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
-index b9543dc143cf..ddd76a344e01 100644
---- a/pkgs/tools/misc/pspg/default.nix
-+++ b/pkgs/tools/misc/pspg/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchFromGitHub, gnugrep, ncurses, pkgconfig }:
-+{ stdenv, fetchFromGitHub, gnugrep, ncurses, pkgconfig, readline }:
- 
- stdenv.mkDerivation rec {
-   name = "pspg-${version}";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "pspg";
-     rev = "${version}";
--    sha256 = "1swrg4bg7i4xpdrsg8dsfldbxaffni04x8i1s0g6h691qcin675v";
-+    sha256 = "10r6jfcqw4wclp84f07g3bda844csgm4sh7cjsnk2smmal7nhybs";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gnugrep ncurses ];
-+  buildInputs = [ gnugrep ncurses readline ];
- 
-   preBuild = ''
-     makeFlags="PREFIX=$out PKG_CONFIG=${pkgconfig}/bin/pkg-config"
+Attempted: bdf2psf
+
+Partial log (click to expand)
+```
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184/bin
+patching script interpreter paths in /nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184
+checking for references to /build in /nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184...
+/nix/store/xd8wdqmq5583b39cl6bwv1n2mnfxlz2y-bdf2psf-1.184
+```
