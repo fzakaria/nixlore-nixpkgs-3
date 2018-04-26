@@ -1,24 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
-Date: Thu, 26 Apr 2018 11:38:51 +0000
-Message-ID: <39534.rc184357806@nixpkgs.nixlore.dev>
-In-Reply-To: <39534.rc184356637@nixpkgs.nixlore.dev>
-References: <39534@nixpkgs.nixlore.dev> <39534.rc184356637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 5.15.0 -> 5.16.0
+Date: Thu, 26 Apr 2018 11:39:27 +0000
+Message-ID: <39542.c384609338@nixpkgs.nixlore.dev>
+In-Reply-To: <39542@nixpkgs.nixlore.dev>
+References: <39542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184357806
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39542#issuecomment-384609338
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
-> @@ -51,11 +86,33 @@ in stdenv.mkDerivation rec {
->      };
->    };
->  
-> +  postPatch = ''
-> +    # audio/flac is the proper MIME type for FLAC audio (fixes GNOME Music):
-> +    substituteInPlace src/tracker-extract/10-flac.rule --replace audio/x-flac audio/flac
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39542&attempt_id=dedc20f5-ef69-481b-af4d-f7e5e271bf8d)
 
-But intentional one, see https://git.gnome.org/browse/tracker-miners/commit/?id=b830fdf96a97e6f37a25a4bb58106748c585d8e3.
+The following builds were skipped because they don't evaluate on x86_64-darwin: insomnia
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
