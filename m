@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux bootstrap: remove assertion failure from dev, fixes 'nix eval'
-Date: Thu, 26 Apr 2018 15:30:55 +0000
-Message-ID: <39562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux bootstrap: remove assertion failure from dev, fixes 'nix eval'
+Date: Thu, 26 Apr 2018 15:30:56 +0000
+Message-ID: <39562.patch.f31b147f638a@nixpkgs.nixlore.dev>
+In-Reply-To: <39562@nixpkgs.nixlore.dev>
+References: <39562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39562/commits/f31b147f638a9b98cee3fcb6a686bbf3ff979265
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +19,32 @@ $ nix eval -f . bash
 Also remove the glibc propagation inherit that made these necessary,
 stages handle propagating libc themselves (apparently) and
 AFAICT no hashes are changed as a result of this.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/linux/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-This doesn't seem to change hashes or break anything,
-testing less-common confgurations appreciated.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39562
-base-commit: 5e1603f1fde4c2b77ec3f1c560fde30c735efb81
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 2eb55ae439b5..15d3fde965f1 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -107,11 +107,6 @@ let
+           # Having the proper 'platform' in all the stdenvs allows getting proper
+           # linuxHeaders for example.
+           inherit platform;
+-
+-          # stdenv.glibc is used by GCC build to figure out the system-level
+-          # /usr/include directory.
+-          # TODO: Remove this!
+-          inherit (prevStage) glibc;
+         };
+         overrides = self: super: (overrides self super) // { fetchurl = thisStdenv.fetchurlBoot; };
+       };
+@@ -129,8 +124,6 @@ in
+     __raw = true;
+ 
+     gcc-unwrapped = null;
+-    glibc = assert false; null;
+-    musl = assert false; null;
+     binutils = null;
+     coreutils = null;
+     gnugrep = null;
