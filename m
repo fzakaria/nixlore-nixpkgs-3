@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php72-embed: init
-Date: Wed, 25 Apr 2018 19:56:07 +0000
-Message-ID: <33421.closed.1524686167@nixpkgs.nixlore.dev>
-In-Reply-To: <33421@nixpkgs.nixlore.dev>
-References: <33421@nixpkgs.nixlore.dev>
+Subject: Re: ocl-icd does not build on macOS
+Date: Thu, 26 Apr 2018 19:35:50 +0000
+Message-ID: <33073.c384764231@nixpkgs.nixlore.dev>
+In-Reply-To: <33073@nixpkgs.nixlore.dev>
+References: <33073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33421
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33073#issuecomment-384764231
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+While ocl-icd does not build, the real issue was with theano. `ocl-icd` is not necessary on darwin, so I would suggest closing this.
