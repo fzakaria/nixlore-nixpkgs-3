@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] batctl: 2018.0 -> 2018.1
-Date: Thu, 26 Apr 2018 14:51:48 +0000
-Message-ID: <39560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] batctl: 2018.0 -> 2018.1
+Date: Thu, 26 Apr 2018 14:51:49 +0000
+Message-ID: <39560.patch.c7a567315f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <39560@nixpkgs.nixlore.dev>
+References: <39560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39560/commits/c7a567315f1d14db9bf25aec45553ee9be3812fd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - ran ‘/nix/store/8djn6psqrxjc66chnig215c5z8il9zaw-batctl-2018.1/bin/batctl -h’ got 0 exit code
 - found 2018.1 with grep in /nix/store/8djn6psqrxjc66chnig215c5z8il9zaw-batctl-2018.1
 - directory tree listing: https://gist.github.com/13f600b1fb0404e8b5b78d0e2e32f5c5
-
-
-
-cc @viric @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39560
-base-commit: bea11a34fbcefe24a66cf64c7388124db567a17d
+ pkgs/os-specific/linux/batman-adv/batctl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/batctl.nix b/pkgs/os-specific/linux/batman-adv/batctl.nix
+index ef1d51501e85..a1a2cff70a83 100644
+--- a/pkgs/os-specific/linux/batman-adv/batctl.nix
++++ b/pkgs/os-specific/linux/batman-adv/batctl.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, libnl }:
+ 
+ let
+-  ver = "2018.0";
++  ver = "2018.1";
+ in
+ stdenv.mkDerivation rec {
+   name = "batctl-${ver}";
+ 
+   src = fetchurl {
+     url = "http://downloads.open-mesh.org/batman/releases/batman-adv-${ver}/${name}.tar.gz";
+-    sha256 = "1x7gy6agwk68s2cbhc4wfhvhdy2ccrq0vi7jzaj94pn8nqshi5ss";
++    sha256 = "0lxm0vb0w1gxyi5k553jgkpmhifc4cykzfybrsk8hvwilq6pv1r7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
