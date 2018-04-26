@@ -1,15 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Structured patches
-Date: Thu, 26 Apr 2018 12:46:39 +0000
-Message-ID: <39392.c384628343@nixpkgs.nixlore.dev>
-In-Reply-To: <39392@nixpkgs.nixlore.dev>
-References: <39392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add new fonts
+Date: Thu, 26 Apr 2018 12:47:29 +0000
+Message-ID: <39477.rc184375197@nixpkgs.nixlore.dev>
+In-Reply-To: <39477.rc184033227@nixpkgs.nixlore.dev>
+References: <39477@nixpkgs.nixlore.dev> <39477.rc184033227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39392#issuecomment-384628343
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184375197
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been a similar discussion in #15660 (but without getting to a conclusion; issue still open)
+> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "18ycw57k7yhrbb8njzhzk6x32xnjal61wr48qxkqy4lh9zfy0p22";
+> +  };
+> +
+> +  nativeBuildInputs = [ p7zip ];
+> +
+> +  unpackPhase = ''
+> +    7z x $package
+> +  '';
+
+I'm thinking of git clones, if anybody forks/clones the repo the sources aren't lost.
