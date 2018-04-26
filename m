@@ -1,38 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introducing NetBSD userland
-Date: Thu, 26 Apr 2018 18:20:37 +0000
-Message-ID: <38822.c384740791@nixpkgs.nixlore.dev>
-In-Reply-To: <38822@nixpkgs.nixlore.dev>
-References: <38822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sympow: init at 1.018.1
+Date: Thu, 26 Apr 2018 20:14:42 +0000
+Message-ID: <38804.rc184517267@nixpkgs.nixlore.dev>
+In-Reply-To: <38804.patch.f8fbe0f1571e@nixpkgs.nixlore.dev>
+References: <38804@nixpkgs.nixlore.dev> <38804.patch.f8fbe0f1571e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-384740791
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38804#discussion_r184517267
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks! This looks better, here's what I found:
+> diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    install -Dm755 sympow "$out/share/sympow/sympow"
+> +    install -D new_data "$out/bin/new_data"
+> +
+> +    makeWrapper "$out/share/sympow/sympow" "$out/bin/sympow" \
+> +      --run 'export SYMPOW_LOCAL="$HOME/.local/share/sympow"' \
+> +      --run 'if [ ! -d "$SYMPOW_LOCAL" ]; then
+> +        mkdir -p "$SYMPOW_LOCAL" 
+> +        cp -r ${placeholder "out"}/share/sympow/* "$SYMPOW_LOCAL"
 
-```console
-$ h exit code 1
-builder for '/nix/store/702rd74gxcj138hqcxj2ss6c54slkq9k-getent-netbsd-7.1.2.drv' failed with exit code 1; last 10 log lines:
-  install  -l h -r  -m 444  /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/share/man/html1/getent.html /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/share/man/html1/getcap.html
-  echo '#  ' "install " /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getcap;  echo "install  -l h -r  -o root  -g wheel  -m 555  /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getent /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getcap" &&  install  -l h -r  -o root  -g wheel  -m 555  /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getent /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getcap
-  #   install  /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getcap
-  install  -l h -r  -o root  -g wheel  -m 555  /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getent /nix/store/h2h1lxhnppz2vniijclidpzv5skxic24-getent-netbsd-7.1.2/bin/getcap
-  install: unknown group wheel
-  *** Error code 1
-  
-  Stop.
-  make: stopped in /build/cvs-export/usr.bin/getent
-  builder for '/nix/store/702rd74gxcj138hqcxj2ss6c54slkq9k-getent-netbsd-7.1.2.drv' failed with exit code 1
-[0 built (1 failed), 3 copied (3.0 MiB), 0.8 MiB DL]
-error: build of '/nix/store/702rd74gxcj138hqcxj2ss6c54slkq9k-getent-netbsd-7.1.2.drv' failed
-```
-
-But `netbsd.install` builds now!
-
-Also looking at the "compat" headers I'm not sure it's a good idea to propagate them-- or at least there are many more headers there than I think one might expect in order to use `fts.h` :3, and would probably require some extensive testing to ensure they're not problematic in some way.
-
-More actionable feedback is that the compat headers seem to have references to /build--haha they try to do something like `#include  "/build/asdfadsf/..."` which is probably no good :).
+Please don't use placeholder in nixpkgs. We need to stay compatible with people using Nix 1.11 for a while. I'm not sure why but this single instance apparently breaks `nix-env -i nix-repl`, as reported on IRC. This should be fixed ASAP.
