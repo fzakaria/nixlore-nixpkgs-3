@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
-Date: Thu, 26 Apr 2018 10:47:12 +0000
-Message-ID: <39099.rc184346255@nixpkgs.nixlore.dev>
-In-Reply-To: <39099.rc184339652@nixpkgs.nixlore.dev>
-References: <39099@nixpkgs.nixlore.dev> <39099.rc184339652@nixpkgs.nixlore.dev>
+Date: Thu, 26 Apr 2018 10:47:14 +0000
+Message-ID: <39099.rc184346260@nixpkgs.nixlore.dev>
+In-Reply-To: <39099.rc184339334@nixpkgs.nixlore.dev>
+References: <39099@nixpkgs.nixlore.dev> <39099.rc184339334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r184346255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r184346260
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
-> +      '';
+> +  cfg = config.services.qemuGuest;
+> +in {
 > +
-> +      environment.systemPackages = [ pkgs.qemu ];
-> +
-> +      systemd.services.qemu-guest-agent = {
-> +        description = "Run the QEMU Guest Agent";
-> +        path = [ pkgs.qemu ];
+> +  options.services.qemuGuest = {
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Whether to enable the dspam spam filter.";
 
-nope removing it
+right, I fucked up the merge of the changes from different branches sorry
