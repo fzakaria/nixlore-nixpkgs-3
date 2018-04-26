@@ -1,17 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Fri, 30 Mar 2018 21:12:24 +0000
-Message-ID: <7701.c377624477@nixpkgs.nixlore.dev>
-In-Reply-To: <7701@nixpkgs.nixlore.dev>
-References: <7701@nixpkgs.nixlore.dev>
+Subject: Re: crontab not able to read a user crontab from a file
+Date: Thu, 26 Apr 2018 09:00:43 +0000
+Message-ID: <7730.c384566984@nixpkgs.nixlore.dev>
+In-Reply-To: <7730@nixpkgs.nixlore.dev>
+References: <7730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-377624477
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7730#issuecomment-384566984
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar: I think that `buildEnv` hack was needed at that time, but I could have been wrong.  I was really swamped by all the changes (splitting something like a hundred packages).  It will certainly be better if it works without the hack.
+@edolstra crontab does not seem to work even when using the `-u` option as root (fails to find the `vi` executable). Maybe this is a low hanging fruit that would help some users?
 
-`dev` is the default output for build inputs.  And explicitly referenced paths are put into build-time closure anyway...
+```shell
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.35, NixOS, 18.03.132083.06c576b0525 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.132083.06c576b0525"`
+ - channels(myuser): `"unstable-18.09pre137816.255a833e841"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+$ nix-channel --list
+unstable https://nixos.org/channels/nixpkgs-unstable
+
+$ whoami
+myuser
+
+$ nix-env -iA unstable.cron
+
+$ sudo crontab -u myuser -e
+/var/cron: No such file or directory
+/var/cron: created
+tabs: No such file or directory
+tabs: created
+no crontab for myuser - using an empty one
+/bin/sh: /usr/bin/vi: No such file or directory
+crontab: "/usr/bin/vi" exited with status 127
+```
