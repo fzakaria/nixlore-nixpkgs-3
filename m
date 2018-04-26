@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: build broken with gnupg 2.2.6 (18.03)
-Date: Thu, 26 Apr 2018 23:00:50 +0000
-Message-ID: <39124.c384814453@nixpkgs.nixlore.dev>
-In-Reply-To: <39124@nixpkgs.nixlore.dev>
-References: <39124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.0.7 -> 1.1.0, according changes
+Date: Thu, 26 Apr 2018 23:04:00 +0000
+Message-ID: <39512.c384814964@nixpkgs.nixlore.dev>
+In-Reply-To: <39512@nixpkgs.nixlore.dev>
+References: <39512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39124#issuecomment-384814453
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39512#issuecomment-384814964
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`notmuch 0.26.1` builds now on `staging-18.03`. Keeping the issue open until the fixes are merged to `release-18.03`.
+Thank you Jan Tojnar @jtojnar for teaching and guidance.
