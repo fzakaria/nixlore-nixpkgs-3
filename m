@@ -1,19 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dhparams: Introduce a 'stateful' option
-Date: Thu, 26 Apr 2018 15:13:45 +0000
-Message-ID: <39526.r115612745@nixpkgs.nixlore.dev>
-In-Reply-To: <39526@nixpkgs.nixlore.dev>
-References: <39526@nixpkgs.nixlore.dev>
+Subject: Re: Slow chromium build is blocking channels
+Date: Thu, 26 Apr 2018 15:15:11 +0000
+Message-ID: <39476.c384678574@nixpkgs.nixlore.dev>
+In-Reply-To: <39476@nixpkgs.nixlore.dev>
+References: <39476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39526#pullrequestreview-115612745
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384678574
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great, thanks! Just a tiny question about bit size (not trying to ignite a flame war, if you think it's better with 4096 after reading my comment then please do so :))
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+Okay its been temporarily disabled in 1d0625499854b583c57267a744111ba8a1d0cfaf.
