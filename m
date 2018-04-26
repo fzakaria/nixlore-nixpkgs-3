@@ -1,47 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] lsof: 4.90 -> 4.91
-Date: Thu, 26 Apr 2018 01:13:11 +0000
-Message-ID: <39515.patch.30357e203ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] onboard: fix missing typelibs
+Date: Thu, 26 Apr 2018 01:13:12 +0000
+Message-ID: <39515.patch.0009ae3d5e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/30357e203ad73748a2fc81735d3660e403d5161c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/0009ae3d5e1ad620215c2b8409eeec668de60552
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/lsof/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/onboard/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index ae62c8c7aaef..005fb09fba09 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -4,13 +4,13 @@ let dialect = with stdenv.lib; last (splitString "-" stdenv.system); in
+diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
+index d4847e4ce493..de64705d832b 100644
+--- a/pkgs/applications/misc/onboard/default.nix
++++ b/pkgs/applications/misc/onboard/default.nix
+@@ -88,6 +88,7 @@ in python3.pkgs.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
-   name = "lsof-${version}";
--  version = "4.90";
-+  version = "4.91";
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ ncurses ];
- 
-   src = fetchurl {
--    urls = ["https://fossies.org/linux/misc/lsof_4.90.tar.bz2"] ++ # Mirrors seem to be down...
-+    urls = ["https://fossies.org/linux/misc/lsof_${version}.tar.bz2"] ++ # Mirrors seem to be down...
-       ["ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_${version}.tar.bz2"]
-       ++ map (
-         # the tarball is moved after new version is released
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-         + "${stdenv.lib.optionalString isOld "OLD/"}lsof_${version}.tar.bz2"
-       ) [ false true ]
-       ;
--    sha256 = "1xhn3amvl5mmwji5g90nkw7lfmh2494v18qbv1f729hrg468853g";
-+    sha256 = "18sh4hbl9jw2szkf0gvgan8g13f3g4c6s2q9h3zq5gsza9m99nn9";
-   };
- 
-   unpackPhase = "tar xvjf $src; cd lsof_*; tar xvf lsof_*.tar; sourceRoot=$( echo lsof_*/); ";
+   nativeBuildInputs = [
+     glibcLocales
++    gobjectIntrospection # populate GI_TYPELIB_PATH
+     intltool
+     pkgconfig
+   ];
