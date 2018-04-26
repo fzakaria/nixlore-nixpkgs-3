@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smplayer: 18.3.0 -> 18.4.0
-Date: Thu, 26 Apr 2018 05:05:01 +0000
-Message-ID: <39522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smplayer: 18.3.0 -> 18.4.0
+Date: Thu, 26 Apr 2018 05:05:02 +0000
+Message-ID: <39522.patch.28440ed27697@nixpkgs.nixlore.dev>
+In-Reply-To: <39522@nixpkgs.nixlore.dev>
+References: <39522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39522/commits/28440ed27697bbd592a6fea7c4556c919d362688
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ These checks were done:
 - ran ‘/nix/store/5vy4663v65r0ks1d1jcy0p24m2lk0zmh-smplayer-18.4.0/bin/smplayer --help’ got 0 exit code
 - found 18.4.0 with grep in /nix/store/5vy4663v65r0ks1d1jcy0p24m2lk0zmh-smplayer-18.4.0
 - directory tree listing: https://gist.github.com/25ca7c094ad35c4c5ed4c2c33dfb9be2
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39522
-base-commit: ca52152a9198ae42e894829f8f192d39ac173356
+ pkgs/applications/video/smplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+index ef614d41d00d..49444e350de4 100644
+--- a/pkgs/applications/video/smplayer/default.nix
++++ b/pkgs/applications/video/smplayer/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, qmake, qtscript }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smplayer-18.3.0";
++  name = "smplayer-18.4.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
+-    sha256 = "0y7kwcngd0d2d863wnppfvjm1n1l60nn6lsf9r0g4hsf19gkrd46";
++    sha256 = "0q2fbg41djyxsy6jinlnidpcqxvs9bi91ga3fwlgnfh6kxsw2ldd";
+   };
+ 
+   buildInputs = [ qtscript ];
