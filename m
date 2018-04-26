@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cgal: 4.11.1 -> 4.12
-Date: Thu, 26 Apr 2018 14:08:13 +0000
-Message-ID: <39554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgal: 4.11.1 -> 4.12
+Date: Thu, 26 Apr 2018 14:08:14 +0000
+Message-ID: <39554.patch.94c6dbbaaa62@nixpkgs.nixlore.dev>
+In-Reply-To: <39554@nixpkgs.nixlore.dev>
+References: <39554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39554/commits/94c6dbbaaa6245d4d13554565d3f1f310d81b84c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,28 @@ These checks were done:
 - ran ‘/nix/store/7py5j9ixfljnic4dr3ij97msnj0wahv6-cgal-4.12/bin/cgal_create_cmake_script --help’ got 0 exit code
 - found 4.12 with grep in /nix/store/7py5j9ixfljnic4dr3ij97msnj0wahv6-cgal-4.12
 - directory tree listing: https://gist.github.com/35067880611978f76a8e3f3adac7f12a
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39554
-base-commit: bea11a34fbcefe24a66cf64c7388124db567a17d
+ pkgs/development/libraries/CGAL/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/CGAL/default.nix b/pkgs/development/libraries/CGAL/default.nix
+index cdb37a84c801..23a539491d0e 100644
+--- a/pkgs/development/libraries/CGAL/default.nix
++++ b/pkgs/development/libraries/CGAL/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, boost, gmp, mpfr }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.11.1";
++  version = "4.12";
+   name = "cgal-" + version;
+ 
+   src = fetchFromGitHub {
+     owner = "CGAL";
+     repo = "releases";
+     rev = "CGAL-${version}";
+-    sha256 = "04nn1lzsjdglzjygc72cq09xrvpqwwnbf6l0xz8bfwfp4x9g10jf";
++    sha256 = "0n4yvg2rkrlb1bwhykrg4iyqg4whxadcs441k10xx0r75i6220mn";
+   };
+ 
+   # note: optional component libCGAL_ImageIO would need zlib and opengl;
