@@ -1,27 +1,24 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Thu, 26 Apr 2018 12:35:02 +0000
-Message-ID: <39464.rc184371768@nixpkgs.nixlore.dev>
-In-Reply-To: <39464.rc184238294@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev> <39464.rc184238294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.uproot: init at 2.8.23.
+Date: Thu, 26 Apr 2018 12:36:16 +0000
+Message-ID: <39120.rc184372128@nixpkgs.nixlore.dev>
+In-Reply-To: <39120.patch.54cf5d935893@nixpkgs.nixlore.dev>
+References: <39120@nixpkgs.nixlore.dev> <39120.patch.54cf5d935893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#discussion_r184371768
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120#discussion_r184372128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -994,18 +996,38 @@ buildPhase() {
-> [...]
-> -    local flagsArray=(
-> -        ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
-> -        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
-> -        ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
-> -        ${checkTarget:-check}
-> -    )
-> +    if [[ -z "${foundMakefile:-}" ]]; then
-> +        echo "no Makefile or custom buildPhase, doing nothing"
+> diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+> @@ -0,0 +1,22 @@
+> +{lib, fetchPypi, buildPythonPackage, numpy }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "uproot";
+> +  version = "2.8.18";
+> +  name = "${pname}-${version}";
 
-This and the previous one. No. Custom `buildPhase` implies custom `checkPhase` (or else it will run no tests): since you don't use `make` to build, this can't use `make` to test (in general).
+drop this line
