@@ -1,32 +1,31 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-mptcp: enable advanced schedulers
-Date: Thu, 26 Apr 2018 11:01:42 +0000
-Message-ID: <39541.patch.a050133e9f75@nixpkgs.nixlore.dev>
-In-Reply-To: <39541@nixpkgs.nixlore.dev>
-References: <39541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsass: 3.5.2 -> 3.5.3
+Date: Thu, 26 Apr 2018 11:03:39 +0000
+Message-ID: <39539.c384599924@nixpkgs.nixlore.dev>
+In-Reply-To: <39539@nixpkgs.nixlore.dev>
+References: <39539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39541/commits/a050133e9f75010fc2fba37c4acfe98c264f6e4c
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39539#issuecomment-384599924
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-mptcp.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39539&attempt_id=0c5e3389-2d4f-4de5-85b4-14e8be8a79fd)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-index c4bade2abeda..d486bd1d6d24 100644
---- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-@@ -33,8 +33,7 @@ buildLinux (rec {
-     DEFAULT_MPTCP_PM default
- 
-     # MPTCP scheduler selection.
--    # Disabled as the only non-default is the useless round-robin.
--    MPTCP_SCHED_ADVANCED n
-+    MPTCP_SCHED_ADVANCED y
-     DEFAULT_MPTCP_SCHED default
- 
-     # Smarter TCP congestion controllers
+Attempted: libsass
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/libsass-3.5.3'
+make[1]: Leaving directory '/build/libsass-3.5.3'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3
+shrinking /nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3/lib/libsass.so.1.0.0
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3/lib
+patching script interpreter paths in /nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3
+checking for references to /build in /nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3...
+/nix/store/d8aqk0z5mml1ln33rzl30cn88qax9rvx-libsass-3.5.3
+```
