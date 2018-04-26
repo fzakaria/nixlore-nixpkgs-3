@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpython: don't use lchmod() on Linux, fix w/musl
-Date: Thu, 26 Apr 2018 02:47:24 +0000
-Message-ID: <39517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpython: don't use lchmod() on Linux, fix w/musl
+Date: Thu, 26 Apr 2018 02:47:25 +0000
+Message-ID: <39517.patch.b11f3bc8e332@nixpkgs.nixlore.dev>
+In-Reply-To: <39517@nixpkgs.nixlore.dev>
+References: <39517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39517/commits/b11f3bc8e33232f0adbf3489ceae1b739b8699ba
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -65,21 +67,74 @@ I propose we simply tell Python "don't use lchmod" on Linux.
 [2] https://github.com/python/cpython/blob/28453feaa8d88bbcbf6d834b1d5ca396d17265f2/Lib/os.py#L144
 [3] https://github.com/python/cpython/blob/28453feaa8d88bbcbf6d834b1d5ca396d17265f2/configure#L2198
 [4] Messes happen, no good intention goes unpunished :).
-
-(I've tested on a slightly different branch, let's see what borg says)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/2.7/default.nix | 5 ++++-
+ pkgs/development/interpreters/python/cpython/3.4/default.nix | 5 ++++-
+ pkgs/development/interpreters/python/cpython/3.5/default.nix | 5 ++++-
+ pkgs/development/interpreters/python/cpython/3.6/default.nix | 5 ++++-
+ 4 files changed, 16 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39517
-base-commit: ad589329e71cde816a7ec8f2779ff368ce51a622
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index 5c12d7cec55c..9d89e96383f5 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -140,7 +140,10 @@ let
+     "ac_cv_computed_gotos=yes"
+     "ac_cv_file__dev_ptmx=yes"
+     "ac_cv_file__dev_ptc=yes"
+-  ];
++  ]
++    # Never even try to use lchmod on linux,
++    # don't rely on detecting glibc-isms.
++  ++ optional hostPlatform.isLinux "ac_cv_func_lchmod=no";
+ 
+   postConfigure = if hostPlatform.isCygwin then ''
+     sed -i Makefile -e 's,PYTHONPATH="$(srcdir),PYTHONPATH="$(abs_srcdir),'
+diff --git a/pkgs/development/interpreters/python/cpython/3.4/default.nix b/pkgs/development/interpreters/python/cpython/3.4/default.nix
+index 0946f8743fbe..85c45a9d396f 100644
+--- a/pkgs/development/interpreters/python/cpython/3.4/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.4/default.nix
+@@ -96,7 +96,10 @@ in stdenv.mkDerivation {
+     "--without-ensurepip"
+     "--with-system-expat"
+     "--with-system-ffi"
+-  ];
++  ]
++    # Never even try to use lchmod on linux,
++    # don't rely on detecting glibc-isms.
++  ++ optional stdenv.hostPlatform.isLinux "ac_cv_func_lchmod=no";
+ 
+   preConfigure = ''
+     for i in /usr /sw /opt /pkg; do	# improve purity
+diff --git a/pkgs/development/interpreters/python/cpython/3.5/default.nix b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+index 22c55d302625..d67cc7286942 100644
+--- a/pkgs/development/interpreters/python/cpython/3.5/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+@@ -90,7 +90,10 @@ in stdenv.mkDerivation {
+     "--without-ensurepip"
+     "--with-system-expat"
+     "--with-system-ffi"
+-  ];
++  ]
++    # Never even try to use lchmod on linux,
++    # don't rely on detecting glibc-isms.
++  ++ optional stdenv.hostPlatform.isLinux "ac_cv_func_lchmod=no";
+ 
+   preConfigure = ''
+     for i in /usr /sw /opt /pkg; do	# improve purity
+diff --git a/pkgs/development/interpreters/python/cpython/3.6/default.nix b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+index 950a165a2f4a..ee9a0df9a8c4 100644
+--- a/pkgs/development/interpreters/python/cpython/3.6/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+@@ -113,7 +113,10 @@ in stdenv.mkDerivation {
+     "ac_cv_computed_gotos=yes"
+     "ac_cv_file__dev_ptmx=yes"
+     "ac_cv_file__dev_ptc=yes"
+-  ];
++  ]
++    # Never even try to use lchmod on linux,
++    # don't rely on detecting glibc-isms.
++  ++ optional stdenv.hostPlatform.isLinux "ac_cv_func_lchmod=no";
+ 
+   preConfigure = ''
+     for i in /usr /sw /opt /pkg; do	# improve purity
