@@ -1,36 +1,31 @@
-From: "elaOnMars" <elaOnMars@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to boot NixOS on MacBook, 2009, 64-bit
-Date: Thu, 26 Apr 2018 13:26:19 +0000
-Message-ID: <39550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.0.3 -> 1.1.0
+Date: Thu, 26 Apr 2018 13:36:44 +0000
+Message-ID: <39549.c384643412@nixpkgs.nixlore.dev>
+In-Reply-To: <39549@nixpkgs.nixlore.dev>
+References: <39549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39550
-X-GitHub-Login: elaOnMars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39549#issuecomment-384643412
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Booting of NixOS on a MacBook of 2009 (64-bit) is not possible.
-I've tested several nix configurations.
-Previously I have tried it with rEFInd. Then I have purged 
-all traits of MacOSX to have a clean HDD for NixOS.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39549&attempt_id=c47adce3-f197-49a9-86c8-ca344706466f)
 
-The installation on an AMD hardware with the same
-ISO was successfully!
+The following builds were skipped because they don't evaluate on x86_64-darwin: containerd
 
-Issue https://github.com/NixOS/nixpkgs/issues/38477 could be related.
+Partial log (click to expand)
+```
 
-### Steps to reproduce
-I've tested several nix configurations
-as described thoroughly here:
-https://gist.github.com/elaOnMars/7b1fbb6b3576ca82fb18e364081ef94d
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39550
+```
