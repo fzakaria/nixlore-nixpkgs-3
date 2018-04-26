@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pytaglib: init at 1.4.3
-Date: Thu, 26 Apr 2018 07:48:49 +0000
-Message-ID: <39498.rc184297476@nixpkgs.nixlore.dev>
-In-Reply-To: <39498.rc184212941@nixpkgs.nixlore.dev>
-References: <39498@nixpkgs.nixlore.dev> <39498.rc184212941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thefuck: 3.25 -> 3.26
+Date: Thu, 26 Apr 2018 07:52:15 +0000
+Message-ID: <39520.r115463929@nixpkgs.nixlore.dev>
+In-Reply-To: <39520@nixpkgs.nixlore.dev>
+References: <39520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39498#discussion_r184297476
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39520#pullrequestreview-115463929
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ taglib cython ];
-> +
-> +  meta = {
-> +    homepage = https://github.com/supermihi/pytaglib;
-> +    description = "Python 2.x/3.x bindings for the Taglib audio metadata library";
-> +    license = lib.licenses.gpl3;
+Approved.
 
-The point is, if you can test if pytaglib works or not. Nix expression can be corrected in pull request.
+looks fine, built/tested locally :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
