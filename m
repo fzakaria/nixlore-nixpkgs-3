@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pytaglib: init at 1.4.3
-Date: Thu, 26 Apr 2018 08:10:22 +0000
-Message-ID: <39498.c384552335@nixpkgs.nixlore.dev>
-In-Reply-To: <39498@nixpkgs.nixlore.dev>
-References: <39498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ott: 0.27 -> 0.28
+Date: Thu, 26 Apr 2018 08:11:36 +0000
+Message-ID: <39529.c384552681@nixpkgs.nixlore.dev>
+In-Reply-To: <39529@nixpkgs.nixlore.dev>
+References: <39529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39498#issuecomment-384552335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39529#issuecomment-384552681
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39498&attempt_id=61ea26fe-8ed5-4c27-ae70-6bcc8e144989)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39529&attempt_id=a2d61c78-2f72-4405-9fd8-3b5e859bc4d6)
 
-Attempted: python2.pkgs.pytaglib, python3.pkgs.pytaglib
+Attempted: ott
 
 Partial log (click to expand)
 ```
-khavkine1.cpp: In function ‘PyObject* __pyx_f_9khavkine1___pyx_unpickle_T__set_state(__pyx_obj_9khavkine1_T*, PyObject*)’:
-khavkine1.cpp:1916:7: warning: ‘__pyx_t_2’ may be used uninitialized in this function [-Wmaybe-uninitialized]
-   int __pyx_t_2[1];
-       ^~~~~~~~~
-==============================
-building of '/nix/store/g9ccyb85m5kxbfb3gy26840d90qxsf9k-python2.7-Cython-0.28.1.drv' timed out after 3600 seconds
-building of '/nix/store/l60jan1mgs2yd0lnkmsprzjapx4rynv9-python3.6-Cython-0.28.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/7dlrpzp5w8qii93i4n825djvmlxpxay7-python2.7-pytaglib-1.4.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5wgmvh51v19hr5zmkpjl4nj2pkahr8xd-python3.6-pytaglib-1.4.3.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/5wgmvh51v19hr5zmkpjl4nj2pkahr8xd-python3.6-pytaglib-1.4.3.drv', '/nix/store/7dlrpzp5w8qii93i4n825djvmlxpxay7-python2.7-pytaglib-1.4.3.drv' failed
+ln -s -f ott.opt ott
+make[2]: Leaving directory '/private/tmp/nix-build-ott-0.28.drv-0/source/src'
+cp ./ott ../bin/ott
+make[1]: Leaving directory '/private/tmp/nix-build-ott-0.28.drv-0/source/src'
+installing
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k6b01d3ph1n1jgsh1f83n0a6xdjh4f7z-ott-0.28/bin
+patching script interpreter paths in /nix/store/k6b01d3ph1n1jgsh1f83n0a6xdjh4f7z-ott-0.28
+/nix/store/k6b01d3ph1n1jgsh1f83n0a6xdjh4f7z-ott-0.28
 ```
