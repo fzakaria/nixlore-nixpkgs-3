@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jruby: 9.1.16.0 -> 9.1.17.0
-Date: Thu, 26 Apr 2018 10:56:04 +0000
-Message-ID: <39540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jruby: 9.1.16.0 -> 9.1.17.0
+Date: Thu, 26 Apr 2018 10:56:05 +0000
+Message-ID: <39540.patch.fb4f737b87fd@nixpkgs.nixlore.dev>
+In-Reply-To: <39540@nixpkgs.nixlore.dev>
+References: <39540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39540/commits/fb4f737b87fd384a33d1786eb38c59e51f05cdc5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,25 @@ These checks were done:
 - ran ‘/nix/store/g4a83h4462412zd3cf95j5ny19bxgha6-jruby-9.1.17.0/bin/ruby --help’ got 0 exit code
 - found 9.1.17.0 with grep in /nix/store/g4a83h4462412zd3cf95j5ny19bxgha6-jruby-9.1.17.0
 - directory tree listing: https://gist.github.com/20468ca63db765e0d42a1c93191f0901
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39540
-base-commit: 96fddac69122ab50fe04975cb4f85dff99d7b9f5
+ pkgs/development/interpreters/jruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+index b9cc38ee68a3..050d5accd2cb 100644
+--- a/pkgs/development/interpreters/jruby/default.nix
++++ b/pkgs/development/interpreters/jruby/default.nix
+@@ -6,11 +6,11 @@ rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "3" "3" "";
+ jruby = stdenv.mkDerivation rec {
+   name = "jruby-${version}";
+ 
+-  version = "9.1.16.0";
++  version = "9.1.17.0";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
+-    sha256 = "0nj8v4dcg4jj0z3fk661v6mzrgg4613xr0k9xzzsz81jkqsjnb6r";
++    sha256 = "1mfzs3mcpx8gmzidilzhpsxhgbblsflq35ww199m46pgiyzzf8ka";
+   };
+ 
+   buildInputs = [ makeWrapper ];
