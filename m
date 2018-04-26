@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Wed, 25 Apr 2018 23:55:19 +0000
-Message-ID: <39464.r115388798@nixpkgs.nixlore.dev>
-In-Reply-To: <39464@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs: broken with lsof 4.90
+Date: Thu, 26 Apr 2018 00:00:40 +0000
+Message-ID: <39496.c384470259@nixpkgs.nixlore.dev>
+In-Reply-To: <39496@nixpkgs.nixlore.dev>
+References: <39496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#pullrequestreview-115388798
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39496#issuecomment-384470259
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Apart from the python default `doCheck` value change that doesn't depend on `config.doCheckByDefault`, I think this shouldn't break anything when `config.doCheckByDefault` is set to false, and that it's a good path forward. That said I don't know much about some parts of the code touched here, so… :)
+Argl sorry for the duplicate. I searched for *open* issues :-(
