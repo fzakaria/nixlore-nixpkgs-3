@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "elaOnMars" <elaOnMars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastjet: 3.3.0 -> 3.3.1
-Date: Thu, 26 Apr 2018 13:22:16 +0000
-Message-ID: <39548.c384638884@nixpkgs.nixlore.dev>
-In-Reply-To: <39548@nixpkgs.nixlore.dev>
-References: <39548@nixpkgs.nixlore.dev>
+Subject: Unable to boot NixOS on MacBook, 2009, 64-bit
+Date: Thu, 26 Apr 2018 13:26:19 +0000
+Message-ID: <39550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39548#issuecomment-384638884
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39550
+X-GitHub-Login: elaOnMars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39548&attempt_id=b2e3dd29-960c-4fe4-9f06-54b5658baf55)
+## Issue description
+Booting of NixOS on a MacBook of 2009 (64-bit) is not possible.
+I've tested several nix configurations.
+Previously I have tried it with rEFInd. Then I have purged 
+all traits of MacOSX to have a clean HDD for NixOS.
 
-Attempted: fastjet
+The installation on an AMD hardware with the same
+ISO was successfully!
 
-Partial log (click to expand)
-```
-shrinking /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/lib/libfastjetplugins.so.0.0.0
-shrinking /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/lib/libsiscone_spherical.so.0.0.0
-shrinking /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/lib/libsiscone.so.0.0.0
-shrinking /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/lib/libfastjet.so.0.0.0
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/lib  /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/bin
-patching script interpreter paths in /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1
-/nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1/bin/fastjet-config: interpreter directive changed from "/bin/bash" to "/nix/store/adw9jx59wnrh5659wz43nbjya3m4b3gl-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1...
-/nix/store/c9mwz0cianm7gz06842ddya5gb5wchfs-fastjet-3.3.1
-```
+Issue https://github.com/NixOS/nixpkgs/issues/38477 could be related.
+
+### Steps to reproduce
+I've tested several nix configurations
+as described thoroughly here:
+https://gist.github.com/elaOnMars/7b1fbb6b3576ca82fb18e364081ef94d
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39550
