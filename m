@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythia: 8.226 -> 8.235, enable lhapdf6 plugin
-Date: Thu, 26 Apr 2018 22:48:05 +0000
-Message-ID: <39577.c384812111@nixpkgs.nixlore.dev>
-In-Reply-To: <39577@nixpkgs.nixlore.dev>
-References: <39577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamviewer: 12.0.90041 -> 13.1.3026
+Date: Thu, 26 Apr 2018 22:52:12 +0000
+Message-ID: <39579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39577#issuecomment-384812111
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39579
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39577&attempt_id=8f2f7d17-371c-4452-af1c-1c8b58f3d6d5)
+###### Motivation for this change
 
-Attempted: pythia, sacrifice
+Close #39070.  Update and move to qt5. Dropped i686 support because it didn't build.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0
-shrinking /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0/lib/SacrificePlugin.so.0.0.0
-shrinking /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0/bin/.run-pythia-wrapped
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0/lib  /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0/bin
-patching script interpreter paths in /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0
-checking for references to /build in /nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0...
-/nix/store/lz0j8ykjazr5ains8sgwmljqln3v06sy-pythia-8.235
-/nix/store/sli9gkvxnd7wq3052hd0wjppyhdnzwvr-sacrifice-1.0.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39579
+base-commit: 6ca343103bb8f6a32db5c63c122aad72e0ecbe40
