@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-2.7.14: Fix #27177 and #25750
-Date: Thu, 26 Apr 2018 17:12:31 +0000
-Message-ID: <39555.c384718625@nixpkgs.nixlore.dev>
-In-Reply-To: <39555@nixpkgs.nixlore.dev>
-References: <39555@nixpkgs.nixlore.dev>
+Subject: Re: Slow chromium build is blocking channels
+Date: Thu, 26 Apr 2018 17:14:51 +0000
+Message-ID: <39476.c384719326@nixpkgs.nixlore.dev>
+In-Reply-To: <39476@nixpkgs.nixlore.dev>
+References: <39476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39555#issuecomment-384718625
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384719326
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, there is absolutely no hurry. I just wanted to avoid a double rebuild, but rebuilds probably aren't that rare anyways.
-
-Thanks for taking the time out of your holidays to let me know.
+1: we have `requiredSystemFeatures = [ "big-parallel" ];` there already.  Maybe the number of jobs on those machines should be lower (keeping the same `--cores`).
