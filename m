@@ -1,120 +1,129 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] options: revise based on code review
-Date: Thu, 26 Apr 2018 22:58:22 +0000
-Message-ID: <39580.patch.3f8943f38e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] options: use splicing
+Date: Thu, 26 Apr 2018 22:58:23 +0000
+Message-ID: <39580.patch.b985ab664884@nixpkgs.nixlore.dev>
 In-Reply-To: <39580@nixpkgs.nixlore.dev>
 References: <39580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580/commits/3f8943f38e3d0f55ea9f24b32fc228cbad177f15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580/commits/b985ab664884ae253e20a2c4cc4828c03485c0b7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Still not sure how well this works- but POC for putting the options in splice.nix.
 ---
- pkgs/top-level/options.nix | 23 ++++++++++++-----------
- pkgs/top-level/stage.nix   |  7 +------
- 2 files changed, 13 insertions(+), 17 deletions(-)
+ pkgs/top-level/options.nix | 14 +++++++-------
+ pkgs/top-level/splice.nix  |  8 +++++++-
+ pkgs/top-level/stage.nix   |  7 -------
+ 3 files changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/top-level/options.nix b/pkgs/top-level/options.nix
-index 3edca63c30be..defe881c30bc 100644
+index defe881c30bc..9f9293025c22 100644
 --- a/pkgs/top-level/options.nix
 +++ b/pkgs/top-level/options.nix
-@@ -1,10 +1,11 @@
--{lib, stdenv}:
-+{lib, targetPlatform}:
+@@ -1,4 +1,4 @@
+-{lib, targetPlatform}:
++{lib, hostPlatform}:
  
  with lib;
  
--# Define some user flags. Note that none of these should be mutually
--# exclusive. For instance enabling X11 should not imply that Wayland
--# is disabled.
-+# Define some user flags. Each one will be passed as an argument to
-+# callPackage and can be used directly by packages to configure
-+# themselves. Note that none of these should be mutually exclusive.
-+# For instance enabling X11 should not imply that Wayland is disabled.
- 
- {
- 
-@@ -19,7 +20,7 @@ with lib;
+@@ -20,7 +20,7 @@ with lib;
    };
  
    withX11 = mkOption {
--    default = stdenv.isLinux; # also BSDs?
-+    default = targetPlatform.isLinux; # also BSDs?
+-    default = targetPlatform.isLinux; # also BSDs?
++    default = hostPlatform.isLinux; # also BSDs?
      type = types.bool;
      description = ''
  
-@@ -29,7 +30,7 @@ with lib;
+@@ -30,7 +30,7 @@ with lib;
    };
  
    withWayland = mkOption {
--    default = stdenv.isLinux; # also BSDs?
-+    default = targetPlatform.isLinux; # also BSDs?
+-    default = targetPlatform.isLinux; # also BSDs?
++    default = hostPlatform.isLinux; # also BSDs?
      type = types.bool;
      description = ''
  
-@@ -39,7 +40,7 @@ with lib;
+@@ -40,7 +40,7 @@ with lib;
    };
  
    withAlsa = mkOption {
--    default = stdenv.isLinux;
-+    default = targetPlatform.isLinux;
+-    default = targetPlatform.isLinux;
++    default = hostPlatform.isLinux;
      type = types.bool;
      description = ''
  
-@@ -49,7 +50,7 @@ with lib;
+@@ -50,7 +50,7 @@ with lib;
    };
  
    withPulseAudio = mkOption {
--    default = stdenv.isLinux;
-+    default = targetPlatform.isLinux;
+-    default = targetPlatform.isLinux;
++    default = hostPlatform.isLinux;
      type = types.bool;
      description = ''
  
-@@ -78,7 +79,7 @@ with lib;
-     '';
-   };
- 
--  withGTK = mkOption {
-+  withGtk = mkOption {
-     default = false;
-     type = types.bool;
-     description = ''
-@@ -89,7 +90,7 @@ with lib;
+@@ -90,7 +90,7 @@ with lib;
    };
  
    withApple = mkOption {
--    default = stdenv.isDarwin;
-+    default = targetPlatform.isDarwin;
+-    default = targetPlatform.isDarwin;
++    default = hostPlatform.isDarwin;
      type = types.bool;
      description = ''
  
-@@ -101,7 +102,7 @@ with lib;
+@@ -102,7 +102,7 @@ with lib;
    };
  
    withSystemd = mkOption {
--    default = stdenv.isLinux;
-+    default = targetPlatform.isLinux;
+-    default = targetPlatform.isLinux;
++    default = hostPlatform.isLinux;
      type = types.bool;
      description = ''
  
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 1fde08d1d48b..f1bcca137cb4 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -36,7 +36,13 @@ let
+   # whether `nativeDrv` or `crossDrv` is the default in `defaultScope`.
+   pkgsWithoutFetchers = lib.filterAttrs (n: _: !lib.hasPrefix "fetch" n) pkgs;
+   targetPkgsWithoutFetchers = lib.filterAttrs (n: _: !lib.hasPrefix "fetch" n) pkgs.targetPackages;
+-  defaultHostTargetScope = pkgsWithoutFetchers // pkgs.xorg;
++
++  # Allow users to specify global use flags that are applied in all
++  # packages.
++  options = lib.mapAttrs (name: option: pkgs.config.${name} or option.default)
++              (import ./options.nix { inherit lib; inherit (pkgs) hostPlatform; });
++
++  defaultHostTargetScope = pkgsWithoutFetchers // pkgs.xorg // options;
+   defaultTargetTargetScope = targetPkgsWithoutFetchers // targetPkgsWithoutFetchers.xorg or {};
+ 
+   splicer = pkgsBuildBuild: pkgsBuildHost: pkgsBuildTarget:
 diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index b84fbaa7ab5f..92d7ee43d838 100644
+index 92d7ee43d838..de676c5a4210 100644
 --- a/pkgs/top-level/stage.nix
 +++ b/pkgs/top-level/stage.nix
-@@ -119,12 +119,7 @@ let
-   # Allow users to specify global use flags that are applied in all
-   # packages.
-   options = self: super:
--    let config' = (config // (if (config.headless or false)
--                              then { withGTK = false; withX11 = false;
--                                     withAlsa = false; withPulseAudio = false;
--                                     withJack = false; withWayland = false; }
--                              else {}));
--    in lib.mapAttrs (name: option: config'.${name} or option.default)
-+    lib.mapAttrs (name: option: config.${name} or option.default)
-               (import ./options.nix { inherit (self) lib stdenv; });
+@@ -116,12 +116,6 @@ let
+     lib.optionalAttrs allowCustomOverrides
+       ((config.packageOverrides or (super: {})) super);
  
+-  # Allow users to specify global use flags that are applied in all
+-  # packages.
+-  options = self: super:
+-    lib.mapAttrs (name: option: config.${name} or option.default)
+-              (import ./options.nix { inherit (self) lib stdenv; });
+-
    # The complete chain of package set builders, applied from top to bottom.
+   # stdenvOverlays must be last as it brings package forward from the
+   # previous bootstrapping phases which have already been overlayed.
+@@ -131,7 +125,6 @@ let
+     stdenvAdapters
+     trivialBuilders
+     splice
+-    options
+     allPackages
+     aliases
+     configOverrides
