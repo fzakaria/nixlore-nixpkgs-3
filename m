@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmwaw: 0.3.13 -> 0.3.14
-Date: Thu, 26 Apr 2018 10:01:41 +0000
-Message-ID: <39535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmwaw: 0.3.13 -> 0.3.14
+Date: Thu, 26 Apr 2018 10:01:42 +0000
+Message-ID: <39535.patch.7ebebcb3259e@nixpkgs.nixlore.dev>
+In-Reply-To: <39535@nixpkgs.nixlore.dev>
+References: <39535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39535/commits/7ebebcb3259e1e4e6de259f8d86af90f5dda2e6b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,27 @@ These checks were done:
 - ran ‘/nix/store/a9gm0j8p8v4i0psq5jx3kyxvphhpz8rs-libmwaw-0.3.14/bin/mwaw2text -v’ and found version 0.3.14
 - found 0.3.14 with grep in /nix/store/a9gm0j8p8v4i0psq5jx3kyxvphhpz8rs-libmwaw-0.3.14
 - directory tree listing: https://gist.github.com/e6bf3abafc8b9634a51796eb8969b268
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39535
-base-commit: 903f694e34c5ab9169eff2be1fcd48d2c11d3bf6
+ pkgs/development/libraries/libmwaw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmwaw/default.nix b/pkgs/development/libraries/libmwaw/default.nix
+index 35137a09cd9c..79718b47745c 100644
+--- a/pkgs/development/libraries/libmwaw/default.nix
++++ b/pkgs/development/libraries/libmwaw/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="libmwaw";
+-    version="0.3.13";
++    version="0.3.14";
+     name="${baseName}-${version}";
+-    hash="1sjs3nc39im232h5bf81w3il8ivd7w2bc2qssxf7k74g8hlcfmfv";
+-    url="mirror://sourceforge/libmwaw/libmwaw/libmwaw-0.3.13/libmwaw-0.3.13.tar.xz";
+-    sha256="1sjs3nc39im232h5bf81w3il8ivd7w2bc2qssxf7k74g8hlcfmfv";
++    hash="1s9wyf8pyh3fbazq2d2b6fgi7s7bid60viw2xbdkmn2ywlfbza5c";
++    url="mirror://sourceforge/libmwaw/libmwaw/libmwaw-0.3.14/libmwaw-0.3.14.tar.xz";
++    sha256="1s9wyf8pyh3fbazq2d2b6fgi7s7bid60viw2xbdkmn2ywlfbza5c";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
