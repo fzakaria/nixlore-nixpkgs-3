@@ -1,39 +1,39 @@
-From: "SergeL" <SergeL@users.noreply.github.com>
+From: "Sergej Leibenzon" <sleiben@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: init at v10.0.0
-Date: Thu, 26 Apr 2018 15:57:30 +0000
-Message-ID: <39564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libuv: 1.20.0 -> 1.20.2
+Date: Thu, 26 Apr 2018 15:57:31 +0000
+Message-ID: <39564.patch.c53c7a02fe68@nixpkgs.nixlore.dev>
+In-Reply-To: <39564@nixpkgs.nixlore.dev>
+References: <39564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39564/commits/c53c7a02fe68eb1bd92b3ec73cf9370e42e1b794
 X-GitHub-Login: SergeL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[release notes](https://nodejs.org/en/blog/release/v10.0.0/)
-
-As node 10 requires libuv 1.20.2 this PR goes against staging.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I've just started builds locally on darwin and nixOS but this probably takes few hours.
-
-I'll update the checkboxes above, when the builds are done.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39564
-base-commit: 893bf70a1cfe94e257d10ca093c06ddf30dde093
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index e6b29a6c36be..ed4397c88f0d 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -2,14 +2,14 @@
+ , ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.20.0";
++  version = "1.20.2";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "0bjxny5bjl0qy978i9n2b96vd72h9dd7ghylvhfsi1aqfwc0s1qz";
++    sha256 = "14zlf59fr03v684ryapc57r9nfrznyk5xvcd59q04rb435ibib48";
+   };
+ 
+   postPatch = let
