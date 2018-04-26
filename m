@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.0.7 -> 1.1.0, according changes
-Date: Thu, 26 Apr 2018 10:28:18 +0000
-Message-ID: <39512.rc184341876@nixpkgs.nixlore.dev>
-In-Reply-To: <39512.rc184234703@nixpkgs.nixlore.dev>
-References: <39512@nixpkgs.nixlore.dev> <39512.rc184234703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmwaw: 0.3.13 -> 0.3.14
+Date: Thu, 26 Apr 2018 10:28:54 +0000
+Message-ID: <39535.c384591456@nixpkgs.nixlore.dev>
+In-Reply-To: <39535@nixpkgs.nixlore.dev>
+References: <39535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39512#discussion_r184341876
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39535#issuecomment-384591456
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
-> @@ -41,7 +41,10 @@ let
->        inherit sha1; # upstream directly provides sha1 of releases over https
->      };
->  
-> -    patches = []
-> +    patches = [
-> +      # From Handbrake
-> +      ./A21-mp4-sdtp.patch
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39535&attempt_id=71466ee4-2a68-4b4e-97a4-eac315dcd393)
 
-Cool.
+The following builds were skipped because they don't evaluate on x86_64-darwin: libmwaw
 
-It would be nice, if you can spare the time.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
