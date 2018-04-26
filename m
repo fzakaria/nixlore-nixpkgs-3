@@ -1,196 +1,94 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] qtwebengine: rewrite
-Date: Thu, 26 Apr 2018 01:12:29 +0000
-Message-ID: <39515.patch.ec632b745fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos: typofixes/tab deletion in some foundationdb docs/module
+Date: Thu, 26 Apr 2018 01:12:30 +0000
+Message-ID: <39515.patch.e4e85628066b@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/ec632b745fb72e5070983dd3dff78ed81466243d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/e4e85628066b0fa33ff5d3ba01ad24a50974639a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #39334
-and Fixes #36729
-
-Also, Fixes #36932 (hopefully it's still building)
-
-(This might be able to be able to be cherry-picked to 18.03 but be
-careful - chromium is extremely touchy. Probably best to wait for it
-to be built successfully on Hydra a few times.)
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../libraries/qt-5/mkDerivation.nix           |  5 +-
- .../libraries/qt-5/modules/qtwebengine.nix    | 95 ++++++++++++++++---
- 2 files changed, 82 insertions(+), 18 deletions(-)
+ nixos/modules/services/databases/foundationdb.nix | 8 ++++----
+ nixos/modules/services/databases/foundationdb.xml | 9 +++++----
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
-index 739c9b4a1608..96014cfbc779 100644
---- a/pkgs/development/libraries/qt-5/mkDerivation.nix
-+++ b/pkgs/development/libraries/qt-5/mkDerivation.nix
-@@ -9,9 +9,8 @@ args:
- let
-   args_ = {
+diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
+index ba921a9c1521..22acddc8ca91 100644
+--- a/nixos/modules/services/databases/foundationdb.nix
++++ b/nixos/modules/services/databases/foundationdb.nix
+@@ -206,7 +206,7 @@ in
+             default = null;
+             type = types.nullOr types.str;
+             description = ''
+-	      Machine identifier key. All processes on a machine should share a
++              Machine identifier key. All processes on a machine should share a
+               unique id. By default, processes on a machine determine a unique id to share.
+               This does not generally need to be set.
+             '';
+@@ -216,7 +216,7 @@ in
+             default = null;
+             type = types.nullOr types.str;
+             description = ''
+-	      Zone identifier key. Processes that share a zone id are
++              Zone identifier key. Processes that share a zone id are
+               considered non-unique for the purposes of data replication.
+               If unset, defaults to machine id.
+             '';
+@@ -226,7 +226,7 @@ in
+             default = null;
+             type = types.nullOr types.str;
+             description = ''
+-	      Data center identifier key. All processes physically located in a
++              Data center identifier key. All processes physically located in a
+               data center should share the id. If you are depending on data
+               center based replication this must be set on all processes.
+             '';
+@@ -236,7 +236,7 @@ in
+             default = null;
+             type = types.nullOr types.str;
+             description = ''
+-	      Data hall identifier key. All processes physically located in a
++              Data hall identifier key. All processes physically located in a
+               data hall should share the id. If you are depending on data
+               hall based replication this must be set on all processes.
+             '';
+diff --git a/nixos/modules/services/databases/foundationdb.xml b/nixos/modules/services/databases/foundationdb.xml
+index d10a5cfe836e..2a0e3c76c9d8 100644
+--- a/nixos/modules/services/databases/foundationdb.xml
++++ b/nixos/modules/services/databases/foundationdb.xml
+@@ -16,8 +16,8 @@
  
--    qmakeFlags =
--      (args.qmakeFlags or [])
--      ++ [ ("CONFIG+=" + (if debug then "debug" else "release")) ];
-+    qmakeFlags = [ ("CONFIG+=" + (if debug then "debug" else "release")) ]
-+              ++ (args.qmakeFlags or []);
+ <para>FoundationDB (or "FDB") is a distributed, open source, high performance,
+ transactional key-value store. It can store petabytes of data and deliver
+-exceptional performance while maintaining consistency and ACID semantics over a
+-large cluster.</para>
++exceptional performance while maintaining consistency and ACID semantics
++(serializable transactions) over a large cluster.</para>
  
-     NIX_CFLAGS_COMPILE =
-       optional (!debug) "-DQT_NO_DEBUG"
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 08345510d787..e798d529ce1b 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -11,9 +11,8 @@
- , libcap
- , pciutils
- , systemd
--
- , enableProprietaryCodecs ? true
--
-+, gn, darwin, openbsm
- , lib, stdenv # lib.optional, needsPax
- }:
+ <section><title>Configuring and basic setup</title>
  
-@@ -25,7 +24,7 @@ qtModule {
-   name = "qtwebengine";
-   qtInputs = [ qtdeclarative qtquickcontrols qtlocation qtwebchannel ];
-   nativeBuildInputs = [
--    bison coreutils flex git gperf ninja pkgconfig python2 which
-+    bison coreutils flex git gperf ninja pkgconfig python2 which gn
-   ];
-   doCheck = true;
-   outputs = [ "bin" "dev" "out" ];
-@@ -61,8 +60,50 @@ qtModule {
+@@ -101,7 +101,7 @@ FoundationDB worker processes that should be started on the machine.</para>
  
-       sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
-         src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
-+    ''
-+    + optionalString stdenv.isDarwin ''
-+      # Remove annoying xcode check
-+      substituteInPlace mkspecs/features/platform.prf \
-+        --replace "lessThan(QMAKE_XCODE_VERSION, 7.3)" false
-+      substituteInPlace src/core/config/mac_osx.pri \
-+        --replace /usr ${stdenv.cc} \
-+        --replace "isEmpty(QMAKE_MAC_SDK_VERSION)" false
-+
-+    # FIXME Needed with old Apple SDKs
-+    # Abandon all hope ye who try to make sense of this.
-+    substituteInPlace src/3rdparty/chromium/base/mac/foundation_util.mm \
-+      --replace "NSArray<NSString*>*" "NSArray*"
-+    substituteInPlace src/3rdparty/chromium/base/mac/sdk_forward_declarations.h \
-+      --replace "NSDictionary<VNImageOption, id>*" "NSDictionary*" \
-+      --replace "NSArray<VNRequest*>*" "NSArray*" \
-+      --replace "typedef NSString* VNImageOption NS_STRING_ENUM" "typedef NSString* VNImageOption"
-+
-+    cat <<EOF > src/3rdparty/chromium/build/mac/find_sdk.py
-+#!/usr/bin/env python
-+print("10.10.0")
-+print("")
-+EOF
-+
-+    cat <<EOF > src/3rdparty/chromium/build/config/mac/sdk_info.py
-+#!/usr/bin/env python
-+print('xcode_version="9.1"')
-+print('xcode_version_int=9')
-+print('xcode_build="9B55"')
-+print('machine_os_build="17E199"')
-+print('sdk_path=""')
-+print('sdk_version="10.10"')
-+print('sdk_platform_path=""')
-+print('sdk_build="17B41"')
-+EOF
-+
-+    # Apple has some secret stuff they don't share with OpenBSM
-+    substituteInPlace src/3rdparty/chromium/base/mac/mach_port_broker.mm \
-+      --replace "audit_token_to_pid(msg.trailer.msgh_audit)" "msg.trailer.msgh_audit.val[5]"
-+    substituteInPlace src/3rdparty/chromium/sandbox/mac/bootstrap_sandbox.cc \
-+      --replace "audit_token_to_pid(msg.trailer.msgh_audit)" "msg.trailer.msgh_audit.val[5]"
-     '';
+ <para>FoundationDB worker processes typically require 4GB of RAM per-process at
+ minimum for good performance, so this option is set to 1 by default since the
+-maximum aount of RAM is unknown. You're advised to abide by this restriction,
++maximum amount of RAM is unknown. You're advised to abide by this restriction,
+ so pick a number of processes so that each has 4GB or more.</para>
  
-+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-DMAC_OS_X_VERSION_MAX_ALLOWED=MAC_OS_X_VERSION_10_10 -DMAC_OS_X_VERSION_MIN_REQUIRED=MAC_OS_X_VERSION_10_10";
+ <para>A similar option exists in order to scale backup agent processes,
+@@ -129,7 +129,8 @@ client applications will use to find and join coordinators. Note that this file
+ <emphasis>can not</emphasis> be managed by NixOS so easily: FoundationDB is
+ designed so that it will rewrite the file at runtime for all clients and nodes
+ when cluster coordinators change, with clients transparently handling this
+-without intervention.</para>
++without intervention. It is fundamentally a mutable file, and you should not
++try to manage it in any way in NixOS.</para>
  
-   preConfigure = ''
-     export NINJAFLAGS=-j$NIX_BUILD_CORES
-@@ -70,13 +111,9 @@ qtModule {
-     if [ -d "$PWD/tools/qmake" ]; then
-         QMAKEPATH="$PWD/tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
-     fi
-- '';
-+   '';
- 
--  qmakeFlags =
--    [
--      # Use system Ninja because bootstrapping it is fragile
--      "WEBENGINE_CONFIG+=use_system_ninja"
--    ] ++ optional enableProprietaryCodecs "WEBENGINE_CONFIG+=use_proprietary_codecs";
-+  qmakeFlags = optional enableProprietaryCodecs "-- -proprietary-codecs";
- 
-   propagatedBuildInputs = [
-     # Image formats
-@@ -90,9 +127,10 @@ qtModule {
- 
-     # Text rendering
-     harfbuzz icu
--  ]
--  ++ optionals (!stdenv.isDarwin) [
--    dbus zlib minizip snappy nss protobuf jsoncpp libevent
-+
-+    libevent
-+  ] ++ optionals (!stdenv.isDarwin) [
-+    dbus zlib minizip snappy nss protobuf jsoncpp
- 
-     # Audio formats
-     alsaLib
-@@ -106,17 +144,44 @@ qtModule {
-     # X11 libs
-     xorg.xrandr libXScrnSaver libXcursor libXrandr xorg.libpciaccess libXtst
-     xorg.libXcomposite xorg.libXdamage libdrm
--  ];
-+  ]
-+
-+  # FIXME These dependencies shouldn't be needed but can't find a way
-+  # around it. Chromium pulls this in while bootstrapping GN.
-+  ++ lib.optionals stdenv.isDarwin (with darwin; with apple_sdk.frameworks; [
-+    libobjc
-+    cctools
-+
-+    # frameworks
-+    ApplicationServices
-+    Foundation
-+    AppKit
-+    ImageCaptureCore
-+    CoreBluetooth
-+    IOBluetooth
-+    CoreWLAN
-+    Quartz
-+    Cocoa
-+
-+    openbsm
-+    libunwind
-+  ]);
- 
-   dontUseNinjaBuild = true;
-   dontUseNinjaInstall = true;
- 
--  postInstall = ''
-+  postInstall = lib.optionalString stdenv.isLinux ''
-     cat > $out/libexec/qt.conf <<EOF
-     [Paths]
-     Prefix = ..
-     EOF
--
-     paxmark m $out/libexec/QtWebEngineProcess
-   '';
-+
-+  meta = with lib; {
-+    description = "A web engine based on the Chromium web browser";
-+    maintainers = with maintainers; [ matthewbauer ];
-+    platforms = platforms.unix;
-+  };
-+
- }
+ <para>When dealing with a cluster, there are two main things you want to
+ do:</para>
