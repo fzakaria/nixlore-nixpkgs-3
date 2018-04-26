@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: 2.4.2 -> 2.4.3
-Date: Thu, 26 Apr 2018 13:55:34 +0000
-Message-ID: <39553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: 2.4.2 -> 2.4.3
+Date: Thu, 26 Apr 2018 13:55:35 +0000
+Message-ID: <39553.patch.5a62cfe4d3d1@nixpkgs.nixlore.dev>
+In-Reply-To: <39553@nixpkgs.nixlore.dev>
+References: <39553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39553/commits/5a62cfe4d3d119a3b7c2708e6f4489b7d9041c03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,26 @@ These checks were done:
 - ran ‘/nix/store/9c4h87rp848ik02prxawwi85qzidjkmz-darktable-2.4.3/bin/.darktable-cmstest-wrapped help’ got 0 exit code
 - found 2.4.3 with grep in /nix/store/9c4h87rp848ik02prxawwi85qzidjkmz-darktable-2.4.3
 - directory tree listing: https://gist.github.com/70f09e7ec3ef4b1bba88d54f066cf9df
-
-
-
-cc @cillianderoiste @rickynils @flosse @mrVanDalo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39553
-base-commit: 17e5dcd3ddc4a9731ca2cfc72032c1c7ed846133
+ pkgs/applications/graphics/darktable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index d81fea5ea398..4de49524f82f 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.2";
++  version = "2.4.3";
+   name = "darktable-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    sha256 = "10asz918kv2248px3w9bn5k8cfrad5xrci58x9y61l0yf5hcpk0r";
++    sha256 = "1lq3xp7hhfhfwqrz0f2mrp3xywnpvb0nlw6lbm5cgx22s5xzri8x";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja llvm pkgconfig intltool perl desktop-file-utils wrapGAppsHook ];
