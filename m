@@ -1,27 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add new fonts
-Date: Thu, 26 Apr 2018 09:05:47 +0000
-Message-ID: <39477.rc184319081@nixpkgs.nixlore.dev>
-In-Reply-To: <39477.rc184033227@nixpkgs.nixlore.dev>
-References: <39477@nixpkgs.nixlore.dev> <39477.rc184033227@nixpkgs.nixlore.dev>
+Subject: Re: Slow chromium build is blocking channels
+Date: Thu, 26 Apr 2018 09:13:22 +0000
+Message-ID: <39476.c384570766@nixpkgs.nixlore.dev>
+In-Reply-To: <39476@nixpkgs.nixlore.dev>
+References: <39476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184319081
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384570766
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "18ycw57k7yhrbb8njzhzk6x32xnjal61wr48qxkqy4lh9zfy0p22";
-> +  };
-> +
-> +  nativeBuildInputs = [ p7zip ];
-> +
-> +  unpackPhase = ''
-> +    7z x $package
-> +  '';
+Unless anyone is actively working on this I suggest
 
-Sources can be vanished as well, but the tarball url here looks indeed strange.
+3. disable chromium in the release critical set 
+
+and maybe
+ 
+4. mark it as broken to avoid users suddenly trying to build it locally.
