@@ -1,31 +1,60 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] geant4: v10.0.2 -> v10.4.1, define datasets seperately, add dependencies for enableInventor
-Date: Thu, 26 Apr 2018 00:14:32 +0000
-Message-ID: <39514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] soxt: init at 1.3.0
+Date: Thu, 26 Apr 2018 00:14:33 +0000
+Message-ID: <39514.patch.3eabf15f9b10@nixpkgs.nixlore.dev>
+In-Reply-To: <39514@nixpkgs.nixlore.dev>
+References: <39514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514/commits/3eabf15f9b10d6b4ea67e787697802c263ae7994
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add another version of geant4 sources and define all related datasets in a seperate set of derivations.
-Dependencies for geant4's `enableInventor` flag has been added (soxt).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39514
-base-commit: 8e7f0bc862300e8d9b59f7c603faa330b8efcd1c
+ pkgs/development/libraries/soxt/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/soxt/default.nix
+
+diff --git a/pkgs/development/libraries/soxt/default.nix b/pkgs/development/libraries/soxt/default.nix
+new file mode 100644
+index 000000000000..13f037960b08
+--- /dev/null
++++ b/pkgs/development/libraries/soxt/default.nix
+@@ -0,0 +1,21 @@
++{ fetchurl, stdenv, coin3d, motif, xlibsWrapper, libGLU_combined }:
++
++stdenv.mkDerivation rec {
++  name = "soxt-${version}";
++  version = "1.3.0";
++
++  src = fetchurl {
++    url = "https://bitbucket.org/Coin3D/coin/downloads/SoXt-${version}.tar.gz";
++    sha256= "f5443aadafe8e2222b9b5a23d1f228bb0f3e7d98949b8ea8676171b7ea5bf013";
++  };
++
++  buildInputs = [ coin3d motif xlibsWrapper libGLU_combined ];
++
++  meta = with stdenv.lib; {
++    homepage = http://www.coin3d.org/;
++    license = licenses.bsd3;
++    description = "A GUI binding for using Open Inventor with Xt/Motif";
++    maintainers = with maintainers; [ tmplt ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fea71173109..f50bc1d027df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8623,6 +8623,8 @@ with pkgs;
+ 
+   coin3d = callPackage ../development/libraries/coin3d { };
+ 
++  soxt = callPackage ../development/libraries/soxt { };
++
+   CoinMP = callPackage ../development/libraries/CoinMP { };
+ 
+   commoncpp2 = callPackage ../development/libraries/commoncpp2 { };
