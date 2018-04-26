@@ -1,31 +1,22 @@
-From: "Frank Doepper" <github@woffs.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shotcut: add myself as maintainer
-Date: Thu, 26 Apr 2018 20:05:02 +0000
-Message-ID: <39569.patch.c12caf34d256@nixpkgs.nixlore.dev>
-In-Reply-To: <39569@nixpkgs.nixlore.dev>
-References: <39569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: See if Hydra obeys a 24h meta.timeout
+Date: Thu, 26 Apr 2018 20:08:44 +0000
+Message-ID: <39570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39569/commits/c12caf34d256cd717107bde2f5160ec773a15605
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39570
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fixes #39476. Well, works around it at least.
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 59c1463577e8..0a786312214a 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = https://shotcut.org;
-     license = licenses.gpl3;
--    maintainers = [ maintainers.goibhniu ];
-+    maintainers = with maintainers; [ goibhniu woffs ];
-     platforms = platforms.linux;
-   };
- }
+It appears that Hydra has *some* support for setting timeout values. Experiments show that meta.timeout does carry over to timeout in builds column, but it's a bit unclear whether that actually carries through anywhere (yet?)
+
+Discussion on #nixos-dev culminated in "let's try it!"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39570
+base-commit: 5c5f5749916d8351d3bfa5db7041d841a76c219d
