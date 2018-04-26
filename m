@@ -1,25 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Thu, 26 Apr 2018 17:08:47 +0000
-Message-ID: <39464.rc184464606@nixpkgs.nixlore.dev>
-In-Reply-To: <39464.rc184420604@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev> <39464.rc184420604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-2.7.14: Fix #27177 and #25750
+Date: Thu, 26 Apr 2018 17:12:31 +0000
+Message-ID: <39555.c384718625@nixpkgs.nixlore.dev>
+In-Reply-To: <39555@nixpkgs.nixlore.dev>
+References: <39555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#discussion_r184464606
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39555#issuecomment-384718625
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -53,7 +54,7 @@
->  
->  , passthru ? {}
->  
-> -, doCheck ? false
-> +, doCheck ? config.doCheckByDefault or false
+Okay, there is absolutely no hurry. I just wanted to avoid a double rebuild, but rebuilds probably aren't that rare anyways.
 
-> The builder still needs doCheck though, because python's `doCheck` is stdenv's `doInstallCheck`.
-
-Ah that's what I was missing---makes sense now. Want to add a comment?
+Thanks for taking the time out of your holidays to let me know.
