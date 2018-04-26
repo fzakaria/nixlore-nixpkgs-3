@@ -1,17 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.2.4 -> 7.2.5
-Date: Thu, 26 Apr 2018 10:19:17 +0000
-Message-ID: <39528.c384589051@nixpkgs.nixlore.dev>
-In-Reply-To: <39528@nixpkgs.nixlore.dev>
-References: <39528@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Structured patches
+Date: Thu, 26 Apr 2018 10:20:04 +0000
+Message-ID: <39392.c384589237@nixpkgs.nixlore.dev>
+In-Reply-To: <39392@nixpkgs.nixlore.dev>
+References: <39392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39528#issuecomment-384589051
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39392#issuecomment-384589237
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've managed to build all the things except hhvm when doing a `nox-review` on this PR.
+The OpenEmbedded project has a fairly nice policy on documenting the reasons of patches in the commit message of the patch: https://www.openembedded.org/wiki/Commit_Patch_Message_Guidelines#Patch_Header_Recommendations:_Upstream-Status. I suppose we could follow that.
 
-@GrahamcOfBorg build hhvm
+I believe Vulnix already does CVE tracking of patches by scanning for CVE-20xx-12345 strings in the patch filename. I don't think that is documented though.
