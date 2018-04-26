@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
-Date: Thu, 26 Apr 2018 10:12:43 +0000
-Message-ID: <39534.rc184337863@nixpkgs.nixlore.dev>
-In-Reply-To: <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
-References: <39534@nixpkgs.nixlore.dev> <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwps: 0.4.8 -> 0.4.9
+Date: Thu, 26 Apr 2018 10:13:41 +0000
+Message-ID: <39533.c384587557@nixpkgs.nixlore.dev>
+In-Reply-To: <39533@nixpkgs.nixlore.dev>
+References: <39533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184337863
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39533#issuecomment-384587557
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
-> @@ -24,18 +20,55 @@ in stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [
-> -    bzip2 evolution-data-server exempi flac giflib glib gnome3.totem-pl-parser
-> -    gnome3.tracker gst_all_1.gst-plugins-base gst_all_1.gstreamer icu
-> -    json-glib libcue libexif libgsf libiptcdata libjpeg libpng libseccomp libsoup
-> -    libtiff libuuid libvorbis libxml2 poppler taglib upower gexiv2
-> +  mesonFlags = [
-> +    "-Ddbus_services=share/dbus-1/services"
-> +    "-Dminer_rss=false" # needs libgrss
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39533&attempt_id=b95c70a5-03e8-4bf7-bf9c-fa11ff6e8c01)
 
-gif and jpeg seem to be missing in the new directory tree.
+The following builds were skipped because they don't evaluate on x86_64-darwin: libwps
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
