@@ -1,37 +1,95 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] motuclient: 1.4.00 -> 1.5.00
-Date: Thu, 26 Apr 2018 01:11:54 +0000
-Message-ID: <39515.patch.9b5793790eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] home-assistant: make port configurable so we can use it elsewhere
+Date: Thu, 26 Apr 2018 01:11:55 +0000
+Message-ID: <39515.patch.4cd88807d843@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/9b5793790eb1b12fe4aa6b2ec259b3b5f9e8ba01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/4cd88807d8434efdc3fb666767098e2b3ee0b812
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/motu-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Additionally, some settings based on NixOS configuation is set via defaultConfig
+which is then merged with the user provided configration.
 
-diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
-index 0d5c79fde900..0994bb1ca38d 100644
---- a/pkgs/applications/science/misc/motu-client/default.nix
-+++ b/pkgs/applications/science/misc/motu-client/default.nix
-@@ -1,11 +1,11 @@
- { python27Packages, fetchurl, lib } :
- python27Packages.buildPythonApplication rec {
--  name = "motu-client-${version}";
--  version = "1.4.00";
-+  pname = "motu-client";
-+  version = "1.5.00";
+For now that just means http port and time zone but others can easily be added.
+---
+ .../modules/services/misc/home-assistant.nix  | 35 ++++++++++++++++---
+ 1 file changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index ac37c11106ef..07b14bb67643 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -5,7 +5,9 @@ with lib;
+ let
+   cfg = config.services.home-assistant;
  
-   src = fetchurl {
-     url = "https://github.com/quiet-oceans/motuclient-setuptools/archive/${version}.tar.gz";
--    sha256 = "0v0h90mylhaamd1vm4nc64q63vmlafhijm47hs0xfam33y1q2yvb";
-+    sha256 = "1iqsws3wa2gpb36ms21xmaxfi83i8p8cdya4cxpn4r47c8mz74x8";
-   };
+-  configFile = pkgs.writeText "configuration.yaml" (builtins.toJSON cfg.config);
++  configFile = pkgs.writeText "configuration.json" (builtins.toJSON (if cfg.applyDefaultConfig
++    then (lib.recursiveUpdate defaultConfig (if (isNull cfg.config) then {} else cfg.config))
++    else cfg.config));
  
-   meta = with lib; {
+   availableComponents = pkgs.home-assistant.availableComponents;
+ 
+@@ -38,6 +40,12 @@ let
+     then (cfg.package.override { inherit extraComponents; })
+     else cfg.package;
+ 
++  # If you are changing this, please update the description in applyDefaultConfig
++  defaultConfig = {
++    homeassistant.time_zone = config.time.timeZone;
++    http.server_port = (toString cfg.port);
++  };
++
+ in {
+   meta.maintainers = with maintainers; [ dotlambda ];
+ 
+@@ -50,6 +58,26 @@ in {
+       description = "The config directory, where your <filename>configuration.yaml</filename> is located.";
+     };
+ 
++    port = mkOption {
++      default = 8123;
++      type = types.int;
++      description = "The port on which to listen.";
++    };
++
++    applyDefaultConfig = mkOption {
++      default = true;
++      type = types.bool;
++      description = ''
++        Setting this option enables a few configuration options for HA based on NixOS configuration (such as time zone) to avoid having to manually specify configuration we already have.
++        </para>
++        <para>
++        Currently one side effect of enabling this is that the <literal>http</literal> component will be enabled.
++        </para>
++        <para>
++        This only takes effect if <literal>config != null</literal> in order to ensure that a manually managed <filename>configuration.yaml</filename> is not overwritten.
++      '';
++    };
++
+     config = mkOption {
+       default = null;
+       type = with types; nullOr attrs;
+@@ -110,15 +138,14 @@ in {
+         ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+       '';
+       serviceConfig = {
+-        ExecStart = ''
+-          ${package}/bin/hass --config "${cfg.configDir}"
+-        '';
++        ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
+         User = "hass";
+         Group = "hass";
+         Restart = "on-failure";
+         ProtectSystem = "strict";
+         ReadWritePaths = "${cfg.configDir}";
+         PrivateTmp = true;
++        RemoveIPC = true;
+       };
+       path = [
+         "/run/wrappers" # needed for ping
