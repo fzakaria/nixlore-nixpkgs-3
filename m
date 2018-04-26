@@ -1,15 +1,27 @@
-From: "jpivarski" <jpivarski@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.uproot: init at 2.8.23.
-Date: Thu, 26 Apr 2018 11:15:50 +0000
-Message-ID: <39120.c384603214@nixpkgs.nixlore.dev>
-In-Reply-To: <39120@nixpkgs.nixlore.dev>
-References: <39120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
+Date: Thu, 26 Apr 2018 11:16:05 +0000
+Message-ID: <39534.rc184352908@nixpkgs.nixlore.dev>
+In-Reply-To: <39534.rc184337262@nixpkgs.nixlore.dev>
+References: <39534@nixpkgs.nixlore.dev> <39534.rc184337262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39120#issuecomment-384603214
-X-GitHub-Login: jpivarski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184352908
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's Python 3, there might not be an lzma package because that's in the standard library now.
+> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+> @@ -51,6 +84,18 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace src/tracker-extract/meson.build \
+> +      --replace tracker_common_dep tracker_miners_common_dep
+> +  '';
+> +
+> +  postFixup = ''
+> +    ${glib.dev}/bin/glib-compile-schemas $out/share/gsettings-schemas/${name}/glib-2.0/schemas
+> +    wrapProgram $out/libexec/tracker-writeback \
+> +      --prefix LD_LIBRARY_PATH : $out/lib/tracker-miners-2.0
+
+It looks like `tracker-writeback` is missing `install_rpath`. Shall I open a bug?
