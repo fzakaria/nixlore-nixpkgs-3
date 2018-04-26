@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmwaw: 0.3.13 -> 0.3.14
-Date: Thu, 26 Apr 2018 10:28:54 +0000
-Message-ID: <39535.c384591456@nixpkgs.nixlore.dev>
-In-Reply-To: <39535@nixpkgs.nixlore.dev>
-References: <39535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [RDY] iproute: copy files in /etc
+Date: Thu, 26 Apr 2018 10:28:58 +0000
+Message-ID: <39536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39535#issuecomment-384591456
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39535&attempt_id=71466ee4-2a68-4b4e-97a4-eac315dcd393)
+When doing source routing/multihoming, it's practical to give names to routing
+tables. The absence of the rt_table file in /etc make this impossible.
+This patch recreates these files on rebuild so that they can be modified
+by the user
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libmwaw
+###### Motivation for this change
+ see NixOS#38638.
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39536
+base-commit: a7f79620accdb40282fef1d50d86762a978a8ed7
