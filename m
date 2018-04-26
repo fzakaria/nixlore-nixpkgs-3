@@ -1,46 +1,101 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] musl: make libc -> {ldso,ldd} symlinks relative
-Date: Thu, 26 Apr 2018 01:12:57 +0000
-Message-ID: <39515.patch.558f7424f260@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] lib/generators: print paths without quotes & move function down
+Date: Thu, 26 Apr 2018 01:12:58 +0000
+Message-ID: <39515.patch.c84dad316a8d@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/558f7424f26076e1bb2260f13c04a9eb88127f97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/c84dad316a8d1eb0b5c2af0bd037c169096683ca
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor touchup while rebuilding things anyway.
 ---
- pkgs/os-specific/linux/musl/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/generators.nix | 26 +++++++++++++++-----------
+ lib/tests/misc.nix |  8 +++++---
+ 2 files changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index cd102cca00f1..3d515f7b762f 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
-       --replace -fno-asynchronous-unwind-tables ""
-   '';
+diff --git a/lib/generators.nix b/lib/generators.nix
+index d1a8f6bf8dcd..c09384c00f57 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -143,18 +143,13 @@ rec {
+        (This means fn is type Val -> String.) */
+     allowPrettyValues ? false
+   }@args: v: with builtins;
+-    if      isInt      v then toString v
++    let     isPath   = v: typeOf v == "path";
++    in if   isInt      v then toString v
+     else if isString   v then ''"${libStr.escape [''"''] v}"''
+     else if true  ==   v then "true"
+     else if false ==   v then "false"
+-    else if null ==    v then "null"
+-    else if isFunction v then
+-      let fna = lib.functionArgs v;
+-          showFnas = concatStringsSep "," (libAttr.mapAttrsToList
+-                       (name: hasDefVal: if hasDefVal then "(${name})" else name)
+-                       fna);
+-      in if fna == {}    then "<λ>"
+-                         else "<λ:{${showFnas}}>"
++    else if null  ==   v then "null"
++    else if isPath     v then toString v
+     else if isList     v then "[ "
+         + libStr.concatMapStringsSep " " (toPretty args) v
+       + " ]"
+@@ -163,12 +158,21 @@ rec {
+       if attrNames v == [ "__pretty" "val" ] && allowPrettyValues
+          then v.__pretty v.val
+       # TODO: there is probably a better representation?
+-      else if v ? type && v.type == "derivation" then "<δ>"
++      else if v ? type && v.type == "derivation" then
++        "<δ:${v.name}>"
++        # "<δ:${concatStringsSep "," (builtins.attrNames v)}>"
+       else "{ "
+           + libStr.concatStringsSep " " (libAttr.mapAttrsToList
+               (name: value:
+                 "${toPretty args name} = ${toPretty args value};") v)
+         + " }"
+-    else abort "generators.toPretty: should never happen (v = ${v})";
++    else if isFunction v then
++      let fna = lib.functionArgs v;
++          showFnas = concatStringsSep "," (libAttr.mapAttrsToList
++                       (name: hasDefVal: if hasDefVal then "(${name})" else name)
++                       fna);
++      in if fna == {}    then "<λ>"
++                         else "<λ:{${showFnas}}>"
++    else abort "toPretty: should never happen (v = ${v})";
  
-+  patches = [
-+    # Minor touchup to build system making dynamic linker symlink relative
-+    (fetchurl {
-+      url = https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch;
-+      sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-+    })
-+  ];
-   preConfigure = ''
-     configureFlagsArray+=("--syslibdir=$out/lib")
-   '';
-@@ -80,7 +87,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
+ }
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 5f19dd63f2d8..c683df7d7ca3 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -317,7 +317,8 @@ runTests {
+     expr = mapAttrs (const (generators.toPretty {})) rec {
+       int = 42;
+       bool = true;
+-      string = "fnord";
++      string = ''fno"rd'';
++      path = /. + "/foo"; # toPath returns a string
+       null_ = null;
+       function = x: x;
+       functionArgs = { arg ? 4, foo }: arg;
+@@ -328,13 +329,14 @@ runTests {
+     expected = rec {
+       int = "42";
+       bool = "true";
+-      string = "\"fnord\"";
++      string = ''"fno\"rd"'';
++      path = "/foo";
+       null_ = "null";
+       function = "<λ>";
+       functionArgs = "<λ:{(arg),foo}>";
+       list = "[ 3 4 ${function} [ false ] ]";
+       attrs = "{ \"foo\" = null; \"foo bar\" = \"baz\"; }";
+-      drv = "<δ>";
++      drv = "<δ:test>";
+     };
+   };
  
-     # Create 'ldd' symlink, builtin
--    ln -s $out/lib/libc.so $out/bin/ldd
-+    ln -rs $out/lib/libc.so $out/bin/ldd
- 
-     # (impure) cc wrapper around musl for interactive usuage
-     for i in musl-gcc musl-clang ld.musl-clang; do
