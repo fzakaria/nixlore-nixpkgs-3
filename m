@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: 2.11.1 -> 2.12.0
-Date: Thu, 26 Apr 2018 19:10:59 +0000
-Message-ID: <39513.c384757631@nixpkgs.nixlore.dev>
-In-Reply-To: <39513@nixpkgs.nixlore.dev>
-References: <39513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw: 0.18.8 -> 0.18.9
+Date: Thu, 26 Apr 2018 19:12:00 +0000
+Message-ID: <39537.c384757901@nixpkgs.nixlore.dev>
+In-Reply-To: <39537@nixpkgs.nixlore.dev>
+References: <39537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39513#issuecomment-384757631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39537#issuecomment-384757901
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39513&attempt_id=b2698f5d-791d-4049-a716-f7d687d1de0f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39537&attempt_id=4f50ef98-083f-4290-99bc-c38880dee7bd)
 
-Attempted: qemu
+Attempted: libraw
 
 Partial log (click to expand)
 ```
-./configure: line 4384: can't create config-temp/qemu-conf.c: Permission denied
-./configure: line 4394: can't create config.log: Permission denied
-./configure: line 4394: can't create config.log: Permission denied
-./configure: line 4394: can't create config.log: Permission denied
-./configure: line 4394: can't create config.log: Permission denied
-
-ERROR: libm check failed
-
-builder for '/nix/store/3ljdasnlymf1zl44mzcip2dfy9dv2dfd-qemu-2.12.0.drv' failed with exit code 1
-error: build of '/nix/store/3ljdasnlymf1zl44mzcip2dfy9dv2dfd-qemu-2.12.0.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/96zgai29sdqh8z87q32idmmgrcl8dj58-libraw-0.18.9-dev
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/96zgai29sdqh8z87q32idmmgrcl8dj58-libraw-0.18.9-dev/lib
+patching script interpreter paths in /nix/store/96zgai29sdqh8z87q32idmmgrcl8dj58-libraw-0.18.9-dev
+checking for references to /build in /nix/store/96zgai29sdqh8z87q32idmmgrcl8dj58-libraw-0.18.9-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ns4nw0lkhlid7m0hjg52pwan6ksnwjf9-libraw-0.18.9-doc
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ns4nw0lkhlid7m0hjg52pwan6ksnwjf9-libraw-0.18.9-doc
+checking for references to /build in /nix/store/ns4nw0lkhlid7m0hjg52pwan6ksnwjf9-libraw-0.18.9-doc...
+/nix/store/87k97dwlfma7hj6yrsyw7av631pzk3bh-libraw-0.18.9
 ```
