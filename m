@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] networkmanager: enrich dispatcher PATH
-Date: Thu, 26 Apr 2018 10:03:44 +0000
-Message-ID: <39142.c384585026@nixpkgs.nixlore.dev>
-In-Reply-To: <39142@nixpkgs.nixlore.dev>
-References: <39142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
+Date: Thu, 26 Apr 2018 10:05:57 +0000
+Message-ID: <39534.rc184336184@nixpkgs.nixlore.dev>
+In-Reply-To: <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
+References: <39534@nixpkgs.nixlore.dev> <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39142#issuecomment-384585026
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184336184
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the patch to also enrich hooks PATH with coreutils !
+> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+> @@ -51,6 +84,18 @@ in stdenv.mkDerivation rec {
+>      };
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace src/tracker-extract/10-flac.rule --replace audio/x-flac audio/flac
+
+Cool, is this why GNOME Music does not see my FLAC music? **Edit:** Right, should have read the OP.
