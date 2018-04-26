@@ -1,66 +1,40 @@
-From: "xeji" <xeji@cat3.de>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/tests/keymap: wait for xdotool to succeed
-Date: Thu, 26 Apr 2018 01:12:39 +0000
-Message-ID: <39515.patch.6891bda37071@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nix-zsh-completions: 0.3.8 -> 0.3.9
+Date: Thu, 26 Apr 2018 01:12:40 +0000
+Message-ID: <39515.patch.2848b5db7d30@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/6891bda37071bbecdb343ff941ba893511f5fd70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/2848b5db7d303fcb276958dbc4a78c185f5e1264
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdotool failed in rare cases when a window was already created
-but not yet decorated by the window manager.
-also prevent a (never observed but possible) race condition
 ---
- nixos/tests/keymap.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/shells/zsh/nix-zsh-completions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
-index abff90d5047d..be880388314c 100644
---- a/nixos/tests/keymap.nix
-+++ b/nixos/tests/keymap.nix
-@@ -8,17 +8,19 @@ let
+diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+index 2bcff6b809dc..8e15476451a8 100644
+--- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
++++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub }:
  
-   testReader = pkgs.writeScript "test-input-reader" ''
-     #!${pkgs.stdenv.shell}
--    rm -f ${resultFile}
-+    rm -f ${resultFile} ${resultFile}.tmp
-     logger "testReader: START: Waiting for $1 characters, expecting '$2'."
-     touch ${readyFile}
-     read -r -N $1 chars
-     rm -f ${readyFile}
+ let
+-  version = "0.3.8";
++  version = "0.3.9";
+ in
  
-     if [ "$chars" == "$2" ]; then
--      logger -s "testReader: PASS: Got '$2' as expected." 2>${resultFile}
-+      logger -s "testReader: PASS: Got '$2' as expected." 2>${resultFile}.tmp
-     else
--      logger -s "testReader: FAIL: Expected '$2' but got '$chars'." 2>${resultFile}
-+      logger -s "testReader: FAIL: Expected '$2' but got '$chars'." 2>${resultFile}.tmp
-     fi
-+    # rename after the file is written to prevent a race condition
-+    mv  ${resultFile}.tmp ${resultFile}
-   '';
- 
- 
-@@ -52,7 +54,7 @@ let
-           if ($desc eq "Xorg keymap") {
-             # make sure the xterm window is open and has focus
-             $machine->waitForWindow(qr/testterm/);
--            $machine->succeed("${pkgs.xdotool}/bin/xdotool search --name testterm windowactivate --sync");
-+            $machine->waitUntilSucceeds("${pkgs.xdotool}/bin/xdotool search --sync --onlyvisible --class testterm windowfocus --sync");
-           }
- 
-           # wait for reader to be ready
-@@ -71,7 +73,7 @@ let
-       $machine->waitForX;
- 
-       mkTest "VT keymap", "openvt -sw --";
--      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -fullscreen -e";
-+      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -class testterm -fullscreen -e";
-     '';
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "spwhitt";
+     repo = "nix-zsh-completions";
+     rev = "${version}";
+-    sha256 = "05ynd38br2kn657g7l01jg1q8ja9xwrdyb95w02gh7j9cww2k06w";
++    sha256 = "1ysc9g72yj63ygm915a316f1hcklmgswyrwsq5abwwj48001y01n";
    };
  
+   installPhase = ''
