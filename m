@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwinfo: 21.52 -> 21.53
-Date: Thu, 26 Apr 2018 11:43:56 +0000
-Message-ID: <39546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwinfo: 21.52 -> 21.53
+Date: Thu, 26 Apr 2018 11:43:57 +0000
+Message-ID: <39546.patch.50a4977252f2@nixpkgs.nixlore.dev>
+In-Reply-To: <39546@nixpkgs.nixlore.dev>
+References: <39546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39546/commits/50a4977252f231d5b8f533ef5d81e9be7c24ded8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,11 +28,27 @@ These checks were done:
 - ran ‘/nix/store/a5f46qz0541j2jbqycbaq1y33nb356pj-hwinfo-21.53/bin/getsysinfo help’ got 0 exit code
 - found 21.53 with grep in /nix/store/a5f46qz0541j2jbqycbaq1y33nb356pj-hwinfo-21.53
 - directory tree listing: https://gist.github.com/c3f6d76aa5a198a4ded2f2598380a0ef
-
-
-
-cc @bobvanderlinden @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39546
-base-commit: b827307c52215c1ef4696e6d7d3c307892ec5231
+ pkgs/tools/system/hwinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+index 67258399d8bc..839be268b5b4 100644
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ b/pkgs/tools/system/hwinfo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hwinfo-${version}";
+-  version = "21.52";
++  version = "21.53";
+ 
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = "${version}";
+-    sha256 = "1kva5bhylxbxgp2lv48av8mzcyybigj45rbwl9736l1kiv58i21r";
++    sha256 = "1hrazksr95pxl5p0r0x3cdph1ps98cls2v9avg0qs0qf9y18hady";
+   };
+ 
+   patchPhase = ''
