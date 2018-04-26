@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kid3: 3.6.0 -> 3.6.1
-Date: Thu, 26 Apr 2018 11:30:14 +0000
-Message-ID: <39544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kid3: 3.6.0 -> 3.6.1
+Date: Thu, 26 Apr 2018 11:30:15 +0000
+Message-ID: <39544.patch.29c66d9f09a2@nixpkgs.nixlore.dev>
+In-Reply-To: <39544@nixpkgs.nixlore.dev>
+References: <39544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39544/commits/29c66d9f09a25b0c6a61ff84b57cbded68d11193
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,25 @@ These checks were done:
 - ran ‘/nix/store/frn5bzzva0ysc1vk9adf7lwmlqg28br9-kid3-3.6.1/bin/kid3-cli help’ got 0 exit code
 - found 3.6.1 with grep in /nix/store/frn5bzzva0ysc1vk9adf7lwmlqg28br9-kid3-3.6.1
 - directory tree listing: https://gist.github.com/b9be08ae08dde4714bfceaebaf277eab
-
-
-
-cc @AndersonTorres for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39544
-base-commit: b827307c52215c1ef4696e6d7d3c307892ec5231
+ pkgs/applications/audio/kid3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/kid3/default.nix b/pkgs/applications/audio/kid3/default.nix
+index 680542dc405b..4c9540607eb6 100644
+--- a/pkgs/applications/audio/kid3/default.nix
++++ b/pkgs/applications/audio/kid3/default.nix
+@@ -10,11 +10,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "kid3-${version}";
+-  version = "3.6.0";
++  version = "3.6.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/kid3/kid3/${version}/${name}.tar.gz";
+-    sha256 = "1kv795prc4d3f2cbzskvdi73l6nx4cfcd32x255wq1s74zp1k73p";
++    sha256 = "1bbnd6jgahdiqmsbw6c3x4h517m50db592fnq1w0v4k5aaav4i26";
+   };
+ 
+   buildInputs = with stdenv.lib;
