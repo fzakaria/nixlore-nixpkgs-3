@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containerd: 1.0.3 -> 1.1.0
-Date: Thu, 26 Apr 2018 13:18:46 +0000
-Message-ID: <39549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerd: 1.0.3 -> 1.1.0
+Date: Thu, 26 Apr 2018 13:18:47 +0000
+Message-ID: <39549.patch.8a3cdb993d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <39549@nixpkgs.nixlore.dev>
+References: <39549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39549/commits/8a3cdb993d1c7e62dc62dd7239852930f2e71997
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,27 @@ These checks were done:
 - ran ‘/nix/store/lmnlz9w8fhf71pxl7wlhv9vsv4k3bnxd-containerd-1.1.0/bin/ctr help’ got 0 exit code
 - found 1.1.0 with grep in /nix/store/lmnlz9w8fhf71pxl7wlhv9vsv4k3bnxd-containerd-1.1.0
 - directory tree listing: https://gist.github.com/7b4a990853acfbf946f8abe02582f41d
-
-
-
-cc @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39549
-base-commit: 17e5dcd3ddc4a9731ca2cfc72032c1c7ed846133
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index 533721034575..3854c577188f 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -5,13 +5,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "containerd-${version}";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "0k1zjn0mpd7q3p5srxld2fr4k6ijzbk0r34r6w69sh0d0rd2fvbs";
++    sha256 = "0nknqprmi04jfiivrk158jyddc95q4jggfsm7cg7rpvjamkzn6c8";
+   };
+ 
+   hardeningDisable = [ "fortify" ];
