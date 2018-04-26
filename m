@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler_data: 0.4.8 -> 0.4.9
-Date: Thu, 26 Apr 2018 06:37:45 +0000
-Message-ID: <39527.c384529895@nixpkgs.nixlore.dev>
-In-Reply-To: <39527@nixpkgs.nixlore.dev>
-References: <39527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 18.3.0 -> 18.4.0
+Date: Thu, 26 Apr 2018 06:42:19 +0000
+Message-ID: <39522.c384530791@nixpkgs.nixlore.dev>
+In-Reply-To: <39522@nixpkgs.nixlore.dev>
+References: <39522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39527#issuecomment-384529895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39522#issuecomment-384530791
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39527&attempt_id=ab3e5301-022b-48cc-ad53-9cf6d451fce1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39522&attempt_id=3ae27a9b-8564-4415-a7bf-cbd7229ad188)
 
-Attempted: poppler_data
+Attempted: smplayer
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/nameToUnicode/Greek
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/nameToUnicode/Thai
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-GB1
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-CNS1
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Japan1
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/poppler/cidToUnicode/Adobe-Korea1
--- Installing: /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9/share/pkgconfig/poppler-data.pc
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/wc6wqq0vd8zyn32z1jxdjchj7cvfsmss-poppler-data-0.4.9
+shrinking /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0/bin/simple_web_server
+shrinking /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0/bin/smplayer
+gzipping man pages under /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0/share/man/
+strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0/bin
+patching script interpreter paths in /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0
+checking for references to /build in /nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/yqk40mg3pkmk78mq892bkackil33lx3h-smplayer-18.4.0
 ```
