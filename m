@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvpn: 2.4.5 -> 2.4.6
-Date: Thu, 26 Apr 2018 08:21:02 +0000
-Message-ID: <39531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvpn: 2.4.5 -> 2.4.6
+Date: Thu, 26 Apr 2018 08:21:03 +0000
+Message-ID: <39531.patch.8898063828e5@nixpkgs.nixlore.dev>
+In-Reply-To: <39531@nixpkgs.nixlore.dev>
+References: <39531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39531/commits/8898063828e5813682bf2c8aa751e0e48d989296
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.4.6 with grep in /nix/store/5hj70y409c0b01zmx4rddiicgq7jajb2-openvpn-2.4.6
 - directory tree listing: https://gist.github.com/ce0bc5e31d7d26ead341febdc7bdc6ee
-
-
-
-cc @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39531
-base-commit: 838db3b85d8d9c817bee4c96efcc1626af213d10
+ pkgs/tools/networking/openvpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
+index 31fccbffa790..d96652e456df 100644
+--- a/pkgs/tools/networking/openvpn/default.nix
++++ b/pkgs/tools/networking/openvpn/default.nix
+@@ -10,11 +10,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "openvpn-${version}";
+-  version = "2.4.5";
++  version = "2.4.6";
+ 
+   src = fetchurl {
+     url = "http://swupdate.openvpn.net/community/releases/${name}.tar.xz";
+-    sha256 = "17njq59hsraqyxrbhkrxr7dvx0p066s3pn8w1mi0yd9jldis7h23";
++    sha256 = "09lck4wmkas3iyrzaspin9gn3wiclqb1m9sf8diy7j8wakx38r2g";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
