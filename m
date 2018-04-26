@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdupes: 1.9 -> 1.10.1
-Date: Thu, 26 Apr 2018 11:24:12 +0000
-Message-ID: <39543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdupes: 1.9 -> 1.10.1
+Date: Thu, 26 Apr 2018 11:24:13 +0000
+Message-ID: <39543.patch.bb80c86dd786@nixpkgs.nixlore.dev>
+In-Reply-To: <39543@nixpkgs.nixlore.dev>
+References: <39543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39543/commits/bb80c86dd78692cb49269966ad69e582cc383942
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - ran ‘/nix/store/76lkz6g5m0zw1y3fzni7ch6i3dfmifl7-jdupes-1.10.1/bin/jdupes help’ got 0 exit code
 - found 1.10.1 with grep in /nix/store/76lkz6g5m0zw1y3fzni7ch6i3dfmifl7-jdupes-1.10.1
 - directory tree listing: https://gist.github.com/3224467c4f09c5581ea49d2935c01ce3
-
-
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39543
-base-commit: b827307c52215c1ef4696e6d7d3c307892ec5231
+ pkgs/tools/misc/jdupes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
+index 4410d1e3cd4e..90f56f364a8a 100644
+--- a/pkgs/tools/misc/jdupes/default.nix
++++ b/pkgs/tools/misc/jdupes/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jdupes-${version}";
+-  version = "1.9";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jbruchon";
+     repo  = "jdupes";
+     rev   = "v${version}";
+-    sha256 = "0z6hb4jva0pnk5fb1p59qwyglgrpxgpnz4djq3g00y5yxv3sj9z9";
++    sha256 = "06y1njw8h64753r2cqb3vrs345bfj8dkls2fkj17hrw9gi8p1p0v";
+     # Unicode file names lead to different checksums on HFS+ vs. other
+     # filesystems because of unicode normalisation. The testdir
+     # directories have such files and will be removed.
