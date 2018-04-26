@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tini: 0.17.0 -> 0.18.0
-Date: Thu, 26 Apr 2018 04:45:15 +0000
-Message-ID: <39521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tini: 0.17.0 -> 0.18.0
+Date: Thu, 26 Apr 2018 04:45:16 +0000
+Message-ID: <39521.patch.518eca82567b@nixpkgs.nixlore.dev>
+In-Reply-To: <39521@nixpkgs.nixlore.dev>
+References: <39521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39521/commits/518eca82567b69349f987f8b0a015ade0a974aff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,28 @@ These checks were done:
 - ran ‘/nix/store/h0h2qyxwrvsjy47m1xyv7sxzd2j0ilsi-tini-0.18.0/bin/tini --version’ and found version 0.18.0
 - found 0.18.0 with grep in /nix/store/h0h2qyxwrvsjy47m1xyv7sxzd2j0ilsi-tini-0.18.0
 - directory tree listing: https://gist.github.com/c992fd0a24dfc0365d6b62ac567d395c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39521
-base-commit: ca52152a9198ae42e894829f8f192d39ac173356
+ pkgs/applications/virtualization/tini/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/tini/default.nix b/pkgs/applications/virtualization/tini/default.nix
+index c027541c01c1..25c19cd79c7f 100644
+--- a/pkgs/applications/virtualization/tini/default.nix
++++ b/pkgs/applications/virtualization/tini/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, glibc }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.17.0";
++  version = "0.18.0";
+   name = "tini-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "krallin";
+     repo = "tini";
+     rev = "v${version}";
+-    sha256 ="0y16xk89811a6g2srg63jv5b2221dirzrhha7mj056a6jq5ql2f0";
++    sha256 ="1h20i3wwlbd8x4jr2gz68hgklh0lb0jj7y5xk1wvr8y58fip1rdn";
+   };
+ 
+   patchPhase = "sed -i /tini-static/d CMakeLists.txt";
