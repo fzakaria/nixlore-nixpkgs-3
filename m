@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
-Date: Thu, 26 Apr 2018 11:55:01 +0000
-Message-ID: <39534.rc184361795@nixpkgs.nixlore.dev>
-In-Reply-To: <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
-References: <39534@nixpkgs.nixlore.dev> <39534.patch.728013ad6844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kid3: 3.6.0 -> 3.6.1
+Date: Thu, 26 Apr 2018 11:55:56 +0000
+Message-ID: <39544.c384614021@nixpkgs.nixlore.dev>
+In-Reply-To: <39544@nixpkgs.nixlore.dev>
+References: <39544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184361795
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39544#issuecomment-384614021
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
-> @@ -51,11 +86,38 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    substituteInPlace src/tracker-extract/10-flac.rule --replace audio/x-flac audio/flac
-> +
-> +    # bug (typo) in upstream meson.build
-> +    substituteInPlace src/tracker-extract/meson.build \
-> +      --replace tracker_common_dep tracker_miners_common_dep
-> +
-> +    # fix libjpeg discovery
-> +    substituteInPlace meson.build --replace "cc.find_library('libjpeg'" "dependency('libjpeg'"
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39544&attempt_id=680bb38b-1334-4eb5-b474-62b4d30e64db)
 
-Bah, the same thing as gif.
+The following builds were skipped because they don't evaluate on x86_64-darwin: kid3
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
