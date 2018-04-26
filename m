@@ -1,60 +1,93 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncloud-client: 2.3.4 -> 2.4.1
-Date: Thu, 26 Apr 2018 17:19:03 +0000
-Message-ID: <39566.patch.882ed257d639@nixpkgs.nixlore.dev>
-In-Reply-To: <39566@nixpkgs.nixlore.dev>
-References: <39566@nixpkgs.nixlore.dev>
+Subject: Xelatex does not find some fonts
+Date: Thu, 26 Apr 2018 18:11:04 +0000
+Message-ID: <39567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39566/commits/882ed257d639dbea50dfaf8221808a9ddb6ffb71
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39567
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/owncloud-client/default.nix           |  6 +++---
- .../networking/owncloud-client/find-sql.patch        | 12 ++++++++++++
- 2 files changed, 15 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/networking/owncloud-client/find-sql.patch
+## Issue description
 
-diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-index 94e3b7d0ba6a..17c5cc86fa6b 100644
---- a/pkgs/applications/networking/owncloud-client/default.nix
-+++ b/pkgs/applications/networking/owncloud-client/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "owncloud-client-${version}";
--  version = "2.3.4";
-+  version = "2.4.1";
- 
-   src = fetchurl {
-     url = "https://download.owncloud.com/desktop/stable/owncloudclient-${version}.tar.xz";
--    sha256 = "1fpi1mlp2b8sx2993b4mava5c6qw794dmlayih430299z1l9wh49";
-+    sha256 = "4462ae581c281123dc62f3604f1aa54c8f4a60cd8157b982e2d76faac0f7aa23";
-   };
- 
--  patches = [ ../nextcloud-client/find-sql.patch ];
-+  patches = [ ./find-sql.patch ];
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
-   buildInputs = [ qtbase qtwebkit qtkeychain sqlite ];
-diff --git a/pkgs/applications/networking/owncloud-client/find-sql.patch b/pkgs/applications/networking/owncloud-client/find-sql.patch
-new file mode 100644
-index 000000000000..44dea6414e92
---- /dev/null
-+++ b/pkgs/applications/networking/owncloud-client/find-sql.patch
-@@ -0,0 +1,12 @@
-+*** a/cmake/modules/QtVersionAbstraction.cmake
-+--- b/cmake/modules/QtVersionAbstraction.cmake
-+***************
-+*** 8,13 ****
-+--- 8,14 ----
-+  find_package(Qt5Core REQUIRED)
-+  find_package(Qt5Network REQUIRED)
-+  find_package(Qt5Xml REQUIRED)
-++ find_package(Qt5Sql REQUIRED)
-+  find_package(Qt5Concurrent REQUIRED)
-+  if(UNIT_TESTING)
-+      find_package(Qt5Test REQUIRED)
+When compiling a document which uses the `iwona` font and package with `xelatex`, `xelatex` complains it cannot find the font.
+
+### Steps to reproduce
+```
+$ cat test.tex
+\documentclass{article}
+\usepackage{iwona}
+
+\begin{document}
+This is a test.
+
+\end{document}
+$ pdflatex test.tex
+This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/NixOS.org) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./test.tex
+LaTeX2e <2017-04-15>
+Babel <3.14> and hyphenation patterns for 87 language(s) loaded.
+
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/base/article.cls
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/base/size10.clo))
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/iwona/iwona.sty) (./test.aux)
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/iwona/ot1iwona.fd) [1{/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbh
+a-texlive-combined-full-2017/share/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+(./test.aux) ){/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-ful
+l-2017/share/texmf/fonts/enc/dvips/iwona/rm-iwona.enc}</nix/store/bi0bfz69vsadz
+zx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/texmf/fonts/type1/nowacki/
+iwona/iwonar.pfb>
+Output written on test.pdf (1 page, 22044 bytes).
+Transcript written on test.log.
+$ xelatex test.tex
+This is XeTeX, Version 3.14159265-2.6-0.99998 (Web2C 2017/NixOS.org) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./test.tex
+LaTeX2e <2017-04-15>
+Babel <3.14> and hyphenation patterns for 87 language(s) loaded.
+
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/base/article.cls
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/base/size10.clo))
+(/nix/store/bi0bfz69vsadzzx3pkz7k4yr214yxbha-texlive-combined-full-2017/share/t
+exmf/tex/latex/iwona/iwona.sty) (./test.aux)
+
+LaTeX Font Warning: Font shape `TU/iwona/m/n' undefined
+(Font)              using `TU/lmr/m/n' instead on input line 4.
+
+[1] (./test.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+(see the transcript file for additional information)
+Output written on test.pdf (1 page).
+Transcript written on test.log.
+```
+So `pdflatex` can find the font for `iwona` but not `xelatex`.
+
+## Technical details
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.9.93, NixOS, 18.03.132006.6ba9b9c9fa2 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03.132006.6ba9b9c9fa2, nixos-stable-17.09.3194.edf1079d43f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39567
