@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add new fonts
-Date: Thu, 26 Apr 2018 05:38:48 +0000
-Message-ID: <39477.rc184274923@nixpkgs.nixlore.dev>
-In-Reply-To: <39477.rc184033227@nixpkgs.nixlore.dev>
-References: <39477@nixpkgs.nixlore.dev> <39477.rc184033227@nixpkgs.nixlore.dev>
+Subject: Accelerate nixpkgs loading?
+Date: Thu, 26 Apr 2018 05:40:38 +0000
+Message-ID: <39524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39477#discussion_r184274923
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39524
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "18ycw57k7yhrbb8njzhzk6x32xnjal61wr48qxkqy4lh9zfy0p22";
-> +  };
-> +
-> +  nativeBuildInputs = [ p7zip ];
-> +
-> +  unpackPhase = ''
-> +    7z x $package
-> +  '';
+I am often running multiple evaluations against the same `nixpkgs` version. Each time I run `nix-build` I have to wait while the same package definitions are evaluated. Is there a simple way to cache the evaluation of nixpkgs to speed up (decrease latency) of the builds?
 
-Then it doesn't depend on sombody making the releases available. The source can be freely changed to a different one. E.g. In case the orginal one gets deleted.
+I'm especially interested in building nix expressions in <100ms as part of an interactive graphical application ([Studio](https://github.com/studio/studio).) For example I have a visual inspector for a JIT compiler's data structures and the mouse-over tooltip automatically disassembles the machine code for an instruction. Currently I am calling the disassembler via shell but I would prefer to call it via `nix-build`. This is because I prefer to write my backend code in Nix and call it via a Nix API.
+
+![screenshot 2018-04-25 21 29 02](https://user-images.githubusercontent.com/13791/39287616-e00b06ac-4924-11e8-83e9-32fe39c374d8.png)
+
+I suppose that I could run a persistent `nix-repl` process and talk to that via pipes but I am hoping for something simpler. Like the way Emacs can serialize its heap to disk for quick restart later. Any tricks?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39524
