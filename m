@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thefuck: 3.25 -> 3.26
-Date: Thu, 26 Apr 2018 04:44:19 +0000
-Message-ID: <39520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thefuck: 3.25 -> 3.26
+Date: Thu, 26 Apr 2018 04:44:20 +0000
+Message-ID: <39520.patch.7cbf00847ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <39520@nixpkgs.nixlore.dev>
+References: <39520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39520/commits/7cbf00847ca66dbb474c734a5051ebc7e526a0e6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/p0waa9llvgzfvjv05vgwvsic2xlkm4jr-thefuck-3.26/bin/thefuck --help’ got 0 exit code
 - found 3.26 with grep in /nix/store/p0waa9llvgzfvjv05vgwvsic2xlkm4jr-thefuck-3.26
 - directory tree listing: https://gist.github.com/7fd81df3f197603f76bdf8c0ae663dcb
-
-
-
-cc @ma27 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39520
-base-commit: ca52152a9198ae42e894829f8f192d39ac173356
+ pkgs/tools/misc/thefuck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/thefuck/default.nix b/pkgs/tools/misc/thefuck/default.nix
+index 788529125da5..7befd344a4d8 100644
+--- a/pkgs/tools/misc/thefuck/default.nix
++++ b/pkgs/tools/misc/thefuck/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "thefuck";
+-  version = "3.25";
++  version = "3.26";
+ 
+   src = fetchFromGitHub {
+     owner = "nvbn";
+     repo = "${pname}";
+     rev = version;
+-    sha256 = "090mg809aac932lgqmjxm4za53lg3bjprj562sp189k47xs4wijv";
++    sha256 = "0iyihbp94z38xajy8yfbn3ky7irnam1zwyswg34cw4kkfgggrwhz";
+   };
+ 
+   propagatedBuildInputs = [ colorama decorator psutil pyte six ];
