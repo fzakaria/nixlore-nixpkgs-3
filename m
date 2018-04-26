@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slow chromium build is blocking channels
-Date: Thu, 26 Apr 2018 10:46:18 +0000
-Message-ID: <39476.c384595677@nixpkgs.nixlore.dev>
-In-Reply-To: <39476@nixpkgs.nixlore.dev>
-References: <39476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
+Date: Thu, 26 Apr 2018 10:47:04 +0000
+Message-ID: <39099.rc184346225@nixpkgs.nixlore.dev>
+In-Reply-To: <39099.rc184339906@nixpkgs.nixlore.dev>
+References: <39099@nixpkgs.nixlore.dev> <39099.rc184339906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39476#issuecomment-384595677
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r184346225
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've put out some feelers. The only way I know of is to manipulate the database directly, which is ick.
+> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +      environment.systemPackages = [ pkgs.qemu ];
+> +
+> +      systemd.services.qemu-guest-agent = {
+> +        description = "Run the QEMU Guest Agent";
+> +        path = [ pkgs.qemu ];
+> +        serviceConfig = {
+> +          ExecStart = "${pkgs.kvm}/bin/qemu-ga";
+
+I suppose I could get rid of the environment.systemPackages too
