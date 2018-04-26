@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Thu, 26 Apr 2018 16:41:41 +0000
-Message-ID: <39464.rc184456688@nixpkgs.nixlore.dev>
-In-Reply-To: <39464.rc184420604@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev> <39464.rc184420604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
+Date: Thu, 26 Apr 2018 16:46:24 +0000
+Message-ID: <39099.rc184458052@nixpkgs.nixlore.dev>
+In-Reply-To: <39099.patch.ca0604190e44@nixpkgs.nixlore.dev>
+References: <39099@nixpkgs.nixlore.dev> <39099.patch.ca0604190e44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#discussion_r184456688
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099#discussion_r184458052
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -53,7 +54,7 @@
->  
->  , passthru ? {}
->  
-> -, doCheck ? false
-> +, doCheck ? config.doCheckByDefault or false
+> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      services.udev.extraRules = ''
+> +        SUBSYSTEM=="virtio-ports", ATTR{name}=="org.qemu.guest_agent.0", TAG+="systemd" ENV{SYSTEMD_WANTS}="qemu-guest-agent.service"
+> +      '';
+> +
+> +      systemd.services.qemu-guest-agent = {
+> +        description = "Run the QEMU Guest Agent";
+> +        serviceConfig = {
+> +          ExecStart = "${pkgs.kvm}/bin/qemu-ga";
 
-This should have the same default as that for stdenv. The format-specific bits can change the default.
+Please use `${pkgs.kvm.ga}/bin/qemu-ga`. The guest needs only the guest agent, not the full package.
