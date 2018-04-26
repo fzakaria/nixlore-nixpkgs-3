@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 2.3.4 -> 2.4.1
-Date: Thu, 26 Apr 2018 22:33:58 +0000
-Message-ID: <39566.rc184549849@nixpkgs.nixlore.dev>
-In-Reply-To: <39566.patch.882ed257d639@nixpkgs.nixlore.dev>
-References: <39566@nixpkgs.nixlore.dev> <39566.patch.882ed257d639@nixpkgs.nixlore.dev>
+Subject: Re: Chromium meta error broke the bot testing pipeline
+Date: Thu, 26 Apr 2018 22:36:10 +0000
+Message-ID: <39575.c384809876@nixpkgs.nixlore.dev>
+In-Reply-To: <39575@nixpkgs.nixlore.dev>
+References: <39575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39566#discussion_r184549849
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39575#issuecomment-384809876
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-> @@ -2,14 +2,14 @@
-> [...]
->    src = fetchurl {
->      url = "https://download.owncloud.com/desktop/stable/owncloudclient-${version}.tar.xz";
-> -    sha256 = "1fpi1mlp2b8sx2993b4mava5c6qw794dmlayih430299z1l9wh49";
-> +    sha256 = "4462ae581c281123dc62f3604f1aa54c8f4a60cd8157b982e2d76faac0f7aa23";
->    };
->  
-> -  patches = [ ../nextcloud-client/find-sql.patch ];
-> +  patches = [ ./find-sql.patch ];
-
-Would you mind opening a pull request in the [upstream repo](https://github.com/owncloud/client) and adding a link here as a comment?
+@Anton-Latukha Looks like we're going again! Thanks again, and thank you @7c6f434c ! :)
