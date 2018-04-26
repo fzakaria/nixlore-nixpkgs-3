@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monetdb: init at 11.29.3
-Date: Thu, 26 Apr 2018 20:18:39 +0000
-Message-ID: <39306.c384775902@nixpkgs.nixlore.dev>
-In-Reply-To: <39306@nixpkgs.nixlore.dev>
-References: <39306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: Add the kvm2 driver
+Date: Thu, 26 Apr 2018 20:20:14 +0000
+Message-ID: <39438.c384776306@nixpkgs.nixlore.dev>
+In-Reply-To: <39438@nixpkgs.nixlore.dev>
+References: <39438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39306#issuecomment-384775902
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438#issuecomment-384776306
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39306&attempt_id=490db7af-bae5-4ad4-8936-904c1d1faf26)
+Builds for me, but virtual machine provisioning fails:
 
-Attempted: monetdb
+```
+result-bin/bin/minikube start --vm-driver kvm2                                                       1 ↵
+Starting local Kubernetes v0.0.0-master+72c6d3d62 cluster...
+Starting VM...
+Getting VM IP address...
+Moving files into cluster...
+Downloading kubeadm v0.0.0-master+72c6d3d62
+Downloading kubelet v0.0.0-master+72c6d3d62
+E0426 19:18:14.660332   19010 start.go:234] Error updating cluster:  downloading binaries: downloading kubelet: Error downloading kubelet v0.0.0-master+72c6d3d62: failed to download: failed to download to temp file: download failed: 1 error(s) occurred:
 
-Partial log (click to expand)
+* received invalid status code: 404 (expected 200)
 ```
-shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/tachograph
-shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/tomograph
-shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/mserver5
-shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/monetdb
-shrinking /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin/monetdbd
-gzipping man pages under /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/lib  /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3/bin
-patching script interpreter paths in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3
-checking for references to /build in /nix/store/6nx0y15k2fm27659cil0d45d4svb36xw-monetdb-11.29.3...
-```
+
+commit-ish `72c6d3d62` from `v0.0.0-master+72c6d3d62` version string corresponds to the `v0.26.0` tag on the minikube repo, but somehow minikube doesn't know its version - I suspect `hack/get_k8s_version.py` not working correctly in our build environment.
