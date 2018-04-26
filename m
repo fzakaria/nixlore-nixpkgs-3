@@ -1,24 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
-Date: Thu, 26 Apr 2018 11:37:46 +0000
-Message-ID: <39534.rc184357573@nixpkgs.nixlore.dev>
-In-Reply-To: <39534.rc184356637@nixpkgs.nixlore.dev>
-References: <39534@nixpkgs.nixlore.dev> <39534.rc184356637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] .version: don't read from `.version` and deduplicate `.version-suffix` references
+Date: Thu, 26 Apr 2018 11:38:38 +0000
+Message-ID: <39416.r115535904@nixpkgs.nixlore.dev>
+In-Reply-To: <39416@nixpkgs.nixlore.dev>
+References: <39416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#discussion_r184357573
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39416#pullrequestreview-115535904
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
-> @@ -51,11 +86,33 @@ in stdenv.mkDerivation rec {
->      };
->    };
->  
-> +  postPatch = ''
-> +    # audio/flac is the proper MIME type for FLAC audio (fixes GNOME Music):
-> +    substituteInPlace src/tracker-extract/10-flac.rule --replace audio/x-flac audio/flac
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/39545
+Reviewed-by: globin <globin@users.noreply.github.com>
