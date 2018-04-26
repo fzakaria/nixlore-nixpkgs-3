@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packagekit: 1.1.9 -> 1.1.10
-Date: Thu, 26 Apr 2018 08:22:25 +0000
-Message-ID: <39532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packagekit: 1.1.9 -> 1.1.10
+Date: Thu, 26 Apr 2018 08:22:26 +0000
+Message-ID: <39532.patch.4176d58331e9@nixpkgs.nixlore.dev>
+In-Reply-To: <39532@nixpkgs.nixlore.dev>
+References: <39532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39532/commits/4176d58331e9a1781725bd14bde26b3d09a56704
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/lxwq08kfybd0zlg06xk0zj606nlpk3bn-packagekit-1.1.10/bin/pkmon --help’ got 0 exit code
 - found 1.1.10 with grep in /nix/store/lxwq08kfybd0zlg06xk0zj606nlpk3bn-packagekit-1.1.10
 - directory tree listing: https://gist.github.com/1d641323594032d2e935bd1e088bf409
-
-
-
-cc @matthewbauer for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39532
-base-commit: 838db3b85d8d9c817bee4c96efcc1626af213d10
+ pkgs/tools/package-management/packagekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
+index b40c8ea26aa2..5eb20169412d 100644
+--- a/pkgs/tools/package-management/packagekit/default.nix
++++ b/pkgs/tools/package-management/packagekit/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "packagekit-${version}";
+-  version = "1.1.9";
++  version = "1.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "hughsie";
+     repo = "PackageKit";
+     rev = "PACKAGEKIT_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1zs7xkk3b2izdnis7ir5h93p8f2i9513663h2xhxb0sh6i2h18y4";
++    sha256 = "11drd6ixx75q3w12am3z1npwllq1kxnhbxv0npng92c69kn291zs";
+   };
+ 
+   buildInputs = [ glib polkit systemd python gobjectIntrospection vala_0_38 ]
