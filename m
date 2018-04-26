@@ -1,95 +1,56 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] home-assistant: make port configurable so we can use it elsewhere
-Date: Thu, 26 Apr 2018 01:11:55 +0000
-Message-ID: <39515.patch.4cd88807d843@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] home-assistant: use remarshal to convert configuration to YAML
+Date: Thu, 26 Apr 2018 01:11:56 +0000
+Message-ID: <39515.patch.b886faa6b60e@nixpkgs.nixlore.dev>
 In-Reply-To: <39515@nixpkgs.nixlore.dev>
 References: <39515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/4cd88807d8434efdc3fb666767098e2b3ee0b812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39515/commits/b886faa6b60eb67bc9c09484673998924083c12b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, some settings based on NixOS configuation is set via defaultConfig
-which is then merged with the user provided configration.
-
-For now that just means http port and time zone but others can easily be added.
+HA doesn't mind the configuration being JSON instead of YAML but since YAML is
+the official language, use that as it allows users to easily exchange config
+data with other parties in the community.
 ---
- .../modules/services/misc/home-assistant.nix  | 35 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/home-assistant.nix | 6 ++++--
+ nixos/tests/home-assistant.nix                 | 6 +++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index ac37c11106ef..07b14bb67643 100644
+index 07b14bb67643..b9a972967792 100644
 --- a/nixos/modules/services/misc/home-assistant.nix
 +++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -5,7 +5,9 @@ with lib;
- let
-   cfg = config.services.home-assistant;
- 
--  configFile = pkgs.writeText "configuration.yaml" (builtins.toJSON cfg.config);
-+  configFile = pkgs.writeText "configuration.json" (builtins.toJSON (if cfg.applyDefaultConfig
-+    then (lib.recursiveUpdate defaultConfig (if (isNull cfg.config) then {} else cfg.config))
-+    else cfg.config));
- 
-   availableComponents = pkgs.home-assistant.availableComponents;
- 
-@@ -38,6 +40,12 @@ let
-     then (cfg.package.override { inherit extraComponents; })
-     else cfg.package;
- 
-+  # If you are changing this, please update the description in applyDefaultConfig
-+  defaultConfig = {
-+    homeassistant.time_zone = config.time.timeZone;
-+    http.server_port = (toString cfg.port);
-+  };
-+
- in {
-   meta.maintainers = with maintainers; [ dotlambda ];
- 
-@@ -50,6 +58,26 @@ in {
-       description = "The config directory, where your <filename>configuration.yaml</filename> is located.";
-     };
- 
-+    port = mkOption {
-+      default = 8123;
-+      type = types.int;
-+      description = "The port on which to listen.";
-+    };
-+
-+    applyDefaultConfig = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = ''
-+        Setting this option enables a few configuration options for HA based on NixOS configuration (such as time zone) to avoid having to manually specify configuration we already have.
-+        </para>
-+        <para>
-+        Currently one side effect of enabling this is that the <literal>http</literal> component will be enabled.
-+        </para>
-+        <para>
-+        This only takes effect if <literal>config != null</literal> in order to ensure that a manually managed <filename>configuration.yaml</filename> is not overwritten.
-+      '';
-+    };
-+
-     config = mkOption {
-       default = null;
-       type = with types; nullOr attrs;
-@@ -110,15 +138,14 @@ in {
-         ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+@@ -134,8 +134,10 @@ in {
+       description = "Home Assistant";
+       after = [ "network.target" ];
+       preStart = lib.optionalString (cfg.config != null) ''
+-        rm -f ${cfg.configDir}/configuration.yaml
+-        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
++        config=${cfg.configDir}/configuration.yaml
++        rm -f $config
++        ${pkgs.remarshal}/bin/json2yaml -i ${configFile} -o $config
++        chmod 444 $config
        '';
        serviceConfig = {
--        ExecStart = ''
--          ${package}/bin/hass --config "${cfg.configDir}"
--        '';
-+        ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
-         User = "hass";
-         Group = "hass";
-         Restart = "on-failure";
-         ProtectSystem = "strict";
-         ReadWritePaths = "${cfg.configDir}";
-         PrivateTmp = true;
-+        RemoveIPC = true;
-       };
-       path = [
-         "/run/wrappers" # needed for ping
+         ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 2e45dc78471f..4ebccb7ab868 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -51,9 +51,9 @@ in {
+     startAll;
+     $hass->waitForUnit("home-assistant.service");
+ 
+-    # Since config is specified using a Nix attribute set,
+-    # configuration.yaml is a link to the Nix store
+-    $hass->succeed("test -L ${configDir}/configuration.yaml");
++    # The config is specified using a Nix attribute set,
++    # but then converted from JSON to YAML
++    $hass->succeed("test -f ${configDir}/configuration.yaml");
+ 
+     # Check that Home Assistant's web interface and API can be reached
+     $hass->waitForOpenPort(8123);
