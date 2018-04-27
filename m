@@ -1,41 +1,36 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs defaultLocale is not set by NixOS defaultLocale.
-Date: Fri, 27 Apr 2018 16:17:59 +0000
-Message-ID: <39610@nixpkgs.nixlore.dev>
+Subject: nixos: cupsd module overrides LogLevel
+Date: Fri, 27 Apr 2018 16:22:36 +0000
+Message-ID: <39611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39610
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39611
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forwarding issue from: https://mamot.fr/@yom/99932015049044453
-
 ## Issue description
 
-The problem is that NixOS configuration `i18n.defaultLocale` is not being transfered to Nixpkgs config. Therefore installing `firefox-bin` package as part of the default set of packages would select `en_US` instead of the one corresponding to the default locale.
+The documentation for the `services.printing.extraConf` option suggests that it can b used to set the `LogLevel`. However, the initial value of `services.printing.extraConf` also includes `LogLevel`, overriding the value potentially given by the user.
 
 ### Steps to reproduce
 
-Add NixOS option  `i18n.defaultLocale` to `"fr_FR.UTF-8"`.
-Add `pkgs.firefox-bin` as part of the `environment.systemPackages`.
-$ nixos-rebuild switch
-$ firefox
- --> Firefox should be in French.
+Try setting `services.printing.extraConf = "LogLevel debug2"` and be surprised when `journalctl -u cupsd` produces no more output than it did previously. Examine `/etc/cups/cupsd.conf` and find that `LogLevel info` in the initial value of `services.printing.extraConf` appears after the overridden value.
 
 ## Technical details
 
-We should probably add something like the following and ensure that the defaultLocale is processed properly as part of the minimal set of packages needed to evaluate the `pkgs` argument.
-
 ```
-{config, ...}:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.36, NixOS, 18.09.git.bea11a3 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(ben): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
-{ nixpkgs.config = {
-    i18n.defaultLocale = config.i18n.defaultLocale;
-  };
-}
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39610
+GitHub: https://github.com/NixOS/nixpkgs/issues/39611
