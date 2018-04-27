@@ -1,42 +1,32 @@
-From: "hlolli" <hlolli@gmail.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocketchat: supress electron-updater
-Date: Fri, 27 Apr 2018 13:58:38 +0000
-Message-ID: <39604.patch.bf7a176651bf@nixpkgs.nixlore.dev>
-In-Reply-To: <39604@nixpkgs.nixlore.dev>
-References: <39604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
+Date: Fri, 27 Apr 2018 14:30:21 +0000
+Message-ID: <39580.rc184705075@nixpkgs.nixlore.dev>
+In-Reply-To: <39580.rc184557449@nixpkgs.nixlore.dev>
+References: <39580@nixpkgs.nixlore.dev> <39580.rc184557449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39604/commits/bf7a176651bfa4a396eb42c09d10dc798913def9
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#discussion_r184705075
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/rocketchat/default.nix    | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/top-level/options.nix b/pkgs/top-level/options.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +    description = ''
+> +
+> +      Whether to compile packages with support for the Qt graphical toolkit
+> +
+> +    '';
+> +  };
+> +
+> +  withGTK = mkOption {
 
-diff --git a/pkgs/applications/networking/instant-messengers/rocketchat/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat/default.nix
-index 3365b9a13ba6..b11e5f63e096 100644
---- a/pkgs/applications/networking/instant-messengers/rocketchat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rocketchat/default.nix
-@@ -70,6 +70,11 @@ in stdenv.mkDerivation {
-     # Fix the desktop link
-     substituteInPlace $out/share/applications/rocketchat.desktop \
-       --replace /opt/Rocket.Chat+/rocketchat $out/bin/rocketchat
-+
-+    # Fix electron-updater warnings, must take exact same amount of
-+    # characters, otherwise the aspar archive breaks
-+    sed -i 's/    checkForUpdates();/\/\/  checkForUpdates();/' \
-+        $out/lib/rocketchat/resources/app.asar
-     
-   '';
-    
-@@ -78,6 +83,7 @@ in stdenv.mkDerivation {
-     homepage = https://rocket.chat;
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.hlolli ];
-   };
- 
- }
+Yes. That only first letter capitalizes also bothered me in `camelCase`.
+But it is a trade-off for `thisHTTPSUIFFMPEGNames` being readable.
+
+Since I have a love towards descriptive names, I adopted this `thisHttpsUiFfmpegNames`.
+
+https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=withgtk+OR+usegtk+OR+withqt+OR+useqt+OR+withalsa+OR+usealsa&type=
