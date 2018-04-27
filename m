@@ -1,15 +1,19 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB redirect still broken in virt-viewer
-Date: Fri, 27 Apr 2018 14:59:42 +0000
-Message-ID: <39596.c384996596@nixpkgs.nixlore.dev>
-In-Reply-To: <39596@nixpkgs.nixlore.dev>
-References: <39596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
+Date: Fri, 27 Apr 2018 15:12:07 +0000
+Message-ID: <39580.rc184717888@nixpkgs.nixlore.dev>
+In-Reply-To: <39580.patch.0da616891874@nixpkgs.nixlore.dev>
+References: <39580@nixpkgs.nixlore.dev> <39580.patch.0da616891874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39596#issuecomment-384996596
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#discussion_r184717888
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji thanks for the quick response to this issue. I also appreciate adding the config option.
+> diff --git a/pkgs/top-level/options.nix b/pkgs/top-level/options.nix
+> @@ -0,0 +1,128 @@
+> +{lib, stdenv}:
+
+Can you use `hostPlatform` instead?
