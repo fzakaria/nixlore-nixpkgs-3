@@ -1,31 +1,45 @@
-From: "Thomas Bach" <hacking@babibo.de>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassandra: 3.11.1 -> 3.11.2
-Date: Fri, 27 Apr 2018 08:11:09 +0000
-Message-ID: <39595.patch.53e3aa153904@nixpkgs.nixlore.dev>
-In-Reply-To: <39595@nixpkgs.nixlore.dev>
-References: <39595@nixpkgs.nixlore.dev>
+Subject: USB redirect still broken in virt-viewer
+Date: Fri, 27 Apr 2018 08:23:24 +0000
+Message-ID: <39596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39595/commits/53e3aa1539049d6e4603e47d7262d7928673ed9e
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39596
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/cassandra/3.11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+USB redirection in virt-viewer does not work.
 
-diff --git a/pkgs/servers/nosql/cassandra/3.11.nix b/pkgs/servers/nosql/cassandra/3.11.nix
-index 4647260b1e28..f18b6256d3f0 100644
---- a/pkgs/servers/nosql/cassandra/3.11.nix
-+++ b/pkgs/servers/nosql/cassandra/3.11.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "3.11.1";
--  sha256 = "1vgh4ysnl4xg8g5v6zm78h3sq308r7s17ppbw0ck4bwyfnbddvkg";
-+  version = "3.11.2";
-+  sha256 = "0867i3irsji3qkjpp2s171xmjf2r8yhwzhs24ka8hljxv457f8p9";
- })
+
+### Steps to reproduce
+- start virt-viewer
+- add a usb device
+- read the new error message
+![image](https://user-images.githubusercontent.com/723199/39352316-a5a0ed84-4a04-11e8-8f57-f77ef379a536.png)
+
+## Technical details
+### NixOS details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.16, NixOS, 18.09pre135256.6c064e6b1f3 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.09pre135256.6c064e6b1f3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+ - nix-channel: `https://nixos.org/channels/nixos-unstable`
+
+### Device details
+ - device: `20J6S0DM00 ThinkPad T470p`
+ - cpu: `Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz`
+ - gpu: `Intel Corporation Device 591b (rev 04)`
+
+### Relevant configuration
+```nix
+security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39596
