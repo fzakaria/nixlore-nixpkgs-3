@@ -1,32 +1,38 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bspwm: 0.9.4 -> 0.9.5
-Date: Fri, 27 Apr 2018 20:57:29 +0000
-Message-ID: <39626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bspwm: 0.9.4 -> 0.9.5
+Date: Fri, 27 Apr 2018 20:57:30 +0000
+Message-ID: <39626.patch.df85ddd229ad@nixpkgs.nixlore.dev>
+In-Reply-To: <39626@nixpkgs.nixlore.dev>
+References: <39626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39626/commits/df85ddd229adcdd75f67e78eb4513d7df0cea947
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/bspwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39626
-base-commit: 7b75efa231e6e68c8e08d3f3eebff8ab30986ede
+diff --git a/pkgs/applications/window-managers/bspwm/default.nix b/pkgs/applications/window-managers/bspwm/default.nix
+index c494ee266be3..49af25e4bc2f 100644
+--- a/pkgs/applications/window-managers/bspwm/default.nix
++++ b/pkgs/applications/window-managers/bspwm/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bspwm-${version}";
+-  version = "0.9.4";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "baskerville";
+     repo   = "bspwm";
+     rev    = version;
+-    sha256 = "1srgsszp184zg123wdij0zp57c16m7lmal51rhflyx2c9fiiqm9l";
++    sha256 = "09h3g1rxxjyw861mk32lj774nmwkx8cwxq4wfgmf4dpbizymvhhr";
+   };
+ 
+   buildInputs = [ libxcb libXinerama xcbutil xcbutilkeysyms xcbutilwm ];
