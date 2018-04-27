@@ -1,32 +1,45 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
-Date: Fri, 27 Apr 2018 14:30:21 +0000
-Message-ID: <39580.rc184705075@nixpkgs.nixlore.dev>
-In-Reply-To: <39580.rc184557449@nixpkgs.nixlore.dev>
-References: <39580@nixpkgs.nixlore.dev> <39580.rc184557449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netcat-openbsd-1.187-1-1.190-1 - set version from 1.187 to 1.190:
+Date: Fri, 27 Apr 2018 14:37:57 +0000
+Message-ID: <39605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#discussion_r184705075
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39605
+X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/options.nix b/pkgs/top-level/options.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +    description = ''
-> +
-> +      Whether to compile packages with support for the Qt graphical toolkit
-> +
-> +    '';
-> +  };
-> +
-> +  withGTK = mkOption {
+http://metadata.ftp-master.debian.org/changelogs/main/n/netcat-openbsd/netcat-openbsd_1.190-1_changelog
 
-Yes. That only first letter capitalizes also bothered me in `camelCase`.
-But it is a trade-off for `thisHTTPSUIFFMPEGNames` being readable.
+###### Motivation for this change
 
-Since I have a love towards descriptive names, I adopted this `thisHttpsUiFfmpegNames`.
+[ookhoi@p70:~]$ sudo nixos-rebuild switch --upgrade
+[..]
+error: cannot download netcat-openbsd_1.187-1.debian.tar.xz from any mirror
+builder for '/nix/store/y7a0fcyv9bg87n0m87xxl398f273y7kh-netcat-openbsd_1.187-1.debian.tar.xz.drv' failed with exit code 1
+[..]
+cannot build derivation '/nix/store/yyzqrrh9mks0m73n6h89b1s5fpb8k61d-netcat-openbsd-1.187.drv': 1 dependencies couldn't be built
+[..]
+cannot build derivation '/nix/store/cg4l25bwb131bvjj5jbm58g0g7ji83zb-system-path.drv': 1 dependencies couldn't be built
+[..]
+cannot build derivation '/nix/store/6mw49gzyqadqdhhxkprnfm5mc2ka0dv3-nixos-system-p70-18.09pre138515.ab5dcdddd18.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6mw49gzyqadqdhhxkprnfm5mc2ka0dv3-nixos-system-p70-18.09pre138515.ab5dcdddd18.drv' failed
 
-https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=withgtk+OR+usegtk+OR+withqt+OR+useqt+OR+withalsa+OR+usealsa&type=
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39605
+base-commit: 0963abfb41e48d60315e73223d390c1b4df3ff12
