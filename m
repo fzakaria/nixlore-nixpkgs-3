@@ -1,27 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
-Date: Thu, 26 Apr 2018 23:59:44 +0000
-Message-ID: <39580.rc184562581@nixpkgs.nixlore.dev>
-In-Reply-To: <39580.rc184557449@nixpkgs.nixlore.dev>
-References: <39580@nixpkgs.nixlore.dev> <39580.rc184557449@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 00:00:44 +0000
+Message-ID: <39580.c384823677@nixpkgs.nixlore.dev>
+In-Reply-To: <39580@nixpkgs.nixlore.dev>
+References: <39580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#discussion_r184562581
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#issuecomment-384823677
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/options.nix b/pkgs/top-level/options.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +    description = ''
-> +
-> +      Whether to compile packages with support for the Qt graphical toolkit
-> +
-> +    '';
-> +  };
-> +
-> +  withGTK = mkOption {
-
-We can do that although I'm not quite sure if that's better. GTK is usually capitilized.
+Ok, so we might have things like `withGTK` to use the global option and another name `gtkSupport ? true` if we think the package should use a different default. That will work (but may create a little confusion).
