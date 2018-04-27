@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixOS module for spice-gtk usb redirection
-Date: Fri, 27 Apr 2018 20:14:07 +0000
-Message-ID: <39618.c385081918@nixpkgs.nixlore.dev>
-In-Reply-To: <39618@nixpkgs.nixlore.dev>
-References: <39618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix typo in cross-compilation docs
+Date: Fri, 27 Apr 2018 20:14:57 +0000
+Message-ID: <39623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39618#issuecomment-385081918
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39623
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating setuid wrapper should not be needed with polkit. You just need to enable the polkit policy, which you can do by adding the polkit file to the `/var/run/current-system/sw/share/polkit-1/actions`, which is co-incidentally a side-effect of adding `spice-gtk` to `environment.systemPackages`. We could create `services.polkit.enabledActions` as an alias of `environment.systemPackages` for semantically more correct option.
+###### Motivation for this change
+
+`existance` should be `existence`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39623
+base-commit: ab6b47d06004e8d63396cec7abe9e803437efde7
