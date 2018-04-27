@@ -1,44 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opam: propagate `curl` and `unzip` dependencies
-Date: Fri, 27 Apr 2018 18:00:16 +0000
-Message-ID: <39619.patch.06c7d4d40dc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: propagate `curl` and `unzip` dependencies
+Date: Fri, 27 Apr 2018 18:11:33 +0000
+Message-ID: <39619.c385050958@nixpkgs.nixlore.dev>
 In-Reply-To: <39619@nixpkgs.nixlore.dev>
 References: <39619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39619/commits/06c7d4d40dc77c79e50b54282345c1d71a1ac058
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39619#issuecomment-385050958
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are required for `opam init` to succeed.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39619&attempt_id=d86ae84d-f389-47ff-b97e-b4e9206c1a81)
 
-Closes #14466
-Cc @henrytill
----
- pkgs/development/tools/ocaml/opam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Attempted: opam
 
-diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-index 63f79981e1b2..469e97e19de5 100644
---- a/pkgs/development/tools/ocaml/opam/default.nix
-+++ b/pkgs/development/tools/ocaml/opam/default.nix
-@@ -47,7 +47,7 @@ in stdenv.mkDerivation rec {
-   name = "opam-${version}";
-   version = "1.2.2";
- 
--  buildInputs = [ unzip curl ncurses ocaml makeWrapper];
-+  buildInputs = [ unzip curl ncurses ocaml makeWrapper ];
- 
-   src = srcs.opam;
- 
-@@ -73,7 +73,7 @@ in stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/opam \
--      --suffix PATH : ${aspcud}/bin
-+      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin
-   '';
- 
-   doCheck = false;
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2
+shrinking /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2/bin/.opam-wrapped
+shrinking /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2/bin/opam-admin
+shrinking /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2/bin/opam-installer
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2/bin
+patching script interpreter paths in /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2
+checking for references to /build in /nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2...
+/nix/store/zv583567jaa4yvbpgz44chcc0vwyc5bi-opam-1.2.2
+```
