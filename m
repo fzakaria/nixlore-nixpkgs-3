@@ -1,42 +1,62 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Roger Qiu" <roger.qiu@polyhack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labelImg: init at 1.6.0
-Date: Fri, 27 Apr 2018 02:03:06 +0000
-Message-ID: <39586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labelImg: init at 1.6.0
+Date: Fri, 27 Apr 2018 02:03:07 +0000
+Message-ID: <39586.patch.ff3b88713c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <39586@nixpkgs.nixlore.dev>
+References: <39586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39586/commits/ff3b88713c4e5bfeb839e59b3ad4753043d3b47c
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added labelImg.
-
-One issue is that when I run it, I get a message about:
-```
-/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-/home/cmcdragonkai/.includes_sh/shell_environment_common.conf: line 31: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-```
-But the rest works.
-
-https://github.com/NixOS/nixpkgs/issues/38716
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../machine-learning/labelimg/default.nix     | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/science/machine-learning/labelimg/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39586
-base-commit: 7f3832bf93fb9c308052d8deec184de95ce0ee92
+diff --git a/pkgs/applications/science/machine-learning/labelimg/default.nix b/pkgs/applications/science/machine-learning/labelimg/default.nix
+new file mode 100644
+index 000000000000..802a03bd4c7a
+--- /dev/null
++++ b/pkgs/applications/science/machine-learning/labelimg/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, python2Packages, fetchurl }:
++  python2Packages.buildPythonApplication rec {
++    name = "labelImg-${version}";
++    version = "1.6.0";
++    src = fetchurl {
++      url = "https://github.com/tzutalin/labelImg/archive/v${version}.tar.gz";
++      sha256 = "126kc4r7xm9170kh7snqsfkkc868m5bcnswrv7b4cq9ivlrdwbm4";
++    };
++    propagatedBuildInputs = with python2Packages; [
++      pyqt4
++      lxml
++    ];
++    preBuild = ''
++      make qt4py2
++    '';
++    meta = with stdenv.lib; {
++      description = "LabelImg is a graphical image annotation tool and label object bounding boxes in images";
++      homepage = https://github.com/tzutalin/labelImg;
++      license = licenses.mit;
++      platforms = platforms.linux;
++      maintainers = [ maintainers.cmcdragonkai ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0e07f2374482..fbb5d864e88b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12428,6 +12428,8 @@ with pkgs;
+ 
+   lwan = callPackage ../servers/http/lwan { };
+ 
++  labelImg = callPackage ../applications/science/machine-learning/labelimg { };
++
+   mailman = callPackage ../servers/mail/mailman { };
+ 
+   mattermost = callPackage ../servers/mattermost { };
