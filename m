@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
-Date: Fri, 27 Apr 2018 17:07:52 +0000
-Message-ID: <39599.r116012779@nixpkgs.nixlore.dev>
-In-Reply-To: <39599@nixpkgs.nixlore.dev>
-References: <39599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cysignals: 1.6.9 -> 1.7.1
+Date: Fri, 27 Apr 2018 17:17:44 +0000
+Message-ID: <39614.merged.1524849464@nixpkgs.nixlore.dev>
+In-Reply-To: <39614@nixpkgs.nixlore.dev>
+References: <39614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#pullrequestreview-116012779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39614
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer 2 seperate commits.
+Merged into master as d22ed1a0472c08141e53091f4ffff6033ea7cbfb.
