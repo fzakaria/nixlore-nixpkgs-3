@@ -1,25 +1,28 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vivaldi-ffmpeg-codecs build fails
-Date: Fri, 27 Apr 2018 12:40:46 +0000
-Message-ID: <39590.c384958401@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 12:43:02 +0000
+Message-ID: <39590.c384958913@nixpkgs.nixlore.dev>
 In-Reply-To: <39590@nixpkgs.nixlore.dev>
 References: <39590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39590#issuecomment-384958401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39590#issuecomment-384958913
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that `xlocale.h` was removed in `glibc 2.26+`.
-Here it is in the [changelog](https://sourceware.org/ml/libc-alpha/2017-08/msg00010.html):
-> * The nonstandard header <xlocale.h> has been removed.  Most programs should
->   use <locale.h> instead.  If you have a specific need for the definition of
->   locale_t with no other declarations, please contact
->   libc-alpha@sourceware.org and explain.
->
-
-Here was a fix for `libc++`: https://github.com/llvm-mirror/libcxx/commit/6e02e89f65ca1ca1d6ce30fbc557563164dd327e
-
-And the helpful thread: https://www.linuxquestions.org/questions/slackware-14/no-luck-with-libc-on-current-xlocale-h-missing-4175612648/
+I tried bluntly update the chromium source where codecs stored. But it failed:
+```
+source root is chromium-65.0.3325.18
+setting SOURCE_DATE_EPOCH to timestamp 1516911185 of file chromium-65.0.3325.18/skia/ext/skia_commit_hash.h
+patching sources
+applying patch /nix/store/wkc502916v4spj8rlsfmfyi507wci0mw-chromium-gn-bootstrap-r14.patch
+patching file tools/gn/bootstrap/bootstrap.py
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+Apply anyway? [n]
+Skipping patch.
+patch unexpectedly ends in middle of line
+2 out of 2 hunks ignored -- saving rejects to file tools/gn/bootstrap/bootstrap.py.rej
+builder for '/nix/store/kpf5424vly9yxhfkqibkjikg3isz64z2-vivaldi-ffmpeg-codecs-65.0.3325.18.drv' failed with exit code 1
+```
