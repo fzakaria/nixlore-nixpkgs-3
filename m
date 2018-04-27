@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
-Date: Fri, 27 Apr 2018 12:39:57 +0000
-Message-ID: <39597.c384958214@nixpkgs.nixlore.dev>
-In-Reply-To: <39597@nixpkgs.nixlore.dev>
-References: <39597@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi-ffmpeg-codecs build fails
+Date: Fri, 27 Apr 2018 12:40:46 +0000
+Message-ID: <39590.c384958401@nixpkgs.nixlore.dev>
+In-Reply-To: <39590@nixpkgs.nixlore.dev>
+References: <39590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-384958214
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39590#issuecomment-384958401
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39597&attempt_id=1530558c-96bb-4a4d-8551-46851233654c)
+I found that `xlocale.h` was removed in `glibc 2.26+`.
+Here it is in the [changelog](https://sourceware.org/ml/libc-alpha/2017-08/msg00010.html):
+> * The nonstandard header <xlocale.h> has been removed.  Most programs should
+>   use <locale.h> instead.  If you have a specific need for the definition of
+>   locale_t with no other declarations, please contact
+>   libc-alpha@sourceware.org and explain.
+>
 
-Attempted: vagrant
+Here was a fix for `libc++`: https://github.com/llvm-mirror/libcxx/commit/6e02e89f65ca1ca1d6ce30fbc557563164dd327e
 
-Partial log (click to expand)
-```
-  Gem home: /nix/store/arniag4gf7r8v7075609bs30mlwshz96-ruby2.4.4-rest-client-2.0.2/lib/ruby/gems/2.4.0
-Successfully installed rest-client-2.0.2
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/arniag4gf7r8v7075609bs30mlwshz96-ruby2.4.4-rest-client-2.0.2
-patching script interpreter paths in /nix/store/arniag4gf7r8v7075609bs30mlwshz96-ruby2.4.4-rest-client-2.0.2
-/nix/store/arniag4gf7r8v7075609bs30mlwshz96-ruby2.4.4-rest-client-2.0.2/lib/ruby/gems/2.4.0/gems/rest-client-2.0.2/bin/restclient: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/qpjg6751fxzg9xrpr7q5p7x0y9sq4m5d-ruby-2.4.4/bin/ruby"
-checking for references to /build in /nix/store/arniag4gf7r8v7075609bs30mlwshz96-ruby2.4.4-rest-client-2.0.2...
-cannot build derivation '/nix/store/c3k4rmhxdsl12vmzpwqw9q6iv68gclcn-vagrant-2.0.4.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/c3k4rmhxdsl12vmzpwqw9q6iv68gclcn-vagrant-2.0.4.drv' failed
-```
+And the helpful thread: https://www.linuxquestions.org/questions/slackware-14/no-luck-with-libc-on-current-xlocale-h-missing-4175612648/
