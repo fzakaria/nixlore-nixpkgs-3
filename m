@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Fri, 27 Apr 2018 20:39:26 +0000
-Message-ID: <39464.r116076637@nixpkgs.nixlore.dev>
-In-Reply-To: <39464@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos manual: Fix typo in Syntax Summary
+Date: Fri, 27 Apr 2018 21:10:27 +0000
+Message-ID: <39431.merged.1524863427@nixpkgs.nixlore.dev>
+In-Reply-To: <39431@nixpkgs.nixlore.dev>
+References: <39431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#pullrequestreview-116076637
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39431
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Merged into master as 06a3f2033fc9f4be35793690416f1cef3d4f9792.
