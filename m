@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python35, python36: fix reading large files on darwin
-Date: Fri, 27 Apr 2018 21:49:48 +0000
-Message-ID: <39627.c385103016@nixpkgs.nixlore.dev>
-In-Reply-To: <39627@nixpkgs.nixlore.dev>
-References: <39627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: propagate `curl` and `unzip` dependencies
+Date: Fri, 27 Apr 2018 22:10:57 +0000
+Message-ID: <39619.c385107004@nixpkgs.nixlore.dev>
+In-Reply-To: <39619@nixpkgs.nixlore.dev>
+References: <39619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39627#issuecomment-385103016
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39619#issuecomment-385107004
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And python2 is not affected. I checked with dtruss and it doesn't seem to call the read syscall.
+@Ekleog usually higher is better. But I am not sure what this would mean for ocaml. It could be that some projects wants older ocaml versions and need to be pinned to that.
+@vbgl might have better insights what needs to be done.
