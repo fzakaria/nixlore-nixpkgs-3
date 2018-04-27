@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: Add the kvm2 driver
-Date: Fri, 27 Apr 2018 07:58:21 +0000
-Message-ID: <39438.c384895579@nixpkgs.nixlore.dev>
-In-Reply-To: <39438@nixpkgs.nixlore.dev>
-References: <39438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 2.4.2 -> 2.4.3
+Date: Fri, 27 Apr 2018 08:00:00 +0000
+Message-ID: <39553.merged.1524816000@nixpkgs.nixlore.dev>
+In-Reply-To: <39553@nixpkgs.nixlore.dev>
+References: <39553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438#issuecomment-384895579
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39553
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git dependency fails to build for me.
-@GrahamcOfBorg build minikube
+Merged into master as cbc65601221db56198aadc5b8e2a1f0399a43894.
