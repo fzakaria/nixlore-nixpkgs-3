@@ -1,34 +1,34 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] php56: 5.6.35 -> 5.6.36
-Date: Fri, 27 Apr 2018 07:29:06 +0000
-Message-ID: <39591.patch.51190e4d8c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] php70: 7.0.29 -> 7.0.30
+Date: Fri, 27 Apr 2018 07:29:07 +0000
+Message-ID: <39591.patch.bd547f6688e7@nixpkgs.nixlore.dev>
 In-Reply-To: <39591@nixpkgs.nixlore.dev>
 References: <39591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39591/commits/51190e4d8c2f83aeb7da135f179997268ca1184f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39591/commits/bd547f6688e75b45278a0d5b28a4dae1762c4728
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: http://www.php.net/ChangeLog-5.php#5.6.36
+Changelog: http://www.php.net/ChangeLog-7.php#7.0.30
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 7cb9b4dea7f6..b128224e6b7a 100644
+index b128224e6b7a..a5afd5878f56 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -338,8 +338,8 @@ let
- 
- in {
-   php56 = generic {
--    version = "5.6.35";
--    sha256 = "14ivsxdny0s7qm9pf773pafs8xzlzzpmaz039lwymn11rblsfy7f";
-+    version = "5.6.36";
-+    sha256 = "0ahp9vk33dpsqgld0gg4npff67v0l39hs3wk5dm6h3lablzhwsk2";
+@@ -343,8 +343,8 @@ in {
    };
  
    php70 = generic {
+-    version = "7.0.29";
+-    sha256 = "1g1z1nhnmq0idsb9rfb46cdddfimaacw3yal291i2ypzqpal54cq";
++    version = "7.0.30";
++    sha256 = "0l0bhnlgxmfl7mrdykmxfl53simxsksdcnbg5ymqz6r31i03hgr1";
+   };
+ 
+   php71 = generic {
