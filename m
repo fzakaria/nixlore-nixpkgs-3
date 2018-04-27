@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 5.15.0 -> 5.16.0
-Date: Fri, 27 Apr 2018 19:54:28 +0000
-Message-ID: <39601.merged.1524858868@nixpkgs.nixlore.dev>
-In-Reply-To: <39601@nixpkgs.nixlore.dev>
-References: <39601@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't build
+Date: Fri, 27 Apr 2018 19:56:17 +0000
+Message-ID: <39607.c385077543@nixpkgs.nixlore.dev>
+In-Reply-To: <39607@nixpkgs.nixlore.dev>
+References: <39607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39601
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39607#issuecomment-385077543
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ea98e25f01c3f6eeca99c8acb83bfd67d5d3737.
+This looks like the offending line: https://github.com/NixOS/nixpkgs/blob/1ba44cc9573266cd1bef4383accddab5aac6a818/pkgs/development/compilers/glslang/default.nix#L20
+
+This could be related to what file system you are using?
