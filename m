@@ -1,23 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gams: init at 25.02
-Date: Fri, 27 Apr 2018 13:41:25 +0000
-Message-ID: <39603.rc184689964@nixpkgs.nixlore.dev>
-In-Reply-To: <39603.rc184688630@nixpkgs.nixlore.dev>
-References: <39603@nixpkgs.nixlore.dev> <39603.rc184688630@nixpkgs.nixlore.dev>
+Subject: Re: USB redirect still broken in virt-viewer
+Date: Fri, 27 Apr 2018 13:43:43 +0000
+Message-ID: <39596.c384974009@nixpkgs.nixlore.dev>
+In-Reply-To: <39596@nixpkgs.nixlore.dev>
+References: <39596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r184689964
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39596#issuecomment-384974009
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -637,6 +637,11 @@ with pkgs;
->  
->    genymotion = callPackage ../development/mobile/genymotion { };
->  
-> +  gams = callPackage ../tools/misc/gams {
-> +    license = config.gams.license;
-
-Ah, its the license file for running the software. You should add a module (take a look at nixos/modules/programs) to document the option.
+It would be propagated to the profile you installed the package – if you added a package to `/run/current-system/sw` using `environment.systemPackages`, it would appear there as well. Obviously it does not help when running from other profiles (and it should not, for security reasons) but it works well for the system profile.
