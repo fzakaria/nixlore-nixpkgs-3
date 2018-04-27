@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aangifte: remove ancient versions
-Date: Fri, 27 Apr 2018 07:55:59 +0000
-Message-ID: <39594.rc184616599@nixpkgs.nixlore.dev>
-In-Reply-To: <39594.patch.f2a15f747a41@nixpkgs.nixlore.dev>
-References: <39594@nixpkgs.nixlore.dev> <39594.patch.f2a15f747a41@nixpkgs.nixlore.dev>
+Subject: Re: `azure-image` doesn't build with nixos-unstable-small
+Date: Fri, 27 Apr 2018 07:56:50 +0000
+Message-ID: <39581.c384895256@nixpkgs.nixlore.dev>
+In-Reply-To: <39581@nixpkgs.nixlore.dev>
+References: <39581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39594#discussion_r184616599
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39581#issuecomment-384895256
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/taxes/aangifte-2006/builder.sh b/pkgs/applications/taxes/aangifte-2006/builder.sh
-> @@ -1,17 +0,0 @@
-> -source $stdenv/setup
+> It seems that I can build images on one of my local machines. Must be an oddity of running qemu in an Azure VM or something? 
 
-classy
+That's almost certainly it. Nested hardware accelerated virtualization seems just to be horribly broken in Linux.
