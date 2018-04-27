@@ -1,38 +1,33 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: Allow RequiredForOnline field in [Link] section
-Date: Fri, 27 Apr 2018 16:40:55 +0000
-Message-ID: <39613.patch.65c1cfce3f72@nixpkgs.nixlore.dev>
-In-Reply-To: <39613@nixpkgs.nixlore.dev>
-References: <39613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cysignals: 1.6.9 -> 1.7.1
+Date: Fri, 27 Apr 2018 16:44:20 +0000
+Message-ID: <39614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39613/commits/65c1cfce3f72436a3a9fcba8053f6a7a5c6e078e
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39614
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously missing.
----
- nixos/modules/system/boot/networkd.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index eea10613ea58..e95ca27914ec 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -146,12 +146,13 @@ let
-   # .network files have a [Link] section with different options than in .netlink files
-   checkNetworkLink = checkUnitConfig "Link" [
-     (assertOnlyFields [
--      "MACAddress" "MTUBytes" "ARP" "Unmanaged"
-+      "MACAddress" "MTUBytes" "ARP" "Unmanaged" "RequiredForOnline"
-     ])
-     (assertMacAddress "MACAddress")
-     (assertByteFormat "MTUBytes")
-     (assertValueOneOf "ARP" boolValues)
-     (assertValueOneOf "Unmanaged" boolValues)
-+    (assertValueOneOf "RquiredForOnline" boolValues)
-   ];
- 
- 
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39614
+base-commit: 900cec79a0aaf0628f855ec71d0ecf3145a67d3e
