@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
-Date: Fri, 27 Apr 2018 17:07:25 +0000
-Message-ID: <39599.rc184748709@nixpkgs.nixlore.dev>
-In-Reply-To: <39599.patch.4e79f2fb42e5@nixpkgs.nixlore.dev>
-References: <39599@nixpkgs.nixlore.dev> <39599.patch.4e79f2fb42e5@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 17:07:52 +0000
+Message-ID: <39599.r116012779@nixpkgs.nixlore.dev>
+In-Reply-To: <39599@nixpkgs.nixlore.dev>
+References: <39599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#discussion_r184748709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#pullrequestreview-116012779
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/opentimestamps-client/default.nix b/pkgs/tools/misc/opentimestamps-client/default.nix
-> @@ -1,19 +1,19 @@
-> [...]
->  
->  buildPythonApplication rec {
->    name = "opentimestamps-client-${version}";
-> -  version = "0.5.1";
-> +  version = "0.6.0";
->    disabled = (!isPy3k);
->  
->    src = fetchFromGitHub {
-
-`fetchPypi`
+I'd prefer 2 seperate commits.
