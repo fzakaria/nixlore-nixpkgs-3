@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 5.6.35 -> 5.6.36, 7.0.29 -> 7.0.30, 7.1.16 -> 7.1.17
-Date: Fri, 27 Apr 2018 08:04:41 +0000
-Message-ID: <39591.c384897040@nixpkgs.nixlore.dev>
-In-Reply-To: <39591@nixpkgs.nixlore.dev>
-References: <39591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 1.0.0 -> 1.1.0
+Date: Fri, 27 Apr 2018 08:05:49 +0000
+Message-ID: <39568.c384897324@nixpkgs.nixlore.dev>
+In-Reply-To: <39568@nixpkgs.nixlore.dev>
+References: <39568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39591#issuecomment-384897040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39568#issuecomment-384897324
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39591&attempt_id=873ccdb3-a49f-493c-98f3-77dad7433159)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39568&attempt_id=e006faff-7ac7-4df5-b61c-1eb303ff1874)
 
-Attempted: php56, php70, php71
+Attempted: pspg
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/v12q5qpsp8i2dc4gv6f6k60livvqhsm8-php-7.0.30-dev
-checking for references to /build in /nix/store/v12q5qpsp8i2dc4gv6f6k60livvqhsm8-php-7.0.30-dev...
-moving /nix/store/y20a0apafkl28islc9g5463fcr90mgvn-php-7.1.17/sbin/* to /nix/store/y20a0apafkl28islc9g5463fcr90mgvn-php-7.1.17/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/x5yy43n3zyfl3rfpznwr9p0bxh4zahf5-php-7.1.17-dev
-strip is /nix/store/j7d4mr0ikv974ig7yzhknpsq288js4bs-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/x5yy43n3zyfl3rfpznwr9p0bxh4zahf5-php-7.1.17-dev
-checking for references to /build in /nix/store/x5yy43n3zyfl3rfpznwr9p0bxh4zahf5-php-7.1.17-dev...
-/nix/store/zhwz8b9f8i0n07l7pmji712ngqmcrmlp-php-5.6.36
-/nix/store/3aridc5jiw2a8l0rx2hz8wvafap5xszj-php-7.0.30
-/nix/store/y20a0apafkl28islc9g5463fcr90mgvn-php-7.1.17
+install flags: install SHELL=/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash PREFIX=/nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0 PKG_CONFIG=/nix/store/ms8zi9sndgcgvmm07j6v2cknjh8x249j-pkg-config-0.29.2/bin/pkg-config
+tools/install.sh bin pspg "/nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0/bin"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0
+shrinking /nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0/bin/pspg
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0/bin
+patching script interpreter paths in /nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0
+checking for references to /build in /nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0...
+/nix/store/4djzxfiwlqb5fn8w0239rx9vfl6hp035-pspg-1.1.0
 ```
