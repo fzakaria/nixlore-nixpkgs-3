@@ -1,15 +1,17 @@
-From: "lozuwa" <lozuwa@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: production.py setting not migrating nor collectstatic files properly & OSError: [Errno 30] Read-only file system
-Date: Fri, 27 Apr 2018 04:28:13 +0000
-Message-ID: <38926.c384860598@nixpkgs.nixlore.dev>
-In-Reply-To: <38926@nixpkgs.nixlore.dev>
-References: <38926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oauth2_proxy: refactor service
+Date: Fri, 27 Apr 2018 15:02:19 +0000
+Message-ID: <39002.r115971841@nixpkgs.nixlore.dev>
+In-Reply-To: <39002@nixpkgs.nixlore.dev>
+References: <39002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38926#issuecomment-384860598
-X-GitHub-Login: lozuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39002#pullrequestreview-115971841
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change STATIC_URL = '/static/' to STATIC_URL = 'static/'
+Approved.
+
+Reviewed-by: mkaito <mkaito@users.noreply.github.com>
