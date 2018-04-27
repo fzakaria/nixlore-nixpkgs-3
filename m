@@ -1,17 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixOS module for spice-gtk usb redirection
-Date: Fri, 27 Apr 2018 20:27:09 +0000
-Message-ID: <39618.c385085057@nixpkgs.nixlore.dev>
-In-Reply-To: <39618@nixpkgs.nixlore.dev>
-References: <39618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix typo in cross-compilation docs
+Date: Fri, 27 Apr 2018 20:31:47 +0000
+Message-ID: <39623.merged.1524861107@nixpkgs.nixlore.dev>
+In-Reply-To: <39623@nixpkgs.nixlore.dev>
+References: <39623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39618#issuecomment-385085057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39623
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I remember correctly, in `spice-gtk` they have a helper program that needs to run setuid root to set device ACLs but internally uses polkit to authenticate the user's access to the usb devices. Last time I tried, both a  setuid wrapper and the polkit action were needed for this to work. And I believe upstream docs mention that somewhere. Don't really understand why they do this...
-
-But I'll try again without wrapper when implementing the module.
+Merged into master as 7b75efa231e6e68c8e08d3f3eebff8ab30986ede.
