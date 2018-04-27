@@ -1,20 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
-Date: Fri, 27 Apr 2018 20:55:45 +0000
-Message-ID: <39599.c385091742@nixpkgs.nixlore.dev>
-In-Reply-To: <39599@nixpkgs.nixlore.dev>
-References: <39599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bspwm: 0.9.4 -> 0.9.5
+Date: Fri, 27 Apr 2018 20:57:29 +0000
+Message-ID: <39626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#issuecomment-385091742
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39626
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could prepare a patch to remove all redunant name definitions. Would that be helpful?
+###### Motivation for this change
+Upstream update
 
-I'm not sure it's necessary. There's no huge advantage in having no `name`, so I think it's okay to use it for new/updated packages only.
-However, if you feel like doing a PR, don't hesitate.
+###### Things done
 
-Btw, I think the more important thing to do is moving all packages out of `python-packages.nix`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39626
+base-commit: 7b75efa231e6e68c8e08d3f3eebff8ab30986ede
