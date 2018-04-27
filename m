@@ -1,36 +1,33 @@
-From: "Ruben Maher" <ruben@maher.fyi>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] awsebcli: 3.12.3 -> 3.12.4
-Date: Fri, 27 Apr 2018 01:03:07 +0000
-Message-ID: <39583.patch.e8dcf87007ce@nixpkgs.nixlore.dev>
-In-Reply-To: <39583@nixpkgs.nixlore.dev>
-References: <39583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update email address
+Date: Fri, 27 Apr 2018 01:07:43 +0000
+Message-ID: <39584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39583/commits/e8dcf87007cea397304289c723fab1e2898c7a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39584
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/awsebcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
-index 5f847e7eb907..b55ac457305b 100644
---- a/pkgs/tools/virtualization/awsebcli/default.nix
-+++ b/pkgs/tools/virtualization/awsebcli/default.nix
-@@ -54,11 +54,11 @@ let
-   };
- in with localPython.pkgs; buildPythonApplication rec {
-   pname = "awsebcli";
--  version = "3.12.3";
-+  version = "3.12.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0jj6xhvsrgvc5pm05zbd95zvx36ssywq70j6q1kzcdv1flfzzyp9";
-+    sha256 = "128dgxyz2bgl3r4jdkbmjs280004bm0dwzln7p6ly3yjs2x37jl6";
-   };
- 
-   checkInputs = [
+Trying to move away from .au ccTLD.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39584
+base-commit: 88695c6e9497c018d0565b4078f4dc1acd280afd
