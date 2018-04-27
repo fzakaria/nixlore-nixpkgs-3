@@ -1,34 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: 3.17.11 -> 3.18.3
-Date: Fri, 27 Apr 2018 22:55:52 +0000
-Message-ID: <39625.c385113989@nixpkgs.nixlore.dev>
-In-Reply-To: <39625@nixpkgs.nixlore.dev>
-References: <39625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conglomerate: init at 2017-09-10
+Date: Fri, 27 Apr 2018 22:58:15 +0000
+Message-ID: <39630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39625#issuecomment-385113989
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39630
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get:
+###### Motivation for this change
 
-```console
-$ nix-review pr 39625
-...
-these derivations will be built:
-  /nix/store/vq381g9yb9baizlv36lbz8rqjg70yw31-hplip-3.18.4-plugin.run.drv
-  /nix/store/0s67dwzvigpcrf5m1c1j1600cnilvzm3-hplip-3.18.4.drv
-building '/nix/store/vq381g9yb9baizlv36lbz8rqjg70yw31-hplip-3.18.4-plugin.run.drv'...
-trying https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-3.18.4-plugin.run
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download hplip-3.18.4-plugin.run from any mirror
-builder for '/nix/store/vq381g9yb9baizlv36lbz8rqjg70yw31-hplip-3.18.4-plugin.run.drv' failed with exit code 1
-cannot build derivation '/nix/store/0s67dwzvigpcrf5m1c1j1600cnilvzm3-hplip-3.18.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/0s67dwzvigpcrf5m1c1j1600cnilvzm3-hplip-3.18.4.drv' failed
-The invocation of 'nix-shell --no-out-link --keep-going --max-jobs 4 --option build-use-sandbox true --run true -p hplipWithPlugin_3_16_11 -p hplip -p hplipWithPlugin' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39630
+base-commit: 00ddbc8196fd05439009eee256ac824a56e98a8c
