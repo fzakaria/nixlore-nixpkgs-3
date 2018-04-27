@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Benjamin Smith" <polynomial@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
-Date: Fri, 27 Apr 2018 09:56:17 +0000
-Message-ID: <39597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bundler: 1.14.6 -> 1.16.1
+Date: Fri, 27 Apr 2018 09:56:18 +0000
+Message-ID: <39597.patch.c56c0ac945f0@nixpkgs.nixlore.dev>
+In-Reply-To: <39597@nixpkgs.nixlore.dev>
+References: <39597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597/commits/c56c0ac945f0db2cbb4fcc1dcf4764d6b7f493f2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39597
-base-commit: ce929e6a92ea9f32bf618d9f73acec2d4fe4dccf
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 6ba1d5f10ec1..0c754fcfe3bc 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "1.14.6";
+-  source.sha256 = "0h3x2csvlz99v2ryj1w72vn6kixf7rl35lhdryvh7s49brnj0cgl";
++  version = "1.16.1";
++  source.sha256 = "42b8e0f57093e1d10c15542f956a871446b759e7969d99f91caf3b6731c156e8";
+   dontPatchShebangs = true;
+ 
+   postFixup = ''
