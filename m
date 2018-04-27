@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpfr update
-Date: Fri, 27 Apr 2018 18:57:39 +0000
-Message-ID: <39578.merged.1524855459@nixpkgs.nixlore.dev>
-In-Reply-To: <39578@nixpkgs.nixlore.dev>
-References: <39578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: propagate `curl` and `unzip` dependencies
+Date: Fri, 27 Apr 2018 18:59:58 +0000
+Message-ID: <39619.c385063978@nixpkgs.nixlore.dev>
+In-Reply-To: <39619@nixpkgs.nixlore.dev>
+References: <39619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39578
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39619#issuecomment-385063978
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d95d1ddd818400c17572da8260395efe8261ec6.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39619&attempt_id=b48ffc8b-7bc0-4b1b-a3cb-34a254d65a73)
+
+Attempted: opam
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2
+shrinking /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2/bin/opam-admin
+shrinking /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2/bin/opam-installer
+shrinking /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2/bin/.opam-wrapped
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2/bin
+patching script interpreter paths in /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2
+checking for references to /build in /nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2...
+/nix/store/86fw4jzi9hv9a3wj6d9mf62q1da1500i-opam-1.2.2
+```
