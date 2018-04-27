@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] masterpdfeditor: use autoPatchelfHook
-Date: Fri, 27 Apr 2018 11:56:17 +0000
-Message-ID: <39592.c384948824@nixpkgs.nixlore.dev>
-In-Reply-To: <39592@nixpkgs.nixlore.dev>
-References: <39592@nixpkgs.nixlore.dev>
+Subject: Re: `azure-image` doesn't build with nixos-unstable-small
+Date: Fri, 27 Apr 2018 12:06:33 +0000
+Message-ID: <39581.c384950881@nixpkgs.nixlore.dev>
+In-Reply-To: <39581@nixpkgs.nixlore.dev>
+References: <39581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39592#issuecomment-384948824
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39581#issuecomment-384950881
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39592&attempt_id=f2ae05f7-0d2d-43b0-ae50-53a78a80b74c)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: masterpdfeditor
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Yeah, I've also found that nested virtualization has basically stopped working entirely for me in the past year or so.
