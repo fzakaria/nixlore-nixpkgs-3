@@ -1,17 +1,27 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oauth2_proxy: refactor service
-Date: Fri, 27 Apr 2018 15:02:19 +0000
-Message-ID: <39002.r115971841@nixpkgs.nixlore.dev>
-In-Reply-To: <39002@nixpkgs.nixlore.dev>
-References: <39002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Youtrack package and service
+Date: Fri, 27 Apr 2018 15:20:51 +0000
+Message-ID: <39008.rc184720533@nixpkgs.nixlore.dev>
+In-Reply-To: <39008.rc181750489@nixpkgs.nixlore.dev>
+References: <39008@nixpkgs.nixlore.dev> <39008.rc181750489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39002#pullrequestreview-115971841
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39008#discussion_r184720533
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +      home = cfg.statePath;
+> +      createHome = true;
+> +      group = "youtrack";
+> +    };
+> +
+> +    users.groups.youtrack = {};
+> +
+> +    services.nginx = mkIf (cfg.virtualHost != null) {
 
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+It is made optional.
