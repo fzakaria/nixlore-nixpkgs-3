@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-2.10.5: initial commit
-Date: Fri, 27 Apr 2018 15:14:09 +0000
-Message-ID: <39604.c385000935@nixpkgs.nixlore.dev>
-In-Reply-To: <39604@nixpkgs.nixlore.dev>
-References: <39604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
+Date: Fri, 27 Apr 2018 15:16:35 +0000
+Message-ID: <39580.c385001736@nixpkgs.nixlore.dev>
+In-Reply-To: <39580@nixpkgs.nixlore.dev>
+References: <39580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39604#issuecomment-385000935
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#issuecomment-385001736
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that there's also a rocketchat web app, which on NixOS would be implemented as a service, there will need to be a way to distinguish the server side package (which doesn't exist yet) from this desktop app package: Because typically services, say postgres, have packages in the top-level.
-
-As an example, this package can be named rocketchat-desktop while rocketchat could refer to the web app. Or, this package name can stay and the web app package be the one to take the rename.
+@edolstra has talked about at various points trying to avoid non-packages on the top level, all things equal. I'm somewhat sympathetic---and while various functions are sort of ad-hoc exception, use flags would be a whole class of non-packages on the top level. Maybe we could put these all in `options.*`, and to a trick [like we do with `xorg` in `splice.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/splice.nix#L39) so `callPackage` sees them?
