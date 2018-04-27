@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: 2.7.0 -> 2.7.3
-Date: Fri, 27 Apr 2018 18:15:14 +0000
-Message-ID: <39444.merged.1524852914@nixpkgs.nixlore.dev>
-In-Reply-To: <39444@nixpkgs.nixlore.dev>
-References: <39444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packagekit: 1.1.9 -> 1.1.10
+Date: Fri, 27 Apr 2018 18:19:44 +0000
+Message-ID: <39532.merged.1524853184@nixpkgs.nixlore.dev>
+In-Reply-To: <39532@nixpkgs.nixlore.dev>
+References: <39532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39444
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39532
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e886206148ac42a844a75bd6726c392f9a1d383d.
+Merged into master as d0cf82cf85a1a74bbab9c89f2af9b2b18a673b0f.
