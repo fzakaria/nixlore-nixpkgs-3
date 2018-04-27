@@ -1,16 +1,16 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: init at v10.0.0
-Date: Fri, 27 Apr 2018 04:46:48 +0000
-Message-ID: <39564.c384862854@nixpkgs.nixlore.dev>
-In-Reply-To: <39564@nixpkgs.nixlore.dev>
-References: <39564@nixpkgs.nixlore.dev>
+Subject: Re: `azure-agent` needs to be updated to 2.2.x
+Date: Fri, 27 Apr 2018 06:34:36 +0000
+Message-ID: <39582.c384878435@nixpkgs.nixlore.dev>
+In-Reply-To: <39582@nixpkgs.nixlore.dev>
+References: <39582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39564#issuecomment-384862854
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39582#issuecomment-384878435
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just doing the same thing :)
-Thanks for your first contribution to nixpkgs! Welcome on board. :clinking_glasses:
+@colemickens We do have a slightly more recent version of waagent package. Did not have time to finish testing it so I did not open the PR. It is based on this branch: https://github.com/jbgi/WALinuxAgent/tree/nixos
+Will push my nixpkgs branch shortly.
