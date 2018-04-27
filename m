@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: add C++ compiler support for distutils
-Date: Fri, 27 Apr 2018 21:30:20 +0000
-Message-ID: <39576.c385099369@nixpkgs.nixlore.dev>
-In-Reply-To: <39576@nixpkgs.nixlore.dev>
-References: <39576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
+Date: Fri, 27 Apr 2018 21:31:06 +0000
+Message-ID: <39599.merged.1524864666@nixpkgs.nixlore.dev>
+In-Reply-To: <39599@nixpkgs.nixlore.dev>
+References: <39599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39576#issuecomment-385099369
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've verified that ```hasDistutilsCxxPatch``` is needed for tests of ```python3Packages.cython``` to succeed (same as I was previously seeing for ```python2Packages.cython```). Perhaps this was not caught in #27649 since the tests were completely disabled until recently (#37396).
+Merged into master as ac0ee0c83780080810238019f1ed718751ed5113.
