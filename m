@@ -1,36 +1,36 @@
 From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: cupsd module overrides LogLevel
-Date: Fri, 27 Apr 2018 16:22:36 +0000
-Message-ID: <39611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cupsd: Introduce services.printing.logLevel option
+Date: Fri, 27 Apr 2018 16:38:44 +0000
+Message-ID: <39612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39612
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The documentation for the `services.printing.extraConf` option suggests that it can b used to set the `LogLevel`. However, the initial value of `services.printing.extraConf` also includes `LogLevel`, overriding the value potentially given by the user.
+Previously we indirectly suggested that the user use
+services.printing.extraConf to set this, but this doesn't work with the
+default merge ordering. Fix this by making it an independent option.
+Fixes #39611.
 
-### Steps to reproduce
+###### Things done
 
-Try setting `services.printing.extraConf = "LogLevel debug2"` and be surprised when `journalctl -u cupsd` produces no more output than it did previously. Examine `/etc/cups/cupsd.conf` and find that `LogLevel info` in the initial value of `services.printing.extraConf` appears after the overridden value.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.36, NixOS, 18.09.git.bea11a3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos, nixpkgs"`
- - channels(ben): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39611
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39612
+base-commit: f13873f35aaff640e8cf16f3dd9dce01f6661687
