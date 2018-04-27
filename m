@@ -1,42 +1,32 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hplip: 3.17.11 -> 3.18.3
-Date: Fri, 27 Apr 2018 20:33:41 +0000
-Message-ID: <39625.patch.8a07916fa965@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hplipWithPlugin_3_16_11: Refer to correct base derivation
+Date: Fri, 27 Apr 2018 20:33:42 +0000
+Message-ID: <39625.patch.89001d8d158c@nixpkgs.nixlore.dev>
 In-Reply-To: <39625@nixpkgs.nixlore.dev>
 References: <39625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39625/commits/8a07916fa965d752d929890c4621823401862ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39625/commits/89001d8d158ca0040084811c6f517416ddc2c7d9
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This appears to be a cut-and-paste error.
 ---
- pkgs/misc/drivers/hplip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index b18ae7762df2..91be6cf743a4 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -11,16 +11,16 @@
- let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31a1acff06ee..cf2d9e9db3ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20632,7 +20632,7 @@ with pkgs;
  
-   name = "hplip-${version}";
--  version = "3.17.11";
-+  version = "3.18.3";
+   hplip_3_16_11 = callPackage ../misc/drivers/hplip/3.16.11.nix { };
  
-   src = fetchurl {
-     url = "mirror://sourceforge/hplip/${name}.tar.gz";
--    sha256 = "0xda7x7xxjvzn1l0adlvbwcw21crq1r3r79bkf94q3m5i6abx49g";
-+    sha256 = "0x5xs86v18w46rxz5whc15bl4fb7p4km6xqjpwzclp83nl7rl01y";
-   };
+-  hplipWithPlugin_3_16_11 = hplip.override { withPlugin = true; };
++  hplipWithPlugin_3_16_11 = hplip_3_16_11.override { withPlugin = true; };
  
-   plugin = fetchurl {
-     url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
--    sha256 = "0vqhwqc33vxncdhbzdchbgrcrxvkwnp7rc2hkswwn9da112s0c9w";
-+    sha256 = "11nc3cifhd2h2c7p0dr2jjzrg3fd5j43ih1wy0m186l6wcgdjssw";
-   };
+   hyperfine = callPackage ../tools/misc/hyperfine { };
  
-   hplipState = substituteAll {
