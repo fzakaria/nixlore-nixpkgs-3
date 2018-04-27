@@ -1,15 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cysignals: 1.6.9 -> 1.7.1
-Date: Fri, 27 Apr 2018 17:03:06 +0000
-Message-ID: <39614.c385032671@nixpkgs.nixlore.dev>
-In-Reply-To: <39614@nixpkgs.nixlore.dev>
-References: <39614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
+Date: Fri, 27 Apr 2018 17:06:08 +0000
+Message-ID: <39599.rc184748394@nixpkgs.nixlore.dev>
+In-Reply-To: <39599.patch.5c7b7c360be8@nixpkgs.nixlore.dev>
+References: <39599@nixpkgs.nixlore.dev> <39599.patch.5c7b7c360be8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39614#issuecomment-385032671
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#discussion_r184748394
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message fixed.
+> diff --git a/pkgs/development/python-modules/opentimestamps/default.nix b/pkgs/development/python-modules/opentimestamps/default.nix
+> @@ -3,14 +3,14 @@
+>  
+>  buildPythonPackage rec {
+>    name = "opentimestamps-${version}";
+
+Please specify `pname` instead
