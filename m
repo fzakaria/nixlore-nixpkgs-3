@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kcov: 34 -> 35
-Date: Fri, 27 Apr 2018 20:40:59 +0000
-Message-ID: <39624.c385088250@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 20:41:02 +0000
+Message-ID: <39624.c385088264@nixpkgs.nixlore.dev>
 In-Reply-To: <39624@nixpkgs.nixlore.dev>
 References: <39624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39624#issuecomment-385088250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39624#issuecomment-385088264
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39624&attempt_id=bef6642a-85c2-4158-8b38-1ddc55566d9f)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39624&attempt_id=0342d4c4-c880-47a9-b125-1bed464b92e1)
 
 Attempted: kcov
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
-shrinking /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin/kcov
-shrinking /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin/kcov-system-daemon
-gzipping man pages under /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin
-patching script interpreter paths in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
-checking for references to /build in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35...
-/nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
+                                                ^~~~~~~~~~~
+                                                ADJ_STATUS
+make[2]: *** [src/CMakeFiles/kcov.dir/build.make:708: src/CMakeFiles/kcov.dir/engines/ptrace.cc.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:244: src/CMakeFiles/kcov-system-daemon.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:207: src/CMakeFiles/kcov.dir/all] Error 2
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/n5p0326sqza7r9y9izwcav7k2i7syvg4-kcov-35.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/n5p0326sqza7r9y9izwcav7k2i7syvg4-kcov-35.drv' failed
 ```
