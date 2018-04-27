@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentimestamps: 0.2.1 -> 0.3.0, opentimestamps-client: 0.5.1 -> 0.6.0
-Date: Fri, 27 Apr 2018 21:15:40 +0000
-Message-ID: <39599.c385096344@nixpkgs.nixlore.dev>
-In-Reply-To: <39599@nixpkgs.nixlore.dev>
-References: <39599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: add C++ compiler support for distutils
+Date: Fri, 27 Apr 2018 21:30:20 +0000
+Message-ID: <39576.c385099369@nixpkgs.nixlore.dev>
+In-Reply-To: <39576@nixpkgs.nixlore.dev>
+References: <39576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39599#issuecomment-385096344
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39576#issuecomment-385099369
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed. Thanks for your patience!
+I've verified that ```hasDistutilsCxxPatch``` is needed for tests of ```python3Packages.cython``` to succeed (same as I was previously seeing for ```python2Packages.cython```). Perhaps this was not caught in #27649 since the tests were completely disabled until recently (#37396).
