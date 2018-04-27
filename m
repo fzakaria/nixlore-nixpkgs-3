@@ -1,46 +1,47 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: liferea can't play audio
-Date: Fri, 27 Apr 2018 02:35:25 +0000
-Message-ID: <39587@nixpkgs.nixlore.dev>
+Subject: Tensorboard results in error about html5lib when used with python 3.6m
+Date: Fri, 27 Apr 2018 03:29:28 +0000
+Message-ID: <39588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39587
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39588
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-The RSS Reader has a feature to play podcasts, but it don't work.
+Installing `tensorflow-tensorboard` gives this error:
+
+```
+error: html5lib-0.9999999 not supported for interpreter python3.6m
+```
 
 ### Steps to reproduce
 
-1. start liferea
-2. open "EscapePod" feed from examples
-3. try to play any podcast
-
-https://youtu.be/BisT8v6bzJk
-
-console output:
-```
-Error: gst-core-error-quark: Your GStreamer installation is missing a plug-in. (12) gsturidecodebin.c(998): no_more_pads_full (): /GstPlayBin:player/GstURIDecodeBin:uridecodebin7:
-no suitable plugins found:
-gstdecodebin2.c(4600): gst_decode_bin_expose (): /GstPlayBin:player/GstURIDecodeBin:uridecodebin7/GstDecodeBin:decodebin7:
-no suitable plugins found:
-Missing decoder: MPEG-1 Layer 3 (MP3) (audio/mpeg, mpegversion=(int)1, mpegaudioversion=(int)1, layer=(int)3, rate=(int)44100, channels=(int)2, parsed=(boolean)true)
+Using this shell.nix:
 
 ```
-## Technical details
+{
+  pkgs ? import (fetchTarball https://github.com/NixOS/nixpkgs-channels/archive/6c064e6b1f34a8416f990db0cc617a7195f71588.tar.gz) {}
+}:
+  with pkgs;
+  let
+    python = python36;
+  in
+    python.pkgs.buildPythonApplication {
+      name = "testenv";
+      buildInputs =  (with python.pkgs; [
+        tensorflowWithCuda
+        tensorflow-tensorboard
+      ]);
+    }
+```
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.35, NixOS, 18.03.132155.b50443b5c4a (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.03, nixos-hardware, unstable-18.09pre133640.ea145b68a01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+The hash is the current latest hash on `nixpkgs-unstable`.
+
+@abbradar
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39587
+GitHub: https://github.com/NixOS/nixpkgs/issues/39588
