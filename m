@@ -1,28 +1,22 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: Add the kvm2 driver
-Date: Fri, 27 Apr 2018 13:48:17 +0000
-Message-ID: <39438.c384975271@nixpkgs.nixlore.dev>
-In-Reply-To: <39438@nixpkgs.nixlore.dev>
-References: <39438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
+Date: Fri, 27 Apr 2018 15:09:43 +0000
+Message-ID: <39420.rc184717162@nixpkgs.nixlore.dev>
+In-Reply-To: <39420.rc183850137@nixpkgs.nixlore.dev>
+References: <39420@nixpkgs.nixlore.dev> <39420.rc183850137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438#issuecomment-384975271
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r184717162
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that strange because for me and Hydra a dependency of minikube cannot be build:
-```
-$ git log -n1 --oneline 
-c24a7f1ada6 (HEAD -> pr-39438) minikube: Add the kvm2 driver
+> diff --git a/pkgs/os-specific/linux/tcp-wrappers/default.nix b/pkgs/os-specific/linux/tcp-wrappers/default.nix
+> @@ -20,6 +20,7 @@ in stdenv.mkDerivation rec {
+>    prePatch = ''
+>      tar -xaf $debian
+>      patches="$(cat debian/patches/series | sed 's,^,debian/patches/,') $patches"
+> +    substituteInPlace Makefile --replace "AR	= ar" "AR = ${stdenv.cc.targetPrefix}ar"
 
-$ nix-instantiate -A minikube.all | tail -n1 | xargs nix-store -qR | grep kubernetes
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/ap9adnrvrmd04fvl3ia5is2z4x8nrbsr-kubernetes-1.9.1.drv
-```
-This derivation is failing on Hydra https://hydra.nixos.org/build/73254958#tabs-summary.
-
-Can you rebase onto master?
-
-(note I don't know which nixpkgs commit ofborg is checking out...)
+Or is this `:=` overriding `=`?
