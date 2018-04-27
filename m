@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
-Date: Fri, 27 Apr 2018 10:15:43 +0000
-Message-ID: <39597.c384928938@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 10:16:29 +0000
+Message-ID: <39597.c384929121@nixpkgs.nixlore.dev>
 In-Reply-To: <39597@nixpkgs.nixlore.dev>
 References: <39597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-384928938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-384929121
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39597&attempt_id=07950b94-e451-4ac8-87b9-54f5fe51371a)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39597&attempt_id=d6d8449a-d3a2-417f-994f-00ac4c40531e)
 
-Attempted: bundler, vagrant
+Attempted: vagrant
 
 Partial log (click to expand)
 ```
-/nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4/lib/ruby/gems/2.4.0/bundler/gems/vagrant-6a6805f284df/scripts/website_push_docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/522ligjgrfhf2yfvy9xq7l1s788mwpwz-bash-4.4-p19/bin/bash"
-/nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4/lib/ruby/gems/2.4.0/bundler/gems/vagrant-6a6805f284df/scripts/website_push_www.sh: interpreter directive changed from "/bin/bash" to "/nix/store/522ligjgrfhf2yfvy9xq7l1s788mwpwz-bash-4.4-p19/bin/bash"
-/nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4/lib/ruby/gems/2.4.0/bundler/gems/vagrant-6a6805f284df/test/vagrant-spec/.runner-vmware.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/522ligjgrfhf2yfvy9xq7l1s788mwpwz-bash-4.4-p19/bin/bash"
-/nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4/lib/ruby/gems/2.4.0/bundler/gems/vagrant-6a6805f284df/website/scripts/deploy.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/522ligjgrfhf2yfvy9xq7l1s788mwpwz-bash-4.4-p19/bin/bash"
-/nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4/lib/ruby/gems/2.4.0/bin/vagrant: interpreter directive changed from " ruby" to "/nix/store/wjxfq8spr9r5bydzki9pxrz07pk2dx1h-ruby-2.4.4/bin/ruby"
-checking for references to /build in /nix/store/6hlc3x1r9bxfj43g3rpcbrqyvhkk7y9b-ruby2.4.4-vagrant-2.0.4...
-building '/nix/store/blxmv76v5pxdxqvck7bkyn06s36vh54z-vagrant-2.0.4.drv'...
-created 137 symlinks in user environment
-cannot build derivation '/nix/store/xb62azi2v1crk2hrx0v876zpvg61ka1b-vagrant-2.0.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/xb62azi2v1crk2hrx0v876zpvg61ka1b-vagrant-2.0.4.drv' failed
+Files=801, Tests=18576, 413 wallclock secs ( 6.43 usr  2.95 sys + 1037.37 cusr 1472.06 csys = 2518.81 CPU)
+Result: FAIL
+make[1]: *** [Makefile:47: prove] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-git-2.17.0.drv-1/git-2.17.0/t'
+make: *** [Makefile:2484: test] Error 2
+builder for '/nix/store/w1dvhqdzx87xiq3h56pvazcaxrdsryac-git-2.17.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/mdi19fjhgx0qi2ln5pi9cfzrdpjn1ad8-ruby2.4.4-vagrant-2.0.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/gsc2zv523mbybk7jkhdq8b6zcklwkydp-vagrant-2.0.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/62jvgzddi2qy3qawc0r2l4mf4mcfy5qs-vagrant-2.0.4.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/62jvgzddi2qy3qawc0r2l4mf4mcfy5qs-vagrant-2.0.4.drv' failed
 ```
