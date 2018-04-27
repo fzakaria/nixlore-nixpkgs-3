@@ -1,47 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tensorboard results in error about html5lib when used with python 3.6m
-Date: Fri, 27 Apr 2018 03:29:28 +0000
-Message-ID: <39588@nixpkgs.nixlore.dev>
+Subject: Re: liferea can't play audio
+Date: Fri, 27 Apr 2018 03:35:16 +0000
+Message-ID: <39587.c384854042@nixpkgs.nixlore.dev>
+In-Reply-To: <39587@nixpkgs.nixlore.dev>
+References: <39587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39588
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39587#issuecomment-384854042
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+MP3 codecs were moved from `gst-plugins-bad` to `gst-plugins-good`. Some music players will need to be adjusted.
 
-Installing `tensorflow-tensorboard` gives this error:
-
-```
-error: html5lib-0.9999999 not supported for interpreter python3.6m
-```
-
-### Steps to reproduce
-
-Using this shell.nix:
-
-```
-{
-  pkgs ? import (fetchTarball https://github.com/NixOS/nixpkgs-channels/archive/6c064e6b1f34a8416f990db0cc617a7195f71588.tar.gz) {}
-}:
-  with pkgs;
-  let
-    python = python36;
-  in
-    python.pkgs.buildPythonApplication {
-      name = "testenv";
-      buildInputs =  (with python.pkgs; [
-        tensorflowWithCuda
-        tensorflow-tensorboard
-      ]);
-    }
-```
-
-The hash is the current latest hash on `nixpkgs-unstable`.
-
-@abbradar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39588
+Edit: weird, the package is there.
