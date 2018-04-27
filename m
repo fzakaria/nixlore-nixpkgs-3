@@ -1,25 +1,26 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] A selection of cross-compiling fixes
-Date: Fri, 27 Apr 2018 15:10:56 +0000
-Message-ID: <39420.rc184717544@nixpkgs.nixlore.dev>
-In-Reply-To: <39420.rc183850392@nixpkgs.nixlore.dev>
-References: <39420@nixpkgs.nixlore.dev> <39420.rc183850392@nixpkgs.nixlore.dev>
+Date: Fri, 27 Apr 2018 15:11:21 +0000
+Message-ID: <39420.rc184717667@nixpkgs.nixlore.dev>
+In-Reply-To: <39420.rc183870866@nixpkgs.nixlore.dev>
+References: <39420@nixpkgs.nixlore.dev> <39420.rc183870866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r184717544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39420#discussion_r184717667
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
-> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
->      sha256 = "13h7lc8wl9khhvkr0i3bl5j9bapf8anhqis1lcnwxg1vc2v058b0";
->    };
+> diff --git a/pkgs/tools/system/runit/default.nix b/pkgs/tools/system/runit/default.nix
+> @@ -34,8 +38,10 @@ stdenv.mkDerivation rec {
+>      cd src
 >  
-> +  # For cross-compilation
-> +  configureFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace "AR = ar" ""
+>      # Both of these are originally hard-coded to gcc
+> -    echo cc > conf-cc
+> -    echo cc > conf-ld
+> +    echo ${stdenv.cc.targetPrefix}cc > conf-cc
+> +    echo ${stdenv.cc.targetPrefix}cc > conf-ld
+> +    export AR=${stdenv.cc.targetPrefix}ar
 
-`"AR:=$(AR)"` per the above.
+Oh good point
