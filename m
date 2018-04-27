@@ -1,32 +1,31 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hplipWithPlugin_3_16_11: Refer to correct base derivation
-Date: Fri, 27 Apr 2018 20:33:42 +0000
-Message-ID: <39625.patch.89001d8d158c@nixpkgs.nixlore.dev>
-In-Reply-To: <39625@nixpkgs.nixlore.dev>
-References: <39625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcov: 34 -> 35
+Date: Fri, 27 Apr 2018 20:40:59 +0000
+Message-ID: <39624.c385088250@nixpkgs.nixlore.dev>
+In-Reply-To: <39624@nixpkgs.nixlore.dev>
+References: <39624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39625/commits/89001d8d158ca0040084811c6f517416ddc2c7d9
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39624#issuecomment-385088250
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be a cut-and-paste error.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39624&attempt_id=bef6642a-85c2-4158-8b38-1ddc55566d9f)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31a1acff06ee..cf2d9e9db3ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20632,7 +20632,7 @@ with pkgs;
- 
-   hplip_3_16_11 = callPackage ../misc/drivers/hplip/3.16.11.nix { };
- 
--  hplipWithPlugin_3_16_11 = hplip.override { withPlugin = true; };
-+  hplipWithPlugin_3_16_11 = hplip_3_16_11.override { withPlugin = true; };
- 
-   hyperfine = callPackage ../tools/misc/hyperfine { };
- 
+Attempted: kcov
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
+shrinking /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin/kcov
+shrinking /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin/kcov-system-daemon
+gzipping man pages under /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35/bin
+patching script interpreter paths in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
+checking for references to /build in /nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35...
+/nix/store/ci4rkshn97mnd911d3qi1p9gx53l7pzw-kcov-35
+```
