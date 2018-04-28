@@ -1,15 +1,15 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox-cli refuses to sync
-Date: Thu, 26 Apr 2018 00:36:15 +0000
-Message-ID: <35303.c384475815@nixpkgs.nixlore.dev>
-In-Reply-To: <35303@nixpkgs.nixlore.dev>
-References: <35303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_syncthing-gtk:_0.9.2.7_=E2=86=92_0.9.3?=
+Date: Sat, 28 Apr 2018 19:48:53 +0000
+Message-ID: <35410.c385201235@nixpkgs.nixlore.dev>
+In-Reply-To: <35410@nixpkgs.nixlore.dev>
+References: <35410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35303#issuecomment-384475815
-X-GitHub-Login: jethrokuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35410#issuecomment-385201235
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm what @jasonmj said, downloading the latest Dropbox from their official website and untarring it in `.dropbox-dist` fixed it for me.
+0.9.3.1 was released in March
