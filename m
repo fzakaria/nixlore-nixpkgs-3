@@ -1,38 +1,33 @@
-From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pymc3: disabled for python<3.5
-Date: Sat, 28 Apr 2018 19:12:51 +0000
-Message-ID: <39660.patch.6237aef017e2@nixpkgs.nixlore.dev>
-In-Reply-To: <39660@nixpkgs.nixlore.dev>
-References: <39660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: 0.11.1 -> 0.12.0
+Date: Sat, 28 Apr 2018 19:29:36 +0000
+Message-ID: <39661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39660/commits/6237aef017e2887e7e3c993710cade09427b55cc
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39661
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymc3/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-index 78ab9df8394d..308958abb6d0 100644
---- a/pkgs/development/python-modules/pymc3/default.nix
-+++ b/pkgs/development/python-modules/pymc3/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , fetchPypi
- , buildPythonPackage
-+, pythonOlder
- , Theano
- , pandas
- , patsy
-@@ -17,6 +18,7 @@
- buildPythonPackage rec {
-   pname = "pymc3";
-   version = "3.2";
-+  disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
+Track latest upstream version. Fixes https://github.com/bazelbuild/bazel/issues/4762 which causes Bazel to fail fetching some packages due to recent changes in GitHub.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39661
+base-commit: 2eb42290e7fbe634a87720d7d954864049729a00
