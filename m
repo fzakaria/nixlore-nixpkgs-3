@@ -1,15 +1,15 @@
-From: "WSLUser" <WSLUser@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Wed, 25 Apr 2018 19:11:59 +0000
-Message-ID: <30391.c384401557@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: NixOS question: How is NIXOS_EXTRA_MODULE_PATH meant to work?
+Date: Sat, 28 Apr 2018 01:26:07 +0000
+Message-ID: <30376.closed.1524878767@nixpkgs.nixlore.dev>
+In-Reply-To: <30376@nixpkgs.nixlore.dev>
+References: <30376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-384401557
-X-GitHub-Login: WSLUser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30376
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news in this front? I'd manually compile myself to test it out but won't have time for it for awhile. If anybody on the NIXOS team is running build 17134 SCU (pre-release still), if they could give it a go on this build, it would be appreciated.
+Closed.
