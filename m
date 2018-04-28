@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] KDE: Add KMyMoney
-Date: Sat, 28 Apr 2018 17:30:51 +0000
-Message-ID: <39647.r116143898@nixpkgs.nixlore.dev>
-In-Reply-To: <39647@nixpkgs.nixlore.dev>
-References: <39647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Polybar: make call to i3 pure
+Date: Sat, 28 Apr 2018 17:48:37 +0000
+Message-ID: <39653.c385193871@nixpkgs.nixlore.dev>
+In-Reply-To: <39653@nixpkgs.nixlore.dev>
+References: <39653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647#pullrequestreview-116143898
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39653#issuecomment-385193871
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Could you make this a wrapper instead? Patches usually require more maintanence.
