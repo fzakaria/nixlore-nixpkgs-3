@@ -1,37 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python{2,3}.pkgs.gobject3 with GTK3 - not found?
-Date: Sat, 28 Apr 2018 12:03:16 +0000
-Message-ID: <39637.c385169986@nixpkgs.nixlore.dev>
-In-Reply-To: <39637@nixpkgs.nixlore.dev>
-References: <39637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] KDE: Add KMyMoney
+Date: Sat, 28 Apr 2018 12:03:48 +0000
+Message-ID: <39647.c385170018@nixpkgs.nixlore.dev>
+In-Reply-To: <39647@nixpkgs.nixlore.dev>
+References: <39647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39637#issuecomment-385169986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647#issuecomment-385170018
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/39637?
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39647&attempt_id=1cf83a4b-6fc5-4f2d-8f6a-8d75c4d93b79)
 
-GObject bindings require some environments variables to be set (at least `GI_TYPELIB_PATH`). In normal case, `gobjectIntrospecion`’s setup hook would populate it, and then `wrapGAppsHook` would wrap the executable files. With python libraries, there is no executable to be wrapped, but in some cases the variables might get into the shell. I am not exactly sure about nix-shell semantics, but something like the following might work:
-```nix
-# matplotlib.nix
-with import <nixpkgs> {};
+Attempted: kmymoney, mpir
 
-let
-  matplotlib = python3.pkgs.matplotlib.override { enableGtk3 = true; };
-in stdenv.mkDerivation rec {
-  name = "my-statistics-tools";
-
-  buildInputs = [
-    python
-    matplotlib # probably needs to be separate for environment variables to propagate correctly
-  ];
-
-  shellHook = ''
-    MPLBACKEND=GTK3Cairo exec python
-  '';
-}
+Partial log (click to expand)
 ```
-It segfaults for me, though.
+[4734/17529] CXX obj/third_party/icu/bundled_icui18n/visibledigits.o
+[4735/17529] CXX obj/third_party/icu/bundled_icui18n/regexcmp.o
+[4736/17529] CXX obj/services/catalog/lib/catalog.o
+[4737/17529] CXX obj/third_party/icu/bundled_icuuc/ucnvscsu.o
+[4738/17529] CXX obj/third_party/icu/bundled_icuuc/unames.o
+building of '/nix/store/iq5c59ld0j6zff4vs7a72dri54h2vidb-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/yl4r9978d9pb5bgwfqydb8s9k8jj7052-python2.7-PyQt-5.10.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7c2cyxv43cvl4272dm365vqgn15mvq9k-python2.7-weboob-1.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/0fsw05f97d1wj6km6fba68xswbg1ag5z-kmymoney-5.0.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/0fsw05f97d1wj6km6fba68xswbg1ag5z-kmymoney-5.0.1.drv' failed
+```
