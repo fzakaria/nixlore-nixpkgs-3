@@ -1,33 +1,76 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rounded-mgenplus: init at 20150602
-Date: Sat, 28 Apr 2018 18:34:26 +0000
-Message-ID: <39659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rounded-mgenplus: init at 20150602
+Date: Sat, 28 Apr 2018 18:34:27 +0000
+Message-ID: <39659.patch.3fd8dea3545e@nixpkgs.nixlore.dev>
+In-Reply-To: <39659@nixpkgs.nixlore.dev>
+References: <39659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39659/commits/3fd8dea3545e551c7e50bd9cc8c760001faf8b8a
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a rounded Japanese font which supports plenty of Kanji characters and has many type face variations.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/rounded-mgenplus/default.nix | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/data/fonts/rounded-mgenplus/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39659
-base-commit: 03d4694e6110fa9c16e88ee74085ea2068c27494
+diff --git a/pkgs/data/fonts/rounded-mgenplus/default.nix b/pkgs/data/fonts/rounded-mgenplus/default.nix
+new file mode 100644
+index 000000000000..24a29b56bcc8
+--- /dev/null
++++ b/pkgs/data/fonts/rounded-mgenplus/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl, p7zip }:
++
++let
++  pname = "rounded-mgenplus";
++  version = "20150602";
++
++in
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://osdn.jp/downloads/users/8/8598/${name}.7z";
++    sha256 = "1k15xvzd3s5ppp151wv31wrfq2ri8v96xh7i71i974rxjxj6gspc";
++  };
++
++  nativeBuildInputs = [ p7zip ];
++
++  phases = [ "unpackPhase" "installPhase" ];
++
++  unpackPhase = ''
++    7z x $src
++  '';
++
++  installPhase = ''
++    install -m 444 -D -t $out/share/fonts/${pname} ${pname}-*.ttf
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A Japanese font based on Rounded M+ and Noto Sans Japanese";
++    homepage = http://jikasei.me/font/rounded-mgenplus/;
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a65dfde553c9..1a386721febb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4712,6 +4712,8 @@ with pkgs;
+ 
+   rnv = callPackage ../tools/text/xml/rnv { };
+ 
++  rounded-mgenplus = callPackage ../data/fonts/rounded-mgenplus { };
++
+   roundup = callPackage ../tools/misc/roundup { };
+ 
+   routino = callPackage ../tools/misc/routino { };
