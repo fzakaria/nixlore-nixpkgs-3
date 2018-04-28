@@ -1,26 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Replace netcat-openbsd with libressl
-Date: Sat, 28 Apr 2018 18:49:46 +0000
-Message-ID: <39634.rc184862204@nixpkgs.nixlore.dev>
-In-Reply-To: <39634.rc184845641@nixpkgs.nixlore.dev>
-References: <39634@nixpkgs.nixlore.dev> <39634.rc184845641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pythonPackages.pymc3 init at 3.2
+Date: Sat, 28 Apr 2018 19:12:43 +0000
+Message-ID: <39660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39634#discussion_r184862204
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39660
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-> @@ -11,6 +11,8 @@ let
->        inherit sha256;
->      };
->  
-> +    configureFlags = [ "--enable-nc" ];
-> +
->      enableParallelBuilding = true;
->  
->      outputs = [ "bin" "dev" "out" "man" ];
+This is an updated version of https://github.com/NixOS/nixpkgs/pull/32416 rebased onto release-18.03 branch.
 
-Everything that belongs to netcat should also go there.
+###### Motivation for this change
+Adds the latest stable version of `pymc3` to Python packages and update `patsy` (required by it) from 0.3.0 to 0.5.0. `pymc3` of the major Bayesian inference libraries (along with `stan`, `BUGS`, `JAGS` and, to a lesser extent, `edward`).
+
+###### Things done
+
+- [ ] Tested using sandboxing 
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested the library
+- [x] Fits [CONTRIBUTING.md]
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39660
+base-commit: 541116d4d746bfe1f4abd4c42f6efa82868ea73f
