@@ -1,64 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libressl: move netcat stuff to '.nc' output
-Date: Sat, 28 Apr 2018 00:36:38 +0000
-Message-ID: <39634.patch.c2148482c2b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Replace netcat-openbsd with libressl
+Date: Sat, 28 Apr 2018 00:50:57 +0000
+Message-ID: <39634.c385126884@nixpkgs.nixlore.dev>
 In-Reply-To: <39634@nixpkgs.nixlore.dev>
 References: <39634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39634/commits/c2148482c2b4d479017d94c5e8b80bdc9bdb9a03
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39634#issuecomment-385126884
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still feel weird about doing this because it seems a little hacky
-but this was requested by @Mic92 and seems understandable to not want
-to mix up libressl outputs with netcat stuff.
----
- pkgs/development/libraries/libressl/default.nix | 11 ++++++++---
- pkgs/top-level/aliases.nix                      |  2 +-
- 2 files changed, 9 insertions(+), 4 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39634&attempt_id=5acaefa3-3021-4ed0-ba2f-a3daffdc3808)
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 8f028bcb5461..b65c813f230f 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, lib }:
- 
- let
- 
-@@ -15,11 +15,16 @@ let
- 
-     enableParallelBuilding = true;
- 
--    outputs = [ "bin" "dev" "out" "man" ];
-+    outputs = [ "bin" "dev" "out" "man" "nc" ];
-+
-+    postFixup = ''
-+      moveToOutput "bin/nc" "$nc"
-+      moveToOutput "share/man/man1/nc.1${lib.optionalString (!dontGzipMan) ".gz"}" "$nc"
-+    '';
- 
-     dontGzipMan = if stdenv.isDarwin then true else null; # not sure what's wrong
- 
--    meta = with stdenv.lib; {
-+    meta = with lib; {
-       description = "Free TLS/SSL implementation";
-       homepage    = "http://www.libressl.org";
-       platforms   = platforms.all;
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a7f59d1268fd..334905b79f2b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -138,7 +138,7 @@ mapAliases (rec {
-   mupen64plus1_5 = mupen64plus; # added 2016-02-12
-   mysqlWorkbench = mysql-workbench; # added 2017-01-19
-   ncat = nmap;  # added 2016-01-26
--  netcat-openbsd = libressl.bin; # added 2018-04-25
-+  netcat-openbsd = libressl.nc; # added 2018-04-25
-   networkmanager_fortisslvpn = networkmanager-fortisslvpn; # added 2018-02-25
-   networkmanager_iodine = networkmanager-iodine; # added 2018-02-25
-   networkmanager_l2tp = networkmanager-l2tp; # added 2018-02-25
+Attempted: libressl, netcat-gnu
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/54manzdzmz76b478pjqw6brvs5jn4m7y-libressl-2.5.5-bin/bin
+patching script interpreter paths in /nix/store/54manzdzmz76b478pjqw6brvs5jn4m7y-libressl-2.5.5-bin
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fgs67frjn3qz4fnkzqc12k1fmpfnim8c-libressl-2.5.5-dev/lib
+patching script interpreter paths in /nix/store/fgs67frjn3qz4fnkzqc12k1fmpfnim8c-libressl-2.5.5-dev
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8v9sxmabj4xbwhxnpd2haqjl6ksi57aq-libressl-2.5.5/lib
+patching script interpreter paths in /nix/store/8v9sxmabj4xbwhxnpd2haqjl6ksi57aq-libressl-2.5.5
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/s01404lk42kdhxkaxqqiafhh5rnl4j2l-libressl-2.5.5-man
+```
