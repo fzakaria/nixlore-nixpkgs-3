@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] KDE: Add KMyMoney
-Date: Sat, 28 Apr 2018 12:03:48 +0000
-Message-ID: <39647.c385170018@nixpkgs.nixlore.dev>
+Date: Sat, 28 Apr 2018 12:05:17 +0000
+Message-ID: <39647.c385170096@nixpkgs.nixlore.dev>
 In-Reply-To: <39647@nixpkgs.nixlore.dev>
 References: <39647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647#issuecomment-385170018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647#issuecomment-385170096
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39647&attempt_id=1cf83a4b-6fc5-4f2d-8f6a-8d75c4d93b79)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39647&attempt_id=b3258712-b6f6-4a75-9272-12f8bea13b73)
 
-Attempted: kmymoney, mpir
+The following builds were skipped because they don't evaluate on x86_64-darwin: kmymoney, mpir
 
 Partial log (click to expand)
 ```
-[4734/17529] CXX obj/third_party/icu/bundled_icui18n/visibledigits.o
-[4735/17529] CXX obj/third_party/icu/bundled_icui18n/regexcmp.o
-[4736/17529] CXX obj/services/catalog/lib/catalog.o
-[4737/17529] CXX obj/third_party/icu/bundled_icuuc/ucnvscsu.o
-[4738/17529] CXX obj/third_party/icu/bundled_icuuc/unames.o
-building of '/nix/store/iq5c59ld0j6zff4vs7a72dri54h2vidb-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/yl4r9978d9pb5bgwfqydb8s9k8jj7052-python2.7-PyQt-5.10.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7c2cyxv43cvl4272dm365vqgn15mvq9k-python2.7-weboob-1.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0fsw05f97d1wj6km6fba68xswbg1ag5z-kmymoney-5.0.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/0fsw05f97d1wj6km6fba68xswbg1ag5z-kmymoney-5.0.1.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
