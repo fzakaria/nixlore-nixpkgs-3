@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-kyodialog3: init at 8.1601
-Date: Sat, 28 Apr 2018 18:54:07 +0000
-Message-ID: <39511.merged.1524941647@nixpkgs.nixlore.dev>
-In-Reply-To: <39511@nixpkgs.nixlore.dev>
-References: <39511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: include curl plugin by default
+Date: Sat, 28 Apr 2018 19:22:08 +0000
+Message-ID: <39506.c385199870@nixpkgs.nixlore.dev>
+In-Reply-To: <39506@nixpkgs.nixlore.dev>
+References: <39506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39511
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39506#issuecomment-385199870
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ccb77b8a2af5af0afa4cb564affb4e68cb989b6.
+OK, I've added the requested changes - curl includes gnutlsSupport in its passthru data, and strongswan matches its --enable-openssl/--enable-gcrypt flags to what curl does.  Look good?
