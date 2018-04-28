@@ -1,27 +1,44 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] .version: don't read from `.version` and deduplicate `.version-suffix` references
-Date: Sat, 28 Apr 2018 00:12:13 +0000
-Message-ID: <39416.rc184831186@nixpkgs.nixlore.dev>
-In-Reply-To: <39416.rc183845745@nixpkgs.nixlore.dev>
-References: <39416@nixpkgs.nixlore.dev> <39416.rc183845745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
+Date: Sat, 28 Apr 2018 00:32:09 +0000
+Message-ID: <39536.c385125253@nixpkgs.nixlore.dev>
+In-Reply-To: <39536@nixpkgs.nixlore.dev>
+References: <39536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39416#discussion_r184831186
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#issuecomment-385125253
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -58,11 +58,12 @@ rec {
-> [...]
-> +    if pathExists suffixFile then fileContents suffixFile else "pre-git";
-> +
->    # Return the Nixpkgs version number.
-> -  nixpkgsVersion =
-> -    let suffixFile = ../.version-suffix; in
-> -    fileContents ../.version
-> -    + (if pathExists suffixFile then fileContents suffixFile else "pre-git");
-> +  nixpkgsVersion = version + suffix;
+yes it is a problem but i couldn't think of any better solution. in my case
+restarting networkmanager should be enough to fix the rt_table file/the
+routing tables (i update them through hm hooks).
 
-I guess you could keep a compatibility alias for `nixpkgsVersion` at least.
+Le ven. 27 avr. 2018 19:09, Jörg Thalheim <notifications@github.com> a
+écrit :
+
+> *@Mic92* commented on this pull request.
+> ------------------------------
+>
+> In nixos/modules/system/activation/activation-script.nix
+> <https://github.com/NixOS/nixpkgs/pull/39536#discussion_r184639227>:
+>
+> > @@ -119,6 +119,12 @@ in
+>
+>      system.activationScripts.stdio = ""; # obsolete
+>
+> +    system.activationScripts.iproute2 = ''
+> +      cp -R ${pkgs.iproute}/etc/iproute2 /etc
+>
+> but does this not overwrite any modification done by the user?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/39536#pullrequestreview-115877210>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AA2FOrAZh1vfhjhfsRkT5GPMGfWNDNkjks5tsudPgaJpZM4Tk6yt>
+> .
+>
