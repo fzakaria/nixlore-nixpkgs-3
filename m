@@ -1,54 +1,70 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] kdewebkit: Add package expression
-Date: Sat, 28 Apr 2018 10:52:45 +0000
-Message-ID: <39647.patch.5370b8267c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] alkimia: init at 7.0.1
+Date: Sat, 28 Apr 2018 10:52:46 +0000
+Message-ID: <39647.patch.d2b8d8bddc40@nixpkgs.nixlore.dev>
 In-Reply-To: <39647@nixpkgs.nixlore.dev>
 References: <39647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647/commits/5370b8267c94bf5762683746f537c002f0ea3ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647/commits/d2b8d8bddc40734b14e9b04039a1ae5415a60b4d
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is one of the requirements of KMyMoney and packaging is quite
-straightforward with no unexpected traps.
+This is used by KMyMoney and also the reason why I needed to add C++
+support to MPIR in the parent commit.
+
+The reason why I didn't add myself as a maintainer is because I'm not
+personally using KMyMoney and thus Alkimia.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-Cc: @ttuegel
 ---
- pkgs/development/libraries/kde-frameworks/default.nix |  1 +
- .../libraries/kde-frameworks/kdewebkit.nix            | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/libraries/kde-frameworks/kdewebkit.nix
+ .../development/libraries/alkimia/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/alkimia/default.nix
 
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index f54139836b1d..d780fc30a4c2 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -155,6 +155,7 @@ let
-       kded = callPackage ./kded.nix {};
-       kdesignerplugin = callPackage ./kdesignerplugin.nix {};
-       kdesu = callPackage ./kdesu.nix {};
-+      kdewebkit = callPackage ./kdewebkit.nix {};
-       kemoticons = callPackage ./kemoticons.nix {};
-       kglobalaccel = callPackage ./kglobalaccel.nix {};
-       kiconthemes = callPackage ./kiconthemes {};
-diff --git a/pkgs/development/libraries/kde-frameworks/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
+diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
 new file mode 100644
-index 000000000000..b7dcfb7fe64c
+index 000000000000..495c5118e742
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
-@@ -0,0 +1,11 @@
-+{ mkDerivation, extra-cmake-modules
-+, kconfig, kcoreaddons, kio, kparts, qtwebkit
++++ b/pkgs/development/libraries/alkimia/default.nix
+@@ -0,0 +1,24 @@
++{ mkDerivation, fetchurl, lib
++, extra-cmake-modules, doxygen, graphviz, qtbase, mpir
 +}:
 +
-+mkDerivation {
-+  name = "kdewebkit";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfig kcoreaddons kio kparts ];
-+  propagatedBuildInputs = [ qtwebkit ];
-+  outputs = [ "out" "dev" ];
++mkDerivation rec {
++  name = "alkimia-${version}";
++  version = "7.0.1";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/alkimia/${version}/src/${name}.tar.xz";
++    sha256 = "1fri76465058fgsyrmdrc3hj1javz4g10mfzqp5rsj7qncjr1i22";
++  };
++
++  nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
++
++  buildInputs = [ qtbase ];
++  propagatedBuildInputs = [ mpir ];
++
++  meta = {
++    description = "Library used by KDE finance applications";
++    license = lib.licenses.lgpl21Plus;
++    platforms = qtbase.meta.platforms;
++  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3795cce452a9..213bdcc784ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11181,6 +11181,8 @@ with pkgs;
+ 
+     accounts-qt = callPackage ../development/libraries/accounts-qt { };
+ 
++    alkimia = callPackage ../development/libraries/alkimia { };
++
+     fcitx-qt5 = callPackage ../tools/inputmethods/fcitx/fcitx-qt5.nix { };
+ 
+     qgpgme = callPackage ../development/libraries/gpgme { };
