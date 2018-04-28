@@ -1,93 +1,119 @@
 From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.patsy: 0.3.0 -> 0.5.0
-Date: Sat, 28 Apr 2018 19:12:44 +0000
-Message-ID: <39660.patch.66cf0c33f72f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.pymc3: init at 3.2
+Date: Sat, 28 Apr 2018 19:12:45 +0000
+Message-ID: <39660.patch.f924077e7dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <39660@nixpkgs.nixlore.dev>
 References: <39660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39660/commits/66cf0c33f72fb2b6bd2eab7cfffab631d0457ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39660/commits/f924077e7dd243959aee6cee29170e4b22fdf5d1
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/patsy/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +---------
- 2 files changed, 38 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/patsy/default.nix
+ .../pymc3/0001-strip-pytest-cov.patch         | 13 ++++
+ .../python-modules/pymc3/default.nix          | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymc3/0001-strip-pytest-cov.patch
+ create mode 100644 pkgs/development/python-modules/pymc3/default.nix
 
-diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
+diff --git a/pkgs/development/python-modules/pymc3/0001-strip-pytest-cov.patch b/pkgs/development/python-modules/pymc3/0001-strip-pytest-cov.patch
 new file mode 100644
-index 000000000000..f94fc4ca470e
+index 000000000000..e4bdf79d6ee0
 --- /dev/null
-+++ b/pkgs/development/python-modules/patsy/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pymc3/0001-strip-pytest-cov.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index 582214b..db6a410 100755
++--- a/setup.py
+++++ b/setup.py
++@@ -38,7 +38,7 @@ with open(REQUIREMENTS_FILE) as f:
++ if sys.version_info < (3, 4):
++     install_reqs.append('enum34')
++
++-test_reqs = ['pytest', 'pytest-cov']
+++test_reqs = ['pytest'] # no need for test coverage info in Nix builds
++ if sys.version_info[0] == 2:  # py3 has mock in stdlib
++     test_reqs.append('mock')
++
+diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
+new file mode 100644
+index 000000000000..00d9282d91b4
+--- /dev/null
++++ b/pkgs/development/python-modules/pymc3/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, nose
++, Theano
++, pandas
++, patsy
++, joblib
++, tqdm
 +, six
-+, numpy
-+, scipy # optional, allows spline-related features (see patsy's docs)
++, h5py
++, pytest
++, nose
 +, parameterized
++, matplotlib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "patsy";
-+  version = "0.5.0";
++  pname = "pymc3";
++  version = "3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fw888zd2s7f5zxm9f98ss93qhwv0sqnbdy21ipj33ccqgakhpz0";
++    sha256 = "0hpzhkpv7sbwkcva7x914yvzcf1d1a952ynbcx6mvlgv5lqghc39";
 +  };
 +
-+  doCheck = true;
-+  checkInputs = [ nose parameterized ];
-+  checkPhase = "nosetests -v";
++  patches = [ ./0001-strip-pytest-cov.patch ];
 +
 +  propagatedBuildInputs = [
++    Theano
++    pandas
++    patsy
++    joblib
++    tqdm
 +    six
-+    numpy
-+    scipy
++    h5py
 +  ];
 +
++  checkInputs = [
++    pytest
++    nose
++    parameterized
++  ];
++
++  # The test suite is computationally intensive and test failures are not
++  # indicative for package usability hence tests are disabled by default.
++  doCheck = false;
++
++  # For some reason tests are run as a part of the *install* phase if enabled.
++  # Theano writes compiled code to ~/.theano hence we set $HOME.
++  preInstall = "export HOME=$(mktemp -d)";
++  postInstall = "rm -rf $HOME";
++
 +  meta = {
-+    description = "A Python package for describing statistical models";
-+    homepage = https://github.com/pydata/patsy;
-+    license = lib.licenses.bsd2;
++    description = "Bayesian estimation, particularly using Markov chain Monte Carlo (MCMC)";
++    homepage = http://github.com/pymc-devs/pymc3;
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ ilya-kolpakov ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0b4e6454f0a..321a237bcb05 100644
+index 321a237bcb05..4ec2045313ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11589,24 +11589,7 @@ in {
-     };
-   };
+@@ -10135,6 +10135,8 @@ in {
  
--  patsy = buildPythonPackage rec {
--    name = "patsy-${version}";
--    version = "0.3.0";
--
--    src = pkgs.fetchurl{
--      url = "mirror://pypi/p/patsy/${name}.zip";
--      sha256 = "a55dd4ca09af4b9608b81f30322beb450510964c022708ab50e83a065ccf15f0";
--    };
--
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [six numpy];
--
--    meta = {
--      description = "A Python package for describing statistical models";
--      homepage = "https://github.com/pydata/patsy";
--      license = licenses.bsd2;
--    };
--  };
-+  patsy = callPackage ../development/python-modules/patsy { };
+   pygraphviz = callPackage ../development/python-modules/pygraphviz { };
  
-   paste = buildPythonPackage rec {
-     name = "paste-${version}";
++  pymc3 = callPackage ../development/python-modules/pymc3 { };
++
+   pympler = buildPythonPackage rec {
+     pname = "Pympler";
+     version = "0.4.3";
