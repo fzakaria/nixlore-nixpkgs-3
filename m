@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS question: How is NIXOS_EXTRA_MODULE_PATH meant to work?
-Date: Sat, 28 Apr 2018 01:26:07 +0000
-Message-ID: <30376.closed.1524878767@nixpkgs.nixlore.dev>
-In-Reply-To: <30376@nixpkgs.nixlore.dev>
-References: <30376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googleearth: 7.1 -> 7.3 and move to Qt5
+Date: Sat, 28 Apr 2018 05:56:05 +0000
+Message-ID: <30539.c385143451@nixpkgs.nixlore.dev>
+In-Reply-To: <30539@nixpkgs.nixlore.dev>
+References: <30539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30376
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30539#issuecomment-385143451
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not worth the hassle.
