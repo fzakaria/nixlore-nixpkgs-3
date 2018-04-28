@@ -1,42 +1,31 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cutegram cannot find Qt plugin "xcb"
-Date: Sat, 28 Apr 2018 18:28:27 +0000
-Message-ID: <39658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.67.1 -> 0.68.0
+Date: Sat, 28 Apr 2018 18:31:27 +0000
+Message-ID: <39657.c385196722@nixpkgs.nixlore.dev>
+In-Reply-To: <39657@nixpkgs.nixlore.dev>
+References: <39657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39658
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39657#issuecomment-385196722
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Cutegram dumps this to console and bails out:
-```
- ~ $ cutegram
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39657&attempt_id=392b150f-0d73-4945-85e3-bfb9832931ca)
 
-Reinstalling the application may fix this problem.
-Aborted (core dumped)
+Attempted: home-assistant
+
+Partial log (click to expand)
 ```
 
-### Steps to reproduce
+=============================== warnings summary ===============================
+tests/components/test_init.py::TestComponentsCore::test_turn_on_to_not_block_for_domains_without_service
+  /nix/store/qxix1jzfslmcbd75b024sgz704r94qxl-python3-3.6.5/lib/python3.6/unittest/case.py:605: RuntimeWarning: coroutine 'test_turn_on_to_not_block_for_domains_without_serv' was never awaited
+    testMethod()
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============================== 1 tests deselected ==============================
+============ 165 passed, 1 deselected, 1 warnings in 27.90 seconds =============
+/nix/store/zpj224fj2z075xy31jpm8i63n8a4q66b-homeassistant-0.68.0
 ```
-~ $ nix-env -iA nixos.cutegram
-~ $ cutegram
-```
-
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.35, NixOS, 18.03.132083.06c576b0525 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-18.03.132083.06c576b0525"`
- - channels(kisik21): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39658
