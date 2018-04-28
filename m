@@ -1,94 +1,101 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.ocsigen_server: 2.8 -> 2.9
-Date: Sat, 28 Apr 2018 18:07:41 +0000
-Message-ID: <39656.patch.eaf059249807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.eliom: 6.2.0 -> 6.3.0
+Date: Sat, 28 Apr 2018 18:07:42 +0000
+Message-ID: <39656.patch.8994fff8bb06@nixpkgs.nixlore.dev>
 In-Reply-To: <39656@nixpkgs.nixlore.dev>
 References: <39656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39656/commits/eaf0592498070e3184316c9c63c3dd1c5264cd95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39656/commits/8994fff8bb06b86c42aff28b8ef6f9cc77cb81af
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocsigen-server/default.nix  | 33 ++++++++++++++-----
- pkgs/top-level/ocaml-packages.nix             |  2 +-
- 2 files changed, 25 insertions(+), 10 deletions(-)
+ .../ocaml-modules/eliom/default.nix           | 40 ++++++++++++-------
+ pkgs/top-level/ocaml-packages.nix             |  5 +--
+ 2 files changed, 27 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index 081f9edbecf9..efbb12304970 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchurl, ocaml, findlib, which, react, ssl,
--lwt, ocamlnet, ocaml_pcre, cryptokit, tyxml, ipaddr, zlib,
-+{ stdenv, fetchurl, ocaml, findlib, which, react, ssl
-+, ocamlnet, ocaml_pcre, cryptokit, tyxml, ipaddr, zlib,
- libev, openssl, ocaml_sqlite3, tree, uutf, makeWrapper, camlp4
--, camlzip, pgocaml
-+, camlzip, pgocaml, lwt2, lwt_react, lwt_ssl
+diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+index 42afec7e439d..da9383c4e95b 100644
+--- a/pkgs/development/ocaml-modules/eliom/default.nix
++++ b/pkgs/development/ocaml-modules/eliom/default.nix
+@@ -1,35 +1,47 @@
+-{ stdenv, fetchurl, which, ocsigen_server, ocsigen_deriving, ocaml,
+-  js_of_ocaml, react, lwt, calendar, cryptokit, tyxml,
+-  ipaddr, ocamlnet, ssl, ocaml_pcre, ocaml_optcomp,
+-  reactivedata, opam, ppx_tools, ppx_deriving, findlib
+-, ocamlbuild
++{ stdenv, fetchurl, which, ocsigen_server, ocsigen_deriving, ocaml, camlp4,
++  js_of_ocaml, lwt_react, cryptokit,
++  ipaddr, ocamlnet, lwt_ssl, ocaml_pcre,
++  opam, ppx_tools, ppx_deriving, findlib
++, js_of_ocaml-ocamlbuild, js_of_ocaml-ppx, js_of_ocaml-ppx_deriving_json
++, js_of_ocaml-lwt
++, js_of_ocaml-tyxml
  }:
  
- let mkpath = p: n:
-@@ -9,17 +9,32 @@ let mkpath = p: n:
-   "${p}/lib/ocaml/${v}/site-lib/${n}";
- in
+-assert stdenv.lib.versionAtLeast ocaml.version "4.02";
++assert stdenv.lib.versionAtLeast ocaml.version "4.03";
  
-+let param =
-+  if stdenv.lib.versionAtLeast ocaml.version "4.03" then {
-+    version = "2.9";
-+    sha256 = "0na3qa4h89f2wv31li63nfpg4151d0g8fply0bq59j3bhpyc85nd";
-+    buildInputs = [ lwt_react lwt_ssl ];
-+    ldpath = "";
-+  } else {
-+    version = "2.8";
-+    sha256 = "1v44qv2ixd7i1qinyhlzzqiffawsdl7xhhh6ysd7lf93kh46d5sy";
-+    buildInputs = [ lwt2 ];
-+    ldpath = "${mkpath lwt2 "lwt"}";
-+  }
-+; in
-+
- stdenv.mkDerivation {
--  name = "ocsigenserver-2.8";
-+  name = "ocsigenserver-${param.version}";
+ stdenv.mkDerivation rec
+ {
+   pname = "eliom";
+-  version = "6.2.0";
++  version = "6.3.0";
+   name = "${pname}-${version}";
  
    src = fetchurl {
--    url = https://github.com/ocsigen/ocsigenserver/archive/2.8.tar.gz;
--    sha256 = "1v44qv2ixd7i1qinyhlzzqiffawsdl7xhhh6ysd7lf93kh46d5sy";
-+    url = "https://github.com/ocsigen/ocsigenserver/archive/${param.version}.tar.gz";
-+    inherit (param) sha256;
+     url = "https://github.com/ocsigen/eliom/archive/${version}.tar.gz";
+-    sha256 = "01c4l982ld6d1ndhb6f15ldb2li7mv0bs279d5gs99mpiwsapadx";
++    sha256 = "137hgdzv9fwkzf6xdksqy437lrf8xvrycf5jwc3z4cmpsigs6x7v";
    };
  
--  buildInputs = [ocaml which findlib react ssl lwt
-+  buildInputs = [ocaml which findlib react ssl
-   ocamlnet ocaml_pcre cryptokit tyxml ipaddr zlib libev openssl
--  ocaml_sqlite3 tree uutf makeWrapper camlp4 pgocaml camlzip ];
-+  ocaml_sqlite3 tree uutf makeWrapper camlp4 pgocaml camlzip ]
-+  ++ (param.buildInputs or []);
+   patches = [ ./camlp4.patch ];
  
-   configureFlags = "--root $(out) --prefix /";
+-  buildInputs = [ ocaml which findlib ocamlbuild ocaml_optcomp opam ppx_tools ];
++  buildInputs = [ ocaml which findlib js_of_ocaml-ocamlbuild js_of_ocaml-ppx_deriving_json opam ppx_tools
++    ocsigen_deriving
++  ];
  
-@@ -31,7 +46,7 @@ stdenv.mkDerivation {
-   ''
-   rm -rf $out/var/run
-   wrapProgram $out/bin/ocsigenserver \
--    --prefix CAML_LD_LIBRARY_PATH : "${mkpath ssl "ssl"}:${mkpath lwt "lwt"}:${mkpath ocamlnet "netsys"}:${mkpath ocamlnet "netstring"}:${mkpath ocaml_pcre "pcre"}:${mkpath cryptokit "cryptokit"}:${mkpath ocaml_sqlite3 "sqlite3"}"
-+    --prefix CAML_LD_LIBRARY_PATH : "${mkpath ssl "ssl"}:${param.ldpath}:${mkpath ocamlnet "netsys"}:${mkpath ocamlnet "netstring"}:${mkpath ocaml_pcre "pcre"}:${mkpath cryptokit "cryptokit"}:${mkpath ocaml_sqlite3 "sqlite3"}"
-   '';
+-  propagatedBuildInputs = [ lwt reactivedata tyxml ipaddr ocsigen_server ppx_deriving
+-                            ocsigen_deriving js_of_ocaml
+-                            calendar cryptokit ocamlnet react ssl ocaml_pcre ];
++  propagatedBuildInputs = [
++    camlp4
++    cryptokit
++    ipaddr
++    js_of_ocaml-lwt
++    js_of_ocaml-ppx
++    js_of_ocaml-tyxml
++    lwt_react
++    lwt_ssl
++    ocamlnet ocaml_pcre
++    ocsigen_server
++    ppx_deriving
++  ];
  
-   dontPatchShebangs = true;
+   installPhase = "opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR";
+ 
+-  createFindlibDestdir = true;
+-
+   setupHook = [ ./setup-hook.sh ];
+ 
+   meta = {
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 741a58ce588a..22efb8a8a353 100644
+index 22efb8a8a353..92f772bb25ea 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -504,7 +504,7 @@ let
+@@ -217,10 +217,7 @@ let
  
-     ocplib-simplex = callPackage ../development/ocaml-modules/ocplib-simplex { };
+     easy-format = callPackage ../development/ocaml-modules/easy-format { };
  
--    ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { lwt = lwt2; };
-+    ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
+-    eliom = callPackage ../development/ocaml-modules/eliom {
+-      lwt = lwt2;
+-      js_of_ocaml = js_of_ocaml_2;
+-    };
++    eliom = callPackage ../development/ocaml-modules/eliom { };
  
-     ocsigen-start = callPackage ../development/ocaml-modules/ocsigen-start { };
+     enumerate = callPackage ../development/ocaml-modules/enumerate { };
  
