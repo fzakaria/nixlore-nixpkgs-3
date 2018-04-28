@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] quassel: 0.12.4 fix RCE & DOS
-Date: Sat, 28 Apr 2018 10:03:55 +0000
-Message-ID: <39645.merged.1524909835@nixpkgs.nixlore.dev>
-In-Reply-To: <39645@nixpkgs.nixlore.dev>
-References: <39645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 5.6.35 -> 5.6.36, 7.0.29 -> 7.0.30, 7.1.16 -> 7.1.17
+Date: Sat, 28 Apr 2018 10:17:49 +0000
+Message-ID: <39591.merged.1524910669@nixpkgs.nixlore.dev>
+In-Reply-To: <39591@nixpkgs.nixlore.dev>
+References: <39591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39645
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39591
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 2b292fedbff6ca8b735695ab2e37986731213c46.
+Merged into master as 5621e1a14dad88f741e5fc5cdac62cbc16e72d5d.
