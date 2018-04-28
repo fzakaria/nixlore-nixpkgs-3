@@ -1,45 +1,31 @@
-From: "xeji" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen_4_10: fix build (qemu-xen memfd patch)
-Date: Sat, 28 Apr 2018 23:11:51 +0000
-Message-ID: <39663.patch.3c4efe448d96@nixpkgs.nixlore.dev>
-In-Reply-To: <39663@nixpkgs.nixlore.dev>
-References: <39663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pymc3: init at 3.2
+Date: Sat, 28 Apr 2018 23:21:26 +0000
+Message-ID: <39662.c385212001@nixpkgs.nixlore.dev>
+In-Reply-To: <39662@nixpkgs.nixlore.dev>
+References: <39662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39663/commits/3c4efe448d96693cd370b3994c0b9087970e1e83
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39662#issuecomment-385212001
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/4.10.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39662&attempt_id=80cf02ed-f0fe-43f7-b38f-e65c1c8fda15)
 
-diff --git a/pkgs/applications/virtualization/xen/4.10.nix b/pkgs/applications/virtualization/xen/4.10.nix
-index c3280cbda94b..dab90a1ed781 100644
---- a/pkgs/applications/virtualization/xen/4.10.nix
-+++ b/pkgs/applications/virtualization/xen/4.10.nix
-@@ -29,6 +29,12 @@ let
- 
-   xsa = import ./xsa-patches.nix { inherit fetchpatch; };
- 
-+  qemuMemfdBuildFix = fetchpatch {
-+    name = "xen-4.8-memfd-build-fix.patch";
-+    url = https://github.com/qemu/qemu/commit/75e5b70e6b5dcc4f2219992d7cffa462aa406af0.patch;
-+    sha256 = "0gaz93kb33qc0jx6iphvny0yrd17i8zhcl3a9ky5ylc2idz0wiwa";
-+  };
-+
-   qemuDeps = [
-     udev pciutils xorg.libX11 SDL pixman acl glusterfs spice-protocol usbredir
-     alsaLib glib python2
-@@ -53,6 +59,9 @@ callPackage (import ./generic.nix (rec {
-         rev = "b79708a8ed1b3d18bee67baeaf33b3fa529493e2";
-         sha256 = "1yxxad6nvlfmrbgyc8ix19qmrsn1rx4zpyiqnfi4x4kg94acwa5w";
-       };
-+      patches = [
-+        qemuMemfdBuildFix
-+      ];
-       buildInputs = qemuDeps;
-       postPatch = ''
-         # needed in build but /usr/bin/env is not available in sandbox
+Attempted: python2.pkgs.patsy, python3.pkgs.patsy, python3.pkgs.pymc3
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/c1irhqx18zhisfsnld9avd4n77z2rq7r-python3.6-docker-3.2.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/8k10m1ra1ayf7chkvk4hk8iwjz9dh6zj-python3.6-httpretty-0.8.10.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/gyl64x7xmvx60nyns9p29ia1vfzcf0s6-python3.6-Flask-0.12.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/zg763a543d0r6xjwg8wbz7in2yp5axnf-python3.6-boto-2.47.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/lh6bs57iibssbdani21aldykx04x7sgg-python3.6-numpydoc-0.8.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gkpd041bckyjwipj4r7dvgfgiln5awjs-python3.6-joblib-0.11.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/l55hkbsd65rs3d4z6cf5vbzv542jzlyw-python3.6-moto-1.3.1.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/519jb180ig8gq4w7acfpyb6rp40mzxyc-python3.6-pandas-0.22.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/b89j6i3kqs7mr0lc766in80c897ny5v3-python3.6-pymc3-3.2.drv': 5 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/2fk083d9l2r1j0763jb0va1fwy5yv5ms-python3.6-patsy-0.5.0.drv', '/nix/store/b89j6i3kqs7mr0lc766in80c897ny5v3-python3.6-pymc3-3.2.drv', '/nix/store/ybcv1j4sz7gndjgz9l3mr731gcx4yl4m-python2.7-patsy-0.5.0.drv' failed
+```
