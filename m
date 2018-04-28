@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liferea: settings not saved
-Date: Sat, 28 Apr 2018 14:59:42 +0000
-Message-ID: <39650.c385182155@nixpkgs.nixlore.dev>
-In-Reply-To: <39650@nixpkgs.nixlore.dev>
-References: <39650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 2.4.15 -> 3.1-1
+Date: Sat, 28 Apr 2018 15:10:35 +0000
+Message-ID: <39616.c385182892@nixpkgs.nixlore.dev>
+In-Reply-To: <39616@nixpkgs.nixlore.dev>
+References: <39616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39650#issuecomment-385182155
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39616#issuecomment-385182892
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need dconf installed for all GTK applications. There is already an issue about that https://github.com/NixOS/nixpkgs/issues/11239
-
-The GNOME Keyring part looks like an upstream bug.
+For those using GNU Cash 2.4.x, is it better to keep version 2.4.15 and create a new package of version 3.0?
