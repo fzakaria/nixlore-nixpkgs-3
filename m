@@ -1,15 +1,37 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: 3.17.11 -> 3.18.3
-Date: Sat, 28 Apr 2018 09:23:00 +0000
-Message-ID: <39625.c385157599@nixpkgs.nixlore.dev>
-In-Reply-To: <39625@nixpkgs.nixlore.dev>
-References: <39625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: 0.12.4 -> 0.12.5 (fixes RCE & remote crash)
+Date: Sat, 28 Apr 2018 09:31:48 +0000
+Message-ID: <39643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39625#issuecomment-385157599
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39643
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hplip` builds here but plugin download fails  from http://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/ . Looks like the latest available plugin version is 3.18.3 (not 3.18.4).
+###### Motivation for this change
+
+It was found that Quassel could be remotely crashed and had an
+unauthenticated RCE vulnerability. The public annoucement can be found
+on the oss-sec archive [1]. The bump to 0.12.5 is supposed fix both issues.
+
+[1] http://seclists.org/oss-sec/2018/q2/77
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39643
+base-commit: 6078f01969e8e704f44965a97730f95634887ca2
