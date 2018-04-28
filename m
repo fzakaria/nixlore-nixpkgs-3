@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs is broken on kernel 4.16
-Date: Sat, 28 Apr 2018 10:37:28 +0000
-Message-ID: <39225.c385164137@nixpkgs.nixlore.dev>
-In-Reply-To: <39225@nixpkgs.nixlore.dev>
-References: <39225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
+Date: Sat, 28 Apr 2018 10:43:42 +0000
+Message-ID: <39464.c385164701@nixpkgs.nixlore.dev>
+In-Reply-To: <39464@nixpkgs.nixlore.dev>
+References: <39464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-385164137
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#issuecomment-385164701
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so it crashes in this function:
-https://github.com/zfsonlinux/spl/blob/master/module/spl/spl-vnode.c#L599
-
-that is called in:
-https://github.com/zfsonlinux/zfs/blob/master/module/zfs/zfs_ioctl.c#L7053
+I think this should be merged and doCheckByDefault set by default ASAP, look what bugs it can find: https://github.com/NixOS/nixpkgs/pull/28029#issuecomment-385164346
