@@ -1,39 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quassel: 0.12.4 -> 0.12.5 (fixes RCE & remote crash)
-Date: Sat, 28 Apr 2018 09:31:49 +0000
-Message-ID: <39643.patch.bf325f1bd7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <39643@nixpkgs.nixlore.dev>
-References: <39643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [17.09] quassel: 0.12.4 fix RCE & DOS
+Date: Sat, 28 Apr 2018 09:31:50 +0000
+Message-ID: <39644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39643/commits/bf325f1bd7f148a6043add54446f983700dd2c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39644
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
 It was found that Quassel could be remotely crashed and had an
 unauthenticated RCE vulnerability. The public annoucement can be found
-on the oss-sec archive [1]. The bump to 0.12.5 is supposed fixe both issues.
+on the oss-sec archive [1]. The added patches are supposed fix both issues.
 
 [1] http://seclists.org/oss-sec/2018/q2/77
----
- pkgs/applications/networking/irc/quassel/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/quassel/source.nix b/pkgs/applications/networking/irc/quassel/source.nix
-index f3941ee976e4..20daba788997 100644
---- a/pkgs/applications/networking/irc/quassel/source.nix
-+++ b/pkgs/applications/networking/irc/quassel/source.nix
-@@ -1,9 +1,9 @@
- { fetchurl }:
- 
- rec {
--  version = "0.12.4";
-+  version = "0.12.5";
-   src = fetchurl {
-     url = "https://github.com/quassel/quassel/archive/${version}.tar.gz";
--    sha256 = "0q2qlhy1d6glw9pwxgcgwvspd1mkk3yi6m21dx9gnj86bxas2qs2";
-+    sha256 = "04f42x87a4wkj3va3wnmj2jl7ikqqa7d7nmypqpqwalzpzk7kxwv";
-   };
- }
+(cherry picked from commit 8ae91ea6a3d01afd49025cfd12f5e9ea53f2fdfb)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39644
+base-commit: 7aee0dac1f0995e69d8b2c38ce21b3709bf7c929
