@@ -1,20 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `azure-xplat-cli` should be removed in favor of azure-cli (the python package)
-Date: Sat, 28 Apr 2018 05:54:27 +0000
-Message-ID: <39638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elementary-xfce-icon-theme: 2017-11-28 -> 0.11
+Date: Sat, 28 Apr 2018 06:00:42 +0000
+Message-ID: <39639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39638
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39639
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`azure-cli` is the 2.0 of Azure's CLI. 
+###### Motivation for this change
 
-There is a significant amount of functionality only available through it, and it's generally just always preferrable. We should package it. I hope to be able to do this, but any pointed appreciated.
+update to latest stable version
 
-(It's generally installable with `pip install --user azure-cli` but it has FFI and C dependencies in some places.)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39638
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39639
+base-commit: 597ea7f4d1337355ff4b8de3812b14b5a049c221
