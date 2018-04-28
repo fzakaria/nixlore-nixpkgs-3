@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xen_4_10: fix qemu-xen build error (memfd)
-Date: Sat, 28 Apr 2018 23:25:47 +0000
-Message-ID: <39663.c385212193@nixpkgs.nixlore.dev>
+Date: Sat, 28 Apr 2018 23:36:42 +0000
+Message-ID: <39663.c385212677@nixpkgs.nixlore.dev>
 In-Reply-To: <39663@nixpkgs.nixlore.dev>
 References: <39663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39663#issuecomment-385212193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39663#issuecomment-385212677
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39663&attempt_id=e209d1b8-a07d-4ca2-9b83-6dd51319e94f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39663&attempt_id=8cb4d6d7-f34b-45a7-a473-18e1ce10da5c)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: xen_4_10
+Attempted: xen_4_10
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+moving /nix/store/10vnq64pm93kh2lda2lcvidk6m3i3rn7-xen-4.10.0/sbin/* to /nix/store/10vnq64pm93kh2lda2lcvidk6m3i3rn7-xen-4.10.0/bin
 ```
