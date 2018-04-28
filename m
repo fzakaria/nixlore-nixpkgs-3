@@ -1,45 +1,44 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: liferea: settings not saved
-Date: Sat, 28 Apr 2018 13:18:10 +0000
-Message-ID: <39650@nixpkgs.nixlore.dev>
+Subject: Unwanted channels_root folder in .nix-defexpr
+Date: Sat, 28 Apr 2018 13:40:43 +0000
+Message-ID: <39651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39650
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39651
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
+I use a custom nixpkgs fork, built and located at `/run/current-system/nixpkgs` for my nixos setup. So I set
 ```
-[davidak@X230:~]$ liferea
-
-(liferea:13895): dconf-WARNING **: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
-Traceback (most recent call last):
-  File "/nix/store/4plwfwvv6yfrjdlkxh3i27apa18x1cpa-liferea-1.12.2/lib/liferea/plugins/gnome-keyring.py", line 38, in do_activate
-    + GnomeKeyring.result_to_message(result))
-ValueError: Failed to unlock GnomeKeyring, error: A keyring with that name does not exist.
+  nix.nixPath = [ "nixpkgs=/run/current-system/nixpkgs" ];
 ```
+And make `~/.nix-defexpr/channels/nixpkgs/default.nix` file contains a single line:
+```
+import <nixpkgs>
+```
+But each time when I run `nixos-rebuild switch`, it creates `~/.nix-defexpr/channels_root` folder which completely breaks the above setup, and I need to manually remove that folder every time. Is there a way to completely disable `channels_root`?
 
 ### Steps to reproduce
 
-1. open program
-1. change window size
-2. close program
-3. open program
-4. has again default window size
+Make sure `~/.nix-defexpr/channels_root` folder does not exist. Run `nixos-rebuild`, that folder appears again.
 
 ## Technical details
 
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.36, NixOS, 18.03.132155.b50443b5c4a (Impala)`
+ - host os: `Linux 4.14.29, NixOS, 18.09.git.8cc5c7af449 (Jellyfish)`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.03, nixos-hardware, unstable-18.09pre133640.ea145b68a01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-17.03.899.c87abfae79"`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39650
+GitHub: https://github.com/NixOS/nixpkgs/issues/39651
