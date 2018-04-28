@@ -1,48 +1,54 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mpir: Build with C++ support
-Date: Sat, 28 Apr 2018 10:52:44 +0000
-Message-ID: <39647.patch.6134887bef53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] kdewebkit: Add package expression
+Date: Sat, 28 Apr 2018 10:52:45 +0000
+Message-ID: <39647.patch.5370b8267c94@nixpkgs.nixlore.dev>
 In-Reply-To: <39647@nixpkgs.nixlore.dev>
 References: <39647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647/commits/6134887bef5357ccda4d81aef78182217df4c3ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39647/commits/5370b8267c94bf5762683746f537c002f0ea3ac6
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed by Alkimia which I'm going to package soon as part of
-KMyMoney.
-
-I enabled this by default, because it doesn't increase the closure size
-a whole lot (only around 150 KiB):
-
-$ nix-store -q --size /nix/store/...old...-mpir-3.0.0
-1223248
-$ nix-store -q --size /nix/store/...new...-mpir-3.0.0
-1377136
-
-Introducing an option for enabling/disabling this is not worth it,
-because it doesn't conflict with anything and the size increase is the
-only drawback and we can still make it configurable if we want someday.
+This is one of the requirements of KMyMoney and packaging is quite
+straightforward with no unexpected traps.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-Cc: @7c6f434c
+Cc: @ttuegel
 ---
- pkgs/development/libraries/mpir/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/kde-frameworks/default.nix |  1 +
+ .../libraries/kde-frameworks/kdewebkit.nix            | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kdewebkit.nix
 
-diff --git a/pkgs/development/libraries/mpir/default.nix b/pkgs/development/libraries/mpir/default.nix
-index cbcf83f1d322..b9b25e7f43b3 100644
---- a/pkgs/development/libraries/mpir/default.nix
-+++ b/pkgs/development/libraries/mpir/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1fvmhrqdjs925hzr2i8bszm50h00gwsh17p2kn2pi51zrxck9xjj";
-   };
- 
-+  configureFlags = [ "--enable-cxx" ];
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index f54139836b1d..d780fc30a4c2 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -155,6 +155,7 @@ let
+       kded = callPackage ./kded.nix {};
+       kdesignerplugin = callPackage ./kdesignerplugin.nix {};
+       kdesu = callPackage ./kdesu.nix {};
++      kdewebkit = callPackage ./kdewebkit.nix {};
+       kemoticons = callPackage ./kemoticons.nix {};
+       kglobalaccel = callPackage ./kglobalaccel.nix {};
+       kiconthemes = callPackage ./kiconthemes {};
+diff --git a/pkgs/development/libraries/kde-frameworks/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
+new file mode 100644
+index 000000000000..b7dcfb7fe64c
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
+@@ -0,0 +1,11 @@
++{ mkDerivation, extra-cmake-modules
++, kconfig, kcoreaddons, kio, kparts, qtwebkit
++}:
 +
-   meta = {
-     inherit version;
-     description = ''A highly optimised library for bignum arithmetic forked from GMP'';
++mkDerivation {
++  name = "kdewebkit";
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [ kconfig kcoreaddons kio kparts ];
++  propagatedBuildInputs = [ qtwebkit ];
++  outputs = [ "out" "dev" ];
++}
