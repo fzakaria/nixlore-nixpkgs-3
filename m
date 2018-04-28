@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
-Date: Sat, 28 Apr 2018 10:43:42 +0000
-Message-ID: <39464.c385164701@nixpkgs.nixlore.dev>
-In-Reply-To: <39464@nixpkgs.nixlore.dev>
-References: <39464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: 7.2.4 -> 7.2.5
+Date: Sat, 28 Apr 2018 10:47:32 +0000
+Message-ID: <39528.merged.1524912452@nixpkgs.nixlore.dev>
+In-Reply-To: <39528@nixpkgs.nixlore.dev>
+References: <39528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464#issuecomment-385164701
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be merged and doCheckByDefault set by default ASAP, look what bugs it can find: https://github.com/NixOS/nixpkgs/pull/28029#issuecomment-385164346
+Merged into master as df8d21623f56e4040d664608cd60ef464a20ae59.
