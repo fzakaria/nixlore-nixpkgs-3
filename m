@@ -1,39 +1,65 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] netbsd: small fixups
-Date: Sat, 28 Apr 2018 01:39:00 +0000
-Message-ID: <39636.patch.004111c27e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] netbsd: cleanup and musl suppot
+Date: Sat, 28 Apr 2018 01:39:01 +0000
+Message-ID: <39636.patch.d11f290f670d@nixpkgs.nixlore.dev>
 In-Reply-To: <39636@nixpkgs.nixlore.dev>
 References: <39636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39636/commits/004111c27e11684d6945f82124110c5f17c1bf01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39636/commits/d11f290f670d04071f893deea891a373e1548821
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/bsd/netbsd/default.nix | 29 ++++++++++++-------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index c44e25b00fc0..f9c8653447fe 100644
+index f9c8653447fe..0cd2b4ffc6e8 100644
 --- a/pkgs/os-specific/bsd/netbsd/default.nix
 +++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -11,7 +11,7 @@ let
+@@ -405,6 +405,7 @@ in rec {
+       "-DOXTABS=XTABS"
+       "-DRANDOM_MAX=RAND_MAX"
+       "-DINFTIM=-1"
++      (if hostPlatform.isMusl then "-include sys/ttydefaults.h -include sys/file.h" else "")
+     ];
+     postBuild = ''
+       mkdir -p $out/usr/games $out/usr/share/games/ching \
+@@ -424,21 +425,19 @@ in rec {
+     ];
+   };
  
-   netBSDDerivation = attrs: stdenv.mkDerivation ((rec {
-     name = "${attrs.pname or (baseNameOf attrs.path)}-netbsd-${attrs.version}";
--    src = fetchNetBSD attrs.path attrs.version attrs.sha256;
-+    src = attrs.src or fetchNetBSD attrs.path attrs.version attrs.sha256;
+-  finger = netBSDDerivation {
+-    path = "usr.bin/finger";
+-    sha256 = "0jl672z50f2yf7ikp682b3xrarm6bnrrx9vi94xnp2fav8m8zfyi";
+-    version = "7.1.2";
+-    extraPaths = [ who.src ];
+-    NIX_CFLAGS_COMPILE = [
+-      "-DSUPPORT_UTMP"
+-      "-USUPPORT_UTMPX"
+-    ];
+-    patchPhase = ''
+-
+-      ${who.patchPhase} 
+-
+-    '';
+-  };
++  # finger = netBSDDerivation {
++  #   path = "usr.bin/finger";
++  #   sha256 = "0jl672z50f2yf7ikp682b3xrarm6bnrrx9vi94xnp2fav8m8zfyi";
++  #   version = "7.1.2";
++  #   extraPaths = [ who.src ];
++  #   NIX_CFLAGS_COMPILE = [
++  #     "-DSUPPORT_UTMP"
++  #     "-USUPPORT_UTMPX"
++  #   ];
++  #   patchPhase = ''
++  #     ${who.patchPhase}
++  #   '';
++  # };
  
-     extraPaths = [ ];
- 
-@@ -187,6 +187,7 @@ let
-       install -D $NETBSDSRCDIR/sys/sys/rmd160.h $out/include/rmd160.h
-       install -D $NETBSDSRCDIR/sys/sys/sha1.h $out/include/sha1.h
-       install -D $NETBSDSRCDIR/sys/sys/sha2.h $out/include/sha2.h
-+      install -D $NETBSDSRCDIR/sys/sys/queue.h $out/include/sys/queue.h
-       install -D $NETBSDSRCDIR/include/vis.h $out/include/vis.h
-       install -D $NETBSDSRCDIR/include/db.h $out/include/db.h
-       install -D $NETBSDSRCDIR/include/netconfig.h $out/include/netconfig.h
+   fingerd = netBSDDerivation {
+     path = "libexec/fingerd";
