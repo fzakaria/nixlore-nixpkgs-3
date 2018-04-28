@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] .version: don't read from `.version` and deduplicate `.version-suffix` references
-Date: Sat, 28 Apr 2018 12:38:44 +0000
-Message-ID: <39416.c385172419@nixpkgs.nixlore.dev>
-In-Reply-To: <39416@nixpkgs.nixlore.dev>
-References: <39416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
+Date: Sat, 28 Apr 2018 13:06:30 +0000
+Message-ID: <39317.c385174606@nixpkgs.nixlore.dev>
+In-Reply-To: <39317@nixpkgs.nixlore.dev>
+References: <39317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39416#issuecomment-385172419
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317#issuecomment-385174606
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39416&attempt_id=9235615e-40ef-45b0-bc22-c98dbf41d809)
+It also has its upsides, such as faster compilation, and factoring out common parts of Rust crates.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: osquery
+One issue is redundancy, as an important part of this code describes packages that are probably used by other crates.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Another option would be to generate Nix expressions for all of crates.io (each would be *much* smaller), include that in nixpkgs (like what is done for Haskell packages), and then have much smaller package descriptions.
