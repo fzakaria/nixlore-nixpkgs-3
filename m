@@ -1,21 +1,20 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python{2,3}.pkgs.gobject3 with GTK3 - not found?
-Date: Sat, 28 Apr 2018 04:49:46 +0000
-Message-ID: <39637.c385140313@nixpkgs.nixlore.dev>
-In-Reply-To: <39637@nixpkgs.nixlore.dev>
-References: <39637@nixpkgs.nixlore.dev>
+Subject: `azure-xplat-cli` should be removed in favor of azure-cli (the python package)
+Date: Sat, 28 Apr 2018 05:54:27 +0000
+Message-ID: <39638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39637#issuecomment-385140313
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39638
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually,
+`azure-cli` is the 2.0 of Azure's CLI. 
 
-```
-$ nix-shell -p 'python3.pkgs.matplotlib.override { enableGtk3 = true; }'
-```
+There is a significant amount of functionality only available through it, and it's generally just always preferrable. We should package it. I hope to be able to do this, but any pointed appreciated.
 
-Seems to work. Why doesn't my first method?
+(It's generally installable with `pip install --user azure-cli` but it has FFI and C dependencies in some places.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39638
