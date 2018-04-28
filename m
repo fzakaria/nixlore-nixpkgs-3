@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
-Date: Sat, 28 Apr 2018 11:11:23 +0000
-Message-ID: <39482.c385166950@nixpkgs.nixlore.dev>
-In-Reply-To: <39482@nixpkgs.nixlore.dev>
-References: <39482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-kyodialog3: init at 8.1601
+Date: Sat, 28 Apr 2018 12:04:44 +0000
+Message-ID: <39511.rc184851420@nixpkgs.nixlore.dev>
+In-Reply-To: <39511.patch.ea5787ad5291@nixpkgs.nixlore.dev>
+References: <39511@nixpkgs.nixlore.dev> <39511.patch.ea5787ad5291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#issuecomment-385166950
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39511#discussion_r184851420
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39482&attempt_id=57ea36ca-2d3e-47eb-a3c2-bc1969b343d8)
+> diff --git a/pkgs/misc/cups/drivers/kyodialog3/default.nix b/pkgs/misc/cups/drivers/kyodialog3/default.nix
+> @@ -1,34 +1,34 @@
+> [...]
+>    dontStrip = true;
+>  
+>    src = fetchzip {
+>      url = "https://usa.kyoceradocumentsolutions.com/content/dam/kdc/kdag/downloads/technical/executables/drivers/kyoceradocumentsolutions/us/en/Kyocera_Linux_PPD_Ver_${version}.tar.gz";
+>      sha256 = "11znnlkfssakml7w80gxlz1k59f3nvhph91fkzzadnm9i7a8yjal";
+>    };
+>  
+> +  nativeBuildInputs = [ autoPatchelfHook ];
 
-Attempted: meguca
-
-Partial log (click to expand)
-```
-+-- gulp-typescript@3.2.4
-+-- gulp-uglify@3.0.0
-+-- gulp-util@3.0.8
-+-- proxy-polyfill@0.1.7
-+-- typescript@2.7.2
-+-- uglify-es@3.3.10
-`-- whatwg-fetch@2.0.4
-
-builder for '/nix/store/df0s5qwj3gfhnaajbfmndl9scqjlfjlr-meguca-unstable-2018-04-25.drv' failed with exit code 2
-error: build of '/nix/store/df0s5qwj3gfhnaajbfmndl9scqjlfjlr-meguca-unstable-2018-04-25.drv' failed
-```
+Binaries look good to me, but can you check they still work for you?
