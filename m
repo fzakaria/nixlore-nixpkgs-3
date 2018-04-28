@@ -1,47 +1,26 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rounded-mgenplus: add mnacamura as maintainer
-Date: Sat, 28 Apr 2018 18:34:28 +0000
-Message-ID: <39659.patch.50f5a417b229@nixpkgs.nixlore.dev>
-In-Reply-To: <39659@nixpkgs.nixlore.dev>
-References: <39659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Replace netcat-openbsd with libressl
+Date: Sat, 28 Apr 2018 18:49:46 +0000
+Message-ID: <39634.rc184862204@nixpkgs.nixlore.dev>
+In-Reply-To: <39634.rc184845641@nixpkgs.nixlore.dev>
+References: <39634@nixpkgs.nixlore.dev> <39634.rc184845641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39659/commits/50f5a417b229264937230a6628594bc2a978c91d
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39634#discussion_r184862204
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix              | 5 +++++
- pkgs/data/fonts/rounded-mgenplus/default.nix | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+> @@ -11,6 +11,8 @@ let
+>        inherit sha256;
+>      };
+>  
+> +    configureFlags = [ "--enable-nc" ];
+> +
+>      enableParallelBuilding = true;
+>  
+>      outputs = [ "bin" "dev" "out" "man" ];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fe9b45a6b220..a2db508d4d29 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2506,6 +2506,11 @@
-     github = "mmlb";
-     name = "Manuel Mendez";
-   };
-+  mnacamura = {
-+    email = "m.nacamura@gmail.com";
-+    github = "mnacamura";
-+    name = "Mitsuhiro Nakamura";
-+  };
-   moaxcp = {
-     email = "moaxcp@gmail.com";
-     github = "moaxcp";
-diff --git a/pkgs/data/fonts/rounded-mgenplus/default.nix b/pkgs/data/fonts/rounded-mgenplus/default.nix
-index 24a29b56bcc8..c6cb61b7bd1a 100644
---- a/pkgs/data/fonts/rounded-mgenplus/default.nix
-+++ b/pkgs/data/fonts/rounded-mgenplus/default.nix
-@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
-     homepage = http://jikasei.me/font/rounded-mgenplus/;
-     license = licenses.ofl;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ mnacamura ];
-   };
- }
+Everything that belongs to netcat should also go there.
