@@ -1,15 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "chekoopa" <chekoopa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dehydrated: 0.6.1 -> 0.6.2
-Date: Sun, 29 Apr 2018 15:20:34 +0000
-Message-ID: <39674.c385258806@nixpkgs.nixlore.dev>
-In-Reply-To: <39674@nixpkgs.nixlore.dev>
-References: <39674@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox network service is broken?
+Date: Sun, 29 Apr 2018 15:21:17 +0000
+Message-ID: <39609.c385258846@nixpkgs.nixlore.dev>
+In-Reply-To: <39609@nixpkgs.nixlore.dev>
+References: <39609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39674#issuecomment-385258806
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39609#issuecomment-385258846
+X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+UPD: this problem persists between generations. Seems I have either reinstall the OS or switch it, as 1.30 min delay before operating is kinda unacceptable.
