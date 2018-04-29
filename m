@@ -1,42 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS docs: making it easier to hack on
-Date: Sun, 29 Apr 2018 23:34:54 +0000
-Message-ID: <39649.c385290491@nixpkgs.nixlore.dev>
-In-Reply-To: <39649@nixpkgs.nixlore.dev>
-References: <39649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tempita: 0.5.2 -> 0.5.3-2016-09-28, Python 3 support
+Date: Sun, 29 Apr 2018 23:56:15 +0000
+Message-ID: <39692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39649#issuecomment-385290491
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39692
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news! `xmlformat` (http://www.kitebird.com/software/xmlformat/, with https://github.com/openSUSE/daps/blob/ac18bdbdafb4a0f4722baa933c8ac40d05e6e205/etc/docbook-xmlformat.conf#L2) works nicely:
-```diff
--</para>
--
--<para>For configuring a gateway, optionally with explicitly specified interface:
--
-+ </para>
-+ <para>
-+  For configuring a gateway, optionally with explicitly specified interface:
- <programlisting>
- networking.defaultGateway6 = {
-   address = "fe00::1";
-   interface = "enp0s3";
- }
- </programlisting>
--</para>
--
--<para>See <xref linkend='sec-ipv4' /> for similar examples and additional information.
--</para>
--
-+ </para>
-+ <para>
-+  See <xref linkend='sec-ipv4' /> for similar examples and additional
-+  information.
-+ </para>
- </section>
+###### Motivation for this change
 
-```
+Tempita is abandoned upstream (no release since 2013, website redirects to archive.org), but sqlalchemy-migrate depends on it. There is a [fork available](https://github.com/gjhiggins/tempita) that fixes Python 3 compatibility. This fork is used by the official [Arch Linux tempita package](https://www.archlinux.org/packages/community/any/python-tempita/).
+
+###### Things done
+
+This PR updates tempita to use this fork, so that it works with Python 3.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39692
+base-commit: 30c3487e0451defff5b438b425b16e33d46d98e3
