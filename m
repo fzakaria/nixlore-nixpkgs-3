@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] GIMP 2.10
-Date: Sun, 29 Apr 2018 07:30:37 +0000
-Message-ID: <37915.c385231955@nixpkgs.nixlore.dev>
+Date: Sun, 29 Apr 2018 07:33:30 +0000
+Message-ID: <37915.c385232144@nixpkgs.nixlore.dev>
 In-Reply-To: <37915@nixpkgs.nixlore.dev>
 References: <37915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915#issuecomment-385231955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37915#issuecomment-385232144
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37915&attempt_id=ba3761ce-da97-49de-9ded-a040e5961ace)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37915&attempt_id=cc928b40-dee3-467b-ab90-11794c37328a)
 
-Attempted: gdk_pixbuf, gegl_0_4, gimp, gimpPlugins.lqrPlugin, gmic, mypaint-brushes, ufraw
+Attempted: gdk_pixbuf, gegl_0_4, mypaint-brushes
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: gimp, gimpPlugins.lqrPlugin, gmic, ufraw
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/06q3z5ninbdavyvj6xsggiz38vc9m38a-gmic-2.2.2-gimpPlugin/lib
-patching script interpreter paths in /nix/store/06q3z5ninbdavyvj6xsggiz38vc9m38a-gmic-2.2.2-gimpPlugin
-checking for references to /build in /nix/store/06q3z5ninbdavyvj6xsggiz38vc9m38a-gmic-2.2.2-gimpPlugin...
-/nix/store/fs32hdcj3rqnkyv60q3zj4dxg67wwa39-gdk-pixbuf-2.36.7
-/nix/store/71lv2sqsprg112m2232k9dbmdlsrkzrd-gegl-0.4.0
-/nix/store/zd6schw9zdd9rpm6m32w08y4d5ihf2fb-gimp-2.10.0
-/nix/store/0xafi66zigx25gs88in1j2hq3chhryhz-lqr-plugin-0.6.1-gimp-2.10.0-plugin
-/nix/store/1ind19q8dgjyznc3cqxdvi9cl0gy3fzj-gmic-2.2.2
-/nix/store/d2wyjn2g58vj99xfz48414yb38gnag5z-mypaint-brushes-1.3.0
-/nix/store/8ky93jprirzxsf9r612r46i2mydsmd32-ufraw-0.22
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/jyx6bskdg34s7g6nfw5d5ffcpwmbc9ay-gdk-pixbuf-2.36.7
+/nix/store/zkdh2safrzcad465bl62l5rbqy11yqcq-gegl-0.4.0
+/nix/store/c1vshikx6v2lidfds3i95839zjzc7m8p-mypaint-brushes-1.3.0
 ```
