@@ -1,98 +1,201 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] poppler_utils: move to poppler.biin
-Date: Sun, 29 Apr 2018 20:12:45 +0000
-Message-ID: <39683.patch.68a7495d3487@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] all-packages: normalize overrides
+Date: Sun, 29 Apr 2018 20:12:46 +0000
+Message-ID: <39683.patch.89405ece1789@nixpkgs.nixlore.dev>
 In-Reply-To: <39683@nixpkgs.nixlore.dev>
 References: <39683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683/commits/68a7495d3487d69417a83088454e5da6f480c643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683/commits/89405ece178931e7e3dc76b7bbf8be77a6970cc6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Overrides should only be on the "default" package not the other way around.
 ---
- pkgs/development/libraries/poppler/default.nix | 9 ++++-----
- pkgs/top-level/aliases.nix                     | 1 +
- pkgs/top-level/all-packages.nix                | 4 ----
- 3 files changed, 5 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 71 ++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 11dd8ec32910..addda1a4f23c 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -3,8 +3,7 @@
- , withData ? true, poppler_data
- , qt5Support ? false, qtbase ? null
- , introspectionSupport ? false, gobjectIntrospection ? null
--, utils ? false
--, minimal ? false, suffix ? "glib"
-+, minimal ? false
- }:
- 
- let # beware: updates often break cups-filters build
-@@ -12,14 +11,14 @@ let # beware: updates often break cups-filters build
-   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
- in
- stdenv.mkDerivation rec {
--  name = "poppler-${suffix}-${version}";
-+  name = "poppler-${version}";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/poppler-${version}.tar.xz";
-     sha256 = "04d1z1ygyb3llzc6s6c99wxafvljj2sc5b76djif34f7mzfqmk17";
-   };
- 
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "bin" ];
- 
-   buildInputs = [ libiconv libintl ] ++ lib.optional withData poppler_data;
- 
-@@ -40,7 +39,7 @@ stdenv.mkDerivation rec {
-     (mkFlag (!minimal) "GLIB")
-     (mkFlag (!minimal) "CPP")
-     (mkFlag (!minimal) "LIBCURL")
--    (mkFlag utils "UTILS")
-+    "-DENABLE_UTILS=on"
-     (mkFlag qt5Support "QT5")
-   ];
- 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index df3b58888e93..77169b0779e7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -167,6 +167,7 @@ mapAliases (rec {
-   pidginwindowmerge = pidgin-window-merge; # added 2018-01-08
-   postage = pgmanage; # added 2017-11-03
-   poppler_qt5 = libsForQt5.poppler;  # added 2015-12-19
-+  poppler_utils = poppler.bin; # added 2018-04-25
-   PPSSPP = ppsspp; # added 2017-10-01
-   prometheus-statsd-bridge = prometheus-statsd-exporter;  # added 2017-08-27
-   qca-qt5 = libsForQt5.qca-qt5;  # added 2015-12-19
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61fc169e70e4..a6f1f8c4f8dc 100644
+index a6f1f8c4f8dc..eccf3883601f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10997,13 +10997,10 @@ with pkgs;
+@@ -2707,11 +2707,11 @@ with pkgs;
  
-   poppler_min = poppler.override { # TODO: maybe reduce even more
-     minimal = true;
--    suffix = "min";
+   grub2_full = callPackage ../tools/misc/grub/2.0x.nix { };
+ 
+-  grub2_efi = grub2_full.override {
++  grub2_efi = grub2.override {
+     efiSupport = true;
    };
  
-   poppler_qt4 = callPackage ../development/libraries/poppler/qt4.nix { };
+-  grub2_light = grub2_full.override {
++  grub2_light = grub2.override {
+     zfsSupport = false;
+   };
  
--  poppler_utils = poppler.override { suffix = "utils"; utils = true; };
+@@ -3726,12 +3726,14 @@ with pkgs;
+ 
+   mitmproxy = callPackage ../tools/networking/mitmproxy { };
+ 
+-  mjpegtoolsFull = callPackage ../tools/video/mjpegtools { };
 -
-   popt = callPackage ../development/libraries/popt { };
+-  mjpegtools = self.mjpegtoolsFull.override {
++  mjpegtools = callPackage ../tools/video/mjpegtools {
+     withMinimal = true;
+   };
  
-   portaudio = callPackage ../development/libraries/portaudio {
-@@ -11227,7 +11224,6 @@ with pkgs;
-     poppler = callPackage ../development/libraries/poppler {
-       lcms = lcms2;
-       qt5Support = true;
--      suffix = "qt5";
-     };
++  mjpegtoolsFull = mjpegtools.override {
++    withMinimal = false;
++  };
++
+   mkcue = callPackage ../tools/cd-dvd/mkcue { };
  
-     qca-qt5 = callPackage ../development/libraries/qca-qt5 { };
+   mkpasswd = hiPrio (callPackage ../tools/security/mkpasswd { });
+@@ -4315,28 +4317,27 @@ with pkgs;
+ 
+   philter = callPackage ../tools/networking/philter { };
+ 
+-  pinentry = pinentry_ncurses.override {
+-    inherit gtk2;
++  pinentry = callPackage ../tools/security/pinentry {
++    libcap = if stdenv.isDarwin then null else libcap;
+   };
+ 
+-  pinentry_ncurses = callPackage ../tools/security/pinentry {
+-    libcap = if stdenv.isDarwin then null else libcap;
++  pinentry_ncurses = pinentry.override {
+     gtk2 = null;
+   };
+ 
+-  pinentry_emacs = pinentry_ncurses.override {
++  pinentry_emacs = pinentry.override {
+     enableEmacs = true;
+   };
+ 
+-  pinentry_gnome = pinentry_ncurses.override {
++  pinentry_gnome = pinentry.override {
+     gcr = gnome3.gcr;
+   };
+ 
+-  pinentry_qt4 = pinentry_ncurses.override {
++  pinentry_qt4 = pinentry.override {
+     qt = qt4;
+   };
+ 
+-  pinentry_qt5 = pinentry_ncurses.override {
++  pinentry_qt5 = pinentry.override {
+     qt = qt5.qtbase;
+   };
+ 
+@@ -4359,7 +4360,7 @@ with pkgs;
+   plan9port = callPackage ../tools/system/plan9port { };
+ 
+   platformioPackages = callPackage ../development/arduino/platformio { };
+-  platformio = platformioPackages.platformio-chrootenv.override {};
++  platformio = platformioPackages.platformio-chrootenv;
+ 
+   platinum-searcher = callPackage ../tools/text/platinum-searcher { };
+ 
+@@ -9348,7 +9349,7 @@ with pkgs;
+   heimdalFull = callPackage ../development/libraries/kerberos/heimdal.nix { };
+ 
+   harfbuzz = callPackage ../development/libraries/harfbuzz { };
+-  harfbuzz-icu = callPackage ../development/libraries/harfbuzz {
++  harfbuzz-icu = harfbuzz.override {
+     withIcu = true;
+     withGraphite2 = true;
+   };
+@@ -9535,10 +9536,11 @@ with pkgs;
+ 
+   kinetic-cpp-client = callPackage ../development/libraries/kinetic-cpp-client { };
+ 
+-  krb5Full = callPackage ../development/libraries/kerberos/krb5.nix {
++  krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+     inherit (darwin) bootstrap_cmds;
+   };
+-  libkrb5 = krb5Full.override {
++  krb5Full = krb5;
++  libkrb5 = krb5.override {
+     openldap = null;
+     libedit = null;
+     yacc = null;
+@@ -9732,14 +9734,12 @@ with pkgs;
+ 
+   libdbi = callPackage ../development/libraries/libdbi { };
+ 
+-  libdbiDriversBase = callPackage ../development/libraries/libdbi-drivers {
++  libdbiDriversBase = libdbiDrivers.override {
+     mysql = null;
+     sqlite = null;
+   };
+ 
+-  libdbiDrivers = libdbiDriversBase.override {
+-    inherit sqlite mysql;
+-  };
++  libdbiDrivers = callPackage ../development/libraries/libdbi-drivers { };
+ 
+   libdbusmenu-glib = callPackage ../development/libraries/libdbusmenu { };
+   libdbusmenu-gtk2 = callPackage ../development/libraries/libdbusmenu { gtkVersion = "2"; };
+@@ -15727,19 +15727,19 @@ with pkgs;
+ 
+   welle-io = libsForQt5.callPackage ../applications/misc/welle-io { };
+ 
+-  wireshark-cli = callPackage ../applications/networking/sniffers/wireshark {
+-    withQt = false;
++  wireshark = callPackage ../applications/networking/sniffers/wireshark {
++    withQt = true;
+     withGtk = false;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices SystemConfiguration;
+   };
++  wireshark-qt = wireshark;
+ 
+   # the cli binary is actually called tshark and often packaged under this name
+   tshark = wireshark-cli;
+ 
+   # The GTK UI is deprecated by upstream. You probably want the QT version.
+-  wireshark-gtk = wireshark-cli.override { withGtk = true; };
+-  wireshark-qt = wireshark-cli.override { withQt = true; };
+-  wireshark = wireshark-qt;
++  wireshark-gtk = wireshark.override { withGtk = true; };
++  wireshark-cli = wireshark.override { withGtk = false; withQt = false; };
+ 
+   fbida = callPackage ../applications/graphics/fbida { };
+ 
+@@ -16257,13 +16257,12 @@ with pkgs;
+     libwebp = null;
+   };
+ 
+-  imagemagick = imagemagickBig.override {
++  imagemagick = callPackage ../applications/graphics/ImageMagick {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+     ghostscript = null;
+   };
+ 
+-  imagemagickBig = callPackage ../applications/graphics/ImageMagick {
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+-  };
++  imagemagickBig = imagemagick.override { inherit ghostscript; };
+ 
+   imagemagick7_light = lowPrio (imagemagick7.override {
+     bzip2 = null;
+@@ -19856,12 +19855,12 @@ with pkgs;
+   # and with or without atlas as a dependency. The default `liblapack` is 3.4.1
+   # with atlas. Atlas, when built with liblapack as a dependency, uses 3.5.0
+   # without atlas. Etc.
+-  liblapackWithAtlas = callPackage ../development/libraries/science/math/liblapack {};
+-  liblapackWithoutAtlas = liblapackWithAtlas.override { atlas = null; };
+-  liblapack_3_5_0WithAtlas = callPackage ../development/libraries/science/math/liblapack/3.5.0.nix {};
+-  liblapack_3_5_0WithoutAtlas = liblapack_3_5_0WithAtlas.override { atlas = null; };
+-  liblapack = liblapackWithAtlas;
+-  liblapack_3_5_0 = liblapack_3_5_0WithAtlas;
++  liblapack = callPackage ../development/libraries/science/math/liblapack {};
++  liblapackWithAtlas = liblapack;
++  liblapackWithoutAtlas = liblapack.override { atlas = null; };
++  liblapack_3_5_0 = callPackage ../development/libraries/science/math/liblapack/3.5.0.nix {};
++  liblapack_3_5_0WithAtlas = liblapack_3_5_0;
++  liblapack_3_5_0WithoutAtlas = liblapack_3_5_0.override { atlas = null; };
+ 
+   liblbfgs = callPackage ../development/libraries/science/math/liblbfgs { };
+ 
