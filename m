@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
-Date: Sun, 29 Apr 2018 19:16:31 +0000
-Message-ID: <39597.c385274352@nixpkgs.nixlore.dev>
+Date: Sun, 29 Apr 2018 19:16:32 +0000
+Message-ID: <39597.c385274353@nixpkgs.nixlore.dev>
 In-Reply-To: <39597@nixpkgs.nixlore.dev>
 References: <39597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-385274352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-385274353
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39597&attempt_id=5797c4f8-f2ca-402c-a4f2-26c7d98a1920)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39597&attempt_id=a616e065-4bed-45e1-a891-dac178f78e9f)
 
-Attempted: bundler, vagrant
+Attempted: vagrant
 
 Partial log (click to expand)
 ```
-/nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4/lib/ruby/gems/2.4.0/gems/vagrant-2.0.4/plugins/provisioners/salt/bootstrap-salt.sh: interpreter directive changed from "/bin/sh -" to "/nix/store/91hqfj1slg9rdr0r6aka5g54yi1wjkv3-bash-4.4-p19/bin/sh -"
-/nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4/lib/ruby/gems/2.4.0/gems/vagrant-2.0.4/plugins/hosts/darwin/scripts/install_virtualbox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/91hqfj1slg9rdr0r6aka5g54yi1wjkv3-bash-4.4-p19/bin/bash"
-/nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4/lib/ruby/gems/2.4.0/gems/vagrant-2.0.4/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/y5mf8jvg8s7qp0q4f8cvidza2bzsqyw5-ruby-2.4.4/bin/ruby"
-/nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4/lib/ruby/gems/2.4.0/gems/vagrant-2.0.4/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/y5mf8jvg8s7qp0q4f8cvidza2bzsqyw5-ruby-2.4.4/bin/ruby"
-/nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4/lib/ruby/gems/2.4.0/gems/vagrant-2.0.4/.runner.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/91hqfj1slg9rdr0r6aka5g54yi1wjkv3-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4...
-running install tests
-Vagrant smoke check passed
-/nix/store/17isrzlq932nh9c8djfvvgcbax8bf9ar-bundler-1.16.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/mzci68qw8zpwin6bhlbbf3bz933k19zv-linux-pam-1.3.0-doc
+strip is /nix/store/a8dd4rd03jylyb82ndx5r9f4rjp0nprn-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/mzci68qw8zpwin6bhlbbf3bz933k19zv-linux-pam-1.3.0-doc
+checking for references to /build in /nix/store/mzci68qw8zpwin6bhlbbf3bz933k19zv-linux-pam-1.3.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hw839rj47najgx7yl87v314xnk6i32fl-linux-pam-1.3.0-man
+gzipping man pages under /nix/store/hw839rj47najgx7yl87v314xnk6i32fl-linux-pam-1.3.0-man/share/man/
+strip is /nix/store/a8dd4rd03jylyb82ndx5r9f4rjp0nprn-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/hw839rj47najgx7yl87v314xnk6i32fl-linux-pam-1.3.0-man
+checking for references to /build in /nix/store/hw839rj47najgx7yl87v314xnk6i32fl-linux-pam-1.3.0-man...
 /nix/store/30yk8n5rwahpf8y4kb9yf12c5vf7ydgs-vagrant-2.0.4
 ```
