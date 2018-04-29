@@ -1,50 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS docs: making it easier to hack on
-Date: Sun, 29 Apr 2018 22:57:26 +0000
-Message-ID: <39649.c385288515@nixpkgs.nixlore.dev>
-In-Reply-To: <39649@nixpkgs.nixlore.dev>
-References: <39649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [WIP] NixOS: Add networking.rini module
+Date: Sun, 29 Apr 2018 23:01:42 +0000
+Message-ID: <39691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39649#issuecomment-385288515
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39691
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so xmllint's --format does a bad job:
-```diff
--
--<para>You can disable IPv6 on a single interface using a normal sysctl (in thi
-s
-+  <para>You can disable IPv6 on a single interface using a normal sysctl (in t
-his
- example, we use interface <varname>eth0</varname>):
- 
- <programlisting>
- boot.kernel.sysctl."net.ipv6.conf.eth0.disable_ipv6" = true;
- </programlisting>
- </para>
--
--<para>As with IPv4 networking interfaces are automatically configured via
-+  <para>As with IPv4 networking interfaces are automatically configured via
- DHCPv6. You can configure an interface manually:
-```
-Meanwhile, `tidy` does too, but in the wrong way:
-```diff
--<para>For configuring a gateway, optionally with explicitly specified interfac
-e:
--
--<programlisting>
--networking.defaultGateway6 = {
--  address = "fe00::1";
--  interface = "enp0s3";
--}
--</programlisting>
--</para>
-+  <para>For configuring a gateway, optionally with explicitly specified
-+  interface: 
-+  <programlisting>networking.defaultGateway6 = { address = "fe00::1";
-+  interface = "enp0s3"; }</programlisting></para>
+###### Motivation for this change
 
-```
+RINA is a new and better Internetwork architecture. IRATI is an implementation of RINA for Linux.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39691
+base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
