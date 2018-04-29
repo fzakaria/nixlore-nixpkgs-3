@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networkd: fails non-deterministically with predictable interface names
-Date: Sun, 29 Apr 2018 18:45:10 +0000
-Message-ID: <39069.closed.1525027510@nixpkgs.nixlore.dev>
-In-Reply-To: <39069@nixpkgs.nixlore.dev>
-References: <39069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kid3: 3.6.0 -> 3.6.1
+Date: Sun, 29 Apr 2018 19:11:31 +0000
+Message-ID: <39544.c385274000@nixpkgs.nixlore.dev>
+In-Reply-To: <39544@nixpkgs.nixlore.dev>
+References: <39544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39069
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39544#issuecomment-385274000
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@xeji Thanks for remembering me that!
