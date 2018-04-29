@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build of `pandoc-crossref` failed
-Date: Sun, 29 Apr 2018 10:52:15 +0000
-Message-ID: <39266.c385242547@nixpkgs.nixlore.dev>
-In-Reply-To: <39266@nixpkgs.nixlore.dev>
-References: <39266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] soapysdr+plugins: init at 0.6.1
+Date: Sun, 29 Apr 2018 12:18:42 +0000
+Message-ID: <39504.c385247364@nixpkgs.nixlore.dev>
+In-Reply-To: <39504@nixpkgs.nixlore.dev>
+References: <39504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39266#issuecomment-385242547
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39504#issuecomment-385247364
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the results to help us investigate.
+Should be good now?
