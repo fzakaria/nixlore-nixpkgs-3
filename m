@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli: 1.14.50 -> 1.15.10; fix build
-Date: Sun, 29 Apr 2018 21:26:42 +0000
-Message-ID: <39678.merged.1525037202@nixpkgs.nixlore.dev>
-In-Reply-To: <39678@nixpkgs.nixlore.dev>
-References: <39678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-18.03] slurm: 17.11.3 -> 17.11.5 (Fix CVE-2018-7033)
+Date: Sun, 29 Apr 2018 21:26:47 +0000
+Message-ID: <39688.c385283126@nixpkgs.nixlore.dev>
+In-Reply-To: <39688@nixpkgs.nixlore.dev>
+References: <39688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39678
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688#issuecomment-385283126
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff3fe105f209a5e934b4062a9259e1e0cc587c8e.
+@GrahamcOfBorg build python2Packages.pyslurm
