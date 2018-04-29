@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlvw" <nlvw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: skia patch appears to be still needed with 66 on aarch64
-Date: Sun, 29 Apr 2018 01:27:18 +0000
-Message-ID: <39633.c385218182@nixpkgs.nixlore.dev>
-In-Reply-To: <39633@nixpkgs.nixlore.dev>
-References: <39633@nixpkgs.nixlore.dev>
+Subject: (nixos-install & nixos-enter) Chroot cannot resolve dns names
+Date: Sun, 29 Apr 2018 03:38:42 +0000
+Message-ID: <39665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39633#issuecomment-385218182
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665
+X-GitHub-Login: nlvw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39633&attempt_id=bb7e5a23-e773-4eb7-bf38-256241342fc9)
+## Issue description
 
-Attempted: chromium
+After installing NixOS then using nixos-enter to chroot into the installation dns does not work.  I am trying to clone down a repository but it fails because it cannot resolve github.com.
 
-Partial log (click to expand)
-```
-[11456/32000] CXX obj/components/policy/proto/proto_internal/chrome_extension_policy.pb.o
-[11457/32000] CXX obj/components/crash/core/browser/browser/crashes_ui_util.o
-[11458/32000] ACTION //chrome/browser/resources/safe_browsing:make_file_types_protobuf(//build/toolchain/linux:arm64)
-[11459/32000] STAMP obj/chrome/browser/resources/safe_browsing/make_file_types_protobuf.stamp
-[11460/32000] CXX obj/components/sync/protocol/protocol/arc_package_specifics.pb.o
-[11461/32000] CXX obj/components/sync/protocol/protocol/app_list_specifics.pb.o
-[11462/32000] CXX obj/components/sync/protocol/protocol/user_event_specifics.pb.o
-building of '/nix/store/hn3f07ksrw5hcp7dwdynws1s4ymjj77d-chromium-66.0.3359.117.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/xwhxggc84hsbx75ykzn6k0b4vsx6ajnx-chromium-66.0.3359.117.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/xwhxggc84hsbx75ykzn6k0b4vsx6ajnx-chromium-66.0.3359.117.drv' failed
-```
+Here is a picture of the of some commands run inside the chrooted installation
+https://user-images.githubusercontent.com/5723368/39402951-9a9012b2-4b2b-11e8-80dd-65bc51e24b7c.PNG
+
+[Bootstrap.sh](https://github.com/Wolfereign/nixos-configs/blob/8321bb6bbee9a1e38eabeaf81ccc920270f806c9/bootstrap.sh) being run to install and call the chrooted commands.
+[Configuration.nix](https://github.com/Wolfereign/nixos-configs/blob/8321bb6bbee9a1e38eabeaf81ccc920270f806c9/machines/testing/configuration.nix) being used
+
+### Steps to reproduce
+
+1. Boot a vm using one of the 18.03.132155.b50443b5c4a isos (UEFI Mode).
+2. Clone this [repo and tree](https://github.com/Wolfereign/nixos-configs/tree/8321bb6bbee9a1e38eabeaf81ccc920270f806c9)
+3. run bootstrap.sh
+4. select "test" machine (option 4) when prompted  (this is setup for hyper-v so you may need to fix the hardware-configuration.nix back to the default one generated).
+5. Observer error after installation finishes
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+https://user-images.githubusercontent.com/5723368/39402986-1aac6518-4b2c-11e8-80ae-f11219f6ab6d.PNG
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39665
