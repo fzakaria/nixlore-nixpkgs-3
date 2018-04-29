@@ -1,44 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] aliases: add check if alias still exists in all-packages.nix
-Date: Sun, 29 Apr 2018 20:56:00 +0000
-Message-ID: <39686.patch.9d7c57afc4ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] aliases: add skip aliases config
+Date: Sun, 29 Apr 2018 20:56:01 +0000
+Message-ID: <39686.patch.ffe4b64205de@nixpkgs.nixlore.dev>
 In-Reply-To: <39686@nixpkgs.nixlore.dev>
 References: <39686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686/commits/9d7c57afc4ed9b73c8dfcc09caf503ed9513fde1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686/commits/ffe4b64205debbbdbc087277c4c8615c1591ac59
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If an alias is already defined in all-packages.nix, we want to throw
-an error to make it obvious that something is wrong. Otherwise there
-is no way to realize that the alias is shadowing the real definition.
+You can turn on this config option if you want to find references to
+aliases in Nixpkgs. Ideally these can be removed from Nixpkgs and
+eventually we can remove the alias altogether.
 ---
- pkgs/top-level/aliases.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/top-level/stage.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 74beaa81ea07..6f2ebeddb2d7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -17,8 +17,17 @@ let
-       dontDistribute alias
-     else alias;
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index de676c5a4210..e38f5442d3aa 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -97,7 +97,8 @@ let
+       res self;
+     in res;
  
-+  # Make sure that we are not shadowing something from
-+  # all-packages.nix.
-+  checkInPkgs = n: alias: if builtins.hasAttr n self
-+                          then throw "Alias ${n} is still in all-packages.nix"
-+                          else alias;
-+
-   mapAliases = aliases:
--    lib.mapAttrs (n: alias: removeDistribute (removeRecurseForDerivations alias)) aliases;
-+    lib.mapAttrs (n: alias: removeDistribute
-+                             (removeRecurseForDerivations
-+                              (checkInPkgs n alias)))
-+                     aliases;
- in
+-  aliases = self: super: import ./aliases.nix super;
++  aliases = self: super: if config.skipAliases or false then {}
++                         else import ./aliases.nix super;
  
-   ### Deprecated aliases - for backward compatibility
+   # stdenvOverrides is used to avoid having multiple of versions
+   # of certain dependencies that were used in bootstrapping the
