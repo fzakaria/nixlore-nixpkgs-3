@@ -1,22 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli: 1.14.50 -> 1.15.10; fix build
-Date: Sun, 29 Apr 2018 21:24:05 +0000
-Message-ID: <39678.c385282960@nixpkgs.nixlore.dev>
-In-Reply-To: <39678@nixpkgs.nixlore.dev>
-References: <39678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-18.03] slurm: 17.11.3 -> 17.11.5 (Fix CVE-2018-7033)
+Date: Sun, 29 Apr 2018 21:26:19 +0000
+Message-ID: <39688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39678#issuecomment-385282960
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39678&attempt_id=c2901d64-b6b3-43f0-a41c-5778e0f9b557)
+###### Motivation for this change
 
-Attempted: awscli
+Fix CVE-2018-7033
 
-Partial log (click to expand)
-```
-/nix/store/nik5dkhr5wd0sk2ncvjvf40y84790igf-awscli-1.15.10
-```
+* https://lists.schedmd.com/pipermail/slurm-announce/2018/000006.html
+* https://nvd.nist.gov/vuln/detail/CVE-2018-7033
+
+Fixes #39668
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39688
+base-commit: 7cbf6ca1c84dfc917c1a99524e082fb677501844
