@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-18.03] slurm: Fix CVE-2018-7033
-Date: Sun, 29 Apr 2018 16:50:24 +0000
-Message-ID: <39668.c385264814@nixpkgs.nixlore.dev>
-In-Reply-To: <39668@nixpkgs.nixlore.dev>
-References: <39668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
+Date: Sun, 29 Apr 2018 16:50:47 +0000
+Message-ID: <39597.c385264851@nixpkgs.nixlore.dev>
+In-Reply-To: <39597@nixpkgs.nixlore.dev>
+References: <39597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39668#issuecomment-385264814
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-385264851
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Master should be also updated.
+Tried this locally, looks like the hash for `vagrant` has changed although it's pinned to a git revision.
