@@ -1,17 +1,17 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot2: added ssl_dh using security.dhparams
-Date: Sun, 29 Apr 2018 20:06:01 +0000
-Message-ID: <39507.c385277656@nixpkgs.nixlore.dev>
-In-Reply-To: <39507@nixpkgs.nixlore.dev>
-References: <39507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: include curl plugin by default
+Date: Sun, 29 Apr 2018 20:08:52 +0000
+Message-ID: <39506.c385277837@nixpkgs.nixlore.dev>
+In-Reply-To: <39506@nixpkgs.nixlore.dev>
+References: <39506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39507#issuecomment-385277656
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39506#issuecomment-385277837
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the folder /var/lib/dhparams/ does not exist, I think this fails. The patch should probably include a:
+> Maybe it's better for now to go with your first commit (93031e5) and fix the gcrypt situation later...
 
-mkdir -p /var/lib/dhparams
+OK. I'll add a note in strongswan/default.nix about it too.
