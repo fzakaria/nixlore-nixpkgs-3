@@ -1,40 +1,15 @@
-From: "Philipp Steinpass" <philipp@xndr.de>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dehydrated: 0.6.1 -> 0.6.2
-Date: Sun, 29 Apr 2018 11:52:18 +0000
-Message-ID: <39674.patch.2085b88c01ed@nixpkgs.nixlore.dev>
-In-Reply-To: <39674@nixpkgs.nixlore.dev>
-References: <39674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: Add gnunet_git.
+Date: Sun, 29 Apr 2018 12:01:01 +0000
+Message-ID: <39672.c385246234@nixpkgs.nixlore.dev>
+In-Reply-To: <39672@nixpkgs.nixlore.dev>
+References: <39672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39674/commits/2085b88c01ed49b9d3d1fbc7e234cfb217fe14fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39672#issuecomment-385246234
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/dehydrated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/dehydrated/default.nix b/pkgs/tools/admin/dehydrated/default.nix
-index d4211328b959..38b70d1b5d07 100644
---- a/pkgs/tools/admin/dehydrated/default.nix
-+++ b/pkgs/tools/admin/dehydrated/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, bash, coreutils, curl, diffutils, gawk, gnugrep, gnused, openssl, makeWrapper, fetchFromGitHub }:
- let
-   pkgName = "dehydrated";
--  version = "0.6.1";
-+  version = "0.6.2";
- in
- stdenv.mkDerivation rec {
-   name = pkgName + "-" + version;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "lukas2511";
-     repo = "dehydrated";
-     rev = "v${version}";
--    sha256 = "0390fnycl3l4yqacwvaf7dp08rx2vvs27s06q7b478qzrn59flz4";
-+    sha256 = "19d4kam0dl6l9wfd0v54w4d085jdgi1ljksnqpjj67d6sm23f2l4";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Pinging @viric for easy access.
