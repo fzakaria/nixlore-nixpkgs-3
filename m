@@ -1,44 +1,44 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] aliases: add gccApple
-Date: Sun, 29 Apr 2018 20:55:59 +0000
-Message-ID: <39686.patch.2911ece39281@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] aliases: add check if alias still exists in all-packages.nix
+Date: Sun, 29 Apr 2018 20:56:00 +0000
+Message-ID: <39686.patch.9d7c57afc4ed@nixpkgs.nixlore.dev>
 In-Reply-To: <39686@nixpkgs.nixlore.dev>
 References: <39686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686/commits/2911ece39281c0401d271545164ebd5ec22edf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686/commits/9d7c57afc4ed9b73c8dfcc09caf503ed9513fde1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If an alias is already defined in all-packages.nix, we want to throw
+an error to make it obvious that something is wrong. Otherwise there
+is no way to realize that the alias is shadowing the real definition.
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/aliases.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cf39970fb926..74beaa81ea07 100644
+index 74beaa81ea07..6f2ebeddb2d7 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -85,6 +85,7 @@ mapAliases (rec {
-   foomatic_filters = foomatic-filters;  # 2016-08
-   fuse_exfat = exfat;                   # 2015-09-11
-   fuseki = apache-jena-fuseki; # added 2018-04-25
-+  gccApple = throw "gccApple is no longer supported"; # added 2018-04-25
-   gdb-multitarget = gdb; # added 2017-11-13
-   gettextWithExpat = gettext; # 2016-02-19
-   gflags = google-gflags; # added 2018-04-25
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cd7366c7170..e4cc1db32bc7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6093,8 +6093,6 @@ with pkgs;
-     stripped = false;
-   }));
+@@ -17,8 +17,17 @@ let
+       dontDistribute alias
+     else alias;
  
--  gccApple = throw "gccApple is no longer supported";
--
-   libstdcxxHook = makeSetupHook
-     { substitutions = { gcc = gcc-unwrapped; }; }
-     ../development/compilers/gcc/libstdc++-hook.sh;
++  # Make sure that we are not shadowing something from
++  # all-packages.nix.
++  checkInPkgs = n: alias: if builtins.hasAttr n self
++                          then throw "Alias ${n} is still in all-packages.nix"
++                          else alias;
++
+   mapAliases = aliases:
+-    lib.mapAttrs (n: alias: removeDistribute (removeRecurseForDerivations alias)) aliases;
++    lib.mapAttrs (n: alias: removeDistribute
++                             (removeRecurseForDerivations
++                              (checkInPkgs n alias)))
++                     aliases;
+ in
+ 
+   ### Deprecated aliases - for backward compatibility
