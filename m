@@ -1,95 +1,105 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] libffado: remove libOnly
-Date: Sun, 29 Apr 2018 20:12:38 +0000
-Message-ID: <39683.patch.8d0dd5bd67c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] krb5: remove libOnly
+Date: Sun, 29 Apr 2018 20:12:39 +0000
+Message-ID: <39683.patch.06baa4ec7af2@nixpkgs.nixlore.dev>
 In-Reply-To: <39683@nixpkgs.nixlore.dev>
 References: <39683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683/commits/8d0dd5bd67c2a1e1a3517fecc53b4fba30c1c53f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683/commits/06baa4ec7af268c57087be12a035318f920d3d8b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ffado/default.nix | 13 ++-----------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  1 -
- 3 files changed, 3 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/kerberos/krb5.nix | 32 ++------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  4 ---
+ 3 files changed, 4 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-index 4e3e373d244c..ca85b5c41da1 100644
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ b/pkgs/os-specific/linux/ffado/default.nix
-@@ -4,17 +4,12 @@
- # Optional dependencies
- , libjack2 ? null, dbus ? null, dbus_cplusplus ? null, alsaLib ? null
- , pyqt4 ? null, dbus-python ? null, xdg_utils ? null
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 98073b7bbdc4..9cc5f58376ac 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -1,16 +1,10 @@
+ { stdenv, fetchurl, pkgconfig, perl, yacc, bootstrap_cmds
+ , openssl, openldap, libedit
 -
--# Other Flags
--, prefix ? ""
+-# Extra Arguments
+-, type ? ""
  }:
  
- let
- 
-   shouldUsePkg = pkg: if pkg != null && pkg.meta.available then pkg else null;
- 
--  libOnly = prefix == "lib";
--
-   optLibjack2 = shouldUsePkg libjack2;
-   optDbus = shouldUsePkg dbus;
-   optDbus_cplusplus = shouldUsePkg dbus_cplusplus;
-@@ -24,7 +19,7 @@ let
-   optXdg_utils = shouldUsePkg xdg_utils;
- in
+-let
+-  libOnly = type == "lib";
+-in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
--  name = "${prefix}ffado-${version}";
-+  name = "ffado-${version}";
-   version = "2.4.0";
+-  name = "${type}krb5-${version}";
++  name = "krb5-${version}";
+   majorVersion = "1.15";
+   version = "${majorVersion}.2";
  
-   src = fetchurl {
-@@ -36,7 +31,6 @@ stdenv.mkDerivation rec {
+@@ -29,33 +23,13 @@ stdenv.mkDerivation rec {
+          "ac_cv_printf_positional=yes"
+        ];
  
-   buildInputs = [
-     expat libraw1394 libconfig libavc1394 libiec61883
--  ] ++ stdenv.lib.optionals (!libOnly) [
-     optLibjack2 optDbus optDbus_cplusplus optAlsaLib optPyqt4
-     optXdg_utils libxmlxx glibmm
-   ];
-@@ -69,10 +63,7 @@ stdenv.mkDerivation rec {
-       SERIALIZE_USE_EXPAT=True \
-   '';
+-  nativeBuildInputs = [ pkgconfig perl ]
+-    ++ optional (!libOnly) yacc
++  nativeBuildInputs = [ pkgconfig perl yacc ]
+     # Provides the mig command used by the build scripts
+     ++ optional stdenv.isDarwin bootstrap_cmds;
+-  buildInputs = [ openssl ]
+-    ++ optionals (!libOnly) [ openldap libedit ];
++  buildInputs = [ openssl openldap libedit ];
  
--  installPhase = if libOnly then ''
--    scons PREFIX=$TMPDIR UDEVDIR=$TMPDIR \
--      LIBDIR=$out/lib INCLUDEDIR=$out/include install
--  '' else ''
-+  installPhase = ''
-     scons PREFIX=$out PYPKGDIR=$PYDIR UDEVDIR=$out/lib/udev/rules.d install
-   '' + stdenv.lib.optionalString (optPyqt4 != null && optPythonDBus != null) ''
-     wrapProgram $out/bin/ffado-mixer --prefix PYTHONPATH : \
+   preConfigure = "cd ./src";
+ 
+-  buildPhase = optionalString libOnly ''
+-    MAKE="make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES"
+-    (cd util; $MAKE)
+-    (cd include; $MAKE)
+-    (cd lib; $MAKE)
+-    (cd build-tools; $MAKE)
+-  '';
+-
+-  installPhase = optionalString libOnly ''
+-    mkdir -p "$out"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}} \
+-      "$dev"/include/{gssapi,gssrpc,kadm5,krb5}
+-    (cd util; $MAKE install)
+-    (cd include; $MAKE install)
+-    (cd lib; $MAKE install)
+-    (cd build-tools; $MAKE install)
+-    ${postInstall}
+-  '';
+-
+   # not via outputBin, due to reference from libkrb5.so
+   postInstall = ''
+     moveToOutput bin "$dev"
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6fe7c8ae8b65..c30a021e0f28 100644
+index c30a021e0f28..ebbd690ae95e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -112,6 +112,7 @@ mapAliases (rec {
-   libcap_manpages = libcap.doc; # added 2016-04-29
-   libcap_pam = if stdenv.isLinux then libcap.pam else null; # added 2016-04-29
-   libcap_progs = libcap.out; # added 2016-04-29
-+  libffado = ffadoFull; # added 2018-04-25
-   libgnome_keyring = libgnome-keyring; # added 2018-02-25
-   libgnome_keyring3 = libgnome-keyring3; # added 2018-02-25
-   libgumbo = gumbo; # added 2018-01-21
+@@ -119,6 +119,7 @@ mapAliases (rec {
+   libheimdal = heimdalFull; # added 2018-04-25
+   libintlOrEmpty = stdenv.lib.optional (!stdenv.isLinux || hostPlatform.libc != "glibc") gettext; # added 2018-03-14
+   libjson_rpc_cpp = libjson-rpc-cpp; # added 2017-02-28
++  libkrb5 = krb5Full; # added 2018-04-25
+   libmysql = mysql.connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
+   libtidy = html-tidy;  # added 2014-12-21
+   links = links2; # added 2016-01-31
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b365733b7ccb..2776fe1ebc51 100644
+index 2776fe1ebc51..71b3d1078a17 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13150,7 +13150,6 @@ with pkgs;
-   ffadoFull = callPackage ../os-specific/linux/ffado {
-     inherit (python2Packages) python pyqt4 dbus-python;
+@@ -9538,10 +9538,6 @@ with pkgs;
+   krb5Full = callPackage ../development/libraries/kerberos/krb5.nix {
+     inherit (darwin) bootstrap_cmds;
    };
--  libffado = ffadoFull.override { prefix = "lib"; };
+-  libkrb5 = krb5Full.override {
+-    fetchurl = fetchurlBoot;
+-    type = "lib";
+-  };
  
-   fbterm = callPackage ../os-specific/linux/fbterm { };
+   languageMachines = recurseIntoAttrs (import ../development/libraries/languagemachines/packages.nix { inherit callPackage; });
  
