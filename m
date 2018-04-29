@@ -1,38 +1,31 @@
-From: "nlvw" <nlvw@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (nixos-install & nixos-enter) Chroot cannot resolve dns names
-Date: Sun, 29 Apr 2018 03:38:42 +0000
-Message-ID: <39665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: fix stdenv.system check -- should be hostPlatform
+Date: Sun, 29 Apr 2018 03:55:35 +0000
+Message-ID: <39666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665
-X-GitHub-Login: nlvw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39666
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+(stdenv.system is the system of the builder, for ... reasons)
 
-After installing NixOS then using nixos-enter to chroot into the installation dns does not work.  I am trying to clone down a repository but it fails because it cannot resolve github.com.
+Fixes cross from or to armv6l.
 
-Here is a picture of the of some commands run inside the chrooted installation
-https://user-images.githubusercontent.com/5723368/39402951-9a9012b2-4b2b-11e8-80dd-65bc51e24b7c.PNG
-
-[Bootstrap.sh](https://github.com/Wolfereign/nixos-configs/blob/8321bb6bbee9a1e38eabeaf81ccc920270f806c9/bootstrap.sh) being run to install and call the chrooted commands.
-[Configuration.nix](https://github.com/Wolfereign/nixos-configs/blob/8321bb6bbee9a1e38eabeaf81ccc920270f806c9/machines/testing/configuration.nix) being used
-
-### Steps to reproduce
-
-1. Boot a vm using one of the 18.03.132155.b50443b5c4a isos (UEFI Mode).
-2. Clone this [repo and tree](https://github.com/Wolfereign/nixos-configs/tree/8321bb6bbee9a1e38eabeaf81ccc920270f806c9)
-3. run bootstrap.sh
-4. select "test" machine (option 4) when prompted  (this is setup for hyper-v so you may need to fix the hardware-configuration.nix back to the default one generated).
-5. Observer error after installation finishes
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-https://user-images.githubusercontent.com/5723368/39402986-1aac6518-4b2c-11e8-80ae-f11219f6ab6d.PNG
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39665
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39666
+base-commit: 1b1be29bf827fc177100ae175030b2fda4132e47
