@@ -1,29 +1,47 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiled: 1.1.4 -> 1.1.5
-Date: Sun, 29 Apr 2018 14:10:37 +0000
-Message-ID: <39677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiled: 1.1.4 -> 1.1.5
+Date: Sun, 29 Apr 2018 14:10:38 +0000
+Message-ID: <39677.patch.e55677bffa05@nixpkgs.nixlore.dev>
+In-Reply-To: <39677@nixpkgs.nixlore.dev>
+References: <39677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39677/commits/e55677bffa05c8e1f08e33b4bc08533684c20a50
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/tiled/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39677
-base-commit: 97adb03a9e542c9966712b9d88c84b4ed6d1a6b6
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 8444ff6eaecc..b23db38e0f45 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tiled-${version}";
+-  version = "1.1.4";
++  version = "1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "bjorn";
+     repo = "tiled";
+     rev = "v${version}";
+-    sha256 = "0ln8lis9g23wp3w70xwbkzqmmbkd02cdx6z7msw9lrpkjzkj7mlr";
++    sha256 = "1l8sx0qfkm7n2ag0ns01vrs8mzcxzva00in4xqz4zgd505qx5q9v";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig qmake ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Free, easy to use and flexible tile map editor";
+-    homepage = http://www.mapeditor.org/;
++    homepage = https://www.mapeditor.org/;
+     license = with licenses; [
+       bsd2	# libtiled and tmxviewer
+       gpl2Plus	# all the rest
