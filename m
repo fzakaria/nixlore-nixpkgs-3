@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium update on NixOS 17.09 breaks Ctrl-C (copy)
-Date: Fri, 27 Apr 2018 07:50:53 +0000
-Message-ID: <37314.closed.1524815453@nixpkgs.nixlore.dev>
-In-Reply-To: <37314@nixpkgs.nixlore.dev>
-References: <37314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pommed_light: 1.50lw -> 1.51lw
+Date: Sun, 29 Apr 2018 18:17:24 +0000
+Message-ID: <37321.r116174186@nixpkgs.nixlore.dev>
+In-Reply-To: <37321@nixpkgs.nixlore.dev>
+References: <37321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37314
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37321#pullrequestreview-116174186
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Package is for MacBooks running linux, not supposed to work on aarch64. Please restrict to x86_64-linux.
