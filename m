@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_u2f: 1.0.5 -> 1.0.6
-Date: Mon, 30 Apr 2018 20:49:52 +0000
-Message-ID: <39751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_u2f: 1.0.5 -> 1.0.6
+Date: Mon, 30 Apr 2018 20:49:53 +0000
+Message-ID: <39751.patch.b0989d3c7643@nixpkgs.nixlore.dev>
+In-Reply-To: <39751@nixpkgs.nixlore.dev>
+References: <39751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39751/commits/b0989d3c76439277198557375893c29d8b0bcf2f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/diyxvz87ashi10zx97b0dyl2hsr6f9bh-pam_u2f-1.0.6/bin/pamu2fcfg --version’ and found version 1.0.6
 - found 1.0.6 with grep in /nix/store/diyxvz87ashi10zx97b0dyl2hsr6f9bh-pam_u2f-1.0.6
 - directory tree listing: https://gist.github.com/7d4bb96a876d359bc67f88a024a674f8
-
-
-
-cc @philandstuff for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39751
-base-commit: 0ca792902c34ca3ddb505df4fa0bbc6151aa3213
+ pkgs/os-specific/linux/pam_u2f/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam_u2f/default.nix b/pkgs/os-specific/linux/pam_u2f/default.nix
+index 0f0b6ebb37a6..5cc235c3104a 100644
+--- a/pkgs/os-specific/linux/pam_u2f/default.nix
++++ b/pkgs/os-specific/linux/pam_u2f/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "pam_u2f-${version}";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src     = fetchurl {
+     url = "https://developers.yubico.com/pam-u2f/Releases/${name}.tar.gz";
+-    sha256 = "0bbwy9k3002anhkv67zwck3dry7blqnnp291dc4qsjrca0blw217";
++    sha256 = "0fpdb49596zywnbx1cfcx1k83rbs1ylhi1cnn25pq9d3b92hj50h";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
