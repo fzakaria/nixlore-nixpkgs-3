@@ -1,15 +1,29 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge remote-tracking branch 'upstream/staging' into compiler-rt
-Date: Mon, 30 Apr 2018 19:03:05 +0000
-Message-ID: <39743.patch.205fc55ea29a@nixpkgs.nixlore.dev>
-In-Reply-To: <39743@nixpkgs.nixlore.dev>
-References: <39743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.9.4 -> 2.9.6
+Date: Mon, 30 Apr 2018 19:03:59 +0000
+Message-ID: <39744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743/commits/205fc55ea29a843f28b8fc1932cf1b88fce6bc1d
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39744
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 205fc55ea29a843f28b8fc1932cf1b88fce6bc1d is a merge and has no patch of its own.]
+Bump.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39744
+base-commit: 7b613bd20e7cabc2cce4ad348d8da97f16c1a3e4
