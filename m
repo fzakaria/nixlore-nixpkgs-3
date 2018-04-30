@@ -1,19 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "urkud" <urkud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix stdenv.system check -- should be hostPlatform
-Date: Mon, 30 Apr 2018 03:34:47 +0000
-Message-ID: <39666.c385307710@nixpkgs.nixlore.dev>
-In-Reply-To: <39666@nixpkgs.nixlore.dev>
-References: <39666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Asymptote: move Emacs Lisp files to an appropriate location
+Date: Mon, 30 Apr 2018 03:38:31 +0000
+Message-ID: <39704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39666#issuecomment-385307710
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39704
+X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds like something that could be fixed in stdenv as well, given that isx86_64 et al already refer to hostPlatform ones.
+###### Motivation for this change
+Currently, asymptote package installs Emacs Lisp files (the asymptote mode and friends) to a non-standard location. Move them to `/share/emacs/site-lisp/asymptote`.
 
-I think leaving it this way was done "on purpose" to accommodate something; I agree that it seems like a stdenv bug to have `stdenv.isFoo` not describe the system in `stdenv.system`, but I figured I'd save that battle for a different day :D.
+###### Things done
 
-cc @Ericson2314 who may know more.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39704
+base-commit: cf194a93115ac1354f0e49f49c1f44aac74b3d6d
