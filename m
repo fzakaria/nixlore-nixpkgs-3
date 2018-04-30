@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gitRemoteGcrypt: 1.0.3 -> 1.1
-Date: Mon, 30 Apr 2018 23:09:16 +0000
-Message-ID: <39770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gitRemoteGcrypt: 1.0.3 -> 1.1
+Date: Mon, 30 Apr 2018 23:09:17 +0000
+Message-ID: <39770.patch.d86866cd6781@nixpkgs.nixlore.dev>
+In-Reply-To: <39770@nixpkgs.nixlore.dev>
+References: <39770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39770/commits/d86866cd678178ead6039ee7a131f2a6c49402bd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,28 @@ These checks were done:
 - ran ‘/nix/store/xqncvvl7rynvbw0lf27d68qj879s26bm-git-remote-gcrypt-1.1/bin/.git-remote-gcrypt-wrapped help’ got 0 exit code
 - found 1.1 with grep in /nix/store/xqncvvl7rynvbw0lf27d68qj879s26bm-git-remote-gcrypt-1.1
 - directory tree listing: https://gist.github.com/f375e7b41aa0075f2c539d2c32748c12
-
-
-
-cc @ellis @montag451 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39770
-base-commit: a2c94b7f5c894a21c268623b4938b039b57a02f1
+ .../git-and-tools/git-remote-gcrypt/default.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+index 5e41db0e03f8..adfdb9a541c1 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "git-remote-gcrypt-${version}";
+-  version = "1.0.3";
++  version = "1.1";
+   rev = version;
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "spwhitton";
+     repo = "git-remote-gcrypt";
+-    sha256 = "1vay3204729c7wajgn3nxf0s0hzwpdrw14pl6kd8w2ss25gvw2k1";
++    sha256 = "0mhz5mqnr35rk7j4wyhp7hzmqgv8r554n9qlm4iw565bz7acvq24";
+   };
+ 
+   outputs = [ "out" "man" ];
