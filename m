@@ -1,43 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbuilder: 1.0+beta17 -> 1.0+beta20
-Date: Mon, 30 Apr 2018 16:17:17 +0000
-Message-ID: <39726.patch.52b01ac68daa@nixpkgs.nixlore.dev>
-In-Reply-To: <39726@nixpkgs.nixlore.dev>
-References: <39726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gllvm: 2018-02-09 -> 2018-04-28 (~= 1.0.2)
+Date: Mon, 30 Apr 2018 16:19:20 +0000
+Message-ID: <39723.c385449896@nixpkgs.nixlore.dev>
+In-Reply-To: <39723@nixpkgs.nixlore.dev>
+References: <39723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39726/commits/52b01ac68daa62b26547259cff3f5892fc03435a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39723#issuecomment-385449896
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/jbuilder/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39723&attempt_id=d349f86a-0080-41eb-88e5-3cceab2bb416)
 
-diff --git a/pkgs/development/tools/ocaml/jbuilder/default.nix b/pkgs/development/tools/ocaml/jbuilder/default.nix
-index d48bc4101113..38fd4323d5ca 100644
---- a/pkgs/development/tools/ocaml/jbuilder/default.nix
-+++ b/pkgs/development/tools/ocaml/jbuilder/default.nix
-@@ -2,16 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "jbuilder-${version}";
--  version = "1.0+beta17";
-+  version = "1.0+beta20";
-   src = fetchFromGitHub {
-     owner = "ocaml";
-     repo = "dune";
-     rev = "${version}";
--    sha256 = "04pyry459hp2r2s9m5xkcq1glzp20ddz5wb1w8nzp3zgygy0431x";
-+    sha256 = "0571lzm8caq6wnia7imgy4a27x5l2bvxiflg0jrwwml0ylnii65f";
-   };
- 
-   buildInputs = [ ocaml ];
- 
-+  dontAddPrefix = true;
-+
-   installPhase = "${opam}/bin/opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR";
- 
-   preFixup = "rm -rf $out/jbuilder";
+Attempted: gllvm
+
+Partial log (click to expand)
+```
+/private/tmp/nix-build-gllvm-2018-04-28.drv-0/go /private/tmp/nix-build-gllvm-2018-04-28.drv-0
+/private/tmp/nix-build-gllvm-2018-04-28.drv-0
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9v8jkz0qcjayq2lbhjbb1d6nl22dhji8-gllvm-2018-04-28-bin/bin
+patching script interpreter paths in /nix/store/9v8jkz0qcjayq2lbhjbb1d6nl22dhji8-gllvm-2018-04-28-bin
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/p3ij2niplvwarg7bw2h1awbfda1zrsj5-gllvm-2018-04-28
+/nix/store/p3ij2niplvwarg7bw2h1awbfda1zrsj5-gllvm-2018-04-28/share/go/src/github.com/SRI-CSL/gllvm/.travis/test.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash -x"
+/nix/store/9v8jkz0qcjayq2lbhjbb1d6nl22dhji8-gllvm-2018-04-28-bin
+```
