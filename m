@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 13.0.1 -> 13.0.2
-Date: Mon, 30 Apr 2018 19:43:44 +0000
-Message-ID: <39746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 13.0.1 -> 13.0.2
+Date: Mon, 30 Apr 2018 19:43:45 +0000
+Message-ID: <39746.patch.b45a5a1801d6@nixpkgs.nixlore.dev>
+In-Reply-To: <39746@nixpkgs.nixlore.dev>
+References: <39746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39746/commits/b45a5a1801d677d67b9e20a8b216719b914bc9ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 13.0.2 with grep in /nix/store/370na6b77ds8vj2qjxij4id8r5ihjpiq-nextcloud-13.0.2
 - directory tree listing: https://gist.github.com/bb7d1d9b3be5379cba2c2852ec4b8e56
-
-
-
-cc @schneefux @bachp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39746
-base-commit: ccd2b539ae0587630d11e8fc8765a961d67263ed
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index e6baf9e64d8b..7513d3c71d2b 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name= "nextcloud-${version}";
+-  version = "13.0.1";
++  version = "13.0.2";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "048x3x6d11m75ghxjcjzm8amjm6ljirv6djbl53awwp9f5532hsp";
++    sha256 = "0zf4z4cn4wwsybxirvzyk7l6xjw9gkc60lzm8jqz9aak3a5gk5kk";
+   };
+ 
+   installPhase = ''
