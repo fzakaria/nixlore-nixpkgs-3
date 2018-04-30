@@ -1,15 +1,38 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: automagically format the docs
-Date: Mon, 30 Apr 2018 12:20:28 +0000
-Message-ID: <39700.c385382543@nixpkgs.nixlore.dev>
-In-Reply-To: <39700@nixpkgs.nixlore.dev>
-References: <39700@nixpkgs.nixlore.dev>
+Subject: openmw derivation produces the wrong version
+Date: Mon, 30 Apr 2018 12:25:02 +0000
+Message-ID: <39712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39700#issuecomment-385382543
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39712
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, not indenting top-level paragraphs was intentional in order not to introduce a lot of superfluous indentation.
+## Issue description
+
+The version claimed to be produced by the openmw derivation is `0.43.0`, however once installed it is still version `0.42`
+
+### Steps to reproduce
+
+```
+nix-env -f '/path/to/latest/nixpkgs' -iA openmw
+openmw --version
+```
+
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.0-sabayon, Sabayon, noversion`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(avery): `"nixpkgs-18.09pre135090.c86c9b202e4"`
+ - channels(root): `""`
+ - nixpkgs: `/home/avery/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39712
