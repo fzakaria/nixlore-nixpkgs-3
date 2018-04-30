@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lr: 1.3 -> 1.4
-Date: Mon, 30 Apr 2018 21:29:51 +0000
-Message-ID: <39758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lr: 1.3 -> 1.4
+Date: Mon, 30 Apr 2018 21:29:52 +0000
+Message-ID: <39758.patch.92ab59e3a46b@nixpkgs.nixlore.dev>
+In-Reply-To: <39758@nixpkgs.nixlore.dev>
+References: <39758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39758/commits/92ab59e3a46be6d5d23e0f0c22ee579a9ab0a161
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,27 @@ These checks were done:
 - built on NixOS
 - ran ‘/nix/store/cwrqw239bf9kd1d82ljq7506j4ri4p8i-lr-1.4/bin/lr -h’ got 0 exit code
 - directory tree listing: https://gist.github.com/7ffd474460d7e46863b9b0cf42f9c791
-
-
-
-cc @globin for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39758
-base-commit: e383a73c489e16b702831dfd8fb4cffbf91ee583
+ pkgs/tools/system/lr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/lr/default.nix b/pkgs/tools/system/lr/default.nix
+index 8fac35fbe431..f4b451026d11 100644
+--- a/pkgs/tools/system/lr/default.nix
++++ b/pkgs/tools/system/lr/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lr-${version}";
+-  version = "1.3";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "chneukirchen";
+     repo = "lr";
+     rev = "v${version}";
+-    sha256 = "0g4iqz8ddv7dsrfhx0828bmc16ff8qp8xh5ya9f0n5qj4zh4cn35";
++    sha256 = "0lwnd5whq5f0czhqgaj4y6myzw4wssk6bji4z3dck95c8rpvg05a";
+   };
+ 
+   makeFlags = "PREFIX=$(out)";
