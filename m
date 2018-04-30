@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riot-web: 0.14.0 -> 0.14.1
-Date: Mon, 30 Apr 2018 17:12:12 +0000
-Message-ID: <39732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riot-web: 0.14.0 -> 0.14.1
+Date: Mon, 30 Apr 2018 17:12:13 +0000
+Message-ID: <39732.patch.dc2f012215f1@nixpkgs.nixlore.dev>
+In-Reply-To: <39732@nixpkgs.nixlore.dev>
+References: <39732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39732/commits/dc2f012215f15dc05e447ce6611039fcaede3910
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.14.1 with grep in /nix/store/77d4rg2yy4gj8m1mvrw6zqhdi7jv7cg8-riot-web-0.14.1
 - directory tree listing: https://gist.github.com/4606f4af0dcfc7ef1ece43dfe4b38abe
-
-
-
-cc @bachp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39732
-base-commit: b405a6537c79a00f3d754dfd9b7a3b3ca467b4f0
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 0d3342e66687..ce558130a6ce 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -3,11 +3,11 @@
+ let configFile = writeText "riot-config.json" conf; in
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+-  version = "0.14.0";
++  version = "0.14.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "0san8d3dghjkqqv0ypampgl7837mxk9w64ci6fzy1k5d5dmdgvsi";
++    sha256 = "08paca7wc135hspkv97bgh2a29hbg8vxv0mrp68mgwscpyrl6vnf";
+   };
+ 
+   installPhase = ''
