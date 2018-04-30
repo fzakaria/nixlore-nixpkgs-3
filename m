@@ -1,40 +1,31 @@
-From: "Patrick Hilhorst" <philhorst@science.ru.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3lock-color: 2.10.1-1-c -> 2.11-c
-Date: Mon, 30 Apr 2018 20:22:53 +0000
-Message-ID: <39749.patch.3e37981ae360@nixpkgs.nixlore.dev>
-In-Reply-To: <39749@nixpkgs.nixlore.dev>
-References: <39749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: init at 0.2.0
+Date: Mon, 30 Apr 2018 20:27:15 +0000
+Message-ID: <39748.c385518421@nixpkgs.nixlore.dev>
+In-Reply-To: <39748@nixpkgs.nixlore.dev>
+References: <39748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39749/commits/3e37981ae3601aa29e72d307c6d51d550af207d2
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39748#issuecomment-385518421
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/lock-color.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39748&attempt_id=b7a81bbc-a136-42b6-a259-4e2b2565c11b)
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index edaa88bde23d..66a6af2fbb08 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.10.1-1-c";
-+  version = "2.11-c";
-   name = "i3lock-color-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "PandorasFox";
-     repo = "i3lock-color";
--    rev = "01476c56333cccae80cdd3f125b0b9f3a0fe2cb3";
--    sha256 = "06ca8496fkdkvh4ycg0b7kd3r1bjdqdwfimb51v4nj1lm87pdkdf";
-+    rev = version;
-+    sha256 = "1myq9fazkwd776agrnj27bm5nwskvss9v9a5qb77n037dv8d0rdw";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Attempted: bat
+
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/examples'
+cp: -r not specified; omitting directory 'target/release/incremental'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
+shrinking /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0/bin/bat
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0/bin
+patching script interpreter paths in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
+checking for references to /build in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0...
+/nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
+```
