@@ -1,35 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guake: fix build
-Date: Mon, 30 Apr 2018 23:34:05 +0000
-Message-ID: <39774.patch.6b8c1d20847e@nixpkgs.nixlore.dev>
-In-Reply-To: <39774@nixpkgs.nixlore.dev>
-References: <39774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encfs: 1.9.4 -> 1.9.5
+Date: Mon, 30 Apr 2018 23:34:22 +0000
+Message-ID: <39772.c385559418@nixpkgs.nixlore.dev>
+In-Reply-To: <39772@nixpkgs.nixlore.dev>
+References: <39772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39774/commits/6b8c1d20847e688a0b3beafac01aec58e68c9bf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39772#issuecomment-385559418
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/guake/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39772&attempt_id=0d145904-00b9-4f36-86ea-f75e8571903a)
 
-diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
-index 9ae4ca0be03e..c34f0e48f3ec 100644
---- a/pkgs/applications/misc/guake/default.nix
-+++ b/pkgs/applications/misc/guake/default.nix
-@@ -24,6 +24,12 @@ in python3.pkgs.buildPythonApplication rec {
- 
-   PBR_VERSION = version; # pbr needs either .git directory, sdist, or env var
- 
-+  postPatch = ''
-+    # unnecessary /usr/bin/env in Makefile
-+    # https://github.com/Guake/guake/pull/1285
-+    substituteInPlace "Makefile" --replace "/usr/bin/env python3" "python3"
-+  '';
-+
-   makeFlags = [
-     "prefix=$(out)"
-   ];
+The following builds were skipped because they don't evaluate on x86_64-darwin: encfs
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
