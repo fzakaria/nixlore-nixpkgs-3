@@ -1,15 +1,15 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pythonPackages.pymc3: init at 3.2
-Date: Sat, 28 Apr 2018 18:54:27 +0000
-Message-ID: <32416.closed.1524941667@nixpkgs.nixlore.dev>
-In-Reply-To: <32416@nixpkgs.nixlore.dev>
-References: <32416@nixpkgs.nixlore.dev>
+Subject: Re: MPV or GnomeMPV not play video files
+Date: Mon, 30 Apr 2018 17:53:40 +0000
+Message-ID: <32272.c385477100@nixpkgs.nixlore.dev>
+In-Reply-To: <32272@nixpkgs.nixlore.dev>
+References: <32272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32272#issuecomment-385477100
+X-GitHub-Login: TerkiKerel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I try on a new computer. It worked.
