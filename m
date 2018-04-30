@@ -1,15 +1,16 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox.service failing with 'ConditionVirtualization=oracle not met'
-Date: Mon, 30 Apr 2018 10:40:33 +0000
-Message-ID: <39710.closed.1525084833@nixpkgs.nixlore.dev>
-In-Reply-To: <39710@nixpkgs.nixlore.dev>
-References: <39710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifi: introduce unifiTesting and upgrade unifiLTS and unifiStable
+Date: Mon, 30 Apr 2018 11:02:15 +0000
+Message-ID: <39705.c385367480@nixpkgs.nixlore.dev>
+In-Reply-To: <39705@nixpkgs.nixlore.dev>
+References: <39705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39710
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39705#issuecomment-385367480
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is great!
+If you'd like, I'm willing to test `unifiStable` and possible `unifiTesting` on my network and report back.
