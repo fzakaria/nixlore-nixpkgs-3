@@ -1,15 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mwic: 0.7.4 -> 0.7.5
-Date: Mon, 30 Apr 2018 22:51:32 +0000
-Message-ID: <39759.merged.1525128692@nixpkgs.nixlore.dev>
-In-Reply-To: <39759@nixpkgs.nixlore.dev>
-References: <39759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dnsdist: init
+Date: Mon, 30 Apr 2018 22:51:49 +0000
+Message-ID: <39767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39759
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39767
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79dedd7fdb7b6e3554b82db02f92d1c9f301bf96.
+###### Motivation for this change
+
+There is no module for dnsdist
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39767
+base-commit: 79dedd7fdb7b6e3554b82db02f92d1c9f301bf96
