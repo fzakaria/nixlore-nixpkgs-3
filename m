@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: Restrict `find` to files
-Date: Mon, 23 Apr 2018 20:57:44 +0000
-Message-ID: <34968.c383720441@nixpkgs.nixlore.dev>
-In-Reply-To: <34968@nixpkgs.nixlore.dev>
-References: <34968@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice `.desktop` files not installed in user environment
+Date: Mon, 30 Apr 2018 01:30:32 +0000
+Message-ID: <34806.c385298626@nixpkgs.nixlore.dev>
+In-Reply-To: <34806@nixpkgs.nixlore.dev>
+References: <34806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34968#issuecomment-383720441
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34806#issuecomment-385298626
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34968&attempt_id=9ae16858-64c9-427e-a61f-9d19704a0571)
-
-Attempted: fd
-
-Partial log (click to expand)
+On 6c064e6b1f3, I can see the desktop files under `~/.nix-profile/share/applications` when I install LibreOffice using `nix-env -f '<nixpkgs>' -iA libreoffice-fresh`:
 ```
-   Compiling rls-data v0.15.0
-   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_errors)
-   Compiling backtrace v0.3.5
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.25.0-src/src/libproc_macro)
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
-building of '/nix/store/k1fz2wzg10ibqhmazs078sdz977ijz3i-rustc-1.25.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/wf7yfmkwdwhw6sdamfjzimcv3lna0j5c-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/091p0b9dg1gd01dwxxn98y5y700d9zxc-fd-7.0.0.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/091p0b9dg1gd01dwxxn98y5y700d9zxc-fd-7.0.0.drv' failed
+$ la ~/.nix-profile/share/applications/ | grep libreoffice
+lrwxrwxrwx  1 root root   95 Jan  1  1970 base.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/base.desktop
+lrwxrwxrwx  1 root root   95 Jan  1  1970 calc.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/calc.desktop
+lrwxrwxrwx  1 root root   95 Jan  1  1970 draw.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/draw.desktop
+lrwxrwxrwx  1 root root   98 Jan  1  1970 impress.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/impress.desktop
+lrwxrwxrwx  1 root root   95 Jan  1  1970 math.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/math.desktop
+lrwxrwxrwx  1 root root   97 Jan  1  1970 qstart.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/qstart.desktop
+lrwxrwxrwx  1 root root  102 Jan  1  1970 startcenter.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/startcenter.desktop
+lrwxrwxrwx  1 root root   97 Jan  1  1970 writer.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/writer.desktop
+lrwxrwxrwx  1 root root  101 Jan  1  1970 xsltfilter.desktop -> /nix/store/aigkflj6qimc6gl3naqwx7xk1np99ipz-libreoffice-6.0.2.1/share/applications/xsltfilter.desktop
 ```
+I can see them in the GNOME Shell Applications menu as well.
+
+What is missing, however, are icons. I suppose that is because the expression [replaces](https://github.com/NixOS/nixpkgs/blob/f148c5c4a1ffa353836bfd18a94d457acf83bd36/pkgs/applications/office/libreoffice/default.nix#L187) `Icon=libreofficedev6.0-`, while the files contain `Icon=libreoffice6.0-`. cc @7c6f434c
