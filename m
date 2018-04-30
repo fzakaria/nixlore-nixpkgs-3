@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: 0.26.1 -> 0.26.2
-Date: Mon, 30 Apr 2018 18:14:46 +0000
-Message-ID: <39727.c385483225@nixpkgs.nixlore.dev>
-In-Reply-To: <39727@nixpkgs.nixlore.dev>
-References: <39727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psstop: init at 1.3
+Date: Mon, 30 Apr 2018 18:19:47 +0000
+Message-ID: <39737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39727#issuecomment-385483225
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39737
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39727&attempt_id=e8a0b406-b03f-4efb-9ad4-c56777ddb14e)
+Utility for reporting PSS of processes.
 
-Attempted: notmuch, afew, alot, python27Packages.notmuch, python36Packages.notmuch
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
+---
 
-----------------------------------------------------------------------
-Ran 4 tests in 0.213s
-
-OK
-/nix/store/4h7vahrzjs0yy0nwj1c9a7f4mzhq9wrc-notmuch-0.26.2
-/nix/store/p0h0ls0cxr6swldb55rzc60c2x4pdddi-afew-1.3.0
-/nix/store/s7nfcqn0dqs3z1wpd7baw1lkwj36z3hi-python2.7-alot-0.7
-/nix/store/4jfwq4ssn7gzplyj7vlfi1ch76yv08k6-python2.7-python-notmuch-0.26.2
-/nix/store/5pvp69swrfh28jz29arwpy1sch2z78h3-python3.6-python-notmuch-0.26.2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39737
+base-commit: 1022dc54bab9fa076fe3033a0c1e3f7f9549345d
