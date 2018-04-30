@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: 0.63.0 -> 0.64.0
-Date: Mon, 30 Apr 2018 18:53:23 +0000
-Message-ID: <39742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler_utils: 0.63.0 -> 0.64.0
+Date: Mon, 30 Apr 2018 18:53:24 +0000
+Message-ID: <39742.patch.3dfe97c62d15@nixpkgs.nixlore.dev>
+In-Reply-To: <39742@nixpkgs.nixlore.dev>
+References: <39742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39742/commits/3dfe97c62d15d812e422b3e3e469fe9a862a0069
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,11 +41,29 @@ These checks were done:
 - ran ‘/nix/store/k4ir4j8s5skczlgnscf0gfvxp1kpv2ll-poppler-utils-0.64.0/bin/pdfunite --help’ got 0 exit code
 - found 0.64.0 with grep in /nix/store/k4ir4j8s5skczlgnscf0gfvxp1kpv2ll-poppler-utils-0.64.0
 - directory tree listing: https://gist.github.com/c3d0cef388a4d423d47e26ff96c1ffd0
-
-
-
-cc @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39742
-base-commit: 919dda7aba69cf980a9ac5f3e93cb95bbd16a56c
+ pkgs/development/libraries/poppler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 11dd8ec32910..a96de20ccfeb 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let # beware: updates often break cups-filters build
+-  version = "0.63.0";
++  version = "0.64.0";
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "04d1z1ygyb3llzc6s6c99wxafvljj2sc5b76djif34f7mzfqmk17";
++    sha256 = "1cb4gz3h7cfqyphhx71qc9mp417bdphchbfghmvhcy4zm4ngj7dj";
+   };
+ 
+   outputs = [ "out" "dev" ];
