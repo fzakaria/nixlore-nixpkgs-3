@@ -1,31 +1,57 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mtools: optimistically extend platforms (gnu + darwin) => unix
-Date: Mon, 30 Apr 2018 23:23:04 +0000
-Message-ID: <39773.patch.9bbac8b3bf8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] more platforms.gnu -> gnu ++ linux changes, manually
+Date: Mon, 30 Apr 2018 23:23:05 +0000
+Message-ID: <39773.patch.9bde5abedd34@nixpkgs.nixlore.dev>
 In-Reply-To: <39773@nixpkgs.nixlore.dev>
 References: <39773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39773/commits/9bbac8b3bf8daa22d3b632eacd625328396243c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39773/commits/9bde5abedd34add6fdc579635cd4d522cad1a299
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/mtools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/mit-scheme/default.nix | 2 +-
+ pkgs/servers/http/myserver/default.nix            | 2 +-
+ pkgs/tools/networking/p2p/tahoe-lafs/default.nix  | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
-index ff311b9fae2f..e7a9963f6501 100644
---- a/pkgs/tools/filesystems/mtools/default.nix
-+++ b/pkgs/tools/filesystems/mtools/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = http://www.gnu.org/software/mtools/;
-     description = "Utilities to access MS-DOS disks";
--    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.darwin;
-+    platforms = stdenv.lib.platforms.unix;
-     maintainers = [ ];
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+index 4670f39eac18..f254e91e5c65 100644
+--- a/pkgs/development/compilers/mit-scheme/default.nix
++++ b/pkgs/development/compilers/mit-scheme/default.nix
+@@ -87,6 +87,6 @@ stdenv.mkDerivation {
+ 
+     # Build fails on Cygwin and Darwin:
+     # <http://article.gmane.org/gmane.lisp.scheme.mit-scheme.devel/489>.
+-    platforms = platforms.gnu ++ platforms.freebsd;
++    platforms = platforms.gnu ++ platforms.linux ++ platforms.freebsd;
+   };
+ }
+diff --git a/pkgs/servers/http/myserver/default.nix b/pkgs/servers/http/myserver/default.nix
+index 3e1c94e79b4b..fa3b57a0b22e 100644
+--- a/pkgs/servers/http/myserver/default.nix
++++ b/pkgs/servers/http/myserver/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
+ 
+     # libevent fails to build on Cygwin and Guile has troubles on Darwin.
+-    platforms = lib.platforms.gnu;
++    platforms = lib.platforms.gnu ++ lib.platforms.linux;
+ 
+     broken = true; # needs patch for gets()
+   };
+diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+index 8c0c4a6c5664..c682100b4384 100644
+--- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
++++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+@@ -89,6 +89,6 @@ pythonPackages.buildPythonApplication rec {
+     homepage = http://tahoe-lafs.org/;
+     license = [ lib.licenses.gpl2Plus /* or */ "TGPPLv1+" ];
+     maintainers = with lib.maintainers; [ MostAwesomeDude ];
+-    platforms = lib.platforms.gnu;  # arbitrary choice
++    platforms = lib.platforms.gnu ++ lib.platforms.linux;
    };
  }
