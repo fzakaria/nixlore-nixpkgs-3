@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_52: 52.6.0 -> 52.7.4
-Date: Mon, 30 Apr 2018 18:08:02 +0000
-Message-ID: <39736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_52: 52.6.0 -> 52.7.4
+Date: Mon, 30 Apr 2018 18:08:03 +0000
+Message-ID: <39736.patch.ecc7f83e75b4@nixpkgs.nixlore.dev>
+In-Reply-To: <39736@nixpkgs.nixlore.dev>
+References: <39736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39736/commits/ecc7f83e75b48ee04c4c7cac1386e370921060f4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,27 @@ These checks were done:
 - ran ‘/nix/store/47rbdzbgccrrdc63fnsnwklria9clmms-spidermonkey-52.7.4/bin/js52-config --version’ and found version 52.7.4
 - found 52.7.4 with grep in /nix/store/47rbdzbgccrrdc63fnsnwklria9clmms-spidermonkey-52.7.4
 - directory tree listing: https://gist.github.com/7e5182415a0a1bce8071576312c08a3a
-
-
-
-cc @abbradar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39736
-base-commit: 1022dc54bab9fa076fe3033a0c1e3f7f9549345d
+ pkgs/development/interpreters/spidermonkey/52.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
+index 4992ea04f110..35dcff95029d 100644
+--- a/pkgs/development/interpreters/spidermonkey/52.nix
++++ b/pkgs/development/interpreters/spidermonkey/52.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
+ 
+ let
+-  version = "52.6.0";
++  version = "52.7.4";
+ in stdenv.mkDerivation rec {
+   name = "spidermonkey-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "0hhyd4ni4jja7jd687dm0csi1jcjxahf918zbjzr8njz655djz2q";
++    sha256 = "0dn3hbc95qhvcgzbibhy17xwn5m0340f64bq5byvx22c2rf40xwz";
+   };
+ 
+   buildInputs = [ readline icu zlib nspr ];
