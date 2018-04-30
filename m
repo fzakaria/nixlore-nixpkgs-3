@@ -1,27 +1,15 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] (hitch + nixos/services/hitch): (init at 1.4.8)
-Date: Mon, 30 Apr 2018 17:13:46 +0000
-Message-ID: <39358.rc185049296@nixpkgs.nixlore.dev>
-In-Reply-To: <39358.rc184515048@nixpkgs.nixlore.dev>
-References: <39358@nixpkgs.nixlore.dev> <39358.rc184515048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: implement most of #33599
+Date: Mon, 30 Apr 2018 17:17:25 +0000
+Message-ID: <39464.merged.1525108645@nixpkgs.nixlore.dev>
+In-Reply-To: <39464@nixpkgs.nixlore.dev>
+References: <39464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39358#discussion_r185049296
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39464
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/hitch/default.nix b/nixos/modules/services/web-servers/hitch/default.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      ciphers = mkOption {
-> +        type = types.str;
-> +        default = "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";
-> +        description = "The list of ciphers to use";
-> +      };
-> +
-> +      frontend = mkOption {
-> +        type = types.either types.str (types.listOf types.str);
-
-It was a couple lines down, the `apply`.
+Merged into staging as a591d28c179398ce8da59a25e7bcac7420a8dd0c.
