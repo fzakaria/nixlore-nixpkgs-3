@@ -1,25 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: platforms.gnu -> gnu ++ linux, allow using musl
-Date: Mon, 30 Apr 2018 23:39:15 +0000
-Message-ID: <39773.c385560193@nixpkgs.nixlore.dev>
-In-Reply-To: <39773@nixpkgs.nixlore.dev>
-References: <39773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss-mdns: fix build w/musl
+Date: Mon, 30 Apr 2018 23:47:53 +0000
+Message-ID: <39776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39773#issuecomment-385560193
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39776
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39773&attempt_id=12cd2fd0-a739-477a-9b26-731fcacb53f7)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: mtools
+---
 
-Partial log (click to expand)
-```
-these paths will be fetched (0.15 MiB download, 0.37 MiB unpacked):
-  /nix/store/wd7ncsm0fmwa7jvq4n9bqkdr29mavk66-mtools-4.0.18
-copying path '/nix/store/wd7ncsm0fmwa7jvq4n9bqkdr29mavk66-mtools-4.0.18' from 'https://cache.nixos.org'...
-/nix/store/wd7ncsm0fmwa7jvq4n9bqkdr29mavk66-mtools-4.0.18
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39776
+base-commit: 982898c95c5199852557e60dc1dd9977a68fdb1c
