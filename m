@@ -1,33 +1,34 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "Stefan Wiehler" <me@sephalon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcsc-scm-scl011: clean up unpack phase
-Date: Mon, 30 Apr 2018 12:34:56 +0000
-Message-ID: <39713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsc-scm-scl011: clean up unpack phase
+Date: Mon, 30 Apr 2018 12:34:57 +0000
+Message-ID: <39713.patch.2cc9da33af1d@nixpkgs.nixlore.dev>
+In-Reply-To: <39713@nixpkgs.nixlore.dev>
+References: <39713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39713/commits/2cc9da33af1db5750fdf41b8ed397ff48f318d28
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just some minor fixes in the unpack phase I've only seen after the pull request has already been accepted…
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pcsc-scm-scl011/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39713
-base-commit: cf994a3d3d14272f624e20d1c3c64f86a27904a1
+diff --git a/pkgs/tools/security/pcsc-scm-scl011/default.nix b/pkgs/tools/security/pcsc-scm-scl011/default.nix
+index 88b5c147f303..1418a4ead580 100644
+--- a/pkgs/tools/security/pcsc-scm-scl011/default.nix
++++ b/pkgs/tools/security/pcsc-scm-scl011/default.nix
+@@ -17,10 +17,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ unzip ];
+ 
+   unpackPhase = ''
+-    echo ${stdenv.system}
+     unzip $src
+     tar xf "Linux Driver Ver${version}/sclgeneric_${version}_linux_${arch}bit.tar.gz"
+-    cd sclgeneric_${version}_linux_${arch}bit; export sourceRoot=`pwd`
++    export sourceRoot=$(readlink -e sclgeneric_${version}_linux_${arch}bit)
+   '';
+ 
+   # Add support for SCL011 nPA (subsidized model for German eID)
