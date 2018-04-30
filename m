@@ -1,40 +1,25 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "concatime" <concatime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: add pcre2 as build dep for searching in journalctl
-Date: Mon, 30 Apr 2018 01:25:58 +0000
-Message-ID: <39698.patch.dadf22293478@nixpkgs.nixlore.dev>
-In-Reply-To: <39698@nixpkgs.nixlore.dev>
-References: <39698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updating dependencies of neovim
+Date: Mon, 30 Apr 2018 01:30:35 +0000
+Message-ID: <39696.c385298629@nixpkgs.nixlore.dev>
+In-Reply-To: <39696@nixpkgs.nixlore.dev>
+References: <39696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39698/commits/dadf22293478749bfffa25f9201168c6e9fac016
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39696#issuecomment-385298629
+X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 63ed5a5cbb3f..3d8b7cb33227 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
- , zlib, xz, pam, acl, cryptsetup, libuuid, m4, utillinux, libffi
- , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libidn2, libapparmor
--, audit, lz4, bzip2, kexectools, libmicrohttpd
-+, audit, lz4, bzip2, kexectools, libmicrohttpd, pcre2
- , linuxHeaders ? stdenv.cc.libc.linuxHeaders
- , libseccomp, iptables, gnu-efi
- , autoreconfHook, gettext, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_45
-@@ -43,7 +43,7 @@ in stdenv.mkDerivation rec {
-   buildInputs =
-     [ linuxHeaders libcap kmod xz pam acl
-       /* cryptsetup */ libuuid glib libgcrypt libgpgerror libidn2
--      libmicrohttpd ] ++
-+      libmicrohttpd pcre2 ] ++
-       stdenv.lib.meta.enableIfAvailable kexectools ++
-       stdenv.lib.meta.enableIfAvailable libseccomp ++
-     [ libffi audit lz4 bzip2 libapparmor
+Can someone explains me how to get around this:
+```
+ERROR: Command error (job=16): /nix/store/3akdg6ln41i8p8pl73jv5m59fp60qvp7-neovim/bin/nvim-ruby --version                                                                                  
+    Output: /nix/store/bn1g8vrxx1sxkx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/spec_set.rb:88:in `block in materialize': Could not find neovim-0.6.2 in any of the sources
+     (Bundler::GemNotFound)      from /nix/store/bn1g8vrxx1sxkx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/spec_set.rb:82:in `map!'   from /nix/store/bn1g8vrxx1sxkx641xxsdh
+    k8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/spec_set.rb:82:in `materialize'        from /nix/store/bn1g8vrxx1sxkx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/
+    definition.rb:170:in `specs'   from /nix/store/bn1g8vrxx1sxkx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/definition.rb:237:in `specs_for'   from /nix/store/bn1g8vrxx1sx
+    kx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundler/runtime.rb:20:in `setup'       from /nix/store/bn1g8vrxx1sxkx641xxsdhk8sjbf71rk-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/bundle
+    r.rb:109:in `setup'      from /nix/store/3akdg6ln41i8p8pl73jv5m59fp60qvp7-neovim/bin/nvim-ruby:16:in `<main>'                                                                              
+  - ERROR: Failed to run: /nix/store/3akdg6ln41i8p8pl73jv5m59fp60qvp7-neovim/bin/nvim-ruby --version
+```
