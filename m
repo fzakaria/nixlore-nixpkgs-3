@@ -1,24 +1,23 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Remove uses of libOnly
-Date: Mon, 30 Apr 2018 19:24:07 +0000
-Message-ID: <39683.c385502219@nixpkgs.nixlore.dev>
-In-Reply-To: <39683@nixpkgs.nixlore.dev>
-References: <39683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] all-packages: move aliases to aliases.nix
+Date: Mon, 30 Apr 2018 19:25:18 +0000
+Message-ID: <39686.rc185084073@nixpkgs.nixlore.dev>
+In-Reply-To: <39686.rc185018738@nixpkgs.nixlore.dev>
+References: <39686@nixpkgs.nixlore.dev> <39686.rc185018738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683#issuecomment-385502219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686#discussion_r185084073
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 It looks like we are getting infinite recursion with krb5 (curl depends on it, so anything using fetchurl needs it). I wonder if this is a case where we really need "libOnly"?
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -97,7 +97,8 @@ let
+>        res self;
+>      in res;
+>  
+> -  aliases = self: super: import ./aliases.nix super;
+> +  aliases = self: super: if config.skipAliases or false then {}
 
-There are a few similar "bootstrapping" derivations that are needed for similar reasons like:
-
-- fetchurlBoot
-- libkrb5
-- utillinuxMinimal
-- maybe more?
-
-It would be nice to hide these so people don't accidentally use them directly. Not sure if that is possible though.
+Yes, we could even put a warning in aliases as well. It would probably be too annoying right now though- aliases are still used extensively in Nixpkgs.
