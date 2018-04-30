@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_monkeysphere:_wrap_the_monkeysphere_executable_?= =?utf-8?q?with_the_necessary_crypto_libraries_=E2=80=A6?=
-Date: Sun, 29 Apr 2018 20:14:33 +0000
-Message-ID: <35361.merged.1525032873@nixpkgs.nixlore.dev>
-In-Reply-To: <35361@nixpkgs.nixlore.dev>
-References: <35361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
+Date: Mon, 30 Apr 2018 07:46:41 +0000
+Message-ID: <35065.c385331590@nixpkgs.nixlore.dev>
+In-Reply-To: <35065@nixpkgs.nixlore.dev>
+References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35361
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-385331590
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e06ec7ab865e6c81d3f37eb0e8b224dce53c3f8.
+When mounting the boot partition with full permissions (i.e. mount flags 'fmask=0000,dmask=0000') it works. :)
+
+I overlooked that before, as I only tried chmod-ing the EFI directories. I guess that doesn't work correctly with a vfat filesystem?
+
+Does someone know under which user the fwupd process is executed?
