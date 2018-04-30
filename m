@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphicsmagick: 1.3.28 -> 1.3.29
-Date: Mon, 30 Apr 2018 23:16:56 +0000
-Message-ID: <39771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphicsmagick: 1.3.28 -> 1.3.29
+Date: Mon, 30 Apr 2018 23:16:57 +0000
+Message-ID: <39771.patch.1e295ccaf75c@nixpkgs.nixlore.dev>
+In-Reply-To: <39771@nixpkgs.nixlore.dev>
+References: <39771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39771/commits/1e295ccaf75cceff8b4949cf785a9b8e253f452f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +25,28 @@ These checks were done:
 - ran ‘/nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin/GraphicsMagickWand-config --version’ and found version 1.3.29
 - found 1.3.29 with grep in /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29
 - directory tree listing: https://gist.github.com/014b06393c82c79d1f5dfeea620b71f3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39771
-base-commit: 982898c95c5199852557e60dc1dd9977a68fdb1c
+ pkgs/applications/graphics/graphicsmagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
+index f086a8f5ba60..4258d91b42af 100644
+--- a/pkgs/applications/graphics/graphicsmagick/default.nix
++++ b/pkgs/applications/graphics/graphicsmagick/default.nix
+@@ -2,14 +2,14 @@
+ , libjpeg, libpng, libtiff, libxml2, zlib, libtool, xz, libX11
+ , libwebp, quantumdepth ? 8, fixDarwinDylibNames }:
+ 
+-let version = "1.3.28"; in
++let version = "1.3.29"; in
+ 
+ stdenv.mkDerivation {
+   name = "graphicsmagick-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${version}.tar.xz";
+-    sha256 = "0jlrrimrajcmwp7llivyj14qnzb1mpqd8vw95dl6zbx5m2lnhall";
++    sha256 = "1m0cc6kpky06lpcipj7rfwc2jbw2igr0jk97zqmw3j1ld5mg93g1";
+   };
+ 
+   patches = [
