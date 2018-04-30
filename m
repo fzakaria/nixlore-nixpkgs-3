@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pqiv: 2.10.3 -> 2.10.4
-Date: Mon, 30 Apr 2018 18:41:51 +0000
-Message-ID: <39739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pqiv: 2.10.3 -> 2.10.4
+Date: Mon, 30 Apr 2018 18:41:52 +0000
+Message-ID: <39739.patch.4e5cecabcfcb@nixpkgs.nixlore.dev>
+In-Reply-To: <39739@nixpkgs.nixlore.dev>
+References: <39739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39739/commits/4e5cecabcfcb2fcb70c8f992e7686fb2ced65a45
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/80y2wx9ga0c647w0m0nhkx2hgfhnwpv5-pqiv-2.10.4/bin/pqiv help’ got 0 exit code
 - found 2.10.4 with grep in /nix/store/80y2wx9ga0c647w0m0nhkx2hgfhnwpv5-pqiv-2.10.4
 - directory tree listing: https://gist.github.com/4743505ebdeb4ef63b3c2637f5d6879d
-
-
-
-cc @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39739
-base-commit: 7b613bd20e7cabc2cce4ad348d8da97f16c1a3e4
+ pkgs/applications/graphics/pqiv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/pqiv/default.nix b/pkgs/applications/graphics/pqiv/default.nix
+index 757ce52e9c4c..e4f565b3b052 100644
+--- a/pkgs/applications/graphics/pqiv/default.nix
++++ b/pkgs/applications/graphics/pqiv/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation (rec {
+   name = "pqiv-${version}";
+-  version = "2.10.3";
++  version = "2.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "phillipberndt";
+     repo = "pqiv";
+     rev = version;
+-    sha256 = "16nhnv0dcp242jf1099pjr5dwnc65i40cnb3dvx1avdhidcmsx01";
++    sha256 = "04fawc3sd625y1bbgfgwmak56pq28sm58dwn5db4h183iy3awdl9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
