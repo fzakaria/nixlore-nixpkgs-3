@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendht: 1.7.0 -> 1.7.1
-Date: Mon, 30 Apr 2018 21:01:25 +0000
-Message-ID: <39752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendht: 1.7.0 -> 1.7.1
+Date: Mon, 30 Apr 2018 21:01:26 +0000
+Message-ID: <39752.patch.46438cb838d7@nixpkgs.nixlore.dev>
+In-Reply-To: <39752@nixpkgs.nixlore.dev>
+References: <39752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39752/commits/46438cb838d71484cce493e69d911962221b2496
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,27 @@ These checks were done:
 - ran ‘/nix/store/jaqkxg2ypkyh45w215kl1px7p8bvjvza-opendht-1.7.1/bin/dhtscanner --help’ got 0 exit code
 - found 1.7.1 with grep in /nix/store/jaqkxg2ypkyh45w215kl1px7p8bvjvza-opendht-1.7.1
 - directory tree listing: https://gist.github.com/a3f2bc9f76c4720e3fec78139e60c160
-
-
-
-cc @Radvendii @olynch for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39752
-base-commit: 2f4e3f90642c83b60975a93c418b759518b88102
+ pkgs/development/libraries/opendht/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+index fc2068ca02ca..4265f1ee98a3 100644
+--- a/pkgs/development/libraries/opendht/default.nix
++++ b/pkgs/development/libraries/opendht/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opendht-${version}";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "savoirfairelinux";
+     repo = "opendht";
+     rev = "${version}";
+-    sha256 = "14pdih09h3bmgimmj9sa917x7kld49m91gvh0lcncink8rmbxvf1";
++    sha256 = "1702abnsaf473c56pz18xjgvc2pjhba8dyfryir5dg34zw1c94sc";
+   };
+ 
+   buildInputs = [
