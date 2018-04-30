@@ -1,203 +1,75 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] format xml nixos documentation
-Date: Mon, 30 Apr 2018 02:32:45 +0000
-Message-ID: <39700.patch.d3d32f5abd2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] format xml nixpkgs documentation
+Date: Mon, 30 Apr 2018 02:32:46 +0000
+Message-ID: <39700.patch.a07d0a0a5af4@nixpkgs.nixlore.dev>
 In-Reply-To: <39700@nixpkgs.nixlore.dev>
 References: <39700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39700/commits/d3d32f5abd2cd9abcaa68da206fa0add727dc5cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39700/commits/a07d0a0a5af4cbe48676e89bc87334d24ea52bbc
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/administration/boot-problems.xml   |  136 +-
- .../manual/administration/cleaning-store.xml  |   65 +-
- .../administration/container-networking.xml   |   69 +-
- .../doc/manual/administration/containers.xml  |   56 +-
- .../manual/administration/control-groups.xml  |   80 +-
- .../administration/declarative-containers.xml |   74 +-
- .../administration/imperative-containers.xml  |  139 +-
- nixos/doc/manual/administration/logging.xml   |   51 +-
- .../administration/maintenance-mode.xml       |   16 +-
- .../administration/network-problems.xml       |   34 +-
- nixos/doc/manual/administration/rebooting.xml |   49 +-
- nixos/doc/manual/administration/rollback.xml  |   53 +-
- nixos/doc/manual/administration/running.xml   |   33 +-
- .../manual/administration/service-mgmt.xml    |   73 +-
- .../administration/store-corruption.xml       |   47 +-
- .../manual/administration/troubleshooting.xml |   22 +-
- .../manual/administration/user-sessions.xml   |   38 +-
- .../doc/manual/configuration/abstractions.xml |  112 +-
- .../configuration/ad-hoc-network-config.xml   |   18 +-
- .../manual/configuration/ad-hoc-packages.xml  |   78 +-
- .../configuration/adding-custom-packages.xml  |   59 +-
- .../doc/manual/configuration/config-file.xml  |  219 ++-
- .../manual/configuration/config-syntax.xml    |   38 +-
- .../manual/configuration/configuration.xml    |   44 +-
- .../configuration/customizing-packages.xml    |  125 +-
- .../configuration/declarative-packages.xml    |   50 +-
- .../doc/manual/configuration/file-systems.xml |   64 +-
- nixos/doc/manual/configuration/firewall.xml   |   48 +-
- .../doc/manual/configuration/ipv4-config.xml  |   50 +-
- .../doc/manual/configuration/ipv6-config.xml  |   43 +-
- .../doc/manual/configuration/linux-kernel.xml |   93 +-
- .../configuration/luks-file-systems.xml       |   30 +-
- nixos/doc/manual/configuration/modularity.xml |  148 +-
- .../manual/configuration/network-manager.xml  |   57 +-
- nixos/doc/manual/configuration/networking.xml |   27 +-
- .../doc/manual/configuration/package-mgmt.xml |   53 +-
- nixos/doc/manual/configuration/ssh.xml        |   29 +-
- nixos/doc/manual/configuration/summary.xml    |  369 ++---
- nixos/doc/manual/configuration/user-mgmt.xml  |  122 +-
- nixos/doc/manual/configuration/wireless.xml   |   52 +-
- nixos/doc/manual/configuration/x-windows.xml  |  159 +--
- nixos/doc/manual/configuration/xfce.xml       |  116 +-
- nixos/doc/manual/development/assertions.xml   |   64 +-
- .../doc/manual/development/building-nixos.xml |   35 +-
- .../doc/manual/development/building-parts.xml |  157 ++-
- nixos/doc/manual/development/development.xml  |   31 +-
- .../manual/development/importing-modules.xml  |   23 +-
- .../manual/development/meta-attributes.xml    |   55 +-
- nixos/doc/manual/development/nixos-tests.xml  |   25 +-
- .../development/option-declarations.xml       |  255 ++--
- nixos/doc/manual/development/option-def.xml   |  111 +-
- nixos/doc/manual/development/option-types.xml | 1039 ++++++++------
- nixos/doc/manual/development/releases.xml     |  424 +++---
- .../manual/development/replace-modules.xml    |   48 +-
- .../running-nixos-tests-interactively.xml     |   39 +-
- .../development/running-nixos-tests.xml       |   31 +-
- nixos/doc/manual/development/sources.xml      |  113 +-
- .../manual/development/testing-installer.xml  |   21 +-
- .../development/writing-documentation.xml     |  272 ++--
- .../manual/development/writing-modules.xml    |  190 +--
- .../development/writing-nixos-tests.xml       |  590 ++++----
- .../manual/installation/changing-config.xml   |  131 +-
- .../doc/manual/installation/installation.xml  |   26 +-
- .../installing-from-other-distro.xml          |  585 ++++----
- .../manual/installation/installing-pxe.xml    |   64 +-
- .../manual/installation/installing-usb.xml    |   89 +-
- .../installing-virtualbox-guest.xml           |  100 +-
- nixos/doc/manual/installation/installing.xml  |  571 ++++----
- nixos/doc/manual/installation/obtaining.xml   |   84 +-
- nixos/doc/manual/installation/upgrading.xml   |  204 ++-
- nixos/doc/manual/man-configuration.xml        |   58 +-
- nixos/doc/manual/man-nixos-build-vms.xml      |  149 +-
- nixos/doc/manual/man-nixos-enter.xml          |  194 +--
- .../doc/manual/man-nixos-generate-config.xml  |  289 ++--
- nixos/doc/manual/man-nixos-install.xml        |  400 +++---
- nixos/doc/manual/man-nixos-option.xml         |  189 ++-
- nixos/doc/manual/man-nixos-rebuild.xml        |  728 +++++-----
- nixos/doc/manual/man-nixos-version.xml        |  171 +--
- nixos/doc/manual/man-pages.xml                |   45 +-
- nixos/doc/manual/manual.xml                   |   78 +-
- .../manual/release-notes/release-notes.xml    |   32 +-
- nixos/doc/manual/release-notes/rl-1310.xml    |    8 +-
- nixos/doc/manual/release-notes/rl-1404.xml    |  281 ++--
- nixos/doc/manual/release-notes/rl-1412.xml    |  618 +++++---
- nixos/doc/manual/release-notes/rl-1509.xml    | 1021 +++++++++-----
- nixos/doc/manual/release-notes/rl-1603.xml    |  840 ++++++-----
- nixos/doc/manual/release-notes/rl-1609.xml    |  372 ++---
- nixos/doc/manual/release-notes/rl-1703.xml    | 1067 +++++++++-----
- nixos/doc/manual/release-notes/rl-1709.xml    | 1176 ++++++++++------
- nixos/doc/manual/release-notes/rl-1803.xml    | 1239 ++++++++++-------
- nixos/doc/manual/release-notes/rl-1809.xml    |  167 +--
- 91 files changed, 9791 insertions(+), 7946 deletions(-)
+ doc/coding-conventions.xml           | 1214 ++++----
+ doc/configuration.xml                |  569 ++--
+ doc/contributing.xml                 |   38 +-
+ doc/cross-compilation.xml            |  689 +++--
+ doc/functions.xml                    | 1110 +++----
+ doc/languages-frameworks/beam.xml    |  500 ++--
+ doc/languages-frameworks/bower.xml   |  289 +-
+ doc/languages-frameworks/coq.xml     |   60 +-
+ doc/languages-frameworks/go.xml      |  174 +-
+ doc/languages-frameworks/index.xml   |   59 +-
+ doc/languages-frameworks/java.xml    |   84 +-
+ doc/languages-frameworks/lua.xml     |   43 +-
+ doc/languages-frameworks/perl.xml    |  233 +-
+ doc/languages-frameworks/qt.xml      |  108 +-
+ doc/languages-frameworks/ruby.xml    |   92 +-
+ doc/languages-frameworks/texlive.xml |  108 +-
+ doc/manual.xml                       |   47 +-
+ doc/meta.xml                         |  544 ++--
+ doc/multiple-output.xml              |  382 ++-
+ doc/overlays.xml                     |  256 +-
+ doc/package-notes.xml                |  927 +++---
+ doc/platform-notes.xml               |   84 +-
+ doc/quick-start.xml                  |  372 ++-
+ doc/release-notes.xml                | 1353 +++++----
+ doc/reviewing-contributions.xml      |  739 +++--
+ doc/stdenv.xml                       | 4149 ++++++++++++++------------
+ doc/submitting-changes.xml           |  860 +++---
+ 27 files changed, 8263 insertions(+), 6820 deletions(-)
 
-[nixlore: this patch is 774786 bytes, so its hunks are left out. The file headers below are complete.]
+[nixlore: this patch is 655805 bytes, so its hunks are left out. The file headers below are complete.]
 
-diff --git a/nixos/doc/manual/administration/boot-problems.xml b/nixos/doc/manual/administration/boot-problems.xml
-diff --git a/nixos/doc/manual/administration/cleaning-store.xml b/nixos/doc/manual/administration/cleaning-store.xml
-diff --git a/nixos/doc/manual/administration/container-networking.xml b/nixos/doc/manual/administration/container-networking.xml
-diff --git a/nixos/doc/manual/administration/containers.xml b/nixos/doc/manual/administration/containers.xml
-diff --git a/nixos/doc/manual/administration/control-groups.xml b/nixos/doc/manual/administration/control-groups.xml
-diff --git a/nixos/doc/manual/administration/declarative-containers.xml b/nixos/doc/manual/administration/declarative-containers.xml
-diff --git a/nixos/doc/manual/administration/imperative-containers.xml b/nixos/doc/manual/administration/imperative-containers.xml
-diff --git a/nixos/doc/manual/administration/logging.xml b/nixos/doc/manual/administration/logging.xml
-diff --git a/nixos/doc/manual/administration/maintenance-mode.xml b/nixos/doc/manual/administration/maintenance-mode.xml
-diff --git a/nixos/doc/manual/administration/network-problems.xml b/nixos/doc/manual/administration/network-problems.xml
-diff --git a/nixos/doc/manual/administration/rebooting.xml b/nixos/doc/manual/administration/rebooting.xml
-diff --git a/nixos/doc/manual/administration/rollback.xml b/nixos/doc/manual/administration/rollback.xml
-diff --git a/nixos/doc/manual/administration/running.xml b/nixos/doc/manual/administration/running.xml
-diff --git a/nixos/doc/manual/administration/service-mgmt.xml b/nixos/doc/manual/administration/service-mgmt.xml
-diff --git a/nixos/doc/manual/administration/store-corruption.xml b/nixos/doc/manual/administration/store-corruption.xml
-diff --git a/nixos/doc/manual/administration/troubleshooting.xml b/nixos/doc/manual/administration/troubleshooting.xml
-diff --git a/nixos/doc/manual/administration/user-sessions.xml b/nixos/doc/manual/administration/user-sessions.xml
-diff --git a/nixos/doc/manual/configuration/abstractions.xml b/nixos/doc/manual/configuration/abstractions.xml
-diff --git a/nixos/doc/manual/configuration/ad-hoc-network-config.xml b/nixos/doc/manual/configuration/ad-hoc-network-config.xml
-diff --git a/nixos/doc/manual/configuration/ad-hoc-packages.xml b/nixos/doc/manual/configuration/ad-hoc-packages.xml
-diff --git a/nixos/doc/manual/configuration/adding-custom-packages.xml b/nixos/doc/manual/configuration/adding-custom-packages.xml
-diff --git a/nixos/doc/manual/configuration/config-file.xml b/nixos/doc/manual/configuration/config-file.xml
-diff --git a/nixos/doc/manual/configuration/config-syntax.xml b/nixos/doc/manual/configuration/config-syntax.xml
-diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
-diff --git a/nixos/doc/manual/configuration/customizing-packages.xml b/nixos/doc/manual/configuration/customizing-packages.xml
-diff --git a/nixos/doc/manual/configuration/declarative-packages.xml b/nixos/doc/manual/configuration/declarative-packages.xml
-diff --git a/nixos/doc/manual/configuration/file-systems.xml b/nixos/doc/manual/configuration/file-systems.xml
-diff --git a/nixos/doc/manual/configuration/firewall.xml b/nixos/doc/manual/configuration/firewall.xml
-diff --git a/nixos/doc/manual/configuration/ipv4-config.xml b/nixos/doc/manual/configuration/ipv4-config.xml
-diff --git a/nixos/doc/manual/configuration/ipv6-config.xml b/nixos/doc/manual/configuration/ipv6-config.xml
-diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
-diff --git a/nixos/doc/manual/configuration/luks-file-systems.xml b/nixos/doc/manual/configuration/luks-file-systems.xml
-diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
-diff --git a/nixos/doc/manual/configuration/network-manager.xml b/nixos/doc/manual/configuration/network-manager.xml
-diff --git a/nixos/doc/manual/configuration/networking.xml b/nixos/doc/manual/configuration/networking.xml
-diff --git a/nixos/doc/manual/configuration/package-mgmt.xml b/nixos/doc/manual/configuration/package-mgmt.xml
-diff --git a/nixos/doc/manual/configuration/ssh.xml b/nixos/doc/manual/configuration/ssh.xml
-diff --git a/nixos/doc/manual/configuration/summary.xml b/nixos/doc/manual/configuration/summary.xml
-diff --git a/nixos/doc/manual/configuration/user-mgmt.xml b/nixos/doc/manual/configuration/user-mgmt.xml
-diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
-diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
-diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-diff --git a/nixos/doc/manual/development/assertions.xml b/nixos/doc/manual/development/assertions.xml
-diff --git a/nixos/doc/manual/development/building-nixos.xml b/nixos/doc/manual/development/building-nixos.xml
-diff --git a/nixos/doc/manual/development/building-parts.xml b/nixos/doc/manual/development/building-parts.xml
-diff --git a/nixos/doc/manual/development/development.xml b/nixos/doc/manual/development/development.xml
-diff --git a/nixos/doc/manual/development/importing-modules.xml b/nixos/doc/manual/development/importing-modules.xml
-diff --git a/nixos/doc/manual/development/meta-attributes.xml b/nixos/doc/manual/development/meta-attributes.xml
-diff --git a/nixos/doc/manual/development/nixos-tests.xml b/nixos/doc/manual/development/nixos-tests.xml
-diff --git a/nixos/doc/manual/development/option-declarations.xml b/nixos/doc/manual/development/option-declarations.xml
-diff --git a/nixos/doc/manual/development/option-def.xml b/nixos/doc/manual/development/option-def.xml
-diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
-diff --git a/nixos/doc/manual/development/releases.xml b/nixos/doc/manual/development/releases.xml
-diff --git a/nixos/doc/manual/development/replace-modules.xml b/nixos/doc/manual/development/replace-modules.xml
-diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-diff --git a/nixos/doc/manual/development/running-nixos-tests.xml b/nixos/doc/manual/development/running-nixos-tests.xml
-diff --git a/nixos/doc/manual/development/sources.xml b/nixos/doc/manual/development/sources.xml
-diff --git a/nixos/doc/manual/development/testing-installer.xml b/nixos/doc/manual/development/testing-installer.xml
-diff --git a/nixos/doc/manual/development/writing-documentation.xml b/nixos/doc/manual/development/writing-documentation.xml
-diff --git a/nixos/doc/manual/development/writing-modules.xml b/nixos/doc/manual/development/writing-modules.xml
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
-diff --git a/nixos/doc/manual/installation/changing-config.xml b/nixos/doc/manual/installation/changing-config.xml
-diff --git a/nixos/doc/manual/installation/installation.xml b/nixos/doc/manual/installation/installation.xml
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.xml b/nixos/doc/manual/installation/installing-from-other-distro.xml
-diff --git a/nixos/doc/manual/installation/installing-pxe.xml b/nixos/doc/manual/installation/installing-pxe.xml
-diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
-diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-diff --git a/nixos/doc/manual/installation/obtaining.xml b/nixos/doc/manual/installation/obtaining.xml
-diff --git a/nixos/doc/manual/installation/upgrading.xml b/nixos/doc/manual/installation/upgrading.xml
-diff --git a/nixos/doc/manual/man-configuration.xml b/nixos/doc/manual/man-configuration.xml
-diff --git a/nixos/doc/manual/man-nixos-build-vms.xml b/nixos/doc/manual/man-nixos-build-vms.xml
-diff --git a/nixos/doc/manual/man-nixos-enter.xml b/nixos/doc/manual/man-nixos-enter.xml
-diff --git a/nixos/doc/manual/man-nixos-generate-config.xml b/nixos/doc/manual/man-nixos-generate-config.xml
-diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
-diff --git a/nixos/doc/manual/man-nixos-option.xml b/nixos/doc/manual/man-nixos-option.xml
-diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
-diff --git a/nixos/doc/manual/man-nixos-version.xml b/nixos/doc/manual/man-nixos-version.xml
-diff --git a/nixos/doc/manual/man-pages.xml b/nixos/doc/manual/man-pages.xml
-diff --git a/nixos/doc/manual/manual.xml b/nixos/doc/manual/manual.xml
-diff --git a/nixos/doc/manual/release-notes/release-notes.xml b/nixos/doc/manual/release-notes/release-notes.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1310.xml b/nixos/doc/manual/release-notes/rl-1310.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1404.xml b/nixos/doc/manual/release-notes/rl-1404.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1412.xml b/nixos/doc/manual/release-notes/rl-1412.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1509.xml b/nixos/doc/manual/release-notes/rl-1509.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1603.xml b/nixos/doc/manual/release-notes/rl-1603.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1703.xml b/nixos/doc/manual/release-notes/rl-1703.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
+diff --git a/doc/configuration.xml b/doc/configuration.xml
+diff --git a/doc/contributing.xml b/doc/contributing.xml
+diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+diff --git a/doc/functions.xml b/doc/functions.xml
+diff --git a/doc/languages-frameworks/beam.xml b/doc/languages-frameworks/beam.xml
+diff --git a/doc/languages-frameworks/bower.xml b/doc/languages-frameworks/bower.xml
+diff --git a/doc/languages-frameworks/coq.xml b/doc/languages-frameworks/coq.xml
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
+diff --git a/doc/languages-frameworks/lua.xml b/doc/languages-frameworks/lua.xml
+diff --git a/doc/languages-frameworks/perl.xml b/doc/languages-frameworks/perl.xml
+diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
+diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
+diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
+diff --git a/doc/manual.xml b/doc/manual.xml
+diff --git a/doc/meta.xml b/doc/meta.xml
+diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
+diff --git a/doc/overlays.xml b/doc/overlays.xml
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+diff --git a/doc/platform-notes.xml b/doc/platform-notes.xml
+diff --git a/doc/quick-start.xml b/doc/quick-start.xml
+diff --git a/doc/release-notes.xml b/doc/release-notes.xml
+diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d3d32f5abd2cd9abcaa68da206fa0add727dc5cd.patch
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a07d0a0a5af4cbe48676e89bc87334d24ea52bbc.patch
