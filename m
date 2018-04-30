@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 3.6.0 -> 3.6.1
-Date: Mon, 30 Apr 2018 21:30:50 +0000
-Message-ID: <39754.c385534949@nixpkgs.nixlore.dev>
-In-Reply-To: <39754@nixpkgs.nixlore.dev>
-References: <39754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 1.7.0 -> 1.7.1
+Date: Mon, 30 Apr 2018 21:31:29 +0000
+Message-ID: <39752.c385535104@nixpkgs.nixlore.dev>
+In-Reply-To: <39752@nixpkgs.nixlore.dev>
+References: <39752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39754#issuecomment-385534949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39752#issuecomment-385535104
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39754&attempt_id=887772fc-a218-45bc-84e3-486d2f6527fd)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39752&attempt_id=4f56a8dc-e6bb-4b24-8afd-0cb26cbe44f4)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: liquibase
+Attempted: opendht
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/bin/dhtscanner
+shrinking /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/bin/dhtchat
+shrinking /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/bin/dhtnode
+shrinking /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/lib/libopendht.so.0.0.0
+gzipping man pages under /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/share/man/
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/lib  /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1/bin
+patching script interpreter paths in /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1
+checking for references to /build in /nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1...
+/nix/store/p8kamq003wwjxz34simml968nm3qrif3-opendht-1.7.1
 ```
