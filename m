@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "chekoopa" <chekoopa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-dev: 1.13.13 -> 1.14.0
-Date: Mon, 30 Apr 2018 16:55:39 +0000
-Message-ID: <39728.c385460085@nixpkgs.nixlore.dev>
-In-Reply-To: <39728@nixpkgs.nixlore.dev>
-References: <39728@nixpkgs.nixlore.dev>
+Subject: Re: Firefox doesn't build (store corruption?)
+Date: Mon, 30 Apr 2018 16:55:50 +0000
+Message-ID: <39730.c385460155@nixpkgs.nixlore.dev>
+In-Reply-To: <39730@nixpkgs.nixlore.dev>
+References: <39730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39728#issuecomment-385460085
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39730#issuecomment-385460155
+X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39728&attempt_id=79b3bd16-ac94-4fcb-a81b-6b826dcb1683)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: wesnoth-dev
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+BTW, I have to resolve this problem by reinstallation.
