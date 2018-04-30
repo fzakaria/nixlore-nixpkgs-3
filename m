@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pqiv: 2.10.3 -> 2.10.4
-Date: Mon, 30 Apr 2018 18:53:37 +0000
-Message-ID: <39739.c385494094@nixpkgs.nixlore.dev>
-In-Reply-To: <39739@nixpkgs.nixlore.dev>
-References: <39739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.18.2 -> 2.18.3
+Date: Mon, 30 Apr 2018 19:00:12 +0000
+Message-ID: <39740.c385495961@nixpkgs.nixlore.dev>
+In-Reply-To: <39740@nixpkgs.nixlore.dev>
+References: <39740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39739#issuecomment-385494094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39740#issuecomment-385495961
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39739&attempt_id=6fa32d35-b97b-4091-bb9c-9ac94df7de8f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39740&attempt_id=5319fd72-34e9-42a5-b3e4-eccf15640eb2)
 
-Attempted: pqiv
+Attempted: picard-tools
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4
-shrinking /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4/bin/pqiv
-gzipping man pages under /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4/bin
-patching script interpreter paths in /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4
-checking for references to /build in /nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4...
-/nix/store/zvc94v7kq1vkcinkh0ip8rly0ssw616d-pqiv-2.10.4
+building '/nix/store/9jl0r87ycik4za8cir9inhwjvvla2pg8-picard.jar.drv'...
+
+trying https://github.com/broadinstitute/picard/releases/download/2.18.3/picard.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   600    0   600    0     0   1212      0 --:--:-- --:--:-- --:--:--  1209
+100 12.6M  100 12.6M    0     0  2556k      0  0:00:05  0:00:05 --:--:-- 3607k
+building '/nix/store/gqbw2gf995mv0w2vwyb34jckwsh7iwnf-picard-tools-2.18.3.drv'...
+installing
+/nix/store/9lb4qr039jfv8dkki1kpx0pc2mr0fbsl-picard-tools-2.18.3
 ```
