@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpd: 2.0.20180410 -> 2.0.20180422
-Date: Mon, 30 Apr 2018 21:53:53 +0000
-Message-ID: <39760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniupnpd: 2.0.20180410 -> 2.0.20180422
+Date: Mon, 30 Apr 2018 21:53:54 +0000
+Message-ID: <39760.patch.1fe6cca2db75@nixpkgs.nixlore.dev>
+In-Reply-To: <39760@nixpkgs.nixlore.dev>
+References: <39760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39760/commits/1fe6cca2db75e24f3e23ab645baf4a349447a903
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/f8b4c06f4c61efa13671b5156550d7b5
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39760
-base-commit: e383a73c489e16b702831dfd8fb4cffbf91ee583
+ pkgs/tools/networking/miniupnpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
+index 129db56dc554..99e12084ccb5 100644
+--- a/pkgs/tools/networking/miniupnpd/default.nix
++++ b/pkgs/tools/networking/miniupnpd/default.nix
+@@ -3,11 +3,11 @@
+ assert stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+-  name = "miniupnpd-2.0.20180410";
++  name = "miniupnpd-2.0.20180422";
+ 
+   src = fetchurl {
+     url = "http://miniupnp.free.fr/files/download.php?file=${name}.tar.gz";
+-    sha256 = "1w4crmsmrygagh0v9phx8aicbyh6nypfjh2fdmknijngvx05biaq";
++    sha256 = "03g9r519p127sj6rl2x535022bwj8vzvdwp4385v7vnjrd4dswzy";
+     name = "${name}.tar.gz";
+   };
+ 
