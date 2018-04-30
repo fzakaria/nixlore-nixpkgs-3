@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] visualvm: 1.4 -> 1.4.1
-Date: Mon, 30 Apr 2018 15:57:19 +0000
-Message-ID: <39721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] visualvm: 1.4 -> 1.4.1
+Date: Mon, 30 Apr 2018 15:57:20 +0000
+Message-ID: <39721.patch.b9c39b910512@nixpkgs.nixlore.dev>
+In-Reply-To: <39721@nixpkgs.nixlore.dev>
+References: <39721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39721/commits/b9c39b9105121fa2d029aefbff028732e2701ab3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4.1 with grep in /nix/store/a6lr7j812ja6z31lzkpr2j2hf6wc842c-visualvm-1.4.1
 - directory tree listing: https://gist.github.com/40c8f8eac649d32dcacc80c5e64dd0fe
-
-
-
-cc @michalrus @moaxcp for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39721
-base-commit: c505e5777143a35828494e2c1e9744940b224a5d
+ pkgs/development/tools/java/visualvm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
+index 2eeefb23e042..2a707e35b918 100644
+--- a/pkgs/development/tools/java/visualvm/default.nix
++++ b/pkgs/development/tools/java/visualvm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchzip, lib, makeWrapper, makeDesktopItem, jdk, gtk2, gawk }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4";
++  version = "1.4.1";
+   name = "visualvm-${version}";
+ 
+   src = fetchzip {
+     url = "https://github.com/visualvm/visualvm.src/releases/download/${version}/visualvm_${builtins.replaceStrings ["."] [""]  version}.zip";
+-    sha256 = "0qpkal3yc8c8di4dmdglq54a4m7hciqximn5n6hwx2zqnfwx909z";
++    sha256 = "10ciyggf8mcy3c53shpl03fxqwsa2ilgw3xdgqhb1ah151k18p78";
+   };
+ 
+   desktopItem = makeDesktopItem {
