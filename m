@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docker-registry: add configuration options to support image deletions
-Date: Mon, 30 Apr 2018 07:11:14 +0000
-Message-ID: <37871.c385326171@nixpkgs.nixlore.dev>
-In-Reply-To: <37871@nixpkgs.nixlore.dev>
-References: <37871@nixpkgs.nixlore.dev>
+Subject: Re: haskell-gi Haskell package fails to build
+Date: Mon, 30 Apr 2018 10:50:32 +0000
+Message-ID: <37724.c385365386@nixpkgs.nixlore.dev>
+In-Reply-To: <37724@nixpkgs.nixlore.dev>
+References: <37724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37871#issuecomment-385326171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37724#issuecomment-385365386
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin @fpletz I rebased the patches onto the latest master (to resolve some merge conflicts in the release notes), could you have a look at this pls? :)
+I am sorry, but I don't know what these errors mean. This is some issue specific to haskell-gi, and I don't know anything about that package. I do know that it needs all kinds of special paths and environment variables set up (https://github.com/NixOS/cabal2nix/blob/master/src/Distribution/Nixpkgs/Haskell/FromCabal/PostProcess.hs#L54-L61), but I don't really know what that stuff is good for any why it is required.
