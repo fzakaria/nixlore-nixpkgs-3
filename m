@@ -1,17 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: Add the kvm2 driver
-Date: Mon, 30 Apr 2018 12:28:35 +0000
-Message-ID: <39438.c385384206@nixpkgs.nixlore.dev>
-In-Reply-To: <39438@nixpkgs.nixlore.dev>
-References: <39438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot2: added ssl_dh using security.dhparams
+Date: Mon, 30 Apr 2018 13:02:35 +0000
+Message-ID: <39507.rc184979918@nixpkgs.nixlore.dev>
+In-Reply-To: <39507.rc184409893@nixpkgs.nixlore.dev>
+References: <39507@nixpkgs.nixlore.dev> <39507.rc184409893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438#issuecomment-385384206
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39507#discussion_r184979918
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo I did rebase on latest nixos-unstable (channels/nixos-unstable), minikube evaluated to `/nix/store/k2zs1s8sr6sc4c0fh5dik5pgsvpq3kfh-minikube-0.26.0-bin`.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -297,10 +298,15 @@ in
+>  
+>  
+>    config = mkIf cfg.enable {
+> -
+>      security.pam.services.dovecot2 = mkIf cfg.enablePAM {};
+>  
+> -    services.dovecot2.protocols =
+> +    security.dhparams = mkIf (! isNull(cfg.sslServerCert)) {
 
-@akazakov Passing the version manually works for me. Can you check if passing it automatically works if we patch `hack/get_k8s_version.py` to the version we're trying to build?
+Oh indeed, I was mostly thinking about the parenthesis-around-a-single-argument point :)
