@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtaudio: 4.1.2 -> 5.0.0
-Date: Sun, 29 Apr 2018 18:51:32 +0000
-Message-ID: <36005.merged.1525027892@nixpkgs.nixlore.dev>
-In-Reply-To: <36005@nixpkgs.nixlore.dev>
-References: <36005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.0.6
+Date: Mon, 30 Apr 2018 03:58:39 +0000
+Message-ID: <35602.c385309180@nixpkgs.nixlore.dev>
+In-Reply-To: <35602@nixpkgs.nixlore.dev>
+References: <35602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36005
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35602#issuecomment-385309180
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef2b9b6bee13db1afcdcc379e5cb9d4465356476.
+FYI Consul 1.0.7 was released in the meantime, with another breaking change: https://github.com/hashicorp/consul/issues/3890
+
+Perhaps nixpkgs should list multiple consul versions?
