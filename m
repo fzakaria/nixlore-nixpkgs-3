@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [release-18.03] slurm: 17.11.3 -> 17.11.5 (Fix CVE-2018-7033)
-Date: Mon, 30 Apr 2018 15:47:31 +0000
-Message-ID: <39688.c385440151@nixpkgs.nixlore.dev>
+Date: Mon, 30 Apr 2018 15:47:33 +0000
+Message-ID: <39688.c385440161@nixpkgs.nixlore.dev>
 In-Reply-To: <39688@nixpkgs.nixlore.dev>
 References: <39688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688#issuecomment-385440151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688#issuecomment-385440161
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39688&attempt_id=103fcbff-d3b6-4237-bb05-c7c142efbd22)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39688&attempt_id=2563ee1f-7e71-42c3-9b05-a755d4f14c25)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: slurm
+Attempted: slurm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/qfdji0jiw8l6bjgps4kndnv0an9922rl-slurm-17.11.5
 ```
