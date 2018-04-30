@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x42-plugins: 20170428 -> 20180320
-Date: Mon, 30 Apr 2018 15:43:58 +0000
-Message-ID: <39720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x42-plugins: 20170428 -> 20180320
+Date: Mon, 30 Apr 2018 15:43:59 +0000
+Message-ID: <39720.patch.3520fef779db@nixpkgs.nixlore.dev>
+In-Reply-To: <39720@nixpkgs.nixlore.dev>
+References: <39720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39720/commits/3520fef779dbdfc145214294673c47aeac4ddeab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,11 +34,26 @@ These checks were done:
 - ran ‘/nix/store/92qs2yp1dsm7mpw3q2ynh8l0vihfm8mb-x42-plugins-20180320/bin/x42-tuna -h’ got 0 exit code
 - ran ‘/nix/store/92qs2yp1dsm7mpw3q2ynh8l0vihfm8mb-x42-plugins-20180320/bin/x42-tuna --help’ got 0 exit code
 - directory tree listing: https://gist.github.com/b5bff61b6a034a2f1ebe040e1e3155d0
-
-
-
-cc @magnetophon for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39720
-base-commit: c505e5777143a35828494e2c1e9744940b224a5d
+ pkgs/applications/audio/x42-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index 4c4f958ec493..6bf45f451a5d 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
+@@ -3,12 +3,12 @@
+ , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20170428";
++  version = "20180320";
+   name = "x42-plugins-${version}";
+ 
+   src = fetchurl {
+     url = "http://gareus.org/misc/x42-plugins/${name}.tar.xz";
+-    sha256 = "0yi82rak2277x4nzzr5zwbsnha5pi61w975c8src2iwar2b6m0xg";
++    sha256 = "167ly9nxqq3g0j35i9jv9rvd8qp4i9ncfcjxmg972cp6q8ak8mdl";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
