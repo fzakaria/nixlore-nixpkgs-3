@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: init at 0.2.0
-Date: Mon, 30 Apr 2018 20:27:15 +0000
-Message-ID: <39748.c385518421@nixpkgs.nixlore.dev>
-In-Reply-To: <39748@nixpkgs.nixlore.dev>
-References: <39748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw: update hash missed in update to 0.43.0
+Date: Mon, 30 Apr 2018 20:33:46 +0000
+Message-ID: <39738.c385520112@nixpkgs.nixlore.dev>
+In-Reply-To: <39738@nixpkgs.nixlore.dev>
+References: <39738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39748#issuecomment-385518421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39738#issuecomment-385520112
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39748&attempt_id=b7a81bbc-a136-42b6-a259-4e2b2565c11b)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39738&attempt_id=14cacfc0-b3db-4797-bcfd-0326569b3bb1)
 
-Attempted: bat
+Attempted: openmw
 
 Partial log (click to expand)
 ```
-cp: -r not specified; omitting directory 'target/release/examples'
-cp: -r not specified; omitting directory 'target/release/incremental'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
-shrinking /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0/bin/bat
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0/bin
-patching script interpreter paths in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
-checking for references to /build in /nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0...
-/nix/store/1qwsd6f75d9187isly5xxliq3pr64qg2-bat-0.2.0
+     HDFLIBAPI int32 VHstoredata
+               ^~~~~
+/build/hdf-4.2.13/hdf/src/hfile.h:278:7: error: unknown type name 'intn'
+       intn        version_set;  /* version tag stuff */
+       ^~~~
+building of '/nix/store/vxx55h1irp1icrmd7phdv096mafjyv5q-hdf-4.2.13.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/1fxf0j3b26zmggncmkw7jqkv4rwvaalh-gdal-2.2.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7dgg6w8c7fazpcasfiyr8aljgb9ln8dc-openscenegraph-3.4.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gxcwwlavajng7691vgbpmyqzzqv7wypa-openmw-0.43.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/gxcwwlavajng7691vgbpmyqzzqv7wypa-openmw-0.43.0.drv' failed
 ```
