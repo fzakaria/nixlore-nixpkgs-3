@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zookeeper: 3.4.11 -> 3.4.12
-Date: Mon, 30 Apr 2018 13:24:31 +0000
-Message-ID: <39715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zookeeper: 3.4.11 -> 3.4.12
+Date: Mon, 30 Apr 2018 13:24:32 +0000
+Message-ID: <39715.patch.99b19a9e1bbe@nixpkgs.nixlore.dev>
+In-Reply-To: <39715@nixpkgs.nixlore.dev>
+References: <39715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39715/commits/99b19a9e1bbe5eb56cd3fcdc3f8096e894cedc38
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/g0fmbsp2n6sgh4fa9k6w2m3ndq9vhcxl-zookeeper-3.4.12/bin/zkCli.sh help’ got 0 exit code
 - found 3.4.12 with grep in /nix/store/g0fmbsp2n6sgh4fa9k6w2m3ndq9vhcxl-zookeeper-3.4.12
 - directory tree listing: https://gist.github.com/9a91124b15dbb7aa6469746b3edb67a9
-
-
-
-cc @nathan-gs @cstrahan @pradeepchhetri for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39715
-base-commit: cf994a3d3d14272f624e20d1c3c64f86a27904a1
+ pkgs/servers/zookeeper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
+index c90684e0fe0d..c382061f1ef6 100644
+--- a/pkgs/servers/zookeeper/default.nix
++++ b/pkgs/servers/zookeeper/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zookeeper-${version}";
+-  version = "3.4.11";
++  version = "3.4.12";
+ 
+   src = fetchurl {
+     url = "mirror://apache/zookeeper/${name}/${name}.tar.gz";
+-    sha256 = "110fs5manyaq6rxbzwzs9x3aqw8d5l4177y9qaj3xhgpr2hniggn";
++    sha256 = "1fcljn2741jw1jvjrk5a0xr8rk69wjwrq522wrc5nmjhj0qzk1n6";
+   };
+ 
+   buildInputs = [ makeWrapper jre ];
