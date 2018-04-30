@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeself: 2.3.1 -> 2.4.0
-Date: Mon, 30 Apr 2018 21:08:05 +0000
-Message-ID: <39753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeself: 2.3.1 -> 2.4.0
+Date: Mon, 30 Apr 2018 21:08:06 +0000
+Message-ID: <39753.patch.3a775082a5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <39753@nixpkgs.nixlore.dev>
+References: <39753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39753/commits/3a775082a5d6a2c7affbfcde1e9b47309508bacc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,28 @@ These checks were done:
 - ran ‘/nix/store/5j88qgnbbry87m8164s0a9agvz92z36q-makeself-2.4.0/bin/makeself --version’ and found version 2.4.0
 - found 2.4.0 with grep in /nix/store/5j88qgnbbry87m8164s0a9agvz92z36q-makeself-2.4.0
 - directory tree listing: https://gist.github.com/5a4661783df3d9d6558c8f6670385b79
-
-
-
-cc @wmertens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39753
-base-commit: 2f4e3f90642c83b60975a93c418b759518b88102
+ pkgs/applications/misc/makeself/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/makeself/default.nix b/pkgs/applications/misc/makeself/default.nix
+index 8a752bbaf86e..a9ec2760e8ad 100644
+--- a/pkgs/applications/misc/makeself/default.nix
++++ b/pkgs/applications/misc/makeself/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.3.1";
++  version = "2.4.0";
+   name = "makeself-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "megastep";
+     repo = "makeself";
+     rev = "release-${version}";
+-    sha256 = "01r7vb9vyb99s3g5cw0c04s1ahcingynk3ki17wknlk2asjrbc4p";
++    sha256 = "1lw3gx1zpzp2wmzrw5v7k31vfsrdzadqha9ni309fp07g8inrr9n";
+   };
+ 
+   patchPhase = ''
