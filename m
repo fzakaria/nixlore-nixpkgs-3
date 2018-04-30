@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/osquery: add test
-Date: Mon, 30 Apr 2018 10:04:55 +0000
-Message-ID: <39709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/osquery: add test
+Date: Mon, 30 Apr 2018 10:04:56 +0000
+Message-ID: <39709.patch.e12cc85b070e@nixpkgs.nixlore.dev>
+In-Reply-To: <39709@nixpkgs.nixlore.dev>
+References: <39709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39709/commits/e12cc85b070ec62144c5bfc8036041fee4b3692e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Some time ago I fixed the broken package `osquery` (see #39336).
 I had to test the package manually by starting the daemon locally,
@@ -32,21 +32,55 @@ The current testcase does the following things:
 * Performs a simple test query against the `etc_hosts` database to check
   if the basic funcitonality of `osquery` (storing system information into
   a database) works fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/release.nix       |  1 +
+ nixos/tests/osquery.nix | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/tests/osquery.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39709
-base-commit: cf994a3d3d14272f624e20d1c3c64f86a27904a1
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 4994cd98302f..4ad947f11d10 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -307,6 +307,7 @@ in rec {
+   tests.influxdb = callTest tests/influxdb.nix {};
+   tests.ipv6 = callTest tests/ipv6.nix {};
+   tests.jenkins = callTest tests/jenkins.nix {};
++  tests.osquery = callTest tests/osquery.nix {};
+   tests.plasma5 = callTest tests/plasma5.nix {};
+   tests.plotinus = callTest tests/plotinus.nix {};
+   tests.keymap = callSubTests tests/keymap.nix {};
+diff --git a/nixos/tests/osquery.nix b/nixos/tests/osquery.nix
+new file mode 100644
+index 000000000000..281dbcff6643
+--- /dev/null
++++ b/nixos/tests/osquery.nix
+@@ -0,0 +1,28 @@
++import ./make-test.nix ({ pkgs, lib, ... }:
++
++with lib;
++
++{
++  name = "osquery";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ ma27 ];
++  };
++
++  machine = {
++    services.osquery.enable = true;
++    services.osquery.loggerPath = "/var/log/osquery/logs";
++    services.osquery.pidfile = "/var/run/osqueryd.pid";
++  };
++
++  testScript = ''
++    $machine->start;
++    $machine->waitForUnit("osqueryd.service");
++
++    $machine->succeed("echo 'SELECT address FROM etc_hosts LIMIT 1;' | osqueryi | grep '127.0.0.1'");
++    $machine->succeed(
++      "echo 'SELECT value FROM osquery_flags WHERE name = \"logger_path\";' | osqueryi | grep /var/log/osquery/logs"
++    );
++
++    $machine->succeed("echo 'SELECT value FROM osquery_flags WHERE name = \"pidfile\";' | osqueryi | grep /var/run/osqueryd.pid");
++  '';
++})
