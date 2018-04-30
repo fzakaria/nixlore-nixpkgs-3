@@ -1,15 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install vcsh in nixos-stable
-Date: Sat, 21 Apr 2018 19:37:22 +0000
-Message-ID: <28630.closed.1524339442@nixpkgs.nixlore.dev>
-In-Reply-To: <28630@nixpkgs.nixlore.dev>
-References: <28630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Turn boot.kernelParams into an attribute set
+Date: Mon, 30 Apr 2018 04:40:53 +0000
+Message-ID: <28593.closed.1525063253@nixpkgs.nixlore.dev>
+In-Reply-To: <28593@nixpkgs.nixlore.dev>
+References: <28593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28630
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28593
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
