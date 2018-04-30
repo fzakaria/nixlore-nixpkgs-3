@@ -1,57 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] more platforms.gnu -> gnu ++ linux changes, manually
-Date: Mon, 30 Apr 2018 23:23:05 +0000
-Message-ID: <39773.patch.9bde5abedd34@nixpkgs.nixlore.dev>
-In-Reply-To: <39773@nixpkgs.nixlore.dev>
-References: <39773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphicsmagick: 1.3.28 -> 1.3.29
+Date: Mon, 30 Apr 2018 23:30:54 +0000
+Message-ID: <39771.c385558833@nixpkgs.nixlore.dev>
+In-Reply-To: <39771@nixpkgs.nixlore.dev>
+References: <39771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39773/commits/9bde5abedd34add6fdc579635cd4d522cad1a299
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39771#issuecomment-385558833
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mit-scheme/default.nix | 2 +-
- pkgs/servers/http/myserver/default.nix            | 2 +-
- pkgs/tools/networking/p2p/tahoe-lafs/default.nix  | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39771&attempt_id=c7548d21-b540-4c89-916b-07c459e684bf)
 
-diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
-index 4670f39eac18..f254e91e5c65 100644
---- a/pkgs/development/compilers/mit-scheme/default.nix
-+++ b/pkgs/development/compilers/mit-scheme/default.nix
-@@ -87,6 +87,6 @@ stdenv.mkDerivation {
- 
-     # Build fails on Cygwin and Darwin:
-     # <http://article.gmane.org/gmane.lisp.scheme.mit-scheme.devel/489>.
--    platforms = platforms.gnu ++ platforms.freebsd;
-+    platforms = platforms.gnu ++ platforms.linux ++ platforms.freebsd;
-   };
- }
-diff --git a/pkgs/servers/http/myserver/default.nix b/pkgs/servers/http/myserver/default.nix
-index 3e1c94e79b4b..fa3b57a0b22e 100644
---- a/pkgs/servers/http/myserver/default.nix
-+++ b/pkgs/servers/http/myserver/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3Plus;
- 
-     # libevent fails to build on Cygwin and Guile has troubles on Darwin.
--    platforms = lib.platforms.gnu;
-+    platforms = lib.platforms.gnu ++ lib.platforms.linux;
- 
-     broken = true; # needs patch for gets()
-   };
-diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-index 8c0c4a6c5664..c682100b4384 100644
---- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-+++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-@@ -89,6 +89,6 @@ pythonPackages.buildPythonApplication rec {
-     homepage = http://tahoe-lafs.org/;
-     license = [ lib.licenses.gpl2Plus /* or */ "TGPPLv1+" ];
-     maintainers = with lib.maintainers; [ MostAwesomeDude ];
--    platforms = lib.platforms.gnu;  # arbitrary choice
-+    platforms = lib.platforms.gnu ++ lib.platforms.linux;
-   };
- }
+Attempted: graphicsmagick
+
+Partial log (click to expand)
+```
+shrinking /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/lib/libGraphicsMagickWand.so.2.9.0
+shrinking /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin/gm
+gzipping man pages under /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/lib  /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin
+patching script interpreter paths in /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29
+/nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin/GraphicsMagick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin/GraphicsMagick-config: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29/bin/GraphicsMagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/j8gk0alkmajz7wsv7wn368blshmk89mk-graphicsmagick-1.3.29...
+```
