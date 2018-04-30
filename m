@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] encfs: 1.9.4 -> 1.9.5
-Date: Mon, 30 Apr 2018 23:18:15 +0000
-Message-ID: <39772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] encfs: 1.9.4 -> 1.9.5
+Date: Mon, 30 Apr 2018 23:18:16 +0000
+Message-ID: <39772.patch.52a9b6e89650@nixpkgs.nixlore.dev>
+In-Reply-To: <39772@nixpkgs.nixlore.dev>
+References: <39772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39772/commits/52a9b6e896508e3794dff8b102da65e23596ed05
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,24 @@ These checks were done:
 - ran ‘/nix/store/hyf73217fw2hx4kwkl7g2bg92rkabxlw-encfs-1.9.5/bin/encfsctl --version’ and found version 1.9.5
 - found 1.9.5 with grep in /nix/store/hyf73217fw2hx4kwkl7g2bg92rkabxlw-encfs-1.9.5
 - directory tree listing: https://gist.github.com/43f0591cfbd83d8f0ed7349f3b2cbec2
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39772
-base-commit: 982898c95c5199852557e60dc1dd9977a68fdb1c
+ pkgs/tools/filesystems/encfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/encfs/default.nix b/pkgs/tools/filesystems/encfs/default.nix
+index 03da84f7c733..1a9951a33fd7 100644
+--- a/pkgs/tools/filesystems/encfs/default.nix
++++ b/pkgs/tools/filesystems/encfs/default.nix
+@@ -5,10 +5,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "encfs-${version}";
+-  version = "1.9.4";
++  version = "1.9.5";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1hp2l4yk7fsimlrrd6a675vigmyikd323l1n3mybcdng58skj2ag";
++    sha256 = "099rjb02knr6yz7przlnyj62ic0ag5ncs7vvcc36ikyqrmpqsdch";
+     rev = "v${version}";
+     repo = "encfs";
+     owner = "vgough";
