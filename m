@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 3.42 -> 3.43
-Date: Mon, 30 Apr 2018 17:49:55 +0000
-Message-ID: <39734.c385475930@nixpkgs.nixlore.dev>
-In-Reply-To: <39734@nixpkgs.nixlore.dev>
-References: <39734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskell: build Setup.hs with a separate pkgdb
+Date: Mon, 30 Apr 2018 17:50:22 +0000
+Message-ID: <39735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39734#issuecomment-385475930
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39735
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39734&attempt_id=d62b0ec0-2ce9-47b7-a62d-97392377f2ca)
+This is my current attempt at fixing #39646.
 
-Attempted: highlight
+As outlined in that issue, I turned `Setup.hs` of each project into a separate derivation. This makes sense in the context of cross-compilation generally, as the host architecture for `./Setup` is that of the builder, not of the host which we are building for.
 
-Partial log (click to expand)
-```
-Do not hesitate to report problems. Unknown bugs are hard to fix.
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43
-shrinking /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43/bin/highlight
-gzipping man pages under /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43/bin
-patching script interpreter paths in /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43
-checking for references to /build in /nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43...
-/nix/store/4xrgqrc8ha338ymw65lvgp6xlqnm8ggj-highlight-3.43
-```
+I have tested the first commit by building `pandoc`, `git-annex` and `qtah-generator` (which ships a less trivial `Setup.hs`). Then I faced an issue with derivations produced by `stack2nix` and realised that it was caused by the fact that I ignored `postUnpack` hooks, thus second commit, which, hopefully, addresses it (I am building it at the moment to see if it worked).
+
+In general I am not very happy about doing all this unpacking and patching twice, it would be great if someone hinted me at how this could be done better.
+
+I am sharing this now to get some advice on whether this direction is the right one in general.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39735
+base-commit: 29d8149fe9890668ff08649334aca8c26ca595ec
