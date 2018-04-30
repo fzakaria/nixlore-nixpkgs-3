@@ -1,37 +1,59 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-container: support restarts
-Date: Mon, 30 Apr 2018 14:38:05 +0000
-Message-ID: <39717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-container: support restarts
+Date: Mon, 30 Apr 2018 14:38:06 +0000
+Message-ID: <39717.patch.b95a24fdf1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <39717@nixpkgs.nixlore.dev>
+References: <39717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39717/commits/b95a24fdf1f751c44282f6c38b84b763a85eee19
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to be able to restart a container.
-
-Running the nixos/tests/container* tests doesn't complete as containers-restart_networking.nix fails but it also fails without this change.
-
-Cc @globin @nh2
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../nixos-container/nixos-container.pl          | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39717
-base-commit: cf994a3d3d14272f624e20d1c3c64f86a27904a1
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index 2cb723a7b71a..a210a65f431c 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -242,11 +242,21 @@ sub terminateContainer {
+     while ( kill 0, $leader ) { Time::HiRes::sleep(0.1) }
+ }
+ 
++sub startContainer {
++    system("systemctl", "start", "container\@$containerName") == 0
++        or die "$0: failed to start container\n";
++}
++
+ sub stopContainer {
+     system("systemctl", "stop", "container\@$containerName") == 0
+         or die "$0: failed to stop container\n";
+ }
+ 
++sub restartContainer {
++    stopContainer;
++    startContainer;
++}
++
+ # Run a command in the container.
+ sub runInContainer {
+     my @args = @_;
+@@ -285,9 +295,12 @@ if ($action eq "destroy") {
+     unlink($confFile) or die;
+ }
+ 
++elsif ($action eq "restart") {
++    restartContainer;
++}
++
+ elsif ($action eq "start") {
+-    system("systemctl", "start", "container\@$containerName") == 0
+-        or die "$0: failed to start container\n";
++    startContainer;
+ }
+ 
+ elsif ($action eq "stop") {
