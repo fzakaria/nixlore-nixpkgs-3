@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-cola: 3.0 -> 3.1
-Date: Mon, 30 Apr 2018 22:59:40 +0000
-Message-ID: <39769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-cola: 3.0 -> 3.1
+Date: Mon, 30 Apr 2018 22:59:41 +0000
+Message-ID: <39769.patch.9ef8351a9d48@nixpkgs.nixlore.dev>
+In-Reply-To: <39769@nixpkgs.nixlore.dev>
+References: <39769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39769/commits/9ef8351a9d48be0283085035f4fe58b923eb642a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,11 +35,27 @@ These checks were done:
 - ran ‘/nix/store/vdgbmam99abv4kryg2bn31vkzdxk90cq-git-cola-3.1/bin/git-dag --version’ and found version 3.1
 - found 3.1 with grep in /nix/store/vdgbmam99abv4kryg2bn31vkzdxk90cq-git-cola-3.1
 - directory tree listing: https://gist.github.com/af016e8541c2ac80ef4e4e16a00bc0de
-
-
-
-cc @bobvanderlinden for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39769
-base-commit: a2c94b7f5c894a21c268623b4938b039b57a02f1
+ .../version-management/git-and-tools/git-cola/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+index 31504d542d26..73f9921d4865 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+@@ -4,13 +4,13 @@ let
+   inherit (pythonPackages) buildPythonApplication pyqt4 sip pyinotify python mock;
+ in buildPythonApplication rec {
+   name = "git-cola-${version}";
+-  version = "3.0";
++  version = "3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "git-cola";
+     repo = "git-cola";
+     rev = "v${version}";
+-    sha256 = "0jc360agrlhp1w9i725ffksvc6v95jnzzppjvza7ssip65gplrkx";
++    sha256 = "1xzm8694zndl2pb4nanzhldn7wrsc1gjd5ldjncidw1msp9fczq1";
+   };
+ 
+   buildInputs = [ git gettext ];
