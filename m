@@ -1,41 +1,19 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.0.3 -> 5.0.4
-Date: Mon, 30 Apr 2018 03:23:21 +0000
-Message-ID: <39703.patch.fd6d36098d18@nixpkgs.nixlore.dev>
-In-Reply-To: <39703@nixpkgs.nixlore.dev>
-References: <39703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix stdenv.system check -- should be hostPlatform
+Date: Mon, 30 Apr 2018 03:34:47 +0000
+Message-ID: <39666.c385307710@nixpkgs.nixlore.dev>
+In-Reply-To: <39666@nixpkgs.nixlore.dev>
+References: <39666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39703/commits/fd6d36098d1803d39cc5add69377936639d35568
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39666#issuecomment-385307710
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d0c8bf86e4bb6839b3567178bae2d0bba2ebb8ac)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sounds like something that could be fixed in stdenv as well, given that isx86_64 et al already refer to hostPlatform ones.
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 002d8fc8f23b..edc1497294fc 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-+    sha256 = "0dfs2xa490dypp4qz8v0wj6d2bjnfqhjmlskpzrf8ih416lz1bd3";
-   };
- 
-   installPhase = ''
+I think leaving it this way was done "on purpose" to accommodate something; I agree that it seems like a stdenv bug to have `stdenv.isFoo` not describe the system in `stdenv.system`, but I figured I'd save that battle for a different day :D.
+
+cc @Ericson2314 who may know more.
