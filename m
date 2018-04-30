@@ -1,39 +1,19 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highlight: 3.42 -> 3.43
-Date: Mon, 30 Apr 2018 17:25:05 +0000
-Message-ID: <39734.patch.078b764f38cb@nixpkgs.nixlore.dev>
-In-Reply-To: <39734@nixpkgs.nixlore.dev>
-References: <39734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.26.1 -> 0.26.2
+Date: Mon, 30 Apr 2018 17:39:07 +0000
+Message-ID: <39727.c385472860@nixpkgs.nixlore.dev>
+In-Reply-To: <39727@nixpkgs.nixlore.dev>
+References: <39727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39734/commits/078b764f38cb779e32f7be4f1e614157b72cac2d
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39727#issuecomment-385472860
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/highlight/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@flokli this bump is for `master`. 
 
-diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
-index 1fcfdd85e7ae..c2fe3fcd5761 100644
---- a/pkgs/tools/text/highlight/default.nix
-+++ b/pkgs/tools/text/highlight/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "highlight-${version}";
--  version = "3.42";
-+  version = "3.43";
- 
-   src = fetchFromGitHub {
-     owner = "andre-simon";
-     repo = "highlight";
--    rev = "${version}";
--    sha256 = "1fxx827igzqjn5rri57b8980hnd3ixz3j7smfxwi1ivfhlfznzgr";
-+    rev = "v${version}";
-+    sha256 = "126nsf4cjxflg2kiv72qf1xl5fsilk0jqcncs6qqgm72cpjfmlsy";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ] ++ optional stdenv.isDarwin  gcc ;
+> 0.26.1 didn't pass the testsuite in my configuration.
+
+@bgamari I just built 0.26.1 on current `master` (1022dc54bab9fa076fe3033a0c1e3f7f9549345d), all tests passed. What failed for you?
