@@ -1,16 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell uses hobbled bash in user PATH
-Date: Mon, 30 Apr 2018 13:51:26 +0000
-Message-ID: <26427.c385403902@nixpkgs.nixlore.dev>
-In-Reply-To: <26427@nixpkgs.nixlore.dev>
-References: <26427@nixpkgs.nixlore.dev>
+Subject: Re: wayland compiler error
+Date: Mon, 30 Apr 2018 13:53:52 +0000
+Message-ID: <26385.c385404586@nixpkgs.nixlore.dev>
+In-Reply-To: <26385@nixpkgs.nixlore.dev>
+References: <26385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-385403902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26385#issuecomment-385404586
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed with c94f3d5575d7af5403274d1e9e2f3c9d72989751 AFAIK.
-EDIT: No it isn't.
+Since we haven't got any feedback from @gracewyc confirming that this even involves nix, I suggest closing this.
