@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mwic: 0.7.4 -> 0.7.5
-Date: Mon, 30 Apr 2018 21:42:51 +0000
-Message-ID: <39759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mwic: 0.7.4 -> 0.7.5
+Date: Mon, 30 Apr 2018 21:42:52 +0000
+Message-ID: <39759.patch.7ce53bee97d5@nixpkgs.nixlore.dev>
+In-Reply-To: <39759@nixpkgs.nixlore.dev>
+References: <39759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39759/commits/7ce53bee97d55dab2c3fe8ccdf06e6b3461432e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.7.5 with grep in /nix/store/3r91cbyw9xi6iy67l5nalznb7rkq1idq-mwic-0.7.5
 - directory tree listing: https://gist.github.com/0513e07e310449f5f9f06de443e90f43
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39759
-base-commit: e383a73c489e16b702831dfd8fb4cffbf91ee583
+ pkgs/applications/misc/mwic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mwic/default.nix b/pkgs/applications/misc/mwic/default.nix
+index 02c18109abc2..67e6ed3fa9ce 100644
+--- a/pkgs/applications/misc/mwic/default.nix
++++ b/pkgs/applications/misc/mwic/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pythonPackages }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.4";
++  version = "0.7.5";
+   name = "mwic-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/jwilk/mwic/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "0c0xk7wx4vaamlry6srdixw1q6afmqznvxdzcg1skr0qjypw5i5q";
++    sha256 = "1b4fz9vs0aihg9nj9aj6d2jmykpa9nxi9rvz06v50wwk515plpmc";
+   };
+ 
+   makeFlags=["PREFIX=\${out}"];
