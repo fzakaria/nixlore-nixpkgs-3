@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzma: 5.2.3 -> 5.2.4
-Date: Mon, 30 Apr 2018 14:51:34 +0000
-Message-ID: <39718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzma: 5.2.3 -> 5.2.4
+Date: Mon, 30 Apr 2018 14:51:35 +0000
+Message-ID: <39718.patch.c205e85c1de3@nixpkgs.nixlore.dev>
+In-Reply-To: <39718@nixpkgs.nixlore.dev>
+References: <39718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39718/commits/c205e85c1de312cc2d1c64b23a22293c5bfccac4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - found 5.2.4 with grep in /nix/store/g0fmbsp2n6sgh4fa9k6w2m3ndq9vhcxl-zookeeper-3.4.12
 - found 5.2.4 in filename of file in /nix/store/g0fmbsp2n6sgh4fa9k6w2m3ndq9vhcxl-zookeeper-3.4.12
 - directory tree listing: https://gist.github.com/43ea5d365fdabc12a98b0134e78d4e51
-
-
-
-cc @svanderburg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39718
-base-commit: cf994a3d3d14272f624e20d1c3c64f86a27904a1
+ pkgs/tools/compression/xz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index da3a537da283..37c0c6d1c7e8 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xz-5.2.3";
++  name = "xz-5.2.4";
+ 
+   src = fetchurl {
+     url = "https://tukaani.org/xz/${name}.tar.bz2";
+-    sha256 = "1ha08wxcldgcl81021x5nhknr47s1p95ljfkka4sqah5w5ns377x";
++    sha256 = "1gxpayfagb4v7xfhs2w6h7k56c6hwwav1rk48bj8hggljlmgs4rk";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
