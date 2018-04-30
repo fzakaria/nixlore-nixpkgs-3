@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.18.2 -> 2.18.3
-Date: Mon, 30 Apr 2018 19:00:39 +0000
-Message-ID: <39740.c385496088@nixpkgs.nixlore.dev>
-In-Reply-To: <39740@nixpkgs.nixlore.dev>
-References: <39740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] llvm: factor out compiler-rt, fix libstdcxxStdenv sanitizer headers
+Date: Mon, 30 Apr 2018 19:03:01 +0000
+Message-ID: <39743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39740#issuecomment-385496088
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39740&attempt_id=290cc7ea-c174-4a52-9a48-d5134eb6e5bf)
+###### Motivation for this change
+This fixes the libcxxStdenv build of projects that use e.g. the AddressSanitizer API to improve error detection when using custom allocators, and improves factoring.
 
-Attempted: picard-tools
+###### Things done
 
-Partial log (click to expand)
-```
-building '/nix/store/lfms7n5b924cs71g7z9aj08b7288wnm4-picard.jar.drv'...
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-trying https://github.com/broadinstitute/picard/releases/download/2.18.3/picard.jar
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   600    0   600    0     0   1008      0 --:--:-- --:--:-- --:--:--  1010
-100 12.6M  100 12.6M    0     0   477k      0  0:00:27  0:00:27 --:--:--  611k
-building '/nix/store/bkk4f4dxp5w9n6spxdc3bdz0x0slfyj2-picard-tools-2.18.3.drv'...
-installing
-/nix/store/qkn2w2dpgyf1ssv7k22dz5m0dk1sr1yq-picard-tools-2.18.3
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39743
+base-commit: 33b8830a85242ad09898a0c90a6f0494c34132ca
