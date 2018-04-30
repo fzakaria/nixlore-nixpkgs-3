@@ -1,86 +1,57 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/osquery: add test
-Date: Mon, 30 Apr 2018 10:04:56 +0000
-Message-ID: <39709.patch.e12cc85b070e@nixpkgs.nixlore.dev>
-In-Reply-To: <39709@nixpkgs.nixlore.dev>
-References: <39709@nixpkgs.nixlore.dev>
+Subject: virtualbox.service failing with 'ConditionVirtualization=oracle not met'
+Date: Mon, 30 Apr 2018 10:18:01 +0000
+Message-ID: <39710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39709/commits/e12cc85b070ec62144c5bfc8036041fee4b3692e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39710
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some time ago I fixed the broken package `osquery` (see #39336).
-I had to test the package manually by starting the daemon locally,
-however this doesn't ensure that the module is still functional.
+## Issue description
 
-In order to cover the package *and* the integration with the NixOS
-module I thought that adding a testcase might be the best idea.
+I'm trying to use NixOps to deploy locally to VirtualBox, and it's failing because `virtualbox.service` is inactive. After looking more closely, this is because of an issue with the VirtualBox Guest Services.
 
-The current testcase does the following things:
 
-* Starts an `osqueryd` service in a test machine with customized logger
-  path and PID file
+### Steps to reproduce
 
-* Ensures that the `osqueryd.service` unit is running
+in `configuration.nix`:
 
-* Checks if the customized flags (`pidfile`, `logger_path`) are applied
-  to `osquery`.
+```nix
+virtualisation.virtualbox.guest.enable = true;
+```
+After `nixos-rebuild switch`:
 
-* Performs a simple test query against the `etc_hosts` database to check
-  if the basic funcitonality of `osquery` (storing system information into
-  a database) works fine.
+```bash
+$ sudo systemctl status virtualbox
+● virtualbox.service - VirtualBox Guest Services
+   Loaded: loaded (/nix/store/4qf8jzigly950s005qc5n0w282m50dz6-unit-virtualbox.service/virtualbox.service; enabled; vendor preset: enabled)
+   Active: inactive (dead)
+
+Apr 27 08:31:45 nixos systemd[1]: Dependency failed for VirtualBox Guest Services.
+Apr 27 08:31:45 nixos systemd[1]: virtualbox.service: Job virtualbox.service/start failed with result 'dependency'.
+Apr 27 09:33:28 nixos systemd[1]: Dependency failed for VirtualBox Guest Services.
+Apr 27 09:33:28 nixos systemd[1]: virtualbox.service: Job virtualbox.service/start failed with result 'dependency'.
+Apr 27 22:58:10 nixos systemd[1]: Dependency failed for VirtualBox Guest Services.
+Apr 27 22:58:10 nixos systemd[1]: virtualbox.service: Job virtualbox.service/start failed with result 'dependency'.
+Apr 29 02:03:16 nixos systemd[1]: Dependency failed for VirtualBox Guest Services.
+Apr 29 02:03:16 nixos systemd[1]: virtualbox.service: Job virtualbox.service/start failed with result 'dependency'.
+Apr 30 18:00:15 nixos systemd[1]: Dependency failed for VirtualBox Guest Services.
+Apr 30 18:00:15 nixos systemd[1]: virtualbox.service: Job virtualbox.service/start failed with result 'dependency'.
+```
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.35, NixOS, 18.03.132155.b50443b5c4a (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(vaibhavsagar): `"nixpkgs-unstable-18.09pre135090.c86c9b202e4"`
+ - channels(root): `"nixos-18.03.132155.b50443b5c4a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- nixos/release.nix       |  1 +
- nixos/tests/osquery.nix | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 nixos/tests/osquery.nix
-
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 4994cd98302f..4ad947f11d10 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -307,6 +307,7 @@ in rec {
-   tests.influxdb = callTest tests/influxdb.nix {};
-   tests.ipv6 = callTest tests/ipv6.nix {};
-   tests.jenkins = callTest tests/jenkins.nix {};
-+  tests.osquery = callTest tests/osquery.nix {};
-   tests.plasma5 = callTest tests/plasma5.nix {};
-   tests.plotinus = callTest tests/plotinus.nix {};
-   tests.keymap = callSubTests tests/keymap.nix {};
-diff --git a/nixos/tests/osquery.nix b/nixos/tests/osquery.nix
-new file mode 100644
-index 000000000000..281dbcff6643
---- /dev/null
-+++ b/nixos/tests/osquery.nix
-@@ -0,0 +1,28 @@
-+import ./make-test.nix ({ pkgs, lib, ... }:
-+
-+with lib;
-+
-+{
-+  name = "osquery";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ ma27 ];
-+  };
-+
-+  machine = {
-+    services.osquery.enable = true;
-+    services.osquery.loggerPath = "/var/log/osquery/logs";
-+    services.osquery.pidfile = "/var/run/osqueryd.pid";
-+  };
-+
-+  testScript = ''
-+    $machine->start;
-+    $machine->waitForUnit("osqueryd.service");
-+
-+    $machine->succeed("echo 'SELECT address FROM etc_hosts LIMIT 1;' | osqueryi | grep '127.0.0.1'");
-+    $machine->succeed(
-+      "echo 'SELECT value FROM osquery_flags WHERE name = \"logger_path\";' | osqueryi | grep /var/log/osquery/logs"
-+    );
-+
-+    $machine->succeed("echo 'SELECT value FROM osquery_flags WHERE name = \"pidfile\";' | osqueryi | grep /var/run/osqueryd.pid");
-+  '';
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/39710
