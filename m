@@ -1,15 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to mount a USB-connected Android device
-Date: Sun, 25 Mar 2018 22:39:24 +0000
-Message-ID: <23186.c376009614@nixpkgs.nixlore.dev>
-In-Reply-To: <23186@nixpkgs.nixlore.dev>
-References: <23186@nixpkgs.nixlore.dev>
+Subject: Re: idea.* should use bundled JRE and not system JRE
+Date: Mon, 30 Apr 2018 21:29:37 +0000
+Message-ID: <23115.c385534650@nixpkgs.nixlore.dev>
+In-Reply-To: <23115@nixpkgs.nixlore.dev>
+References: <23115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23186#issuecomment-376009614
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23115#issuecomment-385534650
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c No change happens in /dev/bus/usb, I don't have a USB-A to C cable to test that. My phone charges but nothing else.
+@GauthierPLM - the only concern I have with removing the older versions of jetbrains software is that some people have not maintained their license subscription.  As a result they're required to use their old version for which they have a perpetual license.
+
+Thoughts?
