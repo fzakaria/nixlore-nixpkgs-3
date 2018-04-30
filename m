@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gllvm: 2018-02-09 -> 2018-04-28 (~= 1.0.2)
-Date: Mon, 30 Apr 2018 16:19:54 +0000
-Message-ID: <39723.c385450038@nixpkgs.nixlore.dev>
-In-Reply-To: <39723@nixpkgs.nixlore.dev>
-References: <39723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: 0.26.1 -> 0.26.2
+Date: Mon, 30 Apr 2018 16:25:03 +0000
+Message-ID: <39727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39723#issuecomment-385450038
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39727
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39723&attempt_id=d4259f5a-ad6d-4a15-a7b6-d09cb9d27e01)
+###### Motivation for this change
 
-Attempted: gllvm
+0.26.1 didn't pass the testsuite in my configuration.
 
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-shrinking RPATHs of ELF executables and libraries in /nix/store/qjqx4nldr4wv663w81nhzzsli4qpicdf-gllvm-2018-04-28
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/qjqx4nldr4wv663w81nhzzsli4qpicdf-gllvm-2018-04-28
-/nix/store/qjqx4nldr4wv663w81nhzzsli4qpicdf-gllvm-2018-04-28/share/go/src/github.com/SRI-CSL/gllvm/.travis/test.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/bash -x"
-checking for references to /build in /nix/store/qjqx4nldr4wv663w81nhzzsli4qpicdf-gllvm-2018-04-28...
-/nix/store/plqcj2xwkq3zabn2j74cci1dh3gzwzly-gllvm-2018-04-28-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39727
+base-commit: 4aa5504aa3b543d2212385ee82dc58a54ad1f9d4
