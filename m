@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] html-xml-utils: 7.6 -> 7.7
-Date: Mon, 30 Apr 2018 22:02:04 +0000
-Message-ID: <39764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] html-xml-utils: 7.6 -> 7.7
+Date: Mon, 30 Apr 2018 22:02:05 +0000
+Message-ID: <39764.patch.d50a31a7106b@nixpkgs.nixlore.dev>
+In-Reply-To: <39764@nixpkgs.nixlore.dev>
+References: <39764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39764/commits/d50a31a7106bb6d38fb3f594652a862de8f71281
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,7 +38,25 @@ These checks were done:
 - ran ‘/nix/store/bgy2cxgllc9d8ll74s3lglhfygjw4c63-html-xml-utils-7.7/bin/hxref -v’ and found version 7.7
 - found 7.7 with grep in /nix/store/bgy2cxgllc9d8ll74s3lglhfygjw4c63-html-xml-utils-7.7
 - directory tree listing: https://gist.github.com/f303211f05f8424805b5314ae0ff7c9e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39764
-base-commit: e383a73c489e16b702831dfd8fb4cffbf91ee583
+ pkgs/tools/text/xml/html-xml-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/xml/html-xml-utils/default.nix b/pkgs/tools/text/xml/html-xml-utils/default.nix
+index 987d192bafcd..f681ae62aeaa 100644
+--- a/pkgs/tools/text/xml/html-xml-utils/default.nix
++++ b/pkgs/tools/text/xml/html-xml-utils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "html-xml-utils-${version}";
+-  version = "7.6";
++  version = "7.7";
+ 
+   src = fetchurl {
+     url = "http://www.w3.org/Tools/HTML-XML-utils/${name}.tar.gz";
+-    sha256 = "0l97ps089byy62838wf2jwvvc465iw29z9r5kwmwcq7f3bn11y3m";
++    sha256 = "1vwqp5q276j8di9zql3kygf31z2frp2c59yjqlrvvwcvccvkcdwr";
+   };
+ 
+   buildInputs = [curl libiconv];
