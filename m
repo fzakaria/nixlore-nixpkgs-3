@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paml: 4.9g -> 4.9h
-Date: Mon, 30 Apr 2018 19:48:58 +0000
-Message-ID: <39747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paml: 4.9g -> 4.9h
+Date: Mon, 30 Apr 2018 19:48:59 +0000
+Message-ID: <39747.patch.31bef26bafa2@nixpkgs.nixlore.dev>
+In-Reply-To: <39747@nixpkgs.nixlore.dev>
+References: <39747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39747/commits/31bef26bafa208c776fae11fd6b98856f497608c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,25 @@ These checks were done:
 - ran ‘/nix/store/39cfy96430yznv6h3cg7zd8850i6kdl1-paml-4.9h/bin/chi2 help’ got 0 exit code
 - found 4.9h with grep in /nix/store/39cfy96430yznv6h3cg7zd8850i6kdl1-paml-4.9h
 - directory tree listing: https://gist.github.com/b2a37e7cd2b4b41178f0698f3aac69e2
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39747
-base-commit: ccd2b539ae0587630d11e8fc8765a961d67263ed
+ pkgs/applications/science/biology/paml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/paml/default.nix b/pkgs/applications/science/biology/paml/default.nix
+index bfadf9e704a7..fe25a04c420a 100644
+--- a/pkgs/applications/science/biology/paml/default.nix
++++ b/pkgs/applications/science/biology/paml/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.9g";
++  version = "4.9h";
+   name = "paml-${version}";
+   src = fetchurl {
+     url = "http://abacus.gene.ucl.ac.uk/software/paml${version}.tgz";
+-    sha256 = "1kxkl47azkrsmdxiymnc76c2ccc514vlfnjvvm7lwch5l43j029h";
++    sha256 = "1czdfb3naadq0d3y42isrbyja33c3p28k8dv9mxlx2h19b7zcfv2";
+   };
+ 
+   preBuild = ''
