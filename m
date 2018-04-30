@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth-dev: 1.13.13 -> 1.14.0
-Date: Mon, 30 Apr 2018 16:35:53 +0000
-Message-ID: <39728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth-dev: 1.13.13 -> 1.14.0
+Date: Mon, 30 Apr 2018 16:35:54 +0000
+Message-ID: <39728.patch.99964ff49336@nixpkgs.nixlore.dev>
+In-Reply-To: <39728@nixpkgs.nixlore.dev>
+References: <39728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39728/commits/99964ff49336a782f7ff67f39d61a608347c7507
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,27 @@ These checks were done:
 - ran ‘/nix/store/kk2lcjayzj584gczvzmqbna8gc59g92j-wesnoth-1.14.0/bin/wesnothd --version’ and found version 1.14.0
 - found 1.14.0 with grep in /nix/store/kk2lcjayzj584gczvzmqbna8gc59g92j-wesnoth-1.14.0
 - directory tree listing: https://gist.github.com/faf1d8fe4a47781eb51e8a411a546099
-
-
-
-cc @abbradar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39728
-base-commit: 4aa5504aa3b543d2212385ee82dc58a54ad1f9d4
+ pkgs/games/wesnoth/dev.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/wesnoth/dev.nix b/pkgs/games/wesnoth/dev.nix
+index c9cd7119d8f2..81ffd6b135fc 100644
+--- a/pkgs/games/wesnoth/dev.nix
++++ b/pkgs/games/wesnoth/dev.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.13.13";
++  version = "1.14.0";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/sourceforge/${pname}/${name}.tar.bz2";
+-    sha256 = "1jn3gvw0x8ndwvdm4bqpki1p1cxg2ij02s6w0frhfi4kz706al0c";
++    sha256 = "09niq53y17faizhmd98anx3dha7hvacvj9a0a64lg8wn915cm0bw";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
