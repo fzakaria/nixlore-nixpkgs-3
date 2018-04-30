@@ -1,64 +1,31 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bat: init at 0.2.0
-Date: Mon, 30 Apr 2018 20:13:21 +0000
-Message-ID: <39748.patch.6dbc010a7dfa@nixpkgs.nixlore.dev>
-In-Reply-To: <39748@nixpkgs.nixlore.dev>
-References: <39748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.63.0 -> 0.64.0
+Date: Mon, 30 Apr 2018 20:19:32 +0000
+Message-ID: <39742.c385516394@nixpkgs.nixlore.dev>
+In-Reply-To: <39742@nixpkgs.nixlore.dev>
+References: <39742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39748/commits/6dbc010a7dfa8c2958a74fe6daa389d7e8869d30
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39742#issuecomment-385516394
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/misc/bat/default.nix
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39742&attempt_id=d12636be-67ea-4f5a-8104-f487f42af5ce)
 
-diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-new file mode 100644
-index 000000000000..5516f4a26a3d
---- /dev/null
-+++ b/pkgs/tools/misc/bat/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, pkgs, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  name    = "bat-${version}";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner  = "sharkdp";
-+    repo   = "bat";
-+    rev    = "v${version}";
-+    sha256 = "0qbjkrakcpvnzzljifykw88g0qmmk60id23sjvhp4md54h4xg29p";
-+  };
-+
-+  cargoSha256 = "07r10wwxv8svrw94djl092zj512868izlxldsiljfj34230abl02";
-+
-+  buildInputs = with pkgs; [ openssl pkgconfig cmake zlib file perl curl ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A cat(1) clone with syntax highlighting and Git integration";
-+    homepage    = https://github.com/sharkdp/bat;
-+    license     = licenses.mit;
-+    maintainers = [];
-+    platforms   = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49160d59ac45..ea74c424d5a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -785,6 +785,8 @@ with pkgs;
- 
-   bashmount = callPackage ../tools/filesystems/bashmount {};
- 
-+  bat = callPackage ../tools/misc/bat { };
-+
-   bc = callPackage ../tools/misc/bc { };
- 
-   bdf2psf = callPackage ../tools/misc/bdf2psf { };
+Attempted: poppler_utils
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/zfq8zn3p0zcrcgysnz8zah5ydvldbjx1-apple-framework-Foundation.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/h3cxp7mbd5gi30gmjk1k0nvcbmxy8jjz-libuv-1.20.2.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/bx0243fgb9z478sxxnkvh9s8wnk6vifd-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/qkmi6caq3wpdlpl76ck7i9yx7r5whjfq-cmake-3.10.2.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/8vfjcvk6hv0c554kqs8bb2ajdimzi88n-apple-framework-Carbon.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/h4435kclnzllbr27q8fx80kv01ln1gm0-openjpeg-2.3.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/s4qxlsgh9m17dy36vd52py2ngim3hg4x-poppler-data-0.4.8.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/d1ifq1sy2wsassn6hznj1jlj3cjpzzr2-cairo-1.15.10.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/2vl2lsxlrmday8dky1a8pan637b9h866-poppler-utils-0.64.0.drv': 16 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/2vl2lsxlrmday8dky1a8pan637b9h866-poppler-utils-0.64.0.drv' failed
+```
