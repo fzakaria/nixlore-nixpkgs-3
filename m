@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] psstop: init at 1.3
-Date: Mon, 30 Apr 2018 18:30:10 +0000
-Message-ID: <39737.c385487446@nixpkgs.nixlore.dev>
+Date: Mon, 30 Apr 2018 18:30:11 +0000
+Message-ID: <39737.c385487457@nixpkgs.nixlore.dev>
 In-Reply-To: <39737@nixpkgs.nixlore.dev>
 References: <39737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39737#issuecomment-385487446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39737#issuecomment-385487457
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39737&attempt_id=c937844f-699f-4863-8be1-059eef8ae9ab)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39737&attempt_id=605543e9-efe5-426f-83e9-d5a8458c91a4)
 
 Attempted: psstop
 
