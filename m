@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utf8proc: 2.1.0 -> 2.1.1
-Date: Mon, 30 Apr 2018 16:39:15 +0000
-Message-ID: <39729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utf8proc: 2.1.0 -> 2.1.1
+Date: Mon, 30 Apr 2018 16:39:16 +0000
+Message-ID: <39729.patch.92f00a58533b@nixpkgs.nixlore.dev>
+In-Reply-To: <39729@nixpkgs.nixlore.dev>
+References: <39729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39729/commits/92f00a58533b7fd58b0ed6efbe86ccd387682b7d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.1.1 with grep in /nix/store/bzpfz4cpf1lf7269ymwdblz2kn0iwf2b-utf8proc-2.1.1
 - directory tree listing: https://gist.github.com/bc9fd69cddc0fd9435fab30a0abcae97
-
-
-
-cc @ftrvxmtrx for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39729
-base-commit: 4aa5504aa3b543d2212385ee82dc58a54ad1f9d4
+ pkgs/development/libraries/utf8proc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/utf8proc/default.nix b/pkgs/development/libraries/utf8proc/default.nix
+index 48c2428bbcdb..89dbeaab04ae 100644
+--- a/pkgs/development/libraries/utf8proc/default.nix
++++ b/pkgs/development/libraries/utf8proc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "utf8proc-${version}";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/JuliaLang/utf8proc/archive/v${version}.tar.gz";
+-    sha256 = "0q1jhdkk4f9b0zb8s2ql3sba3br5nvjsmbsaybmgj064k9hwbk15";
++    sha256 = "1cnpigrazhslw65s4j1a56j7p6d7d61wsxxjf1218i9mkwv2yw17";
+   };
+ 
+   makeFlags = [ "prefix=$(out)" ];
