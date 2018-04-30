@@ -1,40 +1,33 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.0.3 -> 5.0.4
-Date: Mon, 30 Apr 2018 03:21:01 +0000
-Message-ID: <39702.patch.d0c8bf86e4bb@nixpkgs.nixlore.dev>
-In-Reply-To: <39702@nixpkgs.nixlore.dev>
-References: <39702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.0.3 -> 5.0.4 (18.03)
+Date: Mon, 30 Apr 2018 03:23:20 +0000
+Message-ID: <39703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39702/commits/d0c8bf86e4bb6839b3567178bae2d0bba2ebb8ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39703
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 002d8fc8f23b..edc1497294fc 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-+    sha256 = "0dfs2xa490dypp4qz8v0wj6d2bjnfqhjmlskpzrf8ih416lz1bd3";
-   };
- 
-   installPhase = ''
+ * [Updates dbeaver 5.0.4](https://dbeaver.jkiss.org/2018/04/29/dbeaver-5-0-4/).
+
+This cherry-picks #39702
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39703
+base-commit: ce0d9d638ded6119f19d87e433e160603683fb1b
