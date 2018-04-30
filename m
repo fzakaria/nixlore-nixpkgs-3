@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencpn: 4.8.2 -> 4.8.4
-Date: Mon, 30 Apr 2018 19:40:36 +0000
-Message-ID: <39745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencpn: 4.8.2 -> 4.8.4
+Date: Mon, 30 Apr 2018 19:40:37 +0000
+Message-ID: <39745.patch.c1485caa0376@nixpkgs.nixlore.dev>
+In-Reply-To: <39745@nixpkgs.nixlore.dev>
+References: <39745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39745/commits/c1485caa0376f8ca46a3db3cc352dc10c03b051c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.8.4 with grep in /nix/store/jlmxcb41bg1v2blsl2vgbjszaafkcvgv-opencpn-4.8.4
 - directory tree listing: https://gist.github.com/8becdf1d24e33d05a2f0afdac7c9d764
-
-
-
-cc @kragniz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39745
-base-commit: ccd2b539ae0587630d11e8fc8765a961d67263ed
+ pkgs/applications/misc/opencpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
+index 1c5fde9353aa..7713b5256bfa 100644
+--- a/pkgs/applications/misc/opencpn/default.nix
++++ b/pkgs/applications/misc/opencpn/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opencpn-${version}";
+-  version = "4.8.2";
++  version = "4.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenCPN";
+     repo = "OpenCPN";
+     rev = "v${version}";
+-    sha256 = "0r6a279xhhf4jrmjb2xi5arxb4xd5wvqbs4hyyildlgpr1x7bd09";
++    sha256 = "0v4klprzddmpq7w8h2pm69sgbshirdmjrlzhz62b606gbr58fazf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
