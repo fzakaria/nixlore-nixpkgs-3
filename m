@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.8.886 -> 0.8.929
-Date: Mon, 30 Apr 2018 22:00:59 +0000
-Message-ID: <39763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.8.886 -> 0.8.929
+Date: Mon, 30 Apr 2018 22:01:00 +0000
+Message-ID: <39763.patch.2034ef073fe0@nixpkgs.nixlore.dev>
+In-Reply-To: <39763@nixpkgs.nixlore.dev>
+References: <39763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39763/commits/2034ef073fe0490a7dbabbde81a4c39f91850064
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/5zfami4c97mdgiw2kga88hbr050gz9nl-jackett-0.8.929/bin/Jackett help’ got 0 exit code
 - found 0.8.929 with grep in /nix/store/5zfami4c97mdgiw2kga88hbr050gz9nl-jackett-0.8.929
 - directory tree listing: https://gist.github.com/abeee550859eff26afc80fcec3b0ec15
-
-
-
-cc @edwtjo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39763
-base-commit: e383a73c489e16b702831dfd8fb4cffbf91ee583
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index f2d38111d5d2..8324af8b3d0d 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.8.886";
++  version = "0.8.929";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "18agnavhch29pi1w6vp374cs6bz2j7bf55mh4ym0cs038h5xkdvv";
++    sha256 = "1dq69734f6x8iw1jpvln5lq7bykpwky6iiwz8iwwamwg8143f20p";
+   };
+ 
+   buildInputs = [ makeWrapper ];
