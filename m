@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] guake: 3.2.0 -> 3.2.1
-Date: Mon, 30 Apr 2018 23:34:03 +0000
-Message-ID: <39774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] guake: 3.2.0 -> 3.2.1
+Date: Mon, 30 Apr 2018 23:34:04 +0000
+Message-ID: <39774.patch.02d34f7d9e72@nixpkgs.nixlore.dev>
+In-Reply-To: <39774@nixpkgs.nixlore.dev>
+References: <39774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39774/commits/02d34f7d9e72bc8c4373784d3d23a2c86cc25cef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,29 @@ These checks were done:
 - ran ‘/nix/store/p6q5wvny65jwxx2v1gq6gwbnrv587a1n-guake-3.2.1/bin/.guake-wrapped --help’ got 0 exit code
 - found 3.2.1 with grep in /nix/store/p6q5wvny65jwxx2v1gq6gwbnrv587a1n-guake-3.2.1
 - directory tree listing: https://gist.github.com/507c9c542414dc20262767a01f4ba0d9
-
-
-
-cc @msteen for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39774
-base-commit: 982898c95c5199852557e60dc1dd9977a68fdb1c
+ pkgs/applications/misc/guake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
+index 17837c6c254e..9ae4ca0be03e 100644
+--- a/pkgs/applications/misc/guake/default.nix
++++ b/pkgs/applications/misc/guake/default.nix
+@@ -2,7 +2,7 @@
+ , gtk3, keybinder3, libnotify, libutempter, vte }:
+ 
+ let
+-  version = "3.2.0";
++  version = "3.2.1";
+ in python3.pkgs.buildPythonApplication rec {
+   name = "guake-${version}";
+   format = "other";
+@@ -11,7 +11,7 @@ in python3.pkgs.buildPythonApplication rec {
+     owner = "Guake";
+     repo = "guake";
+     rev = version;
+-    sha256 = "1qghapg9sslj9fdrl2mnbi10lgqgqa36gdag74wn7as9wak4qc3d";
++    sha256 = "0qzrkmjizpc3kirvhml62wya1sr3pbig25nfcrfhk1hhr3jxq17s";
+   };
+ 
+   nativeBuildInputs = [ gettext gobjectIntrospection wrapGAppsHook python3.pkgs.pip glibcLocales ];
