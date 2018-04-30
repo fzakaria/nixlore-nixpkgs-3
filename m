@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180413 -> 0.0.20180420
-Date: Mon, 30 Apr 2018 15:58:55 +0000
-Message-ID: <39722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.wireguard: 0.0.20180413 -> 0.0.20180420
+Date: Mon, 30 Apr 2018 15:58:56 +0000
+Message-ID: <39722.patch.751aa3dff2ad@nixpkgs.nixlore.dev>
+In-Reply-To: <39722@nixpkgs.nixlore.dev>
+References: <39722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39722/commits/751aa3dff2ad43b1cc872f33b859c62cd671812e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/62dbb660d0b10010e5638c9be376d68b
-
-
-
-cc @ericsagnes @mic92 @zx2c4 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39722
-base-commit: c505e5777143a35828494e2c1e9744940b224a5d
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index b88646424be5..6e3e444240ac 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
+ let
+   name = "wireguard-${version}";
+ 
+-  version = "0.0.20180413";
++  version = "0.0.20180420";
+ 
+   src = fetchurl {
+     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "0lbjx62ihc8prqfhvmi0v1xq1q3ayzj5rfy2p5149nr9qx3z37j1";
++    sha256 = "05nsn5pkzvkfsc8z0mm4fdb1znklpmb00v608j8gxlz8z6nd535m";
+   };
+ 
+   meta = with stdenv.lib; {
