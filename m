@@ -1,36 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 2.9.4 -> 2.9.6
-Date: Mon, 30 Apr 2018 19:04:00 +0000
-Message-ID: <39744.patch.decaeb1bfa9c@nixpkgs.nixlore.dev>
-In-Reply-To: <39744@nixpkgs.nixlore.dev>
-References: <39744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.63.0 -> 0.64.0
+Date: Mon, 30 Apr 2018 19:04:09 +0000
+Message-ID: <39742.c385497073@nixpkgs.nixlore.dev>
+In-Reply-To: <39742@nixpkgs.nixlore.dev>
+References: <39742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39744/commits/decaeb1bfa9c21c1317973fcdd24b50f2eb223b2
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39742#issuecomment-385497073
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39742&attempt_id=de615bad-1f95-4b7e-8a4b-71f47c872fe0)
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index 9ff1c44dceb0..f5598b3365bb 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -20,11 +20,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "nano-${version}";
--  version = "2.9.4";
-+  version = "2.9.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.xz";
--    sha256 = "0nm3zy4azr5rkxjq7jfybbj3cnddmvxc49rxyqm9cp2zfdp75y9c";
-+    sha256 = "1inl8ljkc711969ncwy7irf0464psasikg1g42l0g4sfpdz50wx3";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+Attempted: poppler_utils
+
+Partial log (click to expand)
+```
+Patching '/nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev/lib/pkgconfig/poppler-glib.pc' includedir to output /nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev
+Patching '/nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev/lib/pkgconfig/poppler-splash.pc' includedir to output /nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev
+Patching '/nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev/lib/pkgconfig/poppler.pc' includedir to output /nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev
+gzipping man pages under /nix/store/w7cd43yrk88v7g4abgv9jnadjax6ly3n-poppler-utils-0.64.0/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w7cd43yrk88v7g4abgv9jnadjax6ly3n-poppler-utils-0.64.0/lib  /nix/store/w7cd43yrk88v7g4abgv9jnadjax6ly3n-poppler-utils-0.64.0/bin
+patching script interpreter paths in /nix/store/w7cd43yrk88v7g4abgv9jnadjax6ly3n-poppler-utils-0.64.0
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev/lib
+patching script interpreter paths in /nix/store/my95sv5kiig13h20l0q4hp65hsz0k2n3-poppler-utils-0.64.0-dev
+```
