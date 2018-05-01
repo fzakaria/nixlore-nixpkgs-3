@@ -1,42 +1,17 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: 2.31.1 -> 2.32
-Date: Tue, 01 May 2018 19:26:56 +0000
-Message-ID: <39830.patch.501be56454d3@nixpkgs.nixlore.dev>
-In-Reply-To: <39830@nixpkgs.nixlore.dev>
-References: <39830@nixpkgs.nixlore.dev>
+Subject: Re: Replace `command-not-found' with nix-index
+Date: Tue, 01 May 2018 19:28:35 +0000
+Message-ID: <39789.c385765029@nixpkgs.nixlore.dev>
+In-Reply-To: <39789@nixpkgs.nixlore.dev>
+References: <39789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39830/commits/501be56454d3233ad8ef2fc55ff88203d708d32a
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39789#issuecomment-385765029
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2018-7738
----
- pkgs/os-specific/linux/util-linux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Deprecating command-not-found.pl *after* it has been established that nix-index is better for the existing use case is :+1: for me. 
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 618ba42e7416..9ec6c22d32a5 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -4,15 +4,15 @@
- let
-   version = lib.concatStringsSep "." ([ majorVersion ]
-     ++ lib.optional (patchVersion != "") patchVersion);
--  majorVersion = "2.31";
--  patchVersion = "1";
-+  majorVersion = "2.32";
-+  patchVersion = "";
- 
- in stdenv.mkDerivation rec {
-   name = "util-linux-${version}";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
--    sha256 = "04fzrnrr3pvqskvjn9f81y0knh0jvvqx4lmbz5pd4lfdm5pv2l8s";
-+    sha256 = "0d2758kjll5xqm5fpp3sww1h66aahx161sf2b60jxqv4qymrfwvc";
-   };
- 
-   patches = [
+First add a default off NixOS module which uses nix-index instead of command-not-found.pl, collect some data about usage (for example, your own), and then use that to build the case for actually making that optional module the default.
