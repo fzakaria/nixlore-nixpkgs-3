@@ -1,40 +1,33 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] virtualisation.virtualbox.host: introduce enableExtensionPack
-Date: Tue, 01 May 2018 21:28:15 +0000
-Message-ID: <39836.patch.92e559212a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] virtualisation.virtualbox.host: migrate from mkOption to mkEnableOption
+Date: Tue, 01 May 2018 21:28:16 +0000
+Message-ID: <39836.patch.d3527d947fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <39836@nixpkgs.nixlore.dev>
 References: <39836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39836/commits/92e559212a7d15b458f0229648f5685618db4ec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39836/commits/d3527d947fa767e9d7eb54bc26be042992a46f13
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/virtualbox-host.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/virtualbox-host.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index 7413e12c8f3d..afb7b5fc0311 100644
+index afb7b5fc0311..885d752577d5 100644
 --- a/nixos/modules/virtualisation/virtualbox-host.nix
 +++ b/nixos/modules/virtualisation/virtualbox-host.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.virtualisation.virtualbox.host;
+@@ -17,9 +17,7 @@ in
  
-   virtualbox = pkgs.virtualbox.override {
--    inherit (cfg) enableHardening headless;
-+    inherit (cfg) enableExtensionPack enableHardening headless;
-   };
+ {
+   options.virtualisation.virtualbox.host = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
++    enable = mkEnableOption "VirtualBox" // {
+       description = ''
+         Whether to enable VirtualBox.
  
-   kernelModules = config.boot.kernelPackages.virtualbox.override {
-@@ -30,6 +30,8 @@ in
-       '';
-     };
- 
-+    enableExtensionPack = mkEnableOption "VirtualBox extension pack";
-+
-     addNetworkInterface = mkOption {
-       type = types.bool;
-       default = true;
