@@ -1,25 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kid3: qt5 support
-Date: Tue, 01 May 2018 19:34:56 +0000
-Message-ID: <39827.c385766574@nixpkgs.nixlore.dev>
-In-Reply-To: <39827@nixpkgs.nixlore.dev>
-References: <39827@nixpkgs.nixlore.dev>
+Subject: libreoffice starts with warnings
+Date: Tue, 01 May 2018 19:35:04 +0000
+Message-ID: <39831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39827#issuecomment-385766574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39827&attempt_id=0719fd84-8fdc-4801-97fe-b74bc12db5cb)
-
-Attempted: kid3
-
-Partial log (click to expand)
+## Issue description
+Within a few 100ms, I see the following:
 ```
-these derivations will be built:
-  /nix/store/h6xi91glymvcxprzizl7vmz01wv5ah5x-kid3-3.6.1.drv
-waiting for locks or build slots...
-/nix/store/9dvyvx7a0jkrbdc8z9sd461mnkfq3f7x-kid3-3.6.1
+LC_ALL=C libreoffice 
+mkdir: cannot create directory '/run/user/1000/libreoffice-dbus': File exists
+Unknown username "pulse" in message bus configuration file
+Failed to drop supplementary groups: Operation not permitted
+Failed to start message bus: Failed to set GID to 4: Operation not permitted
 ```
+Expected output when running libreoffice, no warnings.
+
+NixOS 18.03 (release-channel)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39831
