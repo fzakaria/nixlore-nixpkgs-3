@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix stdenv.system check -- should be hostPlatform
-Date: Tue, 01 May 2018 01:07:40 +0000
-Message-ID: <39666.c385574019@nixpkgs.nixlore.dev>
-In-Reply-To: <39666@nixpkgs.nixlore.dev>
-References: <39666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlformat: init at 1.04
+Date: Tue, 01 May 2018 01:11:34 +0000
+Message-ID: <39785.merged.1525137094@nixpkgs.nixlore.dev>
+In-Reply-To: <39785@nixpkgs.nixlore.dev>
+References: <39785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39666#issuecomment-385574019
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39785
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the checklist in https://github.com/NixOS/nixpkgs/issues/27069
+Merged into master as 8cb0252b1e50a5236793e0fbf39b39510725ccf0.
