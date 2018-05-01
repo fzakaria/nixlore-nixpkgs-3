@@ -1,32 +1,48 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install manual: remove --chroot option
-Date: Tue, 01 May 2018 06:38:12 +0000
-Message-ID: <39798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install manual: remove --chroot option
+Date: Tue, 01 May 2018 06:38:13 +0000
+Message-ID: <39798.patch.152454d9875c@nixpkgs.nixlore.dev>
+In-Reply-To: <39798@nixpkgs.nixlore.dev>
+References: <39798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39798/commits/152454d9875cc1df645c5aa01ec41451d985199f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This option has been removed from the tool in favour of nixos-enter.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/man-nixos-install.xml | 11 -----------
+ 1 file changed, 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39798
-base-commit: d350a444b7d038471afada8729941d51c51a6f86
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index c9887146989b..d6e70d16098b 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -57,9 +57,6 @@
+     <arg>
+       <arg choice='plain'><option>--show-trace</option></arg>
+     </arg>
+-    <arg>
+-      <arg choice='plain'><option>--chroot</option></arg>
+-    </arg>
+     <arg>
+       <arg choice='plain'><option>--help</option></arg>
+     </arg>
+@@ -177,14 +174,6 @@ it.</para>
+     </listitem>
+   </varlistentry>
+ 
+-  <varlistentry>
+-    <term><option>--chroot</option></term>
+-    <listitem>
+-      <para>Chroot into given installation. Any additional arguments passed are going to be executed inside the chroot.
+-      </para>
+-    </listitem>
+-  </varlistentry>
+-
+   <varlistentry>
+     <term><option>--help</option></term>
+     <listitem>
