@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice constant high cpu usage.
-Date: Tue, 01 May 2018 14:03:16 +0000
-Message-ID: <37703.c385678063@nixpkgs.nixlore.dev>
-In-Reply-To: <37703@nixpkgs.nixlore.dev>
-References: <37703@nixpkgs.nixlore.dev>
+Subject: Re: manual fails to build on master
+Date: Tue, 01 May 2018 15:44:06 +0000
+Message-ID: <37903.c385704009@nixpkgs.nixlore.dev>
+In-Reply-To: <37903@nixpkgs.nixlore.dev>
+References: <37903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-385678063
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37903#issuecomment-385704009
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, @castilma could you try running LibreOffice (unwrapped) in a more or less minimal environment, maybe `nix-shell --pure`? Is the problem still there?
+`nix-build -A manual nixos/release.nix` is an incorrect command, as it builds manuals for multiple architectures.  I think you wanted `manual.x86_64-linux`.  It feels natural to me that that aarch64 manual would be built on aarch64...
