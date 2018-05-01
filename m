@@ -1,46 +1,116 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems: Fix eval for iphone32* examples
-Date: Tue, 01 May 2018 21:39:33 +0000
-Message-ID: <39837.patch.db4f96b3cb81@nixpkgs.nixlore.dev>
-In-Reply-To: <39837@nixpkgs.nixlore.dev>
-References: <39837@nixpkgs.nixlore.dev>
+Subject: [18.03] Apache fails to start: httpd-pre-start invalid user
+Date: Tue, 01 May 2018 21:43:42 +0000
+Message-ID: <39838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39837/commits/db4f96b3cb817d8f16ad32235f4d75e43d677ab8
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39838
+X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops messed up 9a845de873dfcc31f360a08f1b1f786c6f649c7d slightly.
----
- lib/systems/examples.nix                         | 2 +-
- pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index e229cccb365c..fdb120ebb5cb 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -96,7 +96,7 @@ rec {
-   };
- 
-   iphone32 = {
--    config = "armv7-apple-ios";
-+    config = "armv7a-apple-ios";
-     # config = "arm-apple-darwin10";
-     sdkVer = "10.2";
-     useiOSPrebuilt = true;
-diff --git a/pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix b/pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix
-index 5b9f30b62c39..f336b14ee37b 100644
---- a/pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix
-+++ b/pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix
-@@ -13,7 +13,7 @@ let
- minSdkVersion = "9.0";
- 
- iosPlatformArch = { parsed, ... }: {
--  "arm"     = "armv7";
-+  "armv7a"  = "armv7";
-   "aarch64" = "arm64";
-   "x86_64"  = "x86_64";
- }.${parsed.cpu.name};
+While trying to create a container running apache, I run into the following error when trying to start the container:
+
+```
+May 01 21:19:56 www1 systemd[1]: Starting Apache HTTPD...
+May 01 21:19:56 www1 httpd-pre-start[1841]: chown: invalid user: ‘root.container’
+May 01 21:19:56 www1 systemd[1]: httpd.service: Control process exited, code=exited status=1
+May 01 21:19:56 www1 systemd[1]: httpd.service: Failed with result 'exit-code'.
+May 01 21:19:56 www1 systemd[1]: Failed to start Apache HTTPD.
+```
+
+Looking at `nixos/modules/services/web-servers/apache-httpd/default.nix` I see two chown expressions using a period delimiter between user and group instead of a colon.
+
+
+https://github.com/NixOS/nixpkgs/blob/527781ebc4137d9e6cda6dd21ab0dd776f8582d5/nixos/modules/services/web-servers/apache-httpd/default.nix#L708  
+
+https://github.com/NixOS/nixpkgs/blob/527781ebc4137d9e6cda6dd21ab0dd776f8582d5/nixos/modules/services/web-servers/apache-httpd/default.nix#L711
+
+### Steps to reproduce
+
+```nix
+# /etc/nixos/configuration.nix
+{ config, pkgs, ... }:
+
+{
+  imports =
+    [ ./containers/www1.nix
+    ];
+
+   # ...
+
+  users.extraUsers.container = {
+    uid = 9999;
+    shell = "/run/current-system/sw/bin/nologin";
+  };
+
+  users.extraGroups.container.gid = 9999;
+
+  system.stateVersion = "17.09";
+}
+```
+
+```nix
+# /etc/nixos/containers/www1.nix
+{ config, pkgs, ... }:
+
+{
+  containers.www1 = {
+    autoStart = true;
+
+    bindMounts = {
+      "/var/www" = {
+        hostPath = "/var/containers/www1/public";
+      };
+    };
+
+    config = { config, pkgs, ... }: {
+      networking.firewall = {
+        enable = true;
+        allowedTCPPorts = [ 80 ];
+      };
+
+      services.httpd = {
+        enable = true;
+        adminAddr = "admin@example.com";
+
+        user = "container";
+        group = "container";
+
+        documentRoot = "/var/www";
+        hostName = "test";
+      };
+    };
+  };
+}
+```
+
+```
+# mkdir -p /var/containers/www1/public
+# chown -R 9999:9999 /var/containers/www1
+# nixos-rebuild switch
+# machinectl shell root@www1
+> www1# journalctl -e
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.37, NixOS, 18.03.132164.6473360dc7d (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(boxofrox): `""`
+ - channels(root): `"nixos-18.03.132164.6473360dc7d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39838
