@@ -1,15 +1,15 @@
-From: "seese" <seese@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: disable tests because of TimeoutErrors
-Date: Tue, 01 May 2018 20:35:09 +0000
-Message-ID: <39826.c385781901@nixpkgs.nixlore.dev>
-In-Reply-To: <39826@nixpkgs.nixlore.dev>
-References: <39826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cquery: 2018-03-31 -> 2018-05-01
+Date: Tue, 01 May 2018 20:35:13 +0000
+Message-ID: <39825.c385781918@nixpkgs.nixlore.dev>
+In-Reply-To: <39825@nixpkgs.nixlore.dev>
+References: <39825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39826#issuecomment-385781901
-X-GitHub-Login: seese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39825#issuecomment-385781918
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed the request to disable tests only on aarch64.
+Thanks!
