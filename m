@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlas: 3.10.2 -> 3.10.3
-Date: Tue, 01 May 2018 06:08:27 +0000
-Message-ID: <39795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlas: 3.10.2 -> 3.10.3
+Date: Tue, 01 May 2018 06:08:28 +0000
+Message-ID: <39795.patch.24761ef5d4a4@nixpkgs.nixlore.dev>
+In-Reply-To: <39795@nixpkgs.nixlore.dev>
+References: <39795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39795/commits/24761ef5d4a48be1ddd409db7604b8718fc9de56
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.10.3 with grep in /nix/store/bgqampvgm3zdncg3206n7qnvyvl0jipj-atlas-3.10.3
 - directory tree listing: https://gist.github.com/a7dd287df10b13796423e3c2df0850eb
-
-
-
-cc @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39795
-base-commit: d350a444b7d038471afada8729941d51c51a6f86
+ pkgs/development/libraries/science/math/atlas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/atlas/default.nix b/pkgs/development/libraries/science/math/atlas/default.nix
+index 8cca5565bf6f..8b740bdb6f6d 100644
+--- a/pkgs/development/libraries/science/math/atlas/default.nix
++++ b/pkgs/development/libraries/science/math/atlas/default.nix
+@@ -47,7 +47,7 @@ let
+   inherit (stdenv.lib) optional optionalString;
+   # Don't upgrade until https://github.com/math-atlas/math-atlas/issues/44
+   # is resolved.
+-  version = "3.10.2";
++  version = "3.10.3";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -55,7 +55,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/math-atlas/atlas${version}.tar.bz2";
+-    sha256 = "0bqh4bdnjdyww4mcpg6kn0x7338mfqbdgysn97dzrwwb26di7ars";
++    sha256 = "1dyjlq3fiparvm8ypwk6rsmjzmnwk81l88gkishphpvc79ryp216";
+   };
+ 
+   buildInputs = [ gfortran ];
