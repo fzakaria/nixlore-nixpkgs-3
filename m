@@ -1,50 +1,52 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goxel: don't save imgui.ini to working directory
-Date: Tue, 01 May 2018 08:45:03 +0000
-Message-ID: <39801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goxel: don't save imgui.ini to working directory
+Date: Tue, 01 May 2018 08:45:04 +0000
+Message-ID: <39801.patch.16e46207ec55@nixpkgs.nixlore.dev>
+In-Reply-To: <39801@nixpkgs.nixlore.dev>
+References: <39801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39801/commits/16e46207ec55a9610f5f08bb7f07966b13742ff7
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Before, goxel would save a file `imgui.ini` to the current working directory.
-
-##### imgui.ini
-```
-[Window][Debug##Default]
-Pos=60,60
-Size=400,400
-Collapsed=0
-
-[Window][Goxel]
-Pos=0,0
-Size=959,353
-Collapsed=0
-```
-[This is to save window configuration, presumably to restore them on next execution.](https://www.reddit.com/r/imgui/comments/4xstmx/no_imguiini/d6jjtlh/)
-
-Is this behaviour worth littering CWD?
-An alternative would be to change upstream to honor XDG conventions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/goxel/default.nix        |  2 ++
+ .../graphics/goxel/disable-imgui_ini.patch          | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/applications/graphics/goxel/disable-imgui_ini.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39801
-base-commit: 2001b57a25e6ae3d6cb1594b31aeb819439380ac
+diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
+index 03f7b515747b..3d49452cbe62 100644
+--- a/pkgs/applications/graphics/goxel/default.nix
++++ b/pkgs/applications/graphics/goxel/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "01022c43pmwiqb18rx9fz08xr99h6p03gw6bp0lay5z61g3xkz17";
+   };
+ 
++  patches = [ ./disable-imgui_ini.patch ];
++
+   nativeBuildInputs = [ scons pkgconfig wrapGAppsHook ];
+   buildInputs = [ glfw3 gtk3 libpng12 ];
+ 
+diff --git a/pkgs/applications/graphics/goxel/disable-imgui_ini.patch b/pkgs/applications/graphics/goxel/disable-imgui_ini.patch
+new file mode 100644
+index 000000000000..9427d45487d4
+--- /dev/null
++++ b/pkgs/applications/graphics/goxel/disable-imgui_ini.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/gui.cpp b/src/gui.cpp
++index 9b7236c..a8a11b2 100644
++--- a/src/gui.cpp
+++++ b/src/gui.cpp
++@@ -314,6 +314,8 @@ static void init_ImGui(const inputs_t *inputs)
++     ImGuiIO& io = ImGui::GetIO();
++     io.DeltaTime = 1.0f/60.0f;
++
+++    io.IniFilename = NULL;
+++
++     io.KeyMap[ImGuiKey_Tab]         = KEY_TAB;
++     io.KeyMap[ImGuiKey_LeftArrow]   = KEY_LEFT;
++     io.KeyMap[ImGuiKey_RightArrow]  = KEY_RIGHT;
