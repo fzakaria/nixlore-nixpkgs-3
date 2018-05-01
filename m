@@ -1,35 +1,41 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchs3: allow to name the derivation output
-Date: Tue, 01 May 2018 18:21:44 +0000
-Message-ID: <39823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchs3: add configurable name
+Date: Tue, 01 May 2018 18:21:45 +0000
+Message-ID: <39823.patch.a96157ea8754@nixpkgs.nixlore.dev>
+In-Reply-To: <39823@nixpkgs.nixlore.dev>
+References: <39823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39823/commits/a96157ea8754cb422791c368c6ba0b7e02536ffb
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The default output name is "foo" which is not very descriptive. To avoid
-rebuilds this is kept as the default but one can now pass an optional
-name attribute to change it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Change the default from "foo" to the basename of the s3 URL and make it
+configurable.
 ---
+ pkgs/build-support/fetchs3/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39823
-base-commit: 42d3b536c65176ad97d0c3047f563823b2235201
+diff --git a/pkgs/build-support/fetchs3/default.nix b/pkgs/build-support/fetchs3/default.nix
+index e6b7a3418c0c..6ea5585df53b 100644
+--- a/pkgs/build-support/fetchs3/default.nix
++++ b/pkgs/build-support/fetchs3/default.nix
+@@ -1,6 +1,7 @@
+ { stdenvNoCC, runCommand, awscli }:
+ 
+ { s3url
++, name ? builtins.baseNameOf s3url
+ , sha256
+ , region ? "us-east-1"
+ , credentials ? null # Default to looking at local EC2 metadata service
+@@ -15,7 +16,7 @@ let
+     AWS_SECRET_ACCESS_KEY = credentials.secret_access_key;
+     AWS_SESSION_TOKEN = credentials.session_token ? null;
+   };
+-in runCommand "foo" ({
++in runCommand name ({
+   nativeBuildInputs = [ awscli ];
+   outputHashAlgo = "sha256";
+   outputHash = sha256;
