@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-dev: 1.13.13 -> 1.14.0
-Date: Tue, 01 May 2018 19:56:24 +0000
-Message-ID: <39728.merged.1525204584@nixpkgs.nixlore.dev>
-In-Reply-To: <39728@nixpkgs.nixlore.dev>
-References: <39728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle: 1.0.0 -> 1.2.0
+Date: Tue, 01 May 2018 20:03:37 +0000
+Message-ID: <39828.c385773815@nixpkgs.nixlore.dev>
+In-Reply-To: <39828@nixpkgs.nixlore.dev>
+References: <39828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39728
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39828#issuecomment-385773815
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bcf3d9b8221f73d032b74ebd29e8dba95369180.
+Awesome, great to see someone else using this 😄
