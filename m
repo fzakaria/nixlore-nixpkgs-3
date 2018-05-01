@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmiutil: 3.0.9 -> 3.1.0
-Date: Tue, 01 May 2018 13:30:31 +0000
-Message-ID: <39761.merged.1525181431@nixpkgs.nixlore.dev>
-In-Reply-To: <39761@nixpkgs.nixlore.dev>
-References: <39761@nixpkgs.nixlore.dev>
+Subject: datadog 5: dd-agent.service runs without enough privileges to get disk metrics
+Date: Tue, 01 May 2018 13:32:35 +0000
+Message-ID: <39811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39761
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39811
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33aeab0621a2b2ebe21512413a97b5ea515abfa.
+## Issue description
+```
+systemctl status dd-agent.service | grep -o "dd.collector.*tracing" | head -n 1
+dd.collector | checks.disk(disk.py:106) | Unable to get disk metrics for /sys/kernel/debug/tracing: [Errno 13] Permission denied: '/sys/kernel/debug/tracing
+```
+Expected output: 
+Empty
+
+This holds for master, 18.03, and 17.09.
+
+Possible solution is to run process as a different user (e.g. root, but there are many environments in which this is not desirable).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39811
