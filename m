@@ -1,58 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "rszibele" <rszibele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove duplicate references in all-packages.nix
-Date: Tue, 01 May 2018 21:54:42 +0000
-Message-ID: <39840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unixODBCDrivers.mariadb: fix library file reference required for ODBC
+Date: Tue, 01 May 2018 21:57:00 +0000
+Message-ID: <39841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39840
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39841
+X-GitHub-Login: rszibele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Quite a few files are referenced in callPackage multiple times. This is almost always not the right way to do things. Almost always an override is preferred to running callPackages multiple times. I remove many in #39686 but lots still remain. Here is the full list:
+Fixes bug https://github.com/NixOS/nixpkgs/issues/39835
 
-- [ ] ../applications/networking/browsers/firefox-bin
-- [ ] ../applications/office/libreoffice/wrapper.nix
-- [ ] ../applications/video/mkvtoolnix
-- [ ] ../applications/video/vlc
-- [ ] ../development/go-modules/generic
-- [ ] ../development/interpreters/lua-5/5.2.nix
-- [ ] ../development/interpreters/lua-5/5.3.nix
-- [ ] ../development/libraries/audio/libbass
-- [ ] ../development/libraries/glibc
-- [ ] ../development/libraries/gpgme
-- [ ] ../development/libraries/phonon
-- [ ] ../development/libraries/phonon/backends/gstreamer.nix
-- [ ] ../development/libraries/phonon/backends/vlc.nix
-- [ ] ../development/libraries/poppler
-- [ ] ../development/libraries/qscintilla
-- [ ] ../development/libraries/qtkeychain
-- [ ] ../development/libraries/telepathy/qt
-- [ ] ../development/web/nodejs/v10.nix
-- [ ] ../development/web/nodejs/v6.nix
-- [ ] ../development/web/nodejs/v8.nix
-- [ ] ../development/web/nodejs/v9.nix
-- [ ] ../os-specific/linux/sysdig
-- [ ] ../os-specific/linux/uclibc
-- [ ] ../os-specific/linux/wireguard
-- [ ] ../os-specific/linux/zfs
-- [ ] ../shells/bash/4.4.nix
-- [ ] ../test/cc-wrapper
-- [ ] ../test/cc-wrapper/multilib.nix
-- [x] ../tools/misc/grub/2.0x.nix
-- [x] ../tools/misc/heimdall
-- [ ] ../tools/networking/openconnect
-- [x] ../tools/system/rsyslog
+###### Things done
 
-
-Output comes from this command:
-
-```
-grep 'callPackage ' pkgs/top-level/all-packages.nix | sed 's,^.*callPackage ,,' | sed 's, .*,,' | sort | uniq -d
-```
+- [x] Tested ODBC connection with my custom program on NixOS which is used in production.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39840
+GitHub: https://github.com/NixOS/nixpkgs/pull/39841
+base-commit: 0a19162fa9a7713be7a62aca217ad9a16d82c308
