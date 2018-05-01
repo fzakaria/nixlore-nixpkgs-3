@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tealdeer: init at 1.0.0
-Date: Mon, 30 Apr 2018 20:58:53 +0000
-Message-ID: <38766.merged.1525121933@nixpkgs.nixlore.dev>
-In-Reply-To: <38766@nixpkgs.nixlore.dev>
-References: <38766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve cross referencing in NixOS Manual
+Date: Tue, 01 May 2018 01:30:02 +0000
+Message-ID: <38831.c385576857@nixpkgs.nixlore.dev>
+In-Reply-To: <38831@nixpkgs.nixlore.dev>
+References: <38831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38766
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38831#issuecomment-385576857
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f4e3f90642c83b60975a93c418b759518b88102.
+> what dependencies do we consider acceptable for building the manual? Haskell is a good fit for this kind of problem and already has libraries for parsing Nix, but I don't know how maintainable the community would find it
+
+Haskell is much too big. NixOS docs's build closure should remain fairly small.
