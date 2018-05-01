@@ -1,63 +1,40 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/promtheus-nginx-exporter: update module
-Date: Tue, 01 May 2018 12:38:50 +0000
-Message-ID: <39805.patch.5d0915f69743@nixpkgs.nixlore.dev>
-In-Reply-To: <39805@nixpkgs.nixlore.dev>
-References: <39805@nixpkgs.nixlore.dev>
+Subject: cabal2nix in nixpkgs 18.03 is broken for packages with Unicode in .cabal file
+Date: Tue, 01 May 2018 12:41:38 +0000
+Message-ID: <39806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39805/commits/5d0915f697438fd2d598622f82ed51a11bfc46c5
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39806
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters/nginx.nix | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-index 6a3ba2d0457c..39054c2b73dd 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-@@ -9,21 +9,37 @@ in
-   port = 9113;
-   extraOpts = {
-     scrapeUri = mkOption {
--      type = types.string;
-+      type = types.str;
-       default = "http://localhost/nginx_status";
-       description = ''
-         Address to access the nginx status page.
-         Can be enabled with services.nginx.statusPage = true.
-       '';
-     };
-+    telemetryEndpoint = mkOption {
-+      type = types.str;
-+      default = "/metrics";
-+      description = ''
-+        Path under which to expose metrics.
-+      '';
-+    };
-+    insecure = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Ignore server certificate if using https.
-+      '';
-+    };
-   };
-   serviceOpts = {
-     serviceConfig = {
-       DynamicUser = true;
-       ExecStart = ''
-         ${pkgs.prometheus-nginx-exporter}/bin/nginx_exporter \
--          -nginx.scrape_uri '${cfg.scrapeUri}' \
--          -telemetry.address ${cfg.listenAddress}:${toString cfg.port} \
-+          --nginx.scrape_uri '${cfg.scrapeUri}' \
-+          --telemetry.address ${cfg.listenAddress}:${toString cfg.port} \
-+          --telemetry.endpoint ${cfg.telemetryEndpoint} \
-+          --insecure ${cfg.insecure} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-     };
+`nixpkgs` 18.03 includes `cabal2nix` version 2.9. This version has a bug which prevents using it with any package with non-ASCII characters in its .cabal file from a local directory and from a git URI. This includes `clash-prelude` and, alarmingly, `cabal2nix`.
+
+`master` of `nixpkgs` includes `cabal2nix` version 2.9.2 which fixes this issue. Including this version of `cabal2nix` in 18.03 would solve this issue.
+
+### Steps to reproduce
+
+To demonstrate the issue with the `cabal2nix` in 18.03, I did the following steps:
+
+```sh
+cabal unpack cabal2nix-2.9
+nix-build cabal2nix
+result/bin.cabal2nix cabal2nix-2.9/
+```
+
+This prints:
+```
+*** parsing cabal file: user error (cannot parse "./cabal2nix-2.9/cabal2nix.cabal")
+cabal2nix: nix-prefetch-zip: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
+```
+
+## Technical details
+
+I am using using Nix version 1.11.9 and `nixpkgs` revision 4647755b9fd44f37ce6361597c7ac4694d14a742
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39806
