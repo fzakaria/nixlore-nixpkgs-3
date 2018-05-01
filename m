@@ -1,19 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] all-packages: move aliases to aliases.nix
-Date: Tue, 01 May 2018 16:33:38 +0000
-Message-ID: <39686.c385717199@nixpkgs.nixlore.dev>
-In-Reply-To: <39686@nixpkgs.nixlore.dev>
-References: <39686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] robo3t: add libGL
+Date: Tue, 01 May 2018 16:43:22 +0000
+Message-ID: <39818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686#issuecomment-385717199
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39818
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anyone is interested, here is the script I'm using to find dupes in all-packaages.nix:
+###### Motivation for this change
 
-```
-grep 'callPackage ' pkgs/top-level/all-packages.nix | sed 's,^.*callPackage ,,' | sed 's, .*,,' | sort | uniq -d
-```
+Missing shared library libGL.so.1.
+Closes #39817 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39818
+base-commit: ec95624d81a8d2134a1ebb13301d33383c3c3d10
