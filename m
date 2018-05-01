@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] virtualbox: 5.2.8 -> 5.2.10
-Date: Tue, 01 May 2018 21:32:52 +0000
-Message-ID: <39836.c385797422@nixpkgs.nixlore.dev>
+Date: Tue, 01 May 2018 21:38:46 +0000
+Message-ID: <39836.c385798730@nixpkgs.nixlore.dev>
 In-Reply-To: <39836@nixpkgs.nixlore.dev>
 References: <39836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39836#issuecomment-385797422
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39836#issuecomment-385798730
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39836&attempt_id=dd387fb6-07ec-42ca-b3c1-fe4951dae46e)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: virtualbox
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
