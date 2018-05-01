@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tbs: updated to kernel-4.14
-Date: Tue, 01 May 2018 15:14:24 +0000
-Message-ID: <39389.c385696234@nixpkgs.nixlore.dev>
-In-Reply-To: <39389@nixpkgs.nixlore.dev>
-References: <39389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexectools: 2.0.16 -> 2.0.17
+Date: Tue, 01 May 2018 15:20:14 +0000
+Message-ID: <39430.merged.1525188014@nixpkgs.nixlore.dev>
+In-Reply-To: <39430@nixpkgs.nixlore.dev>
+References: <39430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39389#issuecomment-385696234
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39430
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ck3d I found that there's a conflict between the kernel module for dvb-core (dvb-core.ko.cz) and the one contained in this package (dvb-core.ko). The kernel version gets loaded, which is missing the dvb_create_media_graph symbol. I'm testing if xz compressing dvb-core.ko will be enough to fix this.
+Merged into staging as e49a9bdb66c58a3682c0a6bc3916ef69768e1c5b.
