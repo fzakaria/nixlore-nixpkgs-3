@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] GNUs on Darwin
-Date: Tue, 01 May 2018 15:16:18 +0000
-Message-ID: <39790.c385696727@nixpkgs.nixlore.dev>
-In-Reply-To: <39790@nixpkgs.nixlore.dev>
-References: <39790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 2.4.15 -> 3.1-1
+Date: Tue, 01 May 2018 15:23:22 +0000
+Message-ID: <39616.merged.1525188202@nixpkgs.nixlore.dev>
+In-Reply-To: <39616@nixpkgs.nixlore.dev>
+References: <39616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790#issuecomment-385696727
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39616
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39790&attempt_id=5049703b-24a8-4a31-8b34-73a2cd80f468)
-
-Attempted: mailutils
-
-Partial log (click to expand)
-```
-patching sources
-applying patch /nix/store/9dvfqpgiiv9vq63lhnsw3hmb1jilc3r4-path-to-cat.patch
-patching file mh/show.c
-patching file mh/tests/mhparam.at
-patching file mh/tests/testsuite.at
-patching file testsuite/lib/mailutils.exp
-applying patch /nix/store/v70k8p9lz84zvf71p4d2jnl3kq0xnym0-fix-build-mb-len-max.patch
-patch: **** Only garbage was found in the patch input.
-builder for '/nix/store/jq715js2an5aa7hs6bzhr47fw2hw5d62-mailutils-3.4.drv' failed with exit code 2
-error: build of '/nix/store/jq715js2an5aa7hs6bzhr47fw2hw5d62-mailutils-3.4.drv' failed
-```
+Merged into master as 83f035cf2941a91d3d00e63ef58f06b2c0561677.
