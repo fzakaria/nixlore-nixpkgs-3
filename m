@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luafilesystem: 1.6.3 -> 1.7.0
-Date: Tue, 01 May 2018 21:15:55 +0000
-Message-ID: <39711.merged.1525209355@nixpkgs.nixlore.dev>
-In-Reply-To: <39711@nixpkgs.nixlore.dev>
-References: <39711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchs3: allow to name the derivation output
+Date: Tue, 01 May 2018 21:19:45 +0000
+Message-ID: <39823.c385793868@nixpkgs.nixlore.dev>
+In-Reply-To: <39823@nixpkgs.nixlore.dev>
+References: <39823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39711
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39823#issuecomment-385793868
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af7da1c8a3341ab1ab51ac15b71abf47bf33b5dc.
+Sure, `baseNameOf` sounds good. If you do think it's being used widely though, changing the default is pretty awkward. Not really sure what to do about it though...
