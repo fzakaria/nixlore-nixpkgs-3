@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zfs is broken on kernel 4.16
-Date: Tue, 01 May 2018 08:52:40 +0000
-Message-ID: <39225.c385627979@nixpkgs.nixlore.dev>
+Date: Tue, 01 May 2018 08:53:25 +0000
+Message-ID: <39225.c385628092@nixpkgs.nixlore.dev>
 In-Reply-To: <39225@nixpkgs.nixlore.dev>
 References: <39225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-385627979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-385628092
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the stacktrace upstream might give us a hint what is going wrong here.
+We should also include the commands from our initrd.
