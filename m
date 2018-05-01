@@ -1,35 +1,40 @@
-From: "nschoe" <nschoe@users.noreply.github.com>
+From: "nschoe" <ns.schoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst-plugins-base: add libopus
-Date: Tue, 01 May 2018 18:36:08 +0000
-Message-ID: <39824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add libopus as dependencies to gstreamer base plugins
+Date: Tue, 01 May 2018 18:36:09 +0000
+Message-ID: <39824.patch.0433c35eef91@nixpkgs.nixlore.dev>
+In-Reply-To: <39824@nixpkgs.nixlore.dev>
+References: <39824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39824/commits/0433c35eef91dc53018b81fff4a7165866a90482
 X-GitHub-Login: nschoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When building the base plugins, `gst-inspect-1.0 opus` returned "plugin opus not found".
-
-###### Things done
-
-I just added the `libopus` dependencies in the nix-expression and in the `buildInputs` variable.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39824
-base-commit: 712e8f24e41c667a68e7a70c0c9ba5d83ebbbdf3
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 39cf57ec5258..dfd3383cdbad 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchpatch, lib
+ , pkgconfig, meson, ninja, gettext, gobjectIntrospection
+ , python, gstreamer, orc, pango, libtheora, libvisual
+-, libintl
++, libintl, libopus
+ , enableX11 ? stdenv.isLinux, libXv
+ , enableWayland ? stdenv.isLinux, wayland
+ , enableAlsa ? stdenv.isLinux, alsaLib
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+   # Introspection fails on my MacBook currently
+   ++ lib.optional stdenv.isDarwin "--disable-introspection";
+ 
+-  buildInputs = [ orc libtheora libintl ]
++  buildInputs = [ orc libtheora libintl libopus ]
+     ++ lib.optional enableAlsa alsaLib
+     ++ lib.optionals enableX11 [ libXv pango ]
+     ++ lib.optional enableWayland wayland
