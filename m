@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] extremetuxracer: 0.7.4 -> 0.7.5
-Date: Tue, 01 May 2018 00:24:54 +0000
-Message-ID: <39780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] extremetuxracer: 0.7.4 -> 0.7.5
+Date: Tue, 01 May 2018 00:24:55 +0000
+Message-ID: <39780.patch.6cad5785ea0f@nixpkgs.nixlore.dev>
+In-Reply-To: <39780@nixpkgs.nixlore.dev>
+References: <39780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39780/commits/6cad5785ea0fc6d3d5f3dba2172e9d885b1c3661
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.7.5 with grep in /nix/store/aqs72fzhj8mlf9dlcrh0nsmwczsxa0il-extremetuxracer-0.7.5
 - directory tree listing: https://gist.github.com/af25592b4861fd5c1e67e48c17da69d9
-
-
-
-cc @fuuzetsu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39780
-base-commit: dc488634d96cca77d243ef6565f4cc03e2df9503
+ pkgs/games/extremetuxracer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
+index d1bf190be574..26703b8288e6 100644
+--- a/pkgs/games/extremetuxracer/default.nix
++++ b/pkgs/games/extremetuxracer/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.4";
++  version = "0.7.5";
+   name = "extremetuxracer-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/extremetuxracer/etr-${version}.tar.xz";
+-    sha256 = "0d2j4ybdjmimg67v2fndgahgq4fvgz3fpfb3a4l1ar75n6hy776s";
++    sha256 = "1ly63316c07i0gyqqmyzsyvygsvygn0fpk3bnbg25fi6li99rlsg";
+   };
+ 
+   buildInputs = [
