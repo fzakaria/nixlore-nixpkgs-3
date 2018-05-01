@@ -1,53 +1,19 @@
-From: "seanparsons" <seanparsons@users.noreply.github.com>
+From: "andrewmiller1" <andrewmiller1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Factorio throws up an error when migrating old save files.
-Date: Tue, 01 May 2018 12:46:22 +0000
-Message-ID: <39807@nixpkgs.nixlore.dev>
+Subject: Re: neo4j cannot write to disk
+Date: Tue, 01 May 2018 12:55:52 +0000
+Message-ID: <39690.c385664463@nixpkgs.nixlore.dev>
+In-Reply-To: <39690@nixpkgs.nixlore.dev>
+References: <39690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39807
-X-GitHub-Login: seanparsons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39690#issuecomment-385664463
+X-GitHub-Login: andrewmiller1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Thank you! I'm working on getting it working live.
 
-When loading a save game from 0.15.34, Factorio runs a migration script, but in the process that craps out with the following error:
+Though the test connected. I'm wonder if it already had connected just fine though. The issue was probably the logging on the read only share drive.
 
-```
- 311.186 Loading Level.dat: 17214142 bytes.
- 311.193 Info Scenario.cpp:136: Map version 0.15.34-0
- 311.197 Info PrototypeMigrationList.cpp:61: Activating migration base/2017-12-03_Factorio_0.16.0.json
- 312.348 Applying migration: Base Mod: 2017-08-08_Factorio_0.16.0.lua
- 312.352 Applying migration: Base Mod: 2017-11-07_Factorio_0.16.0.lua
- 312.358 Applying migration: Base Mod: 2018-01-09_Factorio_0.16.15.lua
- 312.359 Warning Scenario.cpp:221: Map loading failed during migrations processing: Error while applying migration: Base Mod: 2018-01-09_Factorio_0.16.15.lua
-
-Error while running reload_script: filesystem error: copy_file "/nix/store/9pyjc84qfx3say7wzwp5q9yjcpfwwb58-factorio-alpha-0.16.36/share/factorio/data/base/scenarios/freeplay/control.lua" to "/home/sean/.factorio/temp/currently-playing/control.lua" failed: Permission denied [/nix/store/9pyjc84qfx3say7wzwp5q9yjcpfwwb58-factorio-alpha-0.16.36/share/factorio/data/base/scenarios/freeplay/control.lua] [/home/sean/.factorio/temp/currently-playing/control.lua]
-stack traceback:
-        __base__/migrations/2018-01-09_Factorio_0.16.15.lua:1: in main chun
- 312.448 Error AppManagerStates.cpp:1304: Error while applying migration: Base Mod: 2018-01-09_Factorio_0.16.15.lua
-
-Error while running reload_script: filesystem error: copy_file "/nix/store/9pyjc84qfx3say7wzwp5q9yjcpfwwb58-factorio-alpha-0.16.36/share/factorio/data/base/scenarios/freeplay/control.lua" to "/home/sean/.factorio/temp/currently-playing/control.lua" failed: Permission denied [/nix/store/9pyjc84qfx3say7wzwp5q9yjcpfwwb58-factorio-alpha-0.16.36/share/factorio/data/base/scenarios/freeplay/control.lua] [/home/sean/.factorio/temp/currently-playing/control.lua]
-stack traceback:
-        __base__/migrations/2018-01-09_Factorio_0.16.15.lua:1: in main chunk
-```
-
-### Steps to reproduce
-
-Run Factorio and load a save game produced with an earlier version of the game.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.36, NixOS, 18.03.132155.b50443b5c4a (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-18.03.132155.b50443b5c4a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39807
+One thing though.. and if this question is outside the scope of what you feel like answering, it's appropriate to not work on an answer. I'm trying to learn GNU and everything. Since Neo4j community is GPLv3, and Neo4j enterprise is AGPLv3, isn't Neo4j fully free for our purposes? They have commercial licenses if you want to use it inside a product your selling, but that doesn't restrict anybody. Only opens new doors. How do people make money to eat if additionally providing the option of a commercial license is tainting your software?
