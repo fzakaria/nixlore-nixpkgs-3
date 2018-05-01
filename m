@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclib: 20171002 -> 20171219
-Date: Tue, 01 May 2018 00:15:53 +0000
-Message-ID: <39779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclib: 20171002 -> 20171219
+Date: Tue, 01 May 2018 00:15:54 +0000
+Message-ID: <39779.patch.e6f9103afcab@nixpkgs.nixlore.dev>
+In-Reply-To: <39779@nixpkgs.nixlore.dev>
+References: <39779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39779/commits/e6f9103afcab0b7bf2fd64c2f4de2950d97eb4b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,11 +65,26 @@ These checks were done:
 - ran ‘/nix/store/hpvamrs8z1pdjplqpiknqhycnyp9grm4-eclib-20171219/bin/aplist --help’ got 0 exit code
 - found 20171219 with grep in /nix/store/hpvamrs8z1pdjplqpiknqhycnyp9grm4-eclib-20171219
 - directory tree listing: https://gist.github.com/65ae32e270027abb20516fbca4766d48
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39779
-base-commit: dc488634d96cca77d243ef6565f4cc03e2df9503
+ pkgs/development/libraries/eclib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+index dbe487368dc5..b2a224e10b11 100644
+--- a/pkgs/development/libraries/eclib/default.nix
++++ b/pkgs/development/libraries/eclib/default.nix
+@@ -17,12 +17,12 @@ assert withFlint -> flint != null;
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "eclib";
+-  version = "20171002";
++  version = "20171219";
+   src = fetchFromGitHub {
+     owner = "JohnCremona";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "092an90405q9da0k0z5jfp5rng9jl0mqbvsbv4fx6jc9ykfcahsj";
++    sha256 = "1yw488ng0labpxqqpxq0710qnndxl8plvcaqklpbwwd62a47knlr";
+   };
+   buildInputs = [
+     pari
