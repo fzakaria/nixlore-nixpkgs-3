@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: sign kernel modules; add security.enforceModuleSignature option
-Date: Tue, 01 May 2018 15:07:06 +0000
-Message-ID: <39286.rc185243656@nixpkgs.nixlore.dev>
-In-Reply-To: <39286.patch.8f706aeea66e@nixpkgs.nixlore.dev>
-References: <39286@nixpkgs.nixlore.dev> <39286.patch.8f706aeea66e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tbs: updated to kernel-4.14
+Date: Tue, 01 May 2018 15:14:24 +0000
+Message-ID: <39389.c385696234@nixpkgs.nixlore.dev>
+In-Reply-To: <39389@nixpkgs.nixlore.dev>
+References: <39389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39286#discussion_r185243656
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39389#issuecomment-385696234
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kernel-signed-modules.nix b/nixos/tests/kernel-signed-modules.nix
-> @@ -0,0 +1,23 @@
-> +import ./make-test.nix ({ pkgs, ...} : {
-
-I think we want this file in release.nix so that it is run by Hydra.
+@ck3d I found that there's a conflict between the kernel module for dvb-core (dvb-core.ko.cz) and the one contained in this package (dvb-core.ko). The kernel version gets loaded, which is missing the dvb_create_media_graph symbol. I'm testing if xz compressing dvb-core.ko will be enough to fix this.
