@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, openssl: 2 misc bits towards iOS support
-Date: Tue, 01 May 2018 05:37:03 +0000
-Message-ID: <39794.merged.1525153023@nixpkgs.nixlore.dev>
-In-Reply-To: <39794@nixpkgs.nixlore.dev>
-References: <39794@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch --upgrade goes to tty1
+Date: Tue, 01 May 2018 05:57:04 +0000
+Message-ID: <39791.c385605479@nixpkgs.nixlore.dev>
+In-Reply-To: <39791@nixpkgs.nixlore.dev>
+References: <39791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39794
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39791#issuecomment-385605479
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d350a444b7d038471afada8729941d51c51a6f86.
+Is there any reason that you have both those session variable settings, but `defaultLocale = "en_US.UTF-8";`? Regardless, it's odd because all locales should be supported by default.
+
+I don't think the main issue is related to the locale though. Is there anything in the journal that might explain why X (I'm assuming you're using it?) stops?
