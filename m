@@ -1,33 +1,37 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "LightDiscord" <arnaud@lightdiscord.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: 0.0.4 -> 0.0.5
-Date: Tue, 01 May 2018 19:18:21 +0000
-Message-ID: <39829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: 0.0.4 -> 0.0.5
+Date: Tue, 01 May 2018 19:18:22 +0000
+Message-ID: <39829.patch.d72b87007971@nixpkgs.nixlore.dev>
+In-Reply-To: <39829@nixpkgs.nixlore.dev>
+References: <39829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39829/commits/d72b8700797105e6dc38a7518786c35b1692bc00
 X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Discord to v0.0.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39829
-base-commit: 0c17b7521060f731322117fde54caecdffa5db90
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 76d688802636..6801edb9767c 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,12 +7,12 @@
+ stdenv.mkDerivation rec {
+ 
+     pname = "discord";
+-    version = "0.0.4";
++    version = "0.0.5";
+     name = "${pname}-${version}";
+ 
+     src = fetchurl {
+         url = "https://cdn.discordapp.com/apps/linux/${version}/${pname}-${version}.tar.gz";
+-        sha256 = "1alw9rkv1vv0s1w33hd9ab1cgj7iqd7ad9kvn1d55gyki28f8qlb";
++        sha256 = "067gb72qsxrzfma04njkbqbmsvwnnyhw4k9igg5769jkxay68i1g";
+     };
+ 
+     nativeBuildInputs = [ makeWrapper ];
