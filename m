@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2018.04.18 -> 2018.04.24
-Date: Tue, 01 May 2018 06:36:41 +0000
-Message-ID: <39796.c385609784@nixpkgs.nixlore.dev>
-In-Reply-To: <39796@nixpkgs.nixlore.dev>
-References: <39796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-install manual: remove --chroot option
+Date: Tue, 01 May 2018 06:38:12 +0000
+Message-ID: <39798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39796#issuecomment-385609784
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39798
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39796&attempt_id=5e53f446-00cd-4333-97a4-30a1a64644d0)
+###### Motivation for this change
+This option has been removed from the tool in favour of nixos-enter.
 
-Attempted: abcmidi
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/bin/mftext
-shrinking /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/bin/abc2abc
-shrinking /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/bin/midi2abc
-shrinking /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/bin/abc2midi
-gzipping man pages under /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24/bin
-patching script interpreter paths in /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24
-checking for references to /build in /nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24...
-/nix/store/vcx8vmwqpsyyc48xv8c0v3xmik6j236a-abcMIDI-2018.04.24
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39798
+base-commit: d350a444b7d038471afada8729941d51c51a6f86
