@@ -1,55 +1,33 @@
-From: "garry-cairns" <garry-cairns@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Peek potentially missing some dependencies
-Date: Tue, 01 May 2018 21:00:11 +0000
-Message-ID: <39832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luafilesystem: 1.6.3 -> 1.7.0
+Date: Tue, 01 May 2018 21:09:18 +0000
+Message-ID: <39711.c385791146@nixpkgs.nixlore.dev>
+In-Reply-To: <39711@nixpkgs.nixlore.dev>
+References: <39711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39832
-X-GitHub-Login: garry-cairns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39711#issuecomment-385791146
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39711&attempt_id=352876e6-b74d-49c9-807a-6b650e938637)
 
-Installing the `peek` screen recorder on 18.03 results in a `peek` installation that doesn't work properly. When recording to a gif, the gif created is not a valid gif and can't be opened as a gif.
+Attempted: prosody, luakit
 
-### Steps to reproduce
+The following builds were skipped because they don't evaluate on aarch64-linux: luaPackags.luafilesystem
 
-Install `nix-env -i peek` on a clean 18.03 NixOS and try to record a gif. It will not be a valid gif.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.34, NixOS, 18.03.132021.c0c5571ec1a (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(Garry): `"nixos-18.03-18.03.131954.2569e482904"`
- - channels(root): `"nixos-18.03, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-## Potential fix
-
-I was able to get peek working from a `nix-shell` with the following `default.nix`:
-
-    { }:
-
-    let
-    pkgs = import <nixpkgs> { };
-    in
-    pkgs.stdenv.mkDerivation {
-        name = "peek_screen_recorder";
-        src = ./.;
-        buildInputs = [
-        pkgs.ffmpeg
-        pkgs.glib
-        pkgs.gst_all_1.gst-plugins-good
-        pkgs.gst_all_1.gst-plugins-ugly
-        pkgs.keybinder
-        pkgs.peek
-        ];
-    }
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39832
+Partial log (click to expand)
+```
+[1857/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebPageUpdatePreferences.cpp.o
+[1858/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebConnectionMessageReceiver.cpp.o
+[1859/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/ChildProcessMessageReceiver.cpp.o
+[1860/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebPage/WebURLSchemeTaskProxy.cpp.o
+[1861/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Plugins/Netscape/NPRuntimeObjectMap.cpp.o
+[1862/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/InjectedBundlePageUIClient.cpp.o
+[1863/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/NetworkResourceLoaderMessageReceiver.cpp.o
+building of '/nix/store/zshrs0cdjcwfbak49lcfw1cxpq458h6m-webkitgtk-2.20.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/alm0nkhf5zkg9y2m3ja1diz7qs7a6pb6-luakit-2017.08.10.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/alm0nkhf5zkg9y2m3ja1diz7qs7a6pb6-luakit-2017.08.10.drv' failed
+```
