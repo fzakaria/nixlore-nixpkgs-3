@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] GNUs on Darwin
-Date: Tue, 01 May 2018 18:51:51 +0000
-Message-ID: <39790.c385755583@nixpkgs.nixlore.dev>
-In-Reply-To: <39790@nixpkgs.nixlore.dev>
-References: <39790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cquery: 2018-03-31 -> 2018-05-01
+Date: Tue, 01 May 2018 18:52:04 +0000
+Message-ID: <39825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790#issuecomment-385755583
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39825
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39790&attempt_id=30f5b216-848c-4199-b5a9-f11b2dba395d)
 
-Attempted: mailutils
+###### Motivation for this change
+The update should fix the build on osx.
 
-Partial log (click to expand)
-```
-make[4]: Leaving directory '/build/mailutils-3.4/mh/tests'
-make[3]: *** [Makefile:1222: check-am] Error 2
-make[3]: Leaving directory '/build/mailutils-3.4/mh/tests'
-make[2]: *** [Makefile:1641: check-recursive] Error 1
-make[2]: Leaving directory '/build/mailutils-3.4/mh'
-make[1]: *** [Makefile:1793: check] Error 2
-make[1]: Leaving directory '/build/mailutils-3.4/mh'
-make: *** [Makefile:1173: check-recursive] Error 1
-builder for '/nix/store/47hp7p27b96liznsb2p8w1y075nggs0x-mailutils-3.4.drv' failed with exit code 2
-error: build of '/nix/store/47hp7p27b96liznsb2p8w1y075nggs0x-mailutils-3.4.drv' failed
-```
+###### Things done
+- Updated the ref to the  current HEAD node on the master branch.
+- Removed a call from the post installation check, the test was removed upstream.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39825
+base-commit: b9f669e5bcd23ad5f1fda7cacc2e4fb0502c6d9c
