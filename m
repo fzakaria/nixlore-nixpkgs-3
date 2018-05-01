@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] GNUs on Darwin
-Date: Tue, 01 May 2018 18:56:55 +0000
-Message-ID: <39790.merged.1525201015@nixpkgs.nixlore.dev>
-In-Reply-To: <39790@nixpkgs.nixlore.dev>
-References: <39790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utf8proc: 2.1.0 -> 2.1.1
+Date: Tue, 01 May 2018 18:57:45 +0000
+Message-ID: <39729.merged.1525201065@nixpkgs.nixlore.dev>
+In-Reply-To: <39729@nixpkgs.nixlore.dev>
+References: <39729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39729
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e6f1abfd36e7eecb7e20f39f60f701e63dc8964.
+Merged into master as f1a82060c8d4cafe0d29f18badec5b22f7306273.
