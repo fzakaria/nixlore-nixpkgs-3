@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cni-plugins: 0.7.0 -> 0.7.1
-Date: Tue, 01 May 2018 00:48:57 +0000
-Message-ID: <39784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cni-plugins: 0.7.0 -> 0.7.1
+Date: Tue, 01 May 2018 00:48:58 +0000
+Message-ID: <39784.patch.f66a510db8ce@nixpkgs.nixlore.dev>
+In-Reply-To: <39784@nixpkgs.nixlore.dev>
+References: <39784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39784/commits/f66a510db8ce6f4012db368052a4154bf42b9b22
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.7.1 with grep in /nix/store/ddh9jrgh4df6s6kj6ywc6clnprfggp75-cni-plugins-0.7.1
 - directory tree listing: https://gist.github.com/2260aa864704a4bc411b23f3147315e9
-
-
-
-cc @cstrahan for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39784
-base-commit: dc488634d96cca77d243ef6565f4cc03e2df9503
+ pkgs/applications/networking/cluster/cni/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index 9f6b6fcb7e11..8a006edda6a8 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cni-plugins-${version}";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containernetworking";
+     repo = "plugins";
+     rev = "v${version}";
+-    sha256 = "0m885v76azs7lrk6m6n53rwh0xadwvdcr90h0l3bxpdv87sj2mnf";
++    sha256 = "1sywllwnr6lc812sgkqjdd3y10r82shl88dlnwgnbgzs738q2vp2";
+   };
+ 
+   buildInputs = [ go ];
