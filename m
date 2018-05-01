@@ -1,55 +1,31 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild switch --upgrade goes to tty1
-Date: Tue, 01 May 2018 04:06:08 +0000
-Message-ID: <39791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] GNUs on Darwin
+Date: Tue, 01 May 2018 04:16:29 +0000
+Message-ID: <39790.c385595385@nixpkgs.nixlore.dev>
+In-Reply-To: <39790@nixpkgs.nixlore.dev>
+References: <39790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39791
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790#issuecomment-385595385
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When I run ``nixos-rebuild switch --upgrade``, NixOS goes to tty1, and I can't login there: nothing I type shows up in the screen.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39790&attempt_id=f4b6ab79-eb02-4e34-a813-8baa72269fac)
 
-I get the following output:
+Attempted: dejagnu, dirmngr, inetutils, moe
+
+Partial log (click to expand)
 ```
-unpacking channels...
-building Nix...
-building the system configuration...
-perl: warning: Setting locale failed.
-perl: warning: Please check that your locale settings:
-	LANGUAGE = (unset),
-	LC_ALL = (unset),
-	LC_MEASUREMENT = "nl_NL.UTF-8",
-	LC_PAPER = "nl_NL.UTF-8",
-	LC_MONETARY = "nl_NL.UTF-8",
-	LC_NAME = "nl_NL.UTF-8",
-	LC_ADDRESS = "nl_NL.UTF-8",
-	LC_TELEPHONE = "nl_NL.UTF-8",
-	LC_IDENTIFICATION = "nl_NL.UTF-8",
-	LC_TIME = "nl_NL.UTF-8",
-	LANG = "en_US.UTF-8"
-    are supported and installed on your system.
-perl: warning: Falling back to the standard locale ("C").
-stopping the following units: alsa-store.service, audit.service, chronyd.service, cups.service, fstrim.timer, kmod-static-nodes.service, network-local-commands.service, network-manager.service, network-setup.service, nix-daemon.service, nix-daemon.socket, nscd.service, psd-resync.timer, psd.service, smartd.service, system.slice, systemd-modules-load.service, systemd-sysctl.service, systemd-tmpfiles-clean.timer, systemd-tmpfiles-setup-dev.service, systemd-udev-settle.service, systemd-udev-trigger.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd.service, thinkfan.service, tlp.service, udisks2.service, wpa_supplicant.service
-/nix/store/p1zqgifnq0zzzv19fpprm3157jq19czi-nixos-rebuild/bin/nixos-rebuild: line 235:  2974 Hangup                  "$@"
+shrinking /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec/tftpd
+shrinking /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec/uucpd
+shrinking /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec/telnetd
+shrinking /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec/ftpd
+shrinking /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec/talkd
+gzipping man pages under /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/libexec  /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4/bin
+patching script interpreter paths in /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4
+checking for references to /build in /nix/store/xh18wscpyd5p7nv3xbc43z4ni80j48zg-inetutils-1.9.4...
 ```
-
-It might be related to [these lines](https://github.com/magnetophon/nixosConfig/blob/master/common.nix#L465-L478) in my config.
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.5, NixOS, 18.09pre138687.1b1be29bf82 (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(bart): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39791
