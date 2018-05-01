@@ -1,23 +1,27 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.10
-Date: Tue, 01 May 2018 20:50:48 +0000
-Message-ID: <38445.c385786050@nixpkgs.nixlore.dev>
-In-Reply-To: <38445@nixpkgs.nixlore.dev>
-References: <38445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Refactor libprefixed packages to multioutput
+Date: Tue, 01 May 2018 21:30:11 +0000
+Message-ID: <38494.rc185339804@nixpkgs.nixlore.dev>
+In-Reply-To: <38494.rc185238808@nixpkgs.nixlore.dev>
+References: <38494@nixpkgs.nixlore.dev> <38494.rc185238808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445#issuecomment-385786050
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494#discussion_r185339804
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests seem to run indefinitely without success, including the singlenode ones.
-In order to make it work I have tried to bump kubernetes to v1.10.2. 
+> diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+> @@ -1,44 +1,57 @@
+> [...]
+> -
+> -  optLibjack2 = shouldUsePkg libjack2;
+> -  optDbus = shouldUsePkg dbus;
+> -  optDbus_cplusplus = shouldUsePkg dbus_cplusplus;
+> -  optAlsaLib = shouldUsePkg alsaLib;
+> +# Mixer/tools dependencies
+> +# FIXME: can we build mixer separately? Then we can farewell `libOnly` mode
+> +# (otherwise we have perfect loop via qt -> pulseaudio -> jack -> ffado -> qt)
 
-* I spotted an issue with etcd and TLS and therefore bumped etcd to 3.3.4 as it [seemed to have been an upstream issue](https://github.com/coreos/etcd/blob/master/CHANGELOG-3.3.md#security-authentication). The etcd/TLS issue went away, although many other erros remained.
-* One log line says that the program *conntrack* is missing
-
-At this point I can't tell if it's a misconfiguration or upstream issues that prevent the setup from working, I'm afraid I have to leave this one to the more experienced, as I don't have that much spare time to debug this.
-
-My changes and the logs of running the dns.singlenode tests are in a gist: https://gist.github.com/steveeJ/8abeb3c02a85aeeb1113969bec84541b
+ffado' mixer is actually separate app, which have completely own dependencies (dbus-python and PyQt), so I feel  separate expression may be better solution. But would be nice to hear someone who use ffado.
