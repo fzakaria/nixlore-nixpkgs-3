@@ -1,15 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rabbitmq is broken on release-18.03
-Date: Tue, 01 May 2018 16:17:50 +0000
-Message-ID: <37638.c385713091@nixpkgs.nixlore.dev>
-In-Reply-To: <37638@nixpkgs.nixlore.dev>
-References: <37638@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice constant high cpu usage.
+Date: Tue, 01 May 2018 17:30:49 +0000
+Message-ID: <37703.c385732867@nixpkgs.nixlore.dev>
+In-Reply-To: <37703@nixpkgs.nixlore.dev>
+References: <37703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37638#issuecomment-385713091
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-385732867
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thanks for noticing. Forgot about this issue.
+Well, I wondered if you could guess what else about your environment could be relevant.
+
+Hopefully the wrapper can be adjusted to make sure it only sets the nuclear options in the case where it is needed. 
+
+(Maybe I can reproduce it in a VM…)
