@@ -1,8 +1,8 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 5.2.8 -> 5.2.10
-Date: Tue, 01 May 2018 21:36:26 +0000
-Message-ID: <39182.closed.1525210586@nixpkgs.nixlore.dev>
+Date: Tue, 01 May 2018 21:36:30 +0000
+Message-ID: <39182.reopened.1525210590@nixpkgs.nixlore.dev>
 In-Reply-To: <39182@nixpkgs.nixlore.dev>
 References: <39182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
