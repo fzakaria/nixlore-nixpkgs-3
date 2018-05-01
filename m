@@ -1,27 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] module system: better option pretty-printing (add quotes when necessary)
-Date: Sun, 29 Apr 2018 17:42:54 +0000
-Message-ID: <20839.rc184889970@nixpkgs.nixlore.dev>
-In-Reply-To: <20839.rc184860966@nixpkgs.nixlore.dev>
-References: <20839@nixpkgs.nixlore.dev> <20839.rc184860966@nixpkgs.nixlore.dev>
+Subject: Re: Julia Pkgs in NixOS
+Date: Tue, 01 May 2018 19:04:23 +0000
+Message-ID: <20649.c385759054@nixpkgs.nixlore.dev>
+In-Reply-To: <20649@nixpkgs.nixlore.dev>
+References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20839#discussion_r184889970
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-385759054
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -127,7 +127,17 @@ rec {
-> [...]
-> -  showOption = concatStringsSep ".";
-> +  showOption =
-> +  let
-> +    # adds qoutes when string isn't valid nix identifier
-> +    # https://github.com/NixOS/nix/blob/a5e761dddb6b090b233aebe29dc30ebfbc058dab/src/libexpr/lexer.l#L87
-> +    quotesWhenNeeded = x:
-> +      if x == "<name>" || x == "<name?>" || x == "*"  # special cases needed for documentation
-> +          || builtins.match ''[a-zA-Z\_][a-zA-Z0-9\_\'\-]*'' x != null
-
-oh, of course.
+@mnacamura if you are interested in getting GR.jl working, with the latest update now it depends on an executable (gksqt). To get it working I had to patch it with `patchelf` and have qt in the ld library path (`${pkgs.qt4.out}/lib`). I tried building it (https://github.com/jheinen/gr) but I'm having problems
