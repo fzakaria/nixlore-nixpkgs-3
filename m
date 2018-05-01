@@ -1,27 +1,19 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gams: init at 25.02
-Date: Tue, 01 May 2018 11:19:03 +0000
-Message-ID: <39603.rc185204338@nixpkgs.nixlore.dev>
-In-Reply-To: <39603.rc185188493@nixpkgs.nixlore.dev>
-References: <39603@nixpkgs.nixlore.dev> <39603.rc185188493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell: build Setup.hs with a separate pkgdb
+Date: Tue, 01 May 2018 11:30:47 +0000
+Message-ID: <39735.c385651129@nixpkgs.nixlore.dev>
+In-Reply-To: <39735@nixpkgs.nixlore.dev>
+References: <39735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r185204338
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39735#issuecomment-385651129
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +        ln -s $out/libjoatdclib64.so $out/bin/libjoatdclib64.so
-> +        ln -s $out/libgmdcclib64.so $out/bin/libgmdcclib64.so
-> +        ln -s $out/libgdxdclib64.so $out/bin/libgdxdclib64.so
-> +        ''
-> +        (concatMapStringsSep "\n" (prog: "ln -s $out/${prog} $out/bin/${prog}") binaries)
-> +      ];
-> +
-> +  postFixup = with lib; concatMapStringsSep "\n" (prog: "patchelf --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" $out/${prog}") binaries;
+@angerman 
 
-the autoPatchelfHook does not work, but i dont know why
+> we likely really want to encode the build-type from the cabal file in the generated .nix expression by cabal2nix. That way we would know beforehand if we want to depend on the simple or a custom setup.hs
+
+Yes, this will allow us to reuse Setups for standard build types, as what I don’t like currently is that the number of derivations built increased twofold and the output of `nix-build` looks intimidating. But this optimisation is hardly critical and we can do it later.
