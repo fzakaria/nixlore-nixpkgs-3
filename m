@@ -1,15 +1,19 @@
-From: "superm1" <superm1@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd doesn't work for EFI updates
-Date: Tue, 01 May 2018 14:50:56 +0000
-Message-ID: <39386.c385689915@nixpkgs.nixlore.dev>
-In-Reply-To: <39386@nixpkgs.nixlore.dev>
-References: <39386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: sign kernel modules; add security.enforceModuleSignature option
+Date: Tue, 01 May 2018 15:07:06 +0000
+Message-ID: <39286.rc185243656@nixpkgs.nixlore.dev>
+In-Reply-To: <39286.patch.8f706aeea66e@nixpkgs.nixlore.dev>
+References: <39286@nixpkgs.nixlore.dev> <39286.patch.8f706aeea66e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-385689915
-X-GitHub-Login: superm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39286#discussion_r185243656
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moredread A potential thought is that ProtectSystem=full is causing problems because your boot directory is `/boot`.  See https://www.freedesktop.org/software/systemd/man/systemd.exec.html under `ProtectSystem`.  It's not clear  to me what happens if you put the same path under `ReadWritePaths` and enable `ProtectSystem`.  So you might need to just patch the systemd unit in your packaging.
+> diff --git a/nixos/tests/kernel-signed-modules.nix b/nixos/tests/kernel-signed-modules.nix
+> @@ -0,0 +1,23 @@
+> +import ./make-test.nix ({ pkgs, ...} : {
+
+I think we want this file in release.nix so that it is run by Hydra.
