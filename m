@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Improve deprecation message for `isArm`
-Date: Tue, 01 May 2018 03:28:46 +0000
-Message-ID: <39788.merged.1525145326@nixpkgs.nixlore.dev>
-In-Reply-To: <39788@nixpkgs.nixlore.dev>
-References: <39788@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] GNUs on Darwin
+Date: Tue, 01 May 2018 04:02:21 +0000
+Message-ID: <39790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39788
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af55a0c300224fe9debfc4a57d7ee789e00e649d.
+Enable some GNU packages that support Darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39790
+base-commit: b9f669e5bcd23ad5f1fda7cacc2e4fb0502c6d9c
