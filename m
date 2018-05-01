@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] di: 4.45 -> 4.46
-Date: Tue, 01 May 2018 00:28:04 +0000
-Message-ID: <39781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] di: 4.45 -> 4.46
+Date: Tue, 01 May 2018 00:28:05 +0000
+Message-ID: <39781.patch.d17b7b24269a@nixpkgs.nixlore.dev>
+In-Reply-To: <39781@nixpkgs.nixlore.dev>
+References: <39781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39781/commits/d17b7b24269a1267f7f343d17b09fa50700f9f67
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/8vbvsrd7iwc19w4p86ydkmr9bxb2nnpj-di-4.46/bin/di --help’ got 0 exit code
 - found 4.46 with grep in /nix/store/8vbvsrd7iwc19w4p86ydkmr9bxb2nnpj-di-4.46
 - directory tree listing: https://gist.github.com/d35cd075cfb508460c77f21a1cae002e
-
-
-
-cc @manveru @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39781
-base-commit: dc488634d96cca77d243ef6565f4cc03e2df9503
+ pkgs/tools/system/di/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
+index 54c9bbb14060..b9fcb502124f 100644
+--- a/pkgs/tools/system/di/default.nix
++++ b/pkgs/tools/system/di/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "di-${version}";
+-  version = "4.45";
++  version = "4.46";
+ 
+   src = fetchurl {
+     url = "http://gentoo.com/di/${name}.tar.gz";
+-    sha256 = "18z56rprhpm6y0s7pqs19yf7ilq7n50020qzxdm9yra77ivdr09z";
++    sha256 = "0cskiqywiqkw44zdg4q78bjns6jjp1dz5lzdxrhpnpldc6075irw";
+   };
+ 
+   makeFlags = [ "INSTALL_DIR=$(out)" ];
