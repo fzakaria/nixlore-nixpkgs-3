@@ -1,23 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Remove uses of libOnly
-Date: Tue, 01 May 2018 14:23:09 +0000
-Message-ID: <39683.c385682730@nixpkgs.nixlore.dev>
-In-Reply-To: <39683@nixpkgs.nixlore.dev>
-References: <39683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pytest-flake8: 1.0.0 -> 1.0.1
+Date: Tue, 01 May 2018 14:24:42 +0000
+Message-ID: <39815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683#issuecomment-385682730
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39815
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, thinking some more about this, I'm now unsure removing all of `libOnly` is a good idea anyway. I agree it shouldn't be overused, but `libOnly` is useful, not only for bootstrapping.
+###### Motivation for this change
 
-E.g. in case of `pulseaudio` and `jack`, those are pretty big pieces of software, but their libraries are pretty small, so, until we build against `libcardiacarrest` and (yet non-existent) `libemptynest` (or whatever) by default, having `libOnly` makes sense. It shouldn't be set by default, when possible, for hydra builds, I agree, but it would be nice to keep the option for independent builders (like me) that could then override things they don't need binaries for with `libOnly`.
+This upgrade fixes #39206.
 
-(Actually, now what I think about it, it would be cool to have a maintained library of standard override profiles, like "everything minimal", "everything full", "suckless only", etc.)
+###### Things done
 
-What I think is totally reasonable part of motivation behind this PR is a homogeneous derivations for both values of `libOnly`. I.e. enabling `libOnly` should only produce `lib` (and `dev`, etc) outputs, and disabling would produce all of them.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In short: I think we should keep `libOnly`, but set it to `false` by default, and make derivation outputs homogeneous.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39815
+base-commit: de60146f592feb6482a82fc27d9d01f713f34277
