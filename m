@@ -1,105 +1,23 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheus-varnish-exporter: update module
-Date: Tue, 01 May 2018 14:22:11 +0000
-Message-ID: <39814.patch.3b4af548d886@nixpkgs.nixlore.dev>
-In-Reply-To: <39814@nixpkgs.nixlore.dev>
-References: <39814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Remove uses of libOnly
+Date: Tue, 01 May 2018 14:23:09 +0000
+Message-ID: <39683.c385682730@nixpkgs.nixlore.dev>
+In-Reply-To: <39683@nixpkgs.nixlore.dev>
+References: <39683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39814/commits/3b4af548d886faaad1c7019ff1a5eac406013055
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39683#issuecomment-385682730
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prometheus/exporters/varnish.nix          | 70 ++++++++++++++++++-
- 1 file changed, 68 insertions(+), 2 deletions(-)
+Well, thinking some more about this, I'm now unsure removing all of `libOnly` is a good idea anyway. I agree it shouldn't be overused, but `libOnly` is useful, not only for bootstrapping.
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/varnish.nix b/nixos/modules/services/monitoring/prometheus/exporters/varnish.nix
-index b439a83e7aa2..8dbf2d735ab9 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/varnish.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/varnish.nix
-@@ -7,14 +7,80 @@ let
- in
- {
-   port = 9131;
-+  extraOpts = {
-+    noExit = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Do not exit server on Varnish scrape errors.
-+      '';
-+    };
-+    withGoMetrics = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Export go runtime and http handler metrics.
-+      '';
-+    };
-+    verbose = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Enable verbose logging.
-+      '';
-+    };
-+    raw = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Enable raw stdout logging without timestamps.
-+      '';
-+    };
-+    varnishStatPath = mkOption {
-+      type = types.str;
-+      default = "varnishstat";
-+      description = ''
-+        Path to varnishstat.
-+      '';
-+    };
-+    instance = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        varnishstat -n value.
-+      '';
-+    };
-+    healthPath = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        Path under which to expose healthcheck. Disabled unless configured.
-+      '';
-+    };
-+    telemetryPath = mkOption {
-+      type = types.str;
-+      default = "/metrics";
-+      description = ''
-+        Path under which to expose metrics.
-+      '';
-+    };
-+  };
-   serviceOpts = {
-     path = [ pkgs.varnish ];
-     serviceConfig = {
-       DynamicUser = true;
-       ExecStart = ''
-         ${pkgs.prometheus-varnish-exporter}/bin/prometheus_varnish_exporter \
--          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--          ${concatStringsSep " \\\n  " cfg.extraFlags}
-+          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          --web.telemetry-path ${cfg.telemetryPath} \
-+          --varnishstat-path ${cfg.varnishStatPath} \
-+          ${concatStringsSep " \\\n  " (cfg.extraFlags
-+            ++ optional (cfg.healthPath != null) "--web.health-path ${cfg.healthPath}"
-+            ++ optional (cfg.instance != null) "-n ${cfg.instance}"
-+            ++ optional cfg.noExit "--no-exit"
-+            ++ optional cfg.withGoMetrics "--with-go-metrics"
-+            ++ optional cfg.verbose "--verbose"
-+            ++ optional cfg.raw "--raw")}
-       '';
-     };
-   };
+E.g. in case of `pulseaudio` and `jack`, those are pretty big pieces of software, but their libraries are pretty small, so, until we build against `libcardiacarrest` and (yet non-existent) `libemptynest` (or whatever) by default, having `libOnly` makes sense. It shouldn't be set by default, when possible, for hydra builds, I agree, but it would be nice to keep the option for independent builders (like me) that could then override things they don't need binaries for with `libOnly`.
+
+(Actually, now what I think about it, it would be cool to have a maintained library of standard override profiles, like "everything minimal", "everything full", "suckless only", etc.)
+
+What I think is totally reasonable part of motivation behind this PR is a homogeneous derivations for both values of `libOnly`. I.e. enabling `libOnly` should only produce `lib` (and `dev`, etc) outputs, and disabling would produce all of them.
+
+In short: I think we should keep `libOnly`, but set it to `false` by default, and make derivation outputs homogeneous.
