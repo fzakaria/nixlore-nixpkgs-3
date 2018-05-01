@@ -1,41 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] dirmngr: supports darwin
-Date: Tue, 01 May 2018 04:02:25 +0000
-Message-ID: <39790.patch.426a9acf1e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] ballandpaddle: supports darwin
+Date: Tue, 01 May 2018 04:02:26 +0000
+Message-ID: <39790.patch.884babe32431@nixpkgs.nixlore.dev>
 In-Reply-To: <39790@nixpkgs.nixlore.dev>
 References: <39790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790/commits/426a9acf1e266308b05975694d2125381b27ae94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39790/commits/884babe32431ba40e9aa1d7160bc42daaf926f13
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/dirmngr/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/games/ball-and-paddle/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/dirmngr/default.nix b/pkgs/tools/security/dirmngr/default.nix
-index bd94c6786d77..888fa48eab9a 100644
---- a/pkgs/tools/security/dirmngr/default.nix
-+++ b/pkgs/tools/security/dirmngr/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, libgpgerror, libgcrypt, libassuan, libksba, pth, openldap }:
-+{ stdenv, fetchurl, libgpgerror, libgcrypt, libassuan, libksba, pth, openldap
-+, libiconv}:
+diff --git a/pkgs/games/ball-and-paddle/default.nix b/pkgs/games/ball-and-paddle/default.nix
+index 4a7eb9376da7..dbd2814a6fb6 100644
+--- a/pkgs/games/ball-and-paddle/default.nix
++++ b/pkgs/games/ball-and-paddle/default.nix
+@@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "dirmngr-1.1.1";
-@@ -6,9 +7,10 @@ stdenv.mkDerivation rec {
-     url = "mirror://gnupg/dirmngr/${name}.tar.bz2";
-     sha256 = "1zz6m87ca55nq5f59hzm6qs48d37h93il881y7d0rf2d6660na6j";
-   };
--  buildInputs = [ libgpgerror libgcrypt libassuan libksba pth openldap ];
-+  buildInputs = [ libgpgerror libgcrypt libassuan libksba
-+                  pth openldap libiconv ];
+     maintainers = [ ];
  
-   meta = {
+-    # The fancy libs aren't available on {Cyg,Dar}win.
 -    platforms = stdenv.lib.platforms.linux;
 +    platforms = stdenv.lib.platforms.unix;
    };
