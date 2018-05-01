@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arangodb: 3.3.7 -> 3.3.8
-Date: Tue, 01 May 2018 07:39:32 +0000
-Message-ID: <39800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arangodb: 3.3.7 -> 3.3.8
+Date: Tue, 01 May 2018 07:39:33 +0000
+Message-ID: <39800.patch.ec79f33c4dc7@nixpkgs.nixlore.dev>
+In-Reply-To: <39800@nixpkgs.nixlore.dev>
+References: <39800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39800/commits/ec79f33c4dc71185e88482ba6fcbe525f0049dc1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,11 +34,28 @@ These checks were done:
 - ran ‘/nix/store/9v5zwlwxxk5akankjbrspij0r495izy7-arangodb-3.3.8/bin/arangod --help’ got 0 exit code
 - found 3.3.8 with grep in /nix/store/9v5zwlwxxk5akankjbrspij0r495izy7-arangodb-3.3.8
 - directory tree listing: https://gist.github.com/bf252dfee33f01f0180733cc37983efd
-
-
-
-cc @flosse for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39800
-base-commit: 59490ae47235a6248863c4cb48ea53cdf22d72c7
+ pkgs/servers/nosql/arangodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+index d460284ef045..b1003687a04d 100644
+--- a/pkgs/servers/nosql/arangodb/default.nix
++++ b/pkgs/servers/nosql/arangodb/default.nix
+@@ -3,14 +3,14 @@
+ 
+ let
+ in stdenv.mkDerivation rec {
+-  version = "3.3.7";
++  version = "3.3.8";
+   name    = "arangodb-${version}";
+ 
+   src = fetchFromGitHub {
+     repo = "arangodb";
+     owner = "arangodb";
+     rev = "v${version}";
+-    sha256 = "1464nl2ampfkcd2kh1hmc18hh8ya73mjmxizm6wgl5yvkh56a82x";
++    sha256 = "07qz5fv4w00hs31hmx099vlzlv0x5i10b5i4h8r0bkprih8k3vg3";
+   };
+ 
+   buildInputs = [
