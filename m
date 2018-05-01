@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox: 5.2.8 -> 5.2.10
-Date: Tue, 01 May 2018 21:38:50 +0000
-Message-ID: <39836.c385798746@nixpkgs.nixlore.dev>
-In-Reply-To: <39836@nixpkgs.nixlore.dev>
-References: <39836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems: Fix eval for iphone32* examples
+Date: Tue, 01 May 2018 21:39:32 +0000
+Message-ID: <39837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39836#issuecomment-385798746
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39837
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39836&attempt_id=6c434a3e-ac8f-4165-a905-5e615a6b6ae7)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on aarch64-linux: virtualbox
+Whoops messed up 9a845de873dfcc31f360a08f1b1f786c6f649c7d slightly.
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
+CC @ElvishJerricco
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39837
+base-commit: c46c5b8f4e0dab6917c71ca177ecbb77cdc676c1
