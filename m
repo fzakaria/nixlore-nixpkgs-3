@@ -1,37 +1,55 @@
-From: "seese" <seese@users.noreply.github.com>
+From: "seese" <seeseost@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildbot: disable tests because of TimeoutErrors
-Date: Tue, 01 May 2018 18:52:46 +0000
-Message-ID: <39826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildbot: disable tests because of TimeoutErrors
+Date: Tue, 01 May 2018 18:52:47 +0000
+Message-ID: <39826.patch.f17a4073bb2b@nixpkgs.nixlore.dev>
+In-Reply-To: <39826@nixpkgs.nixlore.dev>
+References: <39826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39826/commits/f17a4073bb2bafd9b434582bfb30b560039aaef7
 X-GitHub-Login: seese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-buildbot does not build on aarch64 because of aborted tests
-
-Closes https://github.com/NixOS/nixpkgs/issues/39819
-
-###### Things done
-
-Disabled tests by `doCheck = false`. Also removed patch-file `skip_test_linux_distro.patch` as it is not needed, when tests are disabled.
-
-- [x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/buildbot/default.nix         |  7 ++-----
+ .../buildbot/skip_test_linux_distro.patch             | 11 -----------
+ 2 files changed, 2 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/buildbot/skip_test_linux_distro.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39826
-base-commit: 9a63471b3a1a5e06606bdd039b1433940ccb0308
+diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+index 98adaf1c1aa1..69697ee29687 100644
+--- a/pkgs/development/tools/build-managers/buildbot/default.nix
++++ b/pkgs/development/tools/build-managers/buildbot/default.nix
+@@ -70,11 +70,8 @@ let
+ 
+     ];
+ 
+-    patches = [
+-      # This patch disables the test that tries to read /etc/os-release which
+-      # is not accessible in sandboxed builds.
+-      ./skip_test_linux_distro.patch
+-    ];
++    # TimeoutErrors on slow machines -> aarch64
++    doCheck = false;
+ 
+     postPatch = ''
+       substituteInPlace buildbot/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
+diff --git a/pkgs/development/tools/build-managers/buildbot/skip_test_linux_distro.patch b/pkgs/development/tools/build-managers/buildbot/skip_test_linux_distro.patch
+deleted file mode 100644
+index 8fe5c7b56b4f..000000000000
+--- a/pkgs/development/tools/build-managers/buildbot/skip_test_linux_distro.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -Nur buildbot-0.9.6/buildbot/test/unit/test_buildbot_net_usage_data.py buildbot-0.9.6.patched/buildbot/test/unit/test_buildbot_net_usage_data.py
+---- buildbot-0.9.6/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-04-19 16:57:02.000000000 +0200
+-+++ buildbot-0.9.6.patched/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-05-04 12:22:54.575762551 +0200
+-@@ -147,6 +147,7 @@
+-         _sendBuildbotNetUsageData({'foo': 'bar'})
+- 
+-     def test_linux_distro(self):
+-+        raise SkipTest("NixOS sandboxed builds hides /etc/os-release")
+-         system = platform.system()
+-         if system != "Linux":
+-             raise SkipTest("test is only for linux")
