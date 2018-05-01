@@ -1,52 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchs3: allow to name the derivation output
-Date: Tue, 01 May 2018 23:26:27 +0000
-Message-ID: <39823.c385819728@nixpkgs.nixlore.dev>
-In-Reply-To: <39823@nixpkgs.nixlore.dev>
-References: <39823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: add tools to output that we were building anyway
+Date: Tue, 01 May 2018 23:37:15 +0000
+Message-ID: <39813.rc185361836@nixpkgs.nixlore.dev>
+In-Reply-To: <39813.rc185275957@nixpkgs.nixlore.dev>
+References: <39813@nixpkgs.nixlore.dev> <39813.rc185275957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39823#issuecomment-385819728
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39813#discussion_r185361836
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! TIL that `fetchs3` is in nixpkgs. At LumiGuide I've been using the following for some time:
+> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+> @@ -73,14 +76,21 @@ stdenv.mkDerivation rec {
+>      # Add extra configuration
+>      mkdir $out/etc/bluetooth
+>      ln -s /etc/bluetooth/main.conf $out/etc/bluetooth/main.conf
+> +
+> +    # Add missing tools, ref https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/bluez
 
-```nix
-{
-  fetchS3 = {path, sha256, accessKeyId, secretAccessKey, region}:
-    previous.runCommand (baseNameOf path) {
-      inherit path;
-      AWS_ACCESS_KEY_ID     = accessKeyId;
-      AWS_SECRET_ACCESS_KEY = secretAccessKey;
-      AWS_DEFAULT_REGION    = region;
-      outputHashMode = "flat";
-      outputHashAlgo = "sha256";
-      outputHash     = sha256;
-    } ''${final.awscli}/bin/aws s3 cp "s3://$path" "$out"'';
-}
-```
+> This doesn't seem like something we should be doing
 
-I'll be replacing that with `fetchs3`. But first a few issues need to be fixed:
+Why not? Some of these tools might be experimental but I fail to see why making them available is bad in any way. It's not a change of behaviour.
 
-* If I specify `credentials` but don't specify `session_token` I get the following error:
-```
-error: attribute 'session_token' missing, at 
-nixpkgs/pkgs/build-support/fetchs3/default.nix:16:25
-```
-
-we should probably define `credentialAttrs` as follows:
-
-```nix
-let
-  credentialAttrs = stdenvNoCC.lib.optionalAttrs (credentials != null) (with credentials; {
-    AWS_ACCESS_KEY_ID = access_key_id;
-    AWS_SECRET_ACCESS_KEY = secret_access_key;
-    AWS_SESSION_TOKEN = session_token ? null;
-  });
-in 
-```
-
-* I see that the `region` argument is not used. Shouldn't the following environment variable be set: `AWS_DEFAULT_REGION = region;`?
+The ```substituteInPlace``` didn't do the trick unfortunately (it would indeed have been much cleaner).
