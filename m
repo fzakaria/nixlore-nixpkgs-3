@@ -1,39 +1,40 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] linux: 4.17-rc2 -> 4.17-rc3
-Date: Wed, 02 May 2018 19:57:39 +0000
-Message-ID: <39878.patch.cf194a93115a@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] dbeaver: 5.0.3 -> 5.0.4
+Date: Wed, 02 May 2018 19:57:40 +0000
+Message-ID: <39878.patch.d0c8bf86e4bb@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/cf194a93115ac1354f0e49f49c1f44aac74b3d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/d0c8bf86e4bb6839b3567178bae2d0bba2ebb8ac
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/dbeaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 6370f82235a7..d02ab4157191 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 002d8fc8f23b..edc1497294fc 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -7,7 +7,7 @@
  
- buildLinux (args // rec {
--  version = "4.17-rc2";
--  modDirVersion = "4.17.0-rc2";
-+  version = "4.17-rc3";
-+  modDirVersion = "4.17.0-rc3";
-   extraMeta.branch = "4.17";
+ stdenv.mkDerivation rec {
+   name = "dbeaver-ce-${version}";
+-  version = "5.0.3";
++  version = "5.0.4";
+ 
+   desktopItem = makeDesktopItem {
+     name = "dbeaver";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "1z4kl25x8m498wicbzhx21kvksp63ab8l2s0nfxf7fwj7dd13cld";
-+    sha256 = "1divgjzmpl98b5j416vhkq53li0y9v5vvdwbgwpr2xznspzbkygq";
+     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
+-    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
++    sha256 = "0dfs2xa490dypp4qz8v0wj6d2bjnfqhjmlskpzrf8ih416lz1bd3";
    };
  
-   # Should the testing kernels ever be built on Hydra?
+   installPhase = ''
