@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzma: 5.2.3 -> 5.2.4
-Date: Wed, 02 May 2018 16:19:33 +0000
-Message-ID: <39859.c386035699@nixpkgs.nixlore.dev>
-In-Reply-To: <39859@nixpkgs.nixlore.dev>
-References: <39859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-gtk: 2.93 -> 2.94
+Date: Wed, 02 May 2018 16:20:20 +0000
+Message-ID: <39862.c386035919@nixpkgs.nixlore.dev>
+In-Reply-To: <39862@nixpkgs.nixlore.dev>
+References: <39862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39859#issuecomment-386035699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39862#issuecomment-386035919
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39859&attempt_id=cd4a1233-171b-4bc6-b6bd-4a5321063b84)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39862&attempt_id=83465de6-0499-4121-a1e5-529868e655ce)
 
-Attempted: lzma
+Attempted: transmission-gtk
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/m74wbk41a6kw6swlc3mzab3mi7ywr4nr-xz-5.2.4/lib
-checking for references to /build in /nix/store/m74wbk41a6kw6swlc3mzab3mi7ywr4nr-xz-5.2.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/r8kxwhn4059rwm0dminrbmvy4y9q6n9q-xz-5.2.4-man
-gzipping man pages under /nix/store/r8kxwhn4059rwm0dminrbmvy4y9q6n9q-xz-5.2.4-man/share/man/
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/r8kxwhn4059rwm0dminrbmvy4y9q6n9q-xz-5.2.4-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/20ybvgkwqqszxmksz5ac19wgygphx2mp-xz-5.2.4-doc
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/20ybvgkwqqszxmksz5ac19wgygphx2mp-xz-5.2.4-doc...
-/nix/store/5hic9j92ac3v1m96rnv3kpiswpzxwd5i-xz-5.2.4-bin
+shrinking /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/bin/.transmission-daemon-wrapped
+shrinking /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/bin/.transmission-remote-wrapped
+shrinking /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/bin/.transmission-cli-wrapped
+shrinking /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/bin/.transmission-gtk-wrapped
+gzipping man pages under /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/share/man/
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94/bin
+patching script interpreter paths in /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94
+checking for references to /build in /nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94...
+/nix/store/rrv63vkx445812asl2cycwj4sd6qbwa2-transmission-gtk-2.94
 ```
