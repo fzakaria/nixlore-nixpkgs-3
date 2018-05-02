@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remotebox: 2.4 -> 2.5
-Date: Wed, 02 May 2018 17:11:17 +0000
-Message-ID: <39868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remotebox: 2.4 -> 2.5
+Date: Wed, 02 May 2018 17:11:18 +0000
+Message-ID: <39868.patch.a9f78307e61e@nixpkgs.nixlore.dev>
+In-Reply-To: <39868@nixpkgs.nixlore.dev>
+References: <39868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39868/commits/a9f78307e61eadec958ef9d8bcc15af5f679e466
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - ran ‘/nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/bin/remotebox -h’ got 0 exit code
 - found 2.5 with grep in /nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5
 - directory tree listing: https://gist.github.com/52fb098e7f7315de708c331b65eadfb4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39868
-base-commit: 89e995d215172f3d1dccbb7eb13c2a5703ad1840
+ pkgs/applications/virtualization/remotebox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/remotebox/default.nix b/pkgs/applications/virtualization/remotebox/default.nix
+index 40eadad68d09..6743c8491891 100644
+--- a/pkgs/applications/virtualization/remotebox/default.nix
++++ b/pkgs/applications/virtualization/remotebox/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "remotebox-${version}";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchurl {
+     url = "http://remotebox.knobgoblin.org.uk/downloads/RemoteBox-${version}.tar.bz2";
+-    sha256 = "14zcpzpdb5gxkxvckcdwq3mfv8b18zirbdskzddhqxjddkzayckz";
++    sha256 = "0dajc9fg57gj915h5dxavbia4wx10frn4xc61pv0l8r5zp7xvqal";
+   };
+ 
+   buildInputs = with perlPackages; [ perl Glib Gtk2 Pango SOAPLite ];
