@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission-gtk: 2.93 -> 2.94
-Date: Wed, 02 May 2018 16:02:46 +0000
-Message-ID: <39862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission-gtk: 2.93 -> 2.94
+Date: Wed, 02 May 2018 16:02:47 +0000
+Message-ID: <39862.patch.3707cd436352@nixpkgs.nixlore.dev>
+In-Reply-To: <39862@nixpkgs.nixlore.dev>
+References: <39862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39862/commits/3707cd436352b5d69e693280a43d0fbc767f6e7e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,11 +55,26 @@ These checks were done:
 - ran ‘/nix/store/2icg48qc0virpl18pf2kycp9n2kav4s1-transmission-gtk-2.94/bin/.transmission-gtk-wrapped --help’ got 0 exit code
 - found 2.94 with grep in /nix/store/2icg48qc0virpl18pf2kycp9n2kav4s1-transmission-gtk-2.94
 - directory tree listing: https://gist.github.com/4473480bb991ef18fee4200012b9a449
-
-
-
-cc @astsmtl @vcunat @wizeman for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39862
-base-commit: 42d3b536c65176ad97d0c3047f563823b2235201
+ pkgs/applications/networking/p2p/transmission/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index cf825b724962..d8fc1d840d2b 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -10,11 +10,11 @@ let inherit (stdenv.lib) optional optionals optionalString; in
+ 
+ stdenv.mkDerivation rec {
+   name = "transmission-" + optionalString enableGTK3 "gtk-" + version;
+-  version = "2.93";
++  version = "2.94";
+ 
+   src = fetchurl {
+-    url = "https://github.com/transmission/transmission-releases/raw/master/transmission-2.93.tar.xz";
+-    sha256 = "8815920e0a4499bcdadbbe89a4115092dab42ce5199f71ff9a926cfd12b9b90b";
++    url = "https://github.com/transmission/transmission-releases/raw/master/transmission-2.94.tar.xz";
++    sha256 = "0zbbj7rlm6m7vb64x68a64cwmijhsrwx9l63hbwqs7zr9742qi1m";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ]
