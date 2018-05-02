@@ -1,36 +1,34 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] scala: 2.12.5 -> 2.12.6
-Date: Wed, 02 May 2018 19:56:26 +0000
-Message-ID: <39878.patch.e8012dd2ddf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] linux-copperhead: 4.14.36.a -> 4.14.37.a
+Date: Wed, 02 May 2018 19:56:27 +0000
+Message-ID: <39878.patch.2eb42290e7fb@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/e8012dd2ddf0bc84bc8f76aaf2b958f553536da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/2eb42290e7fbe634a87720d7d954864049729a00
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/scala/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/scala/default.nix b/pkgs/development/compilers/scala/default.nix
-index bfbd9d05d05b..a25d4f6e6544 100644
---- a/pkgs/development/compilers/scala/default.nix
-+++ b/pkgs/development/compilers/scala/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, makeWrapper, jre, gnugrep, coreutils }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+index dfe58119da26..76b59ee75fb1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
++++ b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+@@ -3,9 +3,9 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
--  name = "scala-2.12.5";
-+  name = "scala-2.12.6";
+ let
+-  version = "4.14.36";
++  version = "4.14.37";
+   revision = "a";
+-  sha256 = "052ck8giy5nxy7871crhx6cdkgzzzpffdm8ilq1ys0rd3vldzl9b";
++  sha256 = "0dwi17hx13kkccqc2315dnb8sfdc0jgv9v4b1xd10v2pnq7qb0x8";
  
-   src = fetchurl {
-     url = "http://www.scala-lang.org/files/archive/${name}.tgz";
--    sha256 = "18bah2n3jfvc3cb10n4b3d6pwm3rwlqp7lrfvafjxccmlklzyqdj";
-+    sha256 = "05ili2959yrshqi44wpmwy0dyfm4kvp6i8mlbnj1xvc5b9649iqs";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
