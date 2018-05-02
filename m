@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 5.16.0 -> 5.16.1
-Date: Wed, 02 May 2018 22:21:22 +0000
-Message-ID: <39890.c386139584@nixpkgs.nixlore.dev>
-In-Reply-To: <39890@nixpkgs.nixlore.dev>
-References: <39890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: create mono4 & mono5 aliases and fix gtk-sharp/pdfmod builds
+Date: Wed, 02 May 2018 22:22:35 +0000
+Message-ID: <39886.c386139825@nixpkgs.nixlore.dev>
+In-Reply-To: <39886@nixpkgs.nixlore.dev>
+References: <39886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39890#issuecomment-386139584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39886#issuecomment-386139825
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39890&attempt_id=2b5ecbcc-8bae-4e25-8405-8796be60542c)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39886&attempt_id=e46ed6b2-d604-4beb-9ba1-fba71f9101f8)
 
-Attempted: insomnia
+Attempted: mono
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1
-shrinking /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1/share/insomnia/insomnia
-shrinking /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1/lib/libnode.so
-shrinking /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1/lib/libffmpeg.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1/lib  /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1/bin
-patching script interpreter paths in /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1
-head: error writing 'standard output': Broken pipe
-checking for references to /build in /nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1...
-/nix/store/ipbmvgywl4835c6ryl95nigfz2cvmkd7-insomnia-5.16.1
+make[5]: *** [build/rules.make:224: all-recursive] Error 1
+make[4]: *** [Makefile:53: profile-do--basic--all] Error 2
+make[3]: *** [Makefile:49: profiles-do--all] Error 2
+make[2]: *** [Makefile:636: all-local] Error 2
+make[2]: Leaving directory '/build/mono-5.8.0.108/runtime'
+make[1]: *** [Makefile:549: all-recursive] Error 1
+make[1]: Leaving directory '/build/mono-5.8.0.108'
+make: *** [Makefile:479: all] Error 2
+builder for '/nix/store/vl6s26cnxq6kx7pyyjpdvwyamwdlxciz-mono-5.8.0.108.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/vl6s26cnxq6kx7pyyjpdvwyamwdlxciz-mono-5.8.0.108.drv' failed
 ```
