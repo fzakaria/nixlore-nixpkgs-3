@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python.pkgs: pip 9.0.3 -> 10.0.1
-Date: Wed, 02 May 2018 13:59:05 +0000
-Message-ID: <38939.c385987075@nixpkgs.nixlore.dev>
-In-Reply-To: <38939@nixpkgs.nixlore.dev>
-References: <38939@nixpkgs.nixlore.dev>
+Subject: Re: libnatspec.x86_64-darwin can't find libiconv
+Date: Wed, 02 May 2018 20:32:22 +0000
+Message-ID: <39017.c386111363@nixpkgs.nixlore.dev>
+In-Reply-To: <39017@nixpkgs.nixlore.dev>
+References: <39017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939#issuecomment-385987075
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39017#issuecomment-386111363
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea...I did not dare removing it just yet. It was added if I recall correctly to prevent certain occasional and hard-to-reproduce errors. We could remove it, as a separate commit, but within this PR.
+It looks like the setup hook was not being applied:
+
+ee08469d6cf45eaa9d592c097f154cd225fdb982
