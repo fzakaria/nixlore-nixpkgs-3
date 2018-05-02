@@ -1,32 +1,31 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] ncurses: Fix shared library extension on darwin
-Date: Wed, 02 May 2018 19:56:14 +0000
-Message-ID: <39878@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] git-annex: update sha256 hash for new 6.2018042 version
+Date: Wed, 02 May 2018 19:56:15 +0000
+Message-ID: <39878.patch.c60c6a2443ab@nixpkgs.nixlore.dev>
+In-Reply-To: <39878@nixpkgs.nixlore.dev>
+References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/c60c6a2443ab45169996aba33ae883622bbc1026
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes #36898.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39878
-base-commit: 3513034208aac88004e4798020cb66540a77ddad
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cfa80062e3be..82ac96d2c85d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -82,7 +82,7 @@ self: super: {
+       name = "git-annex-${drv.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + drv.version;
+-      sha256 = "011kiyy1anj99ab70npl5i7pcqri0pdk04s4cvdm39zyas5m9lbd";
++      sha256 = "05rygb8jm4nh7ggzihz6664hcgwkbqspi8gbpkpf7l7wwvzdm1rd";
+     };
+   })).overrideScope (self: super: {
+     aws = dontCheck (self.aws_0_18);
