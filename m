@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfgrep: 2.0.1 -> 2.1.0
-Date: Wed, 02 May 2018 18:26:23 +0000
-Message-ID: <39875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfgrep: 2.0.1 -> 2.1.0
+Date: Wed, 02 May 2018 18:26:24 +0000
+Message-ID: <39875.patch.6e89e46a20bf@nixpkgs.nixlore.dev>
+In-Reply-To: <39875@nixpkgs.nixlore.dev>
+References: <39875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39875/commits/6e89e46a20bf7c464cf8db1528dc131b06da4abd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.1.0 with grep in /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0
 - directory tree listing: https://gist.github.com/199c1837bf332973fcb70131751ed26e
-
-
-
-cc @qknight @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39875
-base-commit: 5db2de0ea8cf69b0d7bcfb7c5ceb85fb465135ed
+ pkgs/tools/typesetting/pdfgrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/pdfgrep/default.nix b/pkgs/tools/typesetting/pdfgrep/default.nix
+index 0c288ca02ccf..3509eb569b1c 100644
+--- a/pkgs/tools/typesetting/pdfgrep/default.nix
++++ b/pkgs/tools/typesetting/pdfgrep/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pdfgrep-${version}";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "https://pdfgrep.org/download/${name}.tar.gz";
+-    sha256 = "07llkrkcfjwd3ybai9ad10ybhr0biffcplmy7lw4fb87nd2dfw03";
++    sha256 = "13al23c2wlpsha6c1z1h6gh5lxzphsnzpd7b78qj16rq2r46phf9";
+   };
+ 
+   postPatch = ''
