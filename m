@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cctools, apple libiconv: Apple clean up for iOS cross
-Date: Wed, 02 May 2018 13:36:18 +0000
-Message-ID: <39844.merged.1525268178@nixpkgs.nixlore.dev>
-In-Reply-To: <39844@nixpkgs.nixlore.dev>
-References: <39844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-18.03] slurm: 17.11.3 -> 17.11.5 (Fix CVE-2018-7033)
+Date: Wed, 02 May 2018 13:40:19 +0000
+Message-ID: <39688.c385981050@nixpkgs.nixlore.dev>
+In-Reply-To: <39688@nixpkgs.nixlore.dev>
+References: <39688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39844
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688#issuecomment-385981050
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c377b21f83f6cc708584bcb4df9aeeb0bf08eca0.
+The pyslurm bump is still not cherry-picked.
