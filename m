@@ -1,32 +1,41 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "Jonathan Haddock" <joncojonathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PhpStorm: from 2017.3.6 to 2018.1.2
-Date: Wed, 02 May 2018 17:59:06 +0000
-Message-ID: <39873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PhpStorm: from 2017.3.6 to 2018.1.2 Motivation for change: Update version.
+Date: Wed, 02 May 2018 17:59:07 +0000
+Message-ID: <39873.patch.02e905b78a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <39873@nixpkgs.nixlore.dev>
+References: <39873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39873/commits/02e905b78a3bfcafa1aaad6e7fabbe5668596f3e
 X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39873
-base-commit: e508f0eec142c978f6b77bf96b3887471c7fc807
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index aedfb1fec3de..7f49dda3e55c 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -304,15 +304,15 @@ in
+ 
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2017.3.6"; /* updated by script */
++    version = "2018.1.2";
+     description = "Professional IDE for Web and PHP developers";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "00g86fggh8wfm02k9wwn33yqmbfr2b1x3vnvyn9gdpycdk46lqgw"; /* updated by script */
++      sha256 = "13si8g7n1qvjm5ivbrazsbqlvwwlg65nia78k74nkaqp704z92cs";
+     };
+     wmClass = "jetbrains-phpstorm";
+-    update-channel = "PS2017.3";
++    update-channel = "PS2018.1";
+   };
+ 
+   pycharm-community = buildPycharm rec {
