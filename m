@@ -1,30 +1,31 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stylish-haskell-0.9.1.1 fails (tests)
-Date: Wed, 02 May 2018 19:07:23 +0000
-Message-ID: <39874.c386087141@nixpkgs.nixlore.dev>
-In-Reply-To: <39874@nixpkgs.nixlore.dev>
-References: <39874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 1.7.1 -> 1.8.0
+Date: Wed, 02 May 2018 19:09:20 +0000
+Message-ID: <39731.c386087735@nixpkgs.nixlore.dev>
+In-Reply-To: <39731@nixpkgs.nixlore.dev>
+References: <39731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39874#issuecomment-386087141
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39731#issuecomment-386087735
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the moment, you can use `(dontCheck stylish-haskell)`, but this is already fixed upstream.
+Thanks for your contribution. I was about to merge this but unfortunately it seems like upstream modified the release tag...:
+```
+these derivations will be built:
+  /nix/store/nn8ncqsqilim692gi4jkf2d58d0pnrad-signal-desktop_1.8.0_amd64.deb.drv
+  /nix/store/w6vhm2nqdhz1kidyk6ih8q6zc9b4irwh-signal-desktop-1.8.0.drv
+building '/nix/store/nn8ncqsqilim692gi4jkf2d58d0pnrad-signal-desktop_1.8.0_amd64.deb.drv'...
 
-https://github.com/jaspervdj/stylish-haskell/issues/206
+trying https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_1.8.0_amd64.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 61.5M  100 61.5M    0     0  22.8M      0  0:00:02  0:00:02 --:--:-- 22.8M
+fixed-output derivation produced path '/nix/store/lgimrkx65qan4f3999ybvz5g3bcrc66q-signal-desktop_1.8.0_amd64.deb' with sha256 hash '1mnikq0ii7ngcwmna360y3ah93wq67wfvij3rx8p1rmvln346vv3' instead of the expected hash '1s93cks25g5fj9i3qfnbk9i7ak7cld4qpk4as6xkcfp90d4xd1sf'
+cannot build derivation '/nix/store/w6vhm2nqdhz1kidyk6ih8q6zc9b4irwh-signal-desktop-1.8.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/w6vhm2nqdhz1kidyk6ih8q6zc9b4irwh-signal-desktop-1.8.0.drv' failed
+```
 
-You can also override the current derivation (until the one in `nixpkgs` is updated) with something like
-
-    stylish-haskell = (overrideSrc super.stylish-haskell {
-      version = "0.9.2.0";
-      src = pkgs.fetchFromGitHub {
-        owner = "jaspervdj";
-        repo = "stylish-haskell";
-        rev = "7fac380bd83d51191e223560449d808e323d7ca6";
-        sha256 = "18rvyhx1qdigjnwbh7x1m6q0l7nyfd0bnpwkagqbd8kzaf0nr3wr";
-        #date = 2018-05-01T20:29:37+02:00;
-      };
-    });
+So I've decided to update it directly to 1.9.0 in 1095c414a67f129b01a3a86237fdd67c42fe1016.
