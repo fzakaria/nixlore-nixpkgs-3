@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: fix broken symlink in output
-Date: Wed, 02 May 2018 03:45:43 +0000
-Message-ID: <39094.merged.1525232743@nixpkgs.nixlore.dev>
-In-Reply-To: <39094@nixpkgs.nixlore.dev>
-References: <39094@nixpkgs.nixlore.dev>
+Subject: Re: Pleroma
+Date: Wed, 02 May 2018 06:34:42 +0000
+Message-ID: <39479.c385878251@nixpkgs.nixlore.dev>
+In-Reply-To: <39479@nixpkgs.nixlore.dev>
+References: <39479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39094
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39479#issuecomment-385878251
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 599ecd583fae0cafe61bc6780734a86ee1f93127.
+A little update : I got pleroma running on our VPS but I had to do things quick and dirty so I haven't manage to package pleroma yet. I've just updated my branch to follow master and will keep trying to make a package with the knowledge I got in the process.
