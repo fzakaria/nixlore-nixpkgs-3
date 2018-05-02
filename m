@@ -1,17 +1,19 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PhpStorm: from 2017.3.6 to 2018.1.2
-Date: Wed, 02 May 2018 20:13:33 +0000
-Message-ID: <39873.c386106034@nixpkgs.nixlore.dev>
-In-Reply-To: <39873@nixpkgs.nixlore.dev>
-References: <39873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
+Date: Wed, 02 May 2018 20:25:18 +0000
+Message-ID: <39866.c386109362@nixpkgs.nixlore.dev>
+In-Reply-To: <39866@nixpkgs.nixlore.dev>
+References: <39866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39873#issuecomment-386106034
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#issuecomment-386109362
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thanks @globin .  When I last used the script PHPStorm 2018.1 was out but the script didn't update to show that.  Assumed Jetbrains hadn't put it in the release or something.
+> @dtzWill The drop-self-test patch was available in 7.3.0 (https://git.busybox.net/buildroot/plain/package/gcc/7.3.0), so I don't we should remove that yet (unless it was somehow confirmed by the GCC dev team that it won't be needed)
 
-Thanks for sorting, I'll just use the script in future :smile: .
+Well since the patch wasn't issued by the GCC dev team I'm not sure why they're the authority to ask :).
+
+But leaving it commented-out works for me-- the real answer is to get some builders testing cross to see if it is needed or not.  That can be handled separately, sorry for piling on :).
