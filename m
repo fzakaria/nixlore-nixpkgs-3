@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnetfilter_conntrack: 1.0.6 -> 1.0.7
-Date: Wed, 02 May 2018 21:00:28 +0000
-Message-ID: <39884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnetfilter_conntrack: 1.0.6 -> 1.0.7
+Date: Wed, 02 May 2018 21:00:29 +0000
+Message-ID: <39884.patch.d429c30e0bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <39884@nixpkgs.nixlore.dev>
+References: <39884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39884/commits/d429c30e0bfc0e3073c3bf9516d3a4a3af0c046b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.0.7 with grep in /nix/store/05vjszwxnlqg6vhwm32ahsi1lri60hwq-libnetfilter_conntrack-1.0.7
 - directory tree listing: https://gist.github.com/36bdb6f33ffd72101417b81a2251914f
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39884
-base-commit: 2848bc31d413f45f5f1fa1ff69111d50cd49c592
+ pkgs/development/libraries/libnetfilter_conntrack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnetfilter_conntrack/default.nix b/pkgs/development/libraries/libnetfilter_conntrack/default.nix
+index 1b4c471a2567..41245e6539f4 100644
+--- a/pkgs/development/libraries/libnetfilter_conntrack/default.nix
++++ b/pkgs/development/libraries/libnetfilter_conntrack/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libnetfilter_conntrack-${version}";
+-  version = "1.0.6";
++  version = "1.0.7";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/libnetfilter_conntrack/files/${name}.tar.bz2";
+-    sha256 = "1svzyf3rq9nbrcw1jsricgyhh7x1am8iqn6kjr6mzrw42810ik7g";
++    sha256 = "1dl9z50yny04xi5pymlykwmy6hcfc9p4nd7m47697zwxw98m6s1k";
+   };
+ 
+   buildInputs = [ libmnl ];
