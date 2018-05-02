@@ -1,17 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
-Date: Wed, 02 May 2018 20:30:20 +0000
-Message-ID: <39866.c386110787@nixpkgs.nixlore.dev>
-In-Reply-To: <39866@nixpkgs.nixlore.dev>
-References: <39866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: Fix darwin build
+Date: Wed, 02 May 2018 20:32:02 +0000
+Message-ID: <39879.c386111264@nixpkgs.nixlore.dev>
+In-Reply-To: <39879@nixpkgs.nixlore.dev>
+References: <39879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#issuecomment-386110787
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39879#issuecomment-386111264
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Nah, it's fine. I'll change the hash to a placeholder value and make the url dependent on the version, but leave it commented. 
-
-How's the gcc7->gcc8 switch looking with regards to broken packages?
+This is my mistake- libiconv should add the flag on its own. See ee08469d6cf45eaa9d592c097f154cd225fdb982.
