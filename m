@@ -1,37 +1,38 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] weechat: 2.0 -> 2.1
-Date: Wed, 02 May 2018 19:56:34 +0000
-Message-ID: <39878.patch.7cd7e4ce267f@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] weechat-matrix-bridge: 2018-01-10 -> 2017-03-29
+Date: Wed, 02 May 2018 19:56:35 +0000
+Message-ID: <39878.patch.f5268994be46@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/7cd7e4ce267faac9acfa2dd421d3583ec6f43d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/f5268994be469e66d0967d5a45eccb5e0976f690
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/weechat-matrix-bridge/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index b2ea28f0cf85..dec933489af9 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -29,12 +29,12 @@ let
-   weechat =
-     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
-     stdenv.mkDerivation rec {
--      version = "2.0";
-+      version = "2.1";
-       name = "weechat-${version}";
+diff --git a/pkgs/applications/networking/instant-messengers/weechat-matrix-bridge/default.nix b/pkgs/applications/networking/instant-messengers/weechat-matrix-bridge/default.nix
+index f1338bc0df35..85faebf95a3d 100644
+--- a/pkgs/applications/networking/instant-messengers/weechat-matrix-bridge/default.nix
++++ b/pkgs/applications/networking/instant-messengers/weechat-matrix-bridge/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, curl, fetchFromGitHub, cjson, olm, luaffi }:
  
-       src = fetchurl {
-         url = "http://weechat.org/files/src/weechat-${version}.tar.bz2";
--        sha256 = "0jd1l67k2k44xmfv0a71im3j4v0gss3a6bd5s84nj3f7lqnfmqdn";
-+        sha256 = "0fq68wgynv2c3319gmzi0lz4ln4yrrk755y5mbrlr7fc1sx7ffd8";
-       };
+ stdenv.mkDerivation {
+-  name = "weechat-matrix-bridge-2017-03-28";
++  name = "weechat-matrix-bridge-2018-01-10";
+   src = fetchFromGitHub {
+     owner = "torhve";
+     repo = "weechat-matrix-protocol-script";
+-    rev = "0052e7275ae149dc5241226391c9b1889ecc3c6b";
+-    sha256 = "14x58jd44g08sfnp1gx74gq2na527v5jjpsvv1xx4b8mixwy20hi";
++    rev = "a8e4ce04665c09ee7f24d6b319cd85cfb56dfbd7";
++    sha256 = "0822xcxvwanwm8qbzqhn3f1m6hhxs29pyf8lnv6v29bl8136vcq3";
+   };
  
-       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
+   patches = [
