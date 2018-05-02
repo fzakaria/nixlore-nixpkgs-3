@@ -1,57 +1,23 @@
-From: "Patrick Hilhorst" <philhorst@science.ru.nl>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gcc8: Removed X11 components, since they were only used by langJava
-Date: Wed, 02 May 2018 16:36:37 +0000
-Message-ID: <39866.patch.51ac1d8df08d@nixpkgs.nixlore.dev>
-In-Reply-To: <39866@nixpkgs.nixlore.dev>
-References: <39866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qscintilla: revert bump to fix the build
+Date: Wed, 02 May 2018 16:46:12 +0000
+Message-ID: <39860.c386043897@nixpkgs.nixlore.dev>
+In-Reply-To: <39860@nixpkgs.nixlore.dev>
+References: <39860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866/commits/51ac1d8df08d606ae5d8af95073bb74e330249f3
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39860#issuecomment-386043897
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/8/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+(short side note, I'm currently running `nox-review` to reduce the risk of breakage, but that may take some time)
 
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 16636f04982b..2465e6149c0a 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -12,12 +12,6 @@
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null
--, pkgconfig ? null
--, gtk2 ? null, libart_lgpl ? null
--, libX11 ? null, libXt ? null, libSM ? null, libICE ? null, libXtst ? null
--, libXrender ? null, xproto ? null, renderproto ? null, xextproto ? null
--, libXrandr ? null, libXi ? null, inputproto ? null, randrproto ? null
--, x11Support ? false
- , enableMultilib ? false
- , enablePlugin ? hostPlatform == buildPlatform # Whether to support user-supplied plug-ins
- , name ? "gcc"
-@@ -60,11 +54,6 @@ let version = "8.1.0";
-       }) */
-       ++ optional langFortran ../gfortran-driving.patch;
- 
--    xlibs = [
--      libX11 libXt libSM libICE libXtst libXrender libXrandr libXi
--      xproto renderproto xextproto inputproto randrproto
--    ];
--
-     /* Platform flags */
-     platformFlags = let
-         gccArch = targetPlatform.platform.gcc.arch or null;
-@@ -150,9 +139,6 @@ let version = "8.1.0";
- 
- in
- 
--# We need all these X libraries when building AWT with GTK+.
--assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
--
- stdenv.mkDerivation ({
-   name = "${name}${if stripped then "" else "-debug"}-${version}" + crossNameAddon;
- 
+> Added issue to blacklist this for nixpkgs-update
+
+This is definetely an appropriate measure to do for now I guess, however I think that the *core* issue behind the breakage we experience is a different one:
+
+several packages in `nixpkgs` live in the "main" set (e.g. `nixos.foo`), but have specialized derivations in meta pages (e.g. `nixos.metapackage.foo`).
+
+One example is `qscintilla` where the `qt5` derivation lives in `nixos.libsForQt5.qscintilla`, but the `qt4` derivation (which was obviously not tested) lives in `nixos.qscintilla`. Another specimen would be `dlib` with `nixos.dlib` and `nixos.pythonPackages.dlib` which use the same source. Unfortunately I don't know too much about how `nixpkgs-update` works ATM, but I guess that we'll have to enhance the testing logic a bit as this is definetely an avoidable issue :-)
