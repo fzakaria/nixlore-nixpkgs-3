@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 8.0.1 -> 8.0.2
-Date: Wed, 02 May 2018 23:30:21 +0000
-Message-ID: <39895.c386152237@nixpkgs.nixlore.dev>
-In-Reply-To: <39895@nixpkgs.nixlore.dev>
-References: <39895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnetfilter_conntrack: 1.0.6 -> 1.0.7
+Date: Wed, 02 May 2018 23:31:03 +0000
+Message-ID: <39884.c386152347@nixpkgs.nixlore.dev>
+In-Reply-To: <39884@nixpkgs.nixlore.dev>
+References: <39884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39895#issuecomment-386152237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39884#issuecomment-386152347
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39895&attempt_id=b5206feb-64e9-4eff-8b48-33f23a35503c)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39884&attempt_id=e9dafd2c-090f-46e9-a6a5-c997101b5913)
 
-Attempted: groonga
+Attempted: libnetfilter_conntrack
 
 Partial log (click to expand)
 ```
-/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/share/groonga/examples/dictionary/gene95/gene-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/share/groonga/examples/dictionary/init-db.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/share/groonga/examples/dictionary/edict/edict-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/share/groonga/examples/dictionary/eijiro/eijiro-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2...
-moving /nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/sbin/* to /nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/bin
-running install tests
-Groonga 8.0.2 [linux-gnu,x86_64,utf8,match-escalation-threshold=0,nfkc,mecab,onigmo,epoll]
-
-configure options: < '--disable-static' '--disable-dependency-tracking' '--prefix=/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2' 'CC=gcc' 'CXX=g++' 'PKG_CONFIG_PATH=/nix/store/dc0zpdsiy0ck1rfhqn2wiyz2gkhqjpkj-kytea-0.4.7/lib/pkgconfig:/nix/store/bskrr796ridvpsv49swrk8vxlmk4wpr6-libedit-20170329-3.1-dev/lib/pkgconfig:/nix/store/iljl2gmdhgx9m8dxj93jzrmm0c103ppv-ncurses-6.1-dev/lib/pkgconfig'>
+cannot build derivation '/nix/store/gp0kvnkk27ab3lhx6m3lszynm3vznk82-ed-1.14.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0nfd48wwlav82q80kxpp0s32z2n0fijm-findutils-4.6.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/sxc9q9pr9w6adc0ajmzzbr4f012x80m3-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/b55x28ydn31fkysck9brnsklcgsp8qdd-patch-2.7.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/dc59vn74sq78q38wvcvrh6rhhwnxg2yw-stdenv-linux.drv': 24 dependencies couldn't be built
+cannot build derivation '/nix/store/lvrvjmdgrrg8mz1q9q5yf8hjqvrhkkg8-libmnl-1.0.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/bq6acm4m69lbhw7dn9zyqp0x2cq5mi70-libnfnetlink-1.0.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/c1m4ggc9cinfj7rhqpmrn1nhg4zqg9qb-pkg-config-0.29.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/3mddhg1s9v9wkd9dbsq3fb0h8wz9vf3r-libnetfilter_conntrack-1.0.7.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/3mddhg1s9v9wkd9dbsq3fb0h8wz9vf3r-libnetfilter_conntrack-1.0.7.drv' failed
 ```
