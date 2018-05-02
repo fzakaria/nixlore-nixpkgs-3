@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remotebox: 2.4 -> 2.5
-Date: Wed, 02 May 2018 18:32:45 +0000
-Message-ID: <39868.merged.1525285965@nixpkgs.nixlore.dev>
-In-Reply-To: <39868@nixpkgs.nixlore.dev>
-References: <39868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
+Date: Wed, 02 May 2018 18:34:30 +0000
+Message-ID: <39866.c386077414@nixpkgs.nixlore.dev>
+In-Reply-To: <39866@nixpkgs.nixlore.dev>
+References: <39866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39868
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#issuecomment-386077414
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd0d2f448b3a4c5ae5b7f94458f8ae52a47c90f7.
+I vote getting this in the repository first, with separate PR for changing the default (and dealing with any breakage/fixes needed).
