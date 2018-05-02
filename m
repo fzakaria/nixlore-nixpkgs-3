@@ -1,15 +1,33 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge pull request #39674 from pstn/dehydrated-bump
-Date: Wed, 02 May 2018 19:57:45 +0000
-Message-ID: <39878.patch.e96dc327c840@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] gperftools: suppress compilation warning on macOS
+Date: Wed, 02 May 2018 19:57:46 +0000
+Message-ID: <39878.patch.6a560f499c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/e96dc327c84022afa98a898ca8d9c2e3fa24b56a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/6a560f499c5a1038a573ea961ef1d1166e1b3677
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e96dc327c84022afa98a898ca8d9c2e3fa24b56a is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/gperftools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index 2a2710531e06..de71704cff85 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace libtool --replace stdc++ c++
+   '';
+ 
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isDarwin "-D_XOPEN_SOURCE";
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [
++    "-D_XOPEN_SOURCE" "-Wno-aligned-allocation-unavailable"
++  ];
+ 
+   # some packages want to link to the static tcmalloc_minimal
+   # to drop the runtime dependency on gperftools
