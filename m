@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest-flake8: 1.0.0 -> 1.0.1
-Date: Wed, 02 May 2018 13:17:10 +0000
-Message-ID: <39815.merged.1525267030@nixpkgs.nixlore.dev>
-In-Reply-To: <39815@nixpkgs.nixlore.dev>
-References: <39815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchs3: allow to name the derivation output
+Date: Wed, 02 May 2018 13:19:22 +0000
+Message-ID: <39823.c385974757@nixpkgs.nixlore.dev>
+In-Reply-To: <39823@nixpkgs.nixlore.dev>
+References: <39823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39823#issuecomment-385974757
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166282e8264225467d9e1862ee5d8fdd68e8dfb1.
+I don't know about `impureEnvVars` or how it works but it sounds like a good idea to avoid storing credentials in .drvs.
