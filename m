@@ -1,79 +1,71 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] qpdfview: port to qt5
-Date: Wed, 02 May 2018 19:57:27 +0000
-Message-ID: <39878.patch.62eb285a621e@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] utox: 0.16.1 -> 0.17.0
+Date: Wed, 02 May 2018 19:57:28 +0000
+Message-ID: <39878.patch.8ce658796604@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/62eb285a621e1b09ea82387c15a817cf07d61d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/8ce6587966040ab03a2f7d1d26223bed59c65cbe
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qpdfview/default.nix | 24 ++++++++++++---------
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 15 insertions(+), 11 deletions(-)
+ .../instant-messengers/utox/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/qpdfview/default.nix b/pkgs/applications/misc/qpdfview/default.nix
-index e3e7ff950b0c..a4fd1d356746 100644
---- a/pkgs/applications/misc/qpdfview/default.nix
-+++ b/pkgs/applications/misc/qpdfview/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, qt4, pkgconfig, poppler_qt4, djvulibre, libspectre, cups
-+{stdenv, fetchurl, qmake, qtbase, qtsvg, pkgconfig, poppler_qt5, djvulibre, libspectre, cups
- , file, ghostscript
- }:
- let
-@@ -10,9 +10,9 @@ let
-     url="https://launchpad.net/qpdfview/trunk/${version}/+download/qpdfview-${version}.tar.gz";
-     sha256 = "0zysjhr58nnmx7ba01q3zvgidkgcqxjdj4ld3gx5fc7wzvl1dm7s";
+diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+index 9c208dd52a83..e139904fee53 100644
+--- a/pkgs/applications/networking/instant-messengers/utox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
+@@ -1,16 +1,18 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
+-, libXrender, fontconfig, libXext, libXft, utillinux, git, libsodium, libopus, check }:
++{ stdenv, lib, fetchFromGitHub, check, cmake, pkgconfig
++, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
++, libXrender, fontconfig, libXext, libXft, utillinux, libsodium, libopus }:
+ 
+ stdenv.mkDerivation rec {
+   name = "utox-${version}";
+ 
+-  version = "0.16.1";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "uTox";
+     repo   = "uTox";
+     rev    = "v${version}";
+-    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
++    sha256 = "12wbq883il7ikldayh8hm0cjfrkp45vn05xx9s1jbfz6gmkidyar";
++    fetchSubmodules = true;
    };
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ qmake pkgconfig ];
+ 
    buildInputs = [
--    qt4 poppler_qt4 djvulibre libspectre cups file ghostscript
-+    qtbase qtsvg poppler_qt5 djvulibre libspectre cups file ghostscript
+@@ -20,16 +22,20 @@ stdenv.mkDerivation rec {
    ];
- in
- stdenv.mkDerivation {
-@@ -21,13 +21,17 @@ stdenv.mkDerivation {
-   src = fetchurl {
-     inherit (s) url sha256;
-   };
--  configurePhase = ''
--    qmake *.pro
--    for i in *.pro; do 
--      qmake "$i" -o "Makefile.$(basename "$i" .pro)"
--    done
--    sed -e "s@/usr/@$out/@g" -i Makefile*
--  '';
-+  qmakeFlags = [
-+    "*.pro"
-+    "TARGET_INSTALL_PATH=${placeholder "out"}/bin"
-+    "PLUGIN_INSTALL_PATH=${placeholder "out"}/lib/qpdfview"
-+    "DATA_INSTALL_PATH=${placeholder "out"}/share/qpdfview"
-+    "MANUAL_INSTALL_PATH=${placeholder "out"}/share/man/man1"
-+    "ICON_INSTALL_PATH=${placeholder "out"}/share/icons/hicolor/scalable/apps"
-+    "LAUNCHER_INSTALL_PATH=${placeholder "out"}/share/applications"
-+    "APPDATA_INSTALL_PATH=${placeholder "out"}/share/appdata"
-+  ];
-+
-   meta = {
-     inherit (s) version;
-     description = "A tabbed document viewer";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9bbbbf396c5..34e13559c649 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18213,7 +18213,7 @@ with pkgs;
  
-   vimNox = lowPrio (vim_configurable.override { source = "vim-nox"; });
+   nativeBuildInputs = [
+-    cmake git pkgconfig check
++    check cmake pkgconfig
+   ];
  
--  qpdfview = callPackage ../applications/misc/qpdfview {};
-+  qpdfview = libsForQt5.callPackage ../applications/misc/qpdfview {};
+   cmakeFlags = [
+-    "-DENABLE_UPDATER=OFF"
+-  ] ++ stdenv.lib.optional (!doCheck) "-DENABLE_TESTS=OFF";
++    "-DENABLE_AUTOUPDATE=OFF"
++  ] ++ lib.optional (doCheck) "-DENABLE_TESTS=ON";
  
-   qtile = callPackage ../applications/window-managers/qtile {
-     inherit (xorg) libxcb;
+-  doCheck = true;
++  doCheck = stdenv.isLinux;
+ 
+-  checkTarget = "test";
++  checkPhase = ''
++    runHook preCheck
++    ctest -VV
++    runHook postCheck
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Lightweight Tox client";
