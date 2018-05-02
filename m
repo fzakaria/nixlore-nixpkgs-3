@@ -1,15 +1,15 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KolourPaint's can not browser the system files (Cannot talk to klauncher)
-Date: Mon, 30 Apr 2018 18:58:32 +0000
-Message-ID: <28113.closed.1525114712@nixpkgs.nixlore.dev>
-In-Reply-To: <28113@nixpkgs.nixlore.dev>
-References: <28113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration: use Net::DBus to retrieve the list of units
+Date: Wed, 02 May 2018 10:29:10 +0000
+Message-ID: <28206.c385933742@nixpkgs.nixlore.dev>
+In-Reply-To: <28206@nixpkgs.nixlore.dev>
+References: <28206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28113
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28206#issuecomment-385933742
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any remaining objections?
