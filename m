@@ -1,40 +1,53 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] rclone: 1.40 -> 1.41
-Date: Wed, 02 May 2018 19:57:30 +0000
-Message-ID: <39878.patch.841643796a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] darling: fix src
+Date: Wed, 02 May 2018 19:57:31 +0000
+Message-ID: <39878.patch.47a738339553@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/841643796a8efc8c3412eb7488646094cb607ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/47a738339553e5416e9edb4c5bc71c3497911fb1
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Darling has a case conflict which means that its src hash will be
+different between case sensitive and case insensitive file systems.
+This is not ideal and the only way around it is basically to remove
+the offending files from the output. I use fetchzip here to do that
+but I hope there is a better fix available eventually.
 ---
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/darling/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index aa2a971b15f6..405ff2fde735 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/darwin/darling/default.nix b/pkgs/os-specific/darwin/darling/default.nix
+index b9d806cded23..c1e29843147c 100644
+--- a/pkgs/os-specific/darwin/darling/default.nix
++++ b/pkgs/os-specific/darwin/darling/default.nix
+@@ -1,14 +1,19 @@
+-{stdenv, lib, fetchFromGitHub, cmake, bison, flex}:
++{stdenv, lib, fetchzip, cmake, bison, flex}:
  
- buildGoPackage rec {
-   name = "rclone-${version}";
--  version = "1.40";
-+  version = "1.41";
+ stdenv.mkDerivation rec {
+   pname = "darling";
+   name = pname;
  
-   goPackagePath = "github.com/ncw/rclone";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "ncw";
-     repo = "rclone";
-     rev = "v${version}";
--    sha256 = "01q9g5g4va1s91xzvxpq8lj9jcrbl66cik383cpxwmcv04qcqgw9";
-+    sha256 = "0kvqzrj7kbr9mhg023lkvk320qhkf4widcv6yph1cx701935brhr";
+-  src = fetchFromGitHub {
+-    repo = pname;
+-    owner = "darlinghq";
+-    rev = "d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b";
+-    sha256 = "1sdl0ysa3yfdvkq0x7vkdl64g7mcfy3qx70saf1d8rnhycbxjgjg";
++  src = fetchzip {
++    url = "https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz";
++    sha256 = "11b51fw47nl505h63bgx5kqiyhf3glhp1q6jkpb6nqfislnzzkrf";
++    postFetch = ''
++      # Get rid of case conflict
++      mkdir $out
++      cd $out
++      tar -xzf $downloadedFile --strip-components=1
++      rm -r $out/src/libm
++    '';
    };
  
-   outputs = [ "bin" "out" "man" ];
+   # only packaging sandbox for now
