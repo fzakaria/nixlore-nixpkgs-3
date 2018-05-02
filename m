@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzma: 5.2.3 -> 5.2.4
-Date: Wed, 02 May 2018 15:11:42 +0000
-Message-ID: <39859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzma: 5.2.3 -> 5.2.4
+Date: Wed, 02 May 2018 15:11:43 +0000
+Message-ID: <39859.patch.5c5ec6b2c3be@nixpkgs.nixlore.dev>
+In-Reply-To: <39859@nixpkgs.nixlore.dev>
+References: <39859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39859/commits/5c5ec6b2c3becc232162a5403b8b537de172096a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -79,11 +81,25 @@ These checks were done:
 - ran ‘/nix/store/04jcagznwznnhjq88jlr9pn28w2qvyqw-xz-5.2.4-bin/bin/lzmainfo --version’ and found version 5.2.4
 - found 5.2.4 with grep in /nix/store/04jcagznwznnhjq88jlr9pn28w2qvyqw-xz-5.2.4-bin
 - directory tree listing: https://gist.github.com/5bf57c36243ce0756cb390f685d22fdf
-
-
-
-cc @svanderburg for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39859
-base-commit: c377b21f83f6cc708584bcb4df9aeeb0bf08eca0
+ pkgs/tools/compression/xz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index da3a537da283..37c0c6d1c7e8 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xz-5.2.3";
++  name = "xz-5.2.4";
+ 
+   src = fetchurl {
+     url = "https://tukaani.org/xz/${name}.tar.bz2";
+-    sha256 = "1ha08wxcldgcl81021x5nhknr47s1p95ljfkka4sqah5w5ns377x";
++    sha256 = "1gxpayfagb4v7xfhs2w6h7k56c6hwwav1rk48bj8hggljlmgs4rk";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
