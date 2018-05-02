@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] umockdev: 0.11.2 -> 0.11.3
-Date: Wed, 02 May 2018 16:06:58 +0000
-Message-ID: <39864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umockdev: 0.11.2 -> 0.11.3
+Date: Wed, 02 May 2018 16:06:59 +0000
+Message-ID: <39864.patch.0b99416e5757@nixpkgs.nixlore.dev>
+In-Reply-To: <39864@nixpkgs.nixlore.dev>
+References: <39864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39864/commits/0b99416e575783b9603c71e6bf5ce3ba6bd407ba
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,27 @@ These checks were done:
 - ran ‘/nix/store/lzgyyshqfl8ma25ixvldaz40pscq30h4-umockdev-0.11.3/bin/umockdev-record --version’ and found version 0.11.3
 - found 0.11.3 with grep in /nix/store/lzgyyshqfl8ma25ixvldaz40pscq30h4-umockdev-0.11.3
 - directory tree listing: https://gist.github.com/3dcf7f53d51ca4a9c739e567456cb16f
-
-
-
-cc @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39864
-base-commit: 42d3b536c65176ad97d0c3047f563823b2235201
+ pkgs/development/libraries/umockdev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index fb43af362433..0f727a9be476 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "umockdev-${version}";
+-  version = "0.11.2";
++  version = "0.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "martinpitt";
+     repo = "umockdev";
+     rev = version;
+-    sha256 ="1dvhs9nkznlnagzjny61fh574g42c47b9s5hxsqdgqb51njawdg1";
++    sha256 ="1z101yw7clxz39im3y435s3rj1gna3kp0fkj9wd62vxqvk68lhik";
+   };
+ 
+   buildInputs = [ glib systemd libgudev ];
