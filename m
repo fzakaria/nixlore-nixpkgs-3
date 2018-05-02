@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webtorrent_desktop: 0.19.0 -> 0.20.0
-Date: Wed, 02 May 2018 15:34:54 +0000
-Message-ID: <39861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webtorrent_desktop: 0.19.0 -> 0.20.0
+Date: Wed, 02 May 2018 15:34:55 +0000
+Message-ID: <39861.patch.363d9888d0b9@nixpkgs.nixlore.dev>
+In-Reply-To: <39861@nixpkgs.nixlore.dev>
+References: <39861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39861/commits/363d9888d0b92b408fd318da11077323b0c474f6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.20.0 with grep in /nix/store/8fnyx3djgy1c7zx3qw88rnn3cn3nd5by-webtorrent-desktop-0.20.0
 - directory tree listing: https://gist.github.com/4f5e4c39966d009716488da050623a98
-
-
-
-cc @flokli for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39861
-base-commit: 42d3b536c65176ad97d0c3047f563823b2235201
+ pkgs/applications/video/webtorrent_desktop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/webtorrent_desktop/default.nix b/pkgs/applications/video/webtorrent_desktop/default.nix
+index bb519ef3dab0..b03ca2328b39 100644
+--- a/pkgs/applications/video/webtorrent_desktop/default.nix
++++ b/pkgs/applications/video/webtorrent_desktop/default.nix
+@@ -39,13 +39,13 @@
+     ]);
+   in stdenv.mkDerivation rec {
+     name = "webtorrent-desktop-${version}";
+-    version = "0.19.0";
++    version = "0.20.0";
+ 
+     src =
+       if stdenv.system == "x86_64-linux" then
+         fetchurl {
+-          url = "https://github.com/webtorrent/webtorrent-desktop/releases/download/v0.19.0/webtorrent-desktop_${version}-1_amd64.deb";
+-          sha256 = "0v4fgvf8qgxjwg5kz30pcxl71pi9rri0l3cy20pid07rdd6r4sgd";
++          url = "https://github.com/webtorrent/webtorrent-desktop/releases/download/v0.20.0/webtorrent-desktop_${version}-1_amd64.deb";
++          sha256 = "1kkrnbimiip5pn2nwpln35bbdda9gc3cgrjwphq4fqasbjf2781k";
+         }
+         else
+           throw "Webtorrent is not currently supported on ${stdenv.system}";
