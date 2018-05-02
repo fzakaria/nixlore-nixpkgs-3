@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnftnl: 1.0.9 -> 1.1.0
-Date: Wed, 02 May 2018 22:46:36 +0000
-Message-ID: <39880.merged.1525301196@nixpkgs.nixlore.dev>
-In-Reply-To: <39880@nixpkgs.nixlore.dev>
-References: <39880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 1.14.1 -> 1.14.2
+Date: Wed, 02 May 2018 22:46:56 +0000
+Message-ID: <39893.c386144744@nixpkgs.nixlore.dev>
+In-Reply-To: <39893@nixpkgs.nixlore.dev>
+References: <39893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39880
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39893#issuecomment-386144744
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e9c38095c620fd03f023d14bd10efab792f348f9.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39893&attempt_id=94bdf8bb-7457-46e4-921e-9ac94657aa28)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: iosevka
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
