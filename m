@@ -1,33 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] gperftools: suppress compilation warning on macOS
-Date: Wed, 02 May 2018 19:57:46 +0000
-Message-ID: <39878.patch.6a560f499c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #39702 from samueldr/dbeaver/5.0.4
+Date: Wed, 02 May 2018 19:57:47 +0000
+Message-ID: <39878.patch.f5dd1b28e9c1@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/6a560f499c5a1038a573ea961ef1d1166e1b3677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/f5dd1b28e9c128244889cf2ba5a4ed7a18b8e6ee
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gperftools/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-index 2a2710531e06..de71704cff85 100644
---- a/pkgs/development/libraries/gperftools/default.nix
-+++ b/pkgs/development/libraries/gperftools/default.nix
-@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
-     substituteInPlace libtool --replace stdc++ c++
-   '';
- 
--  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isDarwin "-D_XOPEN_SOURCE";
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [
-+    "-D_XOPEN_SOURCE" "-Wno-aligned-allocation-unavailable"
-+  ];
- 
-   # some packages want to link to the static tcmalloc_minimal
-   # to drop the runtime dependency on gperftools
+[nixlore: commit f5dd1b28e9c128244889cf2ba5a4ed7a18b8e6ee is a merge and has no patch of its own.]
