@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnftnl: 1.0.9 -> 1.1.0
-Date: Wed, 02 May 2018 20:33:52 +0000
-Message-ID: <39880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnftnl: 1.0.9 -> 1.1.0
+Date: Wed, 02 May 2018 20:33:53 +0000
+Message-ID: <39880.patch.2f96179d7c83@nixpkgs.nixlore.dev>
+In-Reply-To: <39880@nixpkgs.nixlore.dev>
+References: <39880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39880/commits/2f96179d7c83c5064589f9054bcce644d9095407
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.1.0 with grep in /nix/store/y9gq6j60kx9ya2aj2wgbfc73siq6fhn6-libnftnl-1.1.0
 - directory tree listing: https://gist.github.com/c99e0a7414adaa7a40543678fd581602
-
-
-
-cc @wkennington @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39880
-base-commit: 2848bc31d413f45f5f1fa1ff69111d50cd49c592
+ pkgs/development/libraries/libnftnl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
+index ad8c7626661e..6570d1eb3c0e 100644
+--- a/pkgs/development/libraries/libnftnl/default.nix
++++ b/pkgs/development/libraries/libnftnl/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, libmnl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.9";
++  version = "1.1.0";
+   name = "libnftnl-${version}";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/libnftnl/files/${name}.tar.bz2";
+-    sha256 = "0d9nkdbdck8sg6msysqyv3m9kjr9sjif5amf26dfa0g3mqjdihgy";
++    sha256 = "0v4gywcjvv2vg4zk632al1zv3ad0lx87nshynv110l8n3fhsq3pc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
