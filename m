@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: 1.10.1 -> 1.10.2
-Date: Wed, 02 May 2018 23:04:38 +0000
-Message-ID: <39894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: 1.10.1 -> 1.10.2
+Date: Wed, 02 May 2018 23:04:39 +0000
+Message-ID: <39894.patch.59c22bf3a12f@nixpkgs.nixlore.dev>
+In-Reply-To: <39894@nixpkgs.nixlore.dev>
+References: <39894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39894/commits/59c22bf3a12f4187169e9c1fcb741cc7556b2b7a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/w2wgdl5ljbx1fq6iwlavrl4nzbchq954-go-1.10.2/bin/go help’ got 0 exit code
 - found 1.10.2 with grep in /nix/store/w2wgdl5ljbx1fq6iwlavrl4nzbchq954-go-1.10.2
 - directory tree listing: https://gist.github.com/249bfa4dc4d10281576f20de902e501a
-
-
-
-cc @cstrahan @orivej @velovix @mic92 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39894
-base-commit: e9c38095c620fd03f023d14bd10efab792f348f9
+ pkgs/development/compilers/go/1.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index 69184744307d..a6639d643dcf 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.10.1";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "1wqwy52ibb343a4v7b9q26xa6r5jk4khfxd90wbpcayws8cxly8m";
++    sha256 = "1lbxnlj5l9i8k1dg33dh8ndx9vspk9dkpcbg06jbbswy6kadmx6f";
+   };
+ 
+   # perl is used for testing go vet
