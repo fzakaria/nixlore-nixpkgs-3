@@ -1,21 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
-Date: Wed, 02 May 2018 19:46:22 +0000
-Message-ID: <39866.c386098050@nixpkgs.nixlore.dev>
-In-Reply-To: <39866@nixpkgs.nixlore.dev>
-References: <39866@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] ncurses: Fix shared library extension on darwin
+Date: Wed, 02 May 2018 19:56:14 +0000
+Message-ID: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#issuecomment-386098050
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider adding these commits:
-* add cc-wrapper variants for gcc8: https://github.com/dtzWill/nixpkgs/commit/9ecd2e2e04df3ee3f90a46a42685f86d23d38829
-* drop self-tests patch as it doesn't apply, we'll see how things work!
-https://github.com/dtzWill/nixpkgs/commit/ec4a46098c3fcd9e6abb78791cff16f66e75fdb0
+###### Motivation for this change
+This fixes #36898.
 
-(for testing purposes I made a branch that contains this as well as setting gcc8 as default: 
-https://github.com/dtzWill/nixpkgs/commits/experimental/gcc8)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39878
+base-commit: 3513034208aac88004e4798020cb66540a77ddad
