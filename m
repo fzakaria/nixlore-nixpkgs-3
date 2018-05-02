@@ -1,40 +1,33 @@
-From: "Philipp Steinpass" <philipp@xndr.de>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] dehydrated: 0.6.1 -> 0.6.2
-Date: Wed, 02 May 2018 19:57:05 +0000
-Message-ID: <39878.patch.2085b88c01ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] chromium: skia patch appears to be still needed with 66 on aarch64
+Date: Wed, 02 May 2018 19:57:06 +0000
+Message-ID: <39878.patch.a07881c8b83e@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/2085b88c01ed49b9d3d1fbc7e234cfb217fe14fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/a07881c8b83ecf08d1cca03d9c185fd940fe23f1
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Cc @chaoflow @bendlas
+Replaces #39628
 ---
- pkgs/tools/admin/dehydrated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/dehydrated/default.nix b/pkgs/tools/admin/dehydrated/default.nix
-index d4211328b959..38b70d1b5d07 100644
---- a/pkgs/tools/admin/dehydrated/default.nix
-+++ b/pkgs/tools/admin/dehydrated/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, bash, coreutils, curl, diffutils, gawk, gnugrep, gnused, openssl, makeWrapper, fetchFromGitHub }:
- let
-   pkgName = "dehydrated";
--  version = "0.6.1";
-+  version = "0.6.2";
- in
- stdenv.mkDerivation rec {
-   name = pkgName + "-" + version;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "lukas2511";
-     repo = "dehydrated";
-     rev = "v${version}";
--    sha256 = "0390fnycl3l4yqacwvaf7dp08rx2vvs27s06q7b478qzrn59flz4";
-+    sha256 = "19d4kam0dl6l9wfd0v54w4d085jdgi1ljksnqpjj67d6sm23f2l4";
-   };
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index b591d5d7ba0c..ad28d829157b 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -160,7 +160,7 @@ let
+         sha256 = "0dc4cmd05qjqyihrd4qb34kz0jlapjgah8bzgnvxf9m4791w062z";
+       })
+     ] ++ optional enableWideVine ./patches/widevine.patch
+-      ++ optionals (stdenv.isAarch64 && versionRange "65" "66") [
++      ++ optionals (stdenv.isAarch64 && versionRange "65" "67") [
+         ./patches/skia_buildfix.patch
+     ];
  
-   buildInputs = [ makeWrapper ];
