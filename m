@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: 1.14.1 -> 1.14.2
-Date: Wed, 02 May 2018 22:34:40 +0000
-Message-ID: <39893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: 1.14.1 -> 1.14.2
+Date: Wed, 02 May 2018 22:34:41 +0000
+Message-ID: <39893.patch.2546c801a1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <39893@nixpkgs.nixlore.dev>
+References: <39893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39893/commits/2546c801a1c6189a9882b26cfe1b31afe5651794
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.14.2 with grep in /nix/store/57g5hfljvvnlp3pzvvg16rxp8izrdh7q-iosevka-1.14.2
 - directory tree listing: https://gist.github.com/36df1a4bd1bda5184b07e7bbd902e1b4
-
-
-
-cc @cstrahan @jfrankenau @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39893
-base-commit: 6fc670b00d36300c5b000d5c735f2796810a4c0b
+ pkgs/data/fonts/iosevka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index ad2485dc4b8c..657eb80c5392 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -26,13 +26,13 @@ in
+ let pname = if set != null then "iosevka-${set}" else "iosevka"; in
+ 
+ let
+-  version = "1.14.1";
++  version = "1.14.2";
+   name = "${pname}-${version}";
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo ="Iosevka";
+     rev = "v${version}";
+-    sha256 = "0m6kj1zfv9w6lyykhsfqdx2a951k8qa76licqikz5spm13n22z43";
++    sha256 = "18vh5rjffqgiliyfia40lh7cygz6fv3rwgq28fxl26i9sc95qsqd";
+   };
+ in
+ 
