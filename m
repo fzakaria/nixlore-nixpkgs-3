@@ -1,17 +1,15 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE not showing any window borders in 18.03
-Date: Wed, 02 May 2018 01:54:29 +0000
-Message-ID: <38870.c385842149@nixpkgs.nixlore.dev>
-In-Reply-To: <38870@nixpkgs.nixlore.dev>
-References: <38870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Wed, 02 May 2018 12:03:07 +0000
+Message-ID: <38767.c385954564@nixpkgs.nixlore.dev>
+In-Reply-To: <38767@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38870#issuecomment-385842149
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-385954564
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My error was likely related to qt versions. Fixed by removing version of spectacle  which was more recent than expected for the release I was on (spectacle was version 18.04 from unstable, expected version was 17.12 or earlier). The segfault was coming in from a plugin inside qtbase.
-
-So this _might_ be related as there may be other errors with qt versions, as mentioned in the other issue.
+Haven't been able to get this to run. Something about `chdir path not found` in the logs. Would be nice if it said what path that is. Guess I'll have to `strace` this thing to find out.
