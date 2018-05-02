@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remotebox: 2.4 -> 2.5
-Date: Wed, 02 May 2018 17:22:43 +0000
-Message-ID: <39868.c386054892@nixpkgs.nixlore.dev>
-In-Reply-To: <39868@nixpkgs.nixlore.dev>
-References: <39868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 10.6.0 -> 10.7.1
+Date: Wed, 02 May 2018 17:23:53 +0000
+Message-ID: <39870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39868#issuecomment-386054892
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39870
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39868&attempt_id=0b8b69e4-8a23-44bc-946e-d3958634ef10)
+###### Motivation for this change
 
-Attempted: remotebox
+Update to latest version.
 
-Partial log (click to expand)
-```
-'share/remotebox/rbox_lists.pl' -> '/nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/share/remotebox/rbox_lists.pl'
-mkdir: created directory '/nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/share/applications'
-'packagers-readme/remotebox.desktop' -> '/nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/share/applications/remotebox.desktop'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/bin
-patching script interpreter paths in /nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5
-/nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5/bin/.remotebox-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/cxdmh98g0lvl1dyq304c1lq7f90dh01f-perl-5.24.3/bin/perl"
-checking for references to /build in /nix/store/lqc90dpw05j8jvi8n0klma3cipg70h6l-remotebox-2.5...
-```
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v10.7.1/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39870
+base-commit: 89e995d215172f3d1dccbb7eb13c2a5703ad1840
