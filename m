@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbson: 1.9.4 -> 1.9.5
-Date: Wed, 02 May 2018 22:19:25 +0000
-Message-ID: <39892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbson: 1.9.4 -> 1.9.5
+Date: Wed, 02 May 2018 22:19:26 +0000
+Message-ID: <39892.patch.084259882075@nixpkgs.nixlore.dev>
+In-Reply-To: <39892@nixpkgs.nixlore.dev>
+References: <39892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39892/commits/0842598820755ad57f0189e0421094234388e0d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.9.5 with grep in /nix/store/lmn0g67a9wq9f8mg7v2afh111gmsbv6c-libbson-1.9.5
 - directory tree listing: https://gist.github.com/ef0187572a2c4e53759a875695c4d6ea
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39892
-base-commit: 6fc670b00d36300c5b000d5c735f2796810a4c0b
+ pkgs/development/libraries/libbson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbson/default.nix b/pkgs/development/libraries/libbson/default.nix
+index 6b370f46e70d..6244c3a351e7 100644
+--- a/pkgs/development/libraries/libbson/default.nix
++++ b/pkgs/development/libraries/libbson/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libbson-${version}";
+-  version = "1.9.4";
++  version = "1.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "libbson";
+     rev = version;
+-    sha256 = "01lyikbpqky1ib8g4vhwpb5rjwyzm6g1z24z8m73lk4vcdl65190";
++    sha256 = "16rmzxhhmbvhp4q6qac5j9c74z2pcg5raag5w16mynzikdd2l05b";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
