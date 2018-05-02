@@ -1,17 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GDM wayland improvements
-Date: Wed, 02 May 2018 21:28:09 +0000
-Message-ID: <39615.c386127169@nixpkgs.nixlore.dev>
-In-Reply-To: <39615@nixpkgs.nixlore.dev>
-References: <39615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsass: 3.5.3 -> 3.5.4
+Date: Wed, 02 May 2018 21:29:18 +0000
+Message-ID: <39885.c386127444@nixpkgs.nixlore.dev>
+In-Reply-To: <39885@nixpkgs.nixlore.dev>
+References: <39885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39615#issuecomment-386127169
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39885#issuecomment-386127444
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, looks like the plymouth service was underspecified. As can bee seen from the service files in the plymouth derivation `plymouth-quit-wait.service` should be wanted by `multi-user.target`. Adding this solves the issue for me (and makes the plymouth -> gdm transition smooth, which I'm pretty sure wasn't the case before).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39885&attempt_id=f28577c8-b6ec-4a91-b955-990591357730)
 
-~Pretty confident this should do it~: https://github.com/hedning/nixpkgs/commit/8081ea36480438b8b455cc78d9d37e9ea0774bc1
+Attempted: libsass
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/libsass-3.5.4'
+make[1]: Leaving directory '/build/libsass-3.5.4'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4
+shrinking /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4/lib/libsass.so.1.0.0
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4/lib
+patching script interpreter paths in /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4
+checking for references to /build in /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4...
+/nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4
+```
