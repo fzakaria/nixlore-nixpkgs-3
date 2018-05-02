@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groonga: 8.0.1 -> 8.0.2
-Date: Wed, 02 May 2018 23:12:45 +0000
-Message-ID: <39895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groonga: 8.0.1 -> 8.0.2
+Date: Wed, 02 May 2018 23:12:46 +0000
+Message-ID: <39895.patch.8b4d3ed1ef94@nixpkgs.nixlore.dev>
+In-Reply-To: <39895@nixpkgs.nixlore.dev>
+References: <39895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39895/commits/8b4d3ed1ef94ef08f654d50451e10fbc7a69b390
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2/bin/groonga-httpd -h’ got 0 exit code
 - found 8.0.2 with grep in /nix/store/av4a5br78r73h7r6mlbqg3zxi9lksskq-groonga-8.0.2
 - directory tree listing: https://gist.github.com/9a3a3eb436d26334ce117be25e74b45c
-
-
-
-cc @ericsagnes for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39895
-base-commit: 51c13292bd413614a981fb4381ac8063baed14ec
+ pkgs/servers/search/groonga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
+index 063ad8c3f576..a4b2418f58c9 100644
+--- a/pkgs/servers/search/groonga/default.nix
++++ b/pkgs/servers/search/groonga/default.nix
+@@ -7,11 +7,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name    = "groonga-${version}";
+-  version = "8.0.1";
++  version = "8.0.2";
+ 
+   src = fetchurl {
+     url    = "http://packages.groonga.org/source/groonga/${name}.tar.gz";
+-    sha256 = "074r71dcv1l8rm6an7b8iyfpcxbk00iysmzszssknqg8mrqvsphg";
++    sha256 = "0bsf4dbgbddij49xg6d6kl9kb1m5ywdyc1w1xz2giisqk1hdwsz4";
+   };
+ 
+   buildInputs = with stdenv.lib;
