@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools.pullImage: Skopeo pulls images by digest
-Date: Wed, 02 May 2018 19:32:22 +0000
-Message-ID: <38371.merged.1525289542@nixpkgs.nixlore.dev>
-In-Reply-To: <38371@nixpkgs.nixlore.dev>
-References: <38371@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Oni (react based IDE)
+Date: Wed, 02 May 2018 21:36:28 +0000
+Message-ID: <38231.c386129174@nixpkgs.nixlore.dev>
+In-Reply-To: <38231@nixpkgs.nixlore.dev>
+References: <38231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38371
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-386129174
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35dcb12804700c15fb398e1dce6ad8d5995929c.
+@teto yeah I switched my laptop from NixOS to debian because of the install problems, Oni is awesome. Tried doing a nix package with the binary as described by @johnchildren but had no joy.
