@@ -1,42 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] haskell-c2hs: drop hacky override and try the current version again
-Date: Wed, 02 May 2018 19:56:17 +0000
-Message-ID: <39878.patch.8564e93d2d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] haskell-hspec-smallcheck: use latest version for ghc-8.4.x to fix the build
+Date: Wed, 02 May 2018 19:56:18 +0000
+Message-ID: <39878.patch.9f144e857870@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/8564e93d2d695c08b1cfd8f5df9e6ca3928ead4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/9f144e857870d706e85c6655d563258a291c3963
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix        | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ec8e7a1bc2b7..8c7ef561f171 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -845,17 +845,8 @@ self: super: {
-   # missing dependencies: Glob >=0.7.14 && <0.8, data-fix ==0.0.4
-   stack2nix = doJailbreak super.stack2nix;
- 
--  # Hacks to work around https://github.com/haskell/c2hs/issues/192.
--  c2hs = (overrideCabal super.c2hs {
--    version = "0.26.2-28-g8b79823";
--    doCheck = false;
--    src = pkgs.fetchFromGitHub {
--      owner = "deech";
--      repo = "c2hs";
--      rev = "8b79823c32e234c161baec67fdf7907952ca62b8";
--      sha256 = "0hyrcyssclkdfcw2kgcark8jl869snwnbrhr9k0a9sbpk72wp7nz";
--    };
--  });
-+  # Work around https://github.com/haskell/c2hs/issues/192.
-+  c2hs = dontCheck super.c2hs;
- 
-   # Needs pginit to function and pgrep to verify.
-   tmp-postgres = overrideCabal super.tmp-postgres (drv: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 2440e3b7a9dc..da65c2698228 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -558,6 +558,7 @@ self: super: {
+   brick = self.brick_0_36_2;
+   HaTeX = self.HaTeX_3_19_0_0;
+   hpack = self.hpack_0_28_2;
++  hspec-smallcheck = self.hspec-smallcheck_0_5_2;
+   matrix = self.matrix_0_3_6_1;
+   pandoc = self.pandoc_2_2;
+   pandoc-types = self.pandoc-types_1_17_4_2;
