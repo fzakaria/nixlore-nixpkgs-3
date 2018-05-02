@@ -1,15 +1,33 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: fix bool to string coercion
-Date: Wed, 02 May 2018 14:18:21 +0000
-Message-ID: <39856.merged.1525270701@nixpkgs.nixlore.dev>
-In-Reply-To: <39856@nixpkgs.nixlore.dev>
-References: <39856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: 20.1 -> 20.2
+Date: Wed, 02 May 2018 14:31:32 +0000
+Message-ID: <39858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39856
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39858
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27eb2859f270c55d06d2f5a256351576b20b5ec6.
+###### Motivation for this change
+
+cjdns minor updates
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39858
+base-commit: 27eb2859f270c55d06d2f5a256351576b20b5ec6
