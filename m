@@ -1,70 +1,40 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] toxvpn: 2017-06-25 -> 2018-04-17
-Date: Wed, 02 May 2018 19:57:29 +0000
-Message-ID: <39878.patch.8811d1d384d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] rclone: 1.40 -> 1.41
+Date: Wed, 02 May 2018 19:57:30 +0000
+Message-ID: <39878.patch.841643796a8e@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/8811d1d384d38962927450cf8f69d675f72ee80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/841643796a8efc8c3412eb7488646094cb607ef7
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/toxvpn/default.nix | 19 ++++++++-----------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 9 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/toxvpn/default.nix b/pkgs/tools/networking/toxvpn/default.nix
-index c7fa1c7a2719..ccb9f3bc0d6b 100644
---- a/pkgs/tools/networking/toxvpn/default.nix
-+++ b/pkgs/tools/networking/toxvpn/default.nix
-@@ -1,25 +1,22 @@
- { stdenv, fetchFromGitHub, cmake, nlohmann_json,
--libtoxcore, libsodium, systemd, libcap, zeromq }:
-+  libtoxcore, libsodium, libcap, zeromq,
-+  systemd ? null }:
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index aa2a971b15f6..405ff2fde735 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -2,7 +2,7 @@
  
- with stdenv.lib;
+ buildGoPackage rec {
+   name = "rclone-${version}";
+-  version = "1.40";
++  version = "1.41";
  
--let
--  systemdOrNull = if stdenv.system == "x86_64-darwin" then null else systemd;
--  if_systemd = optional (systemdOrNull != null);
--in stdenv.mkDerivation rec {
--  name = "toxvpn-${version}";
--  version = "2017-06-25";
-+stdenv.mkDerivation rec {
-+  name = "toxvpn-2018-04-17";
+   goPackagePath = "github.com/ncw/rclone";
  
-   src = fetchFromGitHub {
-     owner  = "cleverca22";
-     repo   = "toxvpn";
--    rev    = "7bd6f169d69c511affa8c9672e8f794e4e205a44";
--    sha256 = "1km8hkrxmrnca1b49vbw5kyldayaln5plvz78vhf8325r6c5san0";
-+    rev    = "dc766f98888f500ea51f002f59007eac3f3a0a06";
-+    sha256 = "19br3fmrdm45fvymj9kvwikkn8m657yd5fkhx6grv35ckrj83mxz";
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "ncw";
+     repo = "rclone";
+     rev = "v${version}";
+-    sha256 = "01q9g5g4va1s91xzvxpq8lj9jcrbl66cik383cpxwmcv04qcqgw9";
++    sha256 = "0kvqzrj7kbr9mhg023lkvk320qhkf4widcv6yph1cx701935brhr";
    };
  
-   buildInputs = [ libtoxcore nlohmann_json libsodium zeromq ]
--    ++ if_systemd systemd
--    ++ optional (stdenv.system != "x86_64-darwin") libcap;
-+    ++ optionals stdenv.isLinux [ libcap systemd ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = optional stdenv.isLinux [ "-DSYSTEMD=1" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9224ecbe66e..c60f99b82cb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5220,7 +5220,7 @@ with pkgs;
- 
-   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
- 
--  toxvpn = callPackage ../tools/networking/toxvpn { };
-+  toxvpn = callPackage ../tools/networking/toxvpn { libtoxcore = libtoxcore_0_1; };
- 
-   tpmmanager = callPackage ../applications/misc/tpmmanager { };
- 
+   outputs = [ "bin" "out" "man" ];
