@@ -1,62 +1,15 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] netbsd.games: disable more games on darwin
-Date: Wed, 02 May 2018 19:57:16 +0000
-Message-ID: <39878.patch.0be563713997@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge pull request #39636 from matthewbauer/netbsd
+Date: Wed, 02 May 2018 19:57:17 +0000
+Message-ID: <39878.patch.d7e563779184@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/0be5637139970d5ae6aef1999769b600765a95f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/d7e563779184a832ca371ca964b7b690e63c11ab
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/netbsd/default.nix | 33 +++++++++++++++----------
- 1 file changed, 20 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 343b61bab383..ecd09eaff807 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -381,19 +381,26 @@ in rec {
-       # to build but need to look at how to implement stuff in
-       # Linux. macOS is missing gettime. TODO try to get these
-       # working.
--      substituteInPlace Makefile \
--        ${lib.optionalString stdenv.isDarwin "--replace adventure ''"} \
--        --replace atc "" \
--        --replace boggle "" \
--        --replace dm "" \
--        --replace fortune "" \
--        --replace hunt "" \
--        --replace larn "" \
--        --replace phantasia "" \
--        --replace rogue "" \
--        --replace sail "" \
--        --replace trek "" \
--        --replace dab ""
-+      disableGame() {
-+        substituteInPlace Makefile --replace $1 ""
-+      }
-+
-+      disableGame atc
-+      disableGame boggle
-+      disableGame dm
-+      disableGame fortune
-+      disableGame hunt
-+      disableGame larn
-+      disableGame phantasia
-+      disableGame rogue
-+      disableGame sail
-+      disableGame trek
-+      disableGame dab
-+      ${lib.optionalString stdenv.isDarwin "disableGame adventure"}
-+      ${lib.optionalString stdenv.isDarwin "disableGame factor"}
-+      ${lib.optionalString stdenv.isDarwin "disableGame gomoku"}
-+      ${lib.optionalString stdenv.isDarwin "disableGame mille"}
-+
-       substituteInPlace Makefile.inc \
-         --replace 2555 555 \
-         --replace 2550 550
+[nixlore: commit d7e563779184a832ca371ca964b7b690e63c11ab is a merge and has no patch of its own.]
