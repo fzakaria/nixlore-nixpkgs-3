@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsass: 3.5.3 -> 3.5.4
-Date: Wed, 02 May 2018 21:09:11 +0000
-Message-ID: <39885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsass: 3.5.3 -> 3.5.4
+Date: Wed, 02 May 2018 21:09:12 +0000
+Message-ID: <39885.patch.7abea30fef8d@nixpkgs.nixlore.dev>
+In-Reply-To: <39885@nixpkgs.nixlore.dev>
+References: <39885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39885/commits/7abea30fef8da86abae2b52d496cfe82454adfd5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.5.4 with grep in /nix/store/xyyfnl8z6bsziqyibdk7am96h1dz8yiz-libsass-3.5.4
 - directory tree listing: https://gist.github.com/68655a774ee14cf658d685eec8c1ab27
-
-
-
-cc @codyopel @offlinehacker for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39885
-base-commit: 1f52bfb67cfb0c2ceec862e1aab9f5667c9100ee
+ pkgs/development/libraries/libsass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsass/default.nix b/pkgs/development/libraries/libsass/default.nix
+index 3afe0e905e74..8168ff0edae4 100644
+--- a/pkgs/development/libraries/libsass/default.nix
++++ b/pkgs/development/libraries/libsass/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libsass-${version}";
+-  version = "3.5.3";
++  version = "3.5.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/sass/libsass/archive/${version}.tar.gz";
+-    sha256 = "1lfdq2ahskf9yd0m71jlx3r4n6a0dhg4wxpnwbrvj2a23k7db7zi";
++    sha256 = "0w47hvzmbdpbjx8j83wn8dwcvglpab8abkszf9xfzrpqvb6wnqaz";
+   };
+ 
+   patchPhase = ''
