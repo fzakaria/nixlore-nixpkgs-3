@@ -1,42 +1,62 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] hplip: 3.17.11 -> 3.18.3
-Date: Wed, 02 May 2018 19:57:15 +0000
-Message-ID: <39878.patch.8a07916fa965@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] netbsd.games: disable more games on darwin
+Date: Wed, 02 May 2018 19:57:16 +0000
+Message-ID: <39878.patch.0be563713997@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/8a07916fa965d752d929890c4621823401862ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/0be5637139970d5ae6aef1999769b600765a95f6
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/hplip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/bsd/netbsd/default.nix | 33 +++++++++++++++----------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index b18ae7762df2..91be6cf743a4 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -11,16 +11,16 @@
- let
- 
-   name = "hplip-${version}";
--  version = "3.17.11";
-+  version = "3.18.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hplip/${name}.tar.gz";
--    sha256 = "0xda7x7xxjvzn1l0adlvbwcw21crq1r3r79bkf94q3m5i6abx49g";
-+    sha256 = "0x5xs86v18w46rxz5whc15bl4fb7p4km6xqjpwzclp83nl7rl01y";
-   };
- 
-   plugin = fetchurl {
-     url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
--    sha256 = "0vqhwqc33vxncdhbzdchbgrcrxvkwnp7rc2hkswwn9da112s0c9w";
-+    sha256 = "11nc3cifhd2h2c7p0dr2jjzrg3fd5j43ih1wy0m186l6wcgdjssw";
-   };
- 
-   hplipState = substituteAll {
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index 343b61bab383..ecd09eaff807 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -381,19 +381,26 @@ in rec {
+       # to build but need to look at how to implement stuff in
+       # Linux. macOS is missing gettime. TODO try to get these
+       # working.
+-      substituteInPlace Makefile \
+-        ${lib.optionalString stdenv.isDarwin "--replace adventure ''"} \
+-        --replace atc "" \
+-        --replace boggle "" \
+-        --replace dm "" \
+-        --replace fortune "" \
+-        --replace hunt "" \
+-        --replace larn "" \
+-        --replace phantasia "" \
+-        --replace rogue "" \
+-        --replace sail "" \
+-        --replace trek "" \
+-        --replace dab ""
++      disableGame() {
++        substituteInPlace Makefile --replace $1 ""
++      }
++
++      disableGame atc
++      disableGame boggle
++      disableGame dm
++      disableGame fortune
++      disableGame hunt
++      disableGame larn
++      disableGame phantasia
++      disableGame rogue
++      disableGame sail
++      disableGame trek
++      disableGame dab
++      ${lib.optionalString stdenv.isDarwin "disableGame adventure"}
++      ${lib.optionalString stdenv.isDarwin "disableGame factor"}
++      ${lib.optionalString stdenv.isDarwin "disableGame gomoku"}
++      ${lib.optionalString stdenv.isDarwin "disableGame mille"}
++
+       substituteInPlace Makefile.inc \
+         --replace 2555 555 \
+         --replace 2550 550
