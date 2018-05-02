@@ -1,30 +1,46 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] haskell-hspec-smallcheck: use latest version for ghc-8.4.x to fix the build
-Date: Wed, 02 May 2018 19:56:18 +0000
-Message-ID: <39878.patch.9f144e857870@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] zerotierone: 1.2.4 -> 1.2.8
+Date: Wed, 02 May 2018 19:56:19 +0000
+Message-ID: <39878.patch.65adfc73ad62@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/9f144e857870d706e85c6655d563258a291c3963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/65adfc73ad6226c01d80ed2a19aefd02225e453d
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/networking/zerotierone/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 2440e3b7a9dc..da65c2698228 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -558,6 +558,7 @@ self: super: {
-   brick = self.brick_0_36_2;
-   HaTeX = self.HaTeX_3_19_0_0;
-   hpack = self.hpack_0_28_2;
-+  hspec-smallcheck = self.hspec-smallcheck_0_5_2;
-   matrix = self.matrix_0_3_6_1;
-   pandoc = self.pandoc_2_2;
-   pandoc-types = self.pandoc-types_1_17_4_2;
+diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+index 77df8cbf6f7d..ec6c9c196788 100644
+--- a/pkgs/tools/networking/zerotierone/default.nix
++++ b/pkgs/tools/networking/zerotierone/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, openssl, lzo, zlib, iproute, which, ronn }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.4";
++  version = "1.2.8";
+   name = "zerotierone";
+ 
+   src = fetchurl {
+     url = "https://github.com/zerotier/ZeroTierOne/archive/${version}.tar.gz";
+-    sha256 = "0n035f2qslw1srxjlm0szrnvb3va3sspbpxqqhng08dp68vmn9wz";
++    sha256 = "0iwaaicf3wa1xi20k2w18q01d0dlmf5w9akf227bcsqdalsdzqh8";
+   };
+ 
+   preConfigure = ''
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     description = "Create flat virtual Ethernet networks of almost unlimited size";
+     homepage = https://www.zerotier.com;
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ sjmackenzie zimbatm ehmry ];
++    maintainers = with maintainers; [ sjmackenzie zimbatm ehmry obadz ];
+     platforms = platforms.x86_64 ++ platforms.aarch64;
+   };
+ }
