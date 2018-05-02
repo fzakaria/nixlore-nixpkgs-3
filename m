@@ -1,42 +1,39 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] openjdk: 10.0.0 -> 10.0.1
-Date: Wed, 02 May 2018 19:56:31 +0000
-Message-ID: <39878.patch.5c8c4710bae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] linux-copperhead: Fix test
+Date: Wed, 02 May 2018 19:56:32 +0000
+Message-ID: <39878.patch.9774c8a0dedc@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/5c8c4710bae57549b4c4dfd4c772cb67a6e7a7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/9774c8a0dedce5d07f5247eff5582122e6b620ac
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/kernel-copperhead.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
-index 9cc774727b71..7882fa49b07e 100644
---- a/pkgs/development/compilers/openjdk/10.nix
-+++ b/pkgs/development/compilers/openjdk/10.nix
-@@ -17,8 +17,8 @@ let
-       "i386"
-     else "amd64";
+diff --git a/nixos/tests/kernel-copperhead.nix b/nixos/tests/kernel-copperhead.nix
+index 0af978f1851f..aa133c9b0aa7 100644
+--- a/nixos/tests/kernel-copperhead.nix
++++ b/nixos/tests/kernel-copperhead.nix
+@@ -6,14 +6,14 @@ import ./make-test.nix ({ pkgs, ...} : {
  
--  update = "10";
--  build = "46";
-+  update = "10.0.1";
-+  build = "10";
-   repover = "jdk-${update}+${build}";
-   paxflags = if stdenv.isi686 then "msp" else "m";
- 
-@@ -27,7 +27,7 @@ let
- 
-     src = fetchurl {
-       url = "http://hg.openjdk.java.net/jdk-updates/jdk10u/archive/${repover}.tar.gz";
--      sha256 = "1a2cjad816qilsigkq035rqzfhzmq5vaz1klilrrws456flbsjlg";
-+      sha256 = "1fg0rl5pd3f2y3v3bq8p3zdkrpa1pyslwdln4s64clyr7spvxkjw";
+   machine = { config, lib, pkgs, ... }:
+     {
+-      boot.kernelPackages = pkgs.linuxPackages_copperhead_hardened;
++      boot.kernelPackages = pkgs.linuxPackages_copperhead_lts;
      };
  
-     outputs = [ "out" "jre" ];
+   testScript =
+     ''
+       $machine->succeed("uname -a");
+       $machine->succeed("uname -s | grep 'Linux'");
+-      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_copperhead_hardened.kernel.modDirVersion}'");
++      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_copperhead_lts.kernel.modDirVersion}'");
+       $machine->succeed("uname -a | grep 'hardened'");
+     '';
+ })
