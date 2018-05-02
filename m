@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] gimpPlugins.focusblur: mark as broken
-Date: Wed, 02 May 2018 19:56:55 +0000
-Message-ID: <39878.patch.518fb36dcbd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] gimpPlugins.texturize: mark as broken
+Date: Wed, 02 May 2018 19:56:56 +0000
+Message-ID: <39878.patch.4779556ed16e@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/518fb36dcbd4473055ff34480a8c1fa45604d03b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/4779556ed16e95c807784285a64248cf6048da41
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 600938645df8..b950ae7b2dd4 100644
+index b950ae7b2dd4..f491f5dc914a 100644
 --- a/pkgs/applications/graphics/gimp/plugins/default.nix
 +++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -88,6 +88,7 @@ rec {
-       url = "http://registry.gimp.org/files/${name}.tar.bz2";
-       sha256 = "1gqf3hchz7n7v5kpqkhqh8kwnxbsvlb5cr2w2n7ngrvl56f5xs1h";
+@@ -139,6 +139,7 @@ rec {
+       sha256 = "1zzvbczly7k456c0y6s92a1i8ph4ywmbvdl8i4rcc29l4qd2z8fw";
      };
-+    meta.broken = true;
+     installPhase = "installPlugins src/texturize";
++    meta.broken = true; # https://github.com/lmanul/gimp-texturize/issues/1
    };
  
-   resynthesizer = pluginDerivation {
+   waveletSharpen = pluginDerivation {
