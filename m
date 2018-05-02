@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick7: 7.0.7-27 -> 7.0.7-29
-Date: Wed, 02 May 2018 21:36:19 +0000
-Message-ID: <39888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick7: 7.0.7-27 -> 7.0.7-29
+Date: Wed, 02 May 2018 21:36:20 +0000
+Message-ID: <39888.patch.410b97fc1189@nixpkgs.nixlore.dev>
+In-Reply-To: <39888@nixpkgs.nixlore.dev>
+References: <39888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39888/commits/410b97fc118957b7e976478d557e6b059694d50f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,22 @@ These checks were done:
 - ran ‘/nix/store/sjpf6fsvmv7aj4x1ngl8ri423cym07cj-imagemagick-7.0.7-29/bin/magick help’ got 0 exit code
 - found 7.0.7-29 with grep in /nix/store/sjpf6fsvmv7aj4x1ngl8ri423cym07cj-imagemagick-7.0.7-29
 - directory tree listing: https://gist.github.com/12ed56d2de915ea05dcb89d5486181f8
-
-
-
-cc @the-kenny @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39888
-base-commit: f36a3e683601eec443a2ccb523bfd6493e5bf7ac
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 410c74ac6cfa..65a3238ef571 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "7.0.7-27";
+-    sha256 = "04v7m1s2a89xi57fpxbq30hzxqg3fawr3lms6wfmaq4j2ax0qw6k";
++    version = "7.0.7-29";
++    sha256 = "0jfpfydz50zxs776knz6w2f5g0l4nhivp9g1fz4cf5clgjcpa3z6";
+     patches = [];
+   };
+ in
