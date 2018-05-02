@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cctools, apple libiconv: Apple clean up for iOS cross
-Date: Wed, 02 May 2018 02:52:33 +0000
-Message-ID: <39844.c385850286@nixpkgs.nixlore.dev>
+Date: Wed, 02 May 2018 02:52:46 +0000
+Message-ID: <39844.c385850324@nixpkgs.nixlore.dev>
 In-Reply-To: <39844@nixpkgs.nixlore.dev>
 References: <39844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39844#issuecomment-385850286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39844#issuecomment-385850324
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39844&attempt_id=b32a79c1-4247-484c-b53a-2eab9eeafd92)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39844&attempt_id=8d5430b1-a3dc-4b74-993e-e222d2736483)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: darwin.libiconv
+The following builds were skipped because they don't evaluate on x86_64-linux: darwin.libiconv
 
 Partial log (click to expand)
 ```
