@@ -1,55 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Patrick Hilhorst" <philhorst@science.ru.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] add cc-wrapper test variants for gcc7, gcc8, add to release.nix
-Date: Wed, 02 May 2018 16:36:34 +0000
-Message-ID: <39866.patch.48e44490e907@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] gcc8: made the remove-selftests patch more robust, removed old hash
+Date: Wed, 02 May 2018 16:36:35 +0000
+Message-ID: <39866.patch.5794d941362d@nixpkgs.nixlore.dev>
 In-Reply-To: <39866@nixpkgs.nixlore.dev>
 References: <39866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866/commits/48e44490e907d0bf978e7cf5188a5bdfcca44fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866/commits/5794d941362df79071ffc3155a0a6fabc5051b7e
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- pkgs/top-level/release.nix      | 4 ++++
- 2 files changed, 7 insertions(+)
+ pkgs/development/compilers/gcc/8/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e994da039091..35af73051847 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6086,6 +6086,7 @@ with pkgs;
-   };
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 15b8b99c82f0..00b3f9447134 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -60,8 +60,8 @@ let version = "8.1.0";
+          optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+       /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
+-        url = "https://git.busybox.net/buildroot/plain/package/gcc/7.1.0/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
+-        sha256 = "0mrvxsdwip2p3l17dscpc1x8vhdsciqw1z5q9i6p5g9yg1cqnmgs";
++        url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
++        sha256 = ""; # TODO: uncomment and check hash when available.
+       }) */
+       ++ optional langFortran ../gfortran-driving.patch;
  
-   gcc7Stdenv = overrideCC gccStdenv gcc7;
-+  gcc8Stdenv = overrideCC gccStdenv gcc8;
- 
-   wrapCCMulti = cc:
-     if system == "x86_64-linux" then let
-@@ -21390,6 +21391,8 @@ with pkgs;
-   tests = recurseIntoAttrs {
-     cc-wrapper = callPackage ../test/cc-wrapper { };
-     cc-wrapper-gcc = callPackage ../test/cc-wrapper { stdenv = gccStdenv; };
-+    cc-wrapper-gcc7 = callPackage ../test/cc-wrapper { stdenv = gcc7Stdenv; };
-+    cc-wrapper-gcc8 = callPackage ../test/cc-wrapper { stdenv = gcc8Stdenv; };
-     cc-wrapper-clang = callPackage ../test/cc-wrapper { stdenv = llvmPackages.stdenv; };
-     cc-wrapper-libcxx = callPackage ../test/cc-wrapper { stdenv = llvmPackages.libcxxStdenv; };
-     cc-wrapper-clang-39 = callPackage ../test/cc-wrapper { stdenv = llvmPackages_39.stdenv; };
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 3ea873cdc7ff..5233051cad83 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -107,6 +107,10 @@ let
- 
-               jobs.tests.cc-wrapper.x86_64-linux
-               jobs.tests.cc-wrapper.x86_64-darwin
-+              jobs.tests.cc-wrapper-gcc7.x86_64-linux
-+              jobs.tests.cc-wrapper-gcc7.x86_64-darwin
-+              jobs.tests.cc-wrapper-gcc8.x86_64-linux
-+              jobs.tests.cc-wrapper-gcc8.x86_64-darwin
-               jobs.tests.cc-wrapper-clang.x86_64-linux
-               jobs.tests.cc-wrapper-clang.x86_64-darwin
-               jobs.tests.cc-wrapper-libcxx.x86_64-linux
