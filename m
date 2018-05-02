@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.8.22 -> 1.8.23
-Date: Wed, 02 May 2018 16:10:16 +0000
-Message-ID: <39865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: 1.8.22 -> 1.8.23
+Date: Wed, 02 May 2018 16:10:17 +0000
+Message-ID: <39865.patch.4eb5774abb34@nixpkgs.nixlore.dev>
+In-Reply-To: <39865@nixpkgs.nixlore.dev>
+References: <39865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39865/commits/4eb5774abb3480e09f5b6050752f8c1c74da4bfb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,28 @@ These checks were done:
 - ran ‘/nix/store/d2g0ybmppcar8k38jjiqqdz8s3knwrrm-sudo-1.8.23/bin/visudo --help’ got 0 exit code
 - found 1.8.23 with grep in /nix/store/d2g0ybmppcar8k38jjiqqdz8s3knwrrm-sudo-1.8.23
 - directory tree listing: https://gist.github.com/4d6cfc75cde31a340e8a41bf3d969564
-
-
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39865
-base-commit: 42d3b536c65176ad97d0c3047f563823b2235201
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index 85dba08255da..0ca4507d5d93 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.22";
++  name = "sudo-1.8.23";
+ 
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "00pxp74xkwdcmrjwy55j0k8p684jk1zx3nzdc11v30q8q8kwnmkj";
++    sha256 = "0yg62wq8rcrbr7qvh3wgfg2g4bwanbi50cr2lf2cfyy8dydx4qyq";
+   };
+ 
+   prePatch = ''
