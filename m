@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick7: 7.0.7-27 -> 7.0.7-29
-Date: Wed, 02 May 2018 22:47:33 +0000
-Message-ID: <39888.merged.1525301253@nixpkgs.nixlore.dev>
-In-Reply-To: <39888@nixpkgs.nixlore.dev>
-References: <39888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: Fix build
+Date: Wed, 02 May 2018 22:49:56 +0000
+Message-ID: <39891.c386145329@nixpkgs.nixlore.dev>
+In-Reply-To: <39891@nixpkgs.nixlore.dev>
+References: <39891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39888
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39891#issuecomment-386145329
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e16074180dc5f7403ed9b9039b9064e114a8e70.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39891&attempt_id=fffa6c4e-d51c-48f8-bba7-6ea63b9309e3)
+
+Attempted: salt
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-cp'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-key'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-master'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-minion'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-proxy'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-run'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-ssh'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-syndic'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/salt-unity'...
+wrapping `/nix/store/5zsa0aqfrls15h2s03by6r23byj5hcya-salt-2017.7.4/bin/spm'...
+```
