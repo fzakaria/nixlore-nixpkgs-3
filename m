@@ -1,17 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: Setup.hs should not be compiled with the same pkgdb as the package itself
-Date: Wed, 02 May 2018 13:44:06 +0000
-Message-ID: <39646.c385982205@nixpkgs.nixlore.dev>
-In-Reply-To: <39646@nixpkgs.nixlore.dev>
-References: <39646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 0.68.0 -> 0.68.1
+Date: Wed, 02 May 2018 13:44:10 +0000
+Message-ID: <39855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39646#issuecomment-385982205
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39855
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti so what? The vast majority of those don't have custom setups so it would be the same derivation—I'd expect this change to *improve* build times.
+###### Motivation for this change
 
-Even if it didn't, this is still the correct thing to do given cross and setup depends in general, and I'd like to see it happen. Finer grained caching > fewer derivations has a point of agreement amongst everyone I've talked to.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39855
+base-commit: ac75ebf171640e340bf28da14b53ec52f3588116
