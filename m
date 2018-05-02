@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 8.0.1 -> 8.0.2
-Date: Wed, 02 May 2018 23:39:36 +0000
-Message-ID: <39895.c386153765@nixpkgs.nixlore.dev>
-In-Reply-To: <39895@nixpkgs.nixlore.dev>
-References: <39895@nixpkgs.nixlore.dev>
+Subject: Re: kpmcore fails to build
+Date: Wed, 02 May 2018 23:41:06 +0000
+Message-ID: <39834.c386154003@nixpkgs.nixlore.dev>
+In-Reply-To: <39834@nixpkgs.nixlore.dev>
+References: <39834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39895#issuecomment-386153765
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39834#issuecomment-386154003
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39895&attempt_id=bc2a06eb-e344-4fe1-9247-9b7e8afa9f51)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: groonga
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Any chance you can whip up a PR? If so, please ping me in it.
