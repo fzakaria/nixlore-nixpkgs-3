@@ -1,69 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Investigate using upstream desktop session files
-Date: Wed, 02 May 2018 17:24:59 +0000
-Message-ID: <39871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.dpdgraph: init at 0.6.3 for Coq 8.8
+Date: Wed, 02 May 2018 17:30:04 +0000
+Message-ID: <39869.c386057191@nixpkgs.nixlore.dev>
+In-Reply-To: <39869@nixpkgs.nixlore.dev>
+References: <39869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39869#issuecomment-386057191
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDM distinguishes wayland sessions by them being in `wayland-sessions` directory, so if we want to support those, we need abandon the flat desktops derivation (af03c20c548a6836e5cc62f3431a4f905f7b564b). `GDM_SESSIONS_DIR` variable will not be enough either, we would need to add `GDM_WAYLAND_SESSIONS_DIR`, or even better, load the session files from `XDG_DATA_DIRS`. I [tried that](https://github.com/NixOS/nixpkgs/issues/34101#issuecomment-385848430) but it picked up session files as well. Perhaps we should get rid of [our xsession code](https://github.com/NixOS/nixpkgs/blob/89e995d215172f3d1dccbb7eb13c2a5703ad1840/nixos/modules/services/x11/display-managers/default.nix#L31-L202) and just use the upstream files.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39869&attempt_id=1c5437d3-bb31-424e-8c52-1e0696225e78)
 
-We are doing some extra things but they could be moved to pam or removed completely, see the following conversation from `irc.gnome.org#gdm`
-```
-jtojnar  I still need to figure out why the upstream session files do not work though
-halfline yea you'd think the session file would just have Exec=gnome-session in it or whatever
-         so as long as PATH was right 
-jtojnar  at the moment we execute this monstrosity https://paste.gnome.org/pf4v67irc
-         would starting GDM with the variables work, or is the user session launched in a different environment like the greeter?
-halfline woah that's quite a script.  yea user session doesn't get the GDM's environment
-         you could use pam_env or ~/.config/environment.d/foo.conf to adjust user environment
-         well maybe prefix it with a number
-         see man environment.d
-         or of course you've got a big script
-         so you could set environment variables in it
-jtojnar  and I suppose running GNOME with a different WM (XMonad) will not work either
-halfline as you already do i guess
-         no, GNOME is gnome-shell really
-         you can't really have gnome without gnome-shell
-         but you can tweak gnome-shell with extensions
-         there is an xmonad like extension for gnome-shell i think
-         (i mean you could run bits of gnome with xmonad but things won't work right, like screen locking etc
-jtojnar  I thin some of our users are running XMonad with GNOME Shell
-         but I am not sure how that works
-halfline sounds unpossible ! 
-         </ralph wiggum>
-         well i guess yo ucould have two screens 0.0 and 0.1
-         and run gnome-shell on 0.0
-         and run xmonad on 0.1
-         but you souldn't be able to move windows between the two screens
-         s/souldn't/wouldn/
-jtojnar  apparently, they just mean GNOME services, not the whole shell https://wiki.haskell.org/Xmonad/Using_xmonad_in_Gnome#Gnome3
-         or flashback (but we don't have that packaged)
-         what is supposed to run xdg-user-dirs-update?
-halfline it ships an autostart file
-jtojnar  and I suppose pulseaudio can be socket activated
-halfline yea that's what upstream pulse recommends these days in fact
-jtojnar  not sure what https://paste.gnome.org/pf4v67irc#line-31 is supposed to do
-         and launching dbus session (line 45)  will gnome-session take care of
-         xrdb-merge probably too
-         (line 60)
-         what about letting systemd know, graphical-target is on (line 89)?
-         maybe using presession hook?
-halfline line 31 is restarting the scrip with the output connected to the systemd journal
-         to make sure its logged properly i suppose
-         line 45 should indeed be handled by gdm before that runs
-         or by gnome-session after that runs
-         but it's harmless since it won't run because of the test on line 44
-         i don't think we do xrdb -merge anywhere these days
-         it's affected start up time in the past since it invokes the c preprocessor
-         and it's only used by really old applications like xterm
-         and some versions of emacs
-         you're just trying to clean the script up i guess
-```
+Attempted: coqPackages_8_8.dpdgraph
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39871
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/ocaml-4.05.0'
+make: *** [Makefile:531: world.opt] Error 2
+builder for '/nix/store/79rqr9snszm600bmw9b5czciaxnn36rz-ocaml-4.05.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/bys9901l3gqpnfizv8s2wcyqp358s0m7-camlp5-7.05.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hcbpw77wdgw2h8732jp86ni21sk57hg0-ocaml-findlib-1.8.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vvc1l3a2dw5mjxjm4vwz48jj4pzdxnid-lablgtk-2.18.5.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vj8l9fg2vknc565g8zqzi4xmfhpns590-coq-8.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/cqbqcr8ihrpqa1lp1p3wbhcxhgwayly1-ocamlgraph-1.8.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/4888jdkgrmnyr1cih8kvyss06crqi68a-coq8.8-dpdgraph-0.6.3.drv': 5 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/4888jdkgrmnyr1cih8kvyss06crqi68a-coq8.8-dpdgraph-0.6.3.drv' failed
+```
