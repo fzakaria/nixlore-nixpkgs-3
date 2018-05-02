@@ -1,32 +1,30 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whois: Fix darwin build
-Date: Wed, 02 May 2018 20:09:21 +0000
-Message-ID: <39879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whois: Fix darwin build
+Date: Wed, 02 May 2018 20:09:22 +0000
+Message-ID: <39879.patch.8060cd6e7e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <39879@nixpkgs.nixlore.dev>
+References: <39879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39879/commits/8060cd6e7e0e6e76667704b7ee54a96ffd88ee62
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes the darwin build of whois.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/whois/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39879
-base-commit: 646865afe2df8da768ee058bdf6b53b3757df881
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index 4a40c3200407..eef9d312acd0 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "HAVE_ICONV=1" ];
+   buildFlags = [ "whois" ];
++  NIX_LDFLAGS = stdenv.lib.optionals stdenv.isDarwin [ "-L${libiconv}/lib/" "-liconv" ];
+ 
+   installTargets = [ "install-whois" ];
+ 
