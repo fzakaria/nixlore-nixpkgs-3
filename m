@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] salt: Fix build
-Date: Wed, 02 May 2018 22:44:21 +0000
-Message-ID: <39891.c386144267@nixpkgs.nixlore.dev>
+Date: Wed, 02 May 2018 22:45:39 +0000
+Message-ID: <39891.c386144484@nixpkgs.nixlore.dev>
 In-Reply-To: <39891@nixpkgs.nixlore.dev>
 References: <39891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39891#issuecomment-386144267
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39891#issuecomment-386144484
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build salt
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39891&attempt_id=2b033807-7113-4170-8a27-3342131bf33d)
+
+Attempted: salt
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/spm'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-proxy'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-cp'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-cloud'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-call'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-master'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-ssh'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-key'...
+wrapping `/nix/store/gwm8drkhncm1g8wfh16hcsi75jcaa1rj-salt-2017.7.4/bin/salt-minion'...
+```
