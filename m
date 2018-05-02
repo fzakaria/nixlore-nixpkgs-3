@@ -1,24 +1,27 @@
 From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gams: init at 25.02
-Date: Wed, 02 May 2018 08:58:44 +0000
-Message-ID: <39603.rc185432469@nixpkgs.nixlore.dev>
-In-Reply-To: <39603.rc184688630@nixpkgs.nixlore.dev>
-References: <39603@nixpkgs.nixlore.dev> <39603.rc184688630@nixpkgs.nixlore.dev>
+Date: Wed, 02 May 2018 09:02:09 +0000
+Message-ID: <39603.rc185433342@nixpkgs.nixlore.dev>
+In-Reply-To: <39603.rc185188493@nixpkgs.nixlore.dev>
+References: <39603@nixpkgs.nixlore.dev> <39603.rc185188493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r185432469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r185433342
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -637,6 +637,11 @@ with pkgs;
->  
->    genymotion = callPackage ../development/mobile/genymotion { };
->  
-> +  gams = callPackage ../tools/misc/gams {
-> +    license = config.gams.license;
+> diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +        ln -s $out/libjoatdclib64.so $out/bin/libjoatdclib64.so
+> +        ln -s $out/libgmdcclib64.so $out/bin/libgmdcclib64.so
+> +        ln -s $out/libgdxdclib64.so $out/bin/libgdxdclib64.so
+> +        ''
+> +        (concatMapStringsSep "\n" (prog: "ln -s $out/${prog} $out/bin/${prog}") binaries)
+> +      ];
+> +
+> +  postFixup = with lib; concatMapStringsSep "\n" (prog: "patchelf --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" $out/${prog}") binaries;
 
-Thanks for noticing, I added a option that if the variable should be undefined that its set to null
-I was wondering where I should check if the var is defined right now im doing it in all-packages.nix since the chromium.nix is doing the same, but is that the right way to do it?
+So I looked into it, gams ships all dependencies with the binary file, so if its ok I would not run autoPatchelfHook, because with that I would need to get the matlab libs from somewhere and that kind of out of scope. I would change it as soon as a matlab package for nixos is available if thats ok?
