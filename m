@@ -1,36 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can one control the encoding used by writeText ?
-Date: Wed, 02 May 2018 22:11:07 +0000
-Message-ID: <39847.c386137442@nixpkgs.nixlore.dev>
-In-Reply-To: <39847@nixpkgs.nixlore.dev>
-References: <39847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] salt: Fix build
+Date: Wed, 02 May 2018 22:12:41 +0000
+Message-ID: <39891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39847#issuecomment-386137442
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39891
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean that I can just write this in a .nix file and save it in vim with UTF-8 encoding (which is the default):
-````
-with import <nixpkgs> {}; writeText "foo" "äöä €"
-````
-So it looks like this on the disk:
-````
-$ hexdump -C test.nix
-00000000  77 69 74 68 20 69 6d 70  6f 72 74 20 3c 6e 69 78  |with import <nix|
-00000010  70 6b 67 73 3e 20 7b 7d  3b 20 77 72 69 74 65 54  |pkgs> {}; writeT|
-00000020  65 78 74 20 22 66 6f 6f  22 20 22 c3 a4 c3 b6 c3  |ext "foo" ".....|
-00000030  a4 20 e2 82 ac 22 0a                              |. ...".|
-````
-and building that with `nix-build test.nix` results in:
-````
-$ cat result
-äöä €
+###### Motivation for this change
+Use legacy tornado-4.x until https://github.com/saltstack/salt/issues/45790
+is resolved.
 
-$ hexdump -C 
-00000000  c3 a4 c3 b6 c3 a4 20 e2  82 ac                    |...... ...|
-````
+###### Things done
 
-No configuration necessary.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39891
+base-commit: 6fc670b00d36300c5b000d5c735f2796810a4c0b
