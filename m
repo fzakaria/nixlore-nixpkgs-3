@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-18.03] slurm: 17.11.3 -> 17.11.5 (Fix CVE-2018-7033)
-Date: Wed, 02 May 2018 18:37:32 +0000
-Message-ID: <39688.c386078342@nixpkgs.nixlore.dev>
-In-Reply-To: <39688@nixpkgs.nixlore.dev>
-References: <39688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfgrep: 2.0.1 -> 2.1.0
+Date: Wed, 02 May 2018 18:37:44 +0000
+Message-ID: <39875.c386078397@nixpkgs.nixlore.dev>
+In-Reply-To: <39875@nixpkgs.nixlore.dev>
+References: <39875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39688#issuecomment-386078342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39875#issuecomment-386078397
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39688&attempt_id=0a93217a-dff4-4cfe-9349-4e457cbd7327)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39875&attempt_id=2c073a7c-74fd-48df-a1e6-e598187ec56a)
 
-Attempted: python36Packages.pyslurm, python27Packages.pyslurm
+Attempted: pdfgrep
 
 Partial log (click to expand)
 ```
-
-OK
-gcc -pthread -shared -lgcc_s build/temp.linux-x86_64-2.7/pyslurm/pyslurm.o -L -L/slurm -L/nix/store/nx3jw576gqw01iiijgsav39w2qa4cni2-python-2.7.14/lib -Wl,-R/ -Wl,-R/slurm -lslurmdb -lslurm -lpython2.7 -o /build/source/pyslurm/pyslurm.so
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/cx9zc94dpi3wq54b2wjjr3c2s6ayc1cc-python3.6-pyslurm-20180427
-/nix/store/zql1gzipdcasvlw3yd6920s0i3yfhzsn-python2.7-pyslurm-20180427
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0
+shrinking /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0/bin/pdfgrep
+gzipping man pages under /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0/bin
+patching script interpreter paths in /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0
+checking for references to /build in /nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0...
+/nix/store/myh5qz0s31x6f20qqxnzbjixvsqgm7r1-pdfgrep-2.1.0
 ```
