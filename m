@@ -1,17 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cctools, apple libiconv: Apple clean up for iOS cross
-Date: Wed, 02 May 2018 02:59:42 +0000
-Message-ID: <39844.c385851310@nixpkgs.nixlore.dev>
+Date: Wed, 02 May 2018 03:09:49 +0000
+Message-ID: <39844.c385852573@nixpkgs.nixlore.dev>
 In-Reply-To: <39844@nixpkgs.nixlore.dev>
 References: <39844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39844#issuecomment-385851310
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39844#issuecomment-385852573
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer fair point; that worked. And good luck with that issue if you tackle it.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39844&attempt_id=64df513f-3c5e-4ef0-baf3-5265c500a2cc)
 
-I really need to head home but anyone feel free to merge this after ofborg then.
+The following builds were skipped because they don't evaluate on aarch64-linux: darwin.libiconv
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
