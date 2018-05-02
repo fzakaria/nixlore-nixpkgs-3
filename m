@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-pages: 4.15 -> 4.16
-Date: Wed, 02 May 2018 21:14:57 +0000
-Message-ID: <39887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-pages: 4.15 -> 4.16
+Date: Wed, 02 May 2018 21:14:58 +0000
+Message-ID: <39887.patch.4d7d53c78a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <39887@nixpkgs.nixlore.dev>
+References: <39887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39887/commits/4d7d53c78a1e5a932cb9507975672f5addc72586
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/15b3577e7c69b230dc911f5a85a66cc8
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39887
-base-commit: 1f52bfb67cfb0c2ceec862e1aab9f5667c9100ee
+ pkgs/data/documentation/man-pages/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
+index ec58dfd77492..d050a15cb794 100644
+--- a/pkgs/data/documentation/man-pages/default.nix
++++ b/pkgs/data/documentation/man-pages/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "man-pages-${version}";
+-  version = "4.15";
++  version = "4.16";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/docs/man-pages/${name}.tar.xz";
+-    sha256 = "01n1rq1kvambax85xamriawbga94mh63s5mgjmjljjgf50m7yw6f";
++    sha256 = "1d2d6llazg3inwjiz22cn46mbm5ydpbyh9qb55z4j3nm4w6wrzs7";
+   };
+ 
+   makeFlags = [ "MANDIR=$(out)/share/man" ];
