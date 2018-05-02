@@ -1,40 +1,34 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Yury G. Kudryashov" <urkud@urkud.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] dbeaver: 5.0.3 -> 5.0.4
-Date: Wed, 02 May 2018 19:57:40 +0000
-Message-ID: <39878.patch.d0c8bf86e4bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] asymptote: move Emacs Lisp files to $out/share/emacs/site-lisp/asymptote/
+Date: Wed, 02 May 2018 19:57:41 +0000
+Message-ID: <39878.patch.d207e043d331@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/d0c8bf86e4bb6839b3567178bae2d0bba2ebb8ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/d207e043d3315330e5011be63783a335f645c9d0
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This way, emacs can find the 'asymptote' mode.
 ---
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/asymptote/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 002d8fc8f23b..edc1497294fc 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index 7337cd227a2e..01ddd6ba7fc5 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -51,7 +51,9 @@ stdenv.mkDerivation {
+     rmdir $out/share/info/asymptote
+     rm $out/share/info/dir
  
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.3";
-+  version = "5.0.4";
+-    rm -rf "$out"/share/texmf
++    rm -rfv "$out"/share/texmf
++    mkdir -pv "$out"/share/emacs/site-lisp/${s.name}
++    mv -v "$out"/share/asymptote/*.el "$out"/share/emacs/site-lisp/${s.name}
+   '';
  
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-+    sha256 = "0dfs2xa490dypp4qz8v0wj6d2bjnfqhjmlskpzrf8ih416lz1bd3";
-   };
- 
-   installPhase = ''
+   enableParallelBuilding = true;
