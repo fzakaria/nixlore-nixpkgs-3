@@ -1,157 +1,176 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] home-assistant: 0.67.1 -> 0.68.0
-Date: Wed, 02 May 2018 19:56:23 +0000
-Message-ID: <39878.patch.d71df79998c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] binutils: apply patch on aarch64 to fix https://sourceware.org/bugzilla/show_bug.cgi?id=22764
+Date: Wed, 02 May 2018 19:56:24 +0000
+Message-ID: <39878.patch.e22ba26c7b33@nixpkgs.nixlore.dev>
 In-Reply-To: <39878@nixpkgs.nixlore.dev>
 References: <39878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/d71df79998c59522634073b252210392d482da28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39878/commits/e22ba26c7b33cb262e8c393c5fbaea6579100acd
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 5ce2d3355d4bcda5e1393b0cfb52b834e82d2546)
 ---
- pkgs/servers/home-assistant/component-packages.nix | 13 +++++++++----
- pkgs/servers/home-assistant/default.nix            |  8 ++++----
- pkgs/servers/home-assistant/frontend.nix           |  4 ++--
- 3 files changed, 15 insertions(+), 10 deletions(-)
+ .../tools/misc/binutils/default.nix           |   8 +-
+ ...RCH64_ABS32-R_AARCH64_ABS16-absolute.patch | 130 ++++++++++++++++++
+ 2 files changed, 137 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/misc/binutils/relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3a74a43d14d5..c2f06cd6a8e3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index e65736a3e887..ac055171658b 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -64,7 +64,13 @@ stdenv.mkDerivation rec {
  
- {
--  version = "0.67.1";
-+  version = "0.68.0";
-   components = {
-     "abode" = ps: with ps; [  ];
-     "ads" = ps: with ps; [  ];
-@@ -86,7 +86,7 @@
-     "device_tracker.unifi" = ps: with ps; [ pyunifi ];
-     "device_tracker.unifi_direct" = ps: with ps; [ pexpect ];
-     "device_tracker.upc_connect" = ps: with ps; [ defusedxml ];
--    "device_tracker.xiaomi_miio" = ps: with ps; [  ];
-+    "device_tracker.xiaomi_miio" = ps: with ps; [ construct ];
-     "digital_ocean" = ps: with ps; [ digital-ocean ];
-     "discovery" = ps: with ps; [ netdisco ];
-     "dominos" = ps: with ps; [  ];
-@@ -99,10 +99,12 @@
-     "emulated_hue" = ps: with ps; [ aiohttp-cors ];
-     "enocean" = ps: with ps; [  ];
-     "envisalink" = ps: with ps; [  ];
-+    "eufy" = ps: with ps; [  ];
-     "fan.xiaomi_miio" = ps: with ps; [ construct ];
-     "feedreader" = ps: with ps; [ feedparser ];
-     "ffmpeg" = ps: with ps; [ ha-ffmpeg ];
-     "folder_watcher" = ps: with ps; [ watchdog ];
-+    "fritzbox" = ps: with ps; [  ];
-     "frontend" = ps: with ps; [  ];
-     "gc100" = ps: with ps; [  ];
-     "goalfeed" = ps: with ps; [  ];
-@@ -110,6 +112,7 @@
-     "hdmi_cec" = ps: with ps; [  ];
-     "hive" = ps: with ps; [  ];
-     "homekit" = ps: with ps; [  ];
-+    "homekit_controller" = ps: with ps; [  ];
-     "homematic" = ps: with ps; [ pyhomematic ];
-     "homematicip_cloud" = ps: with ps; [  ];
-     "http" = ps: with ps; [ aiohttp-cors ];
-@@ -166,6 +169,7 @@
-     "media_extractor" = ps: with ps; [  ];
-     "media_player.anthemav" = ps: with ps; [  ];
-     "media_player.aquostv" = ps: with ps; [  ];
-+    "media_player.blackbird" = ps: with ps; [  ];
-     "media_player.bluesound" = ps: with ps; [ xmltodict ];
-     "media_player.braviatv" = ps: with ps; [  ];
-     "media_player.cast" = ps: with ps; [ PyChromecast ];
-@@ -294,7 +298,6 @@
-     "sensor.dovado" = ps: with ps; [  ];
-     "sensor.dsmr" = ps: with ps; [  ];
-     "sensor.dweet" = ps: with ps; [  ];
--    "sensor.ebox" = ps: with ps; [  ];
-     "sensor.eddystone_temperature" = ps: with ps; [ construct ];
-     "sensor.eliqonline" = ps: with ps; [  ];
-     "sensor.envirophat" = ps: with ps; [  ];
-@@ -354,6 +357,7 @@
-     "sensor.serial" = ps: with ps; [  ];
-     "sensor.serial_pm" = ps: with ps; [  ];
-     "sensor.shodan" = ps: with ps; [  ];
-+    "sensor.sht31" = ps: with ps; [  ];
-     "sensor.sma" = ps: with ps; [  ];
-     "sensor.snmp" = ps: with ps; [ pysnmp ];
-     "sensor.sochain" = ps: with ps; [  ];
-@@ -378,6 +382,7 @@
-     "sensor.twitch" = ps: with ps; [  ];
-     "sensor.uber" = ps: with ps; [  ];
-     "sensor.ups" = ps: with ps; [  ];
-+    "sensor.uscis" = ps: with ps; [  ];
-     "sensor.vasttrafik" = ps: with ps; [  ];
-     "sensor.waqi" = ps: with ps; [  ];
-     "sensor.waze_travel_time" = ps: with ps; [  ];
-@@ -434,7 +439,7 @@
-     "twilio" = ps: with ps; [ twilio ];
-     "upcloud" = ps: with ps; [  ];
-     "updater" = ps: with ps; [ distro ];
--    "upnp" = ps: with ps; [ miniupnpc ];
-+    "upnp" = ps: with ps; [  ];
-     "usps" = ps: with ps; [  ];
-     "vacuum.roomba" = ps: with ps; [  ];
-     "vacuum.xiaomi_miio" = ps: with ps; [ construct ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 0f15b21e4685..0751ffb3c9ed 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -8,10 +8,10 @@ let
-   py = python3.override {
-     packageOverrides = self: super: {
-       aiohttp = super.aiohttp.overridePythonAttrs (oldAttrs: rec {
--        version = "3.1.1";
-+        version = "3.1.3";
-         src = oldAttrs.src.override {
-           inherit version;
--          sha256 = "dc5cab081d4b334d0440b019edf24fe1cb138b8114e0e22d2b0661284bc1775f";
-+          sha256 = "9fcef0489e3335b200d31a9c1fb6ba80fdafe14cd82b971168c2f9fa1e4508ad";
-         };
-       });
-       pytest = super.pytest.overridePythonAttrs (oldAttrs: rec {
-@@ -58,7 +58,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
+     # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
+     ./gold-symbol-visibility.patch
+-  ] ++ stdenv.lib.optional targetPlatform.isiOS ./support-ios.patch;
++  ] ++ stdenv.lib.optional targetPlatform.isiOS ./support-ios.patch
++    ++ stdenv.lib.optionals targetPlatform.isAarch64 [
++    # Version 2.30 introduced strict requirements on ELF relocations which cannot
++    # be satisfied on aarch64 platform. Add backported fix from bugzilla.
++    # https://sourceware.org/bugzilla/show_bug.cgi?id=22764
++    ./relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
++  ];
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "0.67.1";
-+  hassVersion = "0.68.0";
+   outputs = [ "out" "info" "man" ];
  
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -73,7 +73,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "home-assistant";
-     rev = version;
--    sha256 = "02czbqdsdar8rjkr0r5g6j1x9caazcir2w1hp595z4cn90c0342f";
-+    sha256 = "037gc2sghg5n0li087vvjcf6657rd31wv0m5r23b2cdfds8lxk4w";
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index fbafa87e622e..678b5d3826c7 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "home-assistant-frontend";
--  version = "20180404.0";
-+  version = "20180426.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ac36d4f5e30e93b02dadd2ecdc07218fde3d97ffc2f69a6f1acf5e601cd4e5ad";
-+    sha256 = "60ff4e0b0c4538fa0be0db9407f95333546940e119a8d3edb9b0d7e1c86b1f3b";
-   };
- 
-   propagatedBuildInputs = [ user-agents ];
+diff --git a/pkgs/development/tools/misc/binutils/relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch b/pkgs/development/tools/misc/binutils/relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
+new file mode 100644
+index 000000000000..6a04b3cc5588
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
+@@ -0,0 +1,130 @@
++diff --git a/bfd/ChangeLog b/bfd/ChangeLog
++index c310da6ed3..d31f46171f 100644
++--- a/bfd/ChangeLog
+++++ b/bfd/ChangeLog
++@@ -1,3 +1,10 @@
+++2018-02-05  Renlin Li  <renlin.li@arm.com>
+++
+++       PR ld/22764
+++       * elfnn-aarch64.c (elfNN_aarch64_check_relocs): Relax the
+++       R_AARCH64_ABS32 and R_AARCH64_ABS16 for absolute symbol. Apply the
+++       check for writeable section as well.
+++
++ 2018-01-27  Nick Clifton  <nickc@redhat.com>
++ 
++ 	This is the 2.30 release:
++diff --git a/bfd/elfnn-aarch64.c b/bfd/elfnn-aarch64.c
++index d5711e0eb1..973188220b 100644
++--- a/bfd/elfnn-aarch64.c
+++++ b/bfd/elfnn-aarch64.c
++@@ -7074,10 +7074,19 @@ elfNN_aarch64_check_relocs (bfd *abfd, struct bfd_link_info *info,
++ #if ARCH_SIZE == 64
++ 	case BFD_RELOC_AARCH64_32:
++ #endif
++-	  if (bfd_link_pic (info)
++-	      && (sec->flags & SEC_ALLOC) != 0
++-	      && (sec->flags & SEC_READONLY) != 0)
+++	  if (bfd_link_pic (info) && (sec->flags & SEC_ALLOC) != 0)
++ 	    {
+++	      if (h != NULL
+++		  /* This is an absolute symbol.  It represents a value instead
+++		     of an address.  */
+++		  && ((h->root.type == bfd_link_hash_defined
+++		       && bfd_is_abs_section (h->root.u.def.section))
+++		      /* This is an undefined symbol.  */
+++		      || h->root.type == bfd_link_hash_undefined))
+++		break;
+++
+++	      /* For local symbols, defined global symbols in a non-ABS section,
+++		 it is assumed that the value is an address.  */
++ 	      int howto_index = bfd_r_type - BFD_RELOC_AARCH64_RELOC_START;
++ 	      _bfd_error_handler
++ 		/* xgettext:c-format */
++diff --git a/ld/ChangeLog b/ld/ChangeLog
++index 6337cd0cb6..1aaa6da3b5 100644
++--- a/ld/ChangeLog
+++++ b/ld/ChangeLog
++@@ -1,3 +1,11 @@
+++2018-02-05  Renlin Li  <renlin.li@arm.com>
+++
+++       PR ld/22764
+++       * testsuite/ld-aarch64/emit-relocs-258.s: Define symbol as an address.
+++       * testsuite/ld-aarch64/emit-relocs-259.s: Likewise.
+++       * testsuite/ld-aarch64/pr22764.s: New.
+++       * testsuite/ld-aarch64/pr22764.d: New.
+++
++ 2018-01-27  Nick Clifton  <nickc@redhat.com>
++ 
++ 	This is the 2.30 release:
++diff --git a/ld/testsuite/ld-aarch64/aarch64-elf.exp b/ld/testsuite/ld-aarch64/aarch64-elf.exp
++index f31089361b..d766f3736b 100644
++--- a/ld/testsuite/ld-aarch64/aarch64-elf.exp
+++++ b/ld/testsuite/ld-aarch64/aarch64-elf.exp
++@@ -275,6 +275,7 @@ run_dump_test "pr17415"
++ run_dump_test_lp64 "tprel_g2_overflow"
++ run_dump_test "tprel_add_lo12_overflow"
++ run_dump_test "protected-data"
+++run_dump_test_lp64 "pr22764"
++ 
++ # ifunc tests
++ run_dump_test "ifunc-1"
++diff --git a/ld/testsuite/ld-aarch64/emit-relocs-258.s b/ld/testsuite/ld-aarch64/emit-relocs-258.s
++index f724776243..87bb657c5d 100644
++--- a/ld/testsuite/ld-aarch64/emit-relocs-258.s
+++++ b/ld/testsuite/ld-aarch64/emit-relocs-258.s
++@@ -1,5 +1,6 @@
+++.global dummy
++ .text
++-
+++dummy:
++   ldr x0, .L1
++ 
++ .L1:
++diff --git a/ld/testsuite/ld-aarch64/emit-relocs-259.s b/ld/testsuite/ld-aarch64/emit-relocs-259.s
++index 7e1ba3ceb4..0977c9d869 100644
++--- a/ld/testsuite/ld-aarch64/emit-relocs-259.s
+++++ b/ld/testsuite/ld-aarch64/emit-relocs-259.s
++@@ -1,5 +1,6 @@
+++.global dummy
++ .text
++-
+++dummy:
++   ldr x0, .L1
++ 
++ .L1:
++diff --git a/ld/testsuite/ld-aarch64/pr22764.d b/ld/testsuite/ld-aarch64/pr22764.d
++new file mode 100644
++index 0000000000..997519f469
++--- /dev/null
+++++ b/ld/testsuite/ld-aarch64/pr22764.d
++@@ -0,0 +1,18 @@
+++#source: pr22764.s
+++#ld: -shared -T relocs.ld -defsym sym_abs1=0x1 -defsym sym_abs2=0x2 -defsym sym_abs3=0x3 -e0 --emit-relocs
+++#notarget: aarch64_be-*-*
+++#objdump: -dr
+++#...
+++
+++Disassembly of section \.text:
+++
+++0000000000010000 \<\.text\>:
+++   10000:	d503201f 	nop
+++	...
+++			10004: R_AARCH64_ABS64	sym_abs1
+++   1000c:	00000002 	\.word	0x00000002
+++			1000c: R_AARCH64_ABS32	sym_abs2
+++   10010:	0003      	\.short	0x0003
+++			10010: R_AARCH64_ABS16	sym_abs3
+++   10012:	0000      	\.short	0x0000
+++   10014:	d503201f 	nop
++diff --git a/ld/testsuite/ld-aarch64/pr22764.s b/ld/testsuite/ld-aarch64/pr22764.s
++new file mode 100644
++index 0000000000..25e36b4a12
++--- /dev/null
+++++ b/ld/testsuite/ld-aarch64/pr22764.s
++@@ -0,0 +1,6 @@
+++  .text
+++  nop
+++  .xword sym_abs1
+++  .word sym_abs2
+++  .short sym_abs3
+++  nop
