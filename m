@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaUtils: 1.1.5 -> 1.1.6
-Date: Thu, 03 May 2018 04:34:06 +0000
-Message-ID: <39905.c386189190@nixpkgs.nixlore.dev>
-In-Reply-To: <39905@nixpkgs.nixlore.dev>
-References: <39905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qscintilla: revert bump to fix the build
+Date: Thu, 03 May 2018 04:51:31 +0000
+Message-ID: <39860.c386191192@nixpkgs.nixlore.dev>
+In-Reply-To: <39860@nixpkgs.nixlore.dev>
+References: <39860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39905#issuecomment-386189190
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39860#issuecomment-386191192
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39905&attempt_id=7aee2d43-4137-4a5c-822b-1b49566d8206)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: alsaUtils
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@Ma27 [There's a version bump (to 2.10.4) which fixes the qt4 variant](https://www.riverbankcomputing.com/news/qscintilla-2104) It allows Octave to build on my workstation, so at least that works.
