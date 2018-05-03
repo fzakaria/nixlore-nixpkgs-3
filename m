@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminology: 1.1.1 -> 1.2.0
-Date: Thu, 03 May 2018 14:05:00 +0000
-Message-ID: <39898.c386307021@nixpkgs.nixlore.dev>
-In-Reply-To: <39898@nixpkgs.nixlore.dev>
-References: <39898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Ruby: 2.3.6 -> 2.3.7, 2.4.3 -> 2.4.4, 2.5.0 -> 2.5.1
+Date: Thu, 03 May 2018 14:05:07 +0000
+Message-ID: <39928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39898#issuecomment-386307021
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39928
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39898&attempt_id=ad999f8e-e685-4161-940f-ff1e35a0b630)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: enlightenment.terminology
+https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-5-1-released/
+https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-4-4-released/
+https://www.ruby-lang.org/en/news/2018/03/28/ruby-2-3-7-released/
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39928
+base-commit: e1e12c04d32347df40c2ac52d2943cf8a0664327
