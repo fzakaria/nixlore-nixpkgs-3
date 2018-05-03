@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc7: Removed java as a target language
-Date: Thu, 03 May 2018 14:55:09 +0000
-Message-ID: <39924.c386324109@nixpkgs.nixlore.dev>
-In-Reply-To: <39924@nixpkgs.nixlore.dev>
-References: <39924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] john: build with recent gcc
+Date: Thu, 03 May 2018 14:59:13 +0000
+Message-ID: <39929.c386325565@nixpkgs.nixlore.dev>
+In-Reply-To: <39929@nixpkgs.nixlore.dev>
+References: <39929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39924#issuecomment-386324109
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39929#issuecomment-386325565
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, some dependencies failed, seems unrelated to this PR.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39929&attempt_id=94645d86-197f-4f71-80b7-0e3064833e4b)
+
+Attempted: john
+
+Partial log (click to expand)
+```
+ extern size_t strlen (const char *__s)
+               ^~~~~~
+truecrypt_fmt_plug.c:314:95: error: 'num_iterations' undeclared (first use in this function)
+    pbkdf2_sha512((const unsigned char*)key_buffer[i], strlen(key_buffer[i]), psalt->salt, 64, num_iterations, key, sizeof(key), 0);
+                                                                                               ^~~~~~~~~~~~~~
+make[1]: *** [Makefile:520: truecrypt_fmt_plug.o] Error 1
+make[1]: Leaving directory '/build/john-1.8.0-jumbo-1/src'
+make: *** [Makefile:185: default] Error 2
+builder for '/nix/store/h4w2nw75xh967jsq8pi7x3hhbmla5aml-john-1.8.0-jumbo-1.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/h4w2nw75xh967jsq8pi7x3hhbmla5aml-john-1.8.0-jumbo-1.drv' failed
+```
