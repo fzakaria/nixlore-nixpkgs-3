@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: disable failing test w/musl for now
-Date: Thu, 03 May 2018 21:27:28 +0000
-Message-ID: <39945.c386441989@nixpkgs.nixlore.dev>
-In-Reply-To: <39945@nixpkgs.nixlore.dev>
-References: <39945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.27.4 -> 0.28.1
+Date: Thu, 03 May 2018 21:29:10 +0000
+Message-ID: <39922.c386442403@nixpkgs.nixlore.dev>
+In-Reply-To: <39922@nixpkgs.nixlore.dev>
+References: <39922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39945#issuecomment-386441989
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39922#issuecomment-386442403
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39945&attempt_id=5f1bf118-3a7e-4c41-bcad-04b430f15a93)
+> (note that I still could not solve my problems with running the test cases, even on other machines…)
 
-Attempted: git
-
-Partial log (click to expand)
-```
-All tests successful.
-Files=801, Tests=18583, 411 wallclock secs ( 4.44 usr  0.90 sys + 257.57 cusr 253.39 csys = 516.30 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.17.0/t'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.17.0/t'
-make[1]: Leaving directory '/build/git-2.17.0/t'
-/nix/store/nfgv8hwa4dsyqw4skqfqjprm7zwzbyya-git-2.17.0
-```
+I just ran the test `nixos/tests/matrix-synapse.nix` successfully with 0.28.1
