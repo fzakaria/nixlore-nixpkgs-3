@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Miscellaneous cleanups
-Date: Thu, 03 May 2018 17:56:57 +0000
-Message-ID: <39907.c386382509@nixpkgs.nixlore.dev>
-In-Reply-To: <39907@nixpkgs.nixlore.dev>
-References: <39907@nixpkgs.nixlore.dev>
+Subject: meson support for clang broken
+Date: Thu, 03 May 2018 17:57:07 +0000
+Message-ID: <39936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39907#issuecomment-386382509
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39936
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39907&attempt_id=6fdc44cf-0306-44dc-a7d4-8229381afe88)
+meson's setup-hook.sh [sets `CC=@cc@/bin/cc CXX=@cc@/bin/c++`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/meson/setup-hook.sh#L26), clobbering the values provided by the stdenv. This (silently?) breaks `clangStdenv` and, because gcc doesn't support `-stdlib=libc++`, noisily breaks `libcxxStdenv`.
 
-Attempted: linux, trash-cli
+This was introduced by 284f75a258e0f766b8b5d047c486f11c4c4e102d (cc @shlevy). Never having touched the crosscompilation infrastructure before, I'm not sure what the intended behavior here is, let alone the correct way to do it, but it probably shouldn't be forcing everything to use some arbitrary gcc.
 
-Partial log (click to expand)
-```
-wrapping `/nix/store/cpjrnhfwi3bawfxw4w4lfppj74zxspp0-trash-cli-0.17.1.14/bin/.trash-empty-wrapped'...
-wrapping `/nix/store/cpjrnhfwi3bawfxw4w4lfppj74zxspp0-trash-cli-0.17.1.14/bin/.trash-wrapped'...
-running install tests
-...........................................................................................................S................................................................................................
-----------------------------------------------------------------------
-Ran 204 tests in 4.988s
-
-OK (SKIP=1)
-/nix/store/chz9gkma0rh18ffw8yccs2z8fjkwqx9j-linux-4.14.39
-/nix/store/cpjrnhfwi3bawfxw4w4lfppj74zxspp0-trash-cli-0.17.1.14
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39936
