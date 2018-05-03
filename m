@@ -1,38 +1,27 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.2.6 -> 2.2.7
-Date: Thu, 03 May 2018 08:39:41 +0000
-Message-ID: <39911.patch.130aee566d83@nixpkgs.nixlore.dev>
-In-Reply-To: <39911@nixpkgs.nixlore.dev>
-References: <39911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
+Date: Thu, 03 May 2018 08:42:00 +0000
+Message-ID: <39866.rc185729535@nixpkgs.nixlore.dev>
+In-Reply-To: <39866.rc185725566@nixpkgs.nixlore.dev>
+References: <39866@nixpkgs.nixlore.dev> <39866.rc185725566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39911/commits/130aee566d8348649bd31311752809a46b314acf
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185729535
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2018-05/msg00004.html for
-release informations.
----
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+> @@ -0,0 +1,519 @@
+> [...]
+> +, gnused ? null
+> +, cloog # unused; just for compat with gcc4, as we override the parameter on some places
+> +, darwin ? null
+> +, buildPlatform, hostPlatform, targetPlatform
+> +, buildPackages
+> +}:
+> +
+> +assert langJava     -> zip != null && unzip != null
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 87dcbe4e7066..0f575d748b6c 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
- stdenv.mkDerivation rec {
-   name = "gnupg-${version}";
- 
--  version = "2.2.6";
-+  version = "2.2.7";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
--    sha256 = "110rf476l3cgn52gh9ia5y0y06y2ialq9dqc12jkhnfhl9gqqkg6";
-+    sha256 = "0vlpis0q7gvq9mhdc43hkyn3cdriz4mwgj20my3gyzpgwqg3cnyr";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Oh, yeah, right you are. Should the arguments stay in place and go unused (apart from maybe an `assert not langJava`), or should I remove them altogether (https://github.com/NixOS/nixpkgs/blob/ba52ae50488de85a9cf60a3a04f1c9ca7122ec74/pkgs/development/compilers/gcc/7/default.nix#L30 seems to suggest that the first option would be more conventional.)
