@@ -1,42 +1,20 @@
-From: "eisbaer-north" <eisbaer-north@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can't forward port to vm
-Date: Thu, 03 May 2018 07:37:52 +0000
-Message-ID: <39908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qscintilla: revert bump to fix the build
+Date: Thu, 03 May 2018 07:49:00 +0000
+Message-ID: <39860.c386216144@nixpkgs.nixlore.dev>
+In-Reply-To: <39860@nixpkgs.nixlore.dev>
+References: <39860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39908
-X-GitHub-Login: eisbaer-north
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39860#issuecomment-386216144
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have a nixos host running a kvm vm. i want to forward the external port 22221 to the ssh port of the virtual machine so i can ssh into my vm from the outside (`ssh ip -p 22221`)
+@peterhoeg I'd actually agree with you, *however* `libsForQt5.qscintilla` never worked with version 2.10: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.libsForQt5.qscintilla.x86_64-linux
 
-This is my nat configuration
+The main reason for this is that in 3391006fd584fadb89fac191407c08a87d307f11 was added a darwin compliancy patch from the homebrew repository which fixes the XCode build of `qscintilla`.
+`x86_64-linux` was broken as well as the patch was applied for *each* qt5 build (which I fixed in this PR as well).
 
-```
-networking.nat = {
-  enable = true;
-  externalInterface = "enp0s20";
-  forwardPorts = [
-    {
-      sourcePort = 22001;
-      proto = "tcp";
-      destination = "192.168.122.122:22";
-    }
-  ];
-};
-```
-
-
-## Technical details
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 17.09.3243.bca2ee28db4 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39908
+As you can see on the `nox-review` output I posted above this will fix *several* packages on `master`. We should at least merge https://github.com/NixOS/nixpkgs/pull/39860/commits/be153f6323599a0128d384471c42e1f10d0a1f00 to fix the Linux builds and maybe even the revert (and let somebody try another bump in case he's able to test (and optionally rebase) the Darwin patch).
