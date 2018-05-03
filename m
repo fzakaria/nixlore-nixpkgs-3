@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulnix: 1.6.1 -> 1.6.3
-Date: Thu, 03 May 2018 10:41:32 +0000
-Message-ID: <39912.c386254979@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 10:44:49 +0000
+Message-ID: <39912.merged.1525344289@nixpkgs.nixlore.dev>
 In-Reply-To: <39912@nixpkgs.nixlore.dev>
 References: <39912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912#issuecomment-386254979
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39912&attempt_id=777fbc1f-ac90-4a4a-b5b3-8edea88f1c51)
-
-Attempted: vulnix
-
-Partial log (click to expand)
-```
-src/vulnix/tests/test_nvd.py ..                                          [ 56%]
-src/vulnix/tests/whitelist_test.py .....................                 [100%]
-
--------------- generated xml file: /build/vulnix-1.6.3/report.xml --------------
-
------------ coverage: platform linux, python 3.6.5-final-0 -----------
-Coverage HTML written to dir htmlcov
-
-========================== 48 passed in 9.88 seconds ===========================
-/nix/store/s7l6k9s6ar225gkin098xz19jh936b7n-vulnix-1.6.3
-```
+Merged into master as b30c6d795035ad93932994cc28e909f0f6131070.
