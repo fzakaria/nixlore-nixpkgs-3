@@ -1,27 +1,18 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add udev rules for Ledger devices
-Date: Thu, 03 May 2018 23:03:28 +0000
-Message-ID: <39950.rc185959260@nixpkgs.nixlore.dev>
-In-Reply-To: <39950.rc185957403@nixpkgs.nixlore.dev>
-References: <39950@nixpkgs.nixlore.dev> <39950.rc185957403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runInLinuxVM: fix ext4 and crc32c-intel interactions
+Date: Thu, 03 May 2018 23:07:34 +0000
+Message-ID: <39953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39950#discussion_r185959260
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39953
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "udev-rules";
-> +    rev = "681cd1346f2dd5bc3ab19a7985caabbc97e1861b";
-> +    sha256 = "0g9xb98mpv4rimqbcaqs3qcdqalf6v1h1wjcafgbx9vslz9x4a14";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir --parents "$out/lib/udev/rules.d"
-> +    cat add_udev_rules.sh | grep echo | sed "s_/etc_$out/lib_" | sed "s_hw1_ledger_" | sed 's_MODE=\\"0660\\",__' | sed 's_GROUP=\\"plugdev\\"_TAG+=\\"uaccess\\"_' > install.sh
+fixes #39946, will also need to be cherry-picked back to master
+cc @srhb
 
-Submitted https://github.com/LedgerHQ/udev-rules/pull/1 upstream.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39953
+base-commit: 3a2ad3e4c03fd30024fafe0f19e3c7e9b7bdc528
