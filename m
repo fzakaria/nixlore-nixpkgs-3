@@ -1,20 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: anonscm.debian.org has migrated to salsa.debian.org!
-Date: Thu, 03 May 2018 18:08:00 +0000
-Message-ID: <39927.c386386039@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 18:12:58 +0000
+Message-ID: <39927.c386387631@nixpkgs.nixlore.dev>
 In-Reply-To: <39927@nixpkgs.nixlore.dev>
 References: <39927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39927#issuecomment-386386039
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39927#issuecomment-386387631
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I take this to mean that Debian probably doesn't want other distros using their patches. This is also an issue with patch-tracker.debian.org (https://github.com/sgeb/homebrew-mutt/issues/3). Luckily we are not using it too often 
+Upon further investigation and after having a chat with nice folks at #debian-devel irc, it has been noted that:
 
-https://github.com/NixOS/nixpkgs/search?q=anonscm.debian.org
-https://github.com/NixOS/nixpkgs/search?q=patch-tracker.debian.org
+* The move to gitlab has been planned for a few years and was the best-effort deal.
+* Maintaining redirects for links compatibility has been deemed unfeasible, with current attempt https://paste.debian.net/1023154 being what it is and anyone being welcome to take a crack at it or have a similar service.
 
-Anyone have objections to just removing them? If Debian hasn't upstreamed them by now they probably never will be.
+As for nix:
+
+Should it really depend on some web deep-links? There're lots of patches maintained with the nixpkgs as far can be seen, why not just extend this practice to everything?
