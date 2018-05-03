@@ -1,63 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] psstop: init at 1.3
-Date: Thu, 03 May 2018 11:23:42 +0000
-Message-ID: <39917.patch.4286bf6fde61@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] openmw: update hash missed in update to 0.43.0
+Date: Thu, 03 May 2018 11:23:43 +0000
+Message-ID: <39917.patch.13e1b9db2d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <39917@nixpkgs.nixlore.dev>
 References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/4286bf6fde6197feaacc2bad1a136f3ba64a90ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/13e1b9db2d5efa66d65ecbb6e0d36217283b1701
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #39712
 ---
- pkgs/tools/system/psstop/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/system/psstop/default.nix
+ pkgs/games/openmw/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/psstop/default.nix b/pkgs/tools/system/psstop/default.nix
-new file mode 100644
-index 000000000000..178e08938fea
---- /dev/null
-+++ b/pkgs/tools/system/psstop/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "psstop-${version}";
-+  version = "1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "clearlinux";
-+    repo = "psstop";
-+    rev = "v${version}";
-+    sha256 = "03ir3jjpzm7q8n1qc5jr99hqarr9r529w1zb6f7q4wak2vfj7w9h";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+
-+  buildInputs = [ glib ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/clearlinux/psstop;
-+    description = "Show processes' memory usage by looking into pss"; # upstream summary
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c2f73ec2c78..6d6dcf6e7c0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1358,6 +1358,8 @@ with pkgs;
+diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+index f64bbe4c1255..8080c9596388 100644
+--- a/pkgs/games/openmw/default.nix
++++ b/pkgs/games/openmw/default.nix
+@@ -18,7 +18,7 @@ in stdenv.mkDerivation rec {
+     owner = "OpenMW";
+     repo = "openmw";
+     rev = name;
+-    sha256 = "0lj8v81hk807dy0wcdhfp0iyn4l5yag53hx1a6xm44gh2dpyil43";
++    sha256 = "1nybxwp77qswjayf0g9xayp4x1xxq799681rhjlggch127r07ifi";
+   };
  
-   ps_mem = callPackage ../tools/system/ps_mem { };
- 
-+  psstop = callPackage ../tools/system/psstop { };
-+
-   parallel-rust = callPackage ../tools/misc/parallel-rust { };
- 
-   socklog = callPackage ../tools/system/socklog { };
+   enableParallelBuilding = true;
