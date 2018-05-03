@@ -1,23 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: enable python command
-Date: Thu, 03 May 2018 13:08:45 +0000
-Message-ID: <39919.rc185790788@nixpkgs.nixlore.dev>
-In-Reply-To: <39919.rc185775541@nixpkgs.nixlore.dev>
-References: <39919@nixpkgs.nixlore.dev> <39919.rc185775541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 1.7.0 -> 1.7.1
+Date: Thu, 03 May 2018 13:12:43 +0000
+Message-ID: <39752.merged.1525353163@nixpkgs.nixlore.dev>
+In-Reply-To: <39752@nixpkgs.nixlore.dev>
+References: <39752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39919#discussion_r185790788
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39752
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> -  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
-> +  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" "-DUSE_PYTHON=true" ];
-
-Done
+Merged into master as d4ebf4fc8f4b4eba112b0363ed149fa80bb69ccd.
