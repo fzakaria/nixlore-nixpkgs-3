@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-provider-ibm: 0.8.0 -> 0.9.1
-Date: Thu, 03 May 2018 17:18:07 +0000
-Message-ID: <39933.c386370064@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 17:19:01 +0000
+Message-ID: <39933.c386370374@nixpkgs.nixlore.dev>
 In-Reply-To: <39933@nixpkgs.nixlore.dev>
 References: <39933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39933#issuecomment-386370064
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39933#issuecomment-386370374
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build terraform-provider-ibm
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39933&attempt_id=025d4166-b8e8-4443-815c-be7000b0b602)
+
+Attempted: terraform-provider-ibm
+
+Partial log (click to expand)
+```
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/vendor/github.com/pelletier/go-toml/benchmark.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/scripts/gofmtcheck.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/scripts/errcheck.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/scripts/changelog-link.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/scripts/gogetcookie.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1/share/go/src/github.com/terraform-providers/terraform-provider-ibm/scripts/build.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/9f2f0pfvisscx27fw6wmvdl30xj0r1ik-terraform-provider-ibm-0.9.1...
+/nix/store/6fclawc9gsqwsaxrczckb25lf9a0dfv8-terraform-provider-ibm-0.9.1-bin
+```
