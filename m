@@ -1,66 +1,51 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libqmatrixclient: 0.2 -> 0.2.1
-Date: Thu, 03 May 2018 11:23:28 +0000
-Message-ID: <39917.patch.154e78e511ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] quaternion: 0.0.5 -> 0.0.9
+Date: Thu, 03 May 2018 11:23:29 +0000
+Message-ID: <39917.patch.2d3fb9b9548c@nixpkgs.nixlore.dev>
 In-Reply-To: <39917@nixpkgs.nixlore.dev>
 References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/154e78e511ed37c6d84f261efafb50de70f6efcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/2d3fb9b9548c896b38e649c70db2893b7b4d4191
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libqmatrixclient/default.nix    | 20 +++----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+ .../instant-messengers/quaternion/default.nix         | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmatrixclient/default.nix b/pkgs/development/libraries/libqmatrixclient/default.nix
-index f537013d2fec..7d8ec42700c5 100644
---- a/pkgs/development/libraries/libqmatrixclient/default.nix
-+++ b/pkgs/development/libraries/libqmatrixclient/default.nix
-@@ -1,40 +1,26 @@
- { stdenv, fetchFromGitHub, cmake
- , qtbase }:
+diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+index 768ab24c2f39..6c716cc3e1c0 100644
+--- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
++++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+@@ -2,24 +2,21 @@
  
--# This doesn't actually do anything really yet as it doesn't support dynamic building
--# When it does, quaternion and tensor should use it
--
  stdenv.mkDerivation rec {
-   name = "libqmatrixclient-${version}";
--  version = "0.2";
-+  version = "0.2.1";
+   name = "quaternion-${version}";
+-  version = "0.0.5";
+-
+-  # libqmatrixclient doesn't support dynamic linking as of 0.2 so we simply pull in the source
++  version = "0.0.9";
  
    src = fetchFromGitHub {
      owner  = "QMatrixClient";
-     repo   = "libqmatrixclient";
--    rev    = "v${version}-q0.0.5";
--    sha256 = "1m53yxsqjxv2jq0h1xipwsgaj5rca4fk4cl3azgvmf19l9yn00ck";
-+    rev    = "v${version}";
-+    sha256 = "0sv5hhdsffq7092n6hggfz9a78qn3jfmbvw2flmc4ippzz563akv";
+     repo   = "Quaternion";
+     rev    = "v${version}";
+-    sha256 = "14xmaq446aggqhpcilahrw2mr5gf2mlr1xzyp7r6amrnmnqsyxrd";
++    sha256 = "0zdpll953a7biwnklhgmgg3k2vz7j58lc1nmfkmvsfcj1fmdf408";
    };
  
-   buildInputs = [ qtbase ];
+   buildInputs = [ qtbase qtquickcontrols libqmatrixclient ];
  
    nativeBuildInputs = [ cmake ];
  
 -  enableParallelBuilding = true;
 -
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 -t $out/lib *.a
--
--    runHook postInstall
--  '';
--
-   meta = with stdenv.lib; {
-     description= "A Qt5 library to write cross-platfrom clients for Matrix";
-     homepage = https://matrix.org/docs/projects/sdk/libqmatrixclient.html;
-     license = licenses.lgpl21;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ peterhoeg ];
--    hydraPlatforms = [ ];
-   };
- }
+-  # take the source from libqmatrixclient
++  # libqmatrixclient is now compiled as a dynamic library but quarternion cannot use it yet
++  # https://github.com/QMatrixClient/Quaternion/issues/239
+   postPatch = ''
+     rm -rf lib
+     ln -s ${libqmatrixclient.src} lib
