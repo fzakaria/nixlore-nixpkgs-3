@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 03 May 2018 06:40:35 +0000
-Message-ID: <37012.rc185706675@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 20:00:32 +0000
+Message-ID: <37012.rc185919550@nixpkgs.nixlore.dev>
 In-Reply-To: <37012.rc185701414@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev> <37012.rc185701414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185706675
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185919550
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +iconvLdflags() {
 > +    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
 
-Yeah that's probably packages propagating libiconv incorrectly. There are quite a few that do this still & probably need to be fixed. I think that's where the duplicates are coming from.
-
-https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=propagatedbuildinputs+libiconv&type=
+Did this get cross support with the "role" stuff? I thought it did.
