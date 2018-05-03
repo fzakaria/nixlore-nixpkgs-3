@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaUtils: 1.1.5 -> 1.1.6
-Date: Thu, 03 May 2018 04:32:01 +0000
-Message-ID: <39905.c386188970@nixpkgs.nixlore.dev>
-In-Reply-To: <39905@nixpkgs.nixlore.dev>
-References: <39905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.33 -> 1.4.40
+Date: Thu, 03 May 2018 04:33:24 +0000
+Message-ID: <39904.c386189116@nixpkgs.nixlore.dev>
+In-Reply-To: <39904@nixpkgs.nixlore.dev>
+References: <39904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39905#issuecomment-386188970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39904#issuecomment-386189116
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39905&attempt_id=06d3985d-d4b6-4fe9-8312-eb98c78d3490)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39904&attempt_id=fe0561fa-9cb7-4cda-8bc8-28357e5d425d)
 
-Attempted: alsaUtils
+Attempted: aws-sdk-cpp
 
 Partial log (click to expand)
 ```
-gzipping man pages under /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/lib  /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/bin  /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/sbin
-patching script interpreter paths in /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6
-/nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/sbin/alsabat-test.sh: interpreter directive changed from "/bin/bash" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/bash"
-/nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/sbin/alsaconf: interpreter directive changed from "/bin/bash" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/bash"
-/nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/sbin/alsa-info.sh: interpreter directive changed from "/bin/bash" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6...
-moving /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/sbin/* to /nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6/bin
-/nix/store/y6agqsnpbdcs7zfplmwhhai2aw0590jd-alsa-utils-1.1.6
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DeleteIndexFieldResult.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DeleteSuggesterRequest.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DeleteSuggesterResult.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DescribeAnalysisSchemesRequest.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DescribeAnalysisSchemesResult.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DescribeAvailabilityOptionsRequest.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DescribeAvailabilityOptionsResult.cpp.o
+[ 13%] Building CXX object aws-cpp-sdk-cloudsearch/CMakeFiles/aws-cpp-sdk-cloudsearch.dir/source/model/DescribeDomainsRequest.cpp.o
+building of '/nix/store/j84gr6g7p3z7mkb0n45rcvrxmcb626zg-aws-sdk-cpp-1.4.40.drv' timed out after 1800 seconds
+error: build of '/nix/store/j84gr6g7p3z7mkb0n45rcvrxmcb626zg-aws-sdk-cpp-1.4.40.drv' failed
 ```
