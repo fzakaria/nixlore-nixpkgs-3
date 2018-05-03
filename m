@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Miscellaneous cleanups
-Date: Thu, 03 May 2018 18:20:52 +0000
-Message-ID: <39907.c386390118@nixpkgs.nixlore.dev>
-In-Reply-To: <39907@nixpkgs.nixlore.dev>
-References: <39907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] switch-to-configuration: use Net::DBus to retrieve the list of units
+Date: Thu, 03 May 2018 18:22:24 +0000
+Message-ID: <39938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39907#issuecomment-386390118
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39938
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39907&attempt_id=00b16c93-b565-4403-992a-653424b30134)
+#28206, take two.
 
-Attempted: trash-cli
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/cpjrnhfwi3bawfxw4w4lfppj74zxspp0-trash-cli-0.17.1.14
-```
+This resolves the FIXME, and opens up the possibility of using more of
+the systemd DBus interface to make things more robust.
+
+###### Things done
+
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39938
+base-commit: 542ef2b182dff9756abf782a650f80599c515e4a
