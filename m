@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc49: backport retpoline support
-Date: Thu, 03 May 2018 12:23:11 +0000
-Message-ID: <39914.c386277363@nixpkgs.nixlore.dev>
-In-Reply-To: <39914@nixpkgs.nixlore.dev>
-References: <39914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 4.8.2 -> 4.8.4
+Date: Thu, 03 May 2018 12:25:39 +0000
+Message-ID: <39745.r117236747@nixpkgs.nixlore.dev>
+In-Reply-To: <39745@nixpkgs.nixlore.dev>
+References: <39745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39914#issuecomment-386277363
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39745#pullrequestreview-117236747
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please disable darwin support for now or mark it as broken. Since this version is not widely used it should not be a big deal.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
