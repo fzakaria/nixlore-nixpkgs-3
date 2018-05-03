@@ -1,13 +1,13 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
-Date: Thu, 03 May 2018 14:18:56 +0000
-Message-ID: <39866.rc185813776@nixpkgs.nixlore.dev>
-In-Reply-To: <39866.patch.51ac1d8df08d@nixpkgs.nixlore.dev>
-References: <39866@nixpkgs.nixlore.dev> <39866.patch.51ac1d8df08d@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 14:20:22 +0000
+Message-ID: <39866.rc185814333@nixpkgs.nixlore.dev>
+In-Reply-To: <39866.rc185813776@nixpkgs.nixlore.dev>
+References: <39866@nixpkgs.nixlore.dev> <39866.rc185813776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185813776
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185814333
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, zlib ? null
 > +, pkgconfig ? null
 
-With java support removed, all of these options (`pkgconfig` until `x11Support`) are now unused as well.
+_grabs hatchet_
