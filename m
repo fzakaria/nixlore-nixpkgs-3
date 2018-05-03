@@ -1,41 +1,187 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <philhorst@science.ru.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gcc7: Removed java as a target language
-Date: Thu, 03 May 2018 13:24:56 +0000
-Message-ID: <39924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gcc7: Removed java as a target language
+Date: Thu, 03 May 2018 13:24:57 +0000
+Message-ID: <39924.patch.3641b35baee6@nixpkgs.nixlore.dev>
+In-Reply-To: <39924@nixpkgs.nixlore.dev>
+References: <39924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39924/commits/3641b35baee69bbe8bc41b89e0a41f4e62397003
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Retry of the... less than overwhelming success that  #39917 was.
-
-For your convenience:
-
-> As discussed in  #39866
->
-> GCC6 is the last GCC release to support Java as a target language. I quote @gebner (https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185733458):
->
-> > I think we should remove them completely. AFAICT the only place where we override enableJava et al. is in the gcj6 attribute (which uses gcc6).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/7/default.nix | 67 +++-----------------
+ 1 file changed, 8 insertions(+), 59 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39924
-base-commit: edc9258e6ecdd1f44ba768d8810591fa4e2f17e9
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index d0dd40083345..4b2624479a8e 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -2,23 +2,22 @@
+ , langC ? true, langCC ? true, langFortran ? false
+ , langObjC ? targetPlatform.isDarwin
+ , langObjCpp ? targetPlatform.isDarwin
+-, langJava ? false
+ , langGo ? false
+ , profiledCompiler ? false
+ , staticCompiler ? false
+ , enableShared ? true
+ , texinfo ? null
+-, perl ? null # optional, for texi2pod (then pod2man); required for Java
++, perl ? null # optional, for texi2pod (then pod2man)
+ , gmp, mpfr, libmpc, gettext, which
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , isl ? null # optional, for the Graphite optimization framework.
+-, zlib ? null, boehmgc ? null
+-, zip ? null, unzip ? null, pkgconfig ? null
++, zlib ? null
++,   pkgconfig ? null
+ , gtk2 ? null, libart_lgpl ? null
+ , libX11 ? null, libXt ? null, libSM ? null, libICE ? null, libXtst ? null
+ , libXrender ? null, xproto ? null, renderproto ? null, xextproto ? null
+ , libXrandr ? null, libXi ? null, inputproto ? null, randrproto ? null
+-, x11Support ? langJava
++, x11Support ? false
+ , enableMultilib ? false
+ , enablePlugin ? hostPlatform == buildPlatform # Whether to support user-supplied plug-ins
+ , name ? "gcc"
+@@ -33,10 +32,6 @@
+ , buildPackages
+ }:
+ 
+-assert langJava     -> zip != null && unzip != null
+-                       && zlib != null && boehmgc != null
+-                       && perl != null;  # for `--enable-java-home'
+-
+ # LTO needs libelf and zlib.
+ assert libelf != null -> zlib != null;
+ 
+@@ -70,29 +65,11 @@ let version = "7.3.0";
+       })
+       ++ optional langFortran ../gfortran-driving.patch;
+ 
+-    javaEcj = fetchurl {
+-      # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
+-      # `configure' time.
+-
+-      # XXX: Eventually we might want to take it from upstream.
+-      url = "ftp://sourceware.org/pub/java/ecj-4.3.jar";
+-      sha256 = "0jz7hvc0s6iydmhgh5h2m15yza7p2rlss2vkif30vm9y77m97qcx";
+-    };
+-
+-    # Antlr (optional) allows the Java `gjdoc' tool to be built.  We want a
+-    # binary distribution here to allow the whole chain to be bootstrapped.
+-    javaAntlr = fetchurl {
+-      url = http://www.antlr.org/download/antlr-4.4-complete.jar;
+-      sha256 = "02lda2imivsvsis8rnzmbrbp8rh1kb8vmq4i67pqhkwz7lf8y6dz";
+-    };
+-
+     xlibs = [
+       libX11 libXt libSM libICE libXtst libXrender libXrandr libXi
+       xproto renderproto xextproto inputproto randrproto
+     ];
+ 
+-    javaAwtGtk = langJava && x11Support;
+-
+     /* Platform flags */
+     platformFlags = let
+         gccArch = targetPlatform.platform.gcc.arch or null;
+@@ -282,13 +259,12 @@ stdenv.mkDerivation ({
+ 
+   # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+   crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler langJava
++  inherit noSysDirs staticCompiler
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ texinfo which gettext ]
+-    ++ (optional (perl != null) perl)
+-    ++ (optional javaAwtGtk pkgconfig);
++    ++ (optional (perl != null) perl);
+ 
+   # For building runtime libs
+   depsBuildTarget =
+@@ -303,8 +279,6 @@ stdenv.mkDerivation ({
+     targetPackages.stdenv.cc.bintools # For linking code at run-time
+   ] ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+-    ++ (optionals langJava [ boehmgc zip unzip ])
+-    ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
+     ++ (optionals (targetPlatform != hostPlatform) [targetPackages.stdenv.cc.bintools])
+ 
+     # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
+@@ -356,7 +330,6 @@ stdenv.mkDerivation ({
+           (  optional langC        "c"
+           ++ optional langCC       "c++"
+           ++ optional langFortran  "fortran"
+-          ++ optional langJava     "java"
+           ++ optional langGo       "go"
+           ++ optional langObjC     "objc"
+           ++ optional langObjCpp   "obj-c++"
+@@ -377,19 +350,6 @@ stdenv.mkDerivation ({
+     # Optional features
+     optional (isl != null) "--with-isl=${isl}" ++
+ 
+-    # Java options
+-    optionals langJava [
+-      "--with-ecj-jar=${javaEcj}"
+-
+-      # Follow Sun's layout for the convenience of IcedTea/OpenJDK.  See
+-      # <http://mail.openjdk.java.net/pipermail/distro-pkg-dev/2010-April/008888.html>.
+-      "--enable-java-home"
+-      "--with-java-home=\${prefix}/lib/jvm/jre"
+-    ] ++
+-    optional javaAwtGtk "--enable-java-awt=gtk" ++
+-    optional (langJava && javaAntlr != null) "--with-antlr-jar=${javaAntlr}" ++
+-
+-
+     platformFlags ++
+     optional (targetPlatform != hostPlatform) crossConfigureFlags ++
+     optional (!bootstrap) "--disable-bootstrap" ++
+@@ -428,11 +388,6 @@ stdenv.mkDerivation ({
+   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
+   # library headers and binaries, regarless of the language being compiled.
+   #
+-  # Note: When building the Java AWT GTK+ peer, the build system doesn't honor
+-  # `--with-gmp' et al., e.g., when building
+-  # `libjava/classpath/native/jni/java-math/gnu_java_math_GMP.c', so we just add
+-  # them to $CPATH and $LIBRARY_PATH in this case.
+-  #
+   # Likewise, the LTO code doesn't find zlib.
+   #
+   # Cross-compiling, we need gcc not to read ./specs in order to build the g++
+@@ -441,9 +396,6 @@ stdenv.mkDerivation ({
+ 
+   CPATH = optionals (targetPlatform == hostPlatform) (makeSearchPathOutput "dev" "include" ([]
+     ++ optional (zlib != null) zlib
+-    ++ optional langJava boehmgc
+-    ++ optionals javaAwtGtk xlibs
+-    ++ optionals javaAwtGtk [ gmp mpfr ]
+     ++ optional (libpthread != null) libpthread
+     ++ optional (libpthreadCross != null) libpthreadCross
+ 
+@@ -455,9 +407,6 @@ stdenv.mkDerivation ({
+ 
+   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath ([]
+     ++ optional (zlib != null) zlib
+-    ++ optional langJava boehmgc
+-    ++ optionals javaAwtGtk xlibs
+-    ++ optionals javaAwtGtk [ gmp mpfr ]
+     ++ optional (libpthread != null) libpthread)
+   );
+ 
+@@ -498,8 +447,8 @@ stdenv.mkDerivation ({
+ 
+     longDescription = ''
+       The GNU Compiler Collection includes compiler front ends for C, C++,
+-      Objective-C, Fortran, OpenMP for C/C++/Fortran, Java, and Ada, as well
+-      as libraries for these languages (libstdc++, libgcj, libgomp,...).
++      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
++      libraries for these languages (libstdc++, libgomp,...).
+ 
+       GCC development is a part of the GNU Project, aiming to improve the
+       compiler used in the GNU system including the GNU/Linux variant.
