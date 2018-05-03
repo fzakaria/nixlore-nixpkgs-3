@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: 1.4.33 -> 1.4.40
-Date: Thu, 03 May 2018 03:50:48 +0000
-Message-ID: <39904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sdk-cpp: 1.4.33 -> 1.4.40
+Date: Thu, 03 May 2018 03:50:49 +0000
+Message-ID: <39904.patch.aafe5fb246a3@nixpkgs.nixlore.dev>
+In-Reply-To: <39904@nixpkgs.nixlore.dev>
+References: <39904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39904/commits/aafe5fb246a306732584cd10b3c6e6e47ad5954d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4.40 with grep in /nix/store/gd2sihwpr8xipj6k5ych7gzj6024kc54-aws-sdk-cpp-1.4.40
 - directory tree listing: https://gist.github.com/559971e38c15ec82c70c6d9f6f785465
-
-
-
-cc @edolstra for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39904
-base-commit: 54b90e5f96c098f36e766cd827267c6fed62abb0
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 0ab102a5ec43..18aeef04a770 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -15,13 +15,13 @@ let
+         else throw "Unsupported system!";
+ in stdenv.mkDerivation rec {
+   name = "aws-sdk-cpp-${version}";
+-  version = "1.4.33";
++  version = "1.4.40";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-sdk-cpp";
+     rev = version;
+-    sha256 = "0fl4m3vsycd35gkrrlqsjlv0myh12bgb0jg3pm548l19qwrc0pm7";
++    sha256 = "16n5p29pf062mfsn7q8q8hw0ppxb02a0kkakd0vjrybqflpgf42j";
+   };
+ 
+   # FIXME: might be nice to put different APIs in different outputs
