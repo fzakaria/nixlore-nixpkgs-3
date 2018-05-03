@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: disable failing test w/musl for now
-Date: Thu, 03 May 2018 20:48:15 +0000
-Message-ID: <39945.merged.1525380495@nixpkgs.nixlore.dev>
-In-Reply-To: <39945@nixpkgs.nixlore.dev>
-References: <39945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ruby: 2.3.6 -> 2.3.7, 2.4.3 -> 2.4.4, 2.5.0 -> 2.5.1
+Date: Thu, 03 May 2018 20:52:07 +0000
+Message-ID: <39928.c386432860@nixpkgs.nixlore.dev>
+In-Reply-To: <39928@nixpkgs.nixlore.dev>
+References: <39928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39945
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39928#issuecomment-386432860
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1abe8fa47ab0bf3e9ce27cb632b5c0cd8418e78a.
+@manveru I guess this version conditional isn't correct. https://github.com/manveru/nixpkgs/blob/f99ded298f5b34437395cc739d52042b4dce3580/pkgs/development/interpreters/ruby/default.nix#L97
