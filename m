@@ -1,41 +1,42 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] gllvm: 2018-02-09 -> 2018-04-28 (~= 1.0.2)
-Date: Thu, 03 May 2018 11:23:36 +0000
-Message-ID: <39917.patch.b4d911a5b4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] hplip: 3.17.11 -> 3.18.3
+Date: Thu, 03 May 2018 11:23:37 +0000
+Message-ID: <39917.patch.34d811cf4ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <39917@nixpkgs.nixlore.dev>
 References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/b4d911a5b4be3fe3132e29ee3cda72f2554a1a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/34d811cf4ffdefab4a0ef8c4a1b6249bb9430789
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gllvm/default.nix | 6 +++---
+ pkgs/misc/drivers/hplip/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/gllvm/default.nix b/pkgs/development/tools/gllvm/default.nix
-index 58ee7699b459..da8f90cd9406 100644
---- a/pkgs/development/tools/gllvm/default.nix
-+++ b/pkgs/development/tools/gllvm/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index b18ae7762df2..91be6cf743a4 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -11,16 +11,16 @@
+ let
  
- buildGoPackage rec {
-   name = "gllvm-${version}";
--  version = "2018-02-09";
-+  version = "2018-04-28"; # ~= 1.0.2, but no release tags yet
+   name = "hplip-${version}";
+-  version = "3.17.11";
++  version = "3.18.3";
  
-   goPackagePath = "github.com/SRI-CSL/gllvm";
- 
-   src = fetchFromGitHub {
-     owner = "SRI-CSL";
-     repo = "gllvm";
--    rev = "ef83222afd22452dd1277329df227a326db9f84f";
--    sha256 = "068mc8q7jmpjzh6pr0ygvv39mh4k7vz0dmiacxf3pdsigy3d1y1a";
-+    rev = "7755cdabb9bd2c5115059c13dce986e4e38f624e";
-+    sha256 = "0a7mzmshyl4m216cxnar0pzjq98n2678x0czqfxgfdga55xp5frl";
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "0xda7x7xxjvzn1l0adlvbwcw21crq1r3r79bkf94q3m5i6abx49g";
++    sha256 = "0x5xs86v18w46rxz5whc15bl4fb7p4km6xqjpwzclp83nl7rl01y";
    };
  
-   meta = with stdenv.lib; {
+   plugin = fetchurl {
+     url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
+-    sha256 = "0vqhwqc33vxncdhbzdchbgrcrxvkwnp7rc2hkswwn9da112s0c9w";
++    sha256 = "11nc3cifhd2h2c7p0dr2jjzrg3fd5j43ih1wy0m186l6wcgdjssw";
+   };
+ 
+   hplipState = substituteAll {
