@@ -1,36 +1,37 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TLS support is not available in Evolution's calendar view
-Date: Thu, 03 May 2018 08:37:51 +0000
-Message-ID: <39910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.6 -> 2.2.7
+Date: Thu, 03 May 2018 08:39:40 +0000
+Message-ID: <39911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39910
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39911
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
 
-In Evolution, when adding CalDAV based calendars, remote iCals or even Google based calendars, and using TLS/SSL, Evolution refuses to sync, claiming that TLS(/SSL) support is not available, and that we should install glib-networking.
+###### Motivation for this change
 
-Since in the wrapper's GIO_EXTRA_MODULES definitions, glib-networking is there and pointing to an existing directory (and that mails using TLS/SSL works), my guess, is that Evolution is communicating to an external process?
+This is a bugfix release. Once merged, I’ll port it to `staging-18.03`.
 
-### Steps to reproduce
+See http://lists.gnu.org/archive/html/info-gnu/2018-05/msg00004.html for
+release informations.
 
-I have `pkgs.gnome3.evolution` in my `users.extraUsers.minijackson.packages` and I have `services.gnome3.evolution-data-server` enabled.
+###### Things done
 
-- Launch evolution, go to the Calendar view, add either a Google account, a CalDAV based calendar or a remote iCal using a TLS/SSL connection (each of these three have different errors messages that boils down to the same)
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.38, NixOS, 18.03.132229.7cbf6ca1c84 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-18.03.132229.7cbf6ca1c84"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39910
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39911
+base-commit: e9c38095c620fd03f023d14bd10efab792f348f9
