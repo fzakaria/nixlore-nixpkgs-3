@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] john: build with recent gcc
-Date: Thu, 03 May 2018 14:27:58 +0000
-Message-ID: <39929.c386314578@nixpkgs.nixlore.dev>
-In-Reply-To: <39929@nixpkgs.nixlore.dev>
-References: <39929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminology: 1.1.1 -> 1.2.0
+Date: Thu, 03 May 2018 14:30:47 +0000
+Message-ID: <39898.c386315571@nixpkgs.nixlore.dev>
+In-Reply-To: <39898@nixpkgs.nixlore.dev>
+References: <39898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39929#issuecomment-386314578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39898#issuecomment-386315571
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39929&attempt_id=fda9dbac-276e-45e1-8eb7-da29be1fbd2a)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39898&attempt_id=a9a0fd4e-0c53-41a0-ab2e-1df329eed989)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: john
+Attempted: enlightenment.terminology
 
 Partial log (click to expand)
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+PANIC: unprotected error in call to Lua API (bad light userdata pointer)
+make[4]: *** [Makefile:54389: lib/efl/interfaces/efl_config.eo.lua] Error 1
+make[3]: *** [Makefile:51883: all-recursive] Error 1
+make[2]: *** [Makefile:17421: all] Error 2
+make[1]: *** [Makefile:2971: all-recursive] Error 1
+make: *** [Makefile:2066: all] Error 2
+builder for '/nix/store/mldglk7ig5x3ch8wrj6p62qghn1494fm-efl-1.20.7.drv' failed with exit code 2
+cannot build derivation '/nix/store/whwqlbgb29jrcxv7vxbpdsjhlv4y92kg-terminology-1.2.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/whwqlbgb29jrcxv7vxbpdsjhlv4y92kg-terminology-1.2.0.drv' failed
 ```
