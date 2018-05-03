@@ -1,55 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GDM wayland improvements
-Date: Thu, 03 May 2018 10:36:43 +0000
-Message-ID: <39615.c386254010@nixpkgs.nixlore.dev>
-In-Reply-To: <39615@nixpkgs.nixlore.dev>
-References: <39615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.10.1 -> 1.10.2
+Date: Thu, 03 May 2018 10:40:56 +0000
+Message-ID: <39894.c386254870@nixpkgs.nixlore.dev>
+In-Reply-To: <39894@nixpkgs.nixlore.dev>
+References: <39894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39615#issuecomment-386254010
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39894#issuecomment-386254870
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, tested a bunch of plymouth service configurations in vms.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39894&attempt_id=391ab447-33a5-413d-b196-4f7e01fc1517)
 
-Configurations which make the plymouth -> gdm transition smooth (ie. the plymouth splash freezes until gdm is ready to display) causes plymouth to not shut down properly when using other display managers.
+Attempted: docker
 
-The problem is probably that to get a smooth transition from plymouth to the display manager  the display manager needs to take care of shutting plymouth down at the correct time (eg. with service files: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-352192677). This works with gdm since it's built with plymouth support and will shutdown plymouth (see, [gdm.service](https://github.com/GNOME/gdm/blob/7ecebfe90af4d67057e3cbce4142915af768f409/data/gdm.service.in)).
-
-The best short term solution is probably to just make sure that plymouth quits properly with all display managers and not bother trying to fix the longstanding issue with choppy transitions.
-
-This produces a working setup for gdm wayland on my hardware. Tested all the display managers in a VM and plymouth gets shut down properly:
-```diff
-    nixos/plymouth: multi-user.target wants plymouth-quit-wait.service
-    
-    This is apparent from the service file directory in plymouth:
-    ├── multi-user.target.wants
-    │   ├── plymouth-quit.service -> ../plymouth-quit.service
-    │   └── plymouth-quit-wait.service -> ../plymouth-quit-wait.service
-    
-    Leaving it unspecified caused gdm-wayland to crash on boot, see #39615.
-    
-    The change made other display managers not quit plymouth properly however. By
-    removing "multi-user.target" from `plymouth-quit.after` this is resolved.
-
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index f8fb8a64cb9..e4223bae7d3 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -87,9 +87,10 @@ in
- 
-     systemd.services.plymouth-kexec.wantedBy = [ "kexec.target" ];
-     systemd.services.plymouth-halt.wantedBy = [ "halt.target" ];
-+    systemd.services.plymouth-quit-wait.wantedBy = [ "multi-user.target" ];
-     systemd.services.plymouth-quit = {
-       wantedBy = [ "multi-user.target" ];
--      after = [ "display-manager.service" "multi-user.target" ];
-+      after = [ "display-manager.service" ];
-     };
-     systemd.services.plymouth-poweroff.wantedBy = [ "poweroff.target" ];
-     systemd.services.plymouth-reboot.wantedBy = [ "reboot.target" ];
+Partial log (click to expand)
 ```
-
-cc @abbradar does this look sane to you, you probably know the most about how plymouth should work in nixos
+wrapping `/nix/store/04j6fw1jzxqycb1iwj8nlcrhn36zp4nb-mercurial-4.5.2/bin/.hg-wrapped'...
+cannot build derivation '/nix/store/w0lwrynr15nylcmy0dh028w2g8kng5xa-go-1.10.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/x63saks6hsajpj7jz7wh9qj8h7myy5z5-go-1.9.5.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/h8sf1qfxcf1vhg818fnzpqi9cmd600zf-docker-containerd.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nrjjvwk9yibrh18sfkgxaqhvc853n6c9-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gf7aamc0gwmr05dp78p6pw7xfjpygb86-docker-proxy-7b2b1feb1de4817d522cc372af149ff48d25028e.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5j7jkfgn1m4r365d0p9mq3ciwgg5z0qj-go-md2man-1.0.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/wsjvmq6lhlx98jqmlgfyb3kr3p2djgr8-docker-runc.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0hdlz61r9n5qb1ka7c2k35n0bilk4jnd-docker-18.03.1-ce.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/0hdlz61r9n5qb1ka7c2k35n0bilk4jnd-docker-18.03.1-ce.drv' failed
+```
