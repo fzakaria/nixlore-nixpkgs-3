@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: sign kernel modules; add security.enforceModuleSignature option
-Date: Thu, 03 May 2018 16:15:07 +0000
-Message-ID: <39286.c386350991@nixpkgs.nixlore.dev>
-In-Reply-To: <39286@nixpkgs.nixlore.dev>
-References: <39286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-ltc: 3.1.2.1 -> 3.1.3.1
+Date: Thu, 03 May 2018 16:27:22 +0000
+Message-ID: <39440.merged.1525364842@nixpkgs.nixlore.dev>
+In-Reply-To: <39440@nixpkgs.nixlore.dev>
+References: <39440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39286#issuecomment-386350991
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39440
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the security advantage of signed modules seems pretty minor without full TPM. E.g. an attacker can just build a new kernel and reboot into that. You can get most of the advantages by disabling module loading post-boot.
-
-Also, I don't really believe in the notion that protecting against a compromised root user is a useful thing to do on Linux. You're pretty much screwed at that point anyway.
+Merged into master as 1991f5b223214e6f824c91a890fb3335e69ccec4.
