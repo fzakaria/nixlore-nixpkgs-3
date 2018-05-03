@@ -1,31 +1,16 @@
-From: "Michael Bishop" <michael.bishop@iohk.io>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runInLinuxVM: fix ext4 and crc32c-intel interactions
-Date: Thu, 03 May 2018 23:10:56 +0000
-Message-ID: <39954.patch.51998c675acf@nixpkgs.nixlore.dev>
-In-Reply-To: <39954@nixpkgs.nixlore.dev>
-References: <39954@nixpkgs.nixlore.dev>
+Subject: Re: nixos:release-18.03:nixos.ova.x86_64-linux is blocking the channel
+Date: Thu, 03 May 2018 23:11:44 +0000
+Message-ID: <39946.c386463932@nixpkgs.nixlore.dev>
+In-Reply-To: <39946@nixpkgs.nixlore.dev>
+References: <39946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39954/commits/51998c675acfd6b2bb4f07bc4910bca7e8a96c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39946#issuecomment-386463932
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/vm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 08d0a358e61f..622fba0686f4 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -92,7 +92,7 @@ rec {
- 
-     echo "loading kernel modules..."
-     for i in $(cat ${modulesClosure}/insmod-list); do
--      insmod $i
-+      insmod $i || echo "warning: unable to load $i"
-     done
- 
-     mount -t devtmpfs devtmpfs /dev
+this fixes it on release-18.03: #39953
+and master: #39954
