@@ -1,36 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] gcc7: Removed java as a target language
-Date: Thu, 03 May 2018 11:23:15 +0000
-Message-ID: <39917@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gperftools: suppress compilation warning on macOS
+Date: Thu, 03 May 2018 11:23:16 +0000
+Message-ID: <39917.patch.858ca6860b9b@nixpkgs.nixlore.dev>
+In-Reply-To: <39917@nixpkgs.nixlore.dev>
+References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/858ca6860b9bd92528e5bc743b213d0248eaf895
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As discussed in  #39866
-
-GCC6 is the last GCC release to support Java as a target language. I quote @gebner (https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185733458):
-
-> I think we should remove them completely. AFAICT the only place where we override enableJava et al. is in the gcj6 attribute (which uses gcc6).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gperftools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39917
-base-commit: b30c6d795035ad93932994cc28e909f0f6131070
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index 2a2710531e06..de71704cff85 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace libtool --replace stdc++ c++
+   '';
+ 
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isDarwin "-D_XOPEN_SOURCE";
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [
++    "-D_XOPEN_SOURCE" "-Wno-aligned-allocation-unavailable"
++  ];
+ 
+   # some packages want to link to the static tcmalloc_minimal
+   # to drop the runtime dependency on gperftools
