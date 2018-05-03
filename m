@@ -1,17 +1,37 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-2.10.5: initial commit
-Date: Thu, 03 May 2018 15:17:57 +0000
-Message-ID: <39604.c386331955@nixpkgs.nixlore.dev>
-In-Reply-To: <39604@nixpkgs.nixlore.dev>
-References: <39604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qmlbox2d and gcompris: do not fix Qt version to 5.9 [WIP]
+Date: Thu, 03 May 2018 15:26:57 +0000
+Message-ID: <39932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39604#issuecomment-386331955
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39932
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hlolli Nice!
+###### Motivation for this change
 
-On my system, the _About RocketChat_ dialog shows a blank window, where as in the original commit the dialog displays a button to check for updates, along with a checkbox to enable/disable checking for updates upon start. What about on your system?
+They both *do not* work with 5.10.
+
+We wait until gcompris properly supports 5.10. While it launches, a number of graphical artifacts are missing.
+
+Cc @guibou
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39932
+base-commit: 0eea0209cf3e49fc1fdaffd9812afcc8977018ad
