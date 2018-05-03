@@ -1,31 +1,35 @@
-From: "jcrben" <jcrben@users.noreply.github.com>
+From: "Ben Creasy" <bcreasy@brightidea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-utils: update plugin generation instruction
-Date: Thu, 03 May 2018 05:05:24 +0000
-Message-ID: <39906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-utils: update plugin generation instruction
+Date: Thu, 03 May 2018 05:05:25 +0000
+Message-ID: <39906.patch.d98146985cab@nixpkgs.nixlore.dev>
+In-Reply-To: <39906@nixpkgs.nixlore.dev>
+References: <39906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39906/commits/d98146985cab9756e39cc5eeec5503175f9ba644
 X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I got bit by https://github.com/NixOS/nixpkgs/issues/38748 - this can help people avoid that problem.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Currently the pager is a problem but in general fetching
+all these plugins is inefficient for the general case.
 ---
+ pkgs/misc/vim-plugins/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39906
-base-commit: 54b90e5f96c098f36e766cd827267c6fed62abb0
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index 0134d5fae48a..163a1a986760 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -21,7 +21,9 @@ in
+ # TL;DR
+ # Add your plugin to ./vim-plugin-names
+ # Regenerate via `nix-shell -I nixpkgs=/path/to/your/local/fork -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix +'w result' +qall"`
+-# Copy the generated expression(s) into this file.
++# Note: pluginnames2nix will fetch any plugins in the file; to speed up the process,
++#       update ./vim-plugin-names to contain only plugins which need generation
++# Copy the generated expression(s) into this file from the ./result file.
+ # If plugin is complicated then make changes to ./vim2nix/additional-nix-code
+ 
+ # This attrs contains two sections:
