@@ -1,60 +1,35 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos:release-18.03:nixos.ova.x86_64-linux is blocking the channel
-Date: Thu, 03 May 2018 21:57:39 +0000
-Message-ID: <39946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib{std,}c++: Fix setup hooks for cross
+Date: Thu, 03 May 2018 22:02:20 +0000
+Message-ID: <39947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39946
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39947
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://hydra.nixos.org/build/73579774
+###### Motivation for this change
 
-It appears that the test is unable able to insmod `crc32c-intel`:
+This was causing trouble with iOS cross compilation and C++. libstdc++ is prebuilt, but `CC_FOR_BUILD` wrapper's libcxx was adding a `-stdlib=libc+`.
 
-```
-insmod: can't insert '/nix/store/x7g7dxk6m0di76sbkazwan39hq6vwai0-linux-4.14.39-shrunk/lib/modules/4.14.39/kernel/arch/x86/crypto/crc32c-intel.ko.xz': No such device
-```
+###### Things done
 
-... promptly followed by a kernel panic.
-
-```
-[    0.530488] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-[    0.530488] 
-[    0.534044] CPU: 0 PID: 1 Comm: init Not tainted 4.14.39 #1-NixOS
-[    0.536397] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.11.0-0-g63451fca13-prebuilt.qemu-project.org 04/01/2014
-[    0.541037] Call Trace:
-[    0.542048]  dump_stack+0x5c/0x85
-[    0.543370]  panic+0xd5/0x232
-[    0.544546]  do_exit+0xad0/0xad0
-[    0.545827]  ? handle_mm_fault+0xaa/0x1e0
-[    0.547399]  do_group_exit+0x3a/0xa0
-[    0.548788]  SyS_exit_group+0x10/0x10
-[    0.550237]  do_syscall_64+0x67/0x120
-[    0.551673]  entry_SYSCALL_64_after_hwframe+0x3d/0xa2
-[    0.553645] RIP: 0033:0x7fc6868780e8
-[    0.555053] RSP: 002b:00007ffeabe4bd88 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
-[    0.557964] RAX: ffffffffffffffda RBX: 00000000011a57a0 RCX: 00007fc6868780e8
-[    0.560692] RDX: 0000000000000001 RSI: 000000000000003c RDI: 0000000000000001
-[    0.563448] RBP: 0000000000000004 R08: 00000000000000e7 R09: ffffffffffffff80
-[    0.566201] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffeabe4c138
-[    0.568941] R13: 00007ffeabe4c130 R14: 0000000000000000 R15: 0000000000000000
-[    0.572256] Kernel Offset: 0xb600000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
-[    0.576370] Rebooting in 1 seconds..
-Virtual machine didn't produce an exit code.
-builder for '/nix/store/pk4czbi5ia0wb99y7vmzr00pcy9api7a-nixos-ova-18.03.132250.3a2ad3e4c03-x86_64-linux.drv' failed with exit code 1
-```
-
-
-### Steps to reproduce
-nix-build nixos/release.nix -A ova
-
-
-## Technical details
-release-18.03 3a2ad3e4c03fd30024fafe0f19e3c7e9b7bdc528
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39946
+
+CC @kmicklas @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39947
+base-commit: 8ac79d257598018f229686730dea6de849c7ef23
