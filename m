@@ -1,15 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mongodb segfaults after channel update (18.03)
-Date: Thu, 03 May 2018 17:15:33 +0000
-Message-ID: <39816.closed.1525367733@nixpkgs.nixlore.dev>
-In-Reply-To: <39816@nixpkgs.nixlore.dev>
-References: <39816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-ibm: 0.8.0 -> 0.9.1
+Date: Thu, 03 May 2018 17:18:07 +0000
+Message-ID: <39933.c386370064@nixpkgs.nixlore.dev>
+In-Reply-To: <39933@nixpkgs.nixlore.dev>
+References: <39933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39816
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39933#issuecomment-386370064
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg  build terraform-provider-ibm
