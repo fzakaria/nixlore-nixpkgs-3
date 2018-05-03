@@ -1,69 +1,31 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: curl: (48) An unknown option was passed in to libcurl
-Date: Thu, 03 May 2018 22:28:58 +0000
-Message-ID: <39949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [18.03] matrix-synapse: 0.26.1 -> 0.28.1 (security update)
+Date: Thu, 03 May 2018 22:32:54 +0000
+Message-ID: <39948.c386456897@nixpkgs.nixlore.dev>
+In-Reply-To: <39948@nixpkgs.nixlore.dev>
+References: <39948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39949
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39948#issuecomment-386456897
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is from curl installed from Nixpkgs `master`, commit `0f62284972aff639bc772245311446161911a985`:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39948&attempt_id=fe642094-5e2d-46ef-b627-a78fb28f74e8)
+
+Attempted: matrix-synapse
+
+Partial log (click to expand)
 ```
-[nix-shell:~]$ ltrace -f curl https://hackage.haskell.org/package/flexible-defaults/src/flexible-defaults.cabal 2>&1 | grep 'CURLOPT_\|unknown' | tail -n 20
-[pid 9098] strcmp("CURLOPT_PROXY_SSL_VERIFYPEER", "CURLOPT_SSL_VERIFYHOST") = -3
-[pid 9098] strcmp("CURLOPT_PROXY_SSL_VERIFYPEER", "CURLOPT_SSL_ENABLE_NPN") = -3
-[pid 9098] strcmp("CURLOPT_PROXY_SSL_VERIFYPEER", "CURLOPT_SSL_ENABLE_ALPN") = -3
-[pid 9098] strcmp("CURLOPT_PROXY_SSL_VERIFYPEER", "CURLOPT_TCP_NODELAY") = -4
-[pid 9098] strcmp("CURLOPT_PROXY_SSL_VERIFYPEER", "CURLOPT_PROXY_SSL_VERIFYPEER") = 0
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_SSL_VERIFYPEER") = -16
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_SSL_VERIFYHOST") = -16
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_SSL_ENABLE_NPN") = -16
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_SSL_ENABLE_ALPN") = -16
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_TCP_NODELAY") = -17
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_PROXY_SSL_VERIFYPEER") = -13
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_PROXY_SSL_VERIFYHOST") = -13
-[pid 9098] strcmp("CURLOPT_CRLF", "CURLOPT_SOCKS5_AUTH") = -16
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_SSL_VERIFYPEER") = -16
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_SSL_VERIFYHOST") = -16
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_SSL_ENABLE_NPN") = -16
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_SSL_ENABLE_ALPN") = -16
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_TCP_NODELAY") = -17
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_PROXY_SSL_VERIFYPEER") = -13
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_PROXY_SSL_VERIFYHOST") = -13
-[pid 9098] strcmp("CURLOPT_COOKIESESSION", "CURLOPT_SOCKS5_AUTH") = -16
-[pid 9098] curl_mfprintf(0x7fc804b574e0, 0x41a72a, 48, 0x7fc8056ab3f0curl: (48) An unknown option was passed in to libcurl
-
-[nix-shell:~]$ which curl
-/home/deepfire/.nix-profile/bin/curl
-
-[nix-shell:~]$ ls -l /home/deepfire/.nix-profile/bin/curl                                      lrwxrwxrwx 1 root root 68 Jan  1  1970 /home/deepfire/.nix-profile/bin/curl -> /nix/store/0bh7i8xlw19vdz5yw66farn0ab92v189-curl-7.59.0-bin/bin/curl
-
-[nix-shell:~]$ (cd ~/nixpkgs/; git log -n1)                                                    commit 0f62284972aff639bc772245311446161911a985
-Author: florianjacob <accounts+github@florianjacob.de>
-Date:   Thu May 3 23:38:14 2018 +0200
-
-    matrix-synapse: 0.27.4 -> 0.28.1 (#39922)
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/lib  /nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin
+patching script interpreter paths in /nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1
+checking for references to /build in /nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/register_new_matrix_user'...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/synapse_port_db'...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/move_remote_media_to_new_store.py'...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/hash_password'...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/synctl'...
+wrapping `/nix/store/05bn3srmp065925yziq6y9w2hmgg5mbd-matrix-synapse-0.28.1/bin/homeserver'...
 ```
-It indeed looks like unexpected options are passed to `libcurl`.
-
-### Steps to reproduce
-
-See above.
-
-## Technical details
-
-NOTE: the Nixpkgs commit used is as per above, not below.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.2, NixOS, 18.03.git.94bdeac (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos-17.03.899.c87abfae79"`
- - nixpkgs: `/home/deepfire/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39949
