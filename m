@@ -1,32 +1,60 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminology: 1.1.1 -> 1.2.0
-Date: Thu, 03 May 2018 00:13:58 +0000
-Message-ID: <39898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminology: 1.1.1 -> 1.2.0
+Date: Thu, 03 May 2018 00:13:59 +0000
+Message-ID: <39898.patch.12b78da1967d@nixpkgs.nixlore.dev>
+In-Reply-To: <39898@nixpkgs.nixlore.dev>
+References: <39898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39898/commits/12b78da1967df6761aeceb346c94ca0931d11014
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to version [1.2.0](https://www.enlightenment.org/news/2018-04-15-terminology-1.2.0)
+- Update to version 1.2.0
 - Switch build tools from autotools to meson
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39898
-base-commit: 51c13292bd413614a981fb4381ac8063baed14ec
+ pkgs/desktops/enlightenment/terminology.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
+index 3a52707fcf4c..1a15092c7e77 100644
+--- a/pkgs/desktops/enlightenment/terminology.nix
++++ b/pkgs/desktops/enlightenment/terminology.nix
+@@ -1,15 +1,17 @@
+-{ stdenv, fetchurl, pkgconfig, efl, pcre, makeWrapper }:
++{ stdenv, fetchurl, meson, ninja, pkgconfig, efl, pcre, mesa_noglu, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   name = "terminology-${version}";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/terminology/${name}.tar.xz";
+-    sha256 = "05ncxvzb9rzkyjvd95hzn8lswqdwr8cix6rd54nqn9559jibh4ns";
++    sha256 = "0kw34l5lahn1qaks3ah6x8k41d6hfywpqfak2p7qq1z87zj506mx";
+   };
+ 
+   nativeBuildInputs = [
++    meson
++    ninja
+     (pkgconfig.override { vanilla = true; })
+     makeWrapper
+   ];
+@@ -17,11 +19,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     efl
+     pcre
++    mesa_noglu
+   ];
+ 
+   meta = {
+-    description = "The best terminal emulator written with the EFL";
+-    homepage = http://enlightenment.org/;
++    description = "Powerful terminal emulator based on EFL";
++    homepage = https://www.enlightenment.org/about-terminology;
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.bsd2;
+     maintainers = with stdenv.lib.maintainers; [ matejc tstrobel ftrvxmtrx ];
