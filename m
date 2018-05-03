@@ -1,36 +1,33 @@
-From: "Lionello Lunesu" <lio+git@lunesu.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: fix handling of submodules with spaces
-Date: Thu, 03 May 2018 23:48:27 +0000
-Message-ID: <39957.patch.9fe26eed9ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <39957@nixpkgs.nixlore.dev>
-References: <39957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] macOS closure-size reduction
+Date: Thu, 03 May 2018 23:50:33 +0000
+Message-ID: <39940.c386470137@nixpkgs.nixlore.dev>
+In-Reply-To: <39940@nixpkgs.nixlore.dev>
+References: <39940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39957/commits/9fe26eed9ed92ab3899e7aa30f9d40a793af64ed
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39940#issuecomment-386470137
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script would parse the output of `git submodule status` but
-didn't handle paths with spaces in them. This would result in the
-following error when trying to determine the URL of the submodule:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39940&attempt_id=56f424e8-3126-4b26-9eae-50f1d60e00a1)
 
-error: key does not contain a section: .url
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: gettext, stdenv
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 2441da156d1a..1d993dcc1094 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -185,7 +185,7 @@ init_submodules(){
- 
-         # checkout each submodule
-         hash=$(echo "$l" | awk '{print $1}' | tr -d '-')
--        dir=$(echo "$l" | awk '{print $2}')
-+        dir=$(echo "$l" | sed -n 's/^ \{0,1\}[^ ]* \(.*\) ([^ ]*)$/\1/p')
-         name=$(
-             git config -f .gitmodules --get-regexp submodule\..*\.path |
-             sed -n "s,^\(.*\)\.path $dir\$,\\1,p")
+The following builds were skipped because they don't evaluate on x86_64-linux: darwin.ICU
+
+Partial log (click to expand)
+```
+/nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc/share/doc/gettext/examples/hello-tcl-tk/autoclean.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cp5bk9wqg0s8y5w3xic1wqzbsjh0wf41-bash-4.4-p19/bin/sh"
+/nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc/share/doc/gettext/examples/hello-perl/autogen.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cp5bk9wqg0s8y5w3xic1wqzbsjh0wf41-bash-4.4-p19/bin/sh"
+/nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc/share/doc/gettext/examples/hello-perl/autoclean.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cp5bk9wqg0s8y5w3xic1wqzbsjh0wf41-bash-4.4-p19/bin/sh"
+/nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc/share/doc/gettext/examples/hello-php/autogen.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cp5bk9wqg0s8y5w3xic1wqzbsjh0wf41-bash-4.4-p19/bin/sh"
+/nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc/share/doc/gettext/examples/hello-php/autoclean.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cp5bk9wqg0s8y5w3xic1wqzbsjh0wf41-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/arfps9lfd220wmrfsc0bfxnfvwi26a4m-gettext-0.19.8-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/bd4133nrszq50pd0s5k06ygrcwxla3k7-gettext-0.19.8-info
+strip is /nix/store/p8gfvvsf6fc12rzbcmsacgim10nr57di-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/bd4133nrszq50pd0s5k06ygrcwxla3k7-gettext-0.19.8-info
+checking for references to /build in /nix/store/bd4133nrszq50pd0s5k06ygrcwxla3k7-gettext-0.19.8-info...
+```
