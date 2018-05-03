@@ -1,62 +1,15 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] refind: fix runtime errors
-Date: Thu, 03 May 2018 20:12:18 +0000
-Message-ID: <39944.patch.adce6bf638bc@nixpkgs.nixlore.dev>
-In-Reply-To: <39944@nixpkgs.nixlore.dev>
-References: <39944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: create mono4 & mono5 aliases and fix gtk-sharp/pdfmod builds
+Date: Thu, 03 May 2018 20:17:12 +0000
+Message-ID: <39886.merged.1525378632@nixpkgs.nixlore.dev>
+In-Reply-To: <39886@nixpkgs.nixlore.dev>
+References: <39886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39944/commits/adce6bf638bc6032f17e002334e444a3c8656ad2
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39886
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In newer versions, instead of using $PWD to locate its ressource files,
-Refind now refers to the dir containing $0.
-This causes runtime errors due to missing ressources.
-
-In lieu a wrapper binary, we now simply patch the variable 'RefindDir'
-which stores the path to the ressource dir.
----
- pkgs/tools/bootloaders/refind/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-index f305cff0ea25..80add316094c 100644
---- a/pkgs/tools/bootloaders/refind/default.nix
-+++ b/pkgs/tools/bootloaders/refind/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     install -D -m0644 gptsync/gptsync_${efiPlatform}.efi $out/share/refind/tools_${efiPlatform}/gptsync_${efiPlatform}.efi
- 
-     # helper scripts
--    install -D -m0755 refind-install $out/share/refind/refind-install
-+    install -D -m0755 refind-install $out/bin/refind-install
-     install -D -m0755 mkrlconf $out/bin/refind-mkrlconf
-     install -D -m0755 mvrefind $out/bin/refind-mvrefind
-     install -D -m0755 fonts/mkfont.sh $out/bin/refind-mkfont
-@@ -86,21 +86,13 @@ stdenv.mkDerivation rec {
-     # keys
-     install -D -m0644 keys/* $out/share/refind/keys/
- 
--    # The refind-install script assumes that all resource files are
--    # installed under the same directory as the script itself. To avoid
--    # having to patch around this assumption, generate a wrapper that
--    # cds into $out/share/refind and executes the real script from
--    # there.
--    cat >$out/bin/refind-install <<EOF
--#! ${stdenv.shell}
--cd $out/share/refind && exec -a $out/bin/refind-install ./refind-install \$*
--EOF
--    chmod +x $out/bin/refind-install
-+    # Fix variable definition of 'RefindDir' which is used to locate ressource files.
-+    sed -i "s,\bRefindDir=.*,RefindDir=$out/share/refind,g" $out/bin/refind-install
- 
-     # Patch uses of `which`.  We could patch in calls to efibootmgr,
-     # openssl, convert, and openssl, but that would greatly enlarge
-     # refind's closure (from ca 28MB to over 400MB).
--    sed -i 's,`which \(.*\)`,`type -p \1`,g' $out/share/refind/refind-install
-+    sed -i 's,`which \(.*\)`,`type -p \1`,g' $out/bin/refind-install
-     sed -i 's,`which \(.*\)`,`type -p \1`,g' $out/bin/refind-mvrefind
-     sed -i 's,`which \(.*\)`,`type -p \1`,g' $out/bin/refind-mkfont
-   '';
+Merged into master as b9d19d488f3b45537c44bf48c48dc70b82131e26.
