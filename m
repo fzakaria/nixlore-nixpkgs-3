@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [18.03] matrix-synapse: 0.26.1 -> 0.28.1 (security update)
-Date: Thu, 03 May 2018 22:34:22 +0000
-Message-ID: <39948.c386457177@nixpkgs.nixlore.dev>
-In-Reply-To: <39948@nixpkgs.nixlore.dev>
-References: <39948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: disable failing test w/musl for now
+Date: Thu, 03 May 2018 22:37:23 +0000
+Message-ID: <39945.c386457767@nixpkgs.nixlore.dev>
+In-Reply-To: <39945@nixpkgs.nixlore.dev>
+References: <39945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39948#issuecomment-386457177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39945#issuecomment-386457767
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39948&attempt_id=3c553d97-2e77-4d32-861a-50cf4677d9f0)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39945&attempt_id=ac2ab488-6715-4ff7-9811-03fc787be995)
 
-Attempted: matrix-synapse
+Attempted: git
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/lib  /nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin
-patching script interpreter paths in /nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1
-checking for references to /build in /nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/hash_password'...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/homeserver'...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/move_remote_media_to_new_store.py'...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/register_new_matrix_user'...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/synapse_port_db'...
-wrapping `/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1/bin/synctl'...
-/nix/store/xibmmqnxq5f53bpqnrwlvsx4ilijmcki-matrix-synapse-0.28.1
+All tests successful.
+Files=801, Tests=18583, 199 wallclock secs (82.98 usr 17.30 sys + 2693.10 cusr 7292.27 csys = 10085.65 CPU)
+Result: PASS
+make clean-except-prove-cache
+make[2]: Entering directory '/build/git-2.17.0/t'
+rm -f -r 'trash directory'.* 'test-results'
+rm -f -r valgrind/bin
+make[2]: Leaving directory '/build/git-2.17.0/t'
+make[1]: Leaving directory '/build/git-2.17.0/t'
+/nix/store/3bpai68lhxbg37sy52vw87vv6mi8yff3-git-2.17.0
 ```
