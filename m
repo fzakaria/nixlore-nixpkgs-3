@@ -1,35 +1,41 @@
-From: "Ben Creasy" <bcreasy@brightidea.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-utils: update plugin generation instruction
-Date: Thu, 03 May 2018 05:05:25 +0000
-Message-ID: <39906.patch.d98146985cab@nixpkgs.nixlore.dev>
-In-Reply-To: <39906@nixpkgs.nixlore.dev>
-References: <39906@nixpkgs.nixlore.dev>
+Subject: Re: Mongodb segfaults after channel update (18.03)
+Date: Thu, 03 May 2018 06:58:42 +0000
+Message-ID: <39816.c386206428@nixpkgs.nixlore.dev>
+In-Reply-To: <39816@nixpkgs.nixlore.dev>
+References: <39816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39906/commits/d98146985cab9756e39cc5eeec5503175f9ba644
-X-GitHub-Login: jcrben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39816#issuecomment-386206428
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the pager is a problem but in general fetching
-all these plugins is inefficient for the general case.
----
- pkgs/misc/vim-plugins/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Some more debug info
+```
+Reading symbols from /nix/store/s2f7xpsm177d1gn75ybqyiad7nb27frx-mongodb-3.4.10/bin/mongod...(no debugging symbols found)...done.
+(gdb) r
+Starting program: /nix/store/s2f7xpsm177d1gn75ybqyiad7nb27frx-mongodb-3.4.10/bin/mongod 
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 0134d5fae48a..163a1a986760 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -21,7 +21,9 @@ in
- # TL;DR
- # Add your plugin to ./vim-plugin-names
- # Regenerate via `nix-shell -I nixpkgs=/path/to/your/local/fork -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix +'w result' +qall"`
--# Copy the generated expression(s) into this file.
-+# Note: pluginnames2nix will fetch any plugins in the file; to speed up the process,
-+#       update ./vim-plugin-names to contain only plugins which need generation
-+# Copy the generated expression(s) into this file from the ./result file.
- # If plugin is complicated then make changes to ./vim2nix/additional-nix-code
- 
- # This attrs contains two sections:
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7de36f3 in _dl_relocate_object () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+(gdb) bt full
+#0  0x00007ffff7de36f3 in _dl_relocate_object () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+No symbol table info available.
+#1  0x00007ffff7ddbefa in dl_main () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+No symbol table info available.
+#2  0x00007ffff7df0579 in _dl_sysdep_start () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+No symbol table info available.
+#3  0x00007ffff7dd9d4a in _dl_start () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+No symbol table info available.
+#4  0x00007ffff7dd8ea8 in _start () from /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2
+No symbol table info available.
+#5  0x0000000000000001 in ?? ()
+No symbol table info available.
+#6  0x00007fffffffe0af in ?? ()
+No symbol table info available.
+#7  0x0000000000000000 in ?? ()
+No symbol table info available.
+(gdb) quit
+```
