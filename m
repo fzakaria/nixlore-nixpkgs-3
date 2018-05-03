@@ -1,62 +1,71 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Add user channels to the default nix path
-Date: Thu, 03 May 2018 11:24:35 +0000
-Message-ID: <39917.patch.c45d3c2059a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python.pkgs.httplib2: 0.9.2 -> 0.11.3
+Date: Thu, 03 May 2018 11:24:36 +0000
+Message-ID: <39917.patch.30aca4f32d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <39917@nixpkgs.nixlore.dev>
 References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/c45d3c2059a6d61e54e702108515bd3671dbf7ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/30aca4f32d6d06b388faf2ab4b0f50304cb40498
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1809.xml | 15 +++++++++++++--
- nixos/modules/services/misc/nix-daemon.nix |  4 +++-
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ .../python-modules/httplib2/default.nix        | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             | 16 +---------------
+ 2 files changed, 19 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/httplib2/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 05a3448cbd41..ed108bde9fb2 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -20,10 +20,21 @@ has the following highlights: </para>
- <itemizedlist>
-   <listitem>
-     <para>
--      TODO
-+      User channels are now in the default <literal>NIX_PATH</literal>,
-+      allowing users to use their personal <command>nix-channel</command>
-+      defined channels in <command>nix-build</command> and
-+      <command>nix-shell</command> commands, as well as in imports like
-+      <code>import &lt;mychannel&gt;</code>.
-     </para>
-+    <para>For example</para>
-+    <programlisting>
-+$ nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgsunstable
-+$ nix-channel --update
-+$ nix-build '&lt;nixpkgsunstable&gt;' -A gitFull
-+$ nix run -f '&lt;nixpkgsunstable&gt;' gitFull
-+$ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
-+</programlisting>
-   </listitem>
--
- </itemizedlist>
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+new file mode 100644
+index 000000000000..197e646027c4
+--- /dev/null
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "httplib2";
++  version = "0.11.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1pyb0hmc0j0kcy27yiw38gq9pk7f1fkny5k1vd13cdz6l3csw7g7";
++  };
++
++  meta = with lib; {
++    homepage = http://code.google.com/p/httplib2;
++    description = "A comprehensive HTTP client library";
++    license = licenses.mit;
++    maintainers = with maintainers; [ garbas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c6da5f52d084..6963b3d10964 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6416,21 +6416,7 @@ in {
  
- </section>
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index f2d34560a718..277ae9e292ce 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -338,7 +338,9 @@ in
-       nixPath = mkOption {
-         type = types.listOf types.str;
-         default =
--          [ "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs"
-+          [
-+            "$HOME/.nix-defexpr/channels"
-+            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs"
-             "nixos-config=/etc/nixos/configuration.nix"
-             "/nix/var/nix/profiles/per-user/root/channels"
-           ];
+   httpbin = callPackage ../development/python-modules/httpbin { };
+ 
+-  httplib2 = buildPythonPackage rec {
+-    name = "httplib2-0.9.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/h/httplib2/${name}.tar.gz";
+-      sha256 = "126rsryvw9vhbf3qmsfw9lf4l4xm2srmgs439lgma4cpag4s3ay3";
+-    };
+-
+-    meta = {
+-      homepage = http://code.google.com/p/httplib2;
+-      description = "A comprehensive HTTP client library";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ garbas ];
+-    };
+-  };
++  httplib2 = callPackage ../development/python-modules/httplib2 { };
+ 
+   hvac = callPackage ../development/python-modules/hvac { };
+ 
