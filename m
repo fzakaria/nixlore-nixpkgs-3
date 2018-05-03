@@ -1,33 +1,36 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulnix: 1.6.1 -> 1.6.3
-Date: Thu, 03 May 2018 09:21:14 +0000
-Message-ID: <39912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulnix: 1.6.1 -> 1.6.3
+Date: Thu, 03 May 2018 09:21:15 +0000
+Message-ID: <39912.patch.46aa5200f4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <39912@nixpkgs.nixlore.dev>
+References: <39912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912/commits/46aa5200f4c195d74dac6d7d6335340b97f2c03e
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions (Ubuntu)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/vulnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39912
-base-commit: 4d6a14e915b8e2f4142eaf54c225bbce0d75dd87
+diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+index dbb42c2bef42..70640563aa31 100644
+--- a/pkgs/tools/security/vulnix/default.nix
++++ b/pkgs/tools/security/vulnix/default.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "vulnix";
+-  version = "1.6.1";
++  version = "1.6.3";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0j6v6phq3naqnpvzxxnynsyv9y7bhig1gzvg594qpknqgyzj16bf";
++    sha256 = "0ia71l0210dgcxf63bg07csx40nmpdghr4mszz91qrri7lsa5qqi";
+   };
+ 
+   buildInputs = [ ronn ];
