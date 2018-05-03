@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.33 -> 1.4.40
-Date: Thu, 03 May 2018 05:00:33 +0000
-Message-ID: <39904.c386192019@nixpkgs.nixlore.dev>
-In-Reply-To: <39904@nixpkgs.nixlore.dev>
-References: <39904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-utils: update plugin generation instruction
+Date: Thu, 03 May 2018 05:05:24 +0000
+Message-ID: <39906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39904#issuecomment-386192019
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39906
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39904&attempt_id=873a5d74-c78c-4880-83c2-1b0321d306fa)
+###### Motivation for this change
+I got bit by https://github.com/NixOS/nixpkgs/issues/38748 - this can help people avoid that problem.
 
-Attempted: aws-sdk-cpp
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/g2xz85hkf6zqgdr04byxwmvcmj83zawb-aws-sdk-cpp-1.4.40
-head: write error: Broken pipe
-checking for references to /build in /nix/store/g2xz85hkf6zqgdr04byxwmvcmj83zawb-aws-sdk-cpp-1.4.40...
-shrinking RPATHs of ELF executables and libraries in /nix/store/6wns67k256g2fl0ix11zj2wwh5nzfa4n-aws-sdk-cpp-1.4.40-dev
-patching script interpreter paths in /nix/store/6wns67k256g2fl0ix11zj2wwh5nzfa4n-aws-sdk-cpp-1.4.40-dev
-checking for references to /build in /nix/store/6wns67k256g2fl0ix11zj2wwh5nzfa4n-aws-sdk-cpp-1.4.40-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5205yk47d2y0wrjzwmxjra8livicnm5n-aws-sdk-cpp-1.4.40-debug
-patching script interpreter paths in /nix/store/5205yk47d2y0wrjzwmxjra8livicnm5n-aws-sdk-cpp-1.4.40-debug
-checking for references to /build in /nix/store/5205yk47d2y0wrjzwmxjra8livicnm5n-aws-sdk-cpp-1.4.40-debug...
-/nix/store/g2xz85hkf6zqgdr04byxwmvcmj83zawb-aws-sdk-cpp-1.4.40
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39906
+base-commit: 54b90e5f96c098f36e766cd827267c6fed62abb0
