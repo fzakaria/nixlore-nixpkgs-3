@@ -1,45 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curtsies broken
-Date: Thu, 03 May 2018 07:53:38 +0000
-Message-ID: <39850.c386217075@nixpkgs.nixlore.dev>
-In-Reply-To: <39850@nixpkgs.nixlore.dev>
-References: <39850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
+Date: Thu, 03 May 2018 08:25:59 +0000
+Message-ID: <39866.rc185725566@nixpkgs.nixlore.dev>
+In-Reply-To: <39866.patch.51ac1d8df08d@nixpkgs.nixlore.dev>
+References: <39866@nixpkgs.nixlore.dev> <39866.patch.51ac1d8df08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39850#issuecomment-386217075
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185725566
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executing `./execute_this`  inside `lnl7/nix:2018-03-13-patch1` (https://github.com/LnL7/nix-docker) reproduces it for me in 100% of the cases.
+> diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+> @@ -0,0 +1,519 @@
+> [...]
+> +, gnused ? null
+> +, cloog # unused; just for compat with gcc4, as we override the parameter on some places
+> +, darwin ? null
+> +, buildPlatform, hostPlatform, targetPlatform
+> +, buildPackages
+> +}:
+> +
+> +assert langJava     -> zip != null && unzip != null
 
-Save as `execute_this`:
-```
-#!/usr/bin/env nix-shell
-#!nix-shell ./foobar.nix --pure -i sh
-echo this is never reached
-
-```
-```
-# foobar.nix
-let
-  pkgs = import <nixpkgs> {};
-
-  inherit (pkgs) stdenv;
-
-in stdenv.mkDerivation {
-  name = "Blah";
-  version = "0.0.1";
-
-  buildInputs = [
-    pkgs.stdenv
-    pkgs.git
-    pkgs.jq
-
-(with pkgs;python36.withPackages(ps: with ps; [ python36Packages.boto3 python36Packages.pyqt5 python36Packages.jinja2 python36Packages.docopt  python36Packages.bpython     python36Packages.bootstrapped-pip python36Packages.dill python36Packages.docker_compose python36Packages.jinja2]))
-  ];
-
-  NIX_PATH = "nixpkgs=${pkgs.path}";
-}
-```I made no modifications to `<nixpkgs>`.
+I thought upstream had removed java support in gcc 6?
