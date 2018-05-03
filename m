@@ -1,27 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gcc8: init at 8.1.0
-Date: Thu, 03 May 2018 08:57:32 +0000
-Message-ID: <39866.rc185733458@nixpkgs.nixlore.dev>
-In-Reply-To: <39866.rc185725566@nixpkgs.nixlore.dev>
-References: <39866@nixpkgs.nixlore.dev> <39866.rc185725566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulnix: 1.6.1 -> 1.6.3
+Date: Thu, 03 May 2018 09:21:14 +0000
+Message-ID: <39912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39866#discussion_r185733458
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-> @@ -0,0 +1,519 @@
-> [...]
-> +, gnused ? null
-> +, cloog # unused; just for compat with gcc4, as we override the parameter on some places
-> +, darwin ? null
-> +, buildPlatform, hostPlatform, targetPlatform
-> +, buildPackages
-> +}:
-> +
-> +assert langJava     -> zip != null && unzip != null
+###### Motivation for this change
 
-I think we should remove them completely.  AFAICT the only place where we override enableJava et al. is in the gcj6 attribute (which uses gcc6).
+Bugfix release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions (Ubuntu)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39912
+base-commit: 4d6a14e915b8e2f4142eaf54c225bbce0d75dd87
