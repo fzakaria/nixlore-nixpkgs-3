@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.6.1 -> 1.6.3
-Date: Thu, 03 May 2018 10:44:49 +0000
-Message-ID: <39912.merged.1525344289@nixpkgs.nixlore.dev>
-In-Reply-To: <39912@nixpkgs.nixlore.dev>
-References: <39912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc49: backport retpoline support
+Date: Thu, 03 May 2018 10:54:11 +0000
+Message-ID: <39914.c386257516@nixpkgs.nixlore.dev>
+In-Reply-To: <39914@nixpkgs.nixlore.dev>
+References: <39914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39912
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39914#issuecomment-386257516
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b30c6d795035ad93932994cc28e909f0f6131070.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39914&attempt_id=7a3004de-a855-43c4-9173-8395277ecaba)
+
+Attempted: gcc49
+
+Partial log (click to expand)
+```
+/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -c   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -I. -I. -I../../gcc-4.9.4/gcc -I../../gcc-4.9.4/gcc/. -I../../gcc-4.9.4/gcc/../include -I../../gcc-4.9.4/gcc/../libcpp/include -I/nix/store/70g2i2v6dqm5ss9p2m1jb8f2swsz46qh-gmp-6.1.2-dev/include -I/nix/store/9r9gfi5flhxgc0qsjiazgllsa38ws8qx-mpfr-3.1.6-dev/include -I/nix/store/cqp80wjr298kp1gvrqa6pj1n7i9rqsh6-libmpc-1.1.0/include  -I../../gcc-4.9.4/gcc/../libdecnumber -I../../gcc-4.9.4/gcc/../libdecnumber/bid -I../libdecnumber -I../../gcc-4.9.4/gcc/../libbacktrace -DCLOOG_INT_GMP -I/nix/store/x3accwp3mw25ynwpyk83x621fvrs06dr-cloog-0.18.0/include -I/nix/store/lki1i0hm11yvyg7xpp3148yd7ps5hizj-isl-0.11.1/include  -o insn-peep.o -MT insn-peep.o -MMD -MP -MF ./.deps/insn-peep.TPo insn-peep.c
+build/genpreds ../../gcc-4.9.4/gcc/config/i386/i386.md > tmp-preds.c
+/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash ../../gcc-4.9.4/gcc/../move-if-change tmp-preds.c insn-preds.c
+echo timestamp > s-preds
+/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -c   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -I. -I. -I../../gcc-4.9.4/gcc -I../../gcc-4.9.4/gcc/. -I../../gcc-4.9.4/gcc/../include -I../../gcc-4.9.4/gcc/../libcpp/include -I/nix/store/70g2i2v6dqm5ss9p2m1jb8f2swsz46qh-gmp-6.1.2-dev/include -I/nix/store/9r9gfi5flhxgc0qsjiazgllsa38ws8qx-mpfr-3.1.6-dev/include -I/nix/store/cqp80wjr298kp1gvrqa6pj1n7i9rqsh6-libmpc-1.1.0/include  -I../../gcc-4.9.4/gcc/../libdecnumber -I../../gcc-4.9.4/gcc/../libdecnumber/bid -I../libdecnumber -I../../gcc-4.9.4/gcc/../libbacktrace -DCLOOG_INT_GMP -I/nix/store/x3accwp3mw25ynwpyk83x621fvrs06dr-cloog-0.18.0/include -I/nix/store/lki1i0hm11yvyg7xpp3148yd7ps5hizj-isl-0.11.1/include  -o insn-preds.o -MT insn-preds.o -MMD -MP -MF ./.deps/insn-preds.TPo insn-preds.c
+/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -c   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -DGENERATOR_FILE -I. -Ibuild -I../../gcc-4.9.4/gcc -I../../gcc-4.9.4/gcc/build -I../../gcc-4.9.4/gcc/../include  -I../../gcc-4.9.4/gcc/../libcpp/include  \
+	-o build/genrecog.o ../../gcc-4.9.4/gcc/genrecog.c
+building of '/nix/store/v0vq4maypcal0573yjjfw4dabw759qz1-gcc-4.9.4.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/2q7xibllq5ww2jzcjh15rxf5s41b76ka-gcc-wrapper-4.9.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/2q7xibllq5ww2jzcjh15rxf5s41b76ka-gcc-wrapper-4.9.4.drv' failed
+```
