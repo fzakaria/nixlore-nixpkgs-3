@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc7: Removed java as a target language
-Date: Thu, 03 May 2018 15:09:15 +0000
-Message-ID: <39924.c386328989@nixpkgs.nixlore.dev>
-In-Reply-To: <39924@nixpkgs.nixlore.dev>
-References: <39924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.2.6 -> 2.2.7
+Date: Thu, 03 May 2018 15:09:51 +0000
+Message-ID: <39911.c386329195@nixpkgs.nixlore.dev>
+In-Reply-To: <39911@nixpkgs.nixlore.dev>
+References: <39911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39924#issuecomment-386328989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39911#issuecomment-386329195
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39924&attempt_id=6c67bab4-fc59-4ed0-9242-6adaee5357df)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39911&attempt_id=79fb8fe1-31d0-4e56-b9c5-e609ddffa046)
 
-Attempted: gcc7
+Attempted: gnupg
 
 Partial log (click to expand)
 ```
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3a0sxq113fr4jk996h2l10f4612m47p5-gcc-wrapper-7.3.0
-strip is /nix/store/pjfm07gclyzz5csx7kqdr4ji2gjzwizk-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3a0sxq113fr4jk996h2l10f4612m47p5-gcc-wrapper-7.3.0/bin
-patching script interpreter paths in /nix/store/3a0sxq113fr4jk996h2l10f4612m47p5-gcc-wrapper-7.3.0
-checking for references to /build in /nix/store/3a0sxq113fr4jk996h2l10f4612m47p5-gcc-wrapper-7.3.0...
-strip is /nix/store/pjfm07gclyzz5csx7kqdr4ji2gjzwizk-binutils-2.30/bin/strip
-strip is /nix/store/pjfm07gclyzz5csx7kqdr4ji2gjzwizk-binutils-2.30/bin/strip
+shrinking /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/bin/kbxutil
+gzipping man pages under /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/share/man/
+strip is /nix/store/mlcnqzwci6q9cw1zfsfzzdphcyjks2n5-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/lib  /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/libexec  /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/bin  /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/sbin
+patching script interpreter paths in /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7
+/nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/sbin/applygnupgdefaults: interpreter directive changed from "/bin/sh" to "/nix/store/y7acr8nszp5vhvnzkpj4xa2qbrihpn9l-bash-4.4-p19/bin/sh"
+/nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/sbin/addgnupghome: interpreter directive changed from "/bin/sh" to "/nix/store/y7acr8nszp5vhvnzkpj4xa2qbrihpn9l-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7...
+moving /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/sbin/* to /nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7/bin
+/nix/store/nngirwx3b5m5agpfyp4akqym90dh2wir-gnupg-2.2.7
 ```
