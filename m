@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc49: backport retpoline support
-Date: Thu, 03 May 2018 14:32:41 +0000
-Message-ID: <39914.c386316235@nixpkgs.nixlore.dev>
-In-Reply-To: <39914@nixpkgs.nixlore.dev>
-References: <39914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.10.1 -> 1.10.2
+Date: Thu, 03 May 2018 14:33:42 +0000
+Message-ID: <39894.c386316602@nixpkgs.nixlore.dev>
+In-Reply-To: <39894@nixpkgs.nixlore.dev>
+References: <39894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39914#issuecomment-386316235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39894#issuecomment-386316602
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39914&attempt_id=aed7afdc-e357-49e4-bad4-6dc175a8fd50)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39894&attempt_id=d77ebf5b-3c1d-4586-80ed-ef89b6f3161e)
 
-Attempted: gcc49
+Attempted: docker
 
 Partial log (click to expand)
 ```
-/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -c   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -I. -I. -I../../gcc-4.9.4/gcc -I../../gcc-4.9.4/gcc/. -I../../gcc-4.9.4/gcc/../include -I../../gcc-4.9.4/gcc/../libcpp/include -I/nix/store/70g2i2v6dqm5ss9p2m1jb8f2swsz46qh-gmp-6.1.2-dev/include -I/nix/store/9r9gfi5flhxgc0qsjiazgllsa38ws8qx-mpfr-3.1.6-dev/include -I/nix/store/cqp80wjr298kp1gvrqa6pj1n7i9rqsh6-libmpc-1.1.0/include  -I../../gcc-4.9.4/gcc/../libdecnumber -I../../gcc-4.9.4/gcc/../libdecnumber/bid -I../libdecnumber -I../../gcc-4.9.4/gcc/../libbacktrace -DCLOOG_INT_GMP -I/nix/store/x3accwp3mw25ynwpyk83x621fvrs06dr-cloog-0.18.0/include -I/nix/store/lki1i0hm11yvyg7xpp3148yd7ps5hizj-isl-0.11.1/include  -o insn-preds.o -MT insn-preds.o -MMD -MP -MF ./.deps/insn-preds.TPo insn-preds.c
-/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -c   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -DGENERATOR_FILE -I. -Ibuild -I../../gcc-4.9.4/gcc -I../../gcc-4.9.4/gcc/build -I../../gcc-4.9.4/gcc/../include  -I../../gcc-4.9.4/gcc/../libcpp/include  \
-	-o build/genrecog.o ../../gcc-4.9.4/gcc/genrecog.c
-/build/build/./prev-gcc/xg++ -B/build/build/./prev-gcc/ -B/nix/store/y6gkiglc3mv94wr16gvsjf424hm1z44k-gcc-4.9.4/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu  -I/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include  -I/build/gcc-4.9.4/libstdc++-v3/libsupc++ -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs   -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -gtoggle -fprofile-generate -DIN_GCC    -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -DGENERATOR_FILE -static-libstdc++ -static-libgcc -O2 -I/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -B/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ -idirafter /nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include -idirafter /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/hiw9kf1v6xlkhnkqkl8i3v9800l272dg-gcc-4.9.4-lib/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -Wl,-L/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib -o build/genrecog \
-    build/genrecog.o build/rtl.o build/read-rtl.o build/ggc-none.o build/vec.o build/min-insn-modes.o build/gensupport.o build/print-rtl.o build/read-md.o build/errors.o .././libiberty/libiberty.a
-build/genrecog ../../gcc-4.9.4/gcc/config/i386/i386.md \
-  insn-conditions.md > tmp-recog.c
-building of '/nix/store/v0vq4maypcal0573yjjfw4dabw759qz1-gcc-4.9.4.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/2q7xibllq5ww2jzcjh15rxf5s41b76ka-gcc-wrapper-4.9.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/2q7xibllq5ww2jzcjh15rxf5s41b76ka-gcc-wrapper-4.9.4.drv' failed
+wrapping `/nix/store/fvjjwc8p18bpsgr7rpdrbdpnb6rz2z4i-mercurial-4.5.2/bin/.hg-wrapped'...
+cannot build derivation '/nix/store/chqi6shhy7maqyhdlmwvnphd1n6jjh8d-go-1.10.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/96xqfr8sprj3iaxl226kjxinc6np33f2-go-1.9.5.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jy7w02zqbijimz04zfb2kkrv3zf6x6qy-docker-containerd.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/mswghhhjp83ckkqi2p0g09q3p3wpdnk3-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/i73fmcqs62k8lcz07zhxzsks3v9yya3r-docker-proxy-7b2b1feb1de4817d522cc372af149ff48d25028e.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/99xl12d62f36n66d2r1kka73208zp6yd-go-md2man-1.0.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nqa3a5i61ksabjzn8s74rsrfngg0rs06-docker-runc.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vym7iz2nl4i41byj0xlzhfvxzad77i03-docker-18.03.1-ce.drv': 6 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/vym7iz2nl4i41byj0xlzhfvxzad77i03-docker-18.03.1-ce.drv' failed
 ```
