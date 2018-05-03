@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.6 -> 2.2.7
-Date: Thu, 03 May 2018 12:09:18 +0000
-Message-ID: <39911.r117232273@nixpkgs.nixlore.dev>
-In-Reply-To: <39911@nixpkgs.nixlore.dev>
-References: <39911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaUtils: 1.1.5 -> 1.1.6
+Date: Thu, 03 May 2018 12:09:28 +0000
+Message-ID: <39905.r117232309@nixpkgs.nixlore.dev>
+In-Reply-To: <39905@nixpkgs.nixlore.dev>
+References: <39905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39911#pullrequestreview-117232273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39905#pullrequestreview-117232309
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
