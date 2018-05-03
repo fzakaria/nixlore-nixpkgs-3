@@ -1,17 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Wed, 02 May 2018 12:41:09 +0000
-Message-ID: <36948.c385964000@nixpkgs.nixlore.dev>
-In-Reply-To: <36948@nixpkgs.nixlore.dev>
-References: <36948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Make "localizations" sane again
+Date: Thu, 03 May 2018 05:53:15 +0000
+Message-ID: <37012.rc185701414@nixpkgs.nixlore.dev>
+In-Reply-To: <37012.patch.c295e7a7f53e@nixpkgs.nixlore.dev>
+References: <37012@nixpkgs.nixlore.dev> <37012.patch.c295e7a7f53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-385964000
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185701414
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, and we can probably improve the libclang situation while we're at it.
+> diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
+> @@ -0,0 +1,7 @@
+> +# libiconv must be listed in load flags on non-Glibc
+> +# it doesn't hurt to have it in Glibc either though
+> +iconvLdflags() {
+> +    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
 
-Definitely want this to happen, just not sure when :)
+Shouldn't we ensure that we don't keep adding this multiple times? e.g. check that `-liconv` is not already in `$NIX_LDFLAGS` before rexporting?
