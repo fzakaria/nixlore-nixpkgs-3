@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaUtils: 1.1.5 -> 1.1.6
-Date: Thu, 03 May 2018 04:13:11 +0000
-Message-ID: <39905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaUtils: 1.1.5 -> 1.1.6
+Date: Thu, 03 May 2018 04:13:12 +0000
+Message-ID: <39905.patch.47d05e21ce75@nixpkgs.nixlore.dev>
+In-Reply-To: <39905@nixpkgs.nixlore.dev>
+References: <39905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39905/commits/47d05e21ce7568135dae6f565952438c3770796d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -67,11 +69,28 @@ These checks were done:
 - ran ‘/nix/store/kg9h54hxdg6hxs3agkfadacx5z8gaxiz-alsa-utils-1.1.6/bin/alsactl --version’ and found version 1.1.6
 - found 1.1.6 with grep in /nix/store/kg9h54hxdg6hxs3agkfadacx5z8gaxiz-alsa-utils-1.1.6
 - directory tree listing: https://gist.github.com/325af09e0dbb84a155838bdb37c5f89a
-
-
-
-cc @AndersonTorres for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/39905
-base-commit: 54b90e5f96c098f36e766cd827267c6fed62abb0
+ pkgs/os-specific/linux/alsa-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index e2340939fce7..b8498c096d33 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "alsa-utils-${version}";
+-  version = "1.1.5";
++  version = "1.1.6";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.alsa-project.org/pub/utils/${name}.tar.bz2"
+       "http://alsa.cybermirror.org/utils/${name}.tar.bz2"
+     ];
+-    sha256 = "1s727md6mb408y2cfwzjkx23abxhampyrjdkgpyygdhxx62x42rj";
++    sha256 = "0vnkyymgwj9rfdb11nvab30dnfrylmakdfildxl0y8mj836awp0m";
+   };
+ 
+   patchPhase = ''
