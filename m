@@ -1,55 +1,31 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.supervise_api: 0.4.0 -> 0.5.3
-Date: Thu, 03 May 2018 15:02:08 +0000
-Message-ID: <39931.patch.62855fc04a46@nixpkgs.nixlore.dev>
-In-Reply-To: <39931@nixpkgs.nixlore.dev>
-References: <39931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] john: build with recent gcc
+Date: Thu, 03 May 2018 15:05:19 +0000
+Message-ID: <39929.c386327725@nixpkgs.nixlore.dev>
+In-Reply-To: <39929@nixpkgs.nixlore.dev>
+References: <39929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39931/commits/62855fc04a46e80bb45347cc55f4b6422ebb1779
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39929#issuecomment-386327725
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added tests, so we run those too now.
----
- .../python-modules/supervise_api/default.nix          | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39929&attempt_id=538ca815-4c5f-4c9e-86c0-15bbfab3bd00)
 
-diff --git a/pkgs/development/python-modules/supervise_api/default.nix b/pkgs/development/python-modules/supervise_api/default.nix
-index f73aba0a5f9a..35600357d2cc 100644
---- a/pkgs/development/python-modules/supervise_api/default.nix
-+++ b/pkgs/development/python-modules/supervise_api/default.nix
-@@ -4,17 +4,16 @@
- , supervise
- , isPy3k
- , whichcraft
-+, utillinux
- }:
- 
- buildPythonPackage rec {
-   pname = "supervise_api";
--  version = "0.4.0";
--
--  name = "${pname}-${version}";
-+  version = "0.5.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "029h1mlfhkm9lw043rawh24ld8md620y94k6c1l9hs5vvyq4fs84";
-+    sha256 = "0dakc1h2ih1bw67y137wp0vph8d3y2lx5d70b8dgggy1zbpqxl1m";
-   };
- 
-   propagatedBuildInputs = [
-@@ -22,9 +21,7 @@ buildPythonPackage rec {
-   ] ++ lib.optionals ( !isPy3k ) [
-     whichcraft
-   ];
--
--  # no tests
--  doCheck = false;
-+  checkInputs = [ utillinux ];
- 
-   meta = {
-     description = "An API for running processes safely and securely";
+Attempted: john
+
+Partial log (click to expand)
+```
+ extern size_t strlen (const char *__s)
+               ^~~~~~
+truecrypt_fmt_plug.c:314:95: error: 'num_iterations' undeclared (first use in this function)
+    pbkdf2_sha512((const unsigned char*)key_buffer[i], strlen(key_buffer[i]), psalt->salt, 64, num_iterations, key, sizeof(key), 0);
+                                                                                               ^~~~~~~~~~~~~~
+make[1]: *** [Makefile:520: truecrypt_fmt_plug.o] Error 1
+make[1]: Leaving directory '/build/john-1.8.0-jumbo-1/src'
+make: *** [Makefile:185: default] Error 2
+builder for '/nix/store/h4w2nw75xh967jsq8pi7x3hhbmla5aml-john-1.8.0-jumbo-1.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/h4w2nw75xh967jsq8pi7x3hhbmla5aml-john-1.8.0-jumbo-1.drv' failed
+```
