@@ -1,52 +1,52 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shutter: wrap `XDG_DATA_DIRS` with `hicolor-icon-theme`
-Date: Thu, 03 May 2018 09:34:12 +0000
-Message-ID: <39913.patch.40226e647e54@nixpkgs.nixlore.dev>
-In-Reply-To: <39913@nixpkgs.nixlore.dev>
-References: <39913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc49: backport retpoline support
+Date: Thu, 03 May 2018 09:43:42 +0000
+Message-ID: <39914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39913/commits/40226e647e5481f8276f2265207d262d4ab750ea
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39914
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When opening `shutter` it adds an indicator icon to the status bar.
-However this doesn't happen (and an ugly default icon will be used) if
-`shutter` can't find the `hicolor-icon-theme`. In such a case a warning
-like this can be found in `stderr`:
+To mitigate Spectre Variant 2, GCC needs to have retpoline
+support (-mindirect-branch and -mfunction-return arguments on amd64
+and i386).
 
-```
-Gtk-WARNING **: Could not find the icon 'image-png'. The 'hicolor' theme
-was not found either, perhaps you need to install it.
-```
+Patches were pulled from H.J. Lu's backport branch to
+4.9 (hjl/indirect/gcc-4_9-branch), available at
+https://github.com/hjl-tools/gcc/tree/hjl/indirect/gcc-4_9-branch/master. Upstream
+GCC does not apply patches to anything older than the
+gcc-6-branch. H.J. Lu is the author of the upstream retpoline commits
+as well.
 
-As I don't think that we should force users to install this theme
-globally and several other packages including `tor-browser`, `gparted`
-or `clawsmail` add `hicolor-icon-theme` to their closure this seems to
-be a fair measure.
+Several Linux distributions already backported these patches to GCC 4
+branches and some old kernels (3.13 for instance) have been recompiled
+with these GCC patches. These kernels only allow to load kernel
+modules that are compiled with the retpoline support.
+
+References:
+- Ubuntu bug: https://bugs.launchpad.net/ubuntu/+source/gcc-4.8/+bug/1749261
+- Ubuntu package: https://launchpad.net/ubuntu/+source/gcc-4.8/4.8.4-2ubuntu1~14.04.4
+
+Fixes #38394
+
+###### Things done
+I built a kernel module with this `gcc49` and the vermagic field contains the retpoline string.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/shutter/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/shutter/default.nix b/pkgs/applications/graphics/shutter/default.nix
-index 2cc127a3fc6f..3bc814e1e758 100644
---- a/pkgs/applications/graphics/shutter/default.nix
-+++ b/pkgs/applications/graphics/shutter/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, fetchpatch, perl, perlPackages, makeWrapper, imagemagick, gdk_pixbuf, librsvg }:
-+{ stdenv, fetchurl, fetchpatch, perl, perlPackages, makeWrapper, imagemagick, gdk_pixbuf, librsvg
-+, hicolor-icon-theme
-+}:
- 
- let
-   perlModules = with perlPackages;
-@@ -29,6 +31,7 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/shutter \
-       --set PERL5LIB "${stdenv.lib.makePerlPath perlModules}" \
-       --prefix PATH : "${imagemagick.out}/bin" \
-+      --suffix XDG_DATA_DIRS : "${hicolor-icon-theme}/share" \
-       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
-   '';
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39914
+base-commit: d59466a2e97cb0d0598cc446ad5c3cbbca85238a
