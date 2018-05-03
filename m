@@ -1,85 +1,90 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qmlbox2d: 2018-03-16 -> 2018-04-06
-Date: Thu, 03 May 2018 15:26:58 +0000
-Message-ID: <39932.patch.539cbb5ba49e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gcompris: do not force Qt version to 5.9
+Date: Thu, 03 May 2018 15:26:59 +0000
+Message-ID: <39932.patch.f2b20104fc36@nixpkgs.nixlore.dev>
 In-Reply-To: <39932@nixpkgs.nixlore.dev>
 References: <39932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39932/commits/539cbb5ba49eddb8eb259300a2c07832a104fe27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39932/commits/f2b20104fc36f3d7a76b16f0902ed7cd45b6ce2e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, no longer force the Qt version to 5.9.
+A few minor cleanups as well.
 ---
- .../libraries/qmlbox2d/default.nix            | 28 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 18 insertions(+), 13 deletions(-)
+ pkgs/games/gcompris/default.nix | 30 +++++++++++++++---------------
+ pkgs/top-level/all-packages.nix |  2 +-
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/qmlbox2d/default.nix b/pkgs/development/libraries/qmlbox2d/default.nix
-index 630f606c2e54..6a100493e6a6 100644
---- a/pkgs/development/libraries/qmlbox2d/default.nix
-+++ b/pkgs/development/libraries/qmlbox2d/default.nix
-@@ -1,19 +1,23 @@
--{stdenv, qtdeclarative, fetchFromGitHub, qmake }:
-+{ stdenv, fetchFromGitHub, qmake, qtdeclarative }:
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+index 89b9fca06eab..0f4b4bcc1598 100644
+--- a/pkgs/games/gcompris/default.nix
++++ b/pkgs/games/gcompris/default.nix
+@@ -1,27 +1,27 @@
+-{stdenv, cmake, qtbase, fetchurl, qtdeclarative, qtmultimedia, qttools, qtsensors, qmlbox2d, gettext, qtquickcontrols, qtgraphicaleffects, makeWrapper,
+-  gst_all_1, ninja
+-}:
++{ stdenv, fetchurl, cmake, makeWrapper, ninja
++, qtbase, qtdeclarative, qtmultimedia, qttools, qtsensors, qmlbox2d, gettext, qtquickcontrols, qtgraphicaleffects
++, gst_all_1 }:
 +
  stdenv.mkDerivation rec {
--  name = "qml-box2d-2018-03-16";
-+  name = "qml-box2d-${version}";
-+  version = "2018-04-06";
-+
-   src = fetchFromGitHub {
--    owner = "qml-box2d";
--    repo = "qml-box2d";
--    sha256 = "1fbsvv28b4r0szcv8bk5gxpf8v534jp2axyfp438384sy757wsq2";
--    rev = "21e57f1";
-+    owner  = "qml-box2d";
-+    repo   = "qml-box2d";
-+    rev    = "b7212d5640701f93f0cd88fbd3a32c619030ae62";
-+    sha256 = "0gb8limy6ck23z3k0k2j7c4c4s95p40f6lbzk4szq7fjnnw22kb7";
+-  version = "0.90";
++  version = "0.91";
+   name = "gcompris-${version}";
+ 
+   src = fetchurl {
+     url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
+-    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
++    sha256 = "09h098w9q79hnzla1pcpqlnnr6dbafm4q6zmdp7wlk11ym8n9kvg";
    };
  
--  enableParallelBuilding = true;
-   nativeBuildInputs = [ qmake ];
+   cmakeFlags = "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.0";
  
-   buildInputs = [ qtdeclarative ];
- 
--  patchPhase = ''
-+  enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake ninja makeWrapper ];
+-  buildInputs = [ qtbase qtdeclarative qttools qtsensors qmlbox2d gettext qtquickcontrols qtmultimedia qtgraphicaleffects] ++ soundPlugins;
+-  soundPlugins = with gst_all_1; [gst-plugins-good gstreamer gst-plugins-base gst-plugins-bad];
 +
-+  postPatch = ''
-     substituteInPlace box2d.pro \
-       --replace '$$[QT_INSTALL_QML]' "/$qtQmlPrefix/"
-     qmakeFlags="$qmakeFlags PREFIXSHORTCUT=$out"
-@@ -22,10 +26,10 @@ stdenv.mkDerivation rec {
-   installFlags = [ "INSTALL_ROOT=$(out)" ];
++  buildInputs = [
++    qtbase qtdeclarative qttools qtsensors qmlbox2d gettext qtquickcontrols qtmultimedia qtgraphicaleffects
++  ] ++ (with gst_all_1; [ gst-plugins-good gstreamer gst-plugins-base gst-plugins-bad ]);
+ 
+   postInstall = ''
+-    # install .desktop and icon file
+-    mkdir -p $out/share/applications/
+-    mkdir -p $out/share/icons/hicolor/256x256/apps/
+-    cp ../org.kde.gcompris.desktop $out/share/applications/gcompris.desktop
+-    cp -r ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
++    install -Dm644 ../org.kde.gcompris.desktop        $out/share/applications/gcompris.desktop
++    install -Dm644 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
+ 
+     wrapProgram "$out/bin/gcompris-qt" \
+        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+@@ -29,9 +29,9 @@ stdenv.mkDerivation rec {
  
    meta = with stdenv.lib; {
--    description = "A QML plugin for Box2D engine";
--    homepage = "https://github.com/qml-box2d/qml-box2d";
+     description = "A high quality educational software suite, including a large number of activities for children aged 2 to 10";
+-    homepage = "https://gcompris.net/";
 -    maintainers = [ maintainers.guibou ];
--    platforms = platforms.linux;
-+    description = "A QML plugin for the Box2D engine";
-+    homepage = https://github.com/qml-box2d/qml-box2d;
-     license = licenses.zlib;
+-    platforms = [ "i686-linux" "x86_64-linux" ];
++    homepage = https://gcompris.net/;
+     license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ guibou ];
-+    platforms = platforms.linux;
++    platforms = [ "i686-linux" "x86_64-linux" ];
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c8acb7cff0e..57defb39767c 100644
+index 57defb39767c..68cef77ebc9e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11366,7 +11366,8 @@ with pkgs;
-     qca-qt5 = callPackage ../development/libraries/qca-qt5 { };
+@@ -19266,7 +19266,7 @@ with pkgs;
  
-     qmltermwidget = callPackage ../development/libraries/qmltermwidget { };
--    qmlbox2d = libsForQt59.callPackage ../development/libraries/qmlbox2d { };
-+
-+    qmlbox2d = callPackage ../development/libraries/qmlbox2d { };
+   gcs = callPackage ../games/gcs { };
  
-     qscintilla = callPackage ../development/libraries/qscintilla {
-       withQt5 = true;
+-  gcompris = libsForQt59.callPackage ../games/gcompris { };
++  gcompris = libsForQt5.callPackage ../games/gcompris { };
+ 
+   gemrb = callPackage ../games/gemrb { };
+ 
