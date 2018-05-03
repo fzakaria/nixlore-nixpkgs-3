@@ -1,33 +1,46 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "florianjacob" <accounts+github@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [18.03] matrix-synapse: 0.26.1 -> 0.28.1 (security update)
-Date: Thu, 03 May 2018 22:21:00 +0000
-Message-ID: <39948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-synapse: 0.26.1 -> 0.28.1
+Date: Thu, 03 May 2018 22:21:01 +0000
+Message-ID: <39948.patch.202c9e6d1b29@nixpkgs.nixlore.dev>
+In-Reply-To: <39948@nixpkgs.nixlore.dev>
+References: <39948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39948/commits/202c9e6d1b290483cc97ef9ce07e43e77b60b7aa
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport security update from #39922. Had to bump `python-frozendict` and `canonicaljson` to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Security update, backport of #39922.
 ---
+ pkgs/servers/matrix-synapse/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39948
-base-commit: 3a2ad3e4c03fd30024fafe0f19e3c7e9b7bdc528
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 4c7d1649832e..77bcc98da04e 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -26,20 +26,16 @@ let
+   };
+ in pythonPackages.buildPythonApplication rec {
+   name = "matrix-synapse-${version}";
+-  version = "0.26.1";
++  version = "0.28.1";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    sha256 = "1rm15qj743k376skjxyyfmzwajx3rb8z2inzc4309kl98jfw3cw0";
++    sha256 = "1xgiprnhp893zc0g3i7wpwzgjy6q5nb858p0s6kcsca60vr9j6h0";
+   };
+ 
+   patches = [
+-    (fetchpatch { # Update pynacl dependency
+-      url = "https://github.com/matrix-org/synapse/pull/2888.patch";
+-      sha256 = "0gr9vwv02ps17d6pzassp9xmj1qbdgxwn1z4kckx4x964zzhyn4f";
+-    })
+     ./matrix-synapse.patch
+   ];
+ 
