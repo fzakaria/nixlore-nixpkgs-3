@@ -1,37 +1,35 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.blank-canvas: 0.6.3 -> 0.6.2
-Date: Thu, 03 May 2018 02:19:06 +0000
-Message-ID: <39903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.blank-canvas: 0.6.3 -> 0.6.2
+Date: Thu, 03 May 2018 02:19:07 +0000
+Message-ID: <39903.patch.4680fe67dbe1@nixpkgs.nixlore.dev>
+In-Reply-To: <39903@nixpkgs.nixlore.dev>
+References: <39903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39903/commits/4680fe67dbe1e24436d2e6030b26af1791ceec30
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 blank-canvas-0.6.3 depends on base-compat-batteries-0.10, which
 depends on base-compat-0.10. This conflicts with the rest of the LTS
 set, which uses base-compat-0.9. No base-compat-batteries-0.9 exists.
 
 blank-canvas-0.6.2 only depends on base-compat >= 0.8 && < 0.10.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39903
-base-commit: 54b90e5f96c098f36e766cd827267c6fed62abb0
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 6b18694dc8d1..c602d312a3bb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2398,6 +2398,7 @@ extra-packages:
+   - aws ^>= 0.18                        # pre-lts-11.x versions neeed by git-annex 6.20180227
+   - binary > 0.7 && < 0.8               # keep a 7.x major release around for older compilers
+   - binary > 0.8 && < 0.9               # keep a 8.x major release around for older compilers
++  - blank-canvas < 0.6.3                # more recent versions depend on base-compat-batteries == 0.10.* but we're on base-compat-0.9.*
+   - Cabal == 1.18.*                     # required for cabal-install et al on old GHC versions
+   - Cabal == 1.20.*                     # required for cabal-install et al on old GHC versions
+   - Cabal == 1.24.*                     # required for jailbreak-cabal etc.
