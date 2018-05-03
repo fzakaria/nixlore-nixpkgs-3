@@ -1,36 +1,43 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] fetchFromGitLab: Use API archive download endpoint.
-Date: Thu, 03 May 2018 11:24:49 +0000
-Message-ID: <39917.patch.93fe2af2d5c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] coqPackages.contribs.containers: make available for Coq 8.8
+Date: Thu, 03 May 2018 11:24:50 +0000
+Message-ID: <39917.patch.8e653d967b00@nixpkgs.nixlore.dev>
 In-Reply-To: <39917@nixpkgs.nixlore.dev>
 References: <39917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/93fe2af2d5c3c9e15e7101f3862ab6fd75e9513b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39917/commits/8e653d967b0076e49efba52b8fb7fdb81f15ebbe
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to
-
-https://gitlab.com/gitlab-org/gitlab-ce/issues/45586#note_69828451
-
-this URL is something with guaranteed stability.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/coq-modules/contribs/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31f846f05f63..7b0b84dcd0e1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -288,7 +288,7 @@ with pkgs;
-     ... # For hash agility
-   }@args: fetchzip ({
-     inherit name;
--    url = "https://gitlab.com/${owner}/${repo}/-/archive/${rev}/${repo}-${rev}.tar.gz";
-+    url = "https://gitlab.com/api/v4/projects/${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
-     meta.homepage = "https://gitlab.com/${owner}/${repo}/";
-   } // removeAttrs args [ "owner" "repo" "rev" ]) // { inherit rev; };
+diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
+index 82d1f7a4746b..7b274812737e 100644
+--- a/pkgs/development/coq-modules/contribs/default.nix
++++ b/pkgs/development/coq-modules/contribs/default.nix
+@@ -189,7 +189,7 @@ let mkContrib = repo: revs: param:
+     sha256 = "1ddwzg12pbzpnz3njin4zhpph92kscrbsn3bzds26yj8fp76zc33";
+   };
  
+-  containers = mkContrib "containers" [ "8.6" "8.7" ] {
++  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" ] {
+     "8.6" = {
+       version = "8.6.0";
+       rev = "fa1fec7";
+@@ -200,6 +200,11 @@ let mkContrib = repo: revs: param:
+       rev = "77ac16366529c9e558f70ba86f0168a76ca76b8f";
+       sha256 = "01gp8injb0knaxgqsdc4x9h8714k7qxg7j5w7y6i45dnpd81ndr4";
+     };
++    "8.8" = {
++      version = "20180330";
++      rev = "52b86bed1671321b25fe4d7495558f9f221b12aa";
++      sha256 = "0hbnrwdgryr52170cfrlbiymr88jsyxilnpr343vnprqq3zk1xz0";
++    };
+   }."${coq.coq-version}";
+ 
+   continuations = mkContrib "continuations" [ ] {
