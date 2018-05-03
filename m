@@ -1,37 +1,18 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python-frozendict: 0.5 -> 1.2
-Date: Thu, 03 May 2018 22:21:03 +0000
-Message-ID: <39948.patch.a824fbcace56@nixpkgs.nixlore.dev>
-In-Reply-To: <39948@nixpkgs.nixlore.dev>
-References: <39948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib{std,}c++: Fix setup hooks for cross
+Date: Thu, 03 May 2018 22:24:34 +0000
+Message-ID: <39947.c386455295@nixpkgs.nixlore.dev>
+In-Reply-To: <39947@nixpkgs.nixlore.dev>
+References: <39947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39948/commits/a824fbcace5643e63e61aa7a5c302369fa6feac0
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39947#issuecomment-386455295
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce3961cc70d506838084834c22e29983899c5011)
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hooray!
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cfcba87d7a2..a3862558a94d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4341,11 +4341,11 @@ in {
-   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
- 
-   frozendict = buildPythonPackage rec {
--    name = "frozendict-0.5";
-+    name = "frozendict-1.2";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/f/frozendict/${name}.tar.gz";
--      sha256 = "0m4kg6hbadvf99if78nx01q7qnbyhdw3x4znl5dasgciyi54432n";
-+      sha256 = "0ibf1wipidz57giy53dh7mh68f2hz38x8f4wdq88mvxj5pr7jhbp";
-     };
- 
-     meta = {
+At a glance it seems  a lot of setup-hooks (not just these, but elsewhere) have similar code copied around to handle cross properly.  Is there perhaps a way that can be abstracted to a single place?
+Something to think about / put on the TODO O:).
