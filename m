@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 03 May 2018 20:00:32 +0000
-Message-ID: <37012.rc185919550@nixpkgs.nixlore.dev>
+Date: Thu, 03 May 2018 20:07:45 +0000
+Message-ID: <37012.rc185921561@nixpkgs.nixlore.dev>
 In-Reply-To: <37012.rc185701414@nixpkgs.nixlore.dev>
 References: <37012@nixpkgs.nixlore.dev> <37012.rc185701414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185919550
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185921561
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +iconvLdflags() {
 > +    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
 
-Did this get cross support with the "role" stuff? I thought it did.
+Hopefully- I'm not sure if anyone has used it yet in cross compile. In theory at least though.
