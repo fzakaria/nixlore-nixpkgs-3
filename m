@@ -1,15 +1,15 @@
-From: "luke-clifton" <luke-clifton@users.noreply.github.com>
+From: "npreiber" <npreiber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cmake` include file search out of sync with a `stdenv` update some time ago
-Date: Wed, 25 Apr 2018 00:14:03 +0000
-Message-ID: <18042.c384119762@nixpkgs.nixlore.dev>
-In-Reply-To: <18042@nixpkgs.nixlore.dev>
-References: <18042@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-settings could not find the registry key file
+Date: Thu, 03 May 2018 09:07:20 +0000
+Message-ID: <17810.c386233754@nixpkgs.nixlore.dev>
+In-Reply-To: <17810@nixpkgs.nixlore.dev>
+References: <17810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18042#issuecomment-384119762
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17810#issuecomment-386233754
+X-GitHub-Login: npreiber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue can be closed now I think.
+anyone have tips for using the vnc client. The given link leads to a password protected page. (Also I don't know slovak, That language is hard.)
