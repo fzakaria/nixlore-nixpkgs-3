@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutter: wrap `XDG_DATA_DIRS` with `hicolor-icon-theme`
-Date: Fri, 04 May 2018 20:48:57 +0000
-Message-ID: <39913.merged.1525466937@nixpkgs.nixlore.dev>
-In-Reply-To: <39913@nixpkgs.nixlore.dev>
-References: <39913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yowsup: 2.5.2 -> 2.5.7
+Date: Fri, 04 May 2018 20:50:11 +0000
+Message-ID: <39926.c386730862@nixpkgs.nixlore.dev>
+In-Reply-To: <39926@nixpkgs.nixlore.dev>
+References: <39926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39913
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39926#issuecomment-386730862
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c8c314689c3dd907d467ccd441bcbb8f4319bee.
+ping @dotlambda
