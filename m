@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Sat, 03 Feb 2018 17:04:16 +0000
-Message-ID: <5071.c362834534@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: Group `netdev` is missing when using Avahi
+Date: Fri, 04 May 2018 11:06:26 +0000
+Message-ID: <5404.c386569034@nixpkgs.nixlore.dev>
+In-Reply-To: <5404@nixpkgs.nixlore.dev>
+References: <5404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-362834534
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5404#issuecomment-386569034
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was able to run @hedning's method.  But using that method, I needed to run it inside a nix-shell with `glib.dev` installed; as it failed without the gsettings command in the PATH.
-
-Weird, `gnome-session` should be wrapped: https://github.com/NixOS/nixpkgs/blob/cff5eec3825f6158f8296eb194c2b1d53d36cad8/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L24
+@Profpatsch What do you mean being replaced by systemd? There's still lots of modules and hardware devices that still advise udev rules that use the plugdev group. We should either document that users should probably have the plugdev group by default, or standardise the handling of USB device modules and the groups/authentication system they use.
