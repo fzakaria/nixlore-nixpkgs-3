@@ -1,65 +1,65 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] graphs: init at 20161026
-Date: Fri, 04 May 2018 17:19:11 +0000
-Message-ID: <39981.patch.2f76f66998d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] pari-galdata: init at 20080411
+Date: Fri, 04 May 2018 17:19:12 +0000
+Message-ID: <39981.patch.7c92c26b23e5@nixpkgs.nixlore.dev>
 In-Reply-To: <39981@nixpkgs.nixlore.dev>
 References: <39981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981/commits/2f76f66998d1be2e438b32efc05ad3e8a724466c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981/commits/7c92c26b23e56ba05e717e7cef10769f1b500b95
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/graphs/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
+ pkgs/data/misc/pari-galdata/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/data/misc/graphs/default.nix
+ create mode 100644 pkgs/data/misc/pari-galdata/default.nix
 
-diff --git a/pkgs/data/misc/graphs/default.nix b/pkgs/data/misc/graphs/default.nix
+diff --git a/pkgs/data/misc/pari-galdata/default.nix b/pkgs/data/misc/pari-galdata/default.nix
 new file mode 100644
-index 000000000000..aea5feef46c7
+index 000000000000..222fd2f88707
 --- /dev/null
-+++ b/pkgs/data/misc/graphs/default.nix
++++ b/pkgs/data/misc/pari-galdata/default.nix
 @@ -0,0 +1,26 @@
 +{ stdenv
 +, fetchurl
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "graphs";
-+  version = "20161026";
-+  name = "${pname}-${version}";
++  version = "20080411";
++  name = "pari-galdata-${version}";
 +
 +  src = fetchurl {
-+    url = "mirror://sageupstream/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "0a2b5lly9nifphvknz88rrhfbbc8vqnlqcv19zdpfq8h8nnyjbb2";
++    url = "http://pari.math.u-bordeaux.fr/pub/pari/packages/galdata.tgz";
++    sha256 = "1pch6bk76f1i6cwwgm7hhxi5h71m52lqayp4mnyj0jmjk406bhdp";
 +  };
 +
 +  installPhase = ''
-+    mkdir -p "$out/share/graphs"
-+    cp * "$out/share/graphs/"
++    mkdir -p "$out/share/pari"
++    cp -R * "$out/share/pari/"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A database of graphs";
-+    license = licenses.gpl2;
++    description = "PARI database needed to compute Galois group in degrees 8 through 11";
++    homepage = http://pari.math.u-bordeaux.fr/;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ timokau ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6b63ed90535..1d15dafdf1fe 100644
+index 1d15dafdf1fe..7cc7938bdcf4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14600,6 +14600,8 @@ with pkgs;
+@@ -14806,6 +14806,8 @@ with pkgs;
+   paratype-pt-sans = callPackage ../data/fonts/paratype-pt/sans.nix {};
+   paratype-pt-serif = callPackage ../data/fonts/paratype-pt/serif.nix {};
  
-   fixedsys-excelsior = callPackage ../data/fonts/fixedsys-excelsior { };
- 
-+  graphs = callPackage ../data/misc/graphs { };
++  pari-galdata = callPackage ../data/misc/pari-galdata {};
 +
-   emacs-all-the-icons-fonts = callPackage ../data/fonts/emacs-all-the-icons-fonts { };
+   poly = callPackage ../data/fonts/poly { };
  
-   emojione = callPackage ../data/fonts/emojione {
+   posix_man_pages = callPackage ../data/documentation/man-pages-posix { };
