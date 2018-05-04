@@ -1,22 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Make "localizations" sane again
-Date: Thu, 03 May 2018 21:22:48 +0000
-Message-ID: <37012.rc185940074@nixpkgs.nixlore.dev>
-In-Reply-To: <37012.rc185701414@nixpkgs.nixlore.dev>
-References: <37012@nixpkgs.nixlore.dev> <37012.rc185701414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtkeychain: 0.7.0 -> 0.8.0, fix darwin build
+Date: Fri, 04 May 2018 18:26:20 +0000
+Message-ID: <36834.rc186176843@nixpkgs.nixlore.dev>
+In-Reply-To: <36834.rc173678268@nixpkgs.nixlore.dev>
+References: <36834@nixpkgs.nixlore.dev> <36834.rc173678268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37012#discussion_r185940074
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36834#discussion_r186176843
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
-> @@ -0,0 +1,7 @@
-> +# libiconv must be listed in load flags on non-Glibc
-> +# it doesn't hurt to have it in Glibc either though
-> +iconvLdflags() {
-> +    export NIX_LDFLAGS="$NIX_LDFLAGS -liconv"
+> diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
+> @@ -16,16 +18,26 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> -  cmakeFlags = [ "-DQT_TRANSLATIONS_DIR=share/qt/translations" ];
+> +  cmakeFlags = [ "-DQT_TRANSLATIONS_DIR=share/qt/translations" ]
+> +    ++ stdenv.lib.optional stdenv.isDarwin [
+> +       # correctly detect the compiler
+> +       # for details see cmake --help-policy CMP0025
+> +       "-DCMAKE_POLICY_DEFAULT_CMP0025=NEW"
 
-045de0af81f8505e666c501ba29e23f4eed5aa10
+So after doing this, we still occasionally get issues like in:
+
+https://hydra.nixos.org/build/73579953/nixlog/1
+
+Any ideas how to fix it?
