@@ -1,17 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-git does not handle submodules with spaces
-Date: Fri, 04 May 2018 15:37:14 +0000
-Message-ID: <39956.c386639897@nixpkgs.nixlore.dev>
-In-Reply-To: <39956@nixpkgs.nixlore.dev>
-References: <39956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
+Date: Fri, 04 May 2018 16:02:14 +0000
+Message-ID: <39968.rc186128452@nixpkgs.nixlore.dev>
+In-Reply-To: <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
+References: <39968@nixpkgs.nixlore.dev> <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39956#issuecomment-386639897
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186128452
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference:
+> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    wrapProgram $out/bin/xidlehook --prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "xautolock rewrite in Rust, with a few extra features";
+> +    homepage = https://github.com/jD91mZM2/xidlehook;
+> +    license = licenses.mit;
+> +    maintainer = maintainers.jD91mZM2;
 
-This is the repro case `nix-prefetch-git --url "https://github.com/Carthage/Carthage.git" --rev c6952b87ce11a14cf17eccb829598c4ff538b140 --fetch-submodules`
+you could fix the borg eval check as follows:
+```
+maintainers = [ maintainers.jD91mZM2 ];
+platforms = platforms.unix;
+```
