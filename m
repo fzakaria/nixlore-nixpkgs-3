@@ -1,17 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi-ffmpeg-codecs build fails
-Date: Fri, 04 May 2018 20:08:08 +0000
-Message-ID: <39590.c386719199@nixpkgs.nixlore.dev>
-In-Reply-To: <39590@nixpkgs.nixlore.dev>
-References: <39590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: wrap `XDG_DATA_DIRS` with `hicolor-icon-theme`
+Date: Fri, 04 May 2018 20:13:58 +0000
+Message-ID: <39913.rc186205162@nixpkgs.nixlore.dev>
+In-Reply-To: <39913.patch.40226e647e54@nixpkgs.nixlore.dev>
+References: <39913@nixpkgs.nixlore.dev> <39913.patch.40226e647e54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39590#issuecomment-386719199
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39913#discussion_r186205162
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So unless I'm mistaken, shouldn't we just build chromium & provide a vivaldi output? The chromium build is huge & we don't want Hydra to have to do it multiple times. What's the intended use of ffmpeg-vivaldi-codecs?
+> diff --git a/pkgs/applications/graphics/shutter/default.nix b/pkgs/applications/graphics/shutter/default.nix
+> @@ -29,6 +31,7 @@ stdenv.mkDerivation rec {
+>      wrapProgram $out/bin/shutter \
+>        --set PERL5LIB "${stdenv.lib.makePerlPath perlModules}" \
+>        --prefix PATH : "${imagemagick.out}/bin" \
+> +      --prefix XDG_DATA_DIRS : "${hicolor-icon-theme}/share" \
 
-I think we can disable libcxx building with ```use_custom_libcxx=false``` in args, though.
+Putting `hicolor-icon-theme` first means it will have precedence over any user-installed themes in `XDG_DATA_DIRS`.
+If it is meant as a fallback for missing icons, `--suffix` might be better here.
