@@ -1,33 +1,57 @@
-From: "ookhoi" <ookhoi@users.noreply.github.com>
+From: "Sander Hollaar" <git@humilis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] way-cooler: renaming commands is not needed anymore
-Date: Fri, 04 May 2018 17:53:57 +0000
-Message-ID: <39983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix-way-cooler - remove 'mv' commands not needed anymore, and replace '_' with '-' to fix multiple way-cooler compile failures
+Date: Fri, 04 May 2018 17:53:58 +0000
+Message-ID: <39983.patch.e9ac594ea1cc@nixpkgs.nixlore.dev>
+In-Reply-To: <39983@nixpkgs.nixlore.dev>
+References: <39983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39983/commits/e9ac594ea1cc805aabcad5b24b25c0ca3d541624
 X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… '_' with '-' to fix multiple way-cooler compile failures
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../window-managers/way-cooler/default.nix           | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39983
-base-commit: c68dc2212e22899de52d470198c74abd51935dab
+diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
+index c8b67ec047ae..442bf5e08dfa 100644
+--- a/pkgs/applications/window-managers/way-cooler/default.nix
++++ b/pkgs/applications/window-managers/way-cooler/default.nix
+@@ -20,24 +20,16 @@ let
+       mkdir -p $out/etc
+       cp -r config $out/etc/way-cooler
+     '';
+-    postFixup = ''
+-      cd $out/bin
+-      mv way_cooler way-cooler
+-    '';
+   });
+   wc-bg = ((callPackage ./wc-bg.nix {}).wc_bg {}).overrideAttrs (oldAttrs: rec {
+     nativeBuildInputs = [ makeWrapper ];
+ 
+     postFixup = ''
+-      makeWrapper $out/bin/wc_bg $out/bin/wc-bg \
++      makeWrapper $out/bin/wc-bg $out/bin/wc-bg \
+         --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ wayland ]}"
+     '';
+   });
+   wc-grab = ((callPackage ./wc-grab.nix {}).wc_grab {}).overrideAttrs (oldAttrs: rec {
+-    postFixup = ''
+-      cd $out/bin
+-      mv wc_grab wc-grab
+-    '';
+   });
+   wc-lock = (((callPackage ./wc-lock.nix {}).wc_lock {}).override {
+     crateOverrides = defaultCrateOverrides // {
+@@ -47,7 +39,7 @@ let
+     nativeBuildInputs = [ makeWrapper ];
+ 
+     postFixup = ''
+-      makeWrapper $out/bin/wc_lock $out/bin/wc-lock \
++      makeWrapper $out/bin/wc-lock $out/bin/wc-lock \
+         --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libxkbcommon wayland ]}"
+     '';
+   });
