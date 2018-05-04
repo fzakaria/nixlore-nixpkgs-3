@@ -1,27 +1,25 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
-Date: Fri, 04 May 2018 13:56:32 +0000
-Message-ID: <39968.rc186089736@nixpkgs.nixlore.dev>
-In-Reply-To: <39968.rc186086861@nixpkgs.nixlore.dev>
-References: <39968@nixpkgs.nixlore.dev> <39968.rc186086861@nixpkgs.nixlore.dev>
+Subject: Re: curl: (48) An unknown option was passed in to libcurl
+Date: Fri, 04 May 2018 13:56:40 +0000
+Message-ID: <39949.c386609305@nixpkgs.nixlore.dev>
+In-Reply-To: <39949@nixpkgs.nixlore.dev>
+References: <39949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186089736
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39949#issuecomment-386609305
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +    sha256 = "1jdy85sh7w8drcahx33swqwnv2ik7rpxl0hc07waxw3iwwk63m66";
-> +  };
-> +
-> +  cargoSha256 = "0a1bl6fnfw6xy71q3b5zij52p9skylj1ivqj8my44bfsid2qfn7d";
-> +
-> +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
-> +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
+Sounds like curl/libcurl aren't the same version.
 
-Awesome, thanks!
+Ways to check if this is the case:
+
+* `curl -V`
+* `ldd curl`
+* `LD_DEBUG=libs curl`
+
+The next step will be determining why the wrong libcurl is being used.
+
+My best guess is LD_LIBRARY_PATH is pointing it to the wrong one, check it's value.
