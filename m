@@ -1,27 +1,58 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z: init at 1.11
-Date: Fri, 04 May 2018 08:56:47 +0000
-Message-ID: <39930.rc186023677@nixpkgs.nixlore.dev>
-In-Reply-To: <39930@nixpkgs.nixlore.dev>
-References: <39930@nixpkgs.nixlore.dev>
+Subject: Simple application with haskell and sdl2 segfaults
+Date: Fri, 04 May 2018 09:00:38 +0000
+Message-ID: <39965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930#discussion_r186023677
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39965
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/z/default.nix b/pkgs/tools/z/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    install -Dm 644 z.sh $out/share/z.sh
-> +    install -Dm 644 z.1 $out/share/man/man1/z.1
-> +  '';
-> +
-> +  meta = {
-> +    description = "Tracks your most used directories, based on 'frecency'.";
+## Issue description
 
-The dot at the end should be removed.
+Original issue [here](https://github.com/haskell-game/sdl2/issues/181). A very simple SDL2 test application written in Haskell segfaults. Since it works on other systems, I expect the fault to be somewhere with nixOS.
+
+### Steps to reproduce
+
+1. Copy this into a file with ending `.hs`:
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import SDL
+
+main :: IO ()
+main = do
+  initializeAll
+  window <- createWindow "My SDL Application" defaultWindow
+  renderer <- createRenderer window (-1) defaultRenderer
+  appLoop renderer
+
+appLoop :: Renderer -> IO ()
+appLoop renderer = do
+  rendererDrawColor renderer $= V4 0 0 255 255
+  clear renderer
+  rendererDrawColor renderer $= V4 255 255 255 255
+  drawPoint renderer $ P $ V2 100 100
+  present renderer
+  appLoop renderer
+```
+2. Create a cabal project (and stack project if you want) containing this executable, with dependency `sdl2`
+3. In case of cabal, enter a `nix-shell -p pkgconfig SDL2`, build the project, run your executable
+4. Segmentation Fault
+
+## Technical details
+
+I'm running this in xmonad.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.18, NixOS, 18.03.132192.ce0d9d638de (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03"`
+ - channels(turion): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39965
