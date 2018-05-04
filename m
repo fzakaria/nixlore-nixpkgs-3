@@ -1,15 +1,15 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
-Date: Mon, 30 Apr 2018 18:54:18 +0000
-Message-ID: <30833.c385494295@nixpkgs.nixlore.dev>
-In-Reply-To: <30833@nixpkgs.nixlore.dev>
-References: <30833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kibana: add passwordFile option (#24288)
+Date: Fri, 04 May 2018 19:05:52 +0000
+Message-ID: <30662.c386702766@nixpkgs.nixlore.dev>
+In-Reply-To: <30662@nixpkgs.nixlore.dev>
+References: <30662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#issuecomment-385494295
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30662#issuecomment-386702766
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh How about now?
+Sorry, I am no longer using Kibana on NixOS so I cannot maintain this pull request. If anyone wants to take over, please do!
