@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
-Date: Fri, 04 May 2018 14:00:14 +0000
-Message-ID: <39968.c386610366@nixpkgs.nixlore.dev>
+Date: Fri, 04 May 2018 14:02:14 +0000
+Message-ID: <39968.c386611028@nixpkgs.nixlore.dev>
 In-Reply-To: <39968@nixpkgs.nixlore.dev>
 References: <39968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#issuecomment-386610366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#issuecomment-386611028
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39968&attempt_id=6e8a2071-3e02-43e8-9104-76f0e7ca3b51)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39968&attempt_id=2d7ffcec-6a2c-482d-8d5f-20a2e272af50)
 
 Attempted: xidlehook
 
 Partial log (click to expand)
 ```
-    = note: expected type `*const u8`
-               found type `*mut i8`
-
-error: aborting due to 2 previous errors
-
-error: Could not compile `xidlehook`.
-
-To learn more, run the command again with --verbose.
-builder for '/nix/store/dmcbnd409y0j0i4c9dh1dgl5qdr95ljd-xidlehook-0.4.5.drv' failed with exit code 101
-[31;1merror:[0m build of '/nix/store/dmcbnd409y0j0i4c9dh1dgl5qdr95ljd-xidlehook-0.4.5.drv' failed
+cp: -r not specified; omitting directory 'target/release/build'
+cp: -r not specified; omitting directory 'target/release/deps'
+cp: -r not specified; omitting directory 'target/release/examples'
+cp: -r not specified; omitting directory 'target/release/incremental'
+cp: -r not specified; omitting directory 'target/release/native'
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5354zlm82basnrfa2y0qa98zsr1fcp1q-xidlehook-0.4.5/bin
+patching script interpreter paths in /nix/store/5354zlm82basnrfa2y0qa98zsr1fcp1q-xidlehook-0.4.5
+/nix/store/5354zlm82basnrfa2y0qa98zsr1fcp1q-xidlehook-0.4.5
 ```
