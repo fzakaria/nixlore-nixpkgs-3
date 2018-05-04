@@ -1,49 +1,50 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lolcat: 99.9.10 -> 99.9.11
-Date: Fri, 04 May 2018 16:58:01 +0000
-Message-ID: <39980.patch.d2028096ae86@nixpkgs.nixlore.dev>
-In-Reply-To: <39980@nixpkgs.nixlore.dev>
-References: <39980@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Sage on nixos
+Date: Fri, 04 May 2018 17:19:06 +0000
+Message-ID: <39981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39980/commits/d2028096ae86debc762381ad2f539d822a734b9d
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lolcat/Gemfile.lock | 2 +-
- pkgs/tools/misc/lolcat/gemset.nix   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/lolcat/Gemfile.lock b/pkgs/tools/misc/lolcat/Gemfile.lock
-index 1ef7e5527961..3c4646ddf48f 100644
---- a/pkgs/tools/misc/lolcat/Gemfile.lock
-+++ b/pkgs/tools/misc/lolcat/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: http://rubygems.org/
-   specs:
--    lolcat (99.9.10)
-+    lolcat (99.9.11)
-       manpages (~> 0.6.1)
-       paint (~> 2.0.0)
-       trollop (~> 2.1.2)
-diff --git a/pkgs/tools/misc/lolcat/gemset.nix b/pkgs/tools/misc/lolcat/gemset.nix
-index 78677edcc34b..86069f7ecc0e 100644
---- a/pkgs/tools/misc/lolcat/gemset.nix
-+++ b/pkgs/tools/misc/lolcat/gemset.nix
-@@ -3,10 +3,10 @@
-     dependencies = ["manpages" "paint" "trollop"];
-     source = {
-       remotes = ["http://rubygems.org"];
--      sha256 = "0fidwmgywkklxf2a4f4dl82b8mx4w4n73vqm6jqgyqd3nfmgysnl";
-+      sha256 = "1z0j354sj2qm2srgz3i28s347fwylvv1j614806cr33zcd1j4mwp";
-       type = "gem";
-     };
--    version = "99.9.10";
-+    version = "99.9.11";
-   };
-   manpages = {
-     source = {
+The current sage package rebuilds all its dependencies with its own build system. Thats a mess:
+
+- It takes a long time
+- Its basically 50% luck it works at all. Probably lots of failing tests too, I never tried.
+- Its hard to patch
+- It has to re-invent some nixpkgs features to patch the build system
+- Its hard to integrate with other sofware (own python etc.)
+- Its big
+
+So this PR builds all the dependencies with nix instead. All the tests are passing.
+
+It depends on (and includes) #39555, ~#39405~, ~#38794~ (without tests), ~#38787~ and the ~mpfr update in staging~. #39405 is responsible for most of the diff.
+
+~It is not quite ready to merge yet, because it updates to sage 8.2.rc4 (last rc) which is not released yet and I still need to fix some FIXMEs, do some TODOs, document patches and remove redundant dependencies.~
+
+I'm creating this WIP PR because 8.2 is about to be released and I don't want anybody else wasting time updating sage.
+
+Testing this will take a lot of rebuilding because of the mpfr update (stdenv) and the python patch. ~**If you want to review, your time is probably best spend waiting until I'm finished**~. If you want to give feedback already, that is of course welcome.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39981
+base-commit: 9137f83880a209b9e2e308b1a27486026e8aac4f
