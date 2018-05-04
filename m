@@ -1,44 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libcanberra: fix GStreamer support
-Date: Fri, 04 May 2018 18:58:35 +0000
-Message-ID: <39985.patch.1c33dff43315@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] firefox-bin: remove unneeded GStreamer dependency
+Date: Fri, 04 May 2018 18:58:36 +0000
+Message-ID: <39985.patch.5deb50c038a4@nixpkgs.nixlore.dev>
 In-Reply-To: <39985@nixpkgs.nixlore.dev>
 References: <39985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39985/commits/1c33dff43315303649f9189656a7b26f24f20218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39985/commits/5deb50c038a40d9331be0359c84b0e3ade78db9d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcanberra/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
-index 54f2273c2fcf..83f86c40c0d1 100644
---- a/pkgs/development/libraries/libcanberra/default.nix
-+++ b/pkgs/development/libraries/libcanberra/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, libtool, gtk ? null, libcap
--, alsaLib, libpulseaudio, gstreamer, gst-plugins-base, libvorbis }:
-+, alsaLib, libpulseaudio, gst_all_1, libvorbis }:
- 
- stdenv.mkDerivation rec {
-   name = "libcanberra-0.30";
-@@ -9,11 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0wps39h8rx2b00vyvkia5j40fkak3dpipp1kzilqla0cgvk73dn2";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig libtool ];
-   buildInputs = [
--    libtool alsaLib libpulseaudio libvorbis gtk libcap
--    /*gstreamer gst-plugins-base*/      # ToDo: gstreamer not found (why?), add (g)udev?
--  ];
-+    alsaLib libpulseaudio libvorbis gtk libcap
-+  ] ++ (with gst_all_1; [ gstreamer gst-plugins-base ]);
- 
-   configureFlags = "--disable-oss";
- 
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 97ce7d06c411..6b2bb541a3a7 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -12,8 +12,6 @@
+ , gdk_pixbuf
+ , glib
+ , glibc
+-, gst-plugins-base
+-, gstreamer
+ , gtk2
+ , gtk3
+ , kerberos
+@@ -98,8 +96,6 @@ stdenv.mkDerivation {
+       gdk_pixbuf
+       glib
+       glibc
+-      gst-plugins-base
+-      gstreamer
+       gtk2
+       gtk3
+       kerberos
