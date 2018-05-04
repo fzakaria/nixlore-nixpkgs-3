@@ -1,16 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: base-noprelude needs to track the version of base
-Date: Fri, 04 May 2018 09:19:18 +0000
-Message-ID: <39741.c386547128@nixpkgs.nixlore.dev>
-In-Reply-To: <39741@nixpkgs.nixlore.dev>
-References: <39741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 4.8.0 -> 4.9.1
+Date: Fri, 04 May 2018 09:25:02 +0000
+Message-ID: <39876.c386548390@nixpkgs.nixlore.dev>
+In-Reply-To: <39876@nixpkgs.nixlore.dev>
+References: <39876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39741#issuecomment-386547128
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39876#issuecomment-386548390
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be honest, I have taken a look at how `hackage2nix` works before opening this issue and especially at the `extra-packages` part of its config, but I couldn’t figure out how it works (i.e. I was comparing the versions listed there with the underscored packages in `hackage-packages.nix` and found almost no correlation :/).
-But if you are saying that all that needs to be done is adding them there, I can definitely do this.
+I had for reasons a symlink in /lib64 for the glibc link loader. That's why I was confused it worked on my machine. The problem is that the `platform` command is not inside the go project that we are building from source. Instead it is coming from the webApp tarball. Do you where the source for this tarball is? It might be better to build the go binary there, otherwise we have to restrict the platform to x86_64.
