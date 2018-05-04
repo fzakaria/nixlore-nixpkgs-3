@@ -1,37 +1,27 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clementine: misses gstreamer plugins to play flac.
-Date: Fri, 04 May 2018 06:25:14 +0000
-Message-ID: <39960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-rest-server module: init
+Date: Fri, 04 May 2018 06:25:17 +0000
+Message-ID: <39943.rc185998012@nixpkgs.nixlore.dev>
+In-Reply-To: <39943.patch.7f53ee8412b6@nixpkgs.nixlore.dev>
+References: <39943@nixpkgs.nixlore.dev> <39943.patch.7f53ee8412b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39960
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39943#discussion_r185998012
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        This can be useful when backing up systems that have a potential of being hacked.
+> +      '';
+> +    };
+> +
+> +    privateRepos = mkOption {
+> +      default = false;
+> +      type = types.bool;
+> +      description = "Enable private repos.";
 
-Clementine refuses to play FLAC files (in my case).
-
-### Steps to reproduce
-
-I'm on the latest `nixos-unstable`. Both `clementine` and `clementineUnfree` say:
-
-> GStreamer could not create the element: pulsesink. Please make sure that you have installed all necessary GStreamer plugins (e.g. OGG and MP3)
-
-whenever I try to play a file.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.38, NixOS, 18.09pre138871.af55a0c3002 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1pre6148_a4aac7f`
- - channels(root): `"nixos-18.09pre138871.af55a0c3002"`
- - channels(mark): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/39960
+Maybe this could be a little more self-explanatory?
