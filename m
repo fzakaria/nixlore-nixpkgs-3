@@ -1,13 +1,13 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
-Date: Fri, 04 May 2018 13:53:31 +0000
-Message-ID: <39968.rc186088859@nixpkgs.nixlore.dev>
+Date: Fri, 04 May 2018 13:56:32 +0000
+Message-ID: <39968.rc186089736@nixpkgs.nixlore.dev>
 In-Reply-To: <39968.rc186086861@nixpkgs.nixlore.dev>
 References: <39968@nixpkgs.nixlore.dev> <39968.rc186086861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186088859
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186089736
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
 > +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
 
-Here is some more information in the  [manual](https://nixos.org/nixpkgs/manual/#ssec-stdenv-dependencies) :)
+Awesome, thanks!
