@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-surfboard-exporter: init at 2.0.0
-Date: Wed, 02 May 2018 11:04:36 +0000
-Message-ID: <31645.merged.1525259076@nixpkgs.nixlore.dev>
-In-Reply-To: <31645@nixpkgs.nixlore.dev>
-References: <31645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: Add a NixOS service
+Date: Fri, 04 May 2018 14:24:44 +0000
+Message-ID: <31880.c386617820@nixpkgs.nixlore.dev>
+In-Reply-To: <31880@nixpkgs.nixlore.dev>
+References: <31880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31880#issuecomment-386617820
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f09c9102aca07e7f837fbc1ca8394b59bb741e.
+Any progress ? I can make it if it's needed.
