@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glogg: init at 1.1.4
-Date: Fri, 04 May 2018 13:49:31 +0000
-Message-ID: <39923.c386607191@nixpkgs.nixlore.dev>
-In-Reply-To: <39923@nixpkgs.nixlore.dev>
-References: <39923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
+Date: Fri, 04 May 2018 13:51:56 +0000
+Message-ID: <39968.rc186088437@nixpkgs.nixlore.dev>
+In-Reply-To: <39968.rc186086861@nixpkgs.nixlore.dev>
+References: <39968@nixpkgs.nixlore.dev> <39968.rc186086861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39923#issuecomment-386607191
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186088437
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39923&attempt_id=9124a0be-14e1-4ec6-a77e-1321697a37d7)
+> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +    sha256 = "1jdy85sh7w8drcahx33swqwnv2ik7rpxl0hc07waxw3iwwk63m66";
+> +  };
+> +
+> +  cargoSha256 = "0a1bl6fnfw6xy71q3b5zij52p9skylj1ivqj8my44bfsid2qfn7d";
+> +
+> +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
+> +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
 
-Attempted: glogg
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4
-shrinking /nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4/bin/glogg
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4/bin
-patching script interpreter paths in /nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4
-checking for references to /build in /nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4...
-postPatchMkspecs
-/nix/store/zv0wn7wlw87q2jm355rbcnnc6zk7ykvz-glogg-1.1.4
-```
+`nativeBuildInputs` are the ones used on the build host and thus have to be compiled for it's architecture. So when a x86 host cross-compiles something for aarch64, the build tools have to be built for x86 even though the target is aarch64.
