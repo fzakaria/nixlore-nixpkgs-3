@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.supervise_api: 0.4.0 -> 0.5.3
-Date: Fri, 04 May 2018 13:45:18 +0000
-Message-ID: <39931.c386605964@nixpkgs.nixlore.dev>
-In-Reply-To: <39931@nixpkgs.nixlore.dev>
-References: <39931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
+Date: Fri, 04 May 2018 13:46:30 +0000
+Message-ID: <39968.rc186086861@nixpkgs.nixlore.dev>
+In-Reply-To: <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
+References: <39968@nixpkgs.nixlore.dev> <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39931#issuecomment-386605964
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186086861
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39931&attempt_id=d580b257-ce29-461f-bce5-4b88cfb7c35e)
+> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +    sha256 = "1jdy85sh7w8drcahx33swqwnv2ik7rpxl0hc07waxw3iwwk63m66";
+> +  };
+> +
+> +  cargoSha256 = "0a1bl6fnfw6xy71q3b5zij52p9skylj1ivqj8my44bfsid2qfn7d";
+> +
+> +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
+> +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
 
-Attempted: python2.pkgs.supervise_api, python3.pkgs.supervise_api
-
-Partial log (click to expand)
-```
-test_pathlib_sigchld_sigign (supervise_api.tests.test_supervise.TestSupervise) ... ok
-test_relpath (supervise_api.tests.test_supervise.TestSupervise) ... ok
-test_setsid (supervise_api.tests.test_supervise.TestSupervise) ... ok
-test_setsid_and_nohup (supervise_api.tests.test_supervise.TestSupervise) ... ok
-
-----------------------------------------------------------------------
-Ran 18 tests in 1.279s
-
-OK
-[31;1merror:[0m build of '/nix/store/1dpdnnifcvsdin0sm34mw06xaxs6p1n6-python2.7-supervise_api-0.5.2.drv' failed
-```
+Could you move these to `nativeBuildInputs`? :)
