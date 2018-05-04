@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ruby: 2.3.6 -> 2.3.7, 2.4.3 -> 2.4.4, 2.5.0 -> 2.5.1
-Date: Fri, 04 May 2018 21:42:24 +0000
-Message-ID: <39928.c386742727@nixpkgs.nixlore.dev>
-In-Reply-To: <39928@nixpkgs.nixlore.dev>
-References: <39928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: 3.10.2 -> 3.10.3
+Date: Fri, 04 May 2018 22:18:23 +0000
+Message-ID: <39795.merged.1525472303@nixpkgs.nixlore.dev>
+In-Reply-To: <39795@nixpkgs.nixlore.dev>
+References: <39795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39928#issuecomment-386742727
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39795
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 18.03 in 94a3649e4ca.
+Merged into master as 8e6684ca321d23e5e4328b49fab0b63eeec5faec.
