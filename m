@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 4.8.0 -> 4.9.1
-Date: Fri, 04 May 2018 09:25:02 +0000
-Message-ID: <39876.c386548390@nixpkgs.nixlore.dev>
-In-Reply-To: <39876@nixpkgs.nixlore.dev>
-References: <39876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM: fix ext4 and crc32c-intel interactions
+Date: Fri, 04 May 2018 09:25:52 +0000
+Message-ID: <39953.c386548579@nixpkgs.nixlore.dev>
+In-Reply-To: <39953@nixpkgs.nixlore.dev>
+References: <39953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39876#issuecomment-386548390
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39953#issuecomment-386548579
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had for reasons a symlink in /lib64 for the glibc link loader. That's why I was confused it worked on my machine. The problem is that the `platform` command is not inside the go project that we are building from source. Instead it is coming from the webApp tarball. Do you where the source for this tarball is? It might be better to build the go binary there, otherwise we have to restrict the platform to x86_64.
+Isn't it cleaner to just remove crc32c_generic from the list of modules? (I.e. revert 8787c131ed21e9132cd2deba7c63d865feecf415.)
