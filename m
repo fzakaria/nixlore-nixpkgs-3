@@ -1,37 +1,33 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.enableAllFirmware results in upstream URL error
-Date: Fri, 04 May 2018 11:08:39 +0000
-Message-ID: <39969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] impure.nix: stringify path from NIX_PATH
+Date: Fri, 04 May 2018 11:12:29 +0000
+Message-ID: <39970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39969
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39970
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest 18.03 has this:
+If impure.nix gets the path from NIX_PATH, the type is `path`, and `path+"/."` is a no-op. Stringify it first so `isDir` will return false if it's not, in fact, a dir. This way, single files can be specified with nixpkgs-overlays in the NIX_PATH.
 
-```
-root@nixos:/mnt/etc/nixos]# NIXOS_CONFIG="/mnt/etc/nixos/intel-nuc7i7bnh/configuration.nix" nixos-install
-building the configuration in /mnt/etc/nixos/intel-nuc7i7bnh/configuration.nix...
-warning: dumping very large path (> 256 MiB); this may run out of memory
-builder for '/nix/store/s0625g6yn78kh3avjj16qgfws0akfjgf-852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab.drv' failed with exit code 1; last 7 log lines:
-  
-  trying http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/04/852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab
-    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                   Dload  Upload   Total   Spent    Left  Speed
-   99  476k   99  475k    0     0   652k      0 --:--:-- --:--:-- --:--:--  651k
-  curl: (56) Recv failure: Connection reset by peer
-  error: cannot download 852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab from any mirror
-cannot build derivation '/nix/store/pfn6w4x414lwkjc1lrw4xj6wbskwy7wy-broadcom-bt-firmware-12.0.1.1012.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/k8havn4021avanls09glbpk0sq3jcqxl-firmware.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wm89p7m1p2j6802y9d0ny2ykzcq9h7hx-nixos-system-matrix-sidekick-18.03.132217.c56ebaba1b0.drv': 1 dependencies couldn't be built
-[0 built (1 failed), 1121 copied (5916.6 MiB), 887.2 MiB DL]
-error: build of '/nix/store/wm89p7m1p2j6802y9d0ny2ykzcq9h7hx-nixos-system-matrix-sidekick-18.03.132217.c56ebaba1b0.drv' failed
-```
+###### Motivation for this change
 
-The `http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/04/852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab` appears broken.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/39969
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39970
+base-commit: 977f9a129e95be52c74d2ace313c259f277c445f
