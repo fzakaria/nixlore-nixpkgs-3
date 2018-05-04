@@ -1,65 +1,65 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] pari-seadata-small: init at 20090618
-Date: Fri, 04 May 2018 17:19:13 +0000
-Message-ID: <39981.patch.60fe33bbe57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] polytopes_db: init at 20170220
+Date: Fri, 04 May 2018 17:19:14 +0000
+Message-ID: <39981.patch.6fc8b0d69a73@nixpkgs.nixlore.dev>
 In-Reply-To: <39981@nixpkgs.nixlore.dev>
 References: <39981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981/commits/60fe33bbe57a82930a0a8aa1f295e74440c8a884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981/commits/6fc8b0d69a739d3b886522ac99df662ff5ecf898
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/pari-seadata-small/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/data/misc/polytopes_db/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/data/misc/pari-seadata-small/default.nix
+ create mode 100644 pkgs/data/misc/polytopes_db/default.nix
 
-diff --git a/pkgs/data/misc/pari-seadata-small/default.nix b/pkgs/data/misc/pari-seadata-small/default.nix
+diff --git a/pkgs/data/misc/polytopes_db/default.nix b/pkgs/data/misc/polytopes_db/default.nix
 new file mode 100644
-index 000000000000..967122c1bd4d
+index 000000000000..85f2cff09db2
 --- /dev/null
-+++ b/pkgs/data/misc/pari-seadata-small/default.nix
++++ b/pkgs/data/misc/polytopes_db/default.nix
 @@ -0,0 +1,26 @@
 +{ stdenv
 +, fetchurl
 +}:
 +
 +stdenv.mkDerivation rec {
-+  version = "20090618";
-+  name = "pari-seadata-small-${version}";
++  pname = "polytopes_db";
++  version = "20170220";
++  name = "${pname}-${version}";
 +
 +  src = fetchurl {
-+    url = "http://pari.math.u-bordeaux.fr/pub/pari/packages/seadata-small.tgz";
-+    sha256 = "13qafribxwkz8h3haa0cng7arz0kh7398br4y7vqs9ib8w9yjnxz";
++    url = "mirror://sageupstream/${pname}/${pname}-${version}.tar.bz2";
++    sha256 = "1q0cd811ilhax4dsj9y5p7z8prlalqr7k9mzq178c03frbgqny6b";
 +  };
 +
 +  installPhase = ''
-+    mkdir -p "$out/share/pari"
-+    cp -R * "$out/share/pari/"
++    mkdir -p "$out/share/reflexive_polytopes"
++    cp -R * "$out/share/reflexive_polytopes/"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "PARI database needed by ellap for large primes";
-+    homepage = http://pari.math.u-bordeaux.fr/;
-+    license = licenses.gpl2Plus;
++    description = "Reflexive polytopes database";
++    license = licenses.gpl2;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ timokau ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cc7938bdcf4..0ed54ec4d53d 100644
+index 0ed54ec4d53d..43b7c971d079 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14808,6 +14808,8 @@ with pkgs;
+@@ -14812,6 +14812,8 @@ with pkgs;
  
-   pari-galdata = callPackage ../data/misc/pari-galdata {};
- 
-+  pari-seadata-small = callPackage ../data/misc/pari-seadata-small {};
-+
    poly = callPackage ../data/fonts/poly { };
  
++  polytopes_db = callPackage ../data/misc/polytopes_db { };
++
    posix_man_pages = callPackage ../data/documentation/man-pages-posix { };
+ 
+   powerline-fonts = callPackage ../data/fonts/powerline-fonts { };
