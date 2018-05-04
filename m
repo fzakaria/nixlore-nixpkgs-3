@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z: init at 1.11
-Date: Fri, 04 May 2018 07:43:01 +0000
-Message-ID: <39930.rc186008589@nixpkgs.nixlore.dev>
-In-Reply-To: <39930@nixpkgs.nixlore.dev>
-References: <39930@nixpkgs.nixlore.dev>
+Date: Fri, 04 May 2018 07:44:17 +0000
+Message-ID: <39930.rc186008818@nixpkgs.nixlore.dev>
+In-Reply-To: <39930.rc186008589@nixpkgs.nixlore.dev>
+References: <39930@nixpkgs.nixlore.dev> <39930.rc186008589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930#discussion_r186008589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930#discussion_r186008818
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    install -Dm 644 z.sh $out/share/z.sh
 
-Would it be possible to enable it in bash at install time? Becuase it seems you still need to do manual actions after this package installation to use it.
+(maybe the autojump package is doing this)
