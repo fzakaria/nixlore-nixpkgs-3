@@ -1,81 +1,42 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] sage: replace JUPYTER_PATH patch by upstream patch
-Date: Fri, 04 May 2018 17:19:29 +0000
-Message-ID: <39981.patch.70ba6957773d@nixpkgs.nixlore.dev>
-In-Reply-To: <39981@nixpkgs.nixlore.dev>
-References: <39981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/powerManagement: add "med_power_with_dipm" scsiLinkPolicy
+Date: Fri, 04 May 2018 17:47:19 +0000
+Message-ID: <39982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981/commits/70ba6957773d1a6650610d4167edd200c2382879
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39982
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was replaced by a better upstream patch that doesn't mvoe the
-jupyter dir to the user's home.
----
- .../math/sage/patches/test-in-tmpdir.patch    | 31 +++++++++++++++++++
- .../science/math/sage/sage-src.nix            |  9 ++++--
- 2 files changed, 37 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/science/math/sage/patches/test-in-tmpdir.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/sage/patches/test-in-tmpdir.patch b/pkgs/applications/science/math/sage/patches/test-in-tmpdir.patch
-new file mode 100644
-index 000000000000..febab3702771
---- /dev/null
-+++ b/pkgs/applications/science/math/sage/patches/test-in-tmpdir.patch
-@@ -0,0 +1,31 @@
-+diff --git a/src/sage/repl/ipython_kernel/install.py b/src/sage/repl/ipython_kernel/install.py
-+index aa23c8405d..8a87de0591 100644
-+--- a/src/sage/repl/ipython_kernel/install.py
-++++ b/src/sage/repl/ipython_kernel/install.py
-+@@ -112,7 +112,7 @@ class SageKernelSpec(object):
-+         EXAMPLES::
-+ 
-+             sage: from sage.repl.ipython_kernel.install import SageKernelSpec
-+-            sage: spec = SageKernelSpec()
-++            sage: spec = SageKernelSpec(prefix = tmp_dir())
-+             sage: spec.use_local_mathjax()
-+             sage: mathjax = os.path.join(spec.nbextensions_dir, 'mathjax')
-+             sage: os.path.isdir(mathjax)
-+@@ -129,7 +129,7 @@ class SageKernelSpec(object):
-+         EXAMPLES::
-+ 
-+             sage: from sage.repl.ipython_kernel.install import SageKernelSpec
-+-            sage: spec = SageKernelSpec()
-++            sage: spec = SageKernelSpec(prefix = tmp_dir())
-+             sage: spec.use_local_jsmol()
-+             sage: jsmol = os.path.join(spec.nbextensions_dir, 'jsmol')
-+             sage: os.path.isdir(jsmol)
-+@@ -146,7 +146,7 @@ class SageKernelSpec(object):
-+         EXAMPLES::
-+ 
-+             sage: from sage.repl.ipython_kernel.install import SageKernelSpec
-+-            sage: spec = SageKernelSpec()
-++            sage: spec = SageKernelSpec(prefix = tmp_dir())
-+             sage: spec.use_local_threejs()
-+             sage: threejs = os.path.join(spec.nbextensions_dir, 'threejs')
-+             sage: os.path.isdir(threejs)
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 448cdd21605e..244a6ea72673 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -27,11 +27,14 @@ stdenv.mkDerivation rec {
-     })
- 
-     # https://trac.sagemath.org/ticket/25328
-+    # https://trac.sagemath.org/ticket/25546
-+    # https://trac.sagemath.org/ticket/25722
-     (fetchpatch {
--      name = "respect-jupyter-path.patch";
--      url = "https://git.sagemath.org/sage.git/patch?id2=8bdc326ba57d1bb9664f63cf165a9e9920cc1afc&id=029123097d79f2c67bca2d725c470ef667a88ca2";
--      sha256 = "0qw9p541ip0kn2gfvn4i05a06p50f3q46847gqfjjgzxhn62znfw";
-+      name = "install-jupyter-kernel-in-correct-prefix.patch";
-+      url = "https://git.sagemath.org/sage.git/patch?id=72167b98e3f64326df6b2c78785df25539472fcc";
-+      sha256 = "0pscnjhm7r2yr2rxnv4kkkq626vwaja720lixa3m3w9rwlxll5a7";
-     })
-+    ./patches/test-in-tmpdir.patch
- 
-     # https://trac.sagemath.org/ticket/25358
-     (fetchpatch {
+Linux kernels 4.15-rc1 and newer added a "med_power_with_dipm" option for SATA link policy management. This is intended for devices which are not stable under "min_power" but need certain LPM features enabled to save power.
+
+Some background:
+
+- https://hansdegoede.livejournal.com/18412.html
+- https://patchwork.kernel.org/patch/9952739/
+
+This change adds this new option to `config.powerManagement.scsiLinkPolicy`, and asserts the system is configured to boot with 4.15 or later if this option is set.
+
+It might be desirable to set this as default for kernels 4.15 and newer, as in the newer Fedora kernels. Power savings is nearly as good as "min_power" with much better stability, as seen here: https://fedoraproject.org/wiki/Changes/ImprovedLaptopBatteryLife#User_Experience. In the past, "min_power" was the NixOS default but this was reverted due to stability issues for users; see https://github.com/NixOS/nixpkgs/issues/11276.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39982
+base-commit: c68dc2212e22899de52d470198c74abd51935dab
