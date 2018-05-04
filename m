@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add udev rules for Ledger devices
-Date: Fri, 04 May 2018 17:05:26 +0000
-Message-ID: <39950.rc186146698@nixpkgs.nixlore.dev>
+Date: Fri, 04 May 2018 17:22:10 +0000
+Message-ID: <39950.rc186150992@nixpkgs.nixlore.dev>
 In-Reply-To: <39950.rc185957403@nixpkgs.nixlore.dev>
 References: <39950@nixpkgs.nixlore.dev> <39950.rc185957403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39950#discussion_r186146698
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39950#discussion_r186150992
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir --parents "$out/lib/udev/rules.d"
 > +    cat add_udev_rules.sh | grep echo | sed "s_/etc_$out/lib_" | sed "s_hw1_ledger_" | sed 's_MODE=\\"0660\\",__' | sed 's_GROUP=\\"plugdev\\"_TAG+=\\"uaccess\\"_' > install.sh
 
-I think the script is preferable – since upstream does not provide the rules file, we would need to convert the `add_udev_rules.sh` file with each update anyway.
+I doubt that script is likely to be stable enough for my `sed` nonsense to remain reliable, so I think it's a wash.
