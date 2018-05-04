@@ -1,15 +1,15 @@
-From: "voobscout" <voobscout@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package dmd is broken
-Date: Fri, 04 May 2018 13:31:38 +0000
-Message-ID: <39951.closed.1525440698@nixpkgs.nixlore.dev>
-In-Reply-To: <39951@nixpkgs.nixlore.dev>
-References: <39951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
+Date: Fri, 04 May 2018 13:31:46 +0000
+Message-ID: <39968.c386602179@nixpkgs.nixlore.dev>
+In-Reply-To: <39968@nixpkgs.nixlore.dev>
+References: <39968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39951
-X-GitHub-Login: voobscout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#issuecomment-386602179
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm sorry for the delay, I can't seem to find how to clear build cache.
