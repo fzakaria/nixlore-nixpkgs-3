@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to resolve recursive library/test dependencies in Haskell?
-Date: Fri, 04 May 2018 08:20:22 +0000
-Message-ID: <34110.c386534633@nixpkgs.nixlore.dev>
+Date: Fri, 04 May 2018 17:44:49 +0000
+Message-ID: <34110.c386675821@nixpkgs.nixlore.dev>
 In-Reply-To: <34110@nixpkgs.nixlore.dev>
 References: <34110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34110#issuecomment-386534633
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34110#issuecomment-386675821
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. Apparently I misunderstood your example. In that case, just do the overrides the other way round. Pass a `dontCheck lib` version to `test-util` for the build, then use that to build a tested version of `lib`.
+@peti's trick is indeed the proper short-term solution. But I maintain that in the long term, separate per-component derivations is simplest correct-by-construction way to go.
