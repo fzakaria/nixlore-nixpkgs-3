@@ -1,15 +1,33 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmlbox2d and gcompris: do not fix Qt version to 5.9 [WIP]
-Date: Fri, 04 May 2018 08:24:33 +0000
-Message-ID: <39932.c386535516@nixpkgs.nixlore.dev>
-In-Reply-To: <39932@nixpkgs.nixlore.dev>
-References: <39932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetds: 1.00.80 -> 1.00.91
+Date: Fri, 04 May 2018 08:45:52 +0000
+Message-ID: <39963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39932#issuecomment-386535516
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39963
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. (Sorry, I should have put a command in the nix file saying why I was using qt 5.9)
+###### Motivation for this change
+
+Regular update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39963
+base-commit: 5c6eb93773f40439c81dd658612e719cb5312a0f
