@@ -1,22 +1,31 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] macOS closure-size reduction
-Date: Fri, 04 May 2018 02:19:55 +0000
-Message-ID: <39940.rc185980103@nixpkgs.nixlore.dev>
-In-Reply-To: <39940.rc185957914@nixpkgs.nixlore.dev>
-References: <39940@nixpkgs.nixlore.dev> <39940.rc185957914@nixpkgs.nixlore.dev>
+Subject: Replaces "phases" attribute with "dontBuild", "dontConfigure", etc.
+Date: Fri, 04 May 2018 02:30:11 +0000
+Message-ID: <39958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39940#discussion_r185980103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39958
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-> @@ -3,10 +3,13 @@
->    removefile, libresolv, Libnotify, libplatform, libpthread, mDNSResponder, launchd, libutil, version }:
->  
->  appleDerivation rec {
-> -  phases = [ "unpackPhase" "installPhase" ];
+This is used extensively in Nixpkgs,
 
-That's good to know! Occasionally it's necessary, for instance when a Makefile exists, but I'll just remove all of them & see what breaks.
+```
+phases = [ "unpackPhase" "installPhase" ];
+```
+
+It's much more preferred to do something like this:
+
+```
+dontConfigure = true;
+dontBuild = true;
+```
+
+There may be a few legitimate uses of phases, but mostly they will just end up skipping phases that you actually want to run.
+
+References: https://github.com/NixOS/nixpkgs/search?q=phases
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/39958
