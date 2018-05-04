@@ -1,27 +1,31 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
-Date: Fri, 04 May 2018 13:47:41 +0000
-Message-ID: <39968.rc186087195@nixpkgs.nixlore.dev>
-In-Reply-To: <39968.rc186086861@nixpkgs.nixlore.dev>
-References: <39968@nixpkgs.nixlore.dev> <39968.rc186086861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postfix-exporter: 0.1.1 -> 0.1.2
+Date: Fri, 04 May 2018 13:47:53 +0000
+Message-ID: <39971.c386606731@nixpkgs.nixlore.dev>
+In-Reply-To: <39971@nixpkgs.nixlore.dev>
+References: <39971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186087195
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39971#issuecomment-386606731
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +    sha256 = "1jdy85sh7w8drcahx33swqwnv2ik7rpxl0hc07waxw3iwwk63m66";
-> +  };
-> +
-> +  cargoSha256 = "0a1bl6fnfw6xy71q3b5zij52p9skylj1ivqj8my44bfsid2qfn7d";
-> +
-> +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
-> +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39971&attempt_id=58ef65a6-d088-40f1-9d40-70b80e4c22d2)
 
-Sure! What's the difference?
+Attempted: prometheus-postfix-exporter
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3igmvah35jr21a90h4533q1543f5dykh-postfix_exporter-0.1.2-bin/bin
+patching script interpreter paths in /nix/store/3igmvah35jr21a90h4533q1543f5dykh-postfix_exporter-0.1.2-bin
+checking for references to /build in /nix/store/3igmvah35jr21a90h4533q1543f5dykh-postfix_exporter-0.1.2-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fgrwqpyw7m24hzl4k99wm9s1kkvsw7w6-postfix_exporter-0.1.2
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/fgrwqpyw7m24hzl4k99wm9s1kkvsw7w6-postfix_exporter-0.1.2
+/nix/store/fgrwqpyw7m24hzl4k99wm9s1kkvsw7w6-postfix_exporter-0.1.2/share/go/src/github.com/kumina/postfix_exporter/build_static.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/fgrwqpyw7m24hzl4k99wm9s1kkvsw7w6-postfix_exporter-0.1.2...
+/nix/store/3igmvah35jr21a90h4533q1543f5dykh-postfix_exporter-0.1.2-bin
+```
