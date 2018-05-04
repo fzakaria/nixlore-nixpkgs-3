@@ -1,54 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] baresip: switch to GStreamer 1.0
-Date: Fri, 04 May 2018 18:58:38 +0000
-Message-ID: <39985.patch.841a5553cb41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: {upgrade,drop} GStreamer 0.10 dependency
+Date: Fri, 04 May 2018 19:21:10 +0000
+Message-ID: <39985.c386706479@nixpkgs.nixlore.dev>
 In-Reply-To: <39985@nixpkgs.nixlore.dev>
 References: <39985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39985/commits/841a5553cb411577b5421701b41530e0981d5d82
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39985#issuecomment-386706479
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/baresip/default.nix           | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39985&attempt_id=b9cde5b0-9a39-4923-a7ea-4b28274096b2)
 
-diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-index 538e9a3786be..eff33643ebcf 100644
---- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-@@ -1,6 +1,5 @@
--{stdenv, fetchurl, zlib, openssl, libre, librem, pkgconfig
--, cairo, mpg123, gstreamer, gst-ffmpeg, gst-plugins-base, gst-plugins-bad
--, gst-plugins-good, alsaLib, SDL, libv4l, celt, libsndfile, srtp, ffmpeg
-+{stdenv, fetchurl, zlib, openssl, libre, librem, pkgconfig, gst_all_1
-+, cairo, mpg123, alsaLib, SDL, libv4l, celt, libsndfile, srtp, ffmpeg
- , gsm, speex, portaudio, spandsp, libuuid, ccache, libvpx
- }:
- stdenv.mkDerivation rec {
-@@ -11,11 +10,10 @@ stdenv.mkDerivation rec {
-     sha256 = "02bf4fwirf3b7h3cr1jqm0xsjzza4fi9kg88424js2l0xywwzpgf";
-   };
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [zlib openssl libre librem
--    cairo mpg123 gstreamer gst-ffmpeg gst-plugins-base gst-plugins-bad gst-plugins-good
-+  buildInputs = [zlib openssl libre librem cairo mpg123
-     alsaLib SDL libv4l celt libsndfile srtp ffmpeg gsm speex portaudio spandsp libuuid
-     ccache libvpx
--    ];
-+  ] ++ (with gst_all_1; [ gstreamer gst-libav gst-plugins-base gst-plugins-bad gst-plugins-good ]);
-   makeFlags = [
-     "LIBRE_MK=${libre}/share/re/re.mk"
-     "LIBRE_INC=${libre}/include/re"
-@@ -26,7 +24,7 @@ stdenv.mkDerivation rec {
-     "CCACHE_DISABLE=1"
- 
-     "USE_ALSA=1" "USE_AMR=1" "USE_CAIRO=1" "USE_CELT=1"
--    "USE_CONS=1" "USE_EVDEV=1" "USE_FFMPEG=1"  "USE_GSM=1" "USE_GST=1"
-+    "USE_CONS=1" "USE_EVDEV=1" "USE_FFMPEG=1"  "USE_GSM=1" "USE_GST1=1"
-     "USE_L16=1" "USE_MPG123=1" "USE_OSS=1" "USE_PLC=1" "USE_VPX=1"
-     "USE_PORTAUDIO=1" "USE_SDL=1" "USE_SNDFILE=1" "USE_SPEEX=1"
-     "USE_SPEEX_AEC=1" "USE_SPEEX_PP=1" "USE_SPEEX_RESAMP=1" "USE_SRTP=1"
+Attempted: libcanberra, opencv
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/x9ykl88b1dm2zbdhr1d6c2g36hx6fldd-opencv-2.4.13/lib  /nix/store/x9ykl88b1dm2zbdhr1d6c2g36hx6fldd-opencv-2.4.13/bin
+patching script interpreter paths in /nix/store/x9ykl88b1dm2zbdhr1d6c2g36hx6fldd-opencv-2.4.13
+checking for references to /build in /nix/store/x9ykl88b1dm2zbdhr1d6c2g36hx6fldd-opencv-2.4.13...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hb011ziqnrki1fbdr82mli3y74xng9km-opencv-2.4.13-dev
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hb011ziqnrki1fbdr82mli3y74xng9km-opencv-2.4.13-dev/lib
+patching script interpreter paths in /nix/store/hb011ziqnrki1fbdr82mli3y74xng9km-opencv-2.4.13-dev
+checking for references to /build in /nix/store/hb011ziqnrki1fbdr82mli3y74xng9km-opencv-2.4.13-dev...
+/nix/store/6vamk4695gv5s030rxvnwzza9r2gdkj0-libcanberra-0.30
+/nix/store/x9ykl88b1dm2zbdhr1d6c2g36hx6fldd-opencv-2.4.13
+```
