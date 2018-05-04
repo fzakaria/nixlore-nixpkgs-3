@@ -1,27 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add udev rules for Ledger devices
-Date: Fri, 04 May 2018 17:22:10 +0000
-Message-ID: <39950.rc186150992@nixpkgs.nixlore.dev>
-In-Reply-To: <39950.rc185957403@nixpkgs.nixlore.dev>
-References: <39950@nixpkgs.nixlore.dev> <39950.rc185957403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell: build Setup.hs with a separate pkgdb
+Date: Fri, 04 May 2018 17:27:29 +0000
+Message-ID: <39735.c386670983@nixpkgs.nixlore.dev>
+In-Reply-To: <39735@nixpkgs.nixlore.dev>
+References: <39735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39950#discussion_r186150992
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39735#issuecomment-386670983
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "udev-rules";
-> +    rev = "681cd1346f2dd5bc3ab19a7985caabbc97e1861b";
-> +    sha256 = "0g9xb98mpv4rimqbcaqs3qcdqalf6v1h1wjcafgbx9vslz9x4a14";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir --parents "$out/lib/udev/rules.d"
-> +    cat add_udev_rules.sh | grep echo | sed "s_/etc_$out/lib_" | sed "s_hw1_ledger_" | sed 's_MODE=\\"0660\\",__' | sed 's_GROUP=\\"plugdev\\"_TAG+=\\"uaccess\\"_' > install.sh
-
-I doubt that script is likely to be stable enough for my `sed` nonsense to remain reliable, so I think it's a wash.
+@kirelagin I like this :). I, like @angerman, *want* more more derivations, but as https://github.com/NixOS/nixpkgs/issues/39646 shows @peti isn't yet on board either. This should be less controversial, yet also be a path towards more derivations as the same helpers can be reused in e.g. per-component derivations. So yeah, I think this is a net improvement while leaving all the doors open. Nice work :).
