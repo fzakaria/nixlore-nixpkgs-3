@@ -1,27 +1,31 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
-Date: Fri, 04 May 2018 13:46:30 +0000
-Message-ID: <39968.rc186086861@nixpkgs.nixlore.dev>
-In-Reply-To: <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
-References: <39968@nixpkgs.nixlore.dev> <39968.patch.cf09900bbcca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glogg: init at 1.1.4
+Date: Fri, 04 May 2018 13:46:38 +0000
+Message-ID: <39923.c386606375@nixpkgs.nixlore.dev>
+In-Reply-To: <39923@nixpkgs.nixlore.dev>
+References: <39923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#discussion_r186086861
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39923#issuecomment-386606375
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +    sha256 = "1jdy85sh7w8drcahx33swqwnv2ik7rpxl0hc07waxw3iwwk63m66";
-> +  };
-> +
-> +  cargoSha256 = "0a1bl6fnfw6xy71q3b5zij52p9skylj1ivqj8my44bfsid2qfn7d";
-> +
-> +  buildInputs = [ x11 xorg.libXScrnSaver libpulseaudio ];
-> +  propagatedBuildInputs = [ pkgconfig makeWrapper ];
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39923&attempt_id=7fbe7206-7025-482b-bee9-677a2efb0211)
 
-Could you move these to `nativeBuildInputs`? :)
+Attempted: glogg
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4
+shrinking /nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4/bin/glogg
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4/bin
+patching script interpreter paths in /nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4
+checking for references to /build in /nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4...
+postPatchMkspecs
+/nix/store/6nh4gfzq5fxww3g0p92hs4hr314kvm34-glogg-1.1.4
+```
