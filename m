@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-postfix-exporter: 0.1.1 -> 0.1.2
-Date: Fri, 04 May 2018 13:12:44 +0000
-Message-ID: <39971.c386597032@nixpkgs.nixlore.dev>
-In-Reply-To: <39971@nixpkgs.nixlore.dev>
-References: <39971@nixpkgs.nixlore.dev>
+Subject: Re: Package dmd is broken
+Date: Fri, 04 May 2018 13:31:38 +0000
+Message-ID: <39951.c386602142@nixpkgs.nixlore.dev>
+In-Reply-To: <39951@nixpkgs.nixlore.dev>
+References: <39951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39971#issuecomment-386597032
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39951#issuecomment-386602142
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build prometheus-postfix-exporter
+Can't keep it opened if Hydra builds it, will be looking into my config. Thanks!
