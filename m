@@ -1,15 +1,15 @@
 From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z: init at 1.11
-Date: Fri, 04 May 2018 18:31:27 +0000
-Message-ID: <39930.c386693844@nixpkgs.nixlore.dev>
-In-Reply-To: <39930@nixpkgs.nixlore.dev>
-References: <39930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: init at 0.4.6
+Date: Fri, 04 May 2018 18:37:27 +0000
+Message-ID: <39968.c386695442@nixpkgs.nixlore.dev>
+In-Reply-To: <39968@nixpkgs.nixlore.dev>
+References: <39968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930#issuecomment-386693844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39968#issuecomment-386695442
 X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Add or replace?
+Once again didn't notice the check failed. Sorry.
