@@ -1,21 +1,38 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] modules/virtualisation/qemu-vm: always enable serial console
-Date: Sat, 05 May 2018 13:59:06 +0000
-Message-ID: <40004.c386807545@nixpkgs.nixlore.dev>
-In-Reply-To: <40004@nixpkgs.nixlore.dev>
-References: <40004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
+Date: Sat, 05 May 2018 14:02:56 +0000
+Message-ID: <40006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40004#issuecomment-386807545
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tty0` should always be the first virtual console regardless of platform... which in the case of QEMU for ARM/AArch64 will point to nothingness, until you plug in a emulated graphics card.
+###### Motivation for this change
 
-> Kernel messages will be sent to all passed consoles, but only the last one will be the one /dev/console is pointing to (that will be the one normally used for initrd and systemd output).
+- Just bumping version (fix for compatibility with Windows 10 April 2018 update)
 
-Right, that was the problem; it's actually impossible to have e.g. the initrd ask for a passphrase and be able to respond to it from either the virtual console or the serial console.
+https://www.mozilla.org/en-US/firefox/59.0.3/releasenotes/
+https://www.mozilla.org/en-US/firefox/52.7.4/releasenotes/
 
-Fortunately, most of the time the user doesn't need to interact with stage-1, just see its output. In fact stage-1 already tries to capture the output so it ends up in journalctl: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1-init.sh#L89. Maybe that code could be extended so that it shows up on the other consoles as well. (In fact, I don't understand why that isn't happening with the current code, given it's writing to `/dev/kmsg`).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested only `firefox-bin`.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40006
+base-commit: 6d9f8b8f29f55266c20b13e0a80b35e09fa46924
