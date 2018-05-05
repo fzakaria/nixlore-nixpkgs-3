@@ -1,50 +1,53 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/documentation: Correct use of lib.optional
-Date: Sat, 05 May 2018 08:58:39 +0000
-Message-ID: <40000.patch.43650115e34e@nixpkgs.nixlore.dev>
-In-Reply-To: <40000@nixpkgs.nixlore.dev>
-References: <40000@nixpkgs.nixlore.dev>
+Subject: libGL.so missing in the mesa-drivers package
+Date: Sat, 05 May 2018 09:24:58 +0000
+Message-ID: <40001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40000/commits/43650115e34ea610e53f718d9e02de7222ac0ba2
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40001
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.optional returns a singleton or an empty list. Therefore the
-argument does not need to be wrapped in a list.
-An alternative patch could have used lib.optionals but seems like no
-more elements are going to be added to the optional list.
----
- nixos/modules/misc/documentation.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 2e426c017080..b482a5a67523 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -75,20 +75,20 @@ let cfg = config.documentation; in
-     (mkIf cfg.man.enable {
-       environment.systemPackages = [ pkgs.man-db ];
-       environment.pathsToLink = [ "/share/man" ];
--      environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable [ "devman" ];
-+      environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable "devman";
-     })
- 
-     (mkIf cfg.info.enable {
-       environment.systemPackages = [ pkgs.texinfoInteractive ];
-       environment.pathsToLink = [ "/share/info" ];
--      environment.extraOutputsToInstall = [ "info" ] ++ optional cfg.dev.enable [ "devinfo" ];
-+      environment.extraOutputsToInstall = [ "info" ] ++ optional cfg.dev.enable "devinfo";
-     })
- 
-     (mkIf cfg.doc.enable {
-       # TODO(@oxij): put it here and remove from profiles?
-       # environment.systemPackages = [ pkgs.w3m ]; # w3m-nox?
-       environment.pathsToLink = [ "/share/doc" ];
--      environment.extraOutputsToInstall = [ "doc" ] ++ optional cfg.dev.enable [ "devdoc" ];
-+      environment.extraOutputsToInstall = [ "doc" ] ++ optional cfg.dev.enable "devdoc";
-     })
- 
-   ]);
+After upgrading from 18.03 to unstable, curabydagoma (whose package I maintain) does not work anymore, with error "Unable to load OpenGL library". I have easily narrowed it down to the pyopengl package.
+
+But I don't know what I can do to fix this error...
+
+### Steps to reproduce
+```
+$ nix-shell -p pythonPackages.pyopengl --run 'python -c "from OpenGL.GLU import *"'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/GLU/__init__.py", line 2, in <module>
+    from OpenGL import platform
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/__init__.py", line 35, in <module>
+    _load()
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/__init__.py", line 32, in _load
+    plugin.install(globals())
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/baseplatform.py", line 92, in install
+    namespace[ name ] = getattr(self,name,None)
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/baseplatform.py", line 14, in __get__
+    value = self.fget( obj )
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/glx.py", line 96, in GetCurrentContext
+    return self.GL.glXGetCurrentContext
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/baseplatform.py", line 14, in __get__
+    value = self.fget( obj )
+  File "/nix/store/rvpx3bywp7frx906whk288c8m7g41pdv-python2.7-pyopengl-3.1.0/lib/python2.7/site-packages/OpenGL/platform/glx.py", line 20, in GL
+    raise ImportError("Unable to load OpenGL library", *err.args)
+ImportError: ('Unable to load OpenGL library', 'libGL.so: cannot open shared object file: No such file or directory', 'libGL.so', 'libGL.so')
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.38, NixOS, 18.09.git.af55a0c (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-17.09.3047.8bce347f02f"`
+ - nixpkgs: `/home/sebastien/Code/nixpkgs-channels` (this is a copy of the nixos-unstable branch of nixpkgs-channels).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40001
