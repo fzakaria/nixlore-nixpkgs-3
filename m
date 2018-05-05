@@ -1,35 +1,30 @@
 From: "Nick Novitski" <nick@expo.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] yarn2nix: explicitly fail on local dependencies
-Date: Sat, 05 May 2018 00:13:00 +0000
-Message-ID: <39992.patch.e631fcd6ee0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] yarn2nix: 1.0.0 -> 1.0.1
+Date: Sat, 05 May 2018 00:13:01 +0000
+Message-ID: <39992.patch.36580aedb9df@nixpkgs.nixlore.dev>
 In-Reply-To: <39992@nixpkgs.nixlore.dev>
 References: <39992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39992/commits/e631fcd6ee0a873b2afa7f96e5beba190cba8760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39992/commits/36580aedb9df3a83ceb417005e32caa943129525
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/yarn2nix/bin/yarn2nix.js | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/tools/yarn2nix/package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix/bin/yarn2nix.js
-index abe4869e906b..90ec8c7dca07 100755
---- a/pkgs/development/tools/yarn2nix/bin/yarn2nix.js
-+++ b/pkgs/development/tools/yarn2nix/bin/yarn2nix.js
-@@ -37,8 +37,11 @@ function generateNix(lockedDependencies) {
- 
-   for (var depRange in lockedDependencies) {
-     let dep = lockedDependencies[depRange];
--
-     let depRangeParts = depRange.split('@');
-+    if (depRangeParts[1].startsWith('file:')) {
-+      throw new Error(`${depRange} is a local dependency`)
-+    }
-+
-     let [url, sha1] = dep["resolved"].split("#");
-     let file_name = path.basename(url)
- 
+diff --git a/pkgs/development/tools/yarn2nix/package.json b/pkgs/development/tools/yarn2nix/package.json
+index 130eee67c560..ab8a9f56855c 100644
+--- a/pkgs/development/tools/yarn2nix/package.json
++++ b/pkgs/development/tools/yarn2nix/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "yarn2nix",
+-  "version": "1.0.0",
++  "version": "1.0.1",
+   "description": "Convert packages.json and yarn.lock into a Nix expression that downloads all the dependencies",
+   "main": "index.js",
+   "repository": ".",
