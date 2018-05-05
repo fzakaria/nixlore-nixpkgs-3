@@ -1,31 +1,19 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-daemon: strip /nixpkgs from nixpkgs channel
-Date: Sat, 05 May 2018 21:26:49 +0000
-Message-ID: <40016.patch.b4fe406c3415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: strip /nixpkgs from nixpkgs channel
+Date: Sat, 05 May 2018 21:34:23 +0000
+Message-ID: <40016.r117825499@nixpkgs.nixlore.dev>
 In-Reply-To: <40016@nixpkgs.nixlore.dev>
 References: <40016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40016/commits/b4fe406c3415afff77705fd95f48b1270bec70be
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40016#pullrequestreview-117825499
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nix-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 277ae9e292ce..8b940d71ebee 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -340,7 +340,7 @@ in
-         default =
-           [
-             "$HOME/.nix-defexpr/channels"
--            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs"
-+            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
-             "nixos-config=/etc/nixos/configuration.nix"
-             "/nix/var/nix/profiles/per-user/root/channels"
-           ];
+This is much better to me at least! Should verify it still works okay with https://nixos.org/channels/ though.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
