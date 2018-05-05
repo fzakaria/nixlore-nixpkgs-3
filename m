@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndppd module: init
-Date: Sat, 05 May 2018 06:26:08 +0000
-Message-ID: <35533.c386783416@nixpkgs.nixlore.dev>
-In-Reply-To: <35533@nixpkgs.nixlore.dev>
-References: <35533@nixpkgs.nixlore.dev>
+Subject: Re: mariadb produces .pc file with borked includedir=
+Date: Sat, 05 May 2018 16:54:18 +0000
+Message-ID: <35143.c386819316@nixpkgs.nixlore.dev>
+In-Reply-To: <35143@nixpkgs.nixlore.dev>
+References: <35143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35533#issuecomment-386783416
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35143#issuecomment-386819316
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Thank you!
+Fixed by #40007.
