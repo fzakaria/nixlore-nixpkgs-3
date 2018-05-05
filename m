@@ -1,33 +1,32 @@
-From: "Redcroft" <Redcroft@users.noreply.github.com>
+From: "Richard DW Redcroft" <Richard@mythreed.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update version 16.5.439
-Date: Sat, 05 May 2018 00:47:14 +0000
-Message-ID: <39993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update version 16.5.439
+Date: Sat, 05 May 2018 00:47:15 +0000
+Message-ID: <39993.patch.2a8d565914ca@nixpkgs.nixlore.dev>
+In-Reply-To: <39993@nixpkgs.nixlore.dev>
+References: <39993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39993/commits/2a8d565914ca5a0d3c89de19773b1332a6f5ca87
 X-GitHub-Login: Redcroft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update to version to 16.5.439 (current prod build)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/houdini/runtime.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/39993
-base-commit: b1e20c9d4eb052059c01c8f842a7539a940284f2
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index 097386547f57..4b76956d202d 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -29,7 +29,7 @@ let
+   license_dir = "~/.config/houdini";
+ in
+ stdenv.mkDerivation rec {
+-  version = "16.5.405";
++  version = "16.5.439";
+   name = "houdini-runtime-${version}";
+   src = requireFile rec {
+     name = "houdini-${version}-linux_x86_64_gcc4.8.tar.gz";
