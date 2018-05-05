@@ -1,83 +1,88 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] firefox: 59.0.3 -> 60.0
-Date: Sat, 05 May 2018 14:03:02 +0000
-Message-ID: <40006.patch.38bf731db45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] firefox-esr: 52.7.4esr -> 52.8.0esr, 60.0esr
+Date: Sat, 05 May 2018 14:03:03 +0000
+Message-ID: <40006.patch.873af991ef77@nixpkgs.nixlore.dev>
 In-Reply-To: <40006@nixpkgs.nixlore.dev>
 References: <40006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006/commits/38bf731db45c5736b3de387ec3a2b109f01573c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006/commits/873af991ef77952b475a8e7d5cb9111c0a69563a
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/no-buildconfig.patch  |  6 +++---
- .../networking/browsers/firefox/packages.nix          | 11 +++++------
- .../networking/browsers/firefox/update.nix            |  6 +-----
- 3 files changed, 9 insertions(+), 14 deletions(-)
+ .../networking/browsers/firefox/packages.nix  | 27 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  7 +++--
+ 2 files changed, 29 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/no-buildconfig.patch b/pkgs/applications/networking/browsers/firefox/no-buildconfig.patch
-index 83f9a1329bea..de278152f978 100644
---- a/pkgs/applications/networking/browsers/firefox/no-buildconfig.patch
-+++ b/pkgs/applications/networking/browsers/firefox/no-buildconfig.patch
-@@ -1,7 +1,7 @@
- diff -ru -x '*~' firefox-55.0.3-orig/docshell/base/nsAboutRedirector.cpp firefox-55.0.3/docshell/base/nsAboutRedirector.cpp
- --- firefox-55.0.3-orig/docshell/base/nsAboutRedirector.cpp	2017-07-31 18:20:51.000000000 +0200
- +++ firefox-55.0.3/docshell/base/nsAboutRedirector.cpp	2017-09-26 22:02:00.814151731 +0200
--@@ -40,10 +40,6 @@
-+@@ -36,10 +36,6 @@
-      nsIAboutModule::ALLOW_SCRIPT
-    },
-    {
-@@ -20,6 +20,6 @@ diff -ru -x '*~' firefox-55.0.3-orig/toolkit/content/jar.mn firefox-55.0.3/toolk
-     content/global/browser-child.js
-     content/global/browser-content.js
- -*   content/global/buildconfig.html
-+    content/global/buildconfig.css
-     content/global/contentAreaUtils.js
-- #ifndef MOZ_FENNEC
--    content/global/customizeToolbar.css
-+    content/global/datepicker.xhtml
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 4c17f2c98069..09572ecba7fe 100644
+index 09572ecba7fe..33bdb62929e6 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -1,5 +1,4 @@
--{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchzip
--, fetchFromGitHub, fetchpatch }:
-+{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchFromGitHub, fetchpatch }:
+@@ -39,12 +39,12 @@ rec {
+     };
+   } {};
  
- let
- 
-@@ -19,10 +18,10 @@ rec {
- 
-   firefox = common rec {
-     pname = "firefox";
--    version = "59.0.3";
--    src = fetchzip {
--      url = "https://hg.mozilla.org/releases/mozilla-release/archive/6b51784853e47e091d213d421a19cb623af718f0.tar.bz2";
--      sha512 = "0wcvs0lzdddbrxp8prg1w1g4xq9xqzvqlgs9r22zjblfnp703nw82zr09ys7jd63mr77g3rgglhi3d5k42aqrbmsx1r5dn5qqf5jlkz";
-+    version = "60.0";
-+    src = fetchurl {
-+      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+      sha512 = "3ya0rq50cwryza7d56mm3g2h7kayh17vry565qvaq7wsi9gcd4cbjk4z7a1s4bdka0xsxg2l7v0zkaj666nbllky2462svbi8imdhb3";
+-  firefox-esr = common rec {
++  firefox-esr-52 = common rec {
+     pname = "firefox-esr";
+-    version = "52.7.4esr";
++    version = "52.8.0esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "971ac97a749e5d322fec95ca1e86af5b633deab37d2d8fb49ab129c7ba20753a802c620315bc5b92a0a7ab7afe00e71aca04b3238670c4732d8e6816c645f53a";
++      sha512 = "4136fa582e4ffd754d46a79bdb562bd12da4d013d87dfe40fa92addf377e95f5f642993c8b783edd5290089619beeb5a907a0810b68b8808884f087986977df1";
      };
  
-     patches = nixpkgsPatches ++ [
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index 997bccbe9a95..8cc03cf8212a 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -28,9 +28,5 @@ writeScript "update-${attrPath}" ''
-            sort --version-sort | \
-            tail -n 1`
+     patches = nixpkgsPatches;
+@@ -58,6 +58,27 @@ rec {
+     };
+   } {};
  
--  source_url=`curl --silent $url$version/SOURCE | grep -o 'https://.*\.tar\.bz2'`
--
--  shasum=`curl --silent $url$version/SHA512SUMS | grep 'source\.tar\.xz' | cut -d ' ' -f 1`
--
--  update-source-version ${attrPath} "$version" "$shasum" "$source_url"
-+  update-source-version ${attrPath} "$version"
- ''
++  firefox-esr-60 = common rec {
++    pname = "firefox-esr";
++    version = "60.0esr";
++    src = fetchurl {
++      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
++      sha512 = "20whvk4spdi4yb3alb492c1jca60p4p70mgj2bypa7r8fgjqn57pyh9rcvnci61asar0zvmlihq46ywzrijm1804iw8c4wmlv7qy8dv";
++    };
++
++    patches = nixpkgsPatches ++ [
++      ./no-buildconfig.patch
++    ];
++
++    meta = firefox.meta // {
++      description = "A web browser built from Firefox Extended Support Release source tree";
++    };
++    updateScript = callPackage ./update.nix {
++      attrPath = "firefox-esr-unwrapped";
++      versionSuffix = "esr";
++    };
++  } {};
++
+ } // (let
+ 
+   commonAttrs = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04a356be18a8..f51ac0aa3557 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15737,11 +15737,14 @@ with pkgs;
+   });
+ 
+   firefox-unwrapped = firefoxPackages.firefox;
+-  firefox-esr-unwrapped = firefoxPackages.firefox-esr;
++  firefox-esr-52-unwrapped = firefoxPackages.firefox-esr-52;
++  firefox-esr-60-unwrapped = firefoxPackages.firefox-esr-60;
+   tor-browser-unwrapped = firefoxPackages.tor-browser;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+-  firefox-esr = wrapFirefox firefox-esr-unwrapped { };
++  firefox-esr-52 = wrapFirefox firefox-esr-52-unwrapped { };
++  firefox-esr-60 = wrapFirefox firefox-esr-60-unwrapped { };
++  firefox-esr = firefox-esr-52;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     channel = "release";
