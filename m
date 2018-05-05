@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] platformio: add git to chroot so it is usable by platformio command
-Date: Sat, 05 May 2018 06:38:06 +0000
-Message-ID: <39998.rc186254395@nixpkgs.nixlore.dev>
-In-Reply-To: <39998.patch.b79d1e803154@nixpkgs.nixlore.dev>
-References: <39998@nixpkgs.nixlore.dev> <39998.patch.b79d1e803154@nixpkgs.nixlore.dev>
+Date: Sat, 05 May 2018 06:45:01 +0000
+Message-ID: <39998.rc186254527@nixpkgs.nixlore.dev>
+In-Reply-To: <39998.rc186254395@nixpkgs.nixlore.dev>
+References: <39998@nixpkgs.nixlore.dev> <39998.rc186254395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39998#discussion_r186254395
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39998#discussion_r186254527
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        bottle
 > +      git
 
-`git` is not in `python.pkgs`
+ya i put in wrong place i repushed it correctly
