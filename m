@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-ecard: init at 1.2.4
-Date: Sat, 05 May 2018 05:08:59 +0000
-Message-ID: <39714.c386779960@nixpkgs.nixlore.dev>
-In-Reply-To: <39714@nixpkgs.nixlore.dev>
-References: <39714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempita: 0.5.2 -> 0.5.3-2016-09-28, Python 3 support
+Date: Sat, 05 May 2018 05:09:36 +0000
+Message-ID: <39692.c386779987@nixpkgs.nixlore.dev>
+In-Reply-To: <39692@nixpkgs.nixlore.dev>
+References: <39692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39714#issuecomment-386779960
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39692#issuecomment-386779987
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39714&attempt_id=11f76c10-65a1-4ed7-ab30-80f772364532)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: open-ecard
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Have they tried to get it included in pypi? We normally want to just use releases in that.
