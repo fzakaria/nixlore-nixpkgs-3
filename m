@@ -1,15 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Sage on nixos
-Date: Sat, 05 May 2018 01:17:37 +0000
-Message-ID: <39981.c386768984@nixpkgs.nixlore.dev>
-In-Reply-To: <39981@nixpkgs.nixlore.dev>
-References: <39981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parity-ui: init at 0.1.1
+Date: Sat, 05 May 2018 01:25:35 +0000
+Message-ID: <39994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#issuecomment-386768984
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39994
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about the ofBorg error, it appears to have something to do with the node packages. I'm not sure about those anyways, I'm still hoping for some feedback from someone who knows more about node packaging.
+###### Motivation for this change
+
+Parity will [split](https://paritytech.io/creating-a-lighter-experience/) its UI with the core client. So we have a new package `parity-ui`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/39994
+base-commit: b1e20c9d4eb052059c01c8f842a7539a940284f2
