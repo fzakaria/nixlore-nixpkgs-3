@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python.pkgs: pip 9.0.3 -> 10.0.1
-Date: Sat, 05 May 2018 06:18:58 +0000
-Message-ID: <38939.c386783099@nixpkgs.nixlore.dev>
+Date: Sat, 05 May 2018 06:49:07 +0000
+Message-ID: <38939.c386784564@nixpkgs.nixlore.dev>
 In-Reply-To: <38939@nixpkgs.nixlore.dev>
 References: <38939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939#issuecomment-386783099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939#issuecomment-386784564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38939&attempt_id=95425d9e-0557-4c71-849b-c780e84e7554)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38939&attempt_id=89fdca80-a4b3-430f-81c5-98215d8152e8)
 
 Attempted: python
 
