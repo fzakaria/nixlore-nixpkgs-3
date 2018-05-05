@@ -1,31 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] modules/virtualisation/qemu-vm: set console baudrate to 115200
-Date: Sat, 05 May 2018 12:19:51 +0000
-Message-ID: <40004.patch.d19c12d68308@nixpkgs.nixlore.dev>
-In-Reply-To: <40004@nixpkgs.nixlore.dev>
-References: <40004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python: 2.7.14 -> 2.7.15 (bugfix + security)
+Date: Sat, 05 May 2018 12:23:24 +0000
+Message-ID: <40005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40004/commits/d19c12d683081e1ecd636fed74555515860a101f
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40005
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/qemu-vm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes CVE-2018-1000030, /cc #38993.
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index c788f3ff8baf..f7ec5b088c1b 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -27,7 +27,7 @@ let
- 
-   # enable both serial console and tty0. select preferred console (last one) based on cfg.graphics
-   kernelConsoles = let
--    consoles = [ "console=${qemuSerialDevice}" "console=tty0" ];
-+    consoles = [ "console=${qemuSerialDevice},115200n8" "console=tty0" ];
-     in lib.concatStringsSep " " (if cfg.graphics then consoles else reverseList consoles);
- 
-   # XXX: This is very ugly and in the future we really should use attribute
+The ncurses patch no longer applied, and it appears the problems have been resolved upstream https://bugs.python.org/issue25720 https://github.com/python/cpython/commit/6ba0b583d67
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40005
+base-commit: 88d18d2e04087aba8601a0a002749c6c6cbaba54
