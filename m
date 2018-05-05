@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XMonad results in hash mismatch on nixos-install 18.03.132217
-Date: Sat, 05 May 2018 10:44:37 +0000
-Message-ID: <39857.c386796550@nixpkgs.nixlore.dev>
-In-Reply-To: <39857@nixpkgs.nixlore.dev>
-References: <39857@nixpkgs.nixlore.dev>
+Subject: Re: TLS support is not available in Evolution's calendar view
+Date: Sat, 05 May 2018 11:52:20 +0000
+Message-ID: <39910.c386800186@nixpkgs.nixlore.dev>
+In-Reply-To: <39910@nixpkgs.nixlore.dev>
+References: <39910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39857#issuecomment-386796550
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39910#issuecomment-386800186
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't even know the real cause in this case.  The upgrade was more likely just a work-around.
+Well, quite a few packages depend on eds so rebuild of GNOME is to be expected. But since it is a systemd service, you might try to merge the following to your configuration:
+
+```nix
+let
+  eds = pkgs.gnome3.evolution-data-server.overrideAttrs (super: {
+    nativeBuildInputs = super.nativeBuildInputs ++ [ pkgs.wrapGAppsHook ];
+    buildInputs = super.buildInputs ++ [ pkgs.glib-networking ];
+    preFixup = "";
+  });
+in {
+  services.gnome3.evolution-data-server.enable = false;
+
+  environment.systemPackages = [ eds ];
+
+  services.dbus.packages = [ eds ];
+
+  systemd.packages = [ eds ];
+}
+```
+
+You may need to reload the daemon definitions in systemd or restart your session or something to make the change express itself.
