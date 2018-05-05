@@ -1,17 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] modules/virtualisation/qemu-vm: always enable serial console
-Date: Sat, 05 May 2018 18:46:51 +0000
-Message-ID: <40004.c386826741@nixpkgs.nixlore.dev>
-In-Reply-To: <40004@nixpkgs.nixlore.dev>
-References: <40004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Vscode backport
+Date: Sat, 05 May 2018 18:54:50 +0000
+Message-ID: <40011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40004#issuecomment-386826741
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40011
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This explains it. Thanks!
+###### Motivation for this change
 
-Additionally, I misread `stage-1-init.sh` - code using `/dev/${console}` lives inside a `fail()` function, and in almost all cases, the `console` variable already mirrors the preferred console when being called - with the exception of a `boot.debug1` or `debug1` passed via cmdline before the `console=` parameters.
+Update VS Code in 18.03.
+
+The commits are cherry-picked without conflicts, but I did the vscode part of 52893d527638be9ddeb3669796856508afff252e manually to simplify future backports.
+
+It works fine though I didn't test anything from vscode-extensions since I don't use anything from there.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40011
+base-commit: 0a73111bc29565d60fbe094a996177f3053809e3
