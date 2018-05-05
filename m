@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: setup self-referential symlink
-Date: Sat, 05 May 2018 17:21:27 +0000
-Message-ID: <39682.c386821330@nixpkgs.nixlore.dev>
-In-Reply-To: <39682@nixpkgs.nixlore.dev>
-References: <39682@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 41 (release-17.09)
+Date: Sat, 05 May 2018 17:21:57 +0000
+Message-ID: <39964.c386821361@nixpkgs.nixlore.dev>
+In-Reply-To: <39964@nixpkgs.nixlore.dev>
+References: <39964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39682#issuecomment-386821330
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39964#issuecomment-386821361
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would like to go ahead and merge this unless there are objections.
+Yes, had that before. I'll update the white list. Sorry for the noise.
