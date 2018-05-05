@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerline-rs: init at 0.1.6
-Date: Sat, 05 May 2018 14:30:44 +0000
-Message-ID: <40002.c386809642@nixpkgs.nixlore.dev>
+Date: Sat, 05 May 2018 14:32:58 +0000
+Message-ID: <40002.c386809753@nixpkgs.nixlore.dev>
 In-Reply-To: <40002@nixpkgs.nixlore.dev>
 References: <40002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40002#issuecomment-386809642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40002#issuecomment-386809753
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40002&attempt_id=58edd3b7-99bb-48b5-809d-d37db337bac8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40002&attempt_id=a1397318-63ec-4121-8092-85904ec7a1a5)
 
 Attempted: powerline-rs
 
 Partial log (click to expand)
 ```
-          clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-
-
-error: aborting due to previous error
-
-error: Could not compile `powerline-rs`.
-
-To learn more, run the command again with --verbose.
-builder for '/nix/store/jjp9ga55mbylmpa0ajn4yzznai070mqf-powerline-rs-0.1.6.drv' failed with exit code 101
-error: build of '/nix/store/jjp9ga55mbylmpa0ajn4yzznai070mqf-powerline-rs-0.1.6.drv' failed
+cp: -r not specified; omitting directory 'target/release/incremental'
+cp: -r not specified; omitting directory 'target/release/build'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6
+shrinking /nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6/bin/powerline-rs
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6/bin
+patching script interpreter paths in /nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6
+checking for references to /build in /nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6...
+/nix/store/dh1gacfq3pc9irr0ifbsgyksfbsr8dw5-powerline-rs-0.1.6
 ```
