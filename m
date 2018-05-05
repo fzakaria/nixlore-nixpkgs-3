@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: init
-Date: Sat, 05 May 2018 05:18:20 +0000
-Message-ID: <38489.merged.1525497500@nixpkgs.nixlore.dev>
-In-Reply-To: <38489@nixpkgs.nixlore.dev>
-References: <38489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Sublime dev
+Date: Sat, 05 May 2018 13:20:04 +0000
+Message-ID: <38383.c386805246@nixpkgs.nixlore.dev>
+In-Reply-To: <38383@nixpkgs.nixlore.dev>
+References: <38383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38489
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38383#issuecomment-386805246
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bbd4e9456cb6b236b127335a767214d7d639108.
+@MasseGuillaume The sublime(2) attribute was removed by this PR. I suppose this was by accident.
