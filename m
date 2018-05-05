@@ -1,46 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] modules/virtualisation/qemu-vm: always enable serial console
-Date: Sat, 05 May 2018 12:19:46 +0000
-Message-ID: <40004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] virtualisation/qemu-vm.nix: use lib.optionalString
+Date: Sat, 05 May 2018 12:19:47 +0000
+Message-ID: <40004.patch.81c8e9824d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <40004@nixpkgs.nixlore.dev>
+References: <40004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40004/commits/81c8e9824d1b89eecc6301a4d2dbb445bb7625ca
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't make serial console activation dependent on graphical.
-Even in qemu graphical mode, you can switch to the serial console via
-Ctrl+Alt+3.
-
-With that being done, you also don't need to specify
-`systemd.services."serial-getty@ttyS0".enable = true;` either as described in
-https://nixos.wiki/wiki/Cheatsheet#Building_a_service_as_a_VM_.28for_testing.29,
-as systemd automatically spawns a getty on consoles passwd via cmdline.
-
-This also means, vms built by `nixos-rebuild build-vm` can simply be run
-properly in nographic mode by appending `-nographic` to `result/bin/run-*-vm`,
-without the need to explicitly add platform-specific `QEMU_KERNEL_PARAMS.`
-
-/cc @dezgeg
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40004
-base-commit: 1d9330d63a5a30f4eb578eda7840be7b11ec6277
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 66ff43c8547d..6acaf63c26a8 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -23,7 +23,7 @@ let
+ 
+   cfg = config.virtualisation;
+ 
+-  qemuGraphics = if cfg.graphics then "" else "-nographic";
++  qemuGraphics = lib.optionalString (!cfg.graphics) "-nographic";
+   kernelConsole = if cfg.graphics then "" else "console=${qemuSerialDevice}";
+   ttys = [ "tty1" "tty2" "tty3" "tty4" "tty5" "tty6" ];
+ 
