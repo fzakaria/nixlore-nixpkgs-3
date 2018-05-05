@@ -1,103 +1,33 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] eid-mw: 4.1.19 -> 4.4.1
-Date: Sat, 05 May 2018 19:07:29 +0000
-Message-ID: <40012.patch.d84a06feca9b@nixpkgs.nixlore.dev>
-In-Reply-To: <40012@nixpkgs.nixlore.dev>
-References: <40012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.12.2 -> 1.12.3
+Date: Sat, 05 May 2018 19:22:03 +0000
+Message-ID: <40008.c386828762@nixpkgs.nixlore.dev>
+In-Reply-To: <40008@nixpkgs.nixlore.dev>
+References: <40008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40012/commits/d84a06feca9b6d43df669610523665067a26d41d
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40008#issuecomment-386828762
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Urgent version bump as tax season is coming and 4.1.19 is not compatible
-with firefox anymore.
-
-eid-viewer was merged upstream with eid-mw, so it is included here now.
----
- pkgs/tools/security/eid-mw/default.nix | 35 +++++++++++++++-----------
- 1 file changed, 21 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
-index 39090a19582e..eb8861486747 100644
---- a/pkgs/tools/security/eid-mw/default.nix
-+++ b/pkgs/tools/security/eid-mw/default.nix
-@@ -2,7 +2,8 @@
- , autoreconfHook, pkgconfig
- , gtk3, nssTools, pcsclite
- , libxml2, libproxy 
--, openssl, curl }:
-+, openssl, curl
-+, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "eid-mw-${version}";
-@@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
-     owner = "Fedict";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper ];
-   buildInputs = [ gtk3 pcsclite libxml2 libproxy curl openssl ];
-   preConfigure = ''
-     mkdir openssl
-@@ -31,39 +32,45 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-dialogs=yes" ];
- 
--  enableParallelBuilding = true;
--
--  doCheck = true;
--
-   postInstall = ''
-     install -D ${./eid-nssdb.in} $out/bin/eid-nssdb
-     substituteInPlace $out/bin/eid-nssdb \
-       --replace "modutil" "${nssTools}/bin/modutil"
- 
--    # Only provides a useless "about-eid-mw.desktop" that segfaults anyway:
--    rm -r $out/share/applications $out/bin/about-eid-mw
-+    rm $out/bin/about-eid-mw
-+    wrapProgram $out/bin/eid-viewer --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/$name" 
-   '';
- 
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-   meta = with stdenv.lib; {
-     description = "Belgian electronic identity card (eID) middleware";
-     homepage = http://eid.belgium.be/en/using_your_eid/installing_the_eid_software/linux/;
-     license = licenses.lgpl3;
-     longDescription = ''
-       Allows user authentication and digital signatures with Belgian ID cards.
--      Also requires a running pcscd service and compatible card reader.
-+      Also requires a running pcscd service and compatible card reader. 
- 
-+      eid-viewer is also installed.
-+
-+      **TO FIX:** 
-+      The procedure below did not work for me, I had to install the .so directly in firefox as instructed at
-+      https://eid.belgium.be/en/log-eid#7507
-+      and specify
-+      /run/current-system/sw/lib/libbeidpkcs11.so
-+      as the path to the module.
-+
-+      This package only installs the libraries. To use eIDs in Firefox or
-+      Chromium, the eID Belgium add-on must be installed.
-       This package only installs the libraries. To use eIDs in NSS-compatible
-       browsers like Chrom{e,ium} or Firefox, each user must first execute:
--
-         ~$ eid-nssdb add
--
-       (Running the script once as root with the --system option enables eID
-       support for all users, but will *not* work when using Chrom{e,ium}!)
--
-       Before uninstalling this package, it is a very good idea to run
--
-         ~$ eid-nssdb [--system] remove
--
-       and remove all ~/.pki and/or /etc/pki directories no longer needed.
-     '';
-     platforms = platforms.linux;
+The GNOME Keyring does not seem to work:
+```
+(liferea:17662): libpeas-WARNING **: 21:17:32.549: Error importing plugin 'gnome-keyring':
+Traceback (most recent call last):
+  File "/nix/store/m9yn46ynzj03qdw74s1v65kfw0brmidc-python3-3.6.5/lib/python3.6/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 994, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 971, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 955, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 665, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 678, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/nix/store/y4r33whmzp5h48lf9zr5qy6sjkjdxj06-liferea-1.12.3/lib/liferea/plugins/gnome-keyring.py", line 26, in <module>
+    gi.require_version('GnomeKeyring', '1.0')
+  File "/nix/store/ciklk8cbki2wchyq5kb92rnw6j0ayy15-python3.6-pygobject-3.26.1/lib/python3.6/site-packages/gi/__init__.py", line 130, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace GnomeKeyring not available
+```
+But we are going to remove `libgnome-keyring`, perhaps we should wait for https://github.com/lwindolf/liferea/issues/436
