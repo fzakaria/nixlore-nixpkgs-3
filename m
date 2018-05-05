@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLS support is not available in Evolution's calendar view
-Date: Sat, 05 May 2018 09:56:30 +0000
-Message-ID: <39910.c386794098@nixpkgs.nixlore.dev>
-In-Reply-To: <39910@nixpkgs.nixlore.dev>
-References: <39910@nixpkgs.nixlore.dev>
+Subject: Re: XMonad results in hash mismatch on nixos-install 18.03.132217
+Date: Sat, 05 May 2018 10:16:26 +0000
+Message-ID: <39857.c386795152@nixpkgs.nixlore.dev>
+In-Reply-To: <39857@nixpkgs.nixlore.dev>
+References: <39857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39910#issuecomment-386794098
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39857#issuecomment-386795152
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry but could you give me quick directions on how to override `<nixpkgs>` ? When I try it, I have to recompile my whole system from source :-/
-
-What I'm currently trying is to copy the directory: `/nix/var/nix/profiles/per-user/root/channels/nixos/`, applying the patch, and then `nixos-rebuild test -I nixpkgs=/my/new/nixpkgs`.
+Is there a solution beyond just upgrading to a different commit hash?
