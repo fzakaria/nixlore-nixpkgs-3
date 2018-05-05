@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termplay: init at 2.0.4
-Date: Sat, 05 May 2018 21:21:09 +0000
-Message-ID: <40009.c386835850@nixpkgs.nixlore.dev>
-In-Reply-To: <40009@nixpkgs.nixlore.dev>
-References: <40009@nixpkgs.nixlore.dev>
+Subject: Re: taffybar-1.0.2: gcc command line is too long because of repeated flags
+Date: Sat, 05 May 2018 21:26:11 +0000
+Message-ID: <40013.c386836109@nixpkgs.nixlore.dev>
+In-Reply-To: <40013@nixpkgs.nixlore.dev>
+References: <40013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40009#issuecomment-386835850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40013#issuecomment-386836109
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will need to wrap the binary with `GST_PLUGIN_SYSTEM_PATH_1_0`, see https://github.com/NixOS/nixpkgs/blob/f14e4caccf94abbc282e7b8a4c38e5b7f7bca31c/pkgs/applications/audio/clementine/default.nix#L83-L86
+I assume this is on macOS or BSD? ARG_MAX is ridiculously high on Linux so I definitely hope we aren't hitting it there.
+
+Anyway, we can probably get rid of duplicate flags in cc-wrapper.sh - but the root problem is probably something else. Probably we are duplicating LDFLAGS somewhere.
