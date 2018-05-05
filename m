@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 0.7.0 -> 0.7.1
-Date: Sat, 05 May 2018 05:10:28 +0000
-Message-ID: <39784.c386780031@nixpkgs.nixlore.dev>
-In-Reply-To: <39784@nixpkgs.nixlore.dev>
-References: <39784@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi-ffmpeg-codecs build fails
+Date: Sat, 05 May 2018 05:10:34 +0000
+Message-ID: <39590.c386780038@nixpkgs.nixlore.dev>
+In-Reply-To: <39590@nixpkgs.nixlore.dev>
+References: <39590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39784#issuecomment-386780031
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39590#issuecomment-386780038
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39784&attempt_id=5e1fcd9f-556f-4030-8396-b4c475f032d4)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: cni-plugins
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+As i can see, there are some license issues (?) with something like h264.
+So we build in on "client" side from sources (probably it's x264)... I don't know exactly...
