@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLS support is not available in Evolution's calendar view
-Date: Sat, 05 May 2018 00:00:20 +0000
-Message-ID: <39910.c386763085@nixpkgs.nixlore.dev>
-In-Reply-To: <39910@nixpkgs.nixlore.dev>
-References: <39910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration: use Net::DBus to retrieve the list of units
+Date: Sat, 05 May 2018 00:16:16 +0000
+Message-ID: <39938.c386764619@nixpkgs.nixlore.dev>
+In-Reply-To: <39938@nixpkgs.nixlore.dev>
+References: <39938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39910#issuecomment-386763085
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39938#issuecomment-386764619
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson Does it work for you?
+cc @matthewbauer 
+
+@GrahamcOfBorg test switch-test
