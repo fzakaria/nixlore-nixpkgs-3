@@ -1,39 +1,24 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manual: Document `types.attrs`
-Date: Sun, 06 May 2018 22:37:55 +0000
-Message-ID: <40051.patch.6e7f4f99d152@nixpkgs.nixlore.dev>
-In-Reply-To: <40051@nixpkgs.nixlore.dev>
-References: <40051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings.nix: fixes & additions
+Date: Sun, 06 May 2018 22:46:49 +0000
+Message-ID: <40048.rc186305646@nixpkgs.nixlore.dev>
+In-Reply-To: <40048.patch.b5dc592c0813@nixpkgs.nixlore.dev>
+References: <40048@nixpkgs.nixlore.dev> <40048.patch.b5dc592c0813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40051/commits/6e7f4f99d152fef88ed70654f7946d55d2643fcc
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40048#discussion_r186305646
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Niklas Hambüchen <mail@nh2.me>
----
- nixos/doc/manual/development/option-types.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -126,6 +126,18 @@ rec {
+>    */
+>    makePerlPath = makeSearchPathOutput "lib" "lib/perl5/site_perl";
+>  
+> +  /* Construct an XDG path. Suitable to use as XDG_DATA_DIRS.
+> +  */
+> +  makeXdgPath = makeSearchPathOutput "xdg" "share";
 
-diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
-index 7969d8124738..5cb747e6d9f1 100644
---- a/nixos/doc/manual/development/option-types.xml
-+++ b/nixos/doc/manual/development/option-types.xml
-@@ -21,6 +21,15 @@
-   </para>
- 
-   <variablelist>
-+   <varlistentry>
-+    <term><varname>types.attrs</varname>
-+    </term>
-+    <listitem>
-+     <para>
-+      A free-form attribute set.
-+     </para>
-+    </listitem>
-+   </varlistentry>
-    <varlistentry>
-     <term><varname>types.bool</varname>
-     </term>
+This should probably be named `makeDatadirPath`. I would expect XDG path to be `etc/xdg` or `share/xdg`. Also why are you using the `xdg` output, `datadir` is usually in `out`?
