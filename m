@@ -1,27 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
-Date: Sun, 06 May 2018 19:39:20 +0000
-Message-ID: <40040.rc186300737@nixpkgs.nixlore.dev>
-In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
-References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] input-utils: init at 1.3
+Date: Sun, 06 May 2018 19:39:38 +0000
+Message-ID: <40042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186300737
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40042
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
-> @@ -256,11 +256,7 @@ stdenv.mkDerivation ({
-> [...]
->  
->    # TODO(@Ericson2314): Always pass "--target" and always prefix.
-> -  configurePlatforms =
-> -    # TODO(@Ericson2314): Figure out what's going wrong with Arm
-> -    if buildPlatform == hostPlatform && hostPlatform == targetPlatform && targetPlatform.isAarch32
-> -    then []
-> -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
-> +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+###### Motivation for this change
 
-No it is not. Unless we have some CI that does this, I was hoping you might :).
+Adds @kraxel's [input](https://www.kraxel.org/blog/linux/input/), as input-utils, the name commonly used in other distributions.
+
+This includes the `lsinput` utility (among others), which can be used to list information the different input devices found under `/dev/input/`. This is useful e.g. when wanting to find the input device file for a joypad or for actkbd.
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ❌ other Linux distributions
+- ❌ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ✔️Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40042
+base-commit: 2ea084ec3af492ee75b54b6a0a40f3ca113b57ec
