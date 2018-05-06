@@ -1,33 +1,40 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtwebkit: Reduce log size to fix hydra build
-Date: Sun, 06 May 2018 15:21:08 +0000
-Message-ID: <40031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtwebkit: Reduce log size to fix hydra build
+Date: Sun, 06 May 2018 15:21:09 +0000
+Message-ID: <40031.patch.472f21951a6e@nixpkgs.nixlore.dev>
+In-Reply-To: <40031@nixpkgs.nixlore.dev>
+References: <40031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40031/commits/472f21951a6e5bf4170594a5dc3c2616c7af316d
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This reduces the log size and thus should fix the darwin build of qtwebkit.
-https://hydra.nixos.org/build/73631258
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This should fix the darwin build of qtwebkit.
 ---
+ pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40031
-base-commit: 127de7480e8dfc6c29aae06eb4669bb08c41763e
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+index 6834b7ce87b6..d73bc370f990 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+@@ -28,10 +28,15 @@ qtModule {
+   preConfigure = ''
+     QMAKEPATH="$PWD/Tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
+     fixQtBuiltinPaths . '*.pr?'
++    # Fix hydra's "Log limit exceeded"
++    export qmakeFlags="$qmakeFlags CONFIG+=silent"
+   '';
+ 
+   NIX_CFLAGS_COMPILE =
+-    [ "-Wno-expansion-to-defined" ] # with gcc7 this warning blows the log over Hydra's limit
++    # with gcc7 this warning blows the log over Hydra's limit
++    [ "-Wno-expansion-to-defined" ]
++    # with clang this warning blows the log over Hydra's limit
++    ++ optional stdenv.isDarwin "-Wno-inconsistent-missing-override"
+     ++ optionals flashplayerFix
+       [
+         ''-DNIXPKGS_LIBGTK2="${getLib gtk2}/lib/libgtk-x11-2.0"''
