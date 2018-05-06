@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todiff: 0.4.0 -> 0.5.0
-Date: Sun, 06 May 2018 20:36:11 +0000
-Message-ID: <40045.c386911215@nixpkgs.nixlore.dev>
-In-Reply-To: <40045@nixpkgs.nixlore.dev>
-References: <40045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Cleanup all-packages.nix
+Date: Sun, 06 May 2018 20:42:05 +0000
+Message-ID: <40047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40045#issuecomment-386911215
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40047
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40045&attempt_id=5fc59330-dab0-4d9b-a636-d70548aab535)
+###### Motivation for this change
+This is another go at cleaning up all-packages.nix. This adds a few more sections to the top for `special' attributes to help us with organization.
 
-Attempted: todiff
+Here is the full list:
+- Standard environment tools - common tools provided by stdenv
+- Toolchains - compilers provided by different stdenvs
+  - GCC
+  - LLVM
+- Standard C libraries - libc used by different stdenvs
+  - Glibc
+  - Musl
+- Operating systems - OS specific packages (each now has their own file)
+- Compatibility layers - ‘meta’ packages that depend on the host platform
 
-Partial log (click to expand)
-```
-cp: -r not specified; omitting directory 'target/release/native'
-cp: -r not specified; omitting directory 'target/release/deps'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0
-shrinking /nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0/bin/todiff
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0/bin
-patching script interpreter paths in /nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0
-checking for references to /build in /nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0...
-/nix/store/w8vwpvnwj0dhklcq88mm1pim99x79rnx-todiff-0.5.0
-```
+Note that there are a bunch of changes waiting in staging. I will wait on those merging back into master before merging this because of the many conflicts it will cause.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40047
+base-commit: 7499e4a5b917227696b7292ae1bd728d6b1978b0
