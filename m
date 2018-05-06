@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todiff: 0.4.0 -> 0.5.0
-Date: Sun, 06 May 2018 20:32:46 +0000
-Message-ID: <40045.c386910988@nixpkgs.nixlore.dev>
-In-Reply-To: <40045@nixpkgs.nixlore.dev>
-References: <40045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: 3.4.1 -> 3.8.0
+Date: Sun, 06 May 2018 20:34:50 +0000
+Message-ID: <40041.c386911114@nixpkgs.nixlore.dev>
+In-Reply-To: <40041@nixpkgs.nixlore.dev>
+References: <40041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40045#issuecomment-386910988
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40041#issuecomment-386911114
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40045&attempt_id=6ddb5050-d230-46fc-b2e7-808a35dbaa18)
+Yeah it was :)
 
-Attempted: todiff
+The arm atlas failure is known and the darwin one is just a timeout. I'm still locally running a `nox-review` to make sure the reason liblapack was pinned at an old version is gone. Since some of its reverse dependencies have a slow build, thats taking a while.
 
-Partial log (click to expand)
-```
-cp: -r not specified; omitting directory 'target/release/native'
-cp: -r not specified; omitting directory 'target/release/examples'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0
-shrinking /nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0/bin/todiff
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0/bin
-patching script interpreter paths in /nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0
-checking for references to /build in /nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0...
-/nix/store/vxz6n57lm5fz9k2ndw76k19fn0bkymmd-todiff-0.5.0
-```
+I'll ping you when thats done.
