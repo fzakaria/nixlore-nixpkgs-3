@@ -1,31 +1,38 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] bsd: cleanup
-Date: Sun, 06 May 2018 20:42:06 +0000
-Message-ID: <40047.patch.d66bae85d583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] unix-tools: add some extra info
+Date: Sun, 06 May 2018 20:42:07 +0000
+Message-ID: <40047.patch.0998500a1a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <40047@nixpkgs.nixlore.dev>
 References: <40047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40047/commits/d66bae85d583a3f0e900caed08dda6f0739112de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40047/commits/0998500a1a3c1ccd8b1e6b7b9242e925819c35bf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we don’t need to use recurseIntoAttrs twice
+specifically what should go in unix-tools.nix
 ---
- pkgs/os-specific/bsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/unix-tools.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/default.nix b/pkgs/os-specific/bsd/default.nix
-index a75c132b55a2..13159630cef8 100644
---- a/pkgs/os-specific/bsd/default.nix
-+++ b/pkgs/os-specific/bsd/default.nix
-@@ -1,5 +1,5 @@
--{ callPackages, recurseIntoAttrs }:
-+{ callPackages }:
+diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+index 26adcda8ee17..a26eab30d0f5 100644
+--- a/pkgs/top-level/unix-tools.nix
++++ b/pkgs/top-level/unix-tools.nix
+@@ -10,6 +10,14 @@
+ # instance, if your program needs to use "ps", just list it as a build
+ # input, not "procps" which requires Linux.
  
- rec {
--  netbsd = recurseIntoAttrs (callPackages ./netbsd {});
-+  netbsd = callPackages ./netbsd {};
- }
++# Utilities here should be listed in the POSIX standard. The
++# complete list is available at:
++# http://pubs.opengroup.org/onlinepubs/9699919799/utilities/contents.html
++
++# A few exceptions to the above rule exist including getent, mount,
++# umount, fdisk, fsck. These are included mainly because many UNIXy
++# operating systems include them by default and are widely used.
++
+ let
+ 
+   singleBinary = cmd: providers: let
