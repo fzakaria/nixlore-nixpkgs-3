@@ -1,42 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todiff: 0.4.0 -> 0.5.0
-Date: Sun, 06 May 2018 20:16:19 +0000
-Message-ID: <40045.patch.faa0d2fa7831@nixpkgs.nixlore.dev>
-In-Reply-To: <40045@nixpkgs.nixlore.dev>
-References: <40045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: 3.4.1 -> 3.8.0
+Date: Sun, 06 May 2018 20:23:31 +0000
+Message-ID: <40041.c386910440@nixpkgs.nixlore.dev>
+In-Reply-To: <40041@nixpkgs.nixlore.dev>
+References: <40041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40045/commits/faa0d2fa78310bd6331543d2657d773e9805df3a
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40041#issuecomment-386910440
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/todiff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40041&attempt_id=d5bd3a5b-aec3-4a6f-8a29-1ca445e216de)
 
-diff --git a/pkgs/applications/misc/todiff/default.nix b/pkgs/applications/misc/todiff/default.nix
-index 049a9eff347c..6af7fae34972 100644
---- a/pkgs/applications/misc/todiff/default.nix
-+++ b/pkgs/applications/misc/todiff/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "todiff-${version}";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Ekleog";
-     repo = "todiff";
-     rev = version;
--    sha256 = "0n3sifinwhny651q1v1a6y9ybim1b0nd5s1z26sigjdhdvxckn65";
-+    sha256 = "0xnqw98nccnkqfdmbkblm897v981rw1fagbi5q895bpwfg0p71lk";
-   };
- 
--  cargoSha256 = "0mxdpn98fvmxrp656vwxvzl9vprz5mvqj7d1hvvs4gsjrsiyp0fy";
-+  cargoSha256 = "0ih7lw5hbayvc66fjqwga0i7l3sb9qn0m26vnham5li39f5i3rqp";
- 
-   meta = with stdenv.lib; {
-     description = "Human-readable diff for todo.txt files";
+Attempted: liblapack
+
+Partial log (click to expand)
+```
+clang-5.0: warning: argument unused during compilation: '--param ssp-buffer-size=4' [-Wunused-command-line-argument]
+clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
+/nix/store/0qbic4ijsyhhl1d8bhh9f52innqfp3il-gfortran-wrapper-7.3.0/bin/gcc -DL2SIZE=33554432 -I/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/include -I/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/..//include -I/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/..//include/contrib -DAdd_ -DF77_INTEGER=int -DStringSunStyle -DATL_OS_OSX -DATL_ARCH_IBMz13 -DATL_SSE3 -DATL_SSE2 -DATL_USE64BITS -m64  -O -fomit-frame-pointer -msse3 -m64 -o xemit_lamch emit_lamch.o -lm
+/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/bin/ATLrun.sh /private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/tune/sysinfo xemit_lamch
+cp res/atlas_?lamch.h /private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/include/.
+make[3]: Leaving directory '/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/tune/sysinfo'
+make[2]: Leaving directory '/private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/bin'
+building of '/nix/store/j37l2l0z6qd0scrpdwv4d18k18r684b4-atlas-3.10.3.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/wipnbljgkpl9m66xijjz7a7lmygjm0cb-liblapack-3.8.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/wipnbljgkpl9m66xijjz7a7lmygjm0cb-liblapack-3.8.0.drv' failed
+```
