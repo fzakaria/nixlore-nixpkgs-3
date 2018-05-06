@@ -1,17 +1,31 @@
-From: "wilfreddenton" <wilfreddenton@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpgme-1.11.1 - does not provide gpgme.h header file
-Date: Sun, 06 May 2018 21:04:05 +0000
-Message-ID: <40039.c386913669@nixpkgs.nixlore.dev>
-In-Reply-To: <40039@nixpkgs.nixlore.dev>
-References: <40039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
+Date: Sun, 06 May 2018 21:20:12 +0000
+Message-ID: <40040.c386914987@nixpkgs.nixlore.dev>
+In-Reply-To: <40040@nixpkgs.nixlore.dev>
+References: <40040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40039#issuecomment-386913669
-X-GitHub-Login: wilfreddenton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#issuecomment-386914987
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the response. I tried `nix-shell -p gpgme` and then `stack build`. This resulted in the same error as before. Could you please explain why we'd expect using `nix-shell` to work in this case?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40040&attempt_id=0bb44e12-b9ef-41f3-8a55-daed7624bb2e)
 
-Is there a simple modification that can be made to the `gpgme` derivation so that it includes the development headers or would creating an entirely new derivation, perhaps named `libgpgme`, be a better option?
+Attempted: binutils, gnu-config
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/py8knivm02i2kzrcd2idyrz1g20c9hx9-curl-7.59.0-devdoc
+gzipping man pages under /nix/store/py8knivm02i2kzrcd2idyrz1g20c9hx9-curl-7.59.0-devdoc/share/man/
+patching script interpreter paths in /nix/store/py8knivm02i2kzrcd2idyrz1g20c9hx9-curl-7.59.0-devdoc
+checking for references to /build in /nix/store/py8knivm02i2kzrcd2idyrz1g20c9hx9-curl-7.59.0-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/b5wsgg7r7l9m12j9gc3k78mad4ixma34-curl-7.59.0-debug
+patching script interpreter paths in /nix/store/b5wsgg7r7l9m12j9gc3k78mad4ixma34-curl-7.59.0-debug
+checking for references to /build in /nix/store/b5wsgg7r7l9m12j9gc3k78mad4ixma34-curl-7.59.0-debug...
+building '/nix/store/wid28dcdcx7p71nj5kjdjg6ir881lh1m-gnu-config-2016-12-31.drv'...
+/nix/store/407vqprpayapafi3jgjpyn2s3snbhld5-binutils-wrapper-2.30
+/nix/store/xnzmxzyq3ahkj1ksd2p3rzyrgfsl22fn-gnu-config-2016-12-31
+```
