@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse service: url_preview_url_blacklist default value fix
-Date: Sun, 06 May 2018 16:54:08 +0000
-Message-ID: <40027.c386893139@nixpkgs.nixlore.dev>
-In-Reply-To: <40027@nixpkgs.nixlore.dev>
-References: <40027@nixpkgs.nixlore.dev>
+Subject: Re: taffybar-1.0.2: gcc command line is too long because of repeated flags
+Date: Sun, 06 May 2018 17:11:32 +0000
+Message-ID: <40013.c386894453@nixpkgs.nixlore.dev>
+In-Reply-To: <40013@nixpkgs.nixlore.dev>
+References: <40013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40027#issuecomment-386893139
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40013#issuecomment-386894453
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb done
+/cc @peti
