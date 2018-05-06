@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkcast: drop and replace with `xscast`
-Date: Sun, 06 May 2018 10:29:22 +0000
-Message-ID: <40026.c386869378@nixpkgs.nixlore.dev>
-In-Reply-To: <40026@nixpkgs.nixlore.dev>
-References: <40026@nixpkgs.nixlore.dev>
+Subject: Re: libGL.so missing in the mesa-drivers package
+Date: Sun, 06 May 2018 10:31:54 +0000
+Message-ID: <40001.c386869493@nixpkgs.nixlore.dev>
+In-Reply-To: <40001@nixpkgs.nixlore.dev>
+References: <40001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40026#issuecomment-386869378
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40001#issuecomment-386869493
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40026&attempt_id=13c29f58-31c3-428c-9bac-6d741d141a1d)
-
-Partial log (click to expand)
-```
-Merge failed
-```
+This works for me. Do you have `/run/opengl-driver/lib` in your `LD_LIBRARY_PATH`?
