@@ -1,38 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] unix-tools: add some extra info
-Date: Sun, 06 May 2018 20:42:07 +0000
-Message-ID: <40047.patch.0998500a1a3c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_andyetitmoves:_don=E2=80=99t_check_for_linux?=
+Date: Sun, 06 May 2018 20:42:08 +0000
+Message-ID: <40047.patch.3f902614ed27@nixpkgs.nixlore.dev>
 In-Reply-To: <40047@nixpkgs.nixlore.dev>
 References: <40047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40047/commits/0998500a1a3c1ccd8b1e6b7b9242e925819c35bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40047/commits/3f902614ed2718ee3daee200877490cfc2b86a38
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-specifically what should go in unix-tools.nix
+meta handles this for us
 ---
- pkgs/top-level/unix-tools.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
-index 26adcda8ee17..a26eab30d0f5 100644
---- a/pkgs/top-level/unix-tools.nix
-+++ b/pkgs/top-level/unix-tools.nix
-@@ -10,6 +10,14 @@
- # instance, if your program needs to use "ps", just list it as a build
- # input, not "procps" which requires Linux.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fb532e14c47..51644f7e3215 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18916,7 +18916,7 @@ with pkgs;
+   amoeba = callPackage ../games/amoeba { };
+   amoeba-data = callPackage ../games/amoeba/data.nix { };
  
-+# Utilities here should be listed in the POSIX standard. The
-+# complete list is available at:
-+# http://pubs.opengroup.org/onlinepubs/9699919799/utilities/contents.html
-+
-+# A few exceptions to the above rule exist including getent, mount,
-+# umount, fdisk, fsck. These are included mainly because many UNIXy
-+# operating systems include them by default and are widely used.
-+
- let
+-  andyetitmoves = if stdenv.isLinux then callPackage ../games/andyetitmoves {} else null;
++  andyetitmoves = callPackage ../games/andyetitmoves {};
  
-   singleBinary = cmd: providers: let
+   angband = callPackage ../games/angband { };
+ 
