@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: strip /nixpkgs from nixpkgs channel
-Date: Sun, 06 May 2018 00:07:01 +0000
-Message-ID: <40016.c386843649@nixpkgs.nixlore.dev>
-In-Reply-To: <40016@nixpkgs.nixlore.dev>
-References: <40016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
+Date: Sun, 06 May 2018 00:36:28 +0000
+Message-ID: <40006.c386844994@nixpkgs.nixlore.dev>
+In-Reply-To: <40006@nixpkgs.nixlore.dev>
+References: <40006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40016#issuecomment-386843649
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-386844994
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me (with NixOS channel).
+Updated hash. I have no idea why the hash changed. The URL point to the `FIREFOX_59_0_3_RELEASE` tag and it should not change.
+
+https://hg.mozilla.org/releases/mozilla-release/file/6b51784853e4
