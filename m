@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-{Unstable,Staging}: 3.5 -> 3.7
-Date: Sun, 06 May 2018 09:47:47 +0000
-Message-ID: <39685.merged.1525600067@nixpkgs.nixlore.dev>
-In-Reply-To: <39685@nixpkgs.nixlore.dev>
-References: <39685@nixpkgs.nixlore.dev>
+Subject: Re: hardware.enableAllFirmware results in upstream URL error
+Date: Sun, 06 May 2018 10:33:47 +0000
+Message-ID: <39969.c386869596@nixpkgs.nixlore.dev>
+In-Reply-To: <39969@nixpkgs.nixlore.dev>
+References: <39969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39685
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39969#issuecomment-386869596
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a39cb90a1cadf86a224b31742bd53e6b721e156.
+`curl: (56) Recv failure: Connection reset by peer`
+This seems to be a transient error. Did you try multiple times?
