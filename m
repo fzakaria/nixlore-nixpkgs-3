@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkcast: drop and replace with `xscast`
-Date: Sun, 06 May 2018 10:18:25 +0000
-Message-ID: <40026.rc186285411@nixpkgs.nixlore.dev>
-In-Reply-To: <40026.rc186285368@nixpkgs.nixlore.dev>
-References: <40026@nixpkgs.nixlore.dev> <40026.rc186285368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse service: url_preview_url_blacklist default value fix
+Date: Sun, 06 May 2018 10:19:03 +0000
+Message-ID: <40027.c386868862@nixpkgs.nixlore.dev>
+In-Reply-To: <40027@nixpkgs.nixlore.dev>
+References: <40027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40026#discussion_r186285411
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40027#issuecomment-386868862
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/xscast/default.nix b/pkgs/applications/video/xscast/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    install -Dm755 xscast.sh $out/bin/xscast
-> +    install -Dm644 xscast.1 $out/share/man/man1/xscast.1
-> +    patchShebangs $out/bin
-> +
-> +    wrapProgram "$out/bin/xscast" \
-> +      --prefix PATH : ${stdenv.lib.makeBinPath [ ffmpeg dzen2 xorg.xwininfo xorg.xinput imagemagick ]}}
-
-ouch sorry! Thanks for catching this :sweat_smile:
+@joachifm can you also cherry-pick this to release-18.03 branch?
