@@ -1,40 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtwebkit: Reduce log size to fix hydra build
-Date: Sun, 06 May 2018 15:21:09 +0000
-Message-ID: <40031.patch.472f21951a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <40031@nixpkgs.nixlore.dev>
-References: <40031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] particl-core: init at 0.16.0.4
+Date: Sun, 06 May 2018 15:22:17 +0000
+Message-ID: <39999.c386887292@nixpkgs.nixlore.dev>
+In-Reply-To: <39999@nixpkgs.nixlore.dev>
+References: <39999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40031/commits/472f21951a6e5bf4170594a5dc3c2616c7af316d
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39999#issuecomment-386887292
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the darwin build of qtwebkit.
----
- pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39999&attempt_id=3332275c-feeb-4d90-bab5-41516c7636eb)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index 6834b7ce87b6..d73bc370f990 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -28,10 +28,15 @@ qtModule {
-   preConfigure = ''
-     QMAKEPATH="$PWD/Tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
-     fixQtBuiltinPaths . '*.pr?'
-+    # Fix hydra's "Log limit exceeded"
-+    export qmakeFlags="$qmakeFlags CONFIG+=silent"
-   '';
- 
-   NIX_CFLAGS_COMPILE =
--    [ "-Wno-expansion-to-defined" ] # with gcc7 this warning blows the log over Hydra's limit
-+    # with gcc7 this warning blows the log over Hydra's limit
-+    [ "-Wno-expansion-to-defined" ]
-+    # with clang this warning blows the log over Hydra's limit
-+    ++ optional stdenv.isDarwin "-Wno-inconsistent-missing-override"
-     ++ optionals flashplayerFix
-       [
-         ''-DNIXPKGS_LIBGTK2="${getLib gtk2}/lib/libgtk-x11-2.0"''
+Attempted: particl-core
+
+Partial log (click to expand)
+```
+/nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/ar: `u' modifier ignored since `D' is the default (see `U')
+make[3]: Leaving directory '/build/particl-core-0.16.0.4/src/secp256k1'
+  CC       lz4/libparticl_smsg_a-lz4.o
+  CC       xxhash/libparticl_smsg_a-xxhash.o
+  CXX      smsg/libparticl_smsg_a-crypter.o
+  CXX      smsg/libparticl_smsg_a-keystore.o
+  CXX      smsg/libparticl_smsg_a-db.o
+  CXX      smsg/libparticl_smsg_a-smessage.o
+building of '/nix/store/jr4v6kgkv0q1hd96h4i9bap7sx7xrwr6-particl-core-0.16.0.4.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/jr4v6kgkv0q1hd96h4i9bap7sx7xrwr6-particl-core-0.16.0.4.drv' failed
+```
