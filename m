@@ -1,34 +1,34 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lynx: enable IPv6 and update
-Date: Sun, 06 May 2018 20:10:10 +0000
-Message-ID: <40044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lynx: enable IPv6 support
+Date: Sun, 06 May 2018 20:10:11 +0000
+Message-ID: <40044.patch.c642fce38277@nixpkgs.nixlore.dev>
+In-Reply-To: <40044@nixpkgs.nixlore.dev>
+References: <40044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40044/commits/c642fce38277c4ebd53067fce348e50f498d0972
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Missing IPv6 support
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @joachifm
+ pkgs/applications/networking/browsers/lynx/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40044
-base-commit: 127de7480e8dfc6c29aae06eb4669bb08c41763e
+diff --git a/pkgs/applications/networking/browsers/lynx/default.nix b/pkgs/applications/networking/browsers/lynx/default.nix
+index 9cad2838a39b..2a6abfb945b8 100644
+--- a/pkgs/applications/networking/browsers/lynx/default.nix
++++ b/pkgs/applications/networking/browsers/lynx/default.nix
+@@ -23,7 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   hardeningEnable = [ "pie" ];
+ 
+-  configureFlags = [ "--enable-widec" ] ++ stdenv.lib.optional sslSupport "--with-ssl";
++  configureFlags = [
++    "--enable-widec"
++    "--enable-ipv6"
++  ] ++ stdenv.lib.optional sslSupport "--with-ssl";
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ nukeReferences ]
