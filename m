@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblapack: 3.4.1 -> 3.8.0
-Date: Sun, 06 May 2018 19:56:02 +0000
-Message-ID: <40041.c386908638@nixpkgs.nixlore.dev>
-In-Reply-To: <40041@nixpkgs.nixlore.dev>
-References: <40041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ckb/ckb-next: 0.2.9 -> 0.3.2, and cleanup
+Date: Sun, 06 May 2018 19:56:06 +0000
+Message-ID: <40043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40041#issuecomment-386908638
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40043
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40041&attempt_id=630d0725-0690-4c13-a75e-568c585a3eb9)
+* updated ckb package from 0.2.9 to 0.3.0 (EDIT: now 0.3.2)
+* renamed package and module from "ckb" to "ckb-next", following the move by the upstream developers to do the same
+* minor tidy-ups
 
-Attempted: liblapack
+###### Things done
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0/lib/cmake/lapack-3.8.0/lapack-config.cmake
--- Installing: /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0/lib/cmake/lapack-3.8.0/lapack-config-version.cmake
--- Installing: /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0/lib/liblapack.a
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0/lib
-patching script interpreter paths in /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0
-checking for references to /build in /nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0...
-/nix/store/m8bgjcy0fhc1l02kpz2s7ayj6gd5p017-liblapack-3.8.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40043
+base-commit: 290dd06d1422fbac5c1439af6f55ddea3cb5f044
