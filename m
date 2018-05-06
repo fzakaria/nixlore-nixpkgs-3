@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scrapy: enable darwin build
-Date: Sun, 06 May 2018 10:27:56 +0000
-Message-ID: <40021.merged.1525602476@nixpkgs.nixlore.dev>
-In-Reply-To: <40021@nixpkgs.nixlore.dev>
-References: <40021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkcast: drop and replace with `xscast`
+Date: Sun, 06 May 2018 10:29:08 +0000
+Message-ID: <40026.c386869368@nixpkgs.nixlore.dev>
+In-Reply-To: <40026@nixpkgs.nixlore.dev>
+References: <40026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40021
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40026#issuecomment-386869368
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6013c9598c21b81ace13d9d804ca4d774443f895.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40026&attempt_id=9017f3cb-b82c-4ac1-8923-4729f55effde)
+
+Partial log (click to expand)
+```
+Merge failed
+```
