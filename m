@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblapack: 3.4.1 -> 3.8.0
-Date: Sun, 06 May 2018 19:47:13 +0000
-Message-ID: <40041.c386908040@nixpkgs.nixlore.dev>
-In-Reply-To: <40041@nixpkgs.nixlore.dev>
-References: <40041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
+Date: Sun, 06 May 2018 19:52:43 +0000
+Message-ID: <40040.c386908375@nixpkgs.nixlore.dev>
+In-Reply-To: <40040@nixpkgs.nixlore.dev>
+References: <40040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40041#issuecomment-386908040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#issuecomment-386908375
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40041&attempt_id=9559a194-0291-49e6-9a33-b3c3777357d9)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40040&attempt_id=07860119-acc8-412a-afeb-f210e927bedf)
 
-Attempted: liblapack
+Attempted: binutils, gnu-config
 
 Partial log (click to expand)
 ```
-../configure: line 482: can't create lib/Makefile: nonexistent directory
-../configure: line 483: can't create lib/Makefile: nonexistent directory
-../configure: line 484: can't create lib/Makefile: nonexistent directory
-../configure: line 485: can't create lib/Makefile: nonexistent directory
-../configure: line 541: can't create lib/Makefile: nonexistent directory
-DONE configure
-/nix/store/8sd7p53snnl8iszbif15mkax2mivj424-stdenv-linux/setup: line 100: include/atlas_cacheedge.h: No such file or directory
-builder for '/nix/store/2dl1byn6jnf62x1z8d3c0as4yy9368kl-atlas-3.10.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/45fkv134fv6cd12by9iz1bfy0js8pclg-liblapack-3.8.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/45fkv134fv6cd12by9iz1bfy0js8pclg-liblapack-3.8.0.drv' failed
+cannot build derivation '/nix/store/rvk6yh0kyrrs66k0kcpk2icl277cp2ha-perl-5.24.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/4srnildb84qkgs47567mfravi3fv4c9w-openssl-1.0.2o.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/md6v1brvqkp3q41bzz0mgbdz5fapdnyp-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/8nwz1lpzf7fb97y5ia9m19d7dkbgw0k1-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/2l8aalbck3qc36v4r9f1yfrpq63y6n02-nghttp2-1.24.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/k8wdn0sl1krzvhv9f5qx67f046nm0hnl-curl-7.59.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/x1zalfc66giih8f1krkxm8sgnms153wn-config.guess?id=b75cdc942a6172f63b34faf642b8c797239f6776.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/ncaci8cqaz42jykrvx9b2p2qzsj7lpb6-config.sub?id=b75cdc942a6172f63b34faf642b8c797239f6776.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/sxqib4pcamxdz4i4afkmp9y1gcmgn4jg-gnu-config-2016-12-31.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/782calp2wbdyrq2hqg5yv9xq92zkvaqn-binutils-wrapper-2.30.drv', '/nix/store/sxqib4pcamxdz4i4afkmp9y1gcmgn4jg-gnu-config-2016-12-31.drv' failed
 ```
