@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] particl-core: init at 0.16.0.4
-Date: Sun, 06 May 2018 15:18:16 +0000
-Message-ID: <39999.c386887000@nixpkgs.nixlore.dev>
-In-Reply-To: <39999@nixpkgs.nixlore.dev>
-References: <39999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebkit: Reduce log size to fix hydra build
+Date: Sun, 06 May 2018 15:21:08 +0000
+Message-ID: <40031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39999#issuecomment-386887000
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40031
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39999&attempt_id=89dbde09-3a74-49d7-8270-564cac543112)
+###### Motivation for this change
+This reduces the log size and thus should fix the darwin build of qtwebkit.
+https://hydra.nixos.org/build/73631258
 
-Attempted: particl-core
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/ar: `u' modifier ignored since `D' is the default (see `U')
-make[3]: Leaving directory '/build/particl-core-0.16.0.4/src/secp256k1'
-  CC       lz4/libparticl_smsg_a-lz4.o
-  CC       xxhash/libparticl_smsg_a-xxhash.o
-  CXX      smsg/libparticl_smsg_a-crypter.o
-  CXX      smsg/libparticl_smsg_a-keystore.o
-  CXX      smsg/libparticl_smsg_a-db.o
-  CXX      smsg/libparticl_smsg_a-smessage.o
-building of '/nix/store/9414w2m2b02qzjnzdk7f1gz4bcqgwm2n-particl-core-0.16.0.4.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/9414w2m2b02qzjnzdk7f1gz4bcqgwm2n-particl-core-0.16.0.4.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40031
+base-commit: 127de7480e8dfc6c29aae06eb4669bb08c41763e
