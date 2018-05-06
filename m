@@ -1,15 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst-plugins-base: add libopus
-Date: Sun, 06 May 2018 02:00:02 +0000
-Message-ID: <39824.merged.1525572002@nixpkgs.nixlore.dev>
-In-Reply-To: <39824@nixpkgs.nixlore.dev>
-References: <39824@nixpkgs.nixlore.dev>
+Subject: Re: Error while starting bluetooth service
+Date: Sun, 06 May 2018 02:28:01 +0000
+Message-ID: <39937.c386848884@nixpkgs.nixlore.dev>
+In-Reply-To: <39937@nixpkgs.nixlore.dev>
+References: <39937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39824
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39937#issuecomment-386848884
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ea9656e3477a5f777f282d4e80c3fcb8047535d0.
+You don't need to manually power up the device using ```hciconfig``` (which is indeed no longer part of bluez). You can simply use:
+
+```
+hardware.bluetooth.powerOnBoot = true;
+```
+
+Which is already the default.
