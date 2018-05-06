@@ -1,21 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draftsight: 2017-SP2 -> 2018-SP2, remove gstreamer
-Date: Sun, 06 May 2018 16:36:32 +0000
-Message-ID: <40020.rc186296030@nixpkgs.nixlore.dev>
-In-Reply-To: <40020.rc186287840@nixpkgs.nixlore.dev>
-References: <40020@nixpkgs.nixlore.dev> <40020.rc186287840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sit: 0.3.0 -> 0.3.2
+Date: Sun, 06 May 2018 16:36:41 +0000
+Message-ID: <40032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40020#discussion_r186296030
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40032
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/draftsight/default.nix b/pkgs/applications/graphics/draftsight/default.nix
-> @@ -54,12 +85,12 @@ stdenv.mkDerivation {
->    src = requireFile {
->      name = "draftSight.deb";
->      url = "https://www.3ds.com/?eID=3ds_brand_download&uid=41&pidDown=13426&L=0";
+###### Motivation for this change
 
-It seems "safer" to respect the screen, in general anyway.  Maybe check with upstream first? It's kind of annoying & user unfriendly but if that's the way upstream intends it, that should be respected.
+New version released
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40032
+base-commit: 5eb8ba576e47c97d819d5f83457f5d13e938f7e7
