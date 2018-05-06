@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] particl-core: init at 0.16.0.4
-Date: Sun, 06 May 2018 19:25:05 +0000
-Message-ID: <39999.c386906454@nixpkgs.nixlore.dev>
-In-Reply-To: <39999@nixpkgs.nixlore.dev>
-References: <39999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
+Date: Sun, 06 May 2018 19:26:37 +0000
+Message-ID: <40040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39999#issuecomment-386906454
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39999&attempt_id=a604c576-bff0-4189-85e4-f7da72ac6247)
+###### Motivation for this change
 
-Attempted: particl-core
+`gnu-config` failed to parse certain ARM cpu types and most 4-component configs, so I fixed it upstream. Now after updating it here, we should be able to always pass `--build` and `--host` to binutils and GCC like other platforms, and also support more ARM cpu types ourselves.
 
-Partial log (click to expand)
-```
-/nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/ar: `u' modifier ignored since `D' is the default (see `U')
-make[3]: Leaving directory '/build/particl-core-0.16.0.4/src/secp256k1'
-  CC       lz4/libparticl_smsg_a-lz4.o
-  CC       xxhash/libparticl_smsg_a-xxhash.o
-  CXX      smsg/libparticl_smsg_a-crypter.o
-  CXX      smsg/libparticl_smsg_a-keystore.o
-  CXX      smsg/libparticl_smsg_a-db.o
-  CXX      smsg/libparticl_smsg_a-smessage.o
-building of '/nix/store/jr4v6kgkv0q1hd96h4i9bap7sx7xrwr6-particl-core-0.16.0.4.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/jr4v6kgkv0q1hd96h4i9bap7sx7xrwr6-particl-core-0.16.0.4.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40040
+base-commit: 8e891e6ed47c6cffd9ebab6cce0835cb5f0a9b25
