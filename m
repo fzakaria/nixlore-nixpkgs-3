@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-dnsmasq-exporter: init at 2018-05-05, add module
-Date: Sun, 06 May 2018 12:15:54 +0000
-Message-ID: <40028.c386875210@nixpkgs.nixlore.dev>
-In-Reply-To: <40028@nixpkgs.nixlore.dev>
-References: <40028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draftsight: 2017-SP2 -> 2018-SP2, remove gstreamer
+Date: Sun, 06 May 2018 12:23:20 +0000
+Message-ID: <40020.rc186288688@nixpkgs.nixlore.dev>
+In-Reply-To: <40020.rc186287840@nixpkgs.nixlore.dev>
+References: <40020@nixpkgs.nixlore.dev> <40020.rc186287840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40028#issuecomment-386875210
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40020#discussion_r186288688
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40028&attempt_id=e8bc4edd-fb62-4ac8-a1ed-9ef80c866892)
+> diff --git a/pkgs/applications/graphics/draftsight/default.nix b/pkgs/applications/graphics/draftsight/default.nix
+> @@ -54,12 +85,12 @@ stdenv.mkDerivation {
+>    src = requireFile {
+>      name = "draftSight.deb";
+>      url = "https://www.3ds.com/?eID=3ds_brand_download&uid=41&pidDown=13426&L=0";
 
-Attempted: prometheus-dnsmasq-exporter
-
-Partial log (click to expand)
-```
-shrinking /nix/store/awdg2kiy42lcd87349xg9213rhqv121y-dnsmasq_exporter-unstable-2018-05-05-bin/bin/dnsmasq_exporter
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/awdg2kiy42lcd87349xg9213rhqv121y-dnsmasq_exporter-unstable-2018-05-05-bin/bin
-patching script interpreter paths in /nix/store/awdg2kiy42lcd87349xg9213rhqv121y-dnsmasq_exporter-unstable-2018-05-05-bin
-checking for references to /build in /nix/store/awdg2kiy42lcd87349xg9213rhqv121y-dnsmasq_exporter-unstable-2018-05-05-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/4fdacyi4ciyc0qgh8aqws5azz5kx75sc-dnsmasq_exporter-unstable-2018-05-05
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/4fdacyi4ciyc0qgh8aqws5azz5kx75sc-dnsmasq_exporter-unstable-2018-05-05
-checking for references to /build in /nix/store/4fdacyi4ciyc0qgh8aqws5azz5kx75sc-dnsmasq_exporter-unstable-2018-05-05...
-/nix/store/awdg2kiy42lcd87349xg9213rhqv121y-dnsmasq_exporter-unstable-2018-05-05-bin
-```
+I just added this change and that URL scheme seems to work fine for the .deb, but are maintainers okay with hotlinking like this? I vaguely recall that when I did the original PR for DraftSight last year I had discussed things with people and the preference was to avoid bypassing license screens like this.
