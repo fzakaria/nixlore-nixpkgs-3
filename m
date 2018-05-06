@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scrapy: enable darwin build
-Date: Sun, 06 May 2018 10:34:18 +0000
-Message-ID: <40021.c386869631@nixpkgs.nixlore.dev>
-In-Reply-To: <40021@nixpkgs.nixlore.dev>
-References: <40021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkcast: drop and replace with `xscast`
+Date: Sun, 06 May 2018 10:41:47 +0000
+Message-ID: <40026.c386870005@nixpkgs.nixlore.dev>
+In-Reply-To: <40026@nixpkgs.nixlore.dev>
+References: <40026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40021#issuecomment-386869631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40026#issuecomment-386870005
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40021&attempt_id=897f725a-4885-42ca-9de6-436f45cfb5ae)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40026&attempt_id=ab7c3fca-96ce-42cb-8b88-90d0fcb5cc7a)
 
-Attempted: pythonPackages.scrapy
+Attempted: xscast
 
 Partial log (click to expand)
 ```
-  /build/Scrapy-1.5.0/tests/test_utils_python.py:176: ScrapyDeprecationWarning: Call to deprecated function stringify_dict.
-    d2 = stringify_dict(d)
-
-tests/test_utils_python.py::UtilsPythonTestCase::test_stringify_dict_tuples
-  /build/Scrapy-1.5.0/tests/test_utils_python.py:167: ScrapyDeprecationWarning: Call to deprecated function stringify_dict.
-    d2 = stringify_dict(tuples, keys_only=False)
-
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-====== 1530 passed, 10 skipped, 13 xfailed, 32 warnings in 909.81 seconds ======
-/nix/store/4afa4xln9cxcggsln9qk8w8vlg4mb3il-python2.7-Scrapy-1.5.0
+patching script interpreter paths in /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26/bin
+/nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26/bin/xscast: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26
+gzipping man pages under /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26/bin
+patching script interpreter paths in /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26
+checking for references to /build in /nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26...
+/nix/store/qmy2bw57j4l464ni55ibsphacv7k4z43-xscast-unstable-2016-07-26
 ```
