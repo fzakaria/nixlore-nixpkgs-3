@@ -1,51 +1,35 @@
-From: "wilfreddenton" <wilfreddenton@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpgme-1.11.1 - does not provide gpgme.h header file
-Date: Sun, 06 May 2018 21:43:14 +0000
-Message-ID: <40039.c386918126@nixpkgs.nixlore.dev>
-In-Reply-To: <40039@nixpkgs.nixlore.dev>
-References: <40039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dunst: add wrapper to find librsvg
+Date: Sun, 06 May 2018 21:48:44 +0000
+Message-ID: <40050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40039#issuecomment-386918126
-X-GitHub-Login: wilfreddenton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40050
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have actually gone down the `stack` + `nix` route. I created a `shell.nix` file:
-```
-{ghc}:
+###### Motivation for this change
 
-with let
-  hostPkgs = import <nixpkgs> {};
-  pinnedPkgs = hostPkgs.fetchFromGitHub {
-    owner = "NixOS";
-    repo = "nixpkgs";
-    rev = "8ce802e8c8e99a0a7aed26e4f22725c56dd4cf80";
-    sha256 = "15392s8gz6pn4ngh5lnl3xwifrja7vnvw732pm1bk3fil9aaf6g5";
-  };
-in import pinnedPkgs {};
+To make dunst work better with SVG icons. Resolves https://github.com/rycee/home-manager/issues/256.
 
-haskell.lib.buildStackProject {
-  inherit ghc;
-  name = "env";
-  buildInputs = [
-    gpgme
-    kubectl
-    kubernetes-helm
-    openssl
-    postgresql
-  ];
-}
-```
-and added
-```
-nix:
-  enable: true
-  shell-file: shell.nix
-```
-to my `stack.yaml` file.
+This should probably also be backported to 18.03.
 
-This resulted in the same error as above. This is why I've gone back now to just using `nix-env` to see if I could get it to work in this more simple setting and then try `nix-shell` later on.
+Maintainer CC: @domenkozar
 
-Just now I tried your suggestion `nix-shell -p gpgme stack --run 'stack install bindings-gpgme'` and this also resulted in the same error.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40050
+base-commit: 85b5fc7c9854d5b147fca2399d8ca6c3412afa2f
