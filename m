@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "helinko" <helinko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: remove darwin patch
-Date: Mon, 07 May 2018 18:18:09 +0000
-Message-ID: <40137.c387155475@nixpkgs.nixlore.dev>
-In-Reply-To: <40137@nixpkgs.nixlore.dev>
-References: <40137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libu2f-server: 1.0.1 -> 1.1.0
+Date: Mon, 07 May 2018 18:18:36 +0000
+Message-ID: <40138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40137#issuecomment-387155475
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138
+X-GitHub-Login: helinko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40137&attempt_id=10b176f7-4d38-4548-98ac-46baf8ac20df)
+###### Motivation for this change
+Simple upgrade, also the previous version is broken at least with pam_u2f (see issues [1](https://github.com/Yubico/pam-u2f/issues/80) and [2](https://github.com/Yubico/pam-u2f/issues/93))
 
-Attempted: mbedtls
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/bin/mbedtls_generic_sum
-shrinking /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/bin/mbedtls_rsa_sign_pss
-shrinking /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/lib/libmbedtls.so.10
-shrinking /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/lib/libmbedcrypto.so.2
-shrinking /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/lib/libmbedx509.so.0
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/lib  /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0/bin
-patching script interpreter paths in /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0
-checking for references to /build in /nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0...
-/nix/store/rmwwpxx74xkfxix4zq0vawggm6kv9ms8-mbedtls-2.9.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @philandstuff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40138
+base-commit: 0b04ed61771d9f4848347d468b73ed581d43f847
