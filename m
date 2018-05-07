@@ -1,19 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.8.0 -> 2.9.0
-Date: Mon, 07 May 2018 17:48:57 +0000
-Message-ID: <40076.c387146845@nixpkgs.nixlore.dev>
-In-Reply-To: <40076@nixpkgs.nixlore.dev>
-References: <40076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.phonenumbers: 8.9.3 -> 8.9.5
+Date: Mon, 07 May 2018 17:54:48 +0000
+Message-ID: <40135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40076#issuecomment-387146845
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40135
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this invalidates the Darwin patch:
+###### Motivation for this change
+https://github.com/googlei18n/libphonenumber/blob/master/release_notes.txt
 
-https://hydra.nixos.org/build/73716288
+###### Things done
 
-Does it look safe to remove?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40135
+base-commit: 0b04ed61771d9f4848347d468b73ed581d43f847
