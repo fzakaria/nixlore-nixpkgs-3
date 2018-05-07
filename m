@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hiawatha: 10.7 -> 10.8.1
-Date: Mon, 07 May 2018 10:15:14 +0000
-Message-ID: <40101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hiawatha: 10.7 -> 10.8.1
+Date: Mon, 07 May 2018 10:15:15 +0000
+Message-ID: <40101.patch.e3261386ba07@nixpkgs.nixlore.dev>
+In-Reply-To: <40101@nixpkgs.nixlore.dev>
+References: <40101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40101/commits/e3261386ba07a8db1d015a2d8654d89c793d1760
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,25 @@ These checks were done:
 - ran ‘/nix/store/pk9y5j3rn2kh3jyh6shf16x7fwif5j8b-hiawatha-10.8.1/bin/wigwam -v’ and found version 10.8.1
 - found 10.8.1 with grep in /nix/store/pk9y5j3rn2kh3jyh6shf16x7fwif5j8b-hiawatha-10.8.1
 - directory tree listing: https://gist.github.com/bed64b3bf49236cbbfafddbb1f63c00a
-
-
-
-cc @ndowens for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40101
-base-commit: 066a731acd71bbe9b3390ab30c6928191cd315a4
+ pkgs/servers/http/hiawatha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
+index 99900bbdb3ea..277fa06a7079 100644
+--- a/pkgs/servers/http/hiawatha/default.nix
++++ b/pkgs/servers/http/hiawatha/default.nix
+@@ -12,11 +12,11 @@ assert enableSSL -> openssl !=null;
+ 
+ stdenv.mkDerivation rec {
+   name = "hiawatha-${version}";
+-  version = "10.7";
++  version = "10.8.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/hsleisink/hiawatha/archive/v${version}.tar.gz";
+-    sha256 = "1k0vgpfkmdxmkimq4ab70cqwhj5qwr4pzq7nnv957ah8cw2ijy1z";
++    sha256 = "1f2hlw2lp98b4dx87i7pz7h66vsy2g22b5adfrlij3kj0vfv61w8";
+   };
+ 
+   buildInputs =  [ cmake libxslt zlib libxml2 ] ++ stdenv.lib.optional enableSSL openssl ;
