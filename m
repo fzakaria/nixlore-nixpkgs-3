@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrgcc: 7.3.0 -> 8.1.0
-Date: Mon, 07 May 2018 15:40:27 +0000
-Message-ID: <40120.c387106686@nixpkgs.nixlore.dev>
-In-Reply-To: <40120@nixpkgs.nixlore.dev>
-References: <40120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-obsidian: restrict platforms to linux
+Date: Mon, 07 May 2018 15:42:01 +0000
+Message-ID: <40123.c387107185@nixpkgs.nixlore.dev>
+In-Reply-To: <40123@nixpkgs.nixlore.dev>
+References: <40123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40120#issuecomment-387106686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40123#issuecomment-387107185
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40120&attempt_id=f4b46cb4-52f7-4211-841a-aed3aeaac9cc)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40123&attempt_id=b090f0b2-73f8-4661-bfc9-89c51af3da74)
 
-Attempted: avrgcc
+The following builds were skipped because they don't evaluate on x86_64-darwin: iconpack-obsidian
 
 Partial log (click to expand)
 ```
-    m_allocator.remove (object);
-                ^
-../../gcc/df-problems.c:2288:26: note: in instantiation of member function 'object_allocator<df_link>::remove' requested here
-          df_chain->block_pool->remove (chain);
-                                ^
-clang-5.0: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
-In file included from ../../gcc/dfp.c:22:
-In file included from ../../gcc/coretypes.h:417:
-building of '/nix/store/bkayiihvz5x2wiy1z1fzm0zarsmp695k-avr-gcc-8.1.0.drv' timed out after 1800 seconds
-error: build of '/nix/store/bkayiihvz5x2wiy1z1fzm0zarsmp695k-avr-gcc-8.1.0.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
