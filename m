@@ -1,27 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Modular setup hooks
-Date: Mon, 07 May 2018 19:33:56 +0000
-Message-ID: <40139.rc186525223@nixpkgs.nixlore.dev>
-In-Reply-To: <40139.rc186522267@nixpkgs.nixlore.dev>
-References: <40139@nixpkgs.nixlore.dev> <40139.rc186522267@nixpkgs.nixlore.dev>
+Subject: Update GHCJS to version based on GHC 8.4
+Date: Mon, 07 May 2018 19:36:21 +0000
+Message-ID: <40140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#discussion_r186525223
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40140
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -190,7 +190,12 @@ stdenv.mkDerivation {
-> [...]
->    depsTargetTargetPropagated = extraPackages;
->  
-> -  setupHook = ./setup-hook.sh;
-> +  wrapperName = "BINTOOLS_WRAPPER";
-> +
-> +  setupHooks = [
-> +    ../setup-hooks/role.bash
-> +    ./setup-hook.sh
+## Issue description
 
-@matthewbauer well it still needs to be part of the derivation closure which means extra hoops anyways.
+GHCJS has recently been updated to support GHC 8.4. This should be packaged along with the other versions and probably made the default eventually.
+
+https://github.com/ghcjs/ghcjs/issues/602
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40140
