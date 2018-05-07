@@ -1,69 +1,49 @@
-From: "Vincent Ambo" <tazjin@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bluemix-cli: init at 0.6.6
-Date: Mon, 07 May 2018 22:09:27 +0000
-Message-ID: <40147.patch.e49fc32fd245@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bluemix-cli: fix installation
+Date: Mon, 07 May 2018 22:09:28 +0000
+Message-ID: <40147.patch.72c71960bf0a@nixpkgs.nixlore.dev>
 In-Reply-To: <40147@nixpkgs.nixlore.dev>
 References: <40147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40147/commits/e49fc32fd24556a3b3351eaf64002490525f38fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40147/commits/72c71960bf0aa0c4380fa3b6fc0b52ecf024e329
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the (non-free, binary) IBM Bluemix CLI which is required to
-administrate IBM Bluemix services.
 ---
- pkgs/tools/admin/bluemix-cli/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/admin/bluemix-cli/default.nix
+ pkgs/tools/admin/bluemix-cli/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/admin/bluemix-cli/default.nix b/pkgs/tools/admin/bluemix-cli/default.nix
-new file mode 100644
-index 000000000000..4ddbd7f6b4d1
---- /dev/null
+index 4ddbd7f6b4d1..058b8b60a4b1 100644
+--- a/pkgs/tools/admin/bluemix-cli/default.nix
 +++ b/pkgs/tools/admin/bluemix-cli/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, fetchzip }:
-+
-+stdenv.mkDerivation rec {
-+  name = "bluemix-cli-${version}";
-+  version = "0.6.6";
-+
-+  src = fetchzip {
-+    url    = "https://clis.ng.bluemix.net/download/bluemix-cli/${version}/linux64";
-+    sha256 = "1h3zh8x9681y2ag1wqp003kxlkf1qjnihh3h98wrbmr7f35rmp1x";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bin/bluemix $out/bin
-+    cp bin/bluemix-analytics $out/bin
-+    cp bin/cfcli/cf $out/bin
-+    chmod 0755 $out/bin/*
-+  '';
-+
-+  meta = with lib; {
-+    description  = "Administration CLI for IBM BlueMix";
-+    homepage     = "https://console.bluemix.net/docs/cli/index.html";
-+    downloadPage = "https://console.bluemix.net/docs/cli/reference/bluemix_cli/download_cli.html#download_install";
-+    license      = licenses.unfree;
-+    maintainers  = maintainers.tazjin;
-+    platforms    = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d0b125b8a23..ccf2cc894707 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -831,6 +831,8 @@ with pkgs;
+@@ -1,20 +1,17 @@
+-{ lib, stdenv, fetchzip }:
++{ lib, stdenv, fetchurl }:
  
-   blink = callPackage ../applications/networking/instant-messengers/blink { };
+ stdenv.mkDerivation rec {
+   name = "bluemix-cli-${version}";
+   version = "0.6.6";
  
-+  bluemix-cli = callPackage ../tools/admin/bluemix-cli { };
-+
-   libqmatrixclient = libsForQt5.callPackage ../development/libraries/libqmatrixclient { };
+-  src = fetchzip {
+-    url    = "https://clis.ng.bluemix.net/download/bluemix-cli/${version}/linux64";
+-    sha256 = "1h3zh8x9681y2ag1wqp003kxlkf1qjnihh3h98wrbmr7f35rmp1x";
++  src = fetchurl {
++    name = "linux64.tar.gz";
++    url = "https://clis.ng.bluemix.net/download/bluemix-cli/${version}/linux64";
++    sha256 = "1swjawc4szqrl0wgjcb4na1hbxylaqp2mp53lxsbfbk1db0c3y85";
+   };
  
-   quaternion = libsForQt5.callPackage ../applications/networking/instant-messengers/quaternion { };
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp bin/bluemix $out/bin
+-    cp bin/bluemix-analytics $out/bin
+-    cp bin/cfcli/cf $out/bin
+-    chmod 0755 $out/bin/*
++    install -m755 -D --target $out/bin bin/bluemix bin/bluemix-analytics bin/cfcli/cf
+   '';
+ 
+   meta = with lib; {
