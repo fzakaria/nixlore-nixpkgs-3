@@ -1,28 +1,49 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "andrewthad" <andrewthad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] i3lock-color: fix manpage-name and manpage
-Date: Mon, 07 May 2018 15:06:47 +0000
-Message-ID: <40095.rc186452361@nixpkgs.nixlore.dev>
-In-Reply-To: <40095.patch.04ba6821ceb7@nixpkgs.nixlore.dev>
-References: <40095@nixpkgs.nixlore.dev> <40095.patch.04ba6821ceb7@nixpkgs.nixlore.dev>
+Subject: Haskell deps that use backpack get mangled
+Date: Mon, 07 May 2018 15:07:46 +0000
+Message-ID: <40128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40095#discussion_r186452361
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40128
+X-GitHub-Login: andrewthad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
->    installFlags = "PREFIX=\${out} SYSCONFDIR=\${out}/etc MANDIR=\${out}/share/man";
->    postInstall = ''
->      mv $out/bin/i3lock $out/bin/i3lock-color
-> +    mv $out/share/man/man1/i3lock.1 $out/share/man/man1/i3lock-color.1
-> +    sed -i 's/^\.B i3lock$/.B i3lock-color/' $out/share/man/man1/i3lock-color.1
->    '';
->    meta = with stdenv.lib; {
->      description = "A simple screen locker like slock";
+## Issue description
 
-While you're at it, can you please add a hint here on how this differs from regular `i3lock`, for example
-"A simple screen locker like slock, enhanced version with extra color options" 
-(feel free to come up with a better wording).
+I have a [repository on github](https://github.com/andrewthad/nix-backpack-problem) that illustrates this issue. Using nix to build a haskell project with a dependency that uses backpack internally does not work correctly.
+
+### Steps to reproduce
+
+The steps to reproduce are provided in the repository linked above, but a copy is provided here:
+
+Run the following commands, which results in the error shown afterwards:
+```
+bash> git clone https://github.com/andrewthad/nix-backpack-problem
+bash> nix-build --pure release.nix
+... elided for brevity ...
+Preprocessing executable 'example' for nix-backpack-problem-1.0.0..
+Building executable 'example' for nix-backpack-problem-1.0.0..
+[1 of 1] Compiling Main             ( Main.hs, dist/build/example/example-tmp/Main.o )
+/nix/store/ah79awgrjc75c68nn6gp32v4a9qli7mn-primitive-containers-0.1.0.0/lib/ghc-8.4.1/primitive-containers-0.1.0.0/Data/Map/Unboxed/Lifted.hi
+Declaration for primitive-containers-0.1.0.0-Dh702QUZ6mrBrQ6cfYPU3V:Data.Map.Unboxed.Lifted.$fIsListMap2{v r8x}:
+  Bad interface file: /nix/store/ah79awgrjc75c68nn6gp32v4a9qli7mn-primitive-containers-0.1.0.0/lib/ghc-8.4.1/primitive-containers-0.1.0.0/Map.hi
+      Something is amiss; requested module  primitive-containers-0.1.0.0-JNYz44HuDdtIDtASnNcM9F-map-indef+2bbwYj3qpR1AhwaWbfmWe2:Map differs from name found in the interface file primitive-containers-0.1.0.0-JNYz44HuDdtIDtASnNcM9F-map-indef+K2XRbKjbYZpLEn7VFxOfUn:Map (if these names look the same, try again with -dppr-debug)
+
+<no location info>: error:
+    Cannot continue after interface file error
+builder for '/nix/store/0bkrbljm2kyph09waf7lw9ksmqfkrckf-nix-backpack-problem-1.0.0.drv' failed with exit code 1
+error: build of '/nix/store/0bkrbljm2kyph09waf7lw9ksmqfkrckf-nix-backpack-problem-1.0.0.drv' failed
+```
+Make sure you do not have a `dist` or `dist-newstyle` directory in here since
+that confuses `nix-build` and can make it claim that it has successfully built
+the project. I am able to successfully build this project, and projects like it,
+with `cabal new-build` when I am not using `nix`. I suspect that the problem is
+that the different instantiations of the same indefinite module are somehow
+clobbering one another.
+
+cc @chessai @taktoa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40128
