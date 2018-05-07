@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fossil: 2.5 -> 2.6
-Date: Mon, 07 May 2018 11:20:43 +0000
-Message-ID: <40109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fossil: 2.5 -> 2.6
+Date: Mon, 07 May 2018 11:20:44 +0000
+Message-ID: <40109.patch.5ec51c5d7c86@nixpkgs.nixlore.dev>
+In-Reply-To: <40109@nixpkgs.nixlore.dev>
+References: <40109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40109/commits/5ec51c5d7c863a335d31c6ea5bae3c1da37131ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,29 @@ These checks were done:
 - ran ‘/nix/store/by0my4ix1gpichp15gf3i8w3fgfxmsrc-fossil-2.6/bin/fossil help’ got 0 exit code
 - found 2.6 with grep in /nix/store/by0my4ix1gpichp15gf3i8w3fgfxmsrc-fossil-2.6
 - directory tree listing: https://gist.github.com/673b50672a3bb2c22d7e37175d1f37d4
-
-
-
-cc @maggesi @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40109
-base-commit: ce0be6a72516bde240e7eb6686104c0f9d6e948b
+ pkgs/applications/version-management/fossil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index cadc72f0f87b..f46a704ea9ca 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -3,7 +3,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fossil-${version}";
+-  version = "2.5";
++  version = "2.6";
+ 
+   src = fetchurl {
+     urls =
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+         "https://www.fossil-scm.org/index.html/uv/fossil-src-${version}.tar.gz"
+       ];
+     name = "${name}.tar.gz";
+-    sha256 = "1lxawkhr1ki9fqw8076fxib2b1w673449yzb6vxjshqzh5h77c7r";
++    sha256 = "1nbfzxwnq66f8162nmddd22xn3nyazqr16kka2c1gghqb5ar99vn";
+   };
+ 
+   buildInputs = [ zlib openssl readline sqlite which ed ]
