@@ -1,50 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpgme-1.11.1 - does not provide gpgme.h header file
-Date: Mon, 07 May 2018 19:37:25 +0000
-Message-ID: <40039.c387178559@nixpkgs.nixlore.dev>
-In-Reply-To: <40039@nixpkgs.nixlore.dev>
-References: <40039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
+Date: Mon, 07 May 2018 19:37:51 +0000
+Message-ID: <40040.rc186526219@nixpkgs.nixlore.dev>
+In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
+References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40039#issuecomment-387178559
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186526219
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok- I might have found the problem. Try this shell.nix,
-```
-{ghc}:
+> diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
+> @@ -256,11 +256,7 @@ stdenv.mkDerivation ({
+> [...]
+>  
+>    # TODO(@Ericson2314): Always pass "--target" and always prefix.
+> -  configurePlatforms =
+> -    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+> -    if buildPlatform == hostPlatform && hostPlatform == targetPlatform && targetPlatform.isAarch32
+> -    then []
+> -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+> +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
 
-with let
-  hostPkgs = import <nixpkgs> {};
-  pinnedPkgs = hostPkgs.fetchFromGitHub {
-    owner = "NixOS";
-    repo = "nixpkgs";
-    rev = "8ce802e8c8e99a0a7aed26e4f22725c56dd4cf80";
-    sha256 = "15392s8gz6pn4ngh5lnl3xwifrja7vnvw732pm1bk3fil9aaf6g5";
-  };
-in import pinnedPkgs {};
-
-haskell.lib.buildStackProject {
-  inherit ghc;
-  name = "env";
-  buildInputs = [
-    autoconf
-    automake
-    gpgme libgpgerror
-    kubectl
-    kubernetes-helm
-    libtool
-    openssl
-    postgresql
-  ];
-}
-```
-You need libgpgerror for the gpgme header to work properly.
-
-**Update:**
-
-It looks like we are not properly propagating inputs to generic-stack-builder.nix. ```libgpgerror``` is not being pulled into ```$STACK_IN_NIX_EXTRA_ARGS``` despite being necessary for gpgme.h to work (and a propagated input).
-
-/cc @peti @ElvishJerricco @Ericson2314
+Also as far as I know we are using the same triplets that other distros do, or maybe that was one of the things to double-check - IIRC gnu-efi had some problems that I had to work around on ARM. I can still try to build this though once some other builds finish.
