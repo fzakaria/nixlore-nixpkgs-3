@@ -1,42 +1,31 @@
-From: "Risto Helinko" <risto.helinko@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libu2f-server: 1.0.1 -> 1.1.0
-Date: Mon, 07 May 2018 18:18:37 +0000
-Message-ID: <40138.patch.1bcd9c48fc30@nixpkgs.nixlore.dev>
-In-Reply-To: <40138@nixpkgs.nixlore.dev>
-References: <40138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: remove darwin patch
+Date: Mon, 07 May 2018 18:19:22 +0000
+Message-ID: <40137.c387155828@nixpkgs.nixlore.dev>
+In-Reply-To: <40137@nixpkgs.nixlore.dev>
+References: <40137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138/commits/1bcd9c48fc30b02bc5565f01aaca4d3a9fb5178f
-X-GitHub-Login: helinko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40137#issuecomment-387155828
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libu2f-server/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40137&attempt_id=9f488793-1d39-4053-bea9-c3870f77d3d7)
 
-diff --git a/pkgs/development/libraries/libu2f-server/default.nix b/pkgs/development/libraries/libu2f-server/default.nix
-index 5d7da127c2a9..6140c13e493d 100644
---- a/pkgs/development/libraries/libu2f-server/default.nix
-+++ b/pkgs/development/libraries/libu2f-server/default.nix
-@@ -1,15 +1,14 @@
--{ stdenv, fetchurl, pkgconfig, json_c, openssl, check }:
-+{ stdenv, fetchurl, pkgconfig, json_c, openssl, check, file, help2man, which, gengetopt }:
- 
- stdenv.mkDerivation rec {
--  name = "libu2f-server-1.0.1";
--
-+  name = "libu2f-server-1.1.0";
-   src = fetchurl {
-     url = "https://developers.yubico.com/libu2f-server/Releases/${name}.tar.xz";
--    sha256 = "0vhzixz1s629qv9dpdj6b7fxfyxnr5j2vx2cq9q6v790a68ga656";
-+    sha256 = "0xx296nmmqa57w0v5p2kasl5zr1ms2gh6qi4lhv6xvzbmjp3rkcd";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ json_c openssl check ];
-+  buildInputs = [ json_c openssl check file help2man which gengetopt ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://developers.yubico.com/libu2f-server/;
+Attempted: mbedtls
+
+Partial log (click to expand)
+```
+test_suite_x509parse .............................................. PASS
+test_suite_x509write .............................................. PASS
+test_suite_xtea ................................................... PASS
+------------------------------------------------------------------------
+PASSED (60 suites, 6533 tests run)
+installing
+install flags: install SHELL=/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash SHARED=1 DLEXT=dylib DESTDIR=\$\{out\}
+error: install_name_tool: input file: /nix/store/l8lhmxa12nxax6y8iy0f111fx0xvjhis-mbedtls-2.9.0/bin/mbedtls_udp_proxy_wrapper.sh is not a Mach-O file
+builder for '/nix/store/wvwwddppzyspy005lav3hwcfdz7ssc41-mbedtls-2.9.0.drv' failed with exit code 1
+error: build of '/nix/store/wvwwddppzyspy005lav3hwcfdz7ssc41-mbedtls-2.9.0.drv' failed
+```
