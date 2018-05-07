@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.24.0 -> 1.31.0
-Date: Sat, 05 May 2018 22:20:46 +0000
-Message-ID: <36462.c386839085@nixpkgs.nixlore.dev>
-In-Reply-To: <36462@nixpkgs.nixlore.dev>
-References: <36462@nixpkgs.nixlore.dev>
+Subject: Re: Specify Version of Package in Build Inputs
+Date: Mon, 07 May 2018 14:54:38 +0000
+Message-ID: <36266.c387091335@nixpkgs.nixlore.dev>
+In-Reply-To: <36266@nixpkgs.nixlore.dev>
+References: <36266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36462#issuecomment-386839085
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-387091335
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill since the other PR you mentioned seems stalled, let's go ahead with this, but let's bump to 1.31.1, there's a CVE fix: https://nghttp2.org/blog/2018/04/12/nghttp2-v1-31-1/
+@danbst I really like your overrideVersion idea - perhaps that could be pulled out into a separate proposal or PR? I wonder if there's a way to extend `nix` so it doesn't have to pass the PR hurdle? (see plugins https://github.com/NixOS/nix/commit/88cd2d41acb994684a3e4ead1b1676019f43b4b6#diff-b61a6d542f9036550ba9c401c80f00ef) I hope it doesn't get lost in the shuffle. The suggestions that people have offered - fetchTarball (or from git or whatever) and/or pinning to a channel - are workable, but they could use some syntactic sugar to make them even easier. Ultimately I want to be able to bisect my changes to my system if I feel so inclined, which requires the version control to be exact.
