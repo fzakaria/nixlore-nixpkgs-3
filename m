@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfm-extra: 1.3.0 -> 1.3.0.2
-Date: Mon, 07 May 2018 09:08:57 +0000
-Message-ID: <40090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfm-extra: 1.3.0 -> 1.3.0.2
+Date: Mon, 07 May 2018 09:08:58 +0000
+Message-ID: <40090.patch.1c67dc2f3561@nixpkgs.nixlore.dev>
+In-Reply-To: <40090@nixpkgs.nixlore.dev>
+References: <40090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40090/commits/1c67dc2f35615d4f3f8bff71f6704db07cfb2357
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.3.0.2 with grep in /nix/store/5am33wnj853b12vfyyccsm213yv686kg-libfm-extra-1.3.0.2
 - directory tree listing: https://gist.github.com/21b078659a3a745638c69b3d9ef063c4
-
-
-
-cc @ttuegel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40090
-base-commit: 4e02aabf33211f1c290c2a3ebc69a85db139c90a
+ pkgs/development/libraries/libfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
+index 01bfe1653fe6..ce1d3b138f88 100644
+--- a/pkgs/development/libraries/libfm/default.nix
++++ b/pkgs/development/libraries/libfm/default.nix
+@@ -9,11 +9,11 @@ stdenv.mkDerivation rec {
+   name = if extraOnly
+     then "libfm-extra-${version}"
+     else "libfm-${version}";
+-  version = "1.3.0";
++  version = "1.3.0.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pcmanfm/libfm-${version}.tar.xz";
+-    sha256 = "151jyy8ipmp2h829gd9s4s429qafv1zxl7j6zaj1k1gzm9s5rmnb";
++    sha256 = "0wkwbi1nyvqza3r1dhrq846axiiq0fy0dqgngnagh76fjrwnzl0q";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
