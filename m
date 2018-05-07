@@ -1,27 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Modular setup hooks
-Date: Mon, 07 May 2018 19:22:59 +0000
-Message-ID: <40139.rc186522267@nixpkgs.nixlore.dev>
-In-Reply-To: <40139.patch.8b0fce8cb101@nixpkgs.nixlore.dev>
-References: <40139@nixpkgs.nixlore.dev> <40139.patch.8b0fce8cb101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graylog: 2.4.3 -> 2.4.4
+Date: Mon, 07 May 2018 19:25:30 +0000
+Message-ID: <40133.c387175308@nixpkgs.nixlore.dev>
+In-Reply-To: <40133@nixpkgs.nixlore.dev>
+References: <40133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#discussion_r186522267
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40133#issuecomment-387175308
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -190,7 +190,12 @@ stdenv.mkDerivation {
-> [...]
->    depsTargetTargetPropagated = extraPackages;
->  
-> -  setupHook = ./setup-hook.sh;
-> +  wrapperName = "BINTOOLS_WRAPPER";
-> +
-> +  setupHooks = [
-> +    ../setup-hooks/role.bash
-> +    ./setup-hook.sh
+This package is missing a runtime dependency on `jre`: 
 
-Could we just source this in the setup-hook.sh? That would mean we shouldn't need to add the setupHooks logic (yet).
+```
+$ ./graylogctl 
+which: no java in (/home/xxx/bin:/home/xxx/bin:/run/wrappers/bin:/etc/profiles/per-user/xxx/bin:/home/xxx/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+```
+
+Apparently `graylogctl` needs a wrapper with `JAVA_HOME` set to `${jre}`.
