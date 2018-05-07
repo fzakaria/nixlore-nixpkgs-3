@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuplot: 5.2.2 -> 5.2.3
-Date: Mon, 07 May 2018 10:41:38 +0000
-Message-ID: <40105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuplot: 5.2.2 -> 5.2.3
+Date: Mon, 07 May 2018 10:41:39 +0000
+Message-ID: <40105.patch.941b2a17cbc2@nixpkgs.nixlore.dev>
+In-Reply-To: <40105@nixpkgs.nixlore.dev>
+References: <40105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40105/commits/941b2a17cbc27535d65628f1a48731b9b3648619
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,25 @@ These checks were done:
 - ran ‘/nix/store/3kixi49gqbpjnkrgdavmzkbsg7aaw51p-gnuplot-5.2.3/bin/.gnuplot-wrapped --help’ got 0 exit code
 - found 5.2.3 with grep in /nix/store/3kixi49gqbpjnkrgdavmzkbsg7aaw51p-gnuplot-5.2.3
 - directory tree listing: https://gist.github.com/c09c0907f914e36a3f7c086d4b978dbf
-
-
-
-cc @lovek323 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40105
-base-commit: 066a731acd71bbe9b3390ab30c6928191cd315a4
+ pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index a177f33bb377..b2b8508640bf 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -20,11 +20,11 @@ let
+   withX = libX11 != null && !aquaterm && !stdenv.isDarwin;
+ in
+ stdenv.mkDerivation rec {
+-  name = "gnuplot-5.2.2";
++  name = "gnuplot-5.2.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gnuplot/${name}.tar.gz";
+-    sha256 = "18diyy7aib9mn098x07g25c7jij1x7wbfpicz0z8gwxx08px45m4";
++    sha256 = "0977vgjszjpqhz2jahq07zmcmi0k9d6v7wq70ph2klfrb29qrdgy";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig texinfo ] ++ lib.optional withQt qttools;
