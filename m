@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 2017.7.4 -> 2018.3.0
-Date: Mon, 07 May 2018 04:06:28 +0000
-Message-ID: <40063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 2017.7.4 -> 2018.3.0
+Date: Mon, 07 May 2018 04:06:29 +0000
+Message-ID: <40063.patch.308ea123779d@nixpkgs.nixlore.dev>
+In-Reply-To: <40063@nixpkgs.nixlore.dev>
+References: <40063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40063/commits/308ea123779d0154f9f4aacca20a85d843d111a3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -73,11 +75,25 @@ These checks were done:
 - ran ‘/nix/store/gr9dzi64rs3pyxhxqzac3wkjqzkcrpmd-salt-2018.3.0/bin/spm --help’ got 0 exit code
 - found 2018.3.0 with grep in /nix/store/gr9dzi64rs3pyxhxqzac3wkjqzkcrpmd-salt-2018.3.0
 - directory tree listing: https://gist.github.com/e33aa60ebbbc7b62d8ac84faff16ce6d
-
-
-
-cc @aneeshusa for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40063
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/tools/admin/salt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 3bef66597353..eaae8f40bfab 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -19,11 +19,11 @@ let
+ in
+ python2Packages.buildPythonApplication rec {
+   pname = "salt";
+-  version = "2017.7.4";
++  version = "2018.3.0";
+ 
+   src = python2Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "15xfvclk3ns8vk17j7bfy4alq7ab5x3y3jnpqzp5583bfyak0mqx";
++    sha256 = "0cbbnmaynnpfknmppzlz04mqw4d3d2ay1dqrli11b5pnzli5v950";
+   };
+ 
+   propagatedBuildInputs = with python2Packages; [
