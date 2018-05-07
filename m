@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alfred: 2018.0 -> 2018.1
-Date: Mon, 07 May 2018 12:21:05 +0000
-Message-ID: <40118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alfred: 2018.0 -> 2018.1
+Date: Mon, 07 May 2018 12:21:06 +0000
+Message-ID: <40118.patch.1e01a6ef3821@nixpkgs.nixlore.dev>
+In-Reply-To: <40118@nixpkgs.nixlore.dev>
+References: <40118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40118/commits/1e01a6ef38215dd4082bb4035b3e89c4dc94a9cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2018.1 with grep in /nix/store/2fj5i6zd4mp4asxchsig266lqz8acliv-alfred-2018.1
 - directory tree listing: https://gist.github.com/64f566e02d8018fe290dc3db29fd7c7f
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40118
-base-commit: 7e542f7f3304e7e21a93e7ca867cd6505c71cebb
+ pkgs/os-specific/linux/batman-adv/alfred.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/alfred.nix b/pkgs/os-specific/linux/batman-adv/alfred.nix
+index 9b7484932ebd..90489e12d690 100644
+--- a/pkgs/os-specific/linux/batman-adv/alfred.nix
++++ b/pkgs/os-specific/linux/batman-adv/alfred.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, gpsd, libcap, libnl }:
+ 
+ let
+-  ver = "2018.0";
++  ver = "2018.1";
+ in
+ stdenv.mkDerivation rec {
+   name = "alfred-${ver}";
+ 
+   src = fetchurl {
+     url = "http://downloads.open-mesh.org/batman/releases/batman-adv-${ver}/${name}.tar.gz";
+-    sha256 = "0mzjgjkmgdrrqa6fbpii9q1xqvg3kvwgq2k2kpdf0vy4xxnypky7";
++    sha256 = "0xkd842yp227jzfybjq8c5s7y5c7amm1f5ai80k8wyjwysnad3w0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
