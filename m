@@ -1,32 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/system/boot/luksroot: remove comment about input_leds for caps lock
-Date: Sun, 06 May 2018 23:45:05 +0000
-Message-ID: <40052.patch.5855459f49b5@nixpkgs.nixlore.dev>
-In-Reply-To: <40052@nixpkgs.nixlore.dev>
-References: <40052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings.nix: fixes & additions
+Date: Mon, 07 May 2018 01:20:20 +0000
+Message-ID: <40048.rc186310860@nixpkgs.nixlore.dev>
+In-Reply-To: <40048.rc186305646@nixpkgs.nixlore.dev>
+References: <40048@nixpkgs.nixlore.dev> <40048.rc186305646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40052/commits/5855459f49b56a0f4e59a08583be1d1f5d111c47
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40048#discussion_r186310860
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since f2a9f9aeab5016d28ab4bcf6da81924ceecdd676, we already load
-"input_leds", so this comment isn't useful anymore.
----
- nixos/modules/system/boot/luksroot.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -126,6 +126,18 @@ rec {
+>    */
+>    makePerlPath = makeSearchPathOutput "lib" "lib/perl5/site_perl";
+>  
+> +  /* Construct an XDG path. Suitable to use as XDG_DATA_DIRS.
+> +  */
+> +  makeXdgPath = makeSearchPathOutput "xdg" "share";
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 54dfb53fd30f..7ebfdb134d7d 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -454,7 +454,6 @@ in
-       ["firewire_ohci" "firewire_core" "firewire_sbp2"];
- 
-     # Some modules that may be needed for mounting anything ciphered
--    # Also load input_leds to get caps lock light working (#12456)
-     boot.initrd.availableKernelModules = [ "dm_mod" "dm_crypt" "cryptd" "input_leds" ]
-       ++ luks.cryptoModules
-       # workaround until https://marc.info/?l=linux-crypto-vger&m=148783562211457&w=4 is merged
+That might be a better name. Do packages come with /etc/xdg files though? My understanding is that the user supplies them. For this to make sense we would definitely need to define the xdg output. The idea was to put all of the FreeDesktop standardized directories there are like ```/share/applications```, ```/share/icons```, ```/share/mime```, and ```/share/menus``` in one place.
+
+Anyway the FreeDesktop directories are useful in free systems like Linux but not so useful on my Mac where the ```Applications``` directory is used instead. Having an output for just the XDG stuff would be useful, I think. icons especially can add up in closure size.
+
+https://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html
+https://standards.freedesktop.org/menu-spec/menu-spec-latest.html
+https://standards.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html
+https://standards.freedesktop.org/shared-mime-info-spec/shared-mime-info-spec-latest.html
