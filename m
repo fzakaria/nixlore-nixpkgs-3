@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeipmi: 1.6.1 -> 1.6.2
-Date: Mon, 07 May 2018 11:01:00 +0000
-Message-ID: <40108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeipmi: 1.6.1 -> 1.6.2
+Date: Mon, 07 May 2018 11:01:01 +0000
+Message-ID: <40108.patch.fc509faa8786@nixpkgs.nixlore.dev>
+In-Reply-To: <40108@nixpkgs.nixlore.dev>
+References: <40108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40108/commits/fc509faa8786b5293a3fedb037eb2c16a8190a79
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,11 +52,26 @@ These checks were done:
 - ran ‘/nix/store/g447zn3rvabmg3gi8cpg86k268hlbsly-freeipmi-1.6.2/bin/rmcpping -V’ and found version 1.6.2
 - found 1.6.2 with grep in /nix/store/g447zn3rvabmg3gi8cpg86k268hlbsly-freeipmi-1.6.2
 - directory tree listing: https://gist.github.com/15391c2b5273ea7e8b859877efa69d3b
-
-
-
-cc @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40108
-base-commit: 78b1ce8434bfb7ca1d296ed3c998e471d65c2fb1
+ pkgs/tools/system/freeipmi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/freeipmi/default.nix b/pkgs/tools/system/freeipmi/default.nix
+index 6996d66abe0c..9c7a5b36c5bd 100644
+--- a/pkgs/tools/system/freeipmi/default.nix
++++ b/pkgs/tools/system/freeipmi/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, stdenv, libgcrypt, readline, libgpgerror }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6.1";
++  version = "1.6.2";
+   name = "freeipmi-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/freeipmi/${name}.tar.gz";
+-    sha256 = "0jdm1nwsnkj0nzjmcqprmjk25449mhjj25khwzpq3mpjw440wmd2";
++    sha256 = "0jhjf21gn1m9lhjsc1ard9zymq25mk7rxcyygjfxgy0vb4j36l9i";
+   };
+ 
+   buildInputs = [ libgcrypt readline libgpgerror ];
