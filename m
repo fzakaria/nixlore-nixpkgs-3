@@ -1,26 +1,27 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] i3lock-color: fix manpage-name and manpage
-Date: Mon, 07 May 2018 18:54:38 +0000
-Message-ID: <40095.rc186514826@nixpkgs.nixlore.dev>
-In-Reply-To: <40095.rc186452361@nixpkgs.nixlore.dev>
-References: <40095@nixpkgs.nixlore.dev> <40095.rc186452361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Modular setup hooks
+Date: Mon, 07 May 2018 18:57:00 +0000
+Message-ID: <40139.rc186515492@nixpkgs.nixlore.dev>
+In-Reply-To: <40139.patch.2110c0bd3009@nixpkgs.nixlore.dev>
+References: <40139@nixpkgs.nixlore.dev> <40139.patch.2110c0bd3009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40095#discussion_r186514826
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#discussion_r186515492
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
->    installFlags = "PREFIX=\${out} SYSCONFDIR=\${out}/etc MANDIR=\${out}/share/man";
->    postInstall = ''
->      mv $out/bin/i3lock $out/bin/i3lock-color
-> +    mv $out/share/man/man1/i3lock.1 $out/share/man/man1/i3lock-color.1
-> +    sed -i 's/^\.B i3lock$/.B i3lock-color/' $out/share/man/man1/i3lock-color.1
->    '';
->    meta = with stdenv.lib; {
->      description = "A simple screen locker like slock";
+> diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
+> @@ -1,18 +1,6 @@
+> [...]
+> -        *)  echo "cc-wrapper: Error: Cannot be used with $depHostOffset-offset deps" >2;
+> -            return 1 ;;
+> -    esac
+>  
+> -    export NIX_${role}LDFLAGS+=" -liconv"
+> -}
+> -
+> -addEnvHooks "$hostOffset" iconvLdflags
 
-Ok. This will be in a separate pull-request.
+So were addEnvHooks ever needed here? I was not really sure what they were doing but it was used in many places.
