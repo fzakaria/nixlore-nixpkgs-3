@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Updating dependencies of neovim
-Date: Mon, 07 May 2018 04:22:00 +0000
-Message-ID: <39696.c386953719@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 04:23:01 +0000
+Message-ID: <39696.c386953817@nixpkgs.nixlore.dev>
 In-Reply-To: <39696@nixpkgs.nixlore.dev>
 References: <39696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39696#issuecomment-386953719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39696#issuecomment-386953817
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39696&attempt_id=7ac22434-5ce8-4b6a-9fb4-279bf6fecefb)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39696&attempt_id=286625bd-60a4-4314-9d2b-864a6637f784)
 
 Attempted: neovim
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0
-/nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0/lib/ruby/gems/2.4.0/gems/neovim-0.7.0/bin/neovim-ruby-host: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/kvhi4g2m2q9qwrq5s62a1jacr8cmk91c-ruby-2.4.4/bin/ruby"
-/nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0/lib/ruby/gems/2.4.0/gems/neovim-0.7.0/script/dump_api: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/kvhi4g2m2q9qwrq5s62a1jacr8cmk91c-ruby-2.4.4/bin/ruby"
-/nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0/lib/ruby/gems/2.4.0/gems/neovim-0.7.0/script/generate_docs: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/kvhi4g2m2q9qwrq5s62a1jacr8cmk91c-ruby-2.4.4/bin/ruby"
-/nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0/lib/ruby/gems/2.4.0/gems/neovim-0.7.0/script/j2mp: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/kvhi4g2m2q9qwrq5s62a1jacr8cmk91c-ruby-2.4.4/bin/ruby"
-/nix/store/yg7kkipqb03ccwg0zgs9jcq7xziwf8cg-ruby2.4.4-neovim-0.7.0/lib/ruby/gems/2.4.0/gems/neovim-0.7.0/script/mp2j: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/kvhi4g2m2q9qwrq5s62a1jacr8cmk91c-ruby-2.4.4/bin/ruby"
-building '/nix/store/2jzlgn2yaa19lk3xpp51087fbl4nxhl4-neovim-ruby-env.drv'...
-created 16 symlinks in user environment
-building '/nix/store/dlkjlp6a08c938b1fdhpwi0fdxb75c7g-neovim.drv'...
-/nix/store/zw2dxrd6zvjc8x5jkhhb4xhns58a3f3c-neovim
+        /build/source/src/nvim/generators/gen_declarations.lua:232: in main chunk
+        [C]: at 0x004057f0
+make[2]: *** [src/nvim/CMakeFiles/nvim.dir/build.make:235: src/nvim/auto/eval/encode.c.generated.h] Error 1
+make[1]: *** [CMakeFiles/Makefile2:2761: src/nvim/CMakeFiles/nvim.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 50%] Built target tty-test
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/9xqpchd9ic6sf1qig29v3li63klyk21j-neovim-unwrapped-0.2.2.drv' failed with exit code 2
+cannot build derivation '/nix/store/iq40bpq63zrgspjkdl6sgf1ns2zagbhx-neovim.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/iq40bpq63zrgspjkdl6sgf1ns2zagbhx-neovim.drv' failed
 ```
