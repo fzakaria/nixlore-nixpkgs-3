@@ -1,35 +1,58 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "Wanja Chresta" <wanja.chresta@finnova.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tamarin-prover: Fix compile issues
-Date: Mon, 07 May 2018 11:35:03 +0000
-Message-ID: <40113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tamarin-prover: Fix compile issues
+Date: Mon, 07 May 2018 11:35:04 +0000
+Message-ID: <40113.patch.ee95ed11ca1e@nixpkgs.nixlore.dev>
+In-Reply-To: <40113@nixpkgs.nixlore.dev>
+References: <40113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40113/commits/ee95ed11ca1e0df43caf927adb2287bbd7eeeb3a
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tamarin-prover is failing to build, as of https://github.com/NixOS/nixpkgs/issues/40078
-This is a proposal on how to fix it. I am not sure if this is the best way, at all, so please revise carefully.
-
-###### Things done
-
-Added a dependency on control-monad and added patches to include MonadBaseControl from Control.Monad.Trans.Control via the source and cabal file.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/logic/tamarin-prover/default.nix      | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40113
-base-commit: ce0be6a72516bde240e7eb6686104c0f9d6e948b
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index 7a9dcc231929..4461fa675e89 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -8,8 +8,8 @@ let
+   src = fetchFromGitHub {
+     owner  = "tamarin-prover";
+     repo   = "tamarin-prover";
+-    rev    = "120c7e706f3e1d4646b233faf2bc9936834ed9d3";
+-    sha256 = "064blwjjwnkycwgsrdn1xkjya976wndpz9h5pjmgjqqirinc8c5x";
++    rev    = "ab8a155452e9e9c57ccb4bbe1b94d7677ea5ce21";
++    sha256 = "02ycxxkcpc0dzybaq63viciydq1ik8wiv2blk8mvnz3ssxw3sjik";
+   };
+ 
+   # tamarin has its own dependencies, but they're kept inside the repo,
+@@ -65,6 +65,15 @@ mkDerivation (common "tamarin-prover" src // {
+   enableSharedExecutables = false;
+   postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
+ 
++  # Fix problem with MonadBaseControl not being found
++  patchPhase = ''
++    sed -ie 's,\(import *\)Control\.Monad$,&\
++    \1Control.Monad.Trans.Control,' src/Web/Handler.hs
++
++    sed -ie 's~\( *, \)mtl~&\
++    \1monad-control~' tamarin-prover.cabal
++  '';
++
+   # wrap the prover to be sure it can find maude, sapic, etc
+   executableToolDepends = [ makeWrapper which maude graphviz sapic ];
+   postInstall = ''
+@@ -79,7 +88,7 @@ mkDerivation (common "tamarin-prover" src // {
+ 
+   executableHaskellDepends = (with haskellPackages; [
+     base binary binary-orphans blaze-builder blaze-html bytestring
+-    cmdargs conduit containers deepseq directory fclabels file-embed
++    cmdargs conduit containers monad-control deepseq directory fclabels file-embed
+     filepath gitrev http-types HUnit lifted-base mtl parsec process
+     resourcet safe shakespeare tamarin-prover-term
+     template-haskell text threads time wai warp yesod-core yesod-static
