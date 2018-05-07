@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent: 4.0.4 -> 4.1.0
-Date: Mon, 07 May 2018 05:00:55 +0000
-Message-ID: <40069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent: 4.0.4 -> 4.1.0
+Date: Mon, 07 May 2018 05:00:56 +0000
+Message-ID: <40069.patch.cfdcc03feb7c@nixpkgs.nixlore.dev>
+In-Reply-To: <40069@nixpkgs.nixlore.dev>
+References: <40069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40069/commits/cfdcc03feb7c22d6dffc55f7f9f6f0a611624077
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.1.0 with grep in /nix/store/dyvbm73pl2qs0khv1yzyfsxsyf8kx7yi-qbittorrent-4.1.0
 - directory tree listing: https://gist.github.com/a5b770d088c453aa2a25dc90cfc3c348
-
-
-
-cc @viric for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40069
-base-commit: e4997af72bc08c0a8bd0785172a69310fbefc441
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 90d68a96e5c0..b2e9333beb3e 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -10,11 +10,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "qbittorrent-${version}";
+-  version = "4.0.4";
++  version = "4.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
+-    sha256 = "13sw0sdw2agm49plp9xvkg6wva274drpvgz76dqj4j2kfxx9s2jk";
++    sha256 = "0fdr74sc31x421sb69vlgal1hxpccjxxk8hrrzz9f5bg4jv895pw";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which ];
