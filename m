@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iml: use openblas instead of atlas
-Date: Mon, 07 May 2018 20:09:58 +0000
-Message-ID: <40141.c387188538@nixpkgs.nixlore.dev>
-In-Reply-To: <40141@nixpkgs.nixlore.dev>
-References: <40141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libu2f-server: 1.0.1 -> 1.1.0
+Date: Mon, 07 May 2018 20:10:54 +0000
+Message-ID: <40138.c387188850@nixpkgs.nixlore.dev>
+In-Reply-To: <40138@nixpkgs.nixlore.dev>
+References: <40138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40141#issuecomment-387188538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138#issuecomment-387188850
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40141&attempt_id=1b7dff24-04a9-46f6-a3c4-54cb8011aa4d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40138&attempt_id=c2873803-b446-483b-af1e-9c1785346997)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: iml
+Attempted: libu2f-server, pam_u2f
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6
+shrinking /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6/bin/pamu2fcfg
+shrinking /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6/lib/security/pam_u2f.so
+gzipping man pages under /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6/lib  /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6/bin
+patching script interpreter paths in /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6
+checking for references to /build in /nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6...
+/nix/store/06nc07vdvq1s2rmvd3lcffw09v391i4v-libu2f-server-1.1.0
+/nix/store/060b4y11qfvx26lxnzll5yj8ifcvkkwz-pam_u2f-1.0.6
 ```
