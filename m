@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 3.22.1 -> 3.23.0
-Date: Mon, 07 May 2018 12:33:56 +0000
-Message-ID: <40119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 3.22.1 -> 3.23.0
+Date: Mon, 07 May 2018 12:33:57 +0000
+Message-ID: <40119.patch.57074d4152dd@nixpkgs.nixlore.dev>
+In-Reply-To: <40119@nixpkgs.nixlore.dev>
+References: <40119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40119/commits/57074d4152dd36c8b9e34656bb4350d09828883e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -103,11 +105,26 @@ These checks were done:
 - ran ‘/nix/store/3s07jf9pkvyj8m3kidq7158mzjphi1yx-calibre-3.23.0/bin/.markdown-calibre-wrapped --help’ got 0 exit code
 - found 3.23.0 with grep in /nix/store/3s07jf9pkvyj8m3kidq7158mzjphi1yx-calibre-3.23.0
 - directory tree listing: https://gist.github.com/8d953bc43339923b5dbd925cef68e5aa
-
-
-
-cc @viric @domenkozar @pSub @AndersonTorres for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40119
-base-commit: 64f92f9dc232894e7618be227e521dca613569b8
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 479aa26a19ea..3c1f426fb1b6 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.22.1";
++  version = "3.23.0";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "1nd8pbcfpfw9b26511mhvsvjyfmgnfpdmzwhi7wpkx36wpa4sask";
++    sha256 = "0ds3i3dhkgpwa3c1lcq4zjmiaza8k9and0lbqqw4i6jrnpk691f9";
+   };
+ 
+   patches = [
