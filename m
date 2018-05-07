@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iml: use openblas instead of atlas
-Date: Mon, 07 May 2018 20:29:07 +0000
-Message-ID: <40141.merged.1525724947@nixpkgs.nixlore.dev>
-In-Reply-To: <40141@nixpkgs.nixlore.dev>
-References: <40141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: fix vim plugin patch phase
+Date: Mon, 07 May 2018 20:31:04 +0000
+Message-ID: <40136.c387195651@nixpkgs.nixlore.dev>
+In-Reply-To: <40136@nixpkgs.nixlore.dev>
+References: <40136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40141
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40136#issuecomment-387195651
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1f064c9cbd1338aeb9be0bc0ba65635521b95a7.
+Your change looks fine but there seems something else wrong with the install scripts (with or without this PR):  `$out/share/go/{pkg,src}` contain the full go source and build directory. Why should these be packaged?
+
+Can you please check the build outputs (out, bin, man) to make sure their contents make sense.
