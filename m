@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmrig: 2.5.3 -> 2.6.1
-Date: Mon, 07 May 2018 02:49:12 +0000
-Message-ID: <40056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmrig: 2.5.3 -> 2.6.1
+Date: Mon, 07 May 2018 02:49:13 +0000
+Message-ID: <40056.patch.2f467dd58433@nixpkgs.nixlore.dev>
+In-Reply-To: <40056@nixpkgs.nixlore.dev>
+References: <40056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40056/commits/2f467dd584338fd3315e2bcd4dac7a6f12553024
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.6.1 with grep in /nix/store/wsy4vdhmqcr0mydcgp77dncf2xq906kf-xmrig-2.6.1
 - directory tree listing: https://gist.github.com/ff33b30777a95f9fa0654b4da0ae47c2
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40056
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/applications/misc/xmrig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+index 88adbfff3b9a..9814ec92f021 100644
+--- a/pkgs/applications/misc/xmrig/default.nix
++++ b/pkgs/applications/misc/xmrig/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xmrig-${version}";
+-  version = "2.5.3";
++  version = "2.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig";
+     rev = "v${version}";
+-    sha256 = "1f9z9akgaf27r5hjrsjw0clk47p7igi0slbg7z6c3rvy5q9kq0wp";
++    sha256 = "05gd3jl8nvj2b73l4x72rfbbxrkw3r8q1h761ly4z35v4f3lahk8";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
