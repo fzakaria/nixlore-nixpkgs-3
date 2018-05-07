@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avrgcc: 7.3.0 -> 8.1.0
-Date: Mon, 07 May 2018 12:59:27 +0000
-Message-ID: <40120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avrgcc: 7.3.0 -> 8.1.0
+Date: Mon, 07 May 2018 12:59:28 +0000
+Message-ID: <40120.patch.d513634e6c59@nixpkgs.nixlore.dev>
+In-Reply-To: <40120@nixpkgs.nixlore.dev>
+References: <40120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40120/commits/d513634e6c590eca232e1ab3828bdf46e882bd6a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,11 +40,28 @@ These checks were done:
 - ran ‘/nix/store/kj1gijncvyaz6a0v4fg78420i9xrhzg2-avr-gcc-8.1.0/bin/avr-gcc-ranlib --help’ got 0 exit code
 - found 8.1.0 with grep in /nix/store/kj1gijncvyaz6a0v4fg78420i9xrhzg2-avr-gcc-8.1.0
 - directory tree listing: https://gist.github.com/bc5f032e2fae6d464814f0d61feb07dd
-
-
-
-cc @mguentner for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40120
-base-commit: c50ffcef93e66696647da74a95e0eec3e7d23e7a
+ pkgs/development/misc/avr/gcc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/misc/avr/gcc/default.nix b/pkgs/development/misc/avr/gcc/default.nix
+index 824979291833..cce11616e2f1 100644
+--- a/pkgs/development/misc/avr/gcc/default.nix
++++ b/pkgs/development/misc/avr/gcc/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, gmp, mpfr, libmpc, zlib, avrbinutils, texinfo }:
+ 
+ let
+-  version = "7.3.0";
++  version = "8.1.0";
+ in
+ stdenv.mkDerivation {
+ 
+   name = "avr-gcc-${version}";
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+-    sha256 = "0p71bij6bfhzyrs8676a8jmpjsfz392s2rg862sdnsk30jpacb43";
++    sha256 = "0lxil8x0jjx7zbf90cy1rli650akaa6hpk8wk8s62vk2jbwnc60x";
+   };
+ 
+   patches = [
