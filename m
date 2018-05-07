@@ -1,37 +1,27 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.phonenumbers: 8.9.3 -> 8.9.5
-Date: Mon, 07 May 2018 17:54:49 +0000
-Message-ID: <40135.patch.a55484469259@nixpkgs.nixlore.dev>
-In-Reply-To: <40135@nixpkgs.nixlore.dev>
-References: <40135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unixtools: refactor for less redundancy
+Date: Mon, 07 May 2018 18:12:36 +0000
+Message-ID: <40134.rc186503040@nixpkgs.nixlore.dev>
+In-Reply-To: <40134.patch.ab0d4f26ff6a@nixpkgs.nixlore.dev>
+References: <40134@nixpkgs.nixlore.dev> <40134.patch.ab0d4f26ff6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40135/commits/a55484469259bf6074ce7e4e1c025678c397d6af
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40134#discussion_r186503040
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/unix-tools.nix b/pkgs/top-level/unix-tools.nix
+> @@ -27,126 +26,122 @@ let
+> [...]
+> +    };
+> +    ifconfig = {
+> +      linux = pkgs.nettools;
+> +      darwin = pkgs.darwin.network_cmds;
+> +    };
+> +    logger = {
+> +      linux = pkgs.utillinux;
+> +      darwin = more_compat;
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 47a154a529c7..5f1c1b767040 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.9.3";
-+  version = "8.9.5";
-   name = "${pname}-${version}";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "68f7402c6d2646adff4df895471f2b47fd61d0cf57c59a06aacc88dfff04a1cb";
-+    sha256 = "09swdf3f9sdvqyyzkap93012m9fnhamizf42d5kzpdjwikvsfx8x";
-   };
- 
-   meta = {
+This shouldn't be included.
