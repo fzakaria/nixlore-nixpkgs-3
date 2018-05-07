@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fswatch: 1.11.2 -> 1.11.3
-Date: Mon, 07 May 2018 10:48:42 +0000
-Message-ID: <40106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fswatch: 1.11.2 -> 1.11.3
+Date: Mon, 07 May 2018 10:48:43 +0000
+Message-ID: <40106.patch.fcf66ef1d538@nixpkgs.nixlore.dev>
+In-Reply-To: <40106@nixpkgs.nixlore.dev>
+References: <40106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40106/commits/fcf66ef1d53850bf3cf8b95c204ceb82815fbb6b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,27 @@ These checks were done:
 - ran ‘/nix/store/c05hlqp57zslb3imjx6m5dary3ak601d-fswatch-1.11.3/bin/fswatch --help’ got 0 exit code
 - found 1.11.3 with grep in /nix/store/c05hlqp57zslb3imjx6m5dary3ak601d-fswatch-1.11.3
 - directory tree listing: https://gist.github.com/cc22e26348bfd98159c6519a470d3bdb
-
-
-
-cc @pSub for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40106
-base-commit: 791aad4e9dcbcbf7f6713a298f00ae4bd6ad8b7a
+ pkgs/development/tools/misc/fswatch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/fswatch/default.nix b/pkgs/development/tools/misc/fswatch/default.nix
+index 2b26383ed310..9c0c357e1867 100644
+--- a/pkgs/development/tools/misc/fswatch/default.nix
++++ b/pkgs/development/tools/misc/fswatch/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fswatch-${version}";
+-  version = "1.11.2";
++  version = "1.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "emcrisostomo";
+     repo = "fswatch";
+     rev = version;
+-    sha256 = "05vgpd1fx9fy3vnnmq5gz236avgva82axix127xy98gaxrac52vq";
++    sha256 = "1w83bpgx0wsgn70jyxwrvh9dsivrq41ifcignjzdxdwz9j0rwhh1";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
