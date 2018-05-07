@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2018.04.24 -> 2018.05.02
-Date: Mon, 07 May 2018 13:03:46 +0000
-Message-ID: <40122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2018.04.24 -> 2018.05.02
+Date: Mon, 07 May 2018 13:03:47 +0000
+Message-ID: <40122.patch.cabd64a83b04@nixpkgs.nixlore.dev>
+In-Reply-To: <40122@nixpkgs.nixlore.dev>
+References: <40122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40122/commits/cabd64a83b047c5769e11218f2b2f3a4db90900c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,25 @@ These checks were done:
 - ran ‘/nix/store/cw3374p08xihakpimdka1afpa8s0kqh9-abcMIDI-2018.05.02/bin/yaps -h’ got 0 exit code
 - ran ‘/nix/store/cw3374p08xihakpimdka1afpa8s0kqh9-abcMIDI-2018.05.02/bin/abcmatch -h’ got 0 exit code
 - directory tree listing: https://gist.github.com/ab3313bb3097bf194e4ac83d6cc0b9bc
-
-
-
-cc @dotlambda for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40122
-base-commit: c50ffcef93e66696647da74a95e0eec3e7d23e7a
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index ff6a7af03efe..a0e7b1f906c9 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcMIDI-${version}";
+-  version = "2018.04.24";
++  version = "2018.05.02";
+ 
+   src = fetchzip {
+     url = "http://ifdo.ca/~seymour/runabc/${name}.zip";
+-    sha256 = "02n5xnagj1z44b23zmaxdkmn8nisrb34r8hb5xs7cr1wq7m4fmlh";
++    sha256 = "0pva0kwkwdrq4mfgiz389dhaqv66csqjaddirzxmhvvi6qji5d24";
+   };
+ 
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
