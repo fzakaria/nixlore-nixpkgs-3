@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsm: 1.0.17 -> 1.0.18
-Date: Mon, 07 May 2018 10:59:09 +0000
-Message-ID: <40107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsm: 1.0.17 -> 1.0.18
+Date: Mon, 07 May 2018 10:59:10 +0000
+Message-ID: <40107.patch.fb5fbbe29e08@nixpkgs.nixlore.dev>
+In-Reply-To: <40107@nixpkgs.nixlore.dev>
+References: <40107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40107/commits/fb5fbbe29e08eae9fb1cf4a87f6d41e7fdb1eb59
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/99q2w40pn8n5mihvg5ar9jwlzafpp9gl-gsm-1.0.18/bin/untoast help’ got 0 exit code
 - found 1.0.18 with grep in /nix/store/99q2w40pn8n5mihvg5ar9jwlzafpp9gl-gsm-1.0.18
 - directory tree listing: https://gist.github.com/af6b37d2f0a0b0757d66e91dce102967
-
-
-
-cc @codyopel @7c6f434c for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40107
-base-commit: 78b1ce8434bfb7ca1d296ed3c998e471d65c2fb1
+ pkgs/development/libraries/gsm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsm/default.nix b/pkgs/development/libraries/gsm/default.nix
+index 57112e2825ee..33583a4c6bb3 100644
+--- a/pkgs/development/libraries/gsm/default.nix
++++ b/pkgs/development/libraries/gsm/default.nix
+@@ -9,11 +9,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "gsm-${version}";
+-  version = "1.0.17";
++  version = "1.0.18";
+ 
+   src = fetchurl {
+     url = "http://www.quut.com/gsm/${name}.tar.gz";
+-    sha256 = "00bns0d4wwrvc60lj2w7wz4yk49q1f6rpdrwqzrxsha9d78mfnl5";
++    sha256 = "041amvpz8cvxykl3pwqldrzxligmmzcg8ncdnxbg32rlqf3q1xh4";
+   };
+ 
+   patchPhase = ''
