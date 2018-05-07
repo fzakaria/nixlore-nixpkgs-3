@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfpc: 4.1 -> 4.1.1
-Date: Mon, 07 May 2018 06:23:41 +0000
-Message-ID: <40074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfpc: 4.1 -> 4.1.1
+Date: Mon, 07 May 2018 06:23:42 +0000
+Message-ID: <40074.patch.716f4ab3a476@nixpkgs.nixlore.dev>
+In-Reply-To: <40074@nixpkgs.nixlore.dev>
+References: <40074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40074/commits/716f4ab3a4765295c11f77ff16e7c3b543e9d5b1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/dvwwb2myl9351rzj9gf2p3x1731d9vnc-pdfpc-4.1.1/bin/.pdfpc-wrapped --help’ got 0 exit code
 - found 4.1.1 with grep in /nix/store/dvwwb2myl9351rzj9gf2p3x1731d9vnc-pdfpc-4.1.1
 - directory tree listing: https://gist.github.com/88ef2cda6a77852e5d7541ebd43e4fec
-
-
-
-cc @pSub for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40074
-base-commit: e973188bcc9f35dbd12f00c0ef5dd9240da1d9d3
+ pkgs/applications/misc/pdfpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
+index 515127e12ebb..f3fd091363f0 100644
+--- a/pkgs/applications/misc/pdfpc/default.nix
++++ b/pkgs/applications/misc/pdfpc/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "pdfpc";
+-  version = "4.1";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     repo = "pdfpc";
+     owner = "pdfpc";
+     rev = "v${version}";
+-    sha256 = "02cp0x5prqrizxdp0sf2sk5ip0363vyw6fxsb3zwyx4dw0vz4g96";
++    sha256 = "1yjh9rx49d24wlwg44r2a6b5scybp8l1fi9wyf05sig6zfziw1mm";
+   };
+ 
+   nativeBuildInputs = [
