@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] certbot: 0.23.0 -> 0.24.0
-Date: Mon, 07 May 2018 12:13:48 +0000
-Message-ID: <40115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] certbot: 0.23.0 -> 0.24.0
+Date: Mon, 07 May 2018 12:13:49 +0000
+Message-ID: <40115.patch.335931b012d1@nixpkgs.nixlore.dev>
+In-Reply-To: <40115@nixpkgs.nixlore.dev>
+References: <40115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40115/commits/335931b012d1fcacd3dc908bc14d98b9001480f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,11 +33,27 @@ These checks were done:
 - ran ‘/nix/store/lbjfbczzss4a59sy4wz4mhg7bm70qhc4-certbot-0.24.0/bin/.certbot-wrapped --version’ and found version 0.24.0
 - found 0.24.0 with grep in /nix/store/lbjfbczzss4a59sy4wz4mhg7bm70qhc4-certbot-0.24.0
 - directory tree listing: https://gist.github.com/ecc49ff604fc592bc8d187e494c0e9cc
-
-
-
-cc @domenkozar for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40115
-base-commit: 7e542f7f3304e7e21a93e7ca867cd6505c71cebb
+ pkgs/tools/admin/certbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+index 3106552a6610..7a26896bbc28 100644
+--- a/pkgs/tools/admin/certbot/default.nix
++++ b/pkgs/tools/admin/certbot/default.nix
+@@ -4,13 +4,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "certbot-${version}";
+-  version = "0.23.0";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "certbot";
+     repo = "certbot";
+     rev = "v${version}";
+-    sha256 = "0dv9d1byppnvx54rhi2w3gqjk01444m5hbr9553n9gin4ribviii";
++    sha256 = "0gsq4si0bqwzd7ywf87y7bbprqg1m72qdj11h64qmwb5zl4vh444";
+   };
+ 
+   propagatedBuildInputs = with pythonPackages; [
