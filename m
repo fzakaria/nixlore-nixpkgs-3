@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lynis: 2.6.3 -> 2.6.4
-Date: Mon, 07 May 2018 09:13:02 +0000
-Message-ID: <40092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lynis: 2.6.3 -> 2.6.4
+Date: Mon, 07 May 2018 09:13:03 +0000
+Message-ID: <40092.patch.b8e09cdb1e08@nixpkgs.nixlore.dev>
+In-Reply-To: <40092@nixpkgs.nixlore.dev>
+References: <40092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40092/commits/b8e09cdb1e08ca406c4b921b7f21d266bbe6a322
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,28 @@ These checks were done:
 - ran ‘/nix/store/6z5szmm4m9jix1062zrp1m556g75lbwf-lynis-2.6.4/bin/.lynis-wrapped --version’ and found version 2.6.4
 - found 2.6.4 with grep in /nix/store/6z5szmm4m9jix1062zrp1m556g75lbwf-lynis-2.6.4
 - directory tree listing: https://gist.github.com/bb3a08cde57013b3af4f2511af3cc77c
-
-
-
-cc @ryneeverett for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40092
-base-commit: 4e02aabf33211f1c290c2a3ebc69a85db139c90a
+ pkgs/tools/security/lynis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
+index e0a11f574181..56a47ea38743 100644
+--- a/pkgs/tools/security/lynis/default.nix
++++ b/pkgs/tools/security/lynis/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lynis";
+-  version = "2.6.3";
++  version = "2.6.4";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "CISOfy";
+     repo = "${pname}";
+     rev = "${version}";
+-    sha256 = "17xfs0jr0rf8xvk860l2wpxg0h1m2c1dq41lqnq6wga9jifxmzqd";
++    sha256 = "1p449gsackcavw5h9yn0ckk1fkakx9d55izi22gh8wfvijdfhw10";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper perl ];
