@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snd: 18.2 -> 18.3
-Date: Mon, 07 May 2018 03:45:43 +0000
-Message-ID: <40061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snd: 18.2 -> 18.3
+Date: Mon, 07 May 2018 03:45:44 +0000
+Message-ID: <40061.patch.834b6049c0a9@nixpkgs.nixlore.dev>
+In-Reply-To: <40061@nixpkgs.nixlore.dev>
+References: <40061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40061/commits/834b6049c0a9790a991235f3d725dd2a5a40276e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - ran ‘/nix/store/18mdi0m90asngnmnf313bbkpyyzjs96b-snd-18.3/bin/snd --help’ got 0 exit code
 - found 18.3 with grep in /nix/store/18mdi0m90asngnmnf313bbkpyyzjs96b-snd-18.3
 - directory tree listing: https://gist.github.com/3e3d90a56bba746c97163a9bc00919f2
-
-
-
-cc @fuuzetsu for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40061
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/applications/audio/snd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+index 660f342dc9d9..cacc6e04429d 100644
+--- a/pkgs/applications/audio/snd/default.nix
++++ b/pkgs/applications/audio/snd/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "snd-18.2";
++  name = "snd-18.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/snd/${name}.tar.gz";
+-    sha256 = "0b0ija3cf2c9sqh3cclk5a7i73vagfkyw211aykfd76w7ibirs3r";
++    sha256 = "117sgvdv0a03ys1v27bs99mgzpfm2a7xg6s0q6m1f79jniia12ss";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
