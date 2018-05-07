@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwup: 1.0.0 -> 1.1.0
-Date: Mon, 07 May 2018 11:25:55 +0000
-Message-ID: <40110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwup: 1.0.0 -> 1.1.0
+Date: Mon, 07 May 2018 11:25:56 +0000
+Message-ID: <40110.patch.5ef7241e1aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <40110@nixpkgs.nixlore.dev>
+References: <40110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40110/commits/5ef7241e1aaf4d55b8160d4fe1b168465cfe68e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/37baank8iw1ksnyhg0m90y0p9sazyhv7-fwup-1.1.0/bin/fwup --version’ and found version 1.1.0
 - found 1.1.0 with grep in /nix/store/37baank8iw1ksnyhg0m90y0p9sazyhv7-fwup-1.1.0
 - directory tree listing: https://gist.github.com/eafe4f2b1c0b7a6fac5a4910f383ee94
-
-
-
-cc @georgewhewell for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40110
-base-commit: ce0be6a72516bde240e7eb6686104c0f9d6e948b
+ pkgs/tools/misc/fwup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
+index e334a2a8813e..3903fde3302e 100644
+--- a/pkgs/tools/misc/fwup/default.nix
++++ b/pkgs/tools/misc/fwup/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fwup-${version}";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fhunleth";
+     repo = "fwup";
+     rev = "v${version}";
+-    sha256 = "1v79q5s4lm8scrz9nmqcszyh40is6k7hkr15r4aljyfbp1gamsfs";
++    sha256 = "1jhl50yj5h6wl3fx1hcqi4vb7633srmbbcpsgajprc5fxscjgapm";
+   };
+ 
+   doCheck = true;
