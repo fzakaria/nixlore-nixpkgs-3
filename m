@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Graphical installer for NixOS
-Date: Mon, 30 Apr 2018 22:28:47 +0000
-Message-ID: <21662.c385547890@nixpkgs.nixlore.dev>
-In-Reply-To: <21662@nixpkgs.nixlore.dev>
-References: <21662@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Mon, 07 May 2018 22:45:54 +0000
+Message-ID: <22014.c387229712@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-385547890
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-387229712
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS modules can be introspected (like the options page on nixos.org does), right? Make some icons for top-level configuration options and a heuristic for formatting options, and you're already most of the way there for the data required for a configuration.nix editor.
+Useing the lastest `sd-image-aarch64-linux.img` from @dezgeg for rpi3+. Keep getting stuck on the rainbow splash screen (don't have the serial cable, so I rely on hdmi + keyboard). Just reading very related threads, I have good suspicion that the release v2018.05 of u-boot from earlier today https://github.com/u-boot/u-boot/releases/tag/v2018.05 solves the rpi3+ booting problems (given that I'm encountering one). I hope the images get updated in next days.
