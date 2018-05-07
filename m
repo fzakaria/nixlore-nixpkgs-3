@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pspg: 1.1.0 -> 1.1.1
-Date: Mon, 07 May 2018 05:50:05 +0000
-Message-ID: <40070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pspg: 1.1.0 -> 1.1.1
+Date: Mon, 07 May 2018 05:50:06 +0000
+Message-ID: <40070.patch.3b4ee14a834d@nixpkgs.nixlore.dev>
+In-Reply-To: <40070@nixpkgs.nixlore.dev>
+References: <40070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40070/commits/3b4ee14a834d791b07f1b597317cce5762cd568a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/g5s0d7h461nd55hnzp5k6v74dlfcz6dh-pspg-1.1.1/bin/pspg --version’ and found version 1.1.1
 - found 1.1.1 with grep in /nix/store/g5s0d7h461nd55hnzp5k6v74dlfcz6dh-pspg-1.1.1
 - directory tree listing: https://gist.github.com/ba99487fab26f86a314d4a727749a490
-
-
-
-cc @jlesquembre for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40070
-base-commit: e973188bcc9f35dbd12f00c0ef5dd9240da1d9d3
+ pkgs/tools/misc/pspg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
+index ddd76a344e01..0a261671872d 100644
+--- a/pkgs/tools/misc/pspg/default.nix
++++ b/pkgs/tools/misc/pspg/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pspg-${version}";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "okbob";
+     repo = "pspg";
+     rev = "${version}";
+-    sha256 = "10r6jfcqw4wclp84f07g3bda844csgm4sh7cjsnk2smmal7nhybs";
++    sha256 = "19jiixanyghasd2awkxx7c224fz01d9v0c4qxn4msvkny39m3gz9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
