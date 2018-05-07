@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lean: 3.3.0 -> 3.4.1
-Date: Mon, 07 May 2018 09:24:54 +0000
-Message-ID: <40093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lean: 3.3.0 -> 3.4.1
+Date: Mon, 07 May 2018 09:24:55 +0000
+Message-ID: <40093.patch.639376aff667@nixpkgs.nixlore.dev>
+In-Reply-To: <40093@nixpkgs.nixlore.dev>
+References: <40093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40093/commits/639376aff6679e9add23f64089c95944bd2e6b41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +24,27 @@ These checks were done:
 - ran ‘/nix/store/kdbjdracd2m6fv18k9kc5bcmr0p60glx-lean-3.4.1/bin/leanpkg help’ got 0 exit code
 - found 3.4.1 with grep in /nix/store/kdbjdracd2m6fv18k9kc5bcmr0p60glx-lean-3.4.1
 - directory tree listing: https://gist.github.com/198504c00746718749b3019653fe78fd
-
-
-
-cc @thoughtpolice @gebner for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40093
-base-commit: f469f2eae54b076eb240fce6398f1e046b22707f
+ pkgs/applications/science/logic/lean/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index 095aa5a7f8c8..16fdab59ea02 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lean-${version}";
+-  version = "3.3.0";
++  version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "leanprover";
+     repo   = "lean";
+     rev    = "v${version}";
+-    sha256 = "0irh9b4haz0pzzxrb4hwcss91a0xb499kjrcrmr2s59p3zq8bbd9";
++    sha256 = "0ww8azlyy3xikhd7nh96f507sg23r53zvayij1mwv5513vmblhhw";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
