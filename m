@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: 2.4.12 -> 2.4.14
-Date: Mon, 07 May 2018 13:56:01 +0000
-Message-ID: <40126.c387072580@nixpkgs.nixlore.dev>
-In-Reply-To: <40126@nixpkgs.nixlore.dev>
-References: <40126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.1.0 -> 5.1.1
+Date: Mon, 07 May 2018 13:57:17 +0000
+Message-ID: <40127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40126#issuecomment-387072580
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40127
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40126&attempt_id=711cee06-1ba3-4f21-b0aa-e108428f5d39)
+###### Motivation for this change
+Bugfixes in the [latest release](https://github.com/grafana/grafana/releases/tag/v5.1.1)
 
-Attempted: bzflag
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib/bzflag/teamflagreset.so
-shrinking /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib/bzflag/thiefControl.so
-shrinking /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib/bzflag/timedctf.so
-shrinking /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib/bzflag/TimeLimit.so
-shrinking /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib/bzflag/wwzones.so
-gzipping man pages under /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/lib  /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14/bin
-patching script interpreter paths in /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14
-checking for references to /build in /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40127
+base-commit: d43f1dda3dbc7cb8b6d715f659d0dc5925157891
