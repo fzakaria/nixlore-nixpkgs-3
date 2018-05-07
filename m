@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.28.6 -> 0.29.0
-Date: Mon, 07 May 2018 07:10:45 +0000
-Message-ID: <40075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.28.6 -> 0.29.0
+Date: Mon, 07 May 2018 07:10:46 +0000
+Message-ID: <40075.patch.ce74ef08c8db@nixpkgs.nixlore.dev>
+In-Reply-To: <40075@nixpkgs.nixlore.dev>
+References: <40075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40075/commits/ce74ef08c8db63b92c01df3e5c478ae81c2d0e76
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/599c8c50c67bdbbb242bf3136072727a
-
-
-
-cc @schneefux @thoughtpolice for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40075
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index d36810b9f5c1..4eae86b00b0f 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "metabase-${version}";
+-  version = "0.28.6";
++  version = "0.29.0";
+ 
+   src = fetchurl {
+     url = "http://downloads.metabase.com/v${version}/metabase.jar";
+-    sha256 = "1dzs57yyx6k93gvyva9y38xdb4pbvdliad3zzgk3vs74fp1zh2vq";
++    sha256 = "1dfq06cm8k36pkqpng4cd8ax8cdxbcssww4vapq2w9ccflpnlam2";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
