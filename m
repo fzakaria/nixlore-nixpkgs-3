@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bzflag: 2.4.12 -> 2.4.14
-Date: Mon, 07 May 2018 13:34:57 +0000
-Message-ID: <40126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bzflag: 2.4.12 -> 2.4.14
+Date: Mon, 07 May 2018 13:34:58 +0000
+Message-ID: <40126.patch.b083a86d745f@nixpkgs.nixlore.dev>
+In-Reply-To: <40126@nixpkgs.nixlore.dev>
+References: <40126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40126/commits/b083a86d745f42faddba24c127c3ce71701c33dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.4.14 with grep in /nix/store/z93gp3xa0spbywriag5pg04k2yy8jy3z-bzflag-2.4.14
 - directory tree listing: https://gist.github.com/b4b3a993ddc5d7c26bb2c23aad53029c
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40126
-base-commit: 09ba04986ad060cdecc4a07dc3625803ddcb8211
+ pkgs/games/bzflag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/bzflag/default.nix b/pkgs/games/bzflag/default.nix
+index 332e84402bb1..e6d23cf1b9f0 100644
+--- a/pkgs/games/bzflag/default.nix
++++ b/pkgs/games/bzflag/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "bzflag";
+-  version = "2.4.12";
++  version = "2.4.14";
+ 
+   src = fetchurl {
+     url = "https://download.bzflag.org/${pname}/source/${version}/${name}.tar.bz2";
+-    sha256 = "0380y47kgl97ld3dybjgjr2zwxqky8f938k9z7vad647cic3m8d8";
++    sha256 = "1p4vaap8msk7cfqkcc2nrchw7pp4inbyx706zmlwnmpr9k0nx909";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
