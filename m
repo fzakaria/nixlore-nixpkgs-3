@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 1.1.0 -> 1.1.1
-Date: Mon, 07 May 2018 12:55:02 +0000
-Message-ID: <40070.c387055365@nixpkgs.nixlore.dev>
-In-Reply-To: <40070@nixpkgs.nixlore.dev>
-References: <40070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash: 0.5.9.1 -> 0.5.10
+Date: Mon, 07 May 2018 12:59:01 +0000
+Message-ID: <40111.merged.1525697941@nixpkgs.nixlore.dev>
+In-Reply-To: <40111@nixpkgs.nixlore.dev>
+References: <40111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40070#issuecomment-387055365
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40111
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can merge it, but the only difference between 1.1.0 and 1.1.1 is a build fix for RHEL 7.
+Merged into master as c50ffcef93e66696647da74a95e0eec3e7d23e7a.
