@@ -1,34 +1,37 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graylog: 2.4.3 -> 2.4.4
-Date: Mon, 07 May 2018 17:30:33 +0000
-Message-ID: <40133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graylog: 2.4.3 -> 2.4.4
+Date: Mon, 07 May 2018 17:30:34 +0000
+Message-ID: <40133.patch.08eba842b071@nixpkgs.nixlore.dev>
+In-Reply-To: <40133@nixpkgs.nixlore.dev>
+References: <40133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40133/commits/08eba842b071971dd42df24e12160a1d78f7c3b4
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.graylog.org/post/announcing-graylog-v2-4-4
-
-includes security fix, please cherry-pick to release-18.03 :slightly_smiling_face:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40133
-base-commit: 5b4b24bfa022b3bdeb10c39e25ec7725f7486914
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index b9945a3afd38..cc7addb668e4 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.3";
++  version = "2.4.4";
+   name = "graylog-${version}";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "0kwgg9m9sqzl4y2ri69fpi7w9961psbmfdq3avjsbgbs60ly1hn6";
++    sha256 = "0wiqwwsy306hr7zn57f5hvh8wvcc2q46x0hdlabi0n9m44wk993i";
+   };
+ 
+   dontBuild = true;
