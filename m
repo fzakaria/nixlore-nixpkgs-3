@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] znc: 1.6.6 -> 1.7.0
-Date: Mon, 07 May 2018 02:46:47 +0000
-Message-ID: <40055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] znc: 1.6.6 -> 1.7.0
+Date: Mon, 07 May 2018 02:46:48 +0000
+Message-ID: <40055.patch.5c541aca08f8@nixpkgs.nixlore.dev>
+In-Reply-To: <40055@nixpkgs.nixlore.dev>
+References: <40055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40055/commits/5c541aca08f8d9e8a3909dc618c1909325f61d12
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/kkf4gxgjxcq0j8cm6yv5mnv6b8klbgrf-znc-1.7.0/bin/znc --help’ got 0 exit code
 - found 1.7.0 with grep in /nix/store/kkf4gxgjxcq0j8cm6yv5mnv6b8klbgrf-znc-1.7.0
 - directory tree listing: https://gist.github.com/766f104f22de520d85cc6b31c46cd5db
-
-
-
-cc @viric @schneefux @lnl7 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40055
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/applications/networking/znc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
+index b1e2258271bf..d1b333587a68 100644
+--- a/pkgs/applications/networking/znc/default.nix
++++ b/pkgs/applications/networking/znc/default.nix
+@@ -9,11 +9,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "znc-${version}";
+-  version = "1.6.6";
++  version = "1.7.0";
+ 
+   src = fetchurl {
+     url = "http://znc.in/releases/archive/${name}.tar.gz";
+-    sha256 = "09cmsnxvi7jg9a0dicf60fxnxdff4aprw7h8vjqlj5ywf6y43f3z";
++    sha256 = "0vxra50418bsjfdpf8vl70fijv8syvasjqdxfyjliff6k91k2zn0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
