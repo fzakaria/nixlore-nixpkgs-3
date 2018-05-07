@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osinfo-db: 20180416 -> 20180502
-Date: Mon, 07 May 2018 06:05:33 +0000
-Message-ID: <40072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osinfo-db: 20180416 -> 20180502
+Date: Mon, 07 May 2018 06:05:34 +0000
+Message-ID: <40072.patch.9389f3f8b3c8@nixpkgs.nixlore.dev>
+In-Reply-To: <40072@nixpkgs.nixlore.dev>
+References: <40072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40072/commits/9389f3f8b3c8acc4adb5535da8fb76320693ae89
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 20180502 with grep in /nix/store/xsgfilzqf0fkahxgp24ivs90xy8mz6rs-osinfo-db-20180502
 - directory tree listing: https://gist.github.com/38c69c0bcc2f185f90e5c56f329dc980
-
-
-
-cc @bjornfor for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40072
-base-commit: e973188bcc9f35dbd12f00c0ef5dd9240da1d9d3
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 09c677c35bda..82122335f695 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, osinfo-db-tools, intltool, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "osinfo-db-20180416";
++  name = "osinfo-db-20180502";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${name}.tar.xz";
+-    sha256 = "0qam3qbrwzrz40pikhb8y11lidpb6snsa80ym8s6hp5kh4icr1h6";
++    sha256 = "05036mpc5hapx616lfzc67xj157hw3mgyk0arv3brjcx0qmzaram";
+   };
+ 
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
