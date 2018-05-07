@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Sublime dev
-Date: Sat, 05 May 2018 13:25:40 +0000
-Message-ID: <38383.c386805607@nixpkgs.nixlore.dev>
-In-Reply-To: <38383@nixpkgs.nixlore.dev>
-References: <38383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-oracle: init at 1.1.1
+Date: Mon, 07 May 2018 09:45:58 +0000
+Message-ID: <38353.closed.1525686358@nixpkgs.nixlore.dev>
+In-Reply-To: <38353@nixpkgs.nixlore.dev>
+References: <38353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38383#issuecomment-386805607
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38353
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, sorry, fixed in 8e18b7c409600faf9b60685944a00fb1bb4f1c3f
+Closed without merging.
