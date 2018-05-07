@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sakura: 3.5.0 -> 3.6.0
-Date: Mon, 07 May 2018 04:13:23 +0000
-Message-ID: <40064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sakura: 3.5.0 -> 3.6.0
+Date: Mon, 07 May 2018 04:13:24 +0000
+Message-ID: <40064.patch.95823ad6754e@nixpkgs.nixlore.dev>
+In-Reply-To: <40064@nixpkgs.nixlore.dev>
+References: <40064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40064/commits/95823ad6754ec0ae249963321db201184e67e0ce
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/pzgl7k3a4c92m6jc7mka9jy9xrhjijdq-sakura-3.6.0/bin/.sakura-wrapped --help’ got 0 exit code
 - found 3.6.0 with grep in /nix/store/pzgl7k3a4c92m6jc7mka9jy9xrhjijdq-sakura-3.6.0
 - directory tree listing: https://gist.github.com/cc68e1af204099f1847caeb61afaf03d
-
-
-
-cc @astsmtl @codyopel for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40064
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/applications/misc/sakura/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/sakura/default.nix b/pkgs/applications/misc/sakura/default.nix
+index 7c74bb6cd459..94782bdd860f 100644
+--- a/pkgs/applications/misc/sakura/default.nix
++++ b/pkgs/applications/misc/sakura/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sakura-${version}";
+-  version = "3.5.0";
++  version = "3.6.0";
+ 
+   src = fetchurl {
+     url = "http://launchpad.net/sakura/trunk/${version}/+download/${name}.tar.bz2";
+-    sha256 = "0fhcn3540iw22l5zg3njh5z8cj0g2n9p6fvagjqa5zc323jfsc7b";
++    sha256 = "1q463qm41ym7jb3kbzjz7b6x549vmgkb70arpkhsf86yxly1y5m1";
+   };
+ 
+   nativeBuildInputs = [ cmake perl pkgconfig ];
