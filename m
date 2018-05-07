@@ -1,15 +1,15 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NetworkManager nixos: add noDns option
-Date: Mon, 07 May 2018 05:37:54 +0000
-Message-ID: <39921.c386962094@nixpkgs.nixlore.dev>
-In-Reply-To: <39921@nixpkgs.nixlore.dev>
-References: <39921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocketchat-2.10.5: initial commit
+Date: Mon, 07 May 2018 05:38:08 +0000
+Message-ID: <39604.c386962127@nixpkgs.nixlore.dev>
+In-Reply-To: <39604@nixpkgs.nixlore.dev>
+References: <39604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39921#issuecomment-386962094
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39604#issuecomment-386962127
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even better! I'll get to work! Do I keep but deprecate the old useDnsmasq option?
+So, I think we are going to want to build this from source. Have you tried using yarn2nix?
