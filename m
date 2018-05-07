@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libx86emu: 1.12 -> 1.14
-Date: Mon, 07 May 2018 09:43:56 +0000
-Message-ID: <40097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libx86emu: 1.12 -> 1.14
+Date: Mon, 07 May 2018 09:43:57 +0000
+Message-ID: <40097.patch.d813ba2dbf86@nixpkgs.nixlore.dev>
+In-Reply-To: <40097@nixpkgs.nixlore.dev>
+References: <40097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40097/commits/d813ba2dbf86042d98abf472ead0c251c7a15d73
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/1727e070918ad2877736d62030608e9a
-
-
-
-cc @bobvanderlinden for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40097
-base-commit: ac255f4612179baaa272395e56b441ca99c0b1e1
+ pkgs/development/libraries/libx86emu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libx86emu/default.nix b/pkgs/development/libraries/libx86emu/default.nix
+index b745098bd64b..bbaa6b089610 100644
+--- a/pkgs/development/libraries/libx86emu/default.nix
++++ b/pkgs/development/libraries/libx86emu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libx86emu-${version}";
+-  version = "1.12";
++  version = "1.14";
+ 
+   src = fetchFromGitHub {
+     owner = "wfeldt";
+     repo = "libx86emu";
+     rev = version;
+-    sha256 = "0dlzvwdkk0vc6qf0a0zzbxki3pig1mda8p3fa54rxqaxkwp4mqr6";
++    sha256 = "120a01jrrd4rwwjfr5f612xq9hbh35c87a6wnqn7zzw3fqydc2lw";
+   };
+ 
+   nativeBuildInputs = [ perl ];
