@@ -1,31 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mydumper: restrict to linux
-Date: Mon, 07 May 2018 08:38:01 +0000
-Message-ID: <40085.patch.9167bd48507d@nixpkgs.nixlore.dev>
-In-Reply-To: <40085@nixpkgs.nixlore.dev>
-References: <40085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.4.15 -> 1.5
+Date: Mon, 07 May 2018 08:39:46 +0000
+Message-ID: <40084.c386998724@nixpkgs.nixlore.dev>
+In-Reply-To: <40084@nixpkgs.nixlore.dev>
+References: <40084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40085/commits/9167bd48507d4a9e28540e3c105f8d93191d781e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40084#issuecomment-386998724
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/mydumper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40084&attempt_id=e6f032c5-bc96-4723-a122-055185f06014)
 
-diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
-index b6c5bfd91faa..e87878551254 100644
---- a/pkgs/tools/backup/mydumper/default.nix
-+++ b/pkgs/tools/backup/mydumper/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     description = ''High-perfomance MySQL backup tool'';
-     homepage = https://github.com/maxbube/mydumper;
-     license = licenses.gpl3;
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ izorkin ];
-   };
- }
+Attempted: mosquitto
+
+Partial log (click to expand)
+```
+[ 93%] Building C object src/CMakeFiles/mosquitto.dir/websockets.c.o
+[ 94%] Building C object src/CMakeFiles/mosquitto.dir/__/lib/will_mosq.c.o
+[ 95%] Building C object src/CMakeFiles/mosquitto.dir/bridge.c.o
+[ 96%] Linking C executable mosquitto_pub
+[ 96%] Built target mosquitto_pub
+[ 97%] Linking C executable mosquitto
+[ 97%] Built target mosquitto
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/ii4z8qgh1zsfa61gx5fr1gxidjml2vpl-mosquitto-1.5.drv' failed with exit code 2
+error: build of '/nix/store/ii4z8qgh1zsfa61gx5fr1gxidjml2vpl-mosquitto-1.5.drv' failed
+```
