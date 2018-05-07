@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsearch_extras: 0.2 -> 0.3
-Date: Mon, 07 May 2018 02:52:01 +0000
-Message-ID: <40057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsearch_extras: 0.2 -> 0.3
+Date: Mon, 07 May 2018 02:52:02 +0000
+Message-ID: <40057.patch.05161f95c9b3@nixpkgs.nixlore.dev>
+In-Reply-To: <40057@nixpkgs.nixlore.dev>
+References: <40057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40057/commits/05161f95c9b342c0888a568c2ed9717bf6a1d925
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,27 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/4cc503c3c6f22711358d01e0ae7f7d76
-
-
-
-cc @DerTim1 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40057
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/servers/sql/postgresql/tsearch_extras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/tsearch_extras/default.nix b/pkgs/servers/sql/postgresql/tsearch_extras/default.nix
+index c3a452132f28..5140ae1a228f 100644
+--- a/pkgs/servers/sql/postgresql/tsearch_extras/default.nix
++++ b/pkgs/servers/sql/postgresql/tsearch_extras/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tsearch-extras-${version}";
+-  version = "0.2";
++  version = "0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zulip";
+     repo = "tsearch_extras";
+     rev = version;
+-    sha256 = "1ivg9zn7f1ks31ixxwywifwhzxn6py8s5ky1djyxnb0s60zckfjg";
++    sha256 = "0i3i99lw80jwd4xflgdqabxmn1dnm1gm7dzf1mqv2drllxcy3yix";
+   };
+ 
+   nativenativeBuildInputs = [ pkgconfig ];
