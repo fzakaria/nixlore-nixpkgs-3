@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setup hooks are polluting NIX_LDFLAGS
-Date: Mon, 07 May 2018 19:32:22 +0000
-Message-ID: <40046.c387177205@nixpkgs.nixlore.dev>
-In-Reply-To: <40046@nixpkgs.nixlore.dev>
-References: <40046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
+Date: Mon, 07 May 2018 19:34:25 +0000
+Message-ID: <40040.rc186525368@nixpkgs.nixlore.dev>
+In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
+References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40046#issuecomment-387177205
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186525368
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/40139 should be fixed on staging.
+> diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
+> @@ -256,11 +256,7 @@ stdenv.mkDerivation ({
+> [...]
+>  
+>    # TODO(@Ericson2314): Always pass "--target" and always prefix.
+> -  configurePlatforms =
+> -    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+> -    if buildPlatform == hostPlatform && hostPlatform == targetPlatform && targetPlatform.isAarch32
+> -    then []
+> -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+> +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+
+IIRC the LD emulation thing was the actual thing that prevented it from working.
