@@ -1,10 +1,12 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <tazjin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bluemix-cli: init at 0.6.6
-Date: Mon, 07 May 2018 22:09:26 +0000
-Message-ID: <40147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bluemix-cli: init at 0.6.6
+Date: Mon, 07 May 2018 22:09:27 +0000
+Message-ID: <40147.patch.e49fc32fd245@nixpkgs.nixlore.dev>
+In-Reply-To: <40147@nixpkgs.nixlore.dev>
+References: <40147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40147/commits/e49fc32fd24556a3b3351eaf64002490525f38fe
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 Adds the (non-free, binary) IBM Bluemix CLI which is required to
 administrate IBM Bluemix services.
-
-###### Motivation for this change
-
-A friend needed access to this tool on NixOS and I used it as an example for walking him through how to package upstream binaries in Nix.
-
-Submitting because it may be useful to other people, too, though i don't intend to personally maintain version updates for this package (which I hope is fine).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/bluemix-cli/default.nix | 28 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/admin/bluemix-cli/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40147
-base-commit: ec198337c4d50e4bd94e84db6bc886d375761564
+diff --git a/pkgs/tools/admin/bluemix-cli/default.nix b/pkgs/tools/admin/bluemix-cli/default.nix
+new file mode 100644
+index 000000000000..4ddbd7f6b4d1
+--- /dev/null
++++ b/pkgs/tools/admin/bluemix-cli/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchzip }:
++
++stdenv.mkDerivation rec {
++  name = "bluemix-cli-${version}";
++  version = "0.6.6";
++
++  src = fetchzip {
++    url    = "https://clis.ng.bluemix.net/download/bluemix-cli/${version}/linux64";
++    sha256 = "1h3zh8x9681y2ag1wqp003kxlkf1qjnihh3h98wrbmr7f35rmp1x";
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bin/bluemix $out/bin
++    cp bin/bluemix-analytics $out/bin
++    cp bin/cfcli/cf $out/bin
++    chmod 0755 $out/bin/*
++  '';
++
++  meta = with lib; {
++    description  = "Administration CLI for IBM BlueMix";
++    homepage     = "https://console.bluemix.net/docs/cli/index.html";
++    downloadPage = "https://console.bluemix.net/docs/cli/reference/bluemix_cli/download_cli.html#download_install";
++    license      = licenses.unfree;
++    maintainers  = maintainers.tazjin;
++    platforms    = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d0b125b8a23..ccf2cc894707 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -831,6 +831,8 @@ with pkgs;
+ 
+   blink = callPackage ../applications/networking/instant-messengers/blink { };
+ 
++  bluemix-cli = callPackage ../tools/admin/bluemix-cli { };
++
+   libqmatrixclient = libsForQt5.callPackage ../development/libraries/libqmatrixclient { };
+ 
+   quaternion = libsForQt5.callPackage ../applications/networking/instant-messengers/quaternion { };
