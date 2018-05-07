@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unbound: 1.7.0 -> 1.7.1
-Date: Mon, 07 May 2018 03:13:21 +0000
-Message-ID: <40060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound: 1.7.0 -> 1.7.1
+Date: Mon, 07 May 2018 03:13:22 +0000
+Message-ID: <40060.patch.64bb57972c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <40060@nixpkgs.nixlore.dev>
+References: <40060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40060/commits/64bb57972c7a9bf365281f376b991fda1ebab19c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - ran ‘/nix/store/456crrnsgkrbicb54bwrwwl76n2645gq-unbound-1.7.1/bin/unbound-host help’ got 0 exit code
 - found 1.7.1 with grep in /nix/store/456crrnsgkrbicb54bwrwwl76n2645gq-unbound-1.7.1
 - directory tree listing: https://gist.github.com/ab82a0d52e5fd8bda918bbdaa6ce7609
-
-
-
-cc @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40060
-base-commit: c0a15d855e7e7c3ee664d401e70ffd4127a225e2
+ pkgs/tools/networking/unbound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index ed5c30aa42b5..d7ef54a2497d 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unbound-${version}";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchurl {
+     url = "https://unbound.net/downloads/${name}.tar.gz";
+-    sha256 = "18i6p6zqmbs9gj57mz3iwz828csaab26gb534b8wrn0kzdqr1pcl";
++    sha256 = "13b210hd200xxvaffyzqb4g58knv1sfigph70ai74lrcb3pqbq2n";
+   };
+ 
+   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
