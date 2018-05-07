@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutter: wrap `XDG_DATA_DIRS` with `hicolor-icon-theme`
-Date: Mon, 07 May 2018 10:07:08 +0000
-Message-ID: <39913.c387020029@nixpkgs.nixlore.dev>
-In-Reply-To: <39913@nixpkgs.nixlore.dev>
-References: <39913@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch --upgrade goes to tty1
+Date: Mon, 07 May 2018 11:41:36 +0000
+Message-ID: <39791.c387038965@nixpkgs.nixlore.dev>
+In-Reply-To: <39791@nixpkgs.nixlore.dev>
+References: <39791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39913#issuecomment-387020029
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39791#issuecomment-387038965
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 18.03: 92e6593b288b5d995d2037dce3f3dd1a541854be
+Might be related to #38991 somehow after all?
