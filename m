@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fanficfare: 2.23.0 -> 2.25.0
-Date: Mon, 07 May 2018 11:59:36 +0000
-Message-ID: <40114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fanficfare: 2.23.0 -> 2.25.0
+Date: Mon, 07 May 2018 11:59:37 +0000
+Message-ID: <40114.patch.7d915bd28d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <40114@nixpkgs.nixlore.dev>
+References: <40114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40114/commits/7d915bd28d4e5cc91f9d0a1dd7d14c7974698119
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,27 @@ These checks were done:
 - ran ‘/nix/store/v61hi3r06i5xxsmcdk4cs7jijflf1fxh-fanficfare-2.25.0/bin/fanficfare --version’ and found version 2.25.0
 - found 2.25.0 with grep in /nix/store/v61hi3r06i5xxsmcdk4cs7jijflf1fxh-fanficfare-2.25.0
 - directory tree listing: https://gist.github.com/a5ca8fdb686eb942eb92828f63be5af0
-
-
-
-cc @lucas8 for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40114
-base-commit: 7e542f7f3304e7e21a93e7ca867cd6505c71cebb
+ pkgs/tools/text/fanficfare/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
+index cffce8e3b883..2ebab9d63904 100644
+--- a/pkgs/tools/text/fanficfare/default.nix
++++ b/pkgs/tools/text/fanficfare/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, python27Packages }:
+ 
+ python27Packages.buildPythonApplication rec {
+-  version = "2.23.0";
++  version = "2.25.0";
+   name = "fanficfare-${version}";
+   nameprefix = "";
+ 
+   src = fetchurl {
+     url = "https://github.com/JimmXinu/FanFicFare/archive/v${version}.tar.gz";
+-    sha256 = "0589b5pg03rfv9x753cnbkz6pz508xs1n2lla3qfpagxc0pyg8i1";
++    sha256 = "1fval2jhrv3w762rmrbhbn8zj161aalvqy8n8q74yr8hzmpcvlwn";
+   };
+ 
+   propagatedBuildInputs = with python27Packages; [ beautifulsoup4 chardet html5lib html2text ];
