@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mydumper: 0.9.3 -> 0.9.5
-Date: Mon, 07 May 2018 08:37:59 +0000
-Message-ID: <40085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mydumper: 0.9.3 -> 0.9.5
+Date: Mon, 07 May 2018 08:38:00 +0000
+Message-ID: <40085.patch.201dd87507d1@nixpkgs.nixlore.dev>
+In-Reply-To: <40085@nixpkgs.nixlore.dev>
+References: <40085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40085/commits/201dd87507d1fe5d77413ae740ce3e96e8df21c4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,28 @@ These checks were done:
 - ran ‘/nix/store/agcvkgqnz979a024p7brjgrz8cgagsh0-mydumper-0.9.5/bin/myloader --help’ got 0 exit code
 - found 0.9.5 with grep in /nix/store/agcvkgqnz979a024p7brjgrz8cgagsh0-mydumper-0.9.5
 - directory tree listing: https://gist.github.com/593eb6f7d15a3b04c925f61d0dc068e7
-
-
-
-cc @izorkin for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40085
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/tools/backup/mydumper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
+index da8805bc226e..b6c5bfd91faa 100644
+--- a/pkgs/tools/backup/mydumper/default.nix
++++ b/pkgs/tools/backup/mydumper/default.nix
+@@ -2,14 +2,14 @@
+ , glib, zlib, pcre, mysql, libressl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.3";
++  version = "0.9.5";
+   name = "mydumper-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "maxbube";
+     repo   = "mydumper";
+     rev    = "v${version}";
+-    sha256 = "139v6707sxyslg7n1fii8b1ybdq50hbqhc8zf6p1cr3h2hhl6ns9";
++    sha256 = "0vbz0ri5hm6yzkrcgnaj8px6bf59myr5dbhyy7fd4cv44hr685k6";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
