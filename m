@@ -1,23 +1,31 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package `azure-cli` (aka, the new python one)
-Date: Mon, 07 May 2018 06:06:20 +0000
-Message-ID: <40073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20180416 -> 20180502
+Date: Mon, 07 May 2018 06:17:26 +0000
+Message-ID: <40072.c386968007@nixpkgs.nixlore.dev>
+In-Reply-To: <40072@nixpkgs.nixlore.dev>
+References: <40072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40073
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40072#issuecomment-386968007
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a tracking issue for packaging `azure-cli` for NixOS.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40072&attempt_id=5422446c-c4ef-4504-9e7a-82861f981051)
 
-Notes:
-* It's available on PyPi, but installing via PyPi is not supported. I'm not a python guy, so I don't know how normal this is, but the published packages don't depend on specific versions. The only way to get a full understanding of what packages are needed at a point in time is to load a docker container (hope that it's... working...) and then `pip freeze` the requirements out.
-* I'm trying to generate an overlay with `pypi2nix`, but I can't because the latest `azure-cli` seems to require pip10.
-* I'm also trying ot package an older version of `azure-cli` with `pypi2nix` but am having other troubles, as some older versions of the CLI use packages that do not have full source dist packages available on PyPi, so `pypi2nix` fails.
+The following builds were skipped because they don't evaluate on x86_64-darwin: osinfo-db
 
-I'm open to any tips or suggestions. Or at least someone confirming that an overlay might be the right approach here. (We're talking about a large number of pypi packages that are needed to put together the CLI... 129 to be precise)
+Partial log (click to expand)
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40073
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
