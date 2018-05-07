@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcue: 2.2.0 -> 2.2.1
-Date: Mon, 07 May 2018 09:44:56 +0000
-Message-ID: <40098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcue: 2.2.0 -> 2.2.1
+Date: Mon, 07 May 2018 09:44:57 +0000
+Message-ID: <40098.patch.f08e06ba2f95@nixpkgs.nixlore.dev>
+In-Reply-To: <40098@nixpkgs.nixlore.dev>
+References: <40098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40098/commits/f08e06ba2f955d7c900b6c0a18ad0102db363871
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.2.1 with grep in /nix/store/lqppvr2arq1jmmdil3519c2y7hhm0vq3-libcue-2.2.1
 - directory tree listing: https://gist.github.com/49da59ef9dfe640d50f9bc6ee72a7457
-
-
-
-cc @astsmtl for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40098
-base-commit: ac255f4612179baaa272395e56b441ca99c0b1e1
+ pkgs/development/libraries/libcue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcue/default.nix b/pkgs/development/libraries/libcue/default.nix
+index fb0f0d3d3f9c..dbc5f1cf4ec6 100644
+--- a/pkgs/development/libraries/libcue/default.nix
++++ b/pkgs/development/libraries/libcue/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libcue-${version}";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lipnitsk";
+     repo = "libcue";
+     rev = "v${version}";
+-    sha256 = "0znn9scamy1nsz1dzvsamqg46zr7ldfvpxiyzi1ss9d6gbcm0frs";
++    sha256 = "1iqw4n01rv2jyk9lksagyxj8ml0kcfwk67n79zy1r6zv1xfp5ywm";
+   };
+ 
+   nativeBuildInputs = [ cmake bison flex ];
