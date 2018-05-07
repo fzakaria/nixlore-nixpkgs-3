@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nsd: Allow to configure root zone
-Date: Mon, 07 May 2018 11:57:06 +0000
-Message-ID: <40054.c387042235@nixpkgs.nixlore.dev>
-In-Reply-To: <40054@nixpkgs.nixlore.dev>
-References: <40054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yarn2nix error handling improvements
+Date: Mon, 07 May 2018 12:35:28 +0000
+Message-ID: <39992.c387050714@nixpkgs.nixlore.dev>
+In-Reply-To: <39992@nixpkgs.nixlore.dev>
+References: <39992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40054#issuecomment-387042235
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39992#issuecomment-387050714
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally and on a production deployment. Works as expected. Thanks you very much for the change :+1:
+We don't really have a policy for that yet. But I think it's better to make a PR for both? @zimbatm @moretea
