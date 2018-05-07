@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Modular setup hooks
-Date: Mon, 07 May 2018 20:12:21 +0000
-Message-ID: <40139.c387189433@nixpkgs.nixlore.dev>
-In-Reply-To: <40139@nixpkgs.nixlore.dev>
-References: <40139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libu2f-server: 1.0.1 -> 1.1.0
+Date: Mon, 07 May 2018 20:13:43 +0000
+Message-ID: <40138.merged.1525724023@nixpkgs.nixlore.dev>
+In-Reply-To: <40138@nixpkgs.nixlore.dev>
+References: <40138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#issuecomment-387189433
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also might want to look to see if this fixes #40013. We also have a hack for inkscape having long args in a276d5160cc4b307d97261b419e183fb3a2214aa...047c9372ab1314d8e3fab13b9f21359fdf3a643c that may no longer be needed.
+Merged into master as 17fe52a6c741ec7265d402c41e9419e903126fe8.
