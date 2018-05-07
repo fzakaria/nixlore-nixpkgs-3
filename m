@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sit: 0.3.0 -> 0.3.2
-Date: Mon, 07 May 2018 15:33:29 +0000
-Message-ID: <40032.c387104393@nixpkgs.nixlore.dev>
-In-Reply-To: <40032@nixpkgs.nixlore.dev>
-References: <40032@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 15:40:57 +0000
+Message-ID: <40032.rc186462241@nixpkgs.nixlore.dev>
+In-Reply-To: <40032.patch.9f1017c67927@nixpkgs.nixlore.dev>
+References: <40032@nixpkgs.nixlore.dev> <40032.patch.9f1017c67927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40032#issuecomment-387104393
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40032#discussion_r186462241
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40032&attempt_id=be155e93-d059-46bd-a473-2069391b5bf6)
+> diff --git a/pkgs/applications/version-management/sit/default.nix b/pkgs/applications/version-management/sit/default.nix
+> @@ -1,21 +1,23 @@
+> [...]
+> +  cargoSha256 = "102haqix13nwcncng1s8qkw68spn6fhh3vysk2nbahw6f78zczqg";
+>  
+>    meta = with stdenv.lib; {
+>      description = "Serverless Information Tracker";
+> -    homepage = http://sit-it.org/;
+> +    homepage = https://sit.sh/;
+>      license = with licenses; [ asl20 /* or */ mit ];
+>      maintainers = with maintainers; [ dywedir ];
 
-Attempted: sit
-
-Partial log (click to expand)
-```
-
-
-failures:
-    repository::tests::new_named_item_dup
-
-test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
-
-error: test failed, to rerun pass '--lib'
-builder for '/nix/store/54vb2y46sn5r1vap07lbfldnmfavcmza-sit-0.3.2.drv' failed with exit code 101
-[31;1merror:[0m build of '/nix/store/54vb2y46sn5r1vap07lbfldnmfavcmza-sit-0.3.2.drv' failed
-```
+Would you like to add yourself as a maintainer since you have been most active on this package recently?
