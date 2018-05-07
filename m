@@ -1,15 +1,15 @@
 From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nsd: Allow to configure root zone
-Date: Mon, 07 May 2018 11:55:31 +0000
-Message-ID: <40054.merged.1525694131@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 11:57:06 +0000
+Message-ID: <40054.c387042235@nixpkgs.nixlore.dev>
 In-Reply-To: <40054@nixpkgs.nixlore.dev>
 References: <40054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40054#issuecomment-387042235
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e542f7f3304e7e21a93e7ca867cd6505c71cebb.
+Tested locally and on a production deployment. Works as expected. Thanks you very much for the change :+1:
