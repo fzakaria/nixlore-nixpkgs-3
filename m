@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove ~/bin from NixOS path
-Date: Mon, 07 May 2018 23:04:17 +0000
-Message-ID: <40065.c387233094@nixpkgs.nixlore.dev>
-In-Reply-To: <40065@nixpkgs.nixlore.dev>
-References: <40065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.4.15 -> 1.5
+Date: Mon, 07 May 2018 23:09:50 +0000
+Message-ID: <40084.c387234014@nixpkgs.nixlore.dev>
+In-Reply-To: <40084@nixpkgs.nixlore.dev>
+References: <40084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40065#issuecomment-387233094
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40084#issuecomment-387234014
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, users can use nix-shell shebangs to add their dependencies to their private scripts which works just as well.
-
-Also removing this is a breakage to users using `~/bin`.
+I'm not sure if we can move forward until apple releases the updated CoreFoundation sources, but I think this problem is just Libsystem. Currently we still support back to 10.10.
