@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] insomnia: 5.16.1 -> 5.16.2
-Date: Mon, 07 May 2018 10:33:09 +0000
-Message-ID: <40102.c387025565@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 10:33:19 +0000
+Message-ID: <40102.c387025602@nixpkgs.nixlore.dev>
 In-Reply-To: <40102@nixpkgs.nixlore.dev>
 References: <40102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40102#issuecomment-387025565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40102#issuecomment-387025602
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40102&attempt_id=15d54272-f83f-40e3-9e02-a8384c842288)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40102&attempt_id=1bf84bb6-1b17-4a2e-a390-c3b1001b3625)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: insomnia
+The following builds were skipped because they don't evaluate on aarch64-linux: insomnia
 
 Partial log (click to expand)
 ```
