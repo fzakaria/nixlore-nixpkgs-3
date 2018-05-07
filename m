@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldb: 1.1.31 -> 1.3.3
-Date: Mon, 07 May 2018 09:39:49 +0000
-Message-ID: <40096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldb: 1.1.31 -> 1.3.3
+Date: Mon, 07 May 2018 09:39:50 +0000
+Message-ID: <40096.patch.60cb5d153202@nixpkgs.nixlore.dev>
+In-Reply-To: <40096@nixpkgs.nixlore.dev>
+References: <40096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40096/commits/60cb5d153202b329940d3f5fbfebb9327424ade9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/mffzix64mb7vjl2kandfj05n4lz0k8fy-ldb-1.3.3/bin/ldbrename --help’ got 0 exit code
 - found 1.3.3 with grep in /nix/store/mffzix64mb7vjl2kandfj05n4lz0k8fy-ldb-1.3.3
 - directory tree listing: https://gist.github.com/c6a5cda289b4f02fa7a87af2345baf74
-
-
-
-cc @wkennington for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40096
-base-commit: 5347d8942074a6ae81a5cd5226f0f16c291b216a
+ pkgs/development/libraries/ldb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index c178f2f76a4d..356433b54eb5 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ldb-1.1.31";
++  name = "ldb-1.3.3";
+ 
+   src = fetchurl {
+     url = "mirror://samba/ldb/${name}.tar.gz";
+-    sha256 = "04d53e2ab5b35688f5ed7a4471f5b273da121016e1af0630b36a36506afaeb46"                                                                                                                                                             ;
++    sha256 = "14gsrm7dvyjpbpnc60z75j6fz2p187abm2h353lq95kx2bv70c1b"                                                                                                                                                             ;
+   };
+ 
+   outputs = [ "out" "dev" ];
