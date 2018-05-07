@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcm2ps: 8.13.20 -> 8.13.21
-Date: Mon, 07 May 2018 13:01:25 +0000
-Message-ID: <40121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcm2ps: 8.13.20 -> 8.13.21
+Date: Mon, 07 May 2018 13:01:26 +0000
+Message-ID: <40121.patch.36368d99b78a@nixpkgs.nixlore.dev>
+In-Reply-To: <40121@nixpkgs.nixlore.dev>
+References: <40121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40121/commits/36368d99b78aa0143b8dca55e569e333bd8baae1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - ran ‘/nix/store/jz4zd20m2cmgcgyixg5xc08y6srqskyv-abcm2ps-8.13.21/bin/abcm2ps -h’ got 0 exit code
 - found 8.13.21 with grep in /nix/store/jz4zd20m2cmgcgyixg5xc08y6srqskyv-abcm2ps-8.13.21
 - directory tree listing: https://gist.github.com/8743b1d2b794435906fc0d11cbfcb803
-
-
-
-cc @dotlambda for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40121
-base-commit: c50ffcef93e66696647da74a95e0eec3e7d23e7a
+ pkgs/tools/audio/abcm2ps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
+index f93231d80222..6d782fdba35c 100644
+--- a/pkgs/tools/audio/abcm2ps/default.nix
++++ b/pkgs/tools/audio/abcm2ps/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcm2ps-${version}";
+-  version = "8.13.20";
++  version = "8.13.21";
+ 
+   src = fetchFromGitHub {
+     owner = "leesavide";
+     repo = "abcm2ps";
+     rev = "v${version}";
+-    sha256 = "0zgwrclky6b1l1pd07s31azyxf4clwi3cp5x0wjix0wp78b89pbx";
++    sha256 = "03r98xdw2vdwsi726i0zb7p0ljp3fpzjl1nhzfwz57m3zmqvz6r1";
+   };
+ 
+   prePatch = ''
