@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libofx: 0.9.12 -> 0.9.13
-Date: Mon, 07 May 2018 08:50:58 +0000
-Message-ID: <40087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libofx: 0.9.12 -> 0.9.13
+Date: Mon, 07 May 2018 08:50:59 +0000
+Message-ID: <40087.patch.a45e8d962b72@nixpkgs.nixlore.dev>
+In-Reply-To: <40087@nixpkgs.nixlore.dev>
+References: <40087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40087/commits/a45e8d962b72287a977456d529394d55043de500
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +29,25 @@ These checks were done:
 - ran ‘/nix/store/3yhk4sd6brh5z7ksmhw9sznflcc3bl8s-libofx-0.9.13/bin/ofxdump --version’ and found version 0.9.13
 - found 0.9.13 with grep in /nix/store/3yhk4sd6brh5z7ksmhw9sznflcc3bl8s-libofx-0.9.13
 - directory tree listing: https://gist.github.com/408d21f6a77f49bceb283d4730ff7884
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40087
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/development/libraries/libofx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libofx/default.nix b/pkgs/development/libraries/libofx/default.nix
+index 1c8f33d82f72..86166ec608fd 100644
+--- a/pkgs/development/libraries/libofx/default.nix
++++ b/pkgs/development/libraries/libofx/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, opensp, pkgconfig, libxml2, curl }:
+         
+ stdenv.mkDerivation rec {
+-  name = "libofx-0.9.12";
++  name = "libofx-0.9.13";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libofx/${name}.tar.gz";
+-    sha256 = "0wvkgffq9qjhjrggg8r1nbhmw65j3lcl4y4cdpmmkrqiz9ia0py1";
++    sha256 = "1r60pj1jn269mk4s4025qxllkzgvnbw5r3vby8j2ry5svmygksjp";
+   };
+ 
+   configureFlags = [ "--with-opensp-includes=${opensp}/include/OpenSP" ];
