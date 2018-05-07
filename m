@@ -1,8 +1,8 @@
 From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerline-rs: fix stuff
-Date: Mon, 07 May 2018 05:29:07 +0000
-Message-ID: <40033.closed.1525670947@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 05:33:03 +0000
+Message-ID: <40033.reopened.1525671183@nixpkgs.nixlore.dev>
 In-Reply-To: <40033@nixpkgs.nixlore.dev>
 References: <40033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
