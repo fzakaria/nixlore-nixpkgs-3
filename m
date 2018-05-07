@@ -1,34 +1,42 @@
-From: "helinko" <helinko@users.noreply.github.com>
+From: "Risto Helinko" <risto.helinko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libu2f-server: 1.0.1 -> 1.1.0
-Date: Mon, 07 May 2018 18:18:36 +0000
-Message-ID: <40138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libu2f-server: 1.0.1 -> 1.1.0
+Date: Mon, 07 May 2018 18:18:37 +0000
+Message-ID: <40138.patch.1bcd9c48fc30@nixpkgs.nixlore.dev>
+In-Reply-To: <40138@nixpkgs.nixlore.dev>
+References: <40138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40138/commits/1bcd9c48fc30b02bc5565f01aaca4d3a9fb5178f
 X-GitHub-Login: helinko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple upgrade, also the previous version is broken at least with pam_u2f (see issues [1](https://github.com/Yubico/pam-u2f/issues/80) and [2](https://github.com/Yubico/pam-u2f/issues/93))
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libu2f-server/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-cc @philandstuff
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40138
-base-commit: 0b04ed61771d9f4848347d468b73ed581d43f847
+diff --git a/pkgs/development/libraries/libu2f-server/default.nix b/pkgs/development/libraries/libu2f-server/default.nix
+index 5d7da127c2a9..6140c13e493d 100644
+--- a/pkgs/development/libraries/libu2f-server/default.nix
++++ b/pkgs/development/libraries/libu2f-server/default.nix
+@@ -1,15 +1,14 @@
+-{ stdenv, fetchurl, pkgconfig, json_c, openssl, check }:
++{ stdenv, fetchurl, pkgconfig, json_c, openssl, check, file, help2man, which, gengetopt }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libu2f-server-1.0.1";
+-
++  name = "libu2f-server-1.1.0";
+   src = fetchurl {
+     url = "https://developers.yubico.com/libu2f-server/Releases/${name}.tar.xz";
+-    sha256 = "0vhzixz1s629qv9dpdj6b7fxfyxnr5j2vx2cq9q6v790a68ga656";
++    sha256 = "0xx296nmmqa57w0v5p2kasl5zr1ms2gh6qi4lhv6xvzbmjp3rkcd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ json_c openssl check ];
++  buildInputs = [ json_c openssl check file help2man which gengetopt ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://developers.yubico.com/libu2f-server/;
