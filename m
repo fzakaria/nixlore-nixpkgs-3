@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepass: 2.38 -> 2.39
-Date: Mon, 07 May 2018 10:24:58 +0000
-Message-ID: <40104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepass: 2.38 -> 2.39
+Date: Mon, 07 May 2018 10:24:59 +0000
+Message-ID: <40104.patch.528538f09a28@nixpkgs.nixlore.dev>
+In-Reply-To: <40104@nixpkgs.nixlore.dev>
+References: <40104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40104/commits/528538f09a28238daaf9aa3e832a24a2e97d4cdb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/0w1c39pg7347dwhkwz3b5jizzzc5v885-keepass-2.39/bin/keepass --help’ got 0 exit code
 - found 2.39 with grep in /nix/store/0w1c39pg7347dwhkwz3b5jizzzc5v885-keepass-2.39
 - directory tree listing: https://gist.github.com/da7324a17ad7e95a053f6a2655ec07bc
-
-
-
-cc @AndrewMorsillo @obadz @joncojonathan @jraygauthier for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40104
-base-commit: 066a731acd71bbe9b3390ab30c6928191cd315a4
+ pkgs/applications/misc/keepass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
+index 5e492fc621fe..8676ba70858f 100644
+--- a/pkgs/applications/misc/keepass/default.nix
++++ b/pkgs/applications/misc/keepass/default.nix
+@@ -3,11 +3,11 @@
+ 
+ with builtins; buildDotnetPackage rec {
+   baseName = "keepass";
+-  version = "2.38";
++  version = "2.39";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/keepass/KeePass-${version}-Source.zip";
+-    sha256 = "0m33gfpvv01xc28k4rrc8llbyk6qanm9rsqcnv8ydms0cr78dbbk";
++    sha256 = "05mrbzlkr2h42cls6xhas76dg8kyic4fijwckrh0b0qv5pp71c11";
+   };
+ 
+   sourceRoot = ".";
