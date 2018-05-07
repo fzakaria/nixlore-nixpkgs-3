@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 1.2.1 -> 1.3.0
-Date: Mon, 07 May 2018 04:43:16 +0000
-Message-ID: <40067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 1.2.1 -> 1.3.0
+Date: Mon, 07 May 2018 04:43:17 +0000
+Message-ID: <40067.patch.871bffd98f41@nixpkgs.nixlore.dev>
+In-Reply-To: <40067@nixpkgs.nixlore.dev>
+References: <40067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40067/commits/871bffd98f41aa0e9d49fcabf74909b227366581
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,27 @@ These checks were done:
 - ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/.qutebrowser-wrapped --help’ got 0 exit code
 - found 1.3.0 with grep in /nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0
 - directory tree listing: https://gist.github.com/b9f575b232cde51598aeed723a03f7ec
-
-
-
-cc @jagajaga for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40067
-base-commit: e4997af72bc08c0a8bd0785172a69310fbefc441
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 2e31f625f2e7..0cebdd62140c 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -29,13 +29,13 @@ let
+ in python3Packages.buildPythonApplication rec {
+   name = "qutebrowser-${version}${versionPostfix}";
+   namePrefix = "";
+-  version = "1.2.1";
++  version = "1.3.0";
+   versionPostfix = "";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "1svbski378x276033v07jailm81b0i6hxdakbiqkwvgh6hkczrhw";
++    sha256 = "159h669x60pfla71zx28wnrik8rvsrw5i8kbd3xccynk6klm3kw3";
+   };
+ 
+   # Needs tox
