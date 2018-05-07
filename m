@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dash: 0.5.9.1 -> 0.5.10
-Date: Mon, 07 May 2018 11:32:25 +0000
-Message-ID: <40111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dash: 0.5.9.1 -> 0.5.10
+Date: Mon, 07 May 2018 11:32:26 +0000
+Message-ID: <40111.patch.95e317bf54ed@nixpkgs.nixlore.dev>
+In-Reply-To: <40111@nixpkgs.nixlore.dev>
+References: <40111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40111/commits/95e317bf54ed5b78dafc4aa873615f33d123d714
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/ac71c74097484baeb4301fc8048b372d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40111
-base-commit: ce0be6a72516bde240e7eb6686104c0f9d6e948b
+ pkgs/shells/dash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
+index 1de2a52634bc..5f26801ca6d3 100644
+--- a/pkgs/shells/dash/default.nix
++++ b/pkgs/shells/dash/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dash-0.5.9.1";
++  name = "dash-0.5.10";
+ 
+   src = fetchurl {
+     url = "http://gondor.apana.org.au/~herbert/dash/files/${name}.tar.gz";
+-    sha256 = "5ecd5bea72a93ed10eb15a1be9951dd51b52e5da1d4a7ae020efd9826b49e659";
++    sha256 = "1arimvc9zcghhb3nin9z3yr5706vxfri4a9r3j9j9d0n676f0w5d";
+   };
+ 
+   hardeningDisable = [ "format" ];
