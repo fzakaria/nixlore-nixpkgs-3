@@ -1,25 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: remove legacy packages
-Date: Mon, 07 May 2018 17:42:26 +0000
-Message-ID: <40132.c387144899@nixpkgs.nixlore.dev>
-In-Reply-To: <40132@nixpkgs.nixlore.dev>
-References: <40132@nixpkgs.nixlore.dev>
+Subject: Re: Curl progress output gets mangled while running nixos-rebuild
+Date: Mon, 07 May 2018 17:45:32 +0000
+Message-ID: <40130.c387145810@nixpkgs.nixlore.dev>
+In-Reply-To: <40130@nixpkgs.nixlore.dev>
+References: <40130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40132#issuecomment-387144899
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40130#issuecomment-387145810
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40132&attempt_id=b45225f2-8185-4952-9a92-db786ab97014)
-
-Attempted: emacs
-
-Partial log (click to expand)
-```
-these paths will be fetched (42.35 MiB download, 137.14 MiB unpacked):
-  /nix/store/7s08zqnrv78lr6fhrvajm1gxnx8hbs8p-emacs-25.3
-copying path '/nix/store/7s08zqnrv78lr6fhrvajm1gxnx8hbs8p-emacs-25.3' from 'https://cache.nixos.org'...
-/nix/store/7s08zqnrv78lr6fhrvajm1gxnx8hbs8p-emacs-25.3
-```
+That is a known issue. I think it occurs when you have Nix 1.x client and Nix 2.x daemon. It should be fixed when you have upgraded to 18.03.
