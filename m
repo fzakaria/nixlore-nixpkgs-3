@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eventstore: 4.1.0 -> 4.1.1
-Date: Mon, 07 May 2018 11:34:48 +0000
-Message-ID: <40112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eventstore: 4.1.0 -> 4.1.1
+Date: Mon, 07 May 2018 11:34:49 +0000
+Message-ID: <40112.patch.f762c7b19671@nixpkgs.nixlore.dev>
+In-Reply-To: <40112@nixpkgs.nixlore.dev>
+References: <40112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40112/commits/f762c7b19671d9107b5c18d7421a510c0be24ff9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,26 @@ These checks were done:
 - ran ‘/nix/store/sv7b0cs1a4vhh5zs4a0ync4rhs0az7gi-EventStore-4.1.1/bin/clusternode --help’ got 0 exit code
 - found 4.1.1 with grep in /nix/store/sv7b0cs1a4vhh5zs4a0ync4rhs0az7gi-EventStore-4.1.1
 - directory tree listing: https://gist.github.com/952ce30807022dab867694094dd49497
-
-
-
-cc @puffnfresh for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40112
-base-commit: ce0be6a72516bde240e7eb6686104c0f9d6e948b
+ pkgs/servers/nosql/eventstore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/eventstore/default.nix b/pkgs/servers/nosql/eventstore/default.nix
+index 3ec00dfa16e7..f97a3a5c1842 100644
+--- a/pkgs/servers/nosql/eventstore/default.nix
++++ b/pkgs/servers/nosql/eventstore/default.nix
+@@ -5,12 +5,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "EventStore-${version}";
+-  version = "4.1.0";
++  version = "4.1.1";
+   src = fetchFromGitHub {
+     owner  = "EventStore";
+     repo   = "EventStore";
+     rev    = "oss-v${version}";
+-    sha256 = "0mvjz327kfg157fwvy8xkkf5h0g3v373pfwr70cslsy96n45jp10";
++    sha256 = "1069ncb9ps1wi71yw1fzkfd9rfsavccw8xj3a3miwd9x72w8636f";
+   };
+ 
+   buildPhase = ''
