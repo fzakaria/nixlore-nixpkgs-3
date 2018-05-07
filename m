@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tamarin-prover: Fix compile issues
-Date: Mon, 07 May 2018 12:45:28 +0000
-Message-ID: <40113.c387053047@nixpkgs.nixlore.dev>
-In-Reply-To: <40113@nixpkgs.nixlore.dev>
-References: <40113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.22.1 -> 3.23.0
+Date: Mon, 07 May 2018 12:46:32 +0000
+Message-ID: <40119.c387053308@nixpkgs.nixlore.dev>
+In-Reply-To: <40119@nixpkgs.nixlore.dev>
+References: <40119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40113#issuecomment-387053047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40119#issuecomment-387053308
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40113&attempt_id=660a37f2-df5c-4963-80d4-e41391626fdb)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40119&attempt_id=9a22a40b-b820-4176-9076-5db0240781fd)
 
-Attempted: tamarin-prover
+Attempted: calibre
 
 Partial log (click to expand)
 ```
-installing
-Installing executable tamarin-prover in /nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1/bin
-Warning: The directory
-/nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1/bin is not in
-the system search path.
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1/lib  /nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1/bin
-patching script interpreter paths in /nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1
-/nix/store/35frawdcyc50qg46b8f4r6avraf9pj9c-tamarin-prover-1.3.1
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.ebook-viewer-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.fetch-ebook-metadata-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.lrf2lrs-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.lrfviewer-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.lrs2lrf-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.markdown-calibre-wrapped
+Wrapping program /nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0/bin/.web2disk-wrapped
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/zf76df09nymf63xn3n95r0rhgw02qqn8-calibre-3.23.0
 ```
