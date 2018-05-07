@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmd: 6.2.0 -> 6.3.0
-Date: Mon, 07 May 2018 05:51:36 +0000
-Message-ID: <40071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmd: 6.2.0 -> 6.3.0
+Date: Mon, 07 May 2018 05:51:37 +0000
+Message-ID: <40071.patch.94315d07f432@nixpkgs.nixlore.dev>
+In-Reply-To: <40071@nixpkgs.nixlore.dev>
+References: <40071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40071/commits/94315d07f432f77461415087df71e9638be39e90
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 6.3.0 with grep in /nix/store/12qshljzfqb92vr12gm03p641ljmzasb-pmd-6.3.0
 - directory tree listing: https://gist.github.com/3172d5a09b7c81f7fa86a30c71e4fd4d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40071
-base-commit: e973188bcc9f35dbd12f00c0ef5dd9240da1d9d3
+ pkgs/development/tools/analysis/pmd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/pmd/default.nix b/pkgs/development/tools/analysis/pmd/default.nix
+index 83da9926170a..6f908128e599 100644
+--- a/pkgs/development/tools/analysis/pmd/default.nix
++++ b/pkgs/development/tools/analysis/pmd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pmd-${version}";
+-  version = "6.2.0";
++  version = "6.3.0";
+ 
+   buildInputs = [ unzip ];
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pmd/pmd-bin-${version}.zip";
+-    sha256 = "12j6m6lhp4xw27x0x8jcy0vlwbanjwks7w6zl56xihv6r8cm40fz";
++    sha256 = "09x6mpqz4z583lvliipkmvlv3qmmwi7zjzgfjhwyp27faf2pz1ym";
+   };
+ 
+   installPhase = ''
