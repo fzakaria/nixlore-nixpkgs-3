@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.phonenumbers: 8.9.3 -> 8.9.5
-Date: Mon, 07 May 2018 20:34:47 +0000
-Message-ID: <40135.c387196916@nixpkgs.nixlore.dev>
-In-Reply-To: <40135@nixpkgs.nixlore.dev>
-References: <40135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock/i3lock-color: meta: improve description
+Date: Mon, 07 May 2018 20:37:07 +0000
+Message-ID: <40142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40135#issuecomment-387196916
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40142
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40135&attempt_id=d52a89ca-264b-4272-8e00-2c71825a9c20)
+###### Motivation for this change
 
-Attempted: python27Packages.phonenumbers, python36Packages.phonenumbers
+i3lock-color currently has the exactly same description as i3lock; and both do not have a long description, so:
 
-Partial log (click to expand)
-```
-testVoicemail (tests.examplenumberstest.ExampleNumbersTest) ... ok
-testVoip (tests.examplenumberstest.ExampleNumbersTest) ... ok
-testWhitespaceInNationalPrefixForParsing (tests.examplenumberstest.ExampleNumbersTest) ... ok
+- i3lock-color: extend description to differ from i3lock
+- i3lock/i3lock-color: add long description (so you know what it does before installing it)
+- i3lock-color: fix homepage to point to the i3lock-color-github-page
 
-----------------------------------------------------------------------
-Ran 27 tests in 27.593s
+###### Things done
 
-OK
-/nix/store/0x0im51ddlhv07rrhaww6apmqqlzgd3p-python2.7-phonenumbers-8.9.5
-/nix/store/p0imgnzp0zc3fic6n11ar2lcagbyjq1c-python3.6-phonenumbers-8.9.5
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @garbas @malyn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40142
+base-commit: b1f064c9cbd1338aeb9be0bc0ba65635521b95a7
