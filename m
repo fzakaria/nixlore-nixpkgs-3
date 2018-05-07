@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbedtls: 2.8.0 -> 2.9.0
-Date: Mon, 07 May 2018 07:14:39 +0000
-Message-ID: <40076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: 2.8.0 -> 2.9.0
+Date: Mon, 07 May 2018 07:14:40 +0000
+Message-ID: <40076.patch.7c8d500825ac@nixpkgs.nixlore.dev>
+In-Reply-To: <40076@nixpkgs.nixlore.dev>
+References: <40076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40076/commits/7c8d500825ac1a0294ca7275d2a89345443dd823
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -73,11 +75,27 @@ These checks were done:
 - ran ‘/nix/store/3k23m5xwfjjwmyj7q311blpk4wl204ks-mbedtls-2.9.0/bin/mbedtls_req_app help’ got 0 exit code
 - found 2.9.0 with grep in /nix/store/3k23m5xwfjjwmyj7q311blpk4wl204ks-mbedtls-2.9.0
 - directory tree listing: https://gist.github.com/fc0f8e7848649388caae66bddc561fb8
-
-
-
-cc @wkennington @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40076
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/development/libraries/mbedtls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
+index 8c2a2a694b03..bd10824bfa1e 100644
+--- a/pkgs/development/libraries/mbedtls/default.nix
++++ b/pkgs/development/libraries/mbedtls/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mbedtls-2.8.0";
++  name = "mbedtls-2.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ARMmbed";
+     repo = "mbedtls";
+     rev = name;
+-    sha256 = "1pnwmy0qg8g9lz26fpr5fzpvrdjm59winxpwdjfp6d62qxdjbgmn";
++    sha256 = "1pb1my8wwa757hvd06qwidkj58fa1wayf16g98q600xhya5fj3vx";
+   };
+ 
+   nativeBuildInputs = [ perl ];
