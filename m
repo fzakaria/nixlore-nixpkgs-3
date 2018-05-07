@@ -1,34 +1,36 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase-gui: fix kbfs mount path check
-Date: Mon, 07 May 2018 08:08:03 +0000
-Message-ID: <40080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase-gui: fix kbfs mount path check
+Date: Mon, 07 May 2018 08:08:04 +0000
+Message-ID: <40080.patch.90a9a04f7863@nixpkgs.nixlore.dev>
+In-Reply-To: <40080@nixpkgs.nixlore.dev>
+References: <40080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40080/commits/90a9a04f7863f705ec831639fa4d936db89a5d03
 X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #31261
-keybase-gui did not work out of the box with the default configuration of the keybase nixos service.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/gui.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40080
-base-commit: 5347d8942074a6ae81a5cd5226f0f16c291b216a
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 1d50f5498c83..e76f9f75024f 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -70,10 +70,9 @@ stdenv.mkDerivation rec {
+       checkFailed
+     fi
+ 
+-    ${utillinuxMinimal}/bin/mountpoint /keybase &>/dev/null
+-    if [ "\$?" -ne "0" ]; then
+-      echo "Keybase is not mounted to /keybase." >&2
+-      echo "You might need to run: kbfsfuse /keybase" >&2
++    if [ -z "\$(keybase status | grep kbfsfuse)" ]; then
++      echo "Could not find kbfsfuse client in keybase status." >&2
++      echo "You might need to run: kbfsfuse" >&2
+       checkFailed
+     fi
+ 
