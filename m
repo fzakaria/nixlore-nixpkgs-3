@@ -1,74 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/tests/mongodb: rewrite with python
-Date: Mon, 07 May 2018 08:24:58 +0000
-Message-ID: <40082.patch.2934f0464161@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/release-notes: mention mongodb update
+Date: Mon, 07 May 2018 08:24:59 +0000
+Message-ID: <40082.patch.b65ff5d45572@nixpkgs.nixlore.dev>
 In-Reply-To: <40082@nixpkgs.nixlore.dev>
 References: <40082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082/commits/2934f0464161d01aebb347080d5ccb05bd03200d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082/commits/b65ff5d455724d58cf761c854e4c453aa60ff1d8
 X-GitHub-Login: jarjee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perl-based VM tests are deprecated.
 ---
- nixos/tests/mongodb.nix | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ nixos/doc/manual/release-notes/rl-2003.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
-index dfb23ce6c0db..ee7fc50f7ecc 100644
---- a/nixos/tests/mongodb.nix
-+++ b/nixos/tests/mongodb.nix
-@@ -1,6 +1,6 @@
- # This test start mongodb, runs a query using mongo shell
- 
--import ./make-test.nix ({ pkgs, ... }:
-+import ./make-test-python.nix ({ pkgs, ... }:
-   let
-     testQuery = pkgs.writeScript "nixtest.js" ''
-       db.greetings.insert({ "greeting": "hello" });
-@@ -8,14 +8,20 @@ import ./make-test.nix ({ pkgs, ... }:
-     '';
- 
-     runMongoDBTest = pkg: ''
--      $node->execute("(rm -rf data || true) && mkdir data");
--      $node->execute("${pkg}/bin/mongod --fork --logpath logs --dbpath data");
--      $node->waitForOpenPort(27017);
-+      node.execute("(rm -rf data || true) && mkdir data")
-+      node.execute(
-+          "${pkg}/bin/mongod --fork --logpath logs --dbpath data"
-+      )
-+      node.wait_for_open_port(27017)
- 
--      $node->succeed("mongo ${testQuery}") =~ /hello/ or die;
-+      assert "hello" in node.succeed(
-+          "mongo ${testQuery}"
-+      )
- 
--      $node->execute("${pkg}/bin/mongod --shutdown --dbpath data");
--      $node->waitForClosedPort(27017);
-+      node.execute(
-+          "${pkg}/bin/mongod --shutdown --dbpath data"
-+      )
-+      node.wait_for_closed_port(27017)
-     '';
- 
-   in {
-@@ -34,9 +40,13 @@ import ./make-test.nix ({ pkgs, ... }:
-       };
-     };
- 
--    testScript = "$node->start;" 
-+    testScript = ''
-+      node.start()
-+    ''
- #      + runMongoDBTest pkgs.mongodb-3_4
-       + runMongoDBTest pkgs.mongodb-3_6 
-       + runMongoDBTest pkgs.mongodb-4_0
--      + "$node->shutdown;";
-+      + ''
-+        node.shutdown()
-+      '';
-   })
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index 02d05dec0a2b..7674b0a5c0de 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -825,6 +825,11 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+     not <command>systemd-networkd</command>.
+    </para>
+   </listitem>
++  <listitem>
++   <para>
++    <package>mongodb</package> has been updated to version <literal>3.4.24</literal>.
++   </para>
++  </listitem>
+   </itemizedlist>
+  </section>
+ </section>
