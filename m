@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mbedtls: remove darwin patch
-Date: Mon, 07 May 2018 18:19:22 +0000
-Message-ID: <40137.c387155828@nixpkgs.nixlore.dev>
+Date: Mon, 07 May 2018 18:19:25 +0000
+Message-ID: <40137.c387155841@nixpkgs.nixlore.dev>
 In-Reply-To: <40137@nixpkgs.nixlore.dev>
 References: <40137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40137#issuecomment-387155828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40137#issuecomment-387155841
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40137&attempt_id=9f488793-1d39-4053-bea9-c3870f77d3d7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40137&attempt_id=2ecfafcd-5ae7-4584-aaa1-9624a547ad53)
 
 Attempted: mbedtls
 
 Partial log (click to expand)
 ```
-test_suite_x509parse .............................................. PASS
-test_suite_x509write .............................................. PASS
-test_suite_xtea ................................................... PASS
-------------------------------------------------------------------------
-PASSED (60 suites, 6533 tests run)
-installing
-install flags: install SHELL=/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash SHARED=1 DLEXT=dylib DESTDIR=\$\{out\}
-error: install_name_tool: input file: /nix/store/l8lhmxa12nxax6y8iy0f111fx0xvjhis-mbedtls-2.9.0/bin/mbedtls_udp_proxy_wrapper.sh is not a Mach-O file
-builder for '/nix/store/wvwwddppzyspy005lav3hwcfdz7ssc41-mbedtls-2.9.0.drv' failed with exit code 1
-error: build of '/nix/store/wvwwddppzyspy005lav3hwcfdz7ssc41-mbedtls-2.9.0.drv' failed
+shrinking /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/bin/mbedtls_crypt_and_hash
+shrinking /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/bin/mbedtls_aescrypt2
+shrinking /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/lib/libmbedcrypto.so.2
+shrinking /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/lib/libmbedx509.so.0
+shrinking /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/lib/libmbedtls.so.10
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/lib  /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0/bin
+patching script interpreter paths in /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0
+checking for references to /build in /nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0...
+/nix/store/sc3f4vly43565g0arrdkg15dr7nbawis-mbedtls-2.9.0
 ```
