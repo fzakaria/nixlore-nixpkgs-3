@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.1.0 -> 5.1.1
-Date: Mon, 07 May 2018 14:10:50 +0000
-Message-ID: <40127.c387077110@nixpkgs.nixlore.dev>
-In-Reply-To: <40127@nixpkgs.nixlore.dev>
-References: <40127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzflag: 2.4.12 -> 2.4.14
+Date: Mon, 07 May 2018 14:24:32 +0000
+Message-ID: <40126.c387081451@nixpkgs.nixlore.dev>
+In-Reply-To: <40126@nixpkgs.nixlore.dev>
+References: <40126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40127#issuecomment-387077110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40126#issuecomment-387081451
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40127&attempt_id=1cdc42d3-8534-4aec-b268-a7e679a802ae)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40126&attempt_id=7a67d8a8-39bf-4d80-b37f-6e644fce5e99)
 
-Attempted: grafana
+Attempted: bzflag
 
 Partial log (click to expand)
 ```
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/blocks/graphite1/conf/usr/local/bin/manage.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/blocks/smtp/bootstrap.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/debtest/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/buildcontainer/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/buildcontainer/run_circle.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/buildcontainer/build_circle.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docker/create_docker_compose.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1/share/go/src/github.com/grafana/grafana/docs/publish.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/bj4v1hvk0yd2fi1zscqdwcl704qsvrbr-grafana-5.1.1...
+shrinking /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/lib/bzflag/airspawn.so
+shrinking /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/bin/bzadmin
+shrinking /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/bin/bzflag
+shrinking /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/bin/bzfs
+gzipping man pages under /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/share/man/
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/lib  /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14/bin
+patching script interpreter paths in /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14
+checking for references to /build in /nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14...
+/nix/store/50amxwx604bipw8x4fj85mrh50v2p47j-bzflag-2.4.14
 ```
