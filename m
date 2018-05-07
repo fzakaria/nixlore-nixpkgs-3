@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosquitto: 1.4.15 -> 1.5
-Date: Mon, 07 May 2018 08:26:40 +0000
-Message-ID: <40084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosquitto: 1.4.15 -> 1.5
+Date: Mon, 07 May 2018 08:26:41 +0000
+Message-ID: <40084.patch.4eb64c18f83c@nixpkgs.nixlore.dev>
+In-Reply-To: <40084@nixpkgs.nixlore.dev>
+References: <40084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40084/commits/4eb64c18f83c5b4074f2ccdf0a80d732cf462551
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.5 with grep in /nix/store/as2pydzjjv8n7lqa6q2pr5n8bj265vd4-mosquitto-1.5
 - directory tree listing: https://gist.github.com/b5c8179ef176366fe98c4f442ce66385
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40084
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/servers/mqtt/mosquitto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+index bce69370d2bd..25b7d8410ebe 100644
+--- a/pkgs/servers/mqtt/mosquitto/default.nix
++++ b/pkgs/servers/mqtt/mosquitto/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mosquitto";
+-  version = "1.4.15";
++  version = "1.5";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "http://mosquitto.org/files/source/mosquitto-${version}.tar.gz";
+-    sha256 = "10wsm1n4y61nz45zwk4zjhvrfd86r2cq33370m5wjkivb8j3wfvx";
++    sha256 = "08bf939pf4pq4x4y73q5xagj6igfa2vdyyxnhbjnywvcj1m61jc0";
+   };
+ 
+   buildInputs = [ openssl libuuid libwebsockets c-ares libuv ]
