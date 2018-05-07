@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syslogng: 3.14.1 -> 3.15.1
-Date: Mon, 07 May 2018 03:49:09 +0000
-Message-ID: <40062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslogng: 3.14.1 -> 3.15.1
+Date: Mon, 07 May 2018 03:49:10 +0000
+Message-ID: <40062.patch.d43bd295b4e6@nixpkgs.nixlore.dev>
+In-Reply-To: <40062@nixpkgs.nixlore.dev>
+References: <40062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40062/commits/d43bd295b4e6e7591f2a9eed6803af1b8646bbf9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,25 @@ These checks were done:
 - ran ‘/nix/store/dwmr0h5zbh22ijcwcsg74m301hg8hab9-syslog-ng-3.15.1/bin/syslog-ng-debun help’ got 0 exit code
 - found 3.15.1 with grep in /nix/store/dwmr0h5zbh22ijcwcsg74m301hg8hab9-syslog-ng-3.15.1
 - directory tree listing: https://gist.github.com/e99978b52b48e592a7c12121b246128c
-
-
-
-cc @rickynils @fpletz for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40062
-base-commit: 2b499afa63f01473a19c7166c1f3750fa45a1bab
+ pkgs/tools/system/syslog-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
+index b356cd1d484a..b47f5c98c4d2 100644
+--- a/pkgs/tools/system/syslog-ng/default.nix
++++ b/pkgs/tools/system/syslog-ng/default.nix
+@@ -11,11 +11,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+-  version = "3.14.1";
++  version = "3.15.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/balabit/${pname}/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "0i79qib47cwg6kd5h4w277h942d6ahb1aj09243rlallr46jci82";
++    sha256 = "1vzrg6s30wc2as2s42h7a1qvyxqx26nq895r9y75aasfcwlbvnm2";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which ];
