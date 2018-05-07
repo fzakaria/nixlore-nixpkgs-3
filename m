@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 22.0.0 -> 23.0.0
-Date: Mon, 07 May 2018 08:09:04 +0000
-Message-ID: <40081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 22.0.0 -> 23.0.0
+Date: Mon, 07 May 2018 08:09:05 +0000
+Message-ID: <40081.patch.fe3df5bd50ca@nixpkgs.nixlore.dev>
+In-Reply-To: <40081@nixpkgs.nixlore.dev>
+References: <40081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40081/commits/fe3df5bd50caba5659909b94632c3ddbad0899b6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,11 +31,27 @@ These checks were done:
 - ran ‘/nix/store/k4lfj957aamgj0nav6mvb43zmzx7xip8-mkvtoolnix-23.0.0/bin/mkvtoolnix-gui --help’ got 0 exit code
 - found 23.0.0 with grep in /nix/store/k4lfj957aamgj0nav6mvb43zmzx7xip8-mkvtoolnix-23.0.0
 - directory tree listing: https://gist.github.com/659909909b82ce86f9ec71f713bc7c6b
-
-
-
-cc @codyopel @fuuzetsu @rnhmjoj for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40081
-base-commit: 903ae1ea14911ea27f980298c84bd7d1e097e414
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 3a3a009d18f1..544e4917f453 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -12,13 +12,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mkvtoolnix-${version}";
+-  version = "22.0.0";
++  version = "23.0.0";
+ 
+   src = fetchFromGitLab {
+     owner  = "mbunkus";
+     repo   = "mkvtoolnix";
+     rev    = "release-${version}";
+-    sha256 = "07nggqkpl6dkfcqli8y9dn0jbznldz03nqj2l3fgj3vhqa0phlab";
++    sha256 = "13n2jvwws87bws483dncvhf9vqsjy3l0lxh7x741g71075299w73";
+   };
+ 
+   nativeBuildInputs = [
