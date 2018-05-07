@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: 0.14.1 -> 0.14.2
-Date: Mon, 07 May 2018 13:22:01 +0000
-Message-ID: <40068.merged.1525699321@nixpkgs.nixlore.dev>
-In-Reply-To: <40068@nixpkgs.nixlore.dev>
-References: <40068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-obsidian: restrict platforms to linux
+Date: Mon, 07 May 2018 13:22:32 +0000
+Message-ID: <40123.c387062927@nixpkgs.nixlore.dev>
+In-Reply-To: <40123@nixpkgs.nixlore.dev>
+References: <40123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40068
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40123#issuecomment-387062927
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7e4c5ebb4a9209eebcaf420b8a12d18a1bbe5df.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40123&attempt_id=d80d420b-8ba9-4dba-a541-9b67b4cb9ba9)
+
+Attempted: iconpack-obsidian
+
+Partial log (click to expand)
+```
+/nix/store/rzh2hl94zipw5pnmmr519wpz8wahvs4m-iconpack-obsidian-4.0.1
+```
