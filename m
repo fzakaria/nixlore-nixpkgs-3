@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alembic: 1.7.7 -> 1.7.8
-Date: Mon, 07 May 2018 13:19:38 +0000
-Message-ID: <40124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alembic: 1.7.7 -> 1.7.8
+Date: Mon, 07 May 2018 13:19:39 +0000
+Message-ID: <40124.patch.346c2940a864@nixpkgs.nixlore.dev>
+In-Reply-To: <40124@nixpkgs.nixlore.dev>
+References: <40124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40124/commits/346c2940a864f25f5c9525d187d91881203bb80b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,27 @@ These checks were done:
 - ran ‘/nix/store/7w88c8acygk8igrg5s6snyzhyf13mjbj-alembic-1.7.8-bin/bin/abcconvert --help’ got 0 exit code
 - found 1.7.8 with grep in /nix/store/7w88c8acygk8igrg5s6snyzhyf13mjbj-alembic-1.7.8-bin
 - directory tree listing: https://gist.github.com/0d7ea213b28bd60d9e8cfe5bfbaa4363
-
-
-
-cc @guibou for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40124
-base-commit: 5fbe5a641fff7e4b48a9c736d9ec3b8e40a9ccb9
+ pkgs/development/libraries/alembic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
+index 2276264e03f1..015c48d01411 100644
+--- a/pkgs/development/libraries/alembic/default.nix
++++ b/pkgs/development/libraries/alembic/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec
+ {
+   name = "alembic-${version}";
+-  version = "1.7.7";
++  version = "1.7.8";
+ 
+   src = fetchFromGitHub {
+     owner = "alembic";
+     repo = "alembic";
+     rev = "${version}";
+-    sha256 = "16cgzn8cz3qbfpfh53bhn4ibwp5ddam3vxgz8zaglbj7z1a3pxfv";
++    sha256 = "1xmndhcliz25cgdzb7ybkvb05w4klmngpk76fzghamwyi79zfs2c";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "lib" ];
