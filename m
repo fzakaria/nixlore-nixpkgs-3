@@ -1,15 +1,34 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobfuse: 1.0.1-RC-Preview -> 1.0.2
-Date: Mon, 07 May 2018 07:54:09 +0000
-Message-ID: <40079.c386988097@nixpkgs.nixlore.dev>
-In-Reply-To: <40079@nixpkgs.nixlore.dev>
-References: <40079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase-gui: fix kbfs mount path check
+Date: Mon, 07 May 2018 08:08:03 +0000
+Message-ID: <40080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40079#issuecomment-386988097
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40080
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could we backport the package to 18.03?
+###### Motivation for this change
+
+Fixes #31261
+keybase-gui did not work out of the box with the default configuration of the keybase nixos service.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40080
+base-commit: 5347d8942074a6ae81a5cd5226f0f16c291b216a
