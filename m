@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] particl-core: init at 0.16.0.4
-Date: Mon, 07 May 2018 04:30:39 +0000
-Message-ID: <39999.merged.1525667439@nixpkgs.nixlore.dev>
-In-Reply-To: <39999@nixpkgs.nixlore.dev>
-References: <39999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerline-rs: fix stuff
+Date: Mon, 07 May 2018 05:29:07 +0000
+Message-ID: <40033.closed.1525670947@nixpkgs.nixlore.dev>
+In-Reply-To: <40033@nixpkgs.nixlore.dev>
+References: <40033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39999
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40033
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4997af72bc08c0a8bd0785172a69310fbefc441.
+Closed without merging.
