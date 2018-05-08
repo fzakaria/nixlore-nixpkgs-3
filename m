@@ -1,15 +1,27 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geant4: v10.0.2 -> v10.4.1, define datasets seperately, add dependencies for enableInventor
-Date: Tue, 08 May 2018 05:53:32 +0000
-Message-ID: <39514.c387292730@nixpkgs.nixlore.dev>
-In-Reply-To: <39514@nixpkgs.nixlore.dev>
-References: <39514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Tue, 08 May 2018 06:12:26 +0000
+Message-ID: <39482.rc186625363@nixpkgs.nixlore.dev>
+In-Reply-To: <39482.rc186374902@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev> <39482.rc186374902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514#issuecomment-387292730
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r186625363
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never seen the usage of `dependency ? null` before. I left them in because I was unsure: since most of them hint at libraries with the same name, shouldn't the `? null` just be omitted? After all, libraries can be overridden, right?
+> diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  buildInputs = [ go nodejs ffmpeg-full graphicsmagick ghostscript emscripten ];
+> +
+> +  buildPhase = ''
+> +    mkdir -p $PWD/.home/go
+> +    export HOME=$PWD/.home
+> +    export GOPATH=$HOME/go
+> +    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+> +    export GIT_SSL_CAINFO=$SSL_CERT_FILE
+
+Darwin build because we currently have no sandbox support on macOS again.
