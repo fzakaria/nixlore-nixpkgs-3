@@ -1,17 +1,27 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot2: added ssl_dh using security.dhparams
-Date: Tue, 08 May 2018 13:05:43 +0000
-Message-ID: <39507.c387395449@nixpkgs.nixlore.dev>
-In-Reply-To: <39507@nixpkgs.nixlore.dev>
-References: <39507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geant4: v10.0.2 -> v10.4.1, define datasets seperately, add dependencies for enableInventor
+Date: Tue, 08 May 2018 15:33:42 +0000
+Message-ID: <39514.rc186771287@nixpkgs.nixlore.dev>
+In-Reply-To: <39514.patch.3eabf15f9b10@nixpkgs.nixlore.dev>
+References: <39514@nixpkgs.nixlore.dev> <39514.patch.3eabf15f9b10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39507#issuecomment-387395449
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514#discussion_r186771287
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar your observation is correct and i think that dovecot will then have a runtime breakage
+> diff --git a/pkgs/development/libraries/soxt/default.nix b/pkgs/development/libraries/soxt/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ coin3d motif xlibsWrapper libGLU_combined ];
+> +
+> +  meta = {
+> +    homepage = http://www.coin3d.org/;
+> +    license = stdenv.lib.licenses.bsd3;
+> +    description = "High-level, retained-mode toolkit for effective 3D graphics development";
 
-however, in `nixcloud.email` we cover both types of setup and when you decide to backport it we just adapt and whoever runs a mailserver on top of nixpkgs WILL be able to handle this breakage and possibly even welcome it. your choice.
+Perhaps "A GUI binding for using Open Inventor with Xt/Motif"
