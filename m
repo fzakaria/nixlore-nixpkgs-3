@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] GNOME Updates
-Date: Tue, 08 May 2018 02:42:29 +0000
-Message-ID: <40155.merged.1525747349@nixpkgs.nixlore.dev>
-In-Reply-To: <40155@nixpkgs.nixlore.dev>
-References: <40155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [wip] telnetd: init module
+Date: Tue, 08 May 2018 02:44:26 +0000
+Message-ID: <40160.c387267211@nixpkgs.nixlore.dev>
+In-Reply-To: <40160@nixpkgs.nixlore.dev>
+References: <40160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40155
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#issuecomment-387267211
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a0cd915b18bfe3c291ff71a6137aa97f1d9537.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40160&attempt_id=03bdfd5f-4a6b-49c6-bb7a-fdd411a63235)
+
+Attempted: telnet
+
+Partial log (click to expand)
+```
+these paths will be fetched (0.07 MiB download, 0.18 MiB unpacked):
+  /nix/store/fhrlryhspp3f5rhkp1mi1m4yzx4czrr8-telnet-1.2
+copying path '/nix/store/fhrlryhspp3f5rhkp1mi1m4yzx4czrr8-telnet-1.2' from 'https://cache.nixos.org'...
+/nix/store/fhrlryhspp3f5rhkp1mi1m4yzx4czrr8-telnet-1.2
+```
