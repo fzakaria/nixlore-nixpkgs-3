@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [wip] telnetd: init module
-Date: Tue, 08 May 2018 06:29:27 +0000
-Message-ID: <40160.rc186627883@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 06:30:42 +0000
+Message-ID: <40160.rc186628057@nixpkgs.nixlore.dev>
 In-Reply-To: <40160.rc186626850@nixpkgs.nixlore.dev>
 References: <40160@nixpkgs.nixlore.dev> <40160.rc186626850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#discussion_r186627883
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#discussion_r186628057
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    networking.firewall.allowedUDPPorts =  [ cfg.port ];
 
-Firewall ports should not be opened by default. Please add a dedicated option for that: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/ssh/sshd.nix#L140
+it should ! still remember the nagle lesson with telnet thanks
