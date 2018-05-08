@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Put back isArm, with deprecation notice.
-Date: Tue, 08 May 2018 18:40:22 +0000
-Message-ID: <40185.merged.1525804822@nixpkgs.nixlore.dev>
-In-Reply-To: <40185@nixpkgs.nixlore.dev>
-References: <40185@nixpkgs.nixlore.dev>
+Subject: Re: warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+Date: Tue, 08 May 2018 19:03:35 +0000
+Message-ID: <40165.c387508443@nixpkgs.nixlore.dev>
+In-Reply-To: <40165@nixpkgs.nixlore.dev>
+References: <40165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40185
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40165#issuecomment-387508443
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 9746c1ac170d8de4142dc6be80a43541a6f30a30.
+I guess there's also a more general problem that even if the variable is expanded, a warning is printed if the user doesn't have any channels, e.g. a simple `nix-build -A hello` gives me:
+
+````
+warning: Nix search path entry '/home/tmtynkky/.nix-defexpr/channels' does not exist, ignoring
+````
