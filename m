@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
-Date: Tue, 08 May 2018 21:43:06 +0000
-Message-ID: <40040.rc186876808@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 21:47:34 +0000
+Message-ID: <40040.rc186877828@nixpkgs.nixlore.dev>
 In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
 References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186876808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186877828
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,19 @@ Content-Transfer-Encoding: 8bit
 > -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
 > +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
 
-https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=8f50e6eddb95 is the culprit. Looks like they meant to blacklist odd-end arm vendors, so `unknown` is being caught by mistake.
+```diff
+diff --git a/gcc/config.gcc b/gcc/config.gcc
+index 7f5ba50d4b2..0acd953f119 100644
+--- a/gcc/config.gcc
++++ b/gcc/config.gcc
+@@ -254,6 +254,7 @@ esac
+ case ${target} in
+  # Avoid special cases that are not obsolete
+    arm*-*-*eabi*                       \
++ | arm*-unknown-*                      \
+  )
+        ;;
+    arm*-wince-pe*                      \
+```
+
+I'll submit
