@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
-Date: Tue, 08 May 2018 22:17:38 +0000
-Message-ID: <40040.rc186884202@nixpkgs.nixlore.dev>
-In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
-References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-pin: 0.2.2 -> 0.3.0
+Date: Tue, 08 May 2018 22:57:45 +0000
+Message-ID: <40003.c387568546@nixpkgs.nixlore.dev>
+In-Reply-To: <40003@nixpkgs.nixlore.dev>
+References: <40003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186884202
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40003#issuecomment-387568546
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
-> @@ -256,11 +256,7 @@ stdenv.mkDerivation ({
-> [...]
->  
->    # TODO(@Ericson2314): Always pass "--target" and always prefix.
-> -  configurePlatforms =
-> -    # TODO(@Ericson2314): Figure out what's going wrong with Arm
-> -    if buildPlatform == hostPlatform && hostPlatform == targetPlatform && targetPlatform.isAarch32
-> -    then []
-> -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
-> +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
-
-@dezgeg oh I see, interesting.
+@timbertson nix-pin built fine after I merged this, but now the build seems broken: https://hydra.nixos.org/build/73898813 (same error on my local machine) . Can you please have a look?
