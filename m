@@ -1,15 +1,33 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'upstream/master'
-Date: Tue, 08 May 2018 09:40:50 +0000
-Message-ID: <40167.patch.11ba7e2520dd@nixpkgs.nixlore.dev>
-In-Reply-To: <40167@nixpkgs.nixlore.dev>
-References: <40167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages.vdom: init at 0.6.0
+Date: Tue, 08 May 2018 09:43:11 +0000
+Message-ID: <40168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40167/commits/11ba7e2520dd0ac8dc1032238979f6772c4cb87b
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40168
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 11ba7e2520dd0ac8dc1032238979f6772c4cb87b is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Packaged idris virtualdom library.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40168
+base-commit: 4dc33d06b98a2851694f7e903779a240f5f20837
