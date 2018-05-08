@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.3.1 -> 2.3.2
-Date: Tue, 08 May 2018 17:52:27 +0000
-Message-ID: <40181.c387487101@nixpkgs.nixlore.dev>
-In-Reply-To: <40181@nixpkgs.nixlore.dev>
-References: <40181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cassandra service
+Date: Tue, 08 May 2018 18:01:05 +0000
+Message-ID: <40183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40181#issuecomment-387487101
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40183
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40181&attempt_id=cf508fea-6919-497b-af37-4ddcf22681e5)
+###### Motivation for this change
+Allows for service.cassandra to be used in nixos/configuration.nix as probably intended
 
-Attempted: keepassxc
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/bin/keepassxc-cli
-shrinking /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/bin/keepassxc-proxy
-shrinking /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/lib/keepassxc/libkeepassx-autotype-xcb.so
-gzipping man pages under /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/lib  /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2/bin
-patching script interpreter paths in /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2
-checking for references to /build in /nix/store/yg8h1y11z4r8bmfncsrh3zgqyk0zq36l-keepassxc-2.3.2...
-postPatchMkspecs
-postPatchMkspecs
-```
+Added cassandra to the module-list.nix file
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40183
+base-commit: 0c4cadfc2839c2a80fd6100981131cd2a4708832
