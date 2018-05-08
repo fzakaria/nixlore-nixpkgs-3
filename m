@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [wip] telnetd: init module
-Date: Tue, 08 May 2018 03:01:20 +0000
-Message-ID: <40160.rc186605923@nixpkgs.nixlore.dev>
-In-Reply-To: <40160.patch.534159a403b1@nixpkgs.nixlore.dev>
-References: <40160@nixpkgs.nixlore.dev> <40160.patch.534159a403b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use build packages GHC for haskell.packages.integer-simple
+Date: Tue, 08 May 2018 03:50:53 +0000
+Message-ID: <40161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#discussion_r186605923
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40161
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/telnet.nix b/nixos/modules/services/web-servers/telnet.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf config.services.telnet.enable {
-> +
-> +    networking.firewall.allowedUDPPorts =  [ cfg.port ];
-> +
-> +    users.extraUsers.telnetd.uid = config.ids.uids.telnetd;
-> +    users.extraGroups.telnetd.gid = config.ids.gids.telnetd;
+This is in line with the regular `haskell.packages`.
 
-Why does telnet need static id?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40161
+base-commit: 85a0cd915b18bfe3c291ff71a6137aa97f1d9537
