@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NetworkManager nixos: add noDns option
-Date: Tue, 08 May 2018 12:00:01 +0000
-Message-ID: <39921.c387379108@nixpkgs.nixlore.dev>
-In-Reply-To: <39921@nixpkgs.nixlore.dev>
-References: <39921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.11.1 -> 0.12.0
+Date: Tue, 08 May 2018 12:26:10 +0000
+Message-ID: <39585.c387385089@nixpkgs.nixlore.dev>
+In-Reply-To: <39585@nixpkgs.nixlore.dev>
+References: <39585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39921#issuecomment-387379108
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39585#issuecomment-387385089
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for doing up the PR and the quick turnaround time!
+@GrahamcOfBorg build bazel
