@@ -1,22 +1,50 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmrig: 2.5.3 -> 2.6.1
-Date: Tue, 08 May 2018 08:23:58 +0000
-Message-ID: <40056.c387324850@nixpkgs.nixlore.dev>
-In-Reply-To: <40056@nixpkgs.nixlore.dev>
-References: <40056@nixpkgs.nixlore.dev>
+Subject: warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+Date: Tue, 08 May 2018 08:37:33 +0000
+Message-ID: <40165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40056#issuecomment-387324850
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40165
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40056&attempt_id=e231cc89-d59c-4dea-8c30-e3154e74c250)
+## Issue description
+Recently I've got following warning when running `nixos-rebuild`. I can't remember change any configuration.
 
-Attempted: xmrig
+````
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+````
 
-Partial log (click to expand)
-```
-/nix/store/04fws62fa3gx4wdrcwi4f0kkd8bwa7p9-xmrig-2.6.1
-```
+Despite it is just a warning, not a critical one, I still want to know how to fix it properly.
+
+### Steps to reproduce
+````
+[wizzup@ ~]$ sudo nixos-rebuild switch
+[sudo] password for wizzup:
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+building Nix...
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+building the system configuration...
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+setting up tmpfiles
+````
+
+## Technical details
+ - system: `"x86_64-linux"`                                                                                                                                                                           
+ - host os: `Linux 4.14.39, NixOS, 18.09pre139319.1d9330d63a5 (Jellyfish)`                                                                                                                            
+ - multi-user?: `yes`                                                                                                                                                                                 
+ - sandbox: `no`                                                                                                                                                                                      
+ - version: `nix-env (Nix) 2.0.2`                                                                                                                                                                     
+ - channels(root): `"nixos-18.09pre139319.1d9330d63a5"`                                                                                                                                               
+ - channels(wizzup): `""`                                                                                                                                                                             
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40165
