@@ -1,19 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Sage on nixos
-Date: Tue, 08 May 2018 14:00:34 +0000
-Message-ID: <39981.r118374191@nixpkgs.nixlore.dev>
-In-Reply-To: <39981@nixpkgs.nixlore.dev>
-References: <39981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: 3.4.1 -> 3.8.0
+Date: Tue, 08 May 2018 14:17:04 +0000
+Message-ID: <40041.rc186743114@nixpkgs.nixlore.dev>
+In-Reply-To: <40041.patch.ca9ea31ae105@nixpkgs.nixlore.dev>
+References: <40041@nixpkgs.nixlore.dev> <40041.patch.ca9ea31ae105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#pullrequestreview-118374191
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40041#discussion_r186743114
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19966,10 +19966,7 @@ with pkgs;
+>    # without atlas. Etc.
+>    liblapackWithAtlas = callPackage ../development/libraries/science/math/liblapack {};
+>    liblapackWithoutAtlas = liblapackWithAtlas.override { atlas = null; };
+> -  liblapack_3_5_0WithAtlas = callPackage ../development/libraries/science/math/liblapack/3.5.0.nix {};
+> -  liblapack_3_5_0WithoutAtlas = liblapack_3_5_0WithAtlas.override { atlas = null; };
+>    liblapack = liblapackWithAtlas;
+> -  liblapack_3_5_0 = liblapack_3_5_0WithAtlas;
 
-Thanks @timokau , it is good to see this all together. 
-
-I went through it, and then the changes look good to me, although I am still of the opinion we should not be adding old and unmaintained packages to Nixpkgs. Therefore, if these dependencies are really needed, I suggest you move them under the scope of `sage` and out of `python-packages.nix` and `python-modules/`.
+If we're removing these, the comment right above this needs to be updated as well. (since it mentions 3.5.0, etc.)
