@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive-bin: fix build by using updated poppler patch
-Date: Tue, 08 May 2018 21:37:54 +0000
-Message-ID: <40180.c387550518@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 21:40:20 +0000
+Message-ID: <40180.c387551167@nixpkgs.nixlore.dev>
 In-Reply-To: <40180@nixpkgs.nixlore.dev>
 References: <40180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40180#issuecomment-387550518
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40180#issuecomment-387551167
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl this is on staging (https://github.com/NixOS/nixpkgs/pull/39742)
+I'll try bumping to texlive 2018, which is supposed to work with poppler 0.64
