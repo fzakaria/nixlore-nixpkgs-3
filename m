@@ -1,17 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geant4 derivations cannot be built in a sandbox
-Date: Mon, 07 May 2018 21:55:05 +0000
-Message-ID: <39766.c387219101@nixpkgs.nixlore.dev>
-In-Reply-To: <39766@nixpkgs.nixlore.dev>
-References: <39766@nixpkgs.nixlore.dev>
+Subject: Re: clementine: misses gstreamer plugins to play flac.
+Date: Tue, 08 May 2018 00:09:19 +0000
+Message-ID: <39960.c387243870@nixpkgs.nixlore.dev>
+In-Reply-To: <39960@nixpkgs.nixlore.dev>
+References: <39960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39766#issuecomment-387219101
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39960#issuecomment-387243870
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I assume it builds without any data files present
-
-Yes, this is the case.
+I get the same error, except for me it's autoaudiosink and not pulsesink. I've also tried with both clementine and clementineUnfree.
