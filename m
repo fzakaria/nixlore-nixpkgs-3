@@ -1,24 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
-Date: Tue, 08 May 2018 21:21:39 +0000
-Message-ID: <40186.rc186871857@nixpkgs.nixlore.dev>
-In-Reply-To: <40186.rc186868829@nixpkgs.nixlore.dev>
-References: <40186@nixpkgs.nixlore.dev> <40186.rc186868829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable installing frameworks for qt
+Date: Tue, 08 May 2018 21:26:47 +0000
+Message-ID: <40187.rc186873151@nixpkgs.nixlore.dev>
+In-Reply-To: <40187.rc186871567@nixpkgs.nixlore.dev>
+References: <40187@nixpkgs.nixlore.dev> <40187.rc186871567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#discussion_r186871857
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40187#discussion_r186873151
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -214,6 +214,10 @@ stdenv.mkDerivation ({
+> diff --git a/pkgs/development/libraries/qt-5/5.10/default.nix b/pkgs/development/libraries/qt-5/5.10/default.nix
+> @@ -37,9 +37,7 @@ let
+>    srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; };
 >  
->    LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.
->  
-> +  # XXX: workaround for https://ghc.haskell.org/trac/ghc/ticket/11042.
-> +  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath (stdenv.lib.filter (x: x != null) systemBuildInputs);
-> +                    # ^^^ Internally uses `getOutput "lib"` (equiv. to getLib)
+>    patches = {
+> -    qtbase = [ ./qtbase.patch ] ++
+> -      optionals stdenv.isDarwin [ ./qtbase-darwin.patch
 
-Pointing out the definition -- I copied that from `stack-builder.nix`.
+No its listed below. It used to be optional but it’s safe to apply everywhere (this is going to staging anyway).
