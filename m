@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Streamline DPI settings
-Date: Tue, 08 May 2018 19:48:46 +0000
-Message-ID: <25892.rc186846198@nixpkgs.nixlore.dev>
-In-Reply-To: <25892@nixpkgs.nixlore.dev>
-References: <25892@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 19:55:07 +0000
+Message-ID: <25892.rc186847843@nixpkgs.nixlore.dev>
+In-Reply-To: <25892.rc186846198@nixpkgs.nixlore.dev>
+References: <25892@nixpkgs.nixlore.dev> <25892.rc186846198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#discussion_r186846198
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#discussion_r186847843
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (mkRemovedOptionModule [ "fonts" "fontconfig" "dpi" ] "Use display server-specific options")
 > +  ];
 
-GitHub syntax highlighting shows that this does not parse.
+Good catch, bad rebase. Fixed!
