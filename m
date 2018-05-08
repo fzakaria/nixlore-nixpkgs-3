@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmrig: 2.5.3 -> 2.6.1
-Date: Tue, 08 May 2018 08:13:35 +0000
-Message-ID: <40056.c387322101@nixpkgs.nixlore.dev>
-In-Reply-To: <40056@nixpkgs.nixlore.dev>
-References: <40056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: qt5.qtwebengine: Fix darwin build
+Date: Tue, 08 May 2018 08:16:28 +0000
+Message-ID: <40149.rc186649371@nixpkgs.nixlore.dev>
+In-Reply-To: <40149.rc186641179@nixpkgs.nixlore.dev>
+References: <40149@nixpkgs.nixlore.dev> <40149.rc186641179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40056#issuecomment-387322101
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#discussion_r186649371
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40056&attempt_id=aa8689da-b0ff-4dc3-a3c2-6fa013527462)
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -24,8 +25,9 @@ qtModule {
+>    name = "qtwebengine";
+>    qtInputs = [ qtdeclarative qtquickcontrols qtlocation qtwebchannel ];
+>    nativeBuildInputs = [
+> -    bison coreutils flex git gperf ninja pkgconfig python2 which gn
+> +    bison coreutils flex git gperf ninja pkgconfig python2 which gn xcbuild
 
-Attempted: xmrig
-
-Partial log (click to expand)
-```
-/nix/store/wsy4vdhmqcr0mydcgp77dncf2xq906kf-xmrig-2.6.1
-```
+Fixed. Thanks for the review.
