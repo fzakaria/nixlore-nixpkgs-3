@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [wip] telnetd: init module
-Date: Tue, 08 May 2018 08:21:12 +0000
-Message-ID: <40160.c387324096@nixpkgs.nixlore.dev>
-In-Reply-To: <40160@nixpkgs.nixlore.dev>
-References: <40160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluemix-cli: init at 0.6.6
+Date: Tue, 08 May 2018 08:22:25 +0000
+Message-ID: <40147.merged.1525767745@nixpkgs.nixlore.dev>
+In-Reply-To: <40147@nixpkgs.nixlore.dev>
+References: <40147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#issuecomment-387324096
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40147
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to bind though I gave the module `CAP_NET_BIND_SERVICE` capability (later tried with =+ep)
-` telnetd[28847]: bind: Permission denied`
+Merged into master as a8768c610efdbe27af26256c001609b5f05f0af9.
