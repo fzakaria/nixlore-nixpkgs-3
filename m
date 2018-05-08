@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NetworkManager nixos: add noDns option
-Date: Tue, 08 May 2018 11:59:36 +0000
-Message-ID: <39921.merged.1525780776@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 12:00:01 +0000
+Message-ID: <39921.c387379108@nixpkgs.nixlore.dev>
 In-Reply-To: <39921@nixpkgs.nixlore.dev>
 References: <39921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39921#issuecomment-387379108
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db920b5a0ab4b71f5388f9b138e7e15ff4e112f4.
+Thank you for doing up the PR and the quick turnaround time!
