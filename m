@@ -1,23 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable installing frameworks for qt
-Date: Tue, 08 May 2018 21:20:30 +0000
-Message-ID: <40187.rc186871567@nixpkgs.nixlore.dev>
-In-Reply-To: <40187.patch.c4cac55d6979@nixpkgs.nixlore.dev>
-References: <40187@nixpkgs.nixlore.dev> <40187.patch.c4cac55d6979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
+Date: Tue, 08 May 2018 21:21:17 +0000
+Message-ID: <40186.c387546354@nixpkgs.nixlore.dev>
+In-Reply-To: <40186@nixpkgs.nixlore.dev>
+References: <40186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40187#discussion_r186871567
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#issuecomment-387546354
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.10/default.nix b/pkgs/development/libraries/qt-5/5.10/default.nix
-> @@ -37,9 +37,7 @@ let
->    srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; };
->  
->    patches = {
-> -    qtbase = [ ./qtbase.patch ] ++
-> -      optionals stdenv.isDarwin [ ./qtbase-darwin.patch
+@Ericson2314 I've noticed that hooks are executed several times for propagated build inputs in some cases. For example:
 
-Forgot to remove this file?
+```
+$ nix-shell -A gtk3
+(shell) $ echo $PKG_CONFIG_PATH | grep -o /nix/store/fg6asqlsnc0wnv9fj6zp29w9aadbm6ir-libffi-3.2.1-dev/lib/pkgconfig | wc -l
+4
+```
+
+From a quick look at our source code this shouldn't happen because we keep track of traversed packages. `pkgconfig` setup hook looks fairly simple. Any ideas (sorry for asking, you was the first I had in mind whom to ask modern stdenv stuff :D)?
