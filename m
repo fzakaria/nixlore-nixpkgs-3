@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: qt5.qtwebengine: Fix darwin build
-Date: Tue, 08 May 2018 21:03:38 +0000
-Message-ID: <40149.c387541683@nixpkgs.nixlore.dev>
-In-Reply-To: <40149@nixpkgs.nixlore.dev>
-References: <40149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 29.0.0.140 -> 29.0.0.171
+Date: Tue, 08 May 2018 21:06:37 +0000
+Message-ID: <40173.c387542478@nixpkgs.nixlore.dev>
+In-Reply-To: <40173@nixpkgs.nixlore.dev>
+References: <40173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#issuecomment-387541683
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40173#issuecomment-387542478
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you come up with that?
+builds locally, looks ok.
