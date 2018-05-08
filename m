@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: 0.11.1 -> 0.12.0
-Date: Tue, 08 May 2018 12:29:54 +0000
-Message-ID: <39585.c387386041@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 12:39:41 +0000
+Message-ID: <39585.c387388503@nixpkgs.nixlore.dev>
 In-Reply-To: <39585@nixpkgs.nixlore.dev>
 References: <39585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39585#issuecomment-387386041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39585#issuecomment-387388503
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39585&attempt_id=f6980f54-057a-411c-b18a-039389634084)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39585&attempt_id=0bb6b1d9-ef54-444a-95fe-3caf8bf93aa7)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: bazel
+Attempted: bazel
 
 Partial log (click to expand)
 ```
+//examples/cpp:hello-success_test                                        PASSED in 0.1s
+//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.5s
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/z6pn7zf1qjrzi5zfbjklws4bz8nhzl1y-bazel-0.12.0
+checking for references to /tmp in /nix/store/z6pn7zf1qjrzi5zfbjklws4bz8nhzl1y-bazel-0.12.0...
+/nix/store/z6pn7zf1qjrzi5zfbjklws4bz8nhzl1y-bazel-0.12.0
 ```
