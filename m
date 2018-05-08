@@ -1,29 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moving Linux Kernels out of all-packages.nix
-Date: Tue, 08 May 2018 22:37:10 +0000
-Message-ID: <40190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] add pythonPackages.outcome, pythonPackages.trio
+Date: Tue, 08 May 2018 22:39:19 +0000
+Message-ID: <40191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40191
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+This pull request doesn't yet build. I have a separate pull request
+for the first two packages in this series, since they build fine.
 
-Before I open a PR for this, I want to see opinions on this. Basically as part of cleaning up all-packages.nix, I would like to move all of the Linux kernels to their own attribute set. First some reasons for doing this:
+The problem starts at the "outcome" package. It fails with:
 
-- The kernels are pretty self-contained, not requiring many dependencies from all-packages.nix.
-- There are lots of permutations of kernels (between official versions & patchsets like hardened it adds up). There should be ways to map these together & a separate file would make those changes easier.
-- It’s a lot of lines that don’t make sense in all-packages.nix. Obviously this is not the only thing increasing the size of all-packages.nix, but it’s also an easy one to move.
+    installing
+    /build/outcome-0.1.0a0/dist /build/outcome-0.1.0a0
+    Processing ./outcome-0.1.0a0-py2.py3-none-any.whl
+    Collecting attrs (from outcome==0.1.0a0)
+      Could not find a version that satisfies the requirement attrs (from outcome==0.1.0a0) (from versions: )
+    No matching distribution found for attrs (from outcome==0.1.0a0)
+    builder for '/nix/store/2k15pq05a7iv97fy6p2yxzqd5hzlk5h8-python3.6-outcome-0.1.0a0.drv' failed with exit code 1
 
-Somes steps to mitigate fallout:
-
-- Use recurseIntoAttrs to build everything in the “linuxKernels” attribute set on Hydra.
-- Provide aliases for either all or most attributes moved from all-packages.nix
-
-I hope this is a well liked proposal but it’s definitely fine to not do. My main fear is the longer we wait to do things like this the more and more all-packages.nix will continue to grow.
+Even though attrs is in its propagatedBuildInputs... any ideas?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40190
+GitHub: https://github.com/NixOS/nixpkgs/pull/40191
+base-commit: 2d4e30ccb028e2d0369460e2b9b3462a89bf954e
