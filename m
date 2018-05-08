@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "elaOnMars" <elaOnMars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
-Date: Tue, 08 May 2018 06:20:34 +0000
-Message-ID: <39482.rc186626566@nixpkgs.nixlore.dev>
-In-Reply-To: <39482.rc186374902@nixpkgs.nixlore.dev>
-References: <39482@nixpkgs.nixlore.dev> <39482.rc186374902@nixpkgs.nixlore.dev>
+Subject: Re: Unable to boot NixOS on MacBook, 2009, 64-bit
+Date: Tue, 08 May 2018 08:29:54 +0000
+Message-ID: <39550.c387326403@nixpkgs.nixlore.dev>
+In-Reply-To: <39550@nixpkgs.nixlore.dev>
+References: <39550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r186626566
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39550#issuecomment-387326403
+X-GitHub-Login: elaOnMars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildInputs = [ go nodejs ffmpeg-full graphicsmagick ghostscript emscripten ];
-> +
-> +  buildPhase = ''
-> +    mkdir -p $PWD/.home/go
-> +    export HOME=$PWD/.home
-> +    export GOPATH=$HOME/go
-> +    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-> +    export GIT_SSL_CAINFO=$SSL_CERT_FILE
-
-Maybe we can put the latter part into https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-packages-v6.json again?
+Thx for the hint! I'll test it later. What has been changed in the creation of the NixOS ISOs since my tests with NixOS 18.03.131807.489a14add9a?
