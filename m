@@ -1,38 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/18]_gnome3.gnome-boxes:_3.28.2_=E2=86=92_3.28.3?=
-Date: Tue, 08 May 2018 00:58:03 +0000
-Message-ID: <40155.patch.cafac77e205a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/18]_gnome3.gnome-calendar:_3.28.1_=E2=86=92_3.28.2?=
+Date: Tue, 08 May 2018 00:58:04 +0000
+Message-ID: <40155.patch.df8665d04e81@nixpkgs.nixlore.dev>
 In-Reply-To: <40155@nixpkgs.nixlore.dev>
 References: <40155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40155/commits/cafac77e205abebc42dec80eafe9a021116b7236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40155/commits/df8665d04e81be9434a0887f38c563b5f5e4066f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-index 8921d70787ca..0ba4199630ab 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-@@ -9,13 +9,13 @@
- # TODO: ovirt (optional)
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+index b88bad2f6497..347cd7a16ae0 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+@@ -4,13 +4,13 @@
  
  let
--  version = "3.28.2";
-+  version = "3.28.3";
+   pname = "gnome-calendar";
+-  version = "3.28.1";
++  version = "3.28.2";
  in stdenv.mkDerivation rec {
-   name = "gnome-boxes-${version}";
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-boxes/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "0xss6wrs4hkmr0aa9qxr9b6wxbygrkjz4p0c4xnymicq97jnwra1";
-+    sha256 = "05x9c7w60cafcd3bdkr68ra8pbh7m8pciw67871hckaqafw76q1d";
+     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "1jacznnjql5jgzvzcp5kh2k0cd0y41cri6qz2bsakpllf7adbrq6";
++    sha256 = "0x6wxngf8fkwgbl6x7rzp0srrb43rm55klpb2vfjk2hahpbjvxyw";
    };
  
-   doCheck = true;
+   passthru = {
