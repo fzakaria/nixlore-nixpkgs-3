@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graylog: 2.4.3 -> 2.4.4
-Date: Tue, 08 May 2018 20:07:12 +0000
-Message-ID: <40133.c387526234@nixpkgs.nixlore.dev>
-In-Reply-To: <40133@nixpkgs.nixlore.dev>
-References: <40133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: better fix for aarch64 bug
+Date: Tue, 08 May 2018 20:08:13 +0000
+Message-ID: <40151.c387526469@nixpkgs.nixlore.dev>
+In-Reply-To: <40151@nixpkgs.nixlore.dev>
+References: <40151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40133#issuecomment-387526234
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40151#issuecomment-387526469
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40133&attempt_id=dafab611-ba5c-4695-8968-52dda574bd1b)
+I'll address darwin failure separately.
 
-Attempted: graylog
+On Tue, May 8, 2018, 1:04 PM GrahamC of Borg <notifications@github.com>
+wrote:
 
-Partial log (click to expand)
-```
-source root is graylog-2.4.4
-setting SOURCE_DATE_EPOCH to timestamp 1525264957 of file graylog-2.4.4/plugin/graylog-plugin-threatintel-2.4.4.jar
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/a6qlhmbcb9br8siws5x0cqminsgnvhjx-graylog-2.4.4
-/nix/store/a6qlhmbcb9br8siws5x0cqminsgnvhjx-graylog-2.4.4/bin/.graylogctl-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/a6qlhmbcb9br8siws5x0cqminsgnvhjx-graylog-2.4.4
-```
+> Failure on x86_64-darwin (full log)
+> <https://logs.nix.ci/?key=nixos/nixpkgs.40151&attempt_id=9d281b0f-8521-46bb-a5fb-015d299815dd>
+>
+> Attempted: sit
+> Partial log (click to expand)
+>
+>           clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+>
+>
+> error: aborting due to previous error
+>
+> error: Could not compile `sit-web`.
+>
+> To learn more, run the command again with --verbose.
+> builder for '/nix/store/6mmkzjg3s6n4rd70chjrms8i1npxrnfp-sit-0.3.2.drv' failed with exit code 101
+> error: build of '/nix/store/6mmkzjg3s6n4rd70chjrms8i1npxrnfp-sit-0.3.2.drv' failed
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/40151#issuecomment-387525586>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAABxGDwFNlRugjqsQ5gXseSXevcCGuMks5twfpjgaJpZM4T1ydV>
+> .
+>
