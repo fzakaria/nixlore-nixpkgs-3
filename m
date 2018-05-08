@@ -1,33 +1,34 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] haskellPackages.haskell-gi: enable checks back
-Date: Tue, 08 May 2018 19:17:22 +0000
-Message-ID: <40186.patch.7c698dd228c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libdbusmenu: propagate gtk
+Date: Tue, 08 May 2018 19:17:23 +0000
+Message-ID: <40186.patch.c25adb728267@nixpkgs.nixlore.dev>
 In-Reply-To: <40186@nixpkgs.nixlore.dev>
 References: <40186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186/commits/7c698dd228c5abb64972fe8a7cbfc94239625668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186/commits/c25adb7282670999d27db30bdce1baeda83e046f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 809c70d0594bc6cc898841ec3b2684c61822c9ba
+It's needed to propagate GI dependencies.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/libraries/libdbusmenu/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 45560de984f3..1bde81c433e7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -422,9 +422,6 @@ self: super: {
-   # https://github.com/evanrinehart/mikmod/issues/1
-   mikmod = addExtraLibrary super.mikmod pkgs.libmikmod;
+diff --git a/pkgs/development/libraries/libdbusmenu/default.nix b/pkgs/development/libraries/libdbusmenu/default.nix
+index 220cc5a2eeb4..eb757cd4018a 100644
+--- a/pkgs/development/libraries/libdbusmenu/default.nix
++++ b/pkgs/development/libraries/libdbusmenu/default.nix
+@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib dbus-glib json-glib
+     gobjectIntrospection vala_0_38 gnome-doc-utils
+-  ] ++ optional (gtkVersion != null) (if gtkVersion == "2" then gtk2 else gtk3);
++  ];
++
++  propagatedBuildInputs = optional (gtkVersion != null) (if gtkVersion == "2" then gtk2 else gtk3);
  
--  # https://github.com/haskell-gi/haskell-gi/pull/163
--  haskell-gi = dontCheck super.haskell-gi;
--
-   # https://github.com/basvandijk/threads/issues/10
-   threads = dontCheck super.threads;
- 
+   postPatch = ''
+     for f in {configure,ltmain.sh,m4/libtool.m4}; do
