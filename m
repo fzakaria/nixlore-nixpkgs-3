@@ -1,23 +1,28 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reproducible squashfs
-Date: Tue, 08 May 2018 07:16:03 +0000
-Message-ID: <40144.c387308145@nixpkgs.nixlore.dev>
-In-Reply-To: <40144@nixpkgs.nixlore.dev>
-References: <40144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 1password init at version 0.4
+Date: Tue, 08 May 2018 07:16:33 +0000
+Message-ID: <40158.rc186636275@nixpkgs.nixlore.dev>
+In-Reply-To: <40158.patch.804a503954e8@nixpkgs.nixlore.dev>
+References: <40158@nixpkgs.nixlore.dev> <40158.patch.804a503954e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40144#issuecomment-387308145
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40158#discussion_r186636275
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two of the patches [were proposed on a mailing list](https://sourceforge.net/p/squashfs/mailman/message/34673610/) but received no reply as far as I can see. The squashfs-tools author [said](https://patchwork.kernel.org/patch/9544197/) in a different thread:
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    install -D op $out/share/1password/op
+> +
+> +    # https://github.com/NixOS/patchelf/issues/66#issuecomment-267743051
+> +    makeWrapper $(cat $NIX_CC/nix-support/dynamic-linker) $out/bin/op \
+> +      --argv0 op \
 
-> The repo at kernel.org is the official repo.  It hasn't been updated in a while
-> simply because the tools are considered stable, and I have not had a burning
-> desire to add new features for a while.
-
-I cannot find any attempt to upstream the third patch.
-
-I’ll try to contact the squashfs-tools author and ask if these patches can be included. In the mean time I’ll try to make a pull request to apply them separately in nixpkgs.
+Sometime programs are confused if argv0 is ld-linux-x86-64.so.2 instead of the original executable name.
+So better be safe then sorry.
