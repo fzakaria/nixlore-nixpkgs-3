@@ -1,27 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/83] [WIP] Update wxGTK and use GTK3 version
-Date: Tue, 08 May 2018 14:40:53 +0000
-Message-ID: <38858.rc186751999@nixpkgs.nixlore.dev>
-In-Reply-To: <38858.rc186733660@nixpkgs.nixlore.dev>
-References: <38858@nixpkgs.nixlore.dev> <38858.rc186733660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introducing NetBSD userland
+Date: Tue, 08 May 2018 22:59:25 +0000
+Message-ID: <38822.c387568846@nixpkgs.nixlore.dev>
+In-Reply-To: <38822@nixpkgs.nixlore.dev>
+References: <38822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858#discussion_r186751999
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-387568846
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
-> @@ -1,14 +1,16 @@
-> [...]
-> -  name = "displaycal-3.5.0.0";
-> +{ buildPythonPackage, stdenv, fetchurl, pkgconfig
-> +, libXext, libXxf86vm, libX11, libXrandr, libXinerama, libXScrnSaver
-> +, argyllcms, wxPython, numpy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  name = "DisplayCAL-${version}";
+@dtzWill Have you been able to compare musl-getent & netbsd.getent? I think they are close but depending on your use case may have some differences.
 
-I keep forgetting that one, thanks!
+Anyway I would like to start looking into using some of the netbsd stuff in the wider nixpkgs. Has it been working properly for you since? I've committed a few different changes that I think have hit master by now.
