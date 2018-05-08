@@ -1,23 +1,43 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: qt5.qtwebengine: Fix darwin build
-Date: Tue, 08 May 2018 08:10:44 +0000
-Message-ID: <40149.rc186648019@nixpkgs.nixlore.dev>
-In-Reply-To: <40149.rc186641179@nixpkgs.nixlore.dev>
-References: <40149@nixpkgs.nixlore.dev> <40149.rc186641179@nixpkgs.nixlore.dev>
+Subject: Can't be built Haskell gi-debusmenu (needed by taffybar-2.0.0)
+Date: Tue, 08 May 2018 08:12:52 +0000
+Message-ID: <40164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#discussion_r186648019
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40164
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -24,8 +25,9 @@ qtModule {
->    name = "qtwebengine";
->    qtInputs = [ qtdeclarative qtquickcontrols qtlocation qtwebchannel ];
->    nativeBuildInputs = [
-> -    bison coreutils flex git gperf ninja pkgconfig python2 which gn
-> +    bison coreutils flex git gperf ninja pkgconfig python2 which gn xcbuild
+## Issue description
+Failure while building haskell `gi-debusmenu`
 
-Whoops. No it isn't.
+### Steps to reproduce
+https://hydra.nixos.org/build/73716251
+
+## Technical details
+```
+λ ~ → nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.38, NixOS, 18.03.132217.c56ebaba1b0 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-18.03.132217.c56ebaba1b0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+I am using:
+```
+λ ~ → cat .config/nixpkgs/.nixpkgs.json 
+{
+  "url": "https://github.com/NixOS/nixpkgs.git",
+  "rev": "5d66a6bbdb78e8c25876146e185898b1afb71993",
+  "date": "2018-05-08T08:23:07+01:00",
+  "sha256": "1x3i5k087rc3c6c4g1l4wvagl1kcralygbdn1nz7zi5hic4adw04",
+  "fetchSubmodules": true
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40164
