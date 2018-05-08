@@ -1,15 +1,16 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't be built Haskell gi-debusmenu (needed by taffybar-2.0.0)
-Date: Tue, 08 May 2018 20:29:35 +0000
-Message-ID: <40164.c387532343@nixpkgs.nixlore.dev>
-In-Reply-To: <40164@nixpkgs.nixlore.dev>
-References: <40164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plank: init at 0.11.4
+Date: Tue, 08 May 2018 20:31:52 +0000
+Message-ID: <40153.c387532999@nixpkgs.nixlore.dev>
+In-Reply-To: <40153@nixpkgs.nixlore.dev>
+References: <40153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40164#issuecomment-387532343
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40153#issuecomment-387532999
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PierreR Fixed the message, sorry: https://github.com/NixOS/nixpkgs/pull/40186
+@Mic92 thanks for the feedback.
+I changed it corresponding to your suggestions.
