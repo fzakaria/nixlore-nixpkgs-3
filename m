@@ -1,38 +1,69 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ok
-Date: Tue, 08 May 2018 02:30:22 +0000
-Message-ID: <40160.patch.ff440830435b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] still trying to bind...
+Date: Tue, 08 May 2018 02:30:23 +0000
+Message-ID: <40160.patch.5e7bcd48ede0@nixpkgs.nixlore.dev>
 In-Reply-To: <40160@nixpkgs.nixlore.dev>
 References: <40160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160/commits/ff440830435bd1852d4c008d15528be8ebc43ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160/commits/5e7bcd48ede0b09009ebfaee9ab5584b8186f92c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix | 2 --
- 1 file changed, 2 deletions(-)
+ nixos/modules/services/web-servers/telnet.nix | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index ea33a55cfb84..cc7d86849824 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -307,7 +307,6 @@
-       duplicati = 289;
-       monetdb = 290;
-       restic = 291;
--      telnetd = 292;
+diff --git a/nixos/modules/services/web-servers/telnet.nix b/nixos/modules/services/web-servers/telnet.nix
+index b500c02bb0f8..ce21c4807946 100644
+--- a/nixos/modules/services/web-servers/telnet.nix
++++ b/nixos/modules/services/web-servers/telnet.nix
+@@ -43,32 +43,34 @@ in
  
-       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+     users.extraUsers = singleton {
+       name = user;
++      group = "telnetd";
+       description = "Telnet daemon";
+     };
  
-@@ -583,7 +582,6 @@
-       duplicati = 289;
-       monetdb = 290;
-       restic = 291;
--      telnetd = 292;
+-      users.extraGroups = singleton {
+-        name = "telnetd";
+-      };
+-
++    # users.extraGroups = singleton {
++    #   name = "telnetd";
++    # };
  
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
+     systemd.services.telnetd = {
+       description = "Telnet server";
+       wantedBy = [ "multi-user.target" ];
+ 
+-      script = "${pkgs.busybox}/bin/telnetd -p ${toString cfg.port}";
++      # binds by default to ipv6 ?
++      # script = "${pkgs.busybox}/bin/telnetd -p ${toString cfg.port} -b 127.0.0.1";
+ 
+       serviceConfig = {
++        # defaults to ipv6 otherwise ?
++        ExecStart="${pkgs.busybox}/bin/telnetd -p ${toString cfg.port} -b 127.0.0.1";
+         User = user;
+         Group = "telnetd";
+-        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE=+ep";
+-        RuntimeDirectory = [ "telnetd" ];
++        AmbientCapabilities="CAP_NET_BIND_SERVICE";
++        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE=+eip";
++        # RuntimeDirectory = [ "telnetd" ];
+         Restart = "always";
++        RestartSec = "500ms";
++        # StartLimitInterval = 86400;
++        StartLimitBurst = 5;
+       };
+     };
+   };
+-
+-
+-  meta.maintainers = with maintainers; [ teto ];
+-
+ }
+-
