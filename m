@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnu-config: Update, allowing hacks to be removed
-Date: Tue, 08 May 2018 21:27:22 +0000
-Message-ID: <40040.rc186873286@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 21:36:51 +0000
+Message-ID: <40040.rc186875426@nixpkgs.nixlore.dev>
 In-Reply-To: <40040.rc186300667@nixpkgs.nixlore.dev>
 References: <40040@nixpkgs.nixlore.dev> <40040.rc186300667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186873286
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40040#discussion_r186875426
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
 > +  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
 
-`armv7l-unknown-linux-gnueabihf` is recognized, and probably was already recognized, so a gcc patch is needed next.
+Well clearly it (and the several older GCCs that have been through this) doesn't need patches given it works fine you just don't give it these `--host` et al. in native builds and I don't know of any other distro patching their GCC for reasons like this.
