@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geant4: v10.0.2 -> v10.4.1, define datasets seperately, add dependencies for enableInventor
-Date: Tue, 08 May 2018 16:27:32 +0000
-Message-ID: <39514.rc186788039@nixpkgs.nixlore.dev>
-In-Reply-To: <39514.rc186780686@nixpkgs.nixlore.dev>
-References: <39514@nixpkgs.nixlore.dev> <39514.rc186780686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Tue, 08 May 2018 19:04:05 +0000
+Message-ID: <39482.rc186834485@nixpkgs.nixlore.dev>
+In-Reply-To: <39482.rc186374902@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev> <39482.rc186374902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514#discussion_r186788039
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r186834485
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
+> +  buildInputs = [ go nodejs ffmpeg-full graphicsmagick ghostscript emscripten ];
 > +
-> +      installPhase = ''
-> +        mkdir -p $out/data
-> +        cp -R ./* $out/data
-> +      '';
-> +
-> +      inherit envvar;
-> +      setupHook = writeTextFile {
+> +  buildPhase = ''
+> +    mkdir -p $PWD/.home/go
+> +    export HOME=$PWD/.home
+> +    export GOPATH=$HOME/go
+> +    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+> +    export GIT_SSL_CAINFO=$SSL_CERT_FILE
 
-I kind of agree with you, but that discussion goes beyond the scope of this PR.
+Oh I see now, the readme explains what you meant.
