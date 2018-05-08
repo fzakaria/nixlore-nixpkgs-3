@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
-Date: Tue, 08 May 2018 06:16:59 +0000
-Message-ID: <39482.rc186626053@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 06:19:34 +0000
+Message-ID: <39482.rc186626414@nixpkgs.nixlore.dev>
 In-Reply-To: <39482.rc186374902@nixpkgs.nixlore.dev>
 References: <39482@nixpkgs.nixlore.dev> <39482.rc186374902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r186626053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r186626414
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
 > +    export GIT_SSL_CAINFO=$SSL_CERT_FILE
 
-You should be able to build the server part with go2nix. It does not look like the project adds anything special to it. Be aware that you also need to run `go generate`: https://github.com/bakape/meguca/blob/master/Makefile#L63
-
-However you will also need to build the client part, which will also run `npm install`: https://github.com/bakape/meguca/blob/master/Makefile#L31
+The nodejs part might be ugly since node2nix would generate several thousands lines of nix again: https://github.com/bakape/meguca/blob/master/package-lock.json
