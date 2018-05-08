@@ -1,15 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-Date: Tue, 08 May 2018 10:09:58 +0000
-Message-ID: <40165.c387353516@nixpkgs.nixlore.dev>
-In-Reply-To: <40165@nixpkgs.nixlore.dev>
-References: <40165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kontemplate: 1.4.0 -> 1.5.0
+Date: Tue, 08 May 2018 10:10:12 +0000
+Message-ID: <40170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40165#issuecomment-387353516
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40170
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this also happen if you use `sudo -i`?
+Moves to release version 1.5.0 (released 2018-05-08).
+
+###### Motivation for this change
+
+A new version was released.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40170
+base-commit: 199e7f18ede0057777ef19648ea7d27c623ed4dc
