@@ -1,35 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: Put back isArm, with deprecation notice.
-Date: Tue, 08 May 2018 00:15:29 +0000
-Message-ID: <40154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: Put back isArm, with deprecation notice.
+Date: Tue, 08 May 2018 00:15:30 +0000
+Message-ID: <40154.patch.302c4c5f2da8@nixpkgs.nixlore.dev>
+In-Reply-To: <40154@nixpkgs.nixlore.dev>
+References: <40154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40154/commits/302c4c5f2da82794f2f7fb217a1b977897f852fa
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This was always meant to be deprecated rather than removed.
-
-Does it solve you problem, @dezgeg?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40154
-base-commit: 78b4b90d6c9a3310b8a8ba3ac450240d03199bf0
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 190fc500068c..e9ae54811a21 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -118,6 +118,7 @@ let
+       inherit (hostPlatform)
+         isDarwin isLinux isSunOS isHurd isCygwin isFreeBSD isOpenBSD
+         isi686 isx86_64 is64bit isAarch32 isAarch64 isMips isBigEndian;
++      isArm = builtins.trace "stdenv.isArm is deprecated after 18.03" hostPlatform.isArm;
+ 
+       # Whether we should run paxctl to pax-mark binaries.
+       needsPax = isLinux;
