@@ -1,22 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] WIP: qt5.qtwebengine: Fix darwin build
-Date: Tue, 08 May 2018 09:10:08 +0000
-Message-ID: <40149.rc186662806@nixpkgs.nixlore.dev>
-In-Reply-To: <40149.rc186649827@nixpkgs.nixlore.dev>
-References: <40149@nixpkgs.nixlore.dev> <40149.rc186649827@nixpkgs.nixlore.dev>
+Date: Tue, 08 May 2018 09:10:29 +0000
+Message-ID: <40149.c387337625@nixpkgs.nixlore.dev>
+In-Reply-To: <40149@nixpkgs.nixlore.dev>
+References: <40149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#discussion_r186662806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#issuecomment-387337625
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -176,6 +183,12 @@ EOF
->      Prefix = ..
->      EOF
->      paxmark m $out/libexec/QtWebEngineProcess
-> +  '' + ''
-
-Should be ok.
+Did it build in the end?
