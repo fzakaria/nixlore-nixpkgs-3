@@ -1,75 +1,129 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ldc: wrap ldc2 binary with C compiler because it's needed for linking
-Date: Wed, 09 May 2018 15:08:39 +0000
-Message-ID: <40228.patch.893ba5d1b844@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dmd,dtools,dub: 2.079.0 -> 2.079.1
+Date: Wed, 09 May 2018 15:08:40 +0000
+Message-ID: <40228.patch.e762dca83107@nixpkgs.nixlore.dev>
 In-Reply-To: <40228@nixpkgs.nixlore.dev>
 References: <40228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40228/commits/893ba5d1b8442cca66f8109834261ac687c41938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40228/commits/e762dca831078a71b18b8c79fefe630dd6e1e949
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ldc/default.nix | 24 ++++++++++++++--------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/dmd/default.nix    | 21 ++++++++++++-------
+ .../tools/build-managers/dub/default.nix      |  5 +++--
+ pkgs/development/tools/dtools/default.nix     |  4 ++--
+ 3 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
-index 1fd839180c56..48301a8f2874 100644
---- a/pkgs/development/compilers/ldc/default.nix
-+++ b/pkgs/development/compilers/ldc/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchgit, fetchurl, cmake, llvm, curl, tzdata
- , python, libconfig, lit, gdb, unzip, darwin, bash
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index 6522b12b1310..b391b6eb8455 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchFromGitHub, overrideCC, gcc5
+ , makeWrapper, unzip, which
+ , curl, tzdata, gdb, darwin
 -, callPackage
-+, callPackage, makeWrapper, targetPackages
++, callPackage, targetPackages
  , bootstrapVersion ? false
- , version ? "1.8.0"
- , ldcSha256 ? "0zswjlibj8zcdj06nn09jjhbd99chsa5f4kps8xifzgrpgsa28g4"
-@@ -124,7 +124,7 @@ let
-             --replace "tzName == \"+VERSION\"" "baseName(tzName) == \"leapseconds\" || tzName == \"+VERSION\""
-     '';
+-, version ? "2.079.0"
+-, dmdSha256 ? "1k6cky71pqnss6h6391p1ich2mjs598f5fda018aygnxg87qgh4y"
+-, druntimeSha256 ? "183pqygj5w4105czs5kswyjn9mrcybx3wmkynz3in0m3ylzzjmvl"
+-, phobosSha256 ? "0y9i86ggmf41ww2xk2bsrlsv9b1blj5dbyan6q6r6xp8dmgrd79w"
++, version ? "2.079.1"
++, dmdSha256 ? "0mlk095aw94d940qkymfp85daggiz3f0xv598nlc7acgp6408kyj"
++, druntimeSha256 ? "18r8gwvb54ar80j5155wx0qbqq4w56hqmbf6wap20xwijg2rw90g"
++, phobosSha256 ? "1x5v1ln51nr8x2vyki864160bakdyq0acmvbfv7jcipaj2w3m9bb"
+ }:
  
--    nativeBuildInputs = [ cmake llvm bootstrapLdc python lit gdb unzip ]
-+    nativeBuildInputs = [ cmake makeWrapper llvm bootstrapLdc python lit gdb unzip ]
- 
-     ++ stdenv.lib.optional (bootstrapVersion) [
-       libconfig
-@@ -135,7 +135,7 @@ let
-     ]);
- 
- 
--    buildInputs = [ curl tzdata stdenv.cc ];
-+    buildInputs = [ curl tzdata ];
- 
-     preConfigure = ''
-       cmakeFlagsArray=("-DINCLUDE_INSTALL_DIR=$out/include/dlang/ldc"
-@@ -158,14 +158,20 @@ let
-     doCheck = true;
- 
-     checkPhase = ''
--	# Build and run LDC D unittests.
--	ctest --output-on-failure -R "ldc2-unittest"
--	# Run LIT testsuite.
--	ctest -V -R "lit-tests"
--	# Run DMD testsuite.
--	DMD_TESTSUITE_MAKE_ARGS=-j$NIX_BUILD_CORES ctest -V -R "dmd-testsuite"
-+      # Build and run LDC D unittests.
-+      ctest --output-on-failure -R "ldc2-unittest"
-+      # Run LIT testsuite.
-+      ctest -V -R "lit-tests"
-+      # Run DMD testsuite.
-+      DMD_TESTSUITE_MAKE_ARGS=-j$NIX_BUILD_CORES ctest -V -R "dmd-testsuite"
-     '';
- 
-+    postInstall = ''
-+      wrapProgram $out/bin/ldc2 \
-+          --prefix PATH ":" "${targetPackages.stdenv.cc}/bin" \
-+          --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
-+     '';
+ let
+@@ -143,6 +143,9 @@ let
+     + stdenv.lib.optionalString (stdenv.hostPlatform.isLinux && bootstrapVersion) ''
+       substituteInPlace ${dmdPath}/root/port.c \
+         --replace "#include <bits/mathdef.h>" "#include <complex.h>"
 +
-     meta = with stdenv.lib; {
-       description = "The LLVM-based D compiler";
-       homepage = https://github.com/ldc-developers/ldc;
++      substituteInPlace ${dmdPath}/root/port.c \
++        --replace "#include <bits/nan.h>" "#include <math.h>"
+     ''
+ 
+     + stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
+@@ -198,6 +201,8 @@ let
+     
+     extension = if stdenv.hostPlatform.isDarwin then "a" else "{a,so}";
+ 
++    dontStrip = true;
++
+     installPhase = ''
+         cd dmd
+         mkdir $out
+@@ -222,13 +227,13 @@ let
+         cp -r etc $out/include/d2
+ 
+         wrapProgram $out/bin/dmd \
+-            --prefix PATH ":" "${stdenv.cc}/bin" \
+-            --set-default CC "$CC"
++            --prefix PATH ":" "${targetPackages.stdenv.cc}/bin" \
++            --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
+ 
+         cd $out/bin
+         tee dmd.conf << EOF
+         [Environment]
+-        DFLAGS=-I$out/include/d2 -L-L$out/lib ${stdenv.lib.optionalString (!stdenv.cc.isClang) "-L--export-dynamic"} -fPIC
++        DFLAGS=-I$out/include/d2 -L-L$out/lib ${stdenv.lib.optionalString (!targetPackages.stdenv.cc.isClang) "-L--export-dynamic"} -fPIC
+         EOF
+     '';
+ 
+diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+index 28894850bbd9..52e29acc9d81 100644
+--- a/pkgs/development/tools/build-managers/dub/default.nix
++++ b/pkgs/development/tools/build-managers/dub/default.nix
+@@ -4,7 +4,7 @@ let
+ 
+   dubBuild = stdenv.mkDerivation rec {
+     name = "dubBuild-${version}";
+-    version = "1.8.0";
++    version = "1.8.1";
+ 
+     enableParallelBuilding = true;
+ 
+@@ -12,7 +12,7 @@ let
+       owner = "dlang";
+       repo = "dub";
+       rev = "v${version}";
+-      sha256 = "0788d375sc6xdak9x6xclkkz243lb7di68yxfvl4v0n178mi22bk";
++      sha256 = "16r7x4jsfv5fjssvs6mwj8ymr6fjpvbkjhpr4f4368sjr5iyfad6";
+     };
+ 
+     postUnpack = ''
+@@ -75,6 +75,7 @@ let
+       # file under ../etc relative to the dub location.
+       cp ${dubBuild}/bin/dub bin/
+       export DUB=$NIX_BUILD_TOP/source/bin/dub
++      export PATH=$PATH:$NIX_BUILD_TOP/source/bin/
+       export DC=${dmd.out}/bin/dmd
+       export HOME=$TMP
+       ./test/run-unittest.sh
+diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
+index d5f691b0cac5..bc29fe2cbcf9 100644
+--- a/pkgs/development/tools/dtools/default.nix
++++ b/pkgs/development/tools/dtools/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dtools-${version}";
+-  version = "2.079.0";
++  version = "2.079.1";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner = "dlang";
+       repo = "dmd";
+       rev = "v${version}";
+-      sha256 = "1k6cky71pqnss6h6391p1ich2mjs598f5fda018aygnxg87qgh4y";
++      sha256 = "0mlk095aw94d940qkymfp85daggiz3f0xv598nlc7acgp6408kyj";
+       name = "dmd";
+     })
+     (fetchFromGitHub {
