@@ -1,49 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.ocaml_pcre: cleanup
-Date: Wed, 09 May 2018 17:31:43 +0000
-Message-ID: <40235.patch.d0cfb273f0ee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_ocamlPackages.ocaml=5Fhttp:_disable_on_OCaml_?= =?utf-8?q?=E2=89=A5_4.06?=
+Date: Wed, 09 May 2018 17:31:44 +0000
+Message-ID: <40235.patch.4a0c93f078f6@nixpkgs.nixlore.dev>
 In-Reply-To: <40235@nixpkgs.nixlore.dev>
 References: <40235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40235/commits/d0cfb273f0ee499261746a414c653f9a82dcd73f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40235/commits/4a0c93f078f6fd74aec90d6a0fb8feb4ec1446ca
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/pcre/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/http/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
-index e5533d3ad4be..fb3b67b03b78 100644
---- a/pkgs/development/ocaml-modules/pcre/default.nix
-+++ b/pkgs/development/ocaml-modules/pcre/default.nix
-@@ -1,21 +1,19 @@
--{stdenv, buildOcaml, fetchurl, pcre, ocaml, findlib}:
-+{ stdenv, fetchurl, pcre, ocaml, findlib, ocamlbuild }:
+diff --git a/pkgs/development/ocaml-modules/http/default.nix b/pkgs/development/ocaml-modules/http/default.nix
+index f25a6f97b392..b9b530ac599e 100644
+--- a/pkgs/development/ocaml-modules/http/default.nix
++++ b/pkgs/development/ocaml-modules/http/default.nix
+@@ -1,5 +1,9 @@
+ {stdenv, fetchurl, ocaml_pcre, ocamlnet, ocaml, findlib, camlp4}:
  
--buildOcaml {
--  name = "pcre";
-+stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-pcre-${version}";
-   version = "7.2.3";
++if stdenv.lib.versionAtLeast ocaml.version "4.06"
++then throw "ocaml-http is not available for OCaml ${ocaml.version}"
++else
++
+ stdenv.mkDerivation {
+   name = "ocaml-http-0.1.5";
  
-   src = fetchurl {
--    url = "https://github.com/mmottl/pcre-ocaml/releases/download/v7.2.3/pcre-ocaml-7.2.3.tar.gz";
-+    url = "https://github.com/mmottl/pcre-ocaml/releases/download/v${version}/pcre-ocaml-${version}.tar.gz";
-     sha256 = "0rj6dw79px4sj2kq0iss2nzq3rnsn9wivvc0f44wa1mppr6njfb3";
-   };
- 
--  buildInputs = [ocaml findlib];
-+  buildInputs = [ ocaml findlib ocamlbuild ];
-   propagatedBuildInputs = [pcre];
- 
-   createFindlibDestdir = true;
- 
--  hasSharedObjects = true;
--
-   configurePhase = "true";	# Skip configure phase
- 
-   meta = with stdenv.lib; {
