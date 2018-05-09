@@ -1,70 +1,64 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] virt-viewer: support ALSA
-Date: Wed, 09 May 2018 19:54:06 +0000
-Message-ID: <40242.patch.30dc2913317b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] phodav: init at 2.2
+Date: Wed, 09 May 2018 19:54:07 +0000
+Message-ID: <40242.patch.ce0d9eecff20@nixpkgs.nixlore.dev>
 In-Reply-To: <40242@nixpkgs.nixlore.dev>
 References: <40242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40242/commits/30dc2913317b4077912c145cd20fe8804ac67502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40242/commits/ce0d9eecff20b4bcd5df86005763acb8f212b661
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/virt-viewer/default.nix | 7 +++++--
- pkgs/development/libraries/spice-gtk/default.nix         | 4 ++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/phodav/default.nix | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/phodav/default.nix
 
-diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
-index eb48e1d3d300..33e12d109854 100644
---- a/pkgs/applications/virtualization/virt-viewer/default.nix
-+++ b/pkgs/applications/virtualization/virt-viewer/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, pkgconfig, intltool, glib, libxml2, gtk3, gtkvnc, gmp
- , libgcrypt, gnupg, cyrus_sasl, shared-mime-info, libvirt, yajl, xen
- , gsettings-desktop-schemas, makeWrapper, libvirt-glib, libcap_ng, numactl
--, libapparmor
-+, libapparmor, gst_all_1
- , spiceSupport ? true
- , spice-gtk ? null, spice-protocol ? null, libcap ? null, gdbm ? null
- }:
-@@ -30,11 +30,14 @@ stdenv.mkDerivation rec {
-     xen
-   ] ++ optionals spiceSupport [
-     spice-gtk spice-protocol libcap gdbm
-+    gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-   ];
+diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+new file mode 100644
+index 000000000000..e585af81991e
+--- /dev/null
++++ b/pkgs/tools/networking/phodav/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl
++, intltool, pkgconfig, glib, libsoup }:
++
++let
++  version = "2.2";
++in stdenv.mkDerivation rec {
++  name = "phodav-${version}";
++
++  src = fetchurl {
++    url = "http://ftp.gnome.org/pub/GNOME/sources/phodav/${version}/${name}.tar.xz";
++    sha256 = "1hap0lncbcmivnflh0fbx7y58ry78p9wgj7z03r64ic0kvf0a0q8";
++  };
++
++  buildInputs = [ intltool glib libsoup ];
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  meta = with stdenv.lib; {
++    description = "WebDav server implementation and library using libsoup";
++    homepage = https://wiki.gnome.org/phodav;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ gnidorah ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe4e0cc91f40..2db43f53bce9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4396,6 +4396,8 @@ with pkgs;
  
-   postInstall = ''
-     for f in "$out"/bin/*; do
--        wrapProgram "$f" --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-+        wrapProgram "$f" \
-+          --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-+          --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-     done
-   '';
+   philter = callPackage ../tools/networking/philter { };
  
-diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
-index 05fd952eb2e8..1b054334c691 100644
---- a/pkgs/development/libraries/spice-gtk/default.nix
-+++ b/pkgs/development/libraries/spice-gtk/default.nix
-@@ -2,7 +2,7 @@
- , openssl, libpulseaudio, pixman, gobjectIntrospection, libjpeg_turbo, zlib
- , cyrus_sasl, python2Packages, autoreconfHook, usbredir, libsoup
- , withPolkit ? true, polkit, acl, usbutils
--, vala, gtk3, epoxy, libdrm }:
-+, vala, gtk3, epoxy, libdrm, gst_all_1 }:
- 
- # If this package is built with polkit support (withPolkit=true),
- # usb redirection reqires spice-client-glib-usb-acl-helper to run setuid root.
-@@ -46,7 +46,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    spice-protocol celt_0_5_1 openssl libpulseaudio pixman
-+    spice-protocol celt_0_5_1 openssl libpulseaudio gst_all_1.gst-plugins-base pixman
-     libjpeg_turbo zlib cyrus_sasl python pygtk usbredir gtk3 epoxy libdrm
-   ] ++ optionals withPolkit [ polkit acl usbutils ] ;
- 
++  phodav = callPackage ../tools/networking/phodav { };
++
+   pinentry = callPackage ../tools/security/pinentry {
+     libcap = if stdenv.isDarwin then null else libcap;
+   };
