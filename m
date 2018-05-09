@@ -1,33 +1,42 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] eid-mw: 4.1.9 -> 4.4.1
-Date: Wed, 09 May 2018 18:45:46 +0000
-Message-ID: <40237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] eid-mw: 4.1.19 -> 4.3.7
+Date: Wed, 09 May 2018 18:45:47 +0000
+Message-ID: <40237.patch.7715ed56e23f@nixpkgs.nixlore.dev>
+In-Reply-To: <40237@nixpkgs.nixlore.dev>
+References: <40237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40237/commits/7715ed56e23fb48ab17dab87aa670968f7f71fab
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Urgent version bump as tax season is coming and 4.1.19 is not compatible
+with firefox anymore.
 
-Back port of #40012
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 558c8a280fe7cec13c728c44fdbc3c92861fa9db)
 ---
+ pkgs/tools/security/eid-mw/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40237
-base-commit: b70664a645de634535db0c43bdaeb091890ccb70
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index a11b70917c8d..02e5e77c33e2 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "eid-mw-${version}";
+-  version = "4.1.19";
++  version = "4.3.7";
+ 
+   src = fetchFromGitHub {
+     sha256 = "191c74kxfrfb894v8y4vi2iygyffjy9jjq5fj7cnnddgwai5n3c5";
+@@ -58,5 +58,6 @@ stdenv.mkDerivation rec {
+       and remove all ~/.pki and/or /etc/pki directories no longer needed.
+     '';
+     platforms = platforms.linux;
++    maintainers = with maintainers; [ bfortz ];
+   };
+ }
