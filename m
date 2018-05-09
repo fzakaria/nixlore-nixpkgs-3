@@ -1,31 +1,32 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fixup! netperf: update to current git master to get bugfixes
-Date: Wed, 09 May 2018 04:39:25 +0000
-Message-ID: <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
-In-Reply-To: <40202@nixpkgs.nixlore.dev>
-References: <40202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twine: update 1.9.1 -> 1.11.0
+Date: Wed, 09 May 2018 04:47:04 +0000
+Message-ID: <40203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202/commits/5c34552a1d9048d1bc4ae3aee3cd2a1487ac3b46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40203
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/netperf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+twine 1.11.0 is the minimum version to upload packages with built in support for markdown long_descriptions.
 
-diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
-index 5cecfecd0fcb..421a3cfbe3b7 100644
---- a/pkgs/applications/networking/netperf/default.nix
-+++ b/pkgs/applications/networking/netperf/default.nix
-@@ -1,7 +1,7 @@
- { libsmbios, stdenv, autoreconfHook, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  name = "netperf-git";
-+  name = "netperf-20180504";
- 
-   src = fetchFromGitHub {
-     owner = "HewlettPackard";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40203
+base-commit: fba7c3adf879d8dffa302c67e133ad67a148301c
