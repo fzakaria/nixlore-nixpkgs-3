@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ngortheone" <ngortheone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
-Date: Wed, 09 May 2018 17:14:37 +0000
-Message-ID: <40210.rc187111428@nixpkgs.nixlore.dev>
-In-Reply-To: <40210.rc187110751@nixpkgs.nixlore.dev>
-References: <40210@nixpkgs.nixlore.dev> <40210.rc187110751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Do not kill udev during boot 17.09
+Date: Wed, 09 May 2018 17:17:37 +0000
+Message-ID: <40234.c387811315@nixpkgs.nixlore.dev>
+In-Reply-To: <40234@nixpkgs.nixlore.dev>
+References: <40234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187111428
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40234#issuecomment-387811315
+X-GitHub-Login: ngortheone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch b/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch
-> @@ -0,0 +1,41 @@
-> +Submodule utils/hsc2hs 9483ad1006..738f3666c8:
-
-If it's already an 8.4 branch (or even master) commit we can pull the diff from cgit at haskell.org too. (You can give me hash and I'll do it if you like.)
+@edolstra @dezgeg
