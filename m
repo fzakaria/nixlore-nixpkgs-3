@@ -1,18 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libomxil-bellagio: failing to build under GCC8
-Date: Wed, 09 May 2018 10:03:54 +0000
-Message-ID: <40213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.3.1 -> 2.3.2
+Date: Wed, 09 May 2018 10:09:04 +0000
+Message-ID: <40181.c387690783@nixpkgs.nixlore.dev>
+In-Reply-To: <40181@nixpkgs.nixlore.dev>
+References: <40181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40213
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40181#issuecomment-387690783
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the [GCC8 Hydra build](https://hydra.nixos.org/jobset/nixos/gcc-8#tabs-evaluations), quite a few jobs are failing because libomxil-bellagio fails to build (https://hydra.nixos.org/build/73843345/nixlog/1, for an example). 
-
-cc @wkennington (as the package maintainer) @dtzWill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40213
+@GrahamcOfBorg build keepassxc
