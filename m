@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setting to extend sudo password validity
-Date: Wed, 09 May 2018 20:47:57 +0000
-Message-ID: <40157.c387870725@nixpkgs.nixlore.dev>
-In-Reply-To: <40157@nixpkgs.nixlore.dev>
-References: <40157@nixpkgs.nixlore.dev>
+Subject: Re: Doesn't work autologin with Gnome 3
+Date: Wed, 09 May 2018 21:30:36 +0000
+Message-ID: <40178.c387881652@nixpkgs.nixlore.dev>
+In-Reply-To: <40178@nixpkgs.nixlore.dev>
+References: <40178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40157#issuecomment-387870725
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40178#issuecomment-387881652
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should create an extra nixos option for this. It is related to other options, like `timestamp_type`, `timestampdir`, `timestampowner`.  IMO it's better to provide a safe default only and let users configure these advanced settings manually in `extraConfig`.
+I'm able to reproduce the problem in a vm checked out at 2352d46904d and on unstable (6e6005c2af7ea45f08f2bcdc07e87b2bc4379fd3).
+
+On 2352d46904d the first attempt to launch gnome shell fails, but it then gets successfully relaunched. on unstable the VM simply hangs. Without a delay things works as expected on unstable. Does it work without a delay @nesnera?
+
+No idea what the problem is really, though I guess it's just one more reason to rework the whole display-manager and session setup.
