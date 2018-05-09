@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.LinuxACL: init at 0.05
-Date: Wed, 09 May 2018 20:02:08 +0000
-Message-ID: <40220.closed.1525896128@nixpkgs.nixlore.dev>
-In-Reply-To: <40220@nixpkgs.nixlore.dev>
-References: <40220@nixpkgs.nixlore.dev>
+Subject: Re: setting to extend sudo password validity
+Date: Wed, 09 May 2018 20:47:57 +0000
+Message-ID: <40157.c387870725@nixpkgs.nixlore.dev>
+In-Reply-To: <40157@nixpkgs.nixlore.dev>
+References: <40157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40220
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40157#issuecomment-387870725
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't think we should create an extra nixos option for this. It is related to other options, like `timestamp_type`, `timestampdir`, `timestampowner`.  IMO it's better to provide a safe default only and let users configure these advanced settings manually in `extraConfig`.
