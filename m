@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can one control the encoding used by writeText ?
-Date: Wed, 09 May 2018 09:39:03 +0000
-Message-ID: <39847.closed.1525858743@nixpkgs.nixlore.dev>
-In-Reply-To: <39847@nixpkgs.nixlore.dev>
-References: <39847@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice starts with warnings
+Date: Wed, 09 May 2018 16:48:20 +0000
+Message-ID: <39831.c387802988@nixpkgs.nixlore.dev>
+In-Reply-To: <39831@nixpkgs.nixlore.dev>
+References: <39831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39847
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831#issuecomment-387802988
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No idea. How can I test it without building it from source?
