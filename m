@@ -1,49 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.ocamlnet: 4.1.5 -> 4.1.6
-Date: Wed, 09 May 2018 17:31:46 +0000
-Message-ID: <40235.patch.ca7eb9901ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <40235@nixpkgs.nixlore.dev>
-References: <40235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnucash: add upgrade instructions to NixOS release notes
+Date: Wed, 09 May 2018 17:32:34 +0000
+Message-ID: <40236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40235/commits/ca7eb9901ee75b7af6546095bba756179dce2905
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40236
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocamlnet/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/ocamlnet/default.nix b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-index 492bb9c67cdf..33f328792110 100644
---- a/pkgs/development/ocaml-modules/ocamlnet/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-@@ -1,23 +1,17 @@
- { stdenv, fetchurl, pkgconfig, ncurses, ocaml, findlib, ocaml_pcre, camlzip
--, gnutls, nettle, fetchpatch
-+, gnutls, nettle
- }:
- 
--let version = "4.1.5"; in
-+let version = "4.1.6"; in
- 
- stdenv.mkDerivation {
-   name = "ocaml${ocaml.version}-ocamlnet-${version}";
- 
-   src = fetchurl {
-     url = "http://download.camlcity.org/download/ocamlnet-${version}.tar.gz";
--    sha256 = "1ppcd2zjhj6s3ib9q8dngnr53qlmkhvv7a8hzp88r79k6jygn4cm";
-+    sha256 = "1j0k0drybcjpysvs8xpq3cnpg3wqk6d5sy7y1h5rq8jk7hrirf0k";
-   };
- 
--  patches = [ (fetchpatch {
--      url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/ocamlnet/ocamlnet.4.1.5/files/netgzip.patch";
--      sha256 = "1say7zzgk24qcy9m91gcfgvz4fv7nksx4j5qnbxyq8wqw0g88ba0";
--    })
--  ];
--
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ ncurses ocaml findlib ocaml_pcre camlzip gnutls nettle ];
- 
+The default `gnucash` was changed from version 2.4 to 3.1, which requires manual intervention to upgrade successfully. See #39616 
+
+This change adds to the NixOS release notes accordingly.
+
+###### Things done
+
+- [X] Built the NixOS manual with `cd nixpkgs; nix-build -I nixpkgs=$PWD nixos/release.nix -A manual.x86_64-linux`
+- [X] Visually verified the generated documentation:
+
+![nixos-release-notes](https://user-images.githubusercontent.com/13485450/39829633-11bf68f6-538d-11e8-8ed2-9b36bec2f0a2.png)
+
+- [X] Tested the link in the doc to ensure it goes to the right place.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ~[ ] Tested execution of all binary files (usually in `./result/bin/`)~
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40236
+base-commit: d9debbeacf7ddf35380a5d59f2742a14579d0fc5
