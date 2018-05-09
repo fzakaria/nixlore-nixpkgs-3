@@ -1,34 +1,34 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libomxil-bellagio: fix build on gcc8
-Date: Wed, 09 May 2018 15:02:54 +0000
-Message-ID: <40227.patch.804b70819cef@nixpkgs.nixlore.dev>
-In-Reply-To: <40227@nixpkgs.nixlore.dev>
-References: <40227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dmd,dtools,dub: 2.079.0 -> 2.079.1 and wrap ldc2 binary with $CC
+Date: Wed, 09 May 2018 15:08:38 +0000
+Message-ID: <40228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40227/commits/804b70819cef3c6877cce90e5d605e556619f898
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40228
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the `-Wno-error=array-bounds` flag. Fixes #40213.
----
- pkgs/development/libraries/libomxil-bellagio/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 28c8a915c635..c640d8a8cd2f 100644
---- a/pkgs/development/libraries/libomxil-bellagio/default.nix
-+++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./fedora-fixes.patch ];
- 
-+  # Fix for #40213, probably permanent, because upstream doesn't seem to be
-+  # developed anymore. Alternatively, gcc7Stdenv could be used.
-+  NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds";
-+
-   meta = with stdenv.lib; {
-     homepage = https://sourceforge.net/projects/omxil/;
-     description = "An opensource implementation of the Khronos OpenMAX Integration Layer API to access multimedia components";
+Fix dmd build on Master and update to new version.
+Wrap ldc2 binary with C compiler because it's needed for linking.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40228
+base-commit: 0d319657efdbefa967df77a10057bbd346ea0bdd
