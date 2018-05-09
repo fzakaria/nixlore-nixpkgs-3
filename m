@@ -1,40 +1,32 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/plotinus: fix non-deterministic failure
-Date: Wed, 09 May 2018 19:04:22 +0000
-Message-ID: <40239.patch.7914ca055597@nixpkgs.nixlore.dev>
-In-Reply-To: <40239@nixpkgs.nixlore.dev>
-References: <40239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distrobuilder: init at 2018_04_28
+Date: Wed, 09 May 2018 19:04:30 +0000
+Message-ID: <40240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40239/commits/7914ca055597c0523a9f11512d1b8769ee427090
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40240
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test failed sometimes, likely because a window didn't get focus.
----
- nixos/tests/plotinus.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Add distrobuilder package.
 
-diff --git a/nixos/tests/plotinus.nix b/nixos/tests/plotinus.nix
-index 557d65f7960a..9058c59c92de 100644
---- a/nixos/tests/plotinus.nix
-+++ b/nixos/tests/plotinus.nix
-@@ -15,11 +15,11 @@ import ./make-test.nix ({ pkgs, ... }: {
-   testScript =
-     ''
-       $machine->waitForX;
--      $machine->execute("xterm -e 'gnome-calculator' &");
--      $machine->waitForWindow(qr/Calculator/);
--      $machine->execute("xdotool key ctrl+shift+p");
--      $machine->sleep(1); # wait for the popup
--      $machine->execute("xdotool key p r e f e r e n c e s Return");
-+      $machine->succeed("gnome-calculator &");
-+      $machine->waitForWindow(qr/gnome-calculator/);
-+      $machine->succeed("xdotool search --sync --onlyvisible --class gnome-calculator windowfocus --sync key ctrl+shift+p");
-+      $machine->sleep(5); # wait for the popup
-+      $machine->succeed("xdotool key --delay 100 p r e f e r e n c e s Return");
-       $machine->waitForWindow(qr/Preferences/);
-       $machine->screenshot("screen");
-     '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40240
+base-commit: 425ff431aba6efb2ea8bc41935e381d976d2ec19
