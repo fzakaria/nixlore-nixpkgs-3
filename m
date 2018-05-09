@@ -1,22 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [wip] telnetd: init module
-Date: Wed, 09 May 2018 10:02:44 +0000
-Message-ID: <40160.c387689247@nixpkgs.nixlore.dev>
-In-Reply-To: <40160@nixpkgs.nixlore.dev>
-References: <40160@nixpkgs.nixlore.dev>
+Subject: libomxil-bellagio: failing to build under GCC8
+Date: Wed, 09 May 2018 10:03:54 +0000
+Message-ID: <40213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40160#issuecomment-387689247
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40213
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40160&attempt_id=c4316bf2-26fc-461f-9ad5-429597647539)
+On the [GCC8 Hydra build](https://hydra.nixos.org/jobset/nixos/gcc-8#tabs-evaluations), quite a few jobs are failing because libomxil-bellagio fails to build (https://hydra.nixos.org/build/73843345/nixlog/1, for an example). 
 
-Attempted: telnet
+cc @wkennington (as the package maintainer) @dtzWill
 
-Partial log (click to expand)
-```
-/nix/store/fhrlryhspp3f5rhkp1mi1m4yzx4czrr8-telnet-1.2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40213
