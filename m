@@ -1,36 +1,42 @@
-From: "Anders Riutta" <git@andersriutta.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmanage: update to current name (minor).
-Date: Wed, 09 May 2018 21:15:23 +0000
-Message-ID: <40252.patch.c218cd38d39a@nixpkgs.nixlore.dev>
-In-Reply-To: <40252@nixpkgs.nixlore.dev>
-References: <40252@nixpkgs.nixlore.dev>
+Subject: gnome-software crash
+Date: Wed, 09 May 2018 21:18:52 +0000
+Message-ID: <40253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40252/commits/c218cd38d39aa9e7e8487afed7995446772a7ea6
-X-GitHub-Login: ariutta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40253
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pgmanage/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/pgmanage/default.nix b/pkgs/applications/misc/pgmanage/default.nix
-index 7da71df7814c..d08b183d9d00 100644
---- a/pkgs/applications/misc/pgmanage/default.nix
-+++ b/pkgs/applications/misc/pgmanage/default.nix
-@@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A fast replacement for PGAdmin";
-     longDescription = ''
--      At the heart of Postage is a modern, fast, event-based C-binary, built in
--      the style of NGINX and Node.js. This heart makes Postage as fast as any
--      PostgreSQL interface can hope to be.
-+      At the heart of pgManage is a modern, fast, event-based C-binary, built in
-+      the style of NGINX and Node.js. This heart makes pgManage as fast as any
-+      PostgreSQL interface can hope to be. (Note: pgManage replaces Postage,
-+      which is no longer maintained.)
-     '';
-     homepage = https://github.com/pgManage/pgManage;
-     license = licenses.postgresql;
+even if if would work, what is the benefit of having it (in default gnome desktop)? maybe just remove it.
+
+cc @jtojnar 
+
+### Steps to reproduce
+
+1. use gnome desktop
+2. `gnome-software --verbose`
+
+https://pastebin.com/TQcbXQ30
+```
+...
+21:14:43:0364 Gs  Failed to map ISO639 to language names: cannot find source file : '/usr/pkg/share/xml/iso-codes/iso_639.xml'
+Trace/breakpoint trap
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.03.132275.2352d46904d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-18.03.132275.2352d46904d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40253
