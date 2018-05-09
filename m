@@ -1,27 +1,17 @@
-From: "ngortheone" <ngortheone@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Do not kill udev during boot
-Date: Wed, 09 May 2018 17:18:54 +0000
-Message-ID: <40230.rc187112674@nixpkgs.nixlore.dev>
-In-Reply-To: <40230.rc187104898@nixpkgs.nixlore.dev>
-References: <40230@nixpkgs.nixlore.dev> <40230.rc187104898@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 17:22:40 +0000
+Message-ID: <40230.c387812750@nixpkgs.nixlore.dev>
+In-Reply-To: <40230@nixpkgs.nixlore.dev>
+References: <40230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#discussion_r187112674
-X-GitHub-Login: ngortheone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#issuecomment-387812750
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -74,6 +74,32 @@ ln -s /proc/mounts /etc/mtab # to shut up mke2fs
-> [...]
-> +            echo -n "."
-> +            try=$((try - 1))
-> +        done
-> +        echo
-> +        [ $try -ne 0 ]
-> +    fi
-> +}
-> +
+Looks good.
 
-yes, i needed it to be declared before `@postDeviceCommands@` so I can use the func in growPartition
+FWIW the original problem is probably related to udev having the block device open for probing filesystems on it (like described at https://groups.google.com/forum/#!topic/scylladb-dev/u87yHgo3ylU).
