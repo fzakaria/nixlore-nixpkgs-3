@@ -1,33 +1,15 @@
-From: "jD91mZM2" <me@krake.one>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: remove --theme=feh
-Date: Wed, 09 May 2018 03:22:18 +0000
-Message-ID: <40201.patch.424a3a754f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <40201@nixpkgs.nixlore.dev>
-References: <40201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
+Date: Wed, 09 May 2018 04:06:47 +0000
+Message-ID: <40186.c387614016@nixpkgs.nixlore.dev>
+In-Reply-To: <40186@nixpkgs.nixlore.dev>
+References: <40186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40201/commits/424a3a754f2ca0cc61cf5878cb5d5b12eaa25037
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#issuecomment-387614016
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whatever this is, it keeps adding --theme=feh to my ~/.fehbg every time I call it.
----
- pkgs/applications/graphics/feh/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 475c8de97b91..0ca840159e15 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -31,8 +31,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    wrapProgram "$out/bin/feh" --prefix PATH : "${libjpeg.bin}/bin" \
--                               --add-flags '--theme=feh'
-+    wrapProgram "$out/bin/feh" --prefix PATH : "${libjpeg.bin}/bin"
-     install -D -m 644 man/*.1 $out/share/man/man1
-   '';
- 
+Ah doctests. Good use. I'd maybe mention that (as an example) explicitly. Yeah I want to teach *-wrapper to use response files, so that's a good approach. Cabal may in fact use them, but the wrappers need to unpack to use their black magic.
