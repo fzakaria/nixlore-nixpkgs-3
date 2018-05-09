@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Netperf love
-Date: Wed, 09 May 2018 06:30:40 +0000
-Message-ID: <40202.c387634362@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 06:30:57 +0000
+Message-ID: <40202.c387634417@nixpkgs.nixlore.dev>
 In-Reply-To: <40202@nixpkgs.nixlore.dev>
 References: <40202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#issuecomment-387634362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#issuecomment-387634417
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40202&attempt_id=e1179203-3328-494d-ab97-5f8c6f4d1af7)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40202&attempt_id=2b5dc17d-e315-4752-9b03-11dc7b4e2c31)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: netperf
+The following builds were skipped because they don't evaluate on aarch64-linux: netperf
 
 Partial log (click to expand)
 ```
