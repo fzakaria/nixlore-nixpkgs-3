@@ -1,24 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Netperf love
-Date: Wed, 09 May 2018 07:33:59 +0000
-Message-ID: <40202.rc186954030@nixpkgs.nixlore.dev>
-In-Reply-To: <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
-References: <40202@nixpkgs.nixlore.dev> <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.2.0 -> 0.3.0
+Date: Wed, 09 May 2018 07:36:15 +0000
+Message-ID: <40206.c387649248@nixpkgs.nixlore.dev>
+In-Reply-To: <40206@nixpkgs.nixlore.dev>
+References: <40206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r186954030
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40206#issuecomment-387649248
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
-> @@ -1,21 +1,29 @@
-> -{ stdenv, fetchFromGitHub }:
-> +{ glibc, libsmbios, stdenv, autoreconfHook, fetchFromGitHub }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "netperf-2.7.0";
-> +  name = "netperf-git";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40206&attempt_id=5cbf5ee8-f1a8-4ab8-ae8e-9d2645fbd508)
 
-Please make it date with the day of commit instead (ex. 2018-05-09).
+Attempted: bat
+
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/native'
+cp: -r not specified; omitting directory 'target/release/examples'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0
+shrinking /nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0/bin/bat
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0/bin
+patching script interpreter paths in /nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0
+checking for references to /build in /nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0...
+/nix/store/i625s0pfvmn60hb5alwbvslfwv0pqacp-bat-0.3.0
+```
