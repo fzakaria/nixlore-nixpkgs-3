@@ -1,39 +1,27 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: run binary from nix-shell
-Date: Wed, 09 May 2018 05:39:46 +0000
-Message-ID: <40204.patch.ab613b933671@nixpkgs.nixlore.dev>
-In-Reply-To: <40204@nixpkgs.nixlore.dev>
-References: <40204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Netperf love
+Date: Wed, 09 May 2018 05:41:40 +0000
+Message-ID: <40202.rc186935336@nixpkgs.nixlore.dev>
+In-Reply-To: <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
+References: <40202@nixpkgs.nixlore.dev> <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40204/commits/ab613b933671e2d4bbdfeda81ad8356ea3a88152
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r186935336
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when in a shell, export variable WIRESHARK_RUN_FROM_BUILD_DIRECTORY to be able to run the newly built wireshark
-else one get:
-./build/run/wireshark: error while loading shared libraries: libwscodecs.so.0: cannot open shared object file: No such file or directory
+> diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+> @@ -1,21 +1,29 @@
+> [...]
+>      repo = "netperf";
+> -    rev = name;
+> -    sha256 = "034indn3hicwbvyzgw9f32bv2i7c5iv8b4a11imyn03pw97jzh10";
+> +    rev = "c0a0d9f31f9940abf375a41b43a343cdbf87caab";
+> +    sha256 = "0wfj9kkhar6jb5639f5wxpwsraxw4v9yzg71rsdidvj5fyncjjq2";
+>    };
+>  
+> +  buildInputs = [ glibc libsmbios ];
 
-see https://github.com/NixOS/nixpkgs/issues/29638
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index d8ff5f3100ac..8c745a4aa3f8 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -82,6 +82,11 @@ in stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  shellHook = ''
-+    # to be able to run the resulting binary
-+    export WIRESHARK_RUN_FROM_BUILD_DIRECTORY=1
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://www.wireshark.org/;
-     description = "Powerful network protocol analyzer";
+Glibc shouldn’t be here. It’s provided by the compiler.
