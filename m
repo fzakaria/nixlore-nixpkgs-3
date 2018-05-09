@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: production.py setting not migrating nor collectstatic files properly & OSError: [Errno 30] Read-only file system
-Date: Wed, 09 May 2018 07:17:01 +0000
-Message-ID: <38926.closed.1525850221@nixpkgs.nixlore.dev>
-In-Reply-To: <38926@nixpkgs.nixlore.dev>
-References: <38926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python.pkgs: pip 9.0.3 -> 10.0.1
+Date: Wed, 09 May 2018 08:01:26 +0000
+Message-ID: <38939.merged.1525852886@nixpkgs.nixlore.dev>
+In-Reply-To: <38939@nixpkgs.nixlore.dev>
+References: <38939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38939
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 8ff2dca3884b99799d90e0a025de59552161eebf.
