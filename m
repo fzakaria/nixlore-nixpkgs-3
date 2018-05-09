@@ -1,37 +1,56 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jetbrains.webstorm: 2018.1.2 -> 2018.1.3
-Date: Wed, 09 May 2018 12:57:04 +0000
-Message-ID: <40221.patch.27dc2a68836d@nixpkgs.nixlore.dev>
-In-Reply-To: <40221@nixpkgs.nixlore.dev>
-References: <40221@nixpkgs.nixlore.dev>
+Subject: keybase: debug logging is enabled
+Date: Wed, 09 May 2018 13:00:22 +0000
+Message-ID: <40222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40221/commits/27dc2a68836d33263ae9b1b11e57f915c2922a8e
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40222
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 3f5ca9342216..2de973d41f66 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -367,12 +367,12 @@ in
- 
-   webstorm = buildWebStorm rec {
-     name = "webstorm-${version}";
--    version = "2018.1.2"; /* updated by script */
-+    version = "2018.1.3"; /* updated by script */
-     description = "Professional IDE for Web and JavaScript development";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
--      sha256 = "14fmny9i0cgkplna0li5q2c5wiqk71k6c5h480ia85jaqi2vm8jh"; /* updated by script */
-+      sha256 = "03nhs4vmqbm5s4ykjz475nvcbwvp2hb0bq5ijfjxwayj3jgv0zbm"; /* updated by script */
-     };
-     wmClass = "jetbrains-webstorm";
-     update-channel = "WS_Release";
+journalctl shows many debug messages from keybase. Here is a small sample.
+```
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.858395-04:00 ▶ [DEBU keybase json.go:51] 001 + loading config file: /var/lib/sddm/.config/keybase/config.json
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.859585-04:00 ▶ [DEBU keybase json.go:59] 002 No config file found; tried /var/lib/sddm/.config/keybase/config.json
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.860005-04:00 ▶ [DEBU keybase json.go:51] 003 + loading updater config file: /var/lib/sddm/.config/keybase/updater.json
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.860042-04:00 ▶ [DEBU keybase json.go:59] 004 No updater config file found; tried /var/lib/sddm/.config/keybase/updater.json
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.861289-04:00 ▶ [DEBU keybase client.go:119] 005 Using special root CA for api.keybase.io:  -----BEGIN CERTIFICATE----- MIIGmzCCBIOg
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.862098-04:00 ▶ [DEBU keybase globals.go:409] 006 Created Identify2Cache, max age: 5m0s
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.862929-04:00 ▶ [DEBU keybase globals.go:412] 007 Created LinkCache, max size: 65536, clean dur: 1m0s
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863028-04:00 ▶ [DEBU keybase globals.go:414] 008 Created CardCache, max age: 5m0s
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863064-04:00 ▶ [DEBU keybase globals.go:416] 009 made a new full self cache
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863146-04:00 ▶ [DEBU keybase globals.go:418] 00a made a new cached UPAK loader (timeout=10m0s)
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863251-04:00 ▶ [DEBU keybase globals.go:392] 00b Keybase CLI 1.0.39
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863268-04:00 ▶ [DEBU keybase globals.go:392] 00c - Built with go1.9.5
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.863276-04:00 ▶ [DEBU keybase globals.go:392] 00d - Visit https://keybase.io for more details
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.865140-04:00 ▶ [DEBU keybase main.go:177] 00e + configureProcesses
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.865221-04:00 ▶ [DEBU keybase main.go:185] 00f | in configureProcesses, is service
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.865254-04:00 ▶ [DEBU keybase main.go:187] 010 | calling AutoInstall
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.867743-04:00 ▶ [DEBU keybase main.go:179] 011 - configureProcesses -> <nil>
+May 04 08:07:42 fuzzbomb keybase[1145]: 2018-05-04T08:07:42.867806-04:00 ▶ [DEBU keybase main.go:206] 012 + service starting up; forkType=AUTO
+```
+I am not testing or debugging keybase, so I would not expect to see these messages in my journal. Can they be disabled?
+
+### Steps to reproduce
+
+n/a
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3243.bca2ee28db4 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3243.bca2ee28db4"`
+ - channels(b): `"unstable-18.09pre138871.af55a0c3002"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+keybase version 1.0.39
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40222
