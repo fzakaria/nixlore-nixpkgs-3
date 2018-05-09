@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
-Date: Wed, 09 May 2018 19:49:10 +0000
-Message-ID: <40186.c387854656@nixpkgs.nixlore.dev>
-In-Reply-To: <40186@nixpkgs.nixlore.dev>
-References: <40186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetZooKeeper: init at 0.41
+Date: Wed, 09 May 2018 19:56:11 +0000
+Message-ID: <40226.c387856529@nixpkgs.nixlore.dev>
+In-Reply-To: <40226@nixpkgs.nixlore.dev>
+References: <40226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#issuecomment-387854656
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40226#issuecomment-387856529
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Nice! That leaves us only with a libdbusmenu GTK propagation patch and some way to fix taffybar. I'm testing response files patch for cc-wrapper now, if that doesn't help I'll try `crossConfig = true` too. @Ericson2314 what _is_ this flag? I mean, what are the other possible consequences if we enable it for the whole Haskell builder?
+Looking good! Rebased to master in 7b0b4cd3977fe261f34e928bb375a5760b27d93a.
