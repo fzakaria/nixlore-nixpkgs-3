@@ -1,27 +1,26 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Do not kill udev during boot
-Date: Wed, 09 May 2018 16:51:53 +0000
-Message-ID: <40230.rc187104898@nixpkgs.nixlore.dev>
-In-Reply-To: <40230.patch.1dd7057c699e@nixpkgs.nixlore.dev>
-References: <40230@nixpkgs.nixlore.dev> <40230.patch.1dd7057c699e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: init at 2.11.0
+Date: Wed, 09 May 2018 16:58:54 +0000
+Message-ID: <40225.rc187106891@nixpkgs.nixlore.dev>
+In-Reply-To: <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
+References: <40225@nixpkgs.nixlore.dev> <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#discussion_r187104898
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40225#discussion_r187106891
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -74,6 +74,32 @@ ln -s /proc/mounts /etc/mtab # to shut up mke2fs
-> [...]
-> +            echo -n "."
-> +            try=$((try - 1))
-> +        done
-> +        echo
-> +        [ $try -ne 0 ]
-> +    fi
-> +}
+> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchurl, cmake, pkgconfig, libusb }:
 > +
+> +stdenv.mkDerivation rec {
+> +  name = "librealsense-${version}";
+> +  version = "2.11.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/IntelRealSense/librealsense/archive/v${version}.tar.gz";
 
-This file looks like you just moved  `waitDevice()` around without making any real change. What's the point?
+You should be able to use `fetchFromGithub`.
