@@ -1,8 +1,8 @@
 From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightdm-mini-greeter: init at 0.3.2
-Date: Wed, 09 May 2018 17:06:16 +0000
-Message-ID: <39153.closed.1525885576@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 17:06:28 +0000
+Message-ID: <39153.reopened.1525885588@nixpkgs.nixlore.dev>
 In-Reply-To: <39153@nixpkgs.nixlore.dev>
 References: <39153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
