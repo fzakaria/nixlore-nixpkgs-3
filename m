@@ -1,27 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ngortheone" <ngortheone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: init at 2.11.0
-Date: Wed, 09 May 2018 17:00:04 +0000
-Message-ID: <40225.rc187107217@nixpkgs.nixlore.dev>
-In-Reply-To: <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
-References: <40225@nixpkgs.nixlore.dev> <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Do not kill udev during boot 17.09
+Date: Wed, 09 May 2018 17:00:27 +0000
+Message-ID: <40234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40225#discussion_r187107217
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40234
+X-GitHub-Login: ngortheone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    pkgconfig
-> +    cmake
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  preConfigure = ''
-> +    cmakeFlags="$cmakeFlags -DBUILD_EXAMPLES=false"
+Backport of https://github.com/NixOS/nixpkgs/pull/40230/files
+Fixes #39867
 
-You can use `cmakeFlags = [ "-DBUILD_EXAMPLES=false" ]` attribute in nix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40234
+base-commit: b77c5b6e4b5e2f05d647317e593e63a110953288
