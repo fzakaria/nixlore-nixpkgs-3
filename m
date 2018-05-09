@@ -1,39 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ariutta" <ariutta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME: no suspend or hibernate from menu
-Date: Wed, 09 May 2018 21:11:14 +0000
-Message-ID: <40251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmanage: update to current name (minor).
+Date: Wed, 09 May 2018 21:15:22 +0000
+Message-ID: <40252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40251
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40252
+X-GitHub-Login: ariutta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-there is **only restart** and **power off**.
-
-the search show a related gnome shell extension. we might need that.
-
-![suspend](https://user-images.githubusercontent.com/91113/39839982-37be47a6-53de-11e8-9799-264684236a03.png)
-
-similar to https://github.com/NixOS/nixpkgs/issues/40249
-
-### Steps to reproduce
-
-1. use gnome desktop
-2. try to **suspend** or **hibernate** from menu
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.39, NixOS, 18.03.132275.2352d46904d (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-18.03.132275.2352d46904d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+The package postage is now named pgmanage. See [commit 31149](https://github.com/NixOS/nixpkgs/pull/31149).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40251
+GitHub: https://github.com/NixOS/nixpkgs/pull/40252
+base-commit: 1e50e178ae2268ab0fd655a80d9d0c0db0aa62a5
