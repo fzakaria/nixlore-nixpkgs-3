@@ -1,13 +1,13 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bat: 0.2.0 -> 0.3.0
-Date: Wed, 09 May 2018 07:15:19 +0000
-Message-ID: <40206.rc186949688@nixpkgs.nixlore.dev>
-In-Reply-To: <40206.patch.97263dfb9286@nixpkgs.nixlore.dev>
-References: <40206@nixpkgs.nixlore.dev> <40206.patch.97263dfb9286@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 07:16:46 +0000
+Message-ID: <40206.rc186949981@nixpkgs.nixlore.dev>
+In-Reply-To: <40206.rc186949688@nixpkgs.nixlore.dev>
+References: <40206@nixpkgs.nixlore.dev> <40206.rc186949688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40206#discussion_r186949688
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40206#discussion_r186949981
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license     = with licenses; [ asl20 /* or */ mit ];
 > +    maintainers = with maintainers; [ gywedir ];
 
-dywedir*
+Thanks :)
