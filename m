@@ -1,34 +1,30 @@
 From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] maintainers: add myself
-Date: Wed, 09 May 2018 04:39:20 +0000
-Message-ID: <40202.patch.733b94218acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] netperf: add myself as maintainer
+Date: Wed, 09 May 2018 04:39:21 +0000
+Message-ID: <40202.patch.76a4f95c08c5@nixpkgs.nixlore.dev>
 In-Reply-To: <40202@nixpkgs.nixlore.dev>
 References: <40202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202/commits/733b94218acd9f2daf1055586fe44658ba515403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202/commits/76a4f95c08c5830a1f7608d907ecf8c3463d38ed
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/networking/netperf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e31b84b03b0b..5960dfd69d1d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2486,6 +2486,11 @@
-     github = "mmahut";
-     name = "Marek Mahut";
+diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+index 153bfc989720..a46edba53a6b 100644
+--- a/pkgs/applications/networking/netperf/default.nix
++++ b/pkgs/applications/networking/netperf/default.nix
+@@ -17,6 +17,6 @@ stdenv.mkDerivation rec {
+     license = "Hewlett-Packard BSD-like license";
+ 
+     platforms = stdenv.lib.platforms.linux;
+-    maintainers = [];
++    maintainers = [ stdenv.lib.maintainers.mmlb ];
    };
-+  mmlb = {
-+    email = "me.mmlb@mmlb.me";
-+    github = "mmlb";
-+    name = "Manuel Mendez";
-+  };
-   moaxcp = {
-     email = "moaxcp@gmail.com";
-     github = "moaxcp";
+ }
