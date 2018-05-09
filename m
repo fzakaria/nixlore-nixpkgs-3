@@ -1,15 +1,21 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pthread-w32: undefined variable 'hostPlatform'
-Date: Wed, 09 May 2018 10:44:03 +0000
-Message-ID: <40207.c387698992@nixpkgs.nixlore.dev>
-In-Reply-To: <40207@nixpkgs.nixlore.dev>
-References: <40207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/statsd: fix non-deterministic failure
+Date: Wed, 09 May 2018 10:52:09 +0000
+Message-ID: <40214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40207#issuecomment-387698992
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40214
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer I'm sorry to bother you but it looks like you (accidentally?) renamed the `mingw_headers` parameter to `mingw_header` for the buildInputs, which makes that complain too
+###### Motivation for this change
+
+Test failed sometimes on [Hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.statsd.x86_64-linux/all) because the service wasn't ready immediately after starting the systemd unit.
+
+Fixed by waiting for the service to accept a connection.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40214
+base-commit: a9cbf62c60ad68a54af0a4c10277af6d5655910b
