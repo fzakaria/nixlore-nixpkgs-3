@@ -1,32 +1,37 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twine: update 1.9.1 -> 1.11.0
-Date: Wed, 09 May 2018 04:47:04 +0000
-Message-ID: <40203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twine: update 1.9.1 -> 1.11.0
+Date: Wed, 09 May 2018 04:47:05 +0000
+Message-ID: <40203.patch.444d43de3f57@nixpkgs.nixlore.dev>
+In-Reply-To: <40203@nixpkgs.nixlore.dev>
+References: <40203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40203/commits/444d43de3f5719c6d632893fb55179f8a4e756d6
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-twine 1.11.0 is the minimum version to upload packages with built in support for markdown long_descriptions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/twine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40203
-base-commit: fba7c3adf879d8dffa302c67e133ad67a148301c
+diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
+index 63f8c3b90554..9cb3a09d363e 100644
+--- a/pkgs/development/python-modules/twine/default.nix
++++ b/pkgs/development/python-modules/twine/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "twine";
+-  version = "1.9.1";
++  version = "1.11.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "caa45b7987fc96321258cd7668e3be2ff34064f5c66d2d975b641adca659c1ab";
++    sha256 = "09cz9v63f8mrs4znbjapjj2z3wdfryq8q364zm0wzjhbzzcs9n9g";
+   };
+ 
+   propagatedBuildInputs = [ pkginfo requests requests_toolbelt tqdm pyblake2 ];
