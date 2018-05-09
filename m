@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: init at 2.11.0
-Date: Wed, 09 May 2018 17:31:56 +0000
-Message-ID: <40225.rc187116870@nixpkgs.nixlore.dev>
-In-Reply-To: <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
-References: <40225@nixpkgs.nixlore.dev> <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
+Date: Wed, 09 May 2018 17:32:53 +0000
+Message-ID: <40210.rc187117149@nixpkgs.nixlore.dev>
+In-Reply-To: <40210.rc187108950@nixpkgs.nixlore.dev>
+References: <40210@nixpkgs.nixlore.dev> <40210.rc187108950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40225#discussion_r187116870
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187117149
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/IntelRealSense/librealsense/archive/v${version}.tar.gz";
-> +    sha256 = "1q4yvwnpr2lslq1a33h4zr8g66zz49fsl3pzdwp52gfb6nwyb44a";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    libusb
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -22,7 +22,7 @@
+>  
+>  , # Whether to build dynamic libs for the standard library (on the target
+>    # platform). Static libs are always built.
+> -  enableShared ? true
+> +  enableShared ? !targetPlatform.useAndroidPrebuilt
 
-`nativeBuildInputs` targets the `build` platform during [cross-compilation](https://nixos.org/nixpkgs/manual/#chap-cross). Unless you use some utility from `libusb` during, it should  be moved to `buildInputs`.
+It's already applied to 8.4. No other GHC versions will be able to build for Android. It'd be better to have a "Not android" assertion in all the other GHCs. Want me to add this?
