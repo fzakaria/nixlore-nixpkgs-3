@@ -1,38 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems: Parse more arm cpu types
-Date: Wed, 09 May 2018 23:47:55 +0000
-Message-ID: <40261.patch.3fa0ba917742@nixpkgs.nixlore.dev>
-In-Reply-To: <40261@nixpkgs.nixlore.dev>
-References: <40261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems: Parse more arm cpu types
+Date: Wed, 09 May 2018 23:48:49 +0000
+Message-ID: <40262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40261/commits/3fa0ba917742c0790ff5418de0db65d94ee8b82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40262
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/parse.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 8a6c951d5e5e..ffedd98c98d8 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -69,9 +69,15 @@ rec {
-   cpuTypes = with significantBytes; setTypes types.openCpuType {
-     arm      = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     armv5tel = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv6m   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     armv6l   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     armv7a   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv7r   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv7m   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     armv7l   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv8a   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv8r   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-+    armv8m   = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     aarch64  = { bits = 64; significantByte = littleEndian; family = "arm"; };
-     i686     = { bits = 32; significantByte = littleEndian; family = "x86"; };
-     x86_64   = { bits = 64; significantByte = littleEndian; family = "x86"; };
+Backport of https://github.com/NixOS/nixpkgs/pull/40261
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40262
+base-commit: 8bf6df2b8e8fc9e2f012901af48214feff918d9d
