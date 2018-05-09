@@ -1,27 +1,18 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Netperf love
-Date: Wed, 09 May 2018 14:08:48 +0000
-Message-ID: <40202.rc187052247@nixpkgs.nixlore.dev>
-In-Reply-To: <40202.rc186935336@nixpkgs.nixlore.dev>
-References: <40202@nixpkgs.nixlore.dev> <40202.rc186935336@nixpkgs.nixlore.dev>
+Subject: Re: libomxil-bellagio: failing to build under GCC8
+Date: Wed, 09 May 2018 14:22:14 +0000
+Message-ID: <40213.c387755678@nixpkgs.nixlore.dev>
+In-Reply-To: <40213@nixpkgs.nixlore.dev>
+References: <40213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r187052247
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40213#issuecomment-387755678
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
-> @@ -1,21 +1,29 @@
-> [...]
->      repo = "netperf";
-> -    rev = name;
-> -    sha256 = "034indn3hicwbvyzgw9f32bv2i7c5iv8b4a11imyn03pw97jzh10";
-> +    rev = "c0a0d9f31f9940abf375a41b43a343cdbf87caab";
-> +    sha256 = "0wfj9kkhar6jb5639f5wxpwsraxw4v9yzg71rsdidvj5fyncjjq2";
->    };
->  
-> +  buildInputs = [ glibc libsmbios ];
+Copy-paste from IRC (for the record)
 
-done
+> I think I have two fixes for #40213, but what is preferable: setting `-Wno-error=array-bounds` or using `gcc7Stdenv`?
+> I am sure that the first one compiles, the second one is currently building on my box
