@@ -1,12 +1,12 @@
 From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Netperf love
-Date: Wed, 09 May 2018 14:08:42 +0000
-Message-ID: <40202.rc187052207@nixpkgs.nixlore.dev>
-In-Reply-To: <40202.rc186954030@nixpkgs.nixlore.dev>
-References: <40202@nixpkgs.nixlore.dev> <40202.rc186954030@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 14:08:48 +0000
+Message-ID: <40202.rc187052247@nixpkgs.nixlore.dev>
+In-Reply-To: <40202.rc186935336@nixpkgs.nixlore.dev>
+References: <40202@nixpkgs.nixlore.dev> <40202.rc186935336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r187052207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r187052247
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
 > @@ -1,21 +1,29 @@
-> -{ stdenv, fetchFromGitHub }:
-> +{ glibc, libsmbios, stdenv, autoreconfHook, fetchFromGitHub }:
+> [...]
+>      repo = "netperf";
+> -    rev = name;
+> -    sha256 = "034indn3hicwbvyzgw9f32bv2i7c5iv8b4a11imyn03pw97jzh10";
+> +    rev = "c0a0d9f31f9940abf375a41b43a343cdbf87caab";
+> +    sha256 = "0wfj9kkhar6jb5639f5wxpwsraxw4v9yzg71rsdidvj5fyncjjq2";
+>    };
 >  
->  stdenv.mkDerivation rec {
-> -  name = "netperf-2.7.0";
-> +  name = "netperf-git";
+> +  buildInputs = [ glibc libsmbios ];
 
 done
