@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introducing NetBSD userland
-Date: Tue, 08 May 2018 22:59:25 +0000
-Message-ID: <38822.c387568846@nixpkgs.nixlore.dev>
-In-Reply-To: <38822@nixpkgs.nixlore.dev>
-References: <38822@nixpkgs.nixlore.dev>
+Subject: Re: production.py setting not migrating nor collectstatic files properly & OSError: [Errno 30] Read-only file system
+Date: Wed, 09 May 2018 07:17:01 +0000
+Message-ID: <38926.closed.1525850221@nixpkgs.nixlore.dev>
+In-Reply-To: <38926@nixpkgs.nixlore.dev>
+References: <38926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38822#issuecomment-387568846
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38926
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Have you been able to compare musl-getent & netbsd.getent? I think they are close but depending on your use case may have some differences.
-
-Anyway I would like to start looking into using some of the netbsd stuff in the wider nixpkgs. Has it been working properly for you since? I've committed a few different changes that I think have hit master by now.
+Closed.
