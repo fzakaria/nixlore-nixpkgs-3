@@ -1,22 +1,24 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pthread-w32: undefined variable 'hostPlatform'
-Date: Wed, 09 May 2018 07:29:28 +0000
-Message-ID: <40207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Netperf love
+Date: Wed, 09 May 2018 07:33:59 +0000
+Message-ID: <40202.rc186954030@nixpkgs.nixlore.dev>
+In-Reply-To: <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
+References: <40202@nixpkgs.nixlore.dev> <40202.patch.5c34552a1d90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40207
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40202#discussion_r186954030
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+> @@ -1,21 +1,29 @@
+> -{ stdenv, fetchFromGitHub }:
+> +{ glibc, libsmbios, stdenv, autoreconfHook, fetchFromGitHub }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "netperf-2.7.0";
+> +  name = "netperf-git";
 
-[pthread-w32](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/windows/pthread-w32/default.nix) complains about `hostPlatform` being undefined. Was this a typo for `stdenv.hostPlatform`? Should I send a PR?
-
-### Steps to reproduce
-
-Add `windows.pthreads` to `buildInputs` anywhere (you might need to cross compile to make that package exist at all, not sure)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40207
+Please make it date with the day of commit instead (ex. 2018-05-09).
