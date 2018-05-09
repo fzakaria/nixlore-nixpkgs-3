@@ -1,15 +1,34 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libomxil-bellagio: fix build on gcc8
-Date: Wed, 09 May 2018 15:24:56 +0000
-Message-ID: <40227.c387777250@nixpkgs.nixlore.dev>
-In-Reply-To: <40227@nixpkgs.nixlore.dev>
-References: <40227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] eid-mw 4.1.19 -> 4.4.1
+Date: Wed, 09 May 2018 15:28:34 +0000
+Message-ID: <40229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40227#issuecomment-387777250
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40229
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that rebuild was to be expected...
+###### Motivation for this change
+Urgent version bump as tax season is coming and 4.1.19 is not compatible with firefox anymore.
+
+eid-viewer was merged upstream with eid-mw, so it is included here now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40229
+base-commit: 7dde6517ebfa404e70b353f2062b9e72f5fc15e4
