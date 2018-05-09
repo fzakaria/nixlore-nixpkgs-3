@@ -1,33 +1,86 @@
-From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
+From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compsize: init at 2018-04-07
-Date: Wed, 09 May 2018 11:37:50 +0000
-Message-ID: <40217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compsize: init at 2018-04-07
+Date: Wed, 09 May 2018 11:37:51 +0000
+Message-ID: <40217.patch.5363414236bc@nixpkgs.nixlore.dev>
+In-Reply-To: <40217@nixpkgs.nixlore.dev>
+References: <40217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40217/commits/5363414236bc31272a06b8336d940a989db17366
 X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds compsize, a tool for checking the compression type/ratio on a file or a set of files on Btrfs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix             |  5 ++++
+ pkgs/os-specific/linux/compsize/default.nix | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/compsize/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40217
-base-commit: 82e58d8458090953d03d7a618b1087006abb4635
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6b9d2a16c53e..d7dd4bbb5d74 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -43,6 +43,11 @@
+     github = "ChengCat";
+     name = "Yucheng Zhang";
+   };
++  CrazedProgrammer = {
++    email = "crazedprogrammer@gmail.com";
++    github = "CrazedProgrammer";
++    name = "CrazedProgrammer";
++  };
+   CrystalGamma = {
+     email = "nixos@crystalgamma.de";
+     github = "CrystalGamma";
+diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
+new file mode 100644
+index 000000000000..a18011836f97
+--- /dev/null
++++ b/pkgs/os-specific/linux/compsize/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, btrfs-progs }:
++
++stdenv.mkDerivation rec {
++  name = "compsize-${version}";
++  version = "2018-04-07";
++
++  src = fetchFromGitHub {
++    owner = "kilobyte";
++    repo = "compsize";
++    rev = "903f772e37fc0ac6d6cf94ddbc98c691763c1e62";
++    sha256 = "0jps8n0xsdh4mcww5q29rzysbv50iq6rmihxrf99lzgrw0sw5m7k";
++  };
++
++  buildInputs = [ btrfs-progs ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share/man/man8
++    install -m 0755 compsize $out/bin
++    install -m 0444 compsize.8 $out/share/man/man8
++  '';
++
++  meta = with stdenv.lib; {
++    description = "btrfs: Find compression type/ratio on a file or set of files";
++    homepage    = https://github.com/kilobyte/compsize;
++    license     = licenses.gpl2;
++    maintainers = with maintainers; [ CrazedProgrammer ];
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cd607e0b8ff..c6e9fbc6df4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1060,6 +1060,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Foundation AddressBook;
+   };
+ 
++  compsize = callPackage ../os-specific/linux/compsize { };
++
+   coturn = callPackage ../servers/coturn { };
+ 
+   coursier = callPackage ../development/tools/coursier {};
