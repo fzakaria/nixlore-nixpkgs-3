@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 0.63.0 -> 0.64.0
-Date: Tue, 08 May 2018 22:24:19 +0000
-Message-ID: <39742.c387561604@nixpkgs.nixlore.dev>
-In-Reply-To: <39742@nixpkgs.nixlore.dev>
-References: <39742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z: init at 1.11
+Date: Wed, 09 May 2018 02:41:07 +0000
+Message-ID: <39930.c387602560@nixpkgs.nixlore.dev>
+In-Reply-To: <39930@nixpkgs.nixlore.dev>
+References: <39930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39742#issuecomment-387561604
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930#issuecomment-387602560
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in ae8d6b08fdcae10d38e3ead70e708c85466a128e for now
+I just realized that z doesn't have a license, and would thus have to be marked as unfree :/. Closing in favor of autojump.
