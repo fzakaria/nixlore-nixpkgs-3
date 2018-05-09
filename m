@@ -1,23 +1,19 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
-Date: Wed, 09 May 2018 17:32:53 +0000
-Message-ID: <40210.rc187117149@nixpkgs.nixlore.dev>
-In-Reply-To: <40210.rc187108950@nixpkgs.nixlore.dev>
-References: <40210@nixpkgs.nixlore.dev> <40210.rc187108950@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 17:36:50 +0000
+Message-ID: <40210.rc187118378@nixpkgs.nixlore.dev>
+In-Reply-To: <40210.rc187110751@nixpkgs.nixlore.dev>
+References: <40210@nixpkgs.nixlore.dev> <40210.rc187110751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187117149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187118378
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -22,7 +22,7 @@
->  
->  , # Whether to build dynamic libs for the standard library (on the target
->    # platform). Static libs are always built.
-> -  enableShared ? true
-> +  enableShared ? !targetPlatform.useAndroidPrebuilt
+> diff --git a/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch b/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch
+> @@ -0,0 +1,41 @@
+> +Submodule utils/hsc2hs 9483ad1006..738f3666c8:
 
-It's already applied to 8.4. No other GHC versions will be able to build for Android. It'd be better to have a "Not android" assertion in all the other GHCs. Want me to add this?
+It's on `master` but not `8.4`. It's an update to a submodule, which complicates things. I tried doing `fetchPatch` on `https://git.haskell.org/ghc.git/commitdiff_plain/...`, but the change to the submodule is just shown as `-rev\n+rev`. Had to do `git diff --submodule=diff`, and I don't know of any end point that would have such a diff.
