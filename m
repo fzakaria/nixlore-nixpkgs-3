@@ -1,15 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kpmcore fails to build
-Date: Wed, 09 May 2018 09:01:11 +0000
-Message-ID: <39834.closed.1525856471@nixpkgs.nixlore.dev>
-In-Reply-To: <39834@nixpkgs.nixlore.dev>
-References: <39834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempita: 0.5.2 -> 0.5.3-2016-09-28, Python 3 support
+Date: Wed, 09 May 2018 09:01:31 +0000
+Message-ID: <39692.c387672871@nixpkgs.nixlore.dev>
+In-Reply-To: <39692@nixpkgs.nixlore.dev>
+References: <39692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39834
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39692#issuecomment-387672871
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We typically indeed only stick to releases, and preferably those that are on PyPI. Sometimes, it simply happens that packages are abandoned, and sometimes forks are created and maintained.
+
+Preferably, the fork would:
+1. cut releases
+2. request usage of the tempita name on PyPI
+
+Could you ask if they could? Otherwise, we could use this one anyway. In that case, point to the date of the revision, and use that as version.
