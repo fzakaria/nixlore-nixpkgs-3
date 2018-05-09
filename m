@@ -1,15 +1,15 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z: init at 1.11
-Date: Wed, 09 May 2018 02:41:10 +0000
-Message-ID: <39930.closed.1525833670@nixpkgs.nixlore.dev>
-In-Reply-To: <39930@nixpkgs.nixlore.dev>
-References: <39930@nixpkgs.nixlore.dev>
+Subject: Re: clementine: misses gstreamer plugins to play flac.
+Date: Wed, 09 May 2018 05:48:33 +0000
+Message-ID: <39960.c387627218@nixpkgs.nixlore.dev>
+In-Reply-To: <39960@nixpkgs.nixlore.dev>
+References: <39960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39930
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39960#issuecomment-387627218
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So what do you people use to play music?
