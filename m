@@ -1,19 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
-Date: Wed, 09 May 2018 21:38:16 +0000
-Message-ID: <40210.rc187183948@nixpkgs.nixlore.dev>
-In-Reply-To: <40210.rc187110751@nixpkgs.nixlore.dev>
-References: <40210@nixpkgs.nixlore.dev> <40210.rc187110751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
+Date: Wed, 09 May 2018 21:45:34 +0000
+Message-ID: <40186.c387885254@nixpkgs.nixlore.dev>
+In-Reply-To: <40186@nixpkgs.nixlore.dev>
+References: <40186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187183948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#issuecomment-387885254
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch b/pkgs/development/compilers/ghc/8.4.2-hsc2hs-cross-build.patch
-> @@ -0,0 +1,41 @@
-> +Submodule utils/hsc2hs 9483ad1006..738f3666c8:
-
-https://github.com/haskell/hsc2hs/commit/738f3666c878ee9e79c3d5e819ef8b3460288edf.diff there is a `fetchPath` argument to prefix all paths in the patch so that it works.
+@abbradar see https://github.com/NixOS/nixpkgs/commit/469fd8983276d851c19827cd9e78a89dd53a5914 and the new conditions based on `crossConfig`. It was just a convenient way to detect cross compilation from bash. Longer term I want to rename those to use some new var like `strictDeps` and define `strictDeps = buildPlatform != hostPlatform;` in nixpkgs. So tl;dr don't worry about `crossConfig` *other* than the usages in that commit.
