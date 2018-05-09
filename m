@@ -1,15 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geant4: v10.0.2 -> v10.4.1, define datasets seperately, add dependencies for enableInventor
-Date: Wed, 09 May 2018 18:10:00 +0000
-Message-ID: <39514.c387827042@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 18:12:16 +0000
+Message-ID: <39514.c387827703@nixpkgs.nixlore.dev>
 In-Reply-To: <39514@nixpkgs.nixlore.dev>
 References: <39514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514#issuecomment-387827042
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39514#issuecomment-387827703
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build geant4.v10_0_2 geant4.v10_4_1
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39514&attempt_id=a7dd4dbf-66c7-4ddb-9629-872cbf6e1485)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: geant4.v10_0_2, geant4.v10_4_1
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
