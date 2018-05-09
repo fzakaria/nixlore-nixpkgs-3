@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] owncloud-client: 2.3.4 -> 2.4.1
-Date: Wed, 09 May 2018 19:39:41 +0000
-Message-ID: <39566.c387852129@nixpkgs.nixlore.dev>
+Date: Wed, 09 May 2018 19:40:33 +0000
+Message-ID: <39566.c387852333@nixpkgs.nixlore.dev>
 In-Reply-To: <39566@nixpkgs.nixlore.dev>
 References: <39566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39566#issuecomment-387852129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39566#issuecomment-387852333
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39566&attempt_id=97e72507-acd3-456b-aa15-ebdec4915b04)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39566&attempt_id=4736a718-936e-49e6-9422-fae5d153614c)
 
 Attempted: owncloud-client
 
 Partial log (click to expand)
 ```
-  "Qt5MacExtras" provides a separate development package or SDK, be sure it
-  has been installed.
-Call Stack (most recent call first):
-  CMakeLists.txt:218 (include)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-owncloud-client-2.4.1.drv-0/owncloudclient-2.4.1/build/CMakeFiles/CMakeOutput.log".
-builder for '/nix/store/iyriz96wpkhahvsj9pipkslwg5zwp0v0-owncloud-client-2.4.1.drv' failed with exit code 1
-error: build of '/nix/store/iyriz96wpkhahvsj9pipkslwg5zwp0v0-owncloud-client-2.4.1.drv' failed
+shrinking /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/lib64/libowncloudsync.so.2.4.1
+shrinking /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/lib64/owncloud/libocsync.so.2.4.1
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/lib64  /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/bin
+patching script interpreter paths in /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1
+checking for references to /build in /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1...
+moving /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/lib64/* to /nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1/lib
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/cngv6j2vk8q4pm423ads8p8i4rrchghb-owncloud-client-2.4.1
 ```
