@@ -1,48 +1,39 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] generic-stack-builder: attempt to add propagation
-Date: Wed, 09 May 2018 20:49:26 +0000
-Message-ID: <40248.patch.527abe59cf05@nixpkgs.nixlore.dev>
-In-Reply-To: <40248@nixpkgs.nixlore.dev>
-References: <40248@nixpkgs.nixlore.dev>
+Subject: GNOME: no way to log out a user
+Date: Wed, 09 May 2018 20:58:59 +0000
+Message-ID: <40249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40248/commits/527abe59cf051350ad153a8756753d0ae93b94d4
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40249
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #40039
+## Issue description
 
-This adds a shellHook to handle propagated dependencies like that seen
-in #40039 where gpgme needed libgpg-error.
+There is no way to logout in the GNOME desktop (GUI at least).
+
+I would expect a "logout" icon near "power off" in the top right menu.
+
+The search shows a gnome shell extension. We might need that.
+
+![logout](https://user-images.githubusercontent.com/91113/39839891-e88ec296-53dd-11e8-88da-3cd30ac4ad8f.png)
+
+### Steps to reproduce
+
+1. use gnome desktop
+2. try to logout current session
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.03.132275.2352d46904d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-18.03.132275.2352d46904d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- .../haskell-modules/generic-stack-builder.nix     | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
-index 6e43df9aba69..5c2fced3f2e6 100644
---- a/pkgs/development/haskell-modules/generic-stack-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
-@@ -20,10 +20,17 @@ in stdenv.mkDerivation (args // {
- 
-   STACK_PLATFORM_VARIANT="nix";
-   STACK_IN_NIX_SHELL=1;
--  STACK_IN_NIX_EXTRA_ARGS =
--    concatMap (pkg: ["--extra-lib-dirs=${getLib pkg}/lib"
--                     "--extra-include-dirs=${getDev pkg}/include"]) buildInputs ++
--    extraArgs;
-+  STACK_IN_NIX_EXTRA_ARGS = extraArgs;
-+  shellHook = ''
-+    for pkg in ''${pkgsHostHost[@]} ''${pkgsHostBuild[@]} ''${pkgsHostTarget[@]}
-+    do
-+      [ -d "$pkg/lib" ] && \
-+        export STACK_IN_NIX_EXTRA_ARGS+=" --extra-lib-dirs=$pkg/lib"
-+      [ -d "$pkg/include" ] && \
-+        export STACK_IN_NIX_EXTRA_ARGS+=" --extra-include-dirs=$pkg/include"
-+    done
-+  '';
-+
- 
-   # XXX: workaround for https://ghc.haskell.org/trac/ghc/ticket/11042.
-   LD_LIBRARY_PATH = makeLibraryPath (LD_LIBRARY_PATH ++ buildInputs);
+GitHub: https://github.com/NixOS/nixpkgs/issues/40249
