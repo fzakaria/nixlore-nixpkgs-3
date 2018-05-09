@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: init at 2.11.0
-Date: Wed, 09 May 2018 17:00:35 +0000
-Message-ID: <40225.rc187107390@nixpkgs.nixlore.dev>
-In-Reply-To: <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
-References: <40225@nixpkgs.nixlore.dev> <40225.patch.8a9402c20718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
+Date: Wed, 09 May 2018 17:06:09 +0000
+Message-ID: <40210.rc187108950@nixpkgs.nixlore.dev>
+In-Reply-To: <40210.patch.8012aee0a7d9@nixpkgs.nixlore.dev>
+References: <40210@nixpkgs.nixlore.dev> <40210.patch.8012aee0a7d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40225#discussion_r187107390
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r187108950
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    libusb
-> +    pkgconfig
-> +    cmake
-> +  ];
-> +
-> +  enableParallelBuilding = true;
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -22,7 +22,7 @@
+>  
+>  , # Whether to build dynamic libs for the standard library (on the target
+>    # platform). Static libs are always built.
+> -  enableShared ? true
+> +  enableShared ? !targetPlatform.useAndroidPrebuilt
 
-cmake builds in parallel by default.
+Can you apply the head.nix changes on more other GHCs for consistency?
