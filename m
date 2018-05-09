@@ -1,30 +1,39 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: fix build of base-compat-batteries
-Date: Wed, 09 May 2018 21:07:49 +0000
-Message-ID: <40250.patch.53d6997e5d51@nixpkgs.nixlore.dev>
-In-Reply-To: <40250@nixpkgs.nixlore.dev>
-References: <40250@nixpkgs.nixlore.dev>
+Subject: GNOME: no suspend or hibernate from menu
+Date: Wed, 09 May 2018 21:11:14 +0000
+Message-ID: <40251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40250/commits/53d6997e5d51e50f6864a1c8dc55bfef914130af
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40251
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index acbcb1320e61..ca3d4efed34d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -505,6 +505,6 @@ self: super: builtins.intersectAttrs super {
- 
-   # cabal2nix generates a dependency on base-compat, which is the wrong version
-   base-compat-batteries = super.base-compat-batteries.override {
--    base-compat = pkgs.haskellPackages.base-compat_0_10_1;
-+    base-compat = super.base-compat_0_10_1;
-   };
- }
+there is **only restart** and **power off**.
+
+the search show a related gnome shell extension. we might need that.
+
+![suspend](https://user-images.githubusercontent.com/91113/39839982-37be47a6-53de-11e8-9799-264684236a03.png)
+
+similar to https://github.com/NixOS/nixpkgs/issues/40249
+
+### Steps to reproduce
+
+1. use gnome desktop
+2. try to **suspend** or **hibernate** from menu
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.03.132275.2352d46904d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-18.03.132275.2352d46904d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40251
