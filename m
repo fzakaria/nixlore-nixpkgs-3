@@ -1,33 +1,39 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity: add missing file dependency
-Date: Wed, 09 May 2018 00:48:49 +0000
-Message-ID: <40192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: add missing file dependency
+Date: Wed, 09 May 2018 00:48:50 +0000
+Message-ID: <40192.patch.48808f1c9350@nixpkgs.nixlore.dev>
+In-Reply-To: <40192@nixpkgs.nixlore.dev>
+References: <40192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40192/commits/48808f1c93502359147bf92aca298db093339ae4
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The missing file dependency breaks building singularity images from singularity recipes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/singularity/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40192
-base-commit: 92af917827cd7f56ffcb525ff05cad3d633e587e
+diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
+index 2048d7d2ed92..b6f4a5976e44 100644
+--- a/pkgs/applications/virtualization/singularity/default.nix
++++ b/pkgs/applications/virtualization/singularity/default.nix
+@@ -14,6 +14,7 @@
+ , curl
+ , utillinux
+ , libarchive
++, file
+  }:
+ 
+ stdenv.mkDerivation rec {
+@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper ];
+-  buildInputs = [ coreutils gnugrep python e2fsprogs which gnutar squashfsTools gzip gnused curl utillinux libarchive ];
++  buildInputs = [ coreutils gnugrep python e2fsprogs which gnutar squashfsTools gzip gnused curl utillinux libarchive file ];
+ 
+   meta = with stdenv.lib; {
+     homepage = http://singularity.lbl.gov/;
