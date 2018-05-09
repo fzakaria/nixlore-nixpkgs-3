@@ -1,15 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: add upgrade instructions to NixOS release notes
-Date: Wed, 09 May 2018 18:32:00 +0000
-Message-ID: <40236.merged.1525890720@nixpkgs.nixlore.dev>
-In-Reply-To: <40236@nixpkgs.nixlore.dev>
-References: <40236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] eid-mw: 4.1.9 -> 4.4.1
+Date: Wed, 09 May 2018 18:45:46 +0000
+Message-ID: <40237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40236
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40237
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13108dac629b40417f8ec0c49dd02d167d34388.
+###### Motivation for this change
+
+Back port of #40012
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40237
+base-commit: b70664a645de634535db0c43bdaeb091890ccb70
