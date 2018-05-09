@@ -1,22 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam: games cannot find `libsteam_api.so` in root of game folder
-Date: Wed, 09 May 2018 08:06:04 +0000
-Message-ID: <40209@nixpkgs.nixlore.dev>
+Subject: Re: pgrep and pkill segfault when no pattern is given
+Date: Wed, 09 May 2018 08:25:08 +0000
+Message-ID: <40208.c387662356@nixpkgs.nixlore.dev>
+In-Reply-To: <40208@nixpkgs.nixlore.dev>
+References: <40208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40209
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40208#issuecomment-387662356
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I think it's this issue: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=894917
 
-Some games need the `libsteam_api.so` which is in the root of the game folder, but cannot find it. 
-
-I currently work around this issue by manually creating in the game folder a wrapper for the executable, prepending `.` to `LD_LIBRARY_PATH`.
-
-cc @abbradar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40209
+Should be fixed in 54c6a9c7104660757a713a8d2795df57b59251c5 & currently on staging.
