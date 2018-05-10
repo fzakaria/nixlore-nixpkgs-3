@@ -1,33 +1,37 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginx service: add nested locations support
-Date: Thu, 10 May 2018 20:38:26 +0000
-Message-ID: <40303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hideSubTree: add to break recursion
+Date: Thu, 10 May 2018 20:38:27 +0000
+Message-ID: <40303.patch.16cffe7456e4@nixpkgs.nixlore.dev>
+In-Reply-To: <40303@nixpkgs.nixlore.dev>
+References: <40303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303/commits/16cffe7456e41a8060e2a4d2d6c41e4a10e07b90
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Copy locations from vhost-options.nix so can be nested.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This function is helpful for infinitely recursive types to stop traversing early.
+Without this infinitely recursive options crash Nix during documentation build.
 ---
+ lib/types.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40303
-base-commit: e95ee1fb3697b67268b0076abc6d74b2d8de6f2a
+diff --git a/lib/types.nix b/lib/types.nix
+index 244cbb6b5354..5c305bd5d502 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -680,6 +680,12 @@ rec {
+     # Augment the given type with an additional type check function.
+     addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
+ 
++    # Break documentation recursion in infinitely nested submodules.
++    hideSubTree = elemType: elemType // {
++      getSubOptions = prefix: {};
++      getSubModules = null;
++    };
++
+   };
+ };
+ 
