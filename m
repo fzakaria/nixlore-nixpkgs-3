@@ -1,73 +1,31 @@
-From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginx service: add nested locations support
-Date: Thu, 10 May 2018 20:38:28 +0000
-Message-ID: <40303.patch.36ee2688d059@nixpkgs.nixlore.dev>
-In-Reply-To: <40303@nixpkgs.nixlore.dev>
-References: <40303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] misc packages: Fewer crossAttrs
+Date: Thu, 10 May 2018 20:39:22 +0000
+Message-ID: <40294.c388178478@nixpkgs.nixlore.dev>
+In-Reply-To: <40294@nixpkgs.nixlore.dev>
+References: <40294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303/commits/36ee2688d059849605f92be05b3d2d32d8b76b75
-X-GitHub-Login: sshisk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40294#issuecomment-388178478
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-servers/nginx/default.nix    |  1 +
- .../web-servers/nginx/location-options.nix    | 20 ++++++++++++++++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40294&attempt_id=07ed5382-e699-406d-b1ab-70e0871e81f3)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 96e45cfc4f77..9618d95d131e 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -352,6 +352,7 @@ let
-       ${optionalString (config.root != null) "root ${config.root};"}
-       ${optionalString (config.alias != null) "alias ${config.alias};"}
-       ${optionalString (config.return != null) "return ${config.return};"}
-+      ${mkLocations config.locations}
-       ${config.extraConfig}
-       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
-       ${mkBasicAuth "sublocation" config}
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 6fd00b386974..f8ac49b2aed5 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -7,6 +7,7 @@
- 
- with lib;
- 
-+let self =
- {
-   options = {
-     basicAuth = mkOption {
-@@ -111,6 +112,21 @@ with lib;
-       '';
-     };
- 
-+    locations = mkOption {
-+      type = types.attrsOf (types.hideSubTree (types.submodule self));
-+      default = {};
-+      example = literalExpression ''
-+        {
-+          "/" = {
-+            proxyPass = "http://localhost:3000";
-+          };
-+        };
-+      '';
-+      description = ''
-+        Sub-locations configuration.
-+      '';
-+    };
-+
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
-@@ -129,4 +145,6 @@ with lib;
-       '';
-     };
-   };
--}
-+};
-+
-+in self
+Attempted: gcc, groff, libmsgpack, libpcap, librsync, libvpx, tcpdump
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/iacbkznm6bikgqqpg2zalrfxa2ja47x2-libarchive-3.3.2-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fw1dhr8sfxvw8fml03afhwi56c46gbi4-libarchive-3.3.2-dev
+strip is /nix/store/w5sr51ad8kkm1smf8pxz5nfca271vzkw-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fw1dhr8sfxvw8fml03afhwi56c46gbi4-libarchive-3.3.2-dev/lib
+patching script interpreter paths in /nix/store/fw1dhr8sfxvw8fml03afhwi56c46gbi4-libarchive-3.3.2-dev
+checking for references to /build in /nix/store/fw1dhr8sfxvw8fml03afhwi56c46gbi4-libarchive-3.3.2-dev...
+cannot build derivation '/nix/store/16iznyc7bzrrv5irxk9bx1q573s246d3-cmake-3.10.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/glgapwmn88b0is2mcv4qm6079hgakxfl-libmsgpack-2.1.5.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jjjzq3fddw46iq2srbkqk5pdwxz0i1b9-librsync-2.0.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/glgapwmn88b0is2mcv4qm6079hgakxfl-libmsgpack-2.1.5.drv', '/nix/store/jjjzq3fddw46iq2srbkqk5pdwxz0i1b9-librsync-2.0.2.drv' failed
+```
