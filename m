@@ -1,51 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libssh2: Remove crossAttrs
-Date: Thu, 10 May 2018 16:38:52 +0000
-Message-ID: <40291.patch.2b28312bc214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] misc pkgs: Fewer cross attrs
+Date: Thu, 10 May 2018 16:56:15 +0000
+Message-ID: <40291.c388115213@nixpkgs.nixlore.dev>
 In-Reply-To: <40291@nixpkgs.nixlore.dev>
 References: <40291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40291/commits/2b28312bc2146e6a2729cd46ae79ab666d3c6521
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40291#issuecomment-388115213
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - --with-<lib> stuff isn't needed with new default
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40291&attempt_id=a14a6a25-592e-4c2b-9623-fffb4bf240dd)
 
- - `mingw_w64` probably also isn't needed, but kept with better code
-   just in case.
----
- pkgs/development/libraries/libssh2/default.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+Attempted: SDL, SDL2, freetype
 
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index a09a76707390..f85b709cf397 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -12,22 +12,8 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
--  buildInputs = [ openssl zlib ];
--
--  crossAttrs = {
--    # link against cross-built libraries
--    configureFlags = [
--      "--with-openssl"
--      "--with-libssl-prefix=${openssl.crossDrv}"
--      "--with-libz"
--      "--with-libz-prefix=${zlib.crossDrv}"
--    ];
--  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
--    # mingw needs import library of ws2_32 to build the shared library
--    preConfigure = ''
--      export LDFLAGS="-L${windows.mingw_w64}/lib $LDFLAGS"
--    '';
--  };
-+  buildInputs = [ openssl zlib ]
-+    ++ stdenv.lib.optional hostPlatform.isMinGW windows.mingw_w64;
- 
-   meta = {
-     description = "A client-side C library implementing the SSH2 protocol";
+The following builds were skipped because they don't evaluate on x86_64-darwin: libdrm
+
+Partial log (click to expand)
+```
+/nix/store/4v2y8wgf6dhdwbi9p6kjnipxkbjbj4cm-SDL2-2.0.8/lib/libSDL2-2.0.0.dylib: fixing dylib
+/nix/store/4v2y8wgf6dhdwbi9p6kjnipxkbjbj4cm-SDL2-2.0.8/lib/libSDL2-2.0.0.dylib: fixing dylib
+/nix/store/4v2y8wgf6dhdwbi9p6kjnipxkbjbj4cm-SDL2-2.0.8/lib/libSDL2-2.0.0.dylib: fixing dylib
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/864wsjyy02wy04pzi86qjmm5ngac9v6g-SDL2-2.0.8-dev/lib  /nix/store/864wsjyy02wy04pzi86qjmm5ngac9v6g-SDL2-2.0.8-dev/bin
+patching script interpreter paths in /nix/store/864wsjyy02wy04pzi86qjmm5ngac9v6g-SDL2-2.0.8-dev
+/nix/store/864wsjyy02wy04pzi86qjmm5ngac9v6g-SDL2-2.0.8-dev/bin/sdl2-config: interpreter directive changed from "/bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
+/nix/store/8r9y5p25gvr0hpplf1ql8ckmb9zdxij5-SDL-1.2.15
+/nix/store/4v2y8wgf6dhdwbi9p6kjnipxkbjbj4cm-SDL2-2.0.8
+/nix/store/7xzr0r22z42c931ax7nqg2vvmclyl6ji-freetype-2.9
+```
