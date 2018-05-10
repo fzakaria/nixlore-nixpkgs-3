@@ -1,33 +1,58 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] uclibc: Bump and clean
-Date: Thu, 10 May 2018 04:22:08 +0000
-Message-ID: <40268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib/systems: Add uClibc just like MUSL
+Date: Thu, 10 May 2018 04:22:09 +0000
+Message-ID: <40268.patch.e42a7a5c0bde@nixpkgs.nixlore.dev>
+In-Reply-To: <40268@nixpkgs.nixlore.dev>
+References: <40268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268/commits/e42a7a5c0bdeb4c40921d319ae6a14f7e304e4df
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Well it does builds on `x86_64`, but nobody would use it there anyways.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/default.nix | 1 +
+ lib/systems/inspect.nix | 1 +
+ lib/systems/parse.nix   | 3 +++
+ 3 files changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40268
-base-commit: 83fdfb98375e1e191a46884af0e43fa8ec907b05
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index bd408e00bb14..9b9308246098 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -29,6 +29,7 @@ rec {
+         /**/ if final.isDarwin              then "libSystem"
+         else if final.isMinGW               then "msvcrt"
+         else if final.isMusl                then "musl"
++        else if final.isUClibc              then "uclibc"
+         else if final.isAndroid             then "bionic"
+         else if final.isLinux /* default */ then "glibc"
+         # TODO(@Ericson2314) think more about other operating systems
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 91ae2cd2557e..6738ae3d441e 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -36,6 +36,7 @@ rec {
+ 
+     isAndroid      = [ { abi = abis.android; } { abi = abis.androideabi; } ];
+     isMusl         = with abis; map (a: { abi = a; }) [ musl musleabi musleabihf ];
++    isUClibc       = with abis; map (a: { abi = a; }) [ uclibc uclibceabi uclibceabihf ];
+ 
+     isKexecable    = map (family: { kernel = kernels.linux; cpu.family = family; })
+                        [ "x86" "arm" "aarch64" "mips" ];
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index ffedd98c98d8..7ba06f129db8 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -193,6 +193,9 @@ rec {
+     musleabi = {};
+     musleabihf = {};
+     musl = {};
++    uclibceabihf = {};
++    uclibceabi = {};
++    uclibc = {};
+ 
+     unknown = {};
+   };
