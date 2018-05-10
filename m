@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fontconfig, misc A/V packages: No crossAttrs
-Date: Thu, 10 May 2018 06:30:09 +0000
-Message-ID: <40275.c387965005@nixpkgs.nixlore.dev>
-In-Reply-To: <40275@nixpkgs.nixlore.dev>
-References: <40275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] misc packages: Fewer cross attrs
+Date: Thu, 10 May 2018 06:33:53 +0000
+Message-ID: <40276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40275#issuecomment-387965005
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40276
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40275&attempt_id=0915aef6-0b90-4c92-ab02-7f04a3991da7)
+###### Motivation for this change
 
-Attempted: fontconfig
+Working towards #33302.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/rkdncmybh27bpas37w7ky38jfx8p9dsh-fontconfig-2.12.6-lib/lib/libfontconfig.so.1.10.1
-strip is /nix/store/3j464112pjp8gym60b88glvl2kmsn0ph-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rkdncmybh27bpas37w7ky38jfx8p9dsh-fontconfig-2.12.6-lib/lib
-patching script interpreter paths in /nix/store/rkdncmybh27bpas37w7ky38jfx8p9dsh-fontconfig-2.12.6-lib
-checking for references to /build in /nix/store/rkdncmybh27bpas37w7ky38jfx8p9dsh-fontconfig-2.12.6-lib...
-shrinking RPATHs of ELF executables and libraries in /nix/store/6ybn98nmw7gs0jhdw1bc6gl2f1famfwb-fontconfig-2.12.6
-strip is /nix/store/3j464112pjp8gym60b88glvl2kmsn0ph-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/6ybn98nmw7gs0jhdw1bc6gl2f1famfwb-fontconfig-2.12.6
-checking for references to /build in /nix/store/6ybn98nmw7gs0jhdw1bc6gl2f1famfwb-fontconfig-2.12.6...
-/nix/store/lq3y7979qhjkacyggjpy7d7a15md8rz5-fontconfig-2.12.6-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40276
+base-commit: 468841cea41a9ba33c4c262518e6f0796b99a440
