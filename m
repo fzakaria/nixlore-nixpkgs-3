@@ -1,32 +1,31 @@
-From: =?utf-8?q?Carlos_Jos=C3=A9_Ruiz-Henestrosa_Ruiz?= <ruizh.cj@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix tdesktop icon path
-Date: Thu, 10 May 2018 19:29:37 +0000
-Message-ID: <40298.patch.d9e1ed448b04@nixpkgs.nixlore.dev>
-In-Reply-To: <40298@nixpkgs.nixlore.dev>
-References: <40298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] misc packages: Fewer crossAttrs
+Date: Thu, 10 May 2018 19:37:10 +0000
+Message-ID: <40294.c388161843@nixpkgs.nixlore.dev>
+In-Reply-To: <40294@nixpkgs.nixlore.dev>
+References: <40294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40298/commits/d9e1ed448b0459018e787e3f3cafdb64d46bcaaa
-X-GitHub-Login: cruizh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40294#issuecomment-388161843
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `.desktop` file now refers to the icon as `telegram` instead of `telegram-desktop`. This caused a placeholder icon to be shown instead.
----
- .../networking/instant-messengers/telegram/tdesktop/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40294&attempt_id=841bdb03-f575-436e-bc7a-757831a13e4a)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-index 2588340de1de..7581482504b7 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-@@ -114,7 +114,7 @@ mkDerivation rec {
-     install -m444 "$src/lib/xdg/telegramdesktop.desktop" "$out/share/applications/telegram-desktop.desktop"
-     sed "s,/usr/bin,$out/bin,g" $archPatches/tg.protocol > $out/share/kde4/services/tg.protocol
-     for icon_size in 16 32 48 64 128 256 512; do
--      install -Dm644 "../../../Telegram/Resources/art/icon''${icon_size}.png" "$out/share/icons/hicolor/''${icon_size}x''${icon_size}/apps/telegram-desktop.png"
-+      install -Dm644 "../../../Telegram/Resources/art/icon''${icon_size}.png" "$out/share/icons/hicolor/''${icon_size}x''${icon_size}/apps/telegram.png"
-     done
-   '';
- 
+Attempted: gcc, groff, libmsgpack, libpcap, librsync, libvpx, tcpdump
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/lpz4j5scx8ag8ixsc05x4fzd90djyp96-intltool-0.51.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/yy7mrzkd520a2l0ycp6m839qwafmspa8-gnome-doc-utils-0.20.10.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/rn1ski5hxkg2k9ywq00jnlamcfrdr9k4-shadow-4.5.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/3svml4j4dw1if2bf4f1dl6qc0r4qry2q-util-linux-2.32.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/hq39i8g8954gnrqkpvj4m5pd31mkls1y-e2fsprogs-1.44.1.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/kjzwsahw1w56bh157kmfih71pgnalgwr-libarchive-3.3.2.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/ckkg2xzjprcdqpds0kz573g6ysxcvsjq-cmake-3.10.2.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/lnq4haadj77by4wv0ps8mc5vmv6p9dwx-libmsgpack-2.1.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/jbzq7bahn92lwhzqqdlrdgvagb666cp5-librsync-2.0.2.drv': 6 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/7dzm6nhxgjwkwgnf4k4phhfmgfh1q158-libvpx-1.7.0.drv', '/nix/store/crijbbsg166w7vh74mkfk1a8g0a7vwbd-gcc-wrapper-7.3.0.drv', '/nix/store/iqvp1fdpd6a3z80ifybwabbxhf7xz61j-tcpdump-4.9.2.drv', '/nix/store/jbzq7bahn92lwhzqqdlrdgvagb666cp5-librsync-2.0.2.drv', '/nix/store/lnq4haadj77by4wv0ps8mc5vmv6p9dwx-libmsgpack-2.1.5.drv', '/nix/store/yxff8ai43jz76q07clw4kj8j57xnapf6-groff-1.22.3.drv', '/nix/store/z2ifsv5j7n5pc9pgsm0nf2ycdya8g7af-libpcap-1.8.1.drv' failed
+```
