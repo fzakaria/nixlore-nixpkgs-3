@@ -1,43 +1,49 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] libmsgpack: Remove crossAttrs
-Date: Thu, 10 May 2018 18:22:56 +0000
-Message-ID: <40294.patch.507a64cd8da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] librsync: Remove crossAttrs
+Date: Thu, 10 May 2018 18:22:57 +0000
+Message-ID: <40294.patch.01b274ce0d99@nixpkgs.nixlore.dev>
 In-Reply-To: <40294@nixpkgs.nixlore.dev>
 References: <40294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40294/commits/507a64cd8da1647cd801ab01e1b95b4d6b43842e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40294/commits/01b274ce0d9923eb960b1a55e13527545f381f41
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just set cmakeFlags directly. Also improve conditions.
 ---
- pkgs/development/libraries/libmsgpack/generic.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/librsync/0.9.nix     | 4 +---
+ pkgs/development/libraries/librsync/default.nix | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmsgpack/generic.nix b/pkgs/development/libraries/libmsgpack/generic.nix
-index 889ef1347732..947960d23592 100644
---- a/pkgs/development/libraries/libmsgpack/generic.nix
-+++ b/pkgs/development/libraries/libmsgpack/generic.nix
-@@ -13,13 +13,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/librsync/0.9.nix b/pkgs/development/libraries/librsync/0.9.nix
+index 0954694cf290..115f4cd90a0c 100644
+--- a/pkgs/development/libraries/librsync/0.9.nix
++++ b/pkgs/development/libraries/librsync/0.9.nix
+@@ -12,9 +12,7 @@ stdenv.mkDerivation {
  
-   enableParallelBuilding = true;
+   configureFlags = if stdenv.isCygwin then "--enable-static" else "--enable-shared";
  
 -  crossAttrs = {
--  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
--    cmakeFlags = [
--      "-DMSGPACK_BUILD_EXAMPLES=OFF"
--      "-DCMAKE_SYSTEM_NAME=Windows"
--    ];
+-    dontStrip = true;
 -  };
-+  cmakeFlags = []
-+    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+                           "-DMSGPACK_BUILD_EXAMPLES=OFF"
-+    ++ stdenv.lib.optional (hostPlatform.libc == "msvcrt")
-+                           "-DCMAKE_SYSTEM_NAME=Windows"
-+    ;
++  dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
+ 
+   meta = {
+     homepage = http://librsync.sourceforge.net/;
+diff --git a/pkgs/development/libraries/librsync/default.nix b/pkgs/development/libraries/librsync/default.nix
+index 80acaf57d625..afb83051b211 100644
+--- a/pkgs/development/libraries/librsync/default.nix
++++ b/pkgs/development/libraries/librsync/default.nix
+@@ -14,9 +14,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ perl zlib bzip2 popt ];
+ 
+-  crossAttrs = {
+-    dontStrip = true;
+-  };
++  dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
  
    meta = with stdenv.lib; {
-     description = "MessagePack implementation for C and C++";
+     homepage = http://librsync.sourceforge.net/;
