@@ -1,69 +1,83 @@
 From: "Reno Reckling" <exi@wthack.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add libalkimia
-Date: Thu, 10 May 2018 19:58:32 +0000
-Message-ID: <40300.patch.9a479afa7961@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add kmymoney
+Date: Thu, 10 May 2018 19:58:33 +0000
+Message-ID: <40300.patch.72ddde40c2ec@nixpkgs.nixlore.dev>
 In-Reply-To: <40300@nixpkgs.nixlore.dev>
 References: <40300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40300/commits/9a479afa7961315c9e8bbec7289010e370379e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40300/commits/72ddde40c2ec95897c1b61eeb704c9dee450997d
 X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a necessary dependency for KMyMoney
 ---
- .../development/libraries/alkimia/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/alkimia/default.nix
+ pkgs/applications/office/kmymoney/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/office/kmymoney/default.nix
 
-diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
+diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
 new file mode 100644
-index 000000000000..14bde5168394
+index 000000000000..ea10df4e415f
 --- /dev/null
-+++ b/pkgs/development/libraries/alkimia/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, pkgconfig, cmake, extra-cmake-modules, plasma-framework, gmp }:
++++ b/pkgs/applications/office/kmymoney/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, lib, fetchurl, pkgconfig, cmake,
++  extra-cmake-modules, ki18n, gpgme, qgpgme, qtbase, qtsvg,
++  plasma-framework, plasma-workspace, kcmutils, kitemmodels, karchive,
++  aqbanking, alkimia, kdiagram, kdewebkit, gwenhywfar,
++  kinit, makeWrapper, kcoreaddons, kfilemetadata, kio, kdbusaddons,
++  kiconthemes
++}:
 +
 +stdenv.mkDerivation rec {
-+  name = "alkimia-${version}";
-+  version = "7.0.1";
++  name = "kmymoney-${version}";
++  version = "5.0.1";
 +
 +  src = fetchurl {
-+    url = "http://download.kde.org/stable/alkimia/${version}/src/${name}.tar.xz";
-+    sha256 = "1fri76465058fgsyrmdrc3hj1javz4g10mfzqp5rsj7qncjr1i22";
++    url = "http://download.kde.org/stable/kmymoney/${version}/src/${name}.tar.xz";
++    sha256 = "dd6e8fc22a48ddcb322565c8f385d6aa44d582cfcf6fe2ff3dc11fc0b6bd2ab1";
 +  };
 +
 +  sourceRoot = "${name}";
 +
-+  enableParallelBuilding = true;
-+
 +  nativeBuildInputs = [
-+    pkgconfig cmake extra-cmake-modules plasma-framework
++    pkgconfig cmake extra-cmake-modules
 +  ];
 +
-+  propagatedBuildInputs = [ gmp ];
++  propagatedBuildInputs = [
++    ki18n gpgme qgpgme kcoreaddons
++    qtbase qtsvg plasma-framework kcmutils kitemmodels karchive
++    alkimia kdiagram kdewebkit aqbanking gwenhywfar makeWrapper
++    kio kdbusaddons qtbase kfilemetadata kiconthemes
++  ];
++
++  patchPhase = ''
++      find . -name "*.h" -exec sed -i 's@#include <KItemModels@#include <KF5/KItemModels@g' {} \;
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Common classes for handling of monetary values with arbitrary precision";
-+    homepage = https://community.kde.org/Alkimia/libalkimia;
-+    license = licenses.lgpl21;
++    description = "KDE personal money manager";
++    homepage = https://kmymoney.org/;
++    license = licenses.gpl3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ exi ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4366bd19a325..53649bd7eb55 100644
+index 53649bd7eb55..3846a4c0fcd6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -482,6 +482,8 @@ with pkgs;
-     inherit (xorg) libXcursor libXxf86vm libXi;
-   };
+@@ -1300,6 +1300,10 @@ with pkgs;
  
-+  alkimia = libsForQt5.callPackage ../development/libraries/alkimia { };
+   klaus = callPackage ../servers/web-apps/klaus { };
+ 
++  kmymoney = libsForQt5.callPackage ../applications/office/kmymoney {
++    inherit (kdeFrameworks) kdewebkit kinit;
++  };
 +
-   amazon-glacier-cmd-interface = callPackage ../tools/backup/amazon-glacier-cmd-interface { };
+   lcdproc = callPackage ../servers/monitoring/lcdproc { };
  
-   ammonite = callPackage ../development/tools/ammonite {};
+   languagetool = callPackage ../tools/text/languagetool {  };
