@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_librsvg:_2.42.3_=E2=86=92_2.42.4?=
-Date: Thu, 10 May 2018 16:29:17 +0000
-Message-ID: <40197.merged.1525969757@nixpkgs.nixlore.dev>
-In-Reply-To: <40197@nixpkgs.nixlore.dev>
-References: <40197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RDY] pythonPackages.configobj: enable tests
+Date: Thu, 10 May 2018 17:19:55 +0000
+Message-ID: <40231.rc187397653@nixpkgs.nixlore.dev>
+In-Reply-To: <40231.patch.eb2ba8ac0d86@nixpkgs.nixlore.dev>
+References: <40231@nixpkgs.nixlore.dev> <40231.patch.eb2ba8ac0d86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40197
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40231#discussion_r187397653
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 99514b7b613373cd00d0ac5b332c3777edefd9fa.
+> diff --git a/pkgs/development/python-modules/configobj/default.nix b/pkgs/development/python-modules/configobj/default.nix
+> @@ -1,19 +1,29 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "configobj";
+>    version = "5.0.6";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "00h9rcmws03xvdlfni11yb60bz3kxfvsj6dg6nrpzj71f03nbxd2";
+> +  src = fetchFromGitHub {
+
+You might want to add a comment on why you're fetching from GitHub.
