@@ -1,26 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: Clarify that limits.conf doesn't apply to systemd services.
-Date: Thu, 10 May 2018 12:14:22 +0000
-Message-ID: <40267.rc187312819@nixpkgs.nixlore.dev>
-In-Reply-To: <40267.rc187261833@nixpkgs.nixlore.dev>
-References: <40267@nixpkgs.nixlore.dev> <40267.rc187261833@nixpkgs.nixlore.dev>
+Subject: Re: GNOME: "Packages" and "Package Updater" useless
+Date: Thu, 10 May 2018 12:23:04 +0000
+Message-ID: <40254.c388037995@nixpkgs.nixlore.dev>
+In-Reply-To: <40254@nixpkgs.nixlore.dev>
+References: <40254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40267#discussion_r187312819
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40254#issuecomment-388037995
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/coredump.nix b/nixos/modules/system/boot/coredump.nix
-> @@ -15,8 +15,11 @@ with lib;
->            Enables storing core dumps in systemd.
->            Note that this alone is not enough to enable core dumps. The maximum
->            file size for core dumps must be specified in limits.conf as well. See
-> -          <option>security.pam.loginLimits</option> as well as the limits.conf(5)
-> -          man page.
-> +          <option>security.pam.loginLimits</option> and the limits.conf(5)
-> +          man page (these specify the core dump limits for user login sessions)
-> +          and <option>systemd.extraConfig</option> (where you can specify
-
-Thanks, updated.
+Here is a nice demonstration of what the applications do with a working backend: https://bbs.archlinux.org/viewtopic.php?id=118936
