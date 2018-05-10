@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plank: init at 0.11.4
-Date: Thu, 10 May 2018 13:02:44 +0000
-Message-ID: <40153.merged.1525957364@nixpkgs.nixlore.dev>
-In-Reply-To: <40153@nixpkgs.nixlore.dev>
-References: <40153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not kill udev during boot
+Date: Thu, 10 May 2018 13:49:26 +0000
+Message-ID: <40230.c388058705@nixpkgs.nixlore.dev>
+In-Reply-To: <40230@nixpkgs.nixlore.dev>
+References: <40230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40153
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#issuecomment-388058705
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e8a0c067ae8e11e0a9fb0745add6c9be2c06788.
+I would think the udev blkid race could be avoided by wrapping certain parts in `udevadm control --stop-exec-queue` and `udevadm control --start-exec-queue` as was proposed in the scylladb thread (and in fact would be the only way to fix the similar races that sometimes happen in NixOS installer tests).
