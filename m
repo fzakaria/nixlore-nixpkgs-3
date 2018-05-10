@@ -1,17 +1,33 @@
-From: "0x6C38" <0x6C38@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NodeJs package defaults to old version
-Date: Thu, 10 May 2018 00:21:09 +0000
-Message-ID: <40264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cocoapods: 1.3.1 -> 1.5.0
+Date: Thu, 10 May 2018 00:40:17 +0000
+Message-ID: <40265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40264
-X-GitHub-Login: 0x6C38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40265
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The `nodejs` package installs node version 6.14.1. It should instead install the latest LTS version (8.11) or the latest available version (10.1, 9.11 on nix's repos).
+###### Motivation for this change
+
+Just a version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40264
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40265
+base-commit: 0b45f0ebf99421c987d47b99dc5310a3f858490d
