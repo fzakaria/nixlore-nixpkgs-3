@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] uclibc: Bump and clean
-Date: Thu, 10 May 2018 04:33:27 +0000
-Message-ID: <40268.c387949240@nixpkgs.nixlore.dev>
+Date: Thu, 10 May 2018 04:36:15 +0000
+Message-ID: <40268.c387949557@nixpkgs.nixlore.dev>
 In-Reply-To: <40268@nixpkgs.nixlore.dev>
 References: <40268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268#issuecomment-387949240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268#issuecomment-387949557
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40268&attempt_id=88957826-a79c-481a-9e2d-cc8bd8a04a81)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40268&attempt_id=b7fde08b-25a3-4b02-9934-6cf47df29821)
 
 Attempted: uclibc
 
