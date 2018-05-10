@@ -1,25 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: Remove old crossAttrs
-Date: Thu, 10 May 2018 16:34:59 +0000
-Message-ID: <40290.c388109119@nixpkgs.nixlore.dev>
-In-Reply-To: <40290@nixpkgs.nixlore.dev>
-References: <40290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] misc pkgs: Fewer cross attrs
+Date: Thu, 10 May 2018 16:38:47 +0000
+Message-ID: <40291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40290#issuecomment-388109119
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40291
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40290&attempt_id=dea592a3-e85e-4c09-8ece-8bb7b90d7928)
+###### Motivation for this change
 
-Attempted: guile
+Progress towards #33302
 
-Partial log (click to expand)
-```
-these paths will be fetched (4.76 MiB download, 43.08 MiB unpacked):
-  /nix/store/0v780mylaycy81qgrb61qcxiprw9jxzx-guile-2.2.3
-copying path '/nix/store/0v780mylaycy81qgrb61qcxiprw9jxzx-guile-2.2.3' from 'https://cache.nixos.org'...
-/nix/store/0v780mylaycy81qgrb61qcxiprw9jxzx-guile-2.2.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40291
+base-commit: 5b4b24bfa022b3bdeb10c39e25ec7725f7486914
