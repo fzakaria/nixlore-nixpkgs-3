@@ -1,100 +1,146 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xbursttools: Cleanup slightly
-Date: Thu, 10 May 2018 04:29:14 +0000
-Message-ID: <40269.patch.f063a860d69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] uclibc: Fix eval
+Date: Thu, 10 May 2018 04:29:15 +0000
+Message-ID: <40269.patch.d65fe65616f2@nixpkgs.nixlore.dev>
 In-Reply-To: <40269@nixpkgs.nixlore.dev>
 References: <40269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40269/commits/f063a860d69c5fbf3695a262da6a551ddd92a5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40269/commits/d65fe65616f28b60102fd9d05e593676e5a75555
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix                 | 14 ++++++++++++++
- pkgs/tools/misc/xburst-tools/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix          | 18 ++----------------
- 3 files changed, 18 insertions(+), 18 deletions(-)
+ pkgs/os-specific/linux/uclibc/default.nix | 38 ++++++++++++-----------
+ pkgs/top-level/all-packages.nix           |  9 +++---
+ 2 files changed, 24 insertions(+), 23 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 848737700b0b..f3abfe2c621f 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -57,6 +57,20 @@ rec {
-     platform = platforms.pogoplug4;
-   };
- 
-+  ben-nanonote = rec {
-+    config = "mipsel-unknown-linux-uclibc";
-+    arch = "mips";
-+    float = "soft";
-+    platform = {
-+      name = "ben_nanonote";
-+      kernelMajor = "2.6";
-+      kernelArch = "mips";
-+      gcc = {
-+        arch = "mips32";
-+      };
-+    };
-+  };
-+
-   fuloongminipc = rec {
-     config = "mipsel-unknown-linux-gnu";
-     arch = "mips";
-diff --git a/pkgs/tools/misc/xburst-tools/default.nix b/pkgs/tools/misc/xburst-tools/default.nix
-index c64ae609bcbb..21aabc4e89cc 100644
---- a/pkgs/tools/misc/xburst-tools/default.nix
-+++ b/pkgs/tools/misc/xburst-tools/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, libusb, libusb1, autoconf, automake, confuse, pkgconfig
--, gccCross ? null, crossPrefix
-+, gccCross ? null
- }:
+diff --git a/pkgs/os-specific/linux/uclibc/default.nix b/pkgs/os-specific/linux/uclibc/default.nix
+index 180aabc94cc6..426834d42255 100644
+--- a/pkgs/os-specific/linux/uclibc/default.nix
++++ b/pkgs/os-specific/linux/uclibc/default.nix
+@@ -1,8 +1,8 @@
+-{stdenv, fetchzip, linuxHeaders, libiconvReal, cross ? null, gccCross ? null,
+-extraConfig ? ""}:
+-
+-assert stdenv.isLinux;
+-assert cross != null -> gccCross != null;
++{ stdenv, buildPackages
++, fetchzip, linuxHeaders, libiconvReal
++, buildPlatform, hostPlatform
++, extraConfig ? ""
++}:
  
  let
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   configParser = ''
+@@ -28,9 +28,6 @@ let
+     }
    '';
  
-   configureFlags = if gccCross != null then
--    "--enable-firmware CROSS_COMPILE=${crossPrefix}-"
-+    "--enable-firmware CROSS_COMPILE=${gccCross.targetPrefix}"
-     else "";
+-  archMakeFlag = if cross != null then "ARCH=${cross.arch}" else "";
+-  crossMakeFlag = if cross != null then "CROSS=${cross.config}-" else "";
+-
+   # UCLIBC_SUSV4_LEGACY defines 'tmpnam', needed for gcc libstdc++ builds.
+   nixConfig = ''
+     RUNTIME_PREFIX "/"
+@@ -43,7 +40,7 @@ let
+     UCLIBC_SUSV4_LEGACY y
+     UCLIBC_HAS_THREADS_NATIVE y
+     KERNEL_HEADERS "${linuxHeaders}/include"
+-  '' + stdenv.lib.optionalString (stdenv.isAarch32 && cross == null) ''
++  '' + stdenv.lib.optionalString (stdenv.isAarch32 && buildPlatform != hostPlatform) ''
+     CONFIG_ARM_EABI y
+     ARCH_WANTS_BIG_ENDIAN n
+     ARCH_BIG_ENDIAN n
+@@ -58,7 +55,7 @@ let
+ in
  
-   # Not to strip cross build binaries (this is for the gcc-cross-wrapper)
+ stdenv.mkDerivation {
+-  name = name + stdenv.lib.optionalString (cross != null) ("-" + cross.config);
++  inherit name;
+ 
+   src = fetchzip {
+     name = name + "-source";
+@@ -68,13 +65,12 @@ stdenv.mkDerivation {
+ 
+   # 'ftw' needed to build acl, a coreutils dependency
+   configurePhase = ''
+-    make defconfig ${archMakeFlag}
++    make defconfig
+     ${configParser}
+     cat << EOF | parseconfig
+     ${nixConfig}
+     ${extraConfig}
+-    ${if cross != null then stdenv.lib.attrByPath [ "uclibc" "extraConfig" ] "" cross else ""}
+-    $extraCrossConfig
++    ${hostPlatform.platform.uclibc.extraConfig or ""}
+     EOF
+     ( set +o pipefail; yes "" | make oldconfig )
+   '';
+@@ -82,11 +78,16 @@ stdenv.mkDerivation {
+   hardeningDisable = [ "stackprotector" ];
+ 
+   # Cross stripping hurts.
+-  dontStrip = cross != null;
++  dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
+ 
+-  makeFlags = [ crossMakeFlag "VERBOSE=1" ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  buildInputs = stdenv.lib.optional (gccCross != null) gccCross;
++  makeFlags = [
++    "ARCH=${hostPlatform.parsed.cpu.name}"
++    "VERBOSE=1"
++  ] ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "CROSS=${stdenv.cc.targetPrefix}"
++  ];
+ 
+   # `make libpthread/nptl/sysdeps/unix/sysv/linux/lowlevelrwlock.h`:
+   # error: bits/sysnum.h: No such file or directory
+@@ -94,7 +95,7 @@ stdenv.mkDerivation {
+ 
+   installPhase = ''
+     mkdir -p $out
+-    make PREFIX=$out VERBOSE=1 install ${crossMakeFlag}
++    make PREFIX=$out VERBOSE=1 install
+     (cd $out/include && ln -s $(ls -d ${linuxHeaders}/include/* | grep -v "scsi$") .)
+     # libpthread.so may not exist, so I do || true
+     sed -i s@/lib/@$out/lib/@g $out/lib/libc.so $out/lib/libpthread.so || true
+@@ -110,6 +111,7 @@ stdenv.mkDerivation {
+     description = "A small implementation of the C library";
+     maintainers = with maintainers; [ rasendubi ];
+     license = licenses.lgpl2;
+-    platforms = subtractLists ["aarch64-linux"] platforms.linux;
++    platforms = platforms.linux;
++    broken = hostPlatform.isAarch64;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d38f8d201889..627bac20e938 100644
+index 627bac20e938..c27168530e0e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5512,28 +5512,14 @@ with pkgs;
+@@ -8903,7 +8903,7 @@ with pkgs;
+     # hack fixes the hack, *sigh*.
+     /**/ if name == "glibc" then targetPackages.glibcCross or glibcCross
+     else if name == "bionic" then targetPackages.bionic
+-    else if name == "uclibc" then uclibcCross
++    else if name == "uclibc" then targetPackages.uclibcCross
+     else if name == "musl" then targetPackages.muslCross or muslCross
+     else if name == "msvcrt" then targetPackages.windows.mingw_w64 or windows.mingw_w64
+     else if name == "libSystem" then darwin.xcode
+@@ -13819,10 +13819,9 @@ with pkgs;
  
-   x11_ssh_askpass = callPackage ../tools/networking/x11-ssh-askpass { };
+   uclibc = callPackage ../os-specific/linux/uclibc { };
  
--  xbursttools = assert stdenv ? glibc; callPackage ../tools/misc/xburst-tools rec {
-+  xbursttools = callPackage ../tools/misc/xburst-tools {
-     # It needs a cross compiler for mipsel to build the firmware it will
-     # load into the Ben Nanonote
--    crossPrefix = "mipsel-unknown-linux-gnu";
-     gccCross =
-       let
-         pkgsCross = nixpkgsFun {
-           # Ben Nanonote system
--          crossSystem = {
--            config = crossPrefix;
--            arch = "mips";
--            float = "soft";
--            libc = "uclibc";
--            platform = {
--              name = "ben_nanonote";
--              kernelMajor = "2.6";
--              kernelArch = "mips";
--            };
--            gcc = {
--              arch = "mips32";
--            };
--          };
-+          crossSystem = lib.systems.examples.ben-nanonote;
-         };
-       in
-         pkgsCross.buildPackages.gccCrossStageStatic;
+-  uclibcCross = lowPrio (callPackage ../os-specific/linux/uclibc {
+-    gccCross = gccCrossStageStatic;
+-    cross = assert targetPlatform != buildPlatform; targetPlatform;
+-  });
++  uclibcCross = callPackage ../os-specific/linux/uclibc {
++    stdenv = crossLibcStdenv;
++  };
+ 
+   udev = systemd;
+   libudev = udev;
