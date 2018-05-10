@@ -1,27 +1,17 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arangodb: Add arangodb as a NixOS service
-Date: Thu, 10 May 2018 08:57:47 +0000
-Message-ID: <40167.rc187276135@nixpkgs.nixlore.dev>
-In-Reply-To: <40167.rc187189367@nixpkgs.nixlore.dev>
-References: <40167@nixpkgs.nixlore.dev> <40167.rc187189367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not kill udev during boot
+Date: Thu, 10 May 2018 10:15:12 +0000
+Message-ID: <40230.c388013355@nixpkgs.nixlore.dev>
+In-Reply-To: <40230@nixpkgs.nixlore.dev>
+References: <40230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40167#discussion_r187276135
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#issuecomment-388013355
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/arangodb.nix b/nixos/modules/services/databases/arangodb.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      uid = config.ids.uids.arangodb;
-> +      group = "arangodb";
-> +      description = "ArangoDB server user";
-> +    };
-> +
-> +    users.extraGroups.arangodb.gid = config.ids.gids.arangodb;
-> +
-> +    environment.systemPackages = [ pkgs.arangodb ];
+Looks good to me.
 
-But if I remove it, I don't have access to arangosh and else by default
+I would hold off on backporting to 18.03 until we feel confident that the race with udev that prompted the addition of the `udevadm control --exit` is really gone.
