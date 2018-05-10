@@ -1,33 +1,31 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Few fixes for Prosody service
-Date: Thu, 10 May 2018 20:34:57 +0000
-Message-ID: <40302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prosody service: set cafile
+Date: Thu, 10 May 2018 20:34:58 +0000
+Message-ID: <40302.patch.7d761aaeb144@nixpkgs.nixlore.dev>
+In-Reply-To: <40302@nixpkgs.nixlore.dev>
+References: <40302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40302/commits/7d761aaeb14400d6f7be9c54cf9eae9bf2bbc277
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Errors when I enable `s2s_secure_auth`. Broken SQL storage backend.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix s2s_secure_auth.
 ---
+ nixos/modules/services/networking/prosody.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40302
-base-commit: 5789cf479146e698ad5c6645fddf8a7a14475885
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 1b4f81f6b56e..9f3667814511 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -228,6 +228,7 @@ let
+ 
+   createSSLOptsStr = o: ''
+     ssl = {
++      cafile = "/etc/ssl/certs/ca-bundle.crt";
+       key = "${o.key}";
+       certificate = "${o.cert}";
+       ${concatStringsSep "\n" (mapAttrsToList (name: value: "${name} = ${toLua value};") o.extraOptions)}
