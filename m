@@ -1,26 +1,23 @@
-From: "johnchildren" <johnchildren@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy is unable to connect to pulseaudio
-Date: Thu, 10 May 2018 11:51:47 +0000
-Message-ID: <39635.c388031900@nixpkgs.nixlore.dev>
-In-Reply-To: <39635@nixpkgs.nixlore.dev>
-References: <39635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos docs: Update installation partitioner instructions
+Date: Thu, 10 May 2018 13:04:45 +0000
+Message-ID: <39942.c388047239@nixpkgs.nixlore.dev>
+In-Reply-To: <39942@nixpkgs.nixlore.dev>
+References: <39942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39635#issuecomment-388031900
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39942#issuecomment-388047239
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried enabling anonymous clients in your ip range?
+@abbradar ~yes it marks it as a EFI system partition.~
 
-I think I had to do
+This is what happens:
 
 ```
-    tcp = {
-      enable = true;
-      anonymousClients.allowedIpRanges = [ "127.0.0.1" ];
-    };
+Expert command (m for help): A
+Partition number (2,3, default 3): 2
+The LegacyBIOSBootable flag on partition 2 is enabled now.
 ```
-
-but I'm not sure where that came from.
