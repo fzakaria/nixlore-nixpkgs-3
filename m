@@ -1,15 +1,33 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge remote-tracking branch 'upstream/master' into lib-float
-Date: Thu, 10 May 2018 22:15:05 +0000
-Message-ID: <40306.patch.f18ddabee781@nixpkgs.nixlore.dev>
-In-Reply-To: <40306@nixpkgs.nixlore.dev>
-References: <40306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib: Simplify float handling
+Date: Thu, 10 May 2018 22:15:49 +0000
+Message-ID: <40307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40306/commits/f18ddabee7812fbf409759280e1e95df2019d2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40307
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f18ddabee7812fbf409759280e1e95df2019d2d2 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Backport of #40306
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40307
+base-commit: 461e6843b540d970c1af1a2d10ff7fd66b5fca6a
