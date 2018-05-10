@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] uclibc: Bump and clean
-Date: Thu, 10 May 2018 04:37:15 +0000
-Message-ID: <40268.c387949672@nixpkgs.nixlore.dev>
+Date: Thu, 10 May 2018 04:39:58 +0000
+Message-ID: <40268.c387949971@nixpkgs.nixlore.dev>
 In-Reply-To: <40268@nixpkgs.nixlore.dev>
 References: <40268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268#issuecomment-387949672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268#issuecomment-387949971
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40268&attempt_id=5b136fdd-e7d9-4e89-805b-def3743610e1)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40268&attempt_id=5504e78a-572d-4d20-bfa6-88c657ac9028)
 
 Attempted: xbursttools
 
