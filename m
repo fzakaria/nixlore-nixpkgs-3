@@ -1,35 +1,67 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems: Prohibit "gnu" ABI (*-gnu) with 32-bit ARM
-Date: Thu, 10 May 2018 19:14:44 +0000
-Message-ID: <40297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems: Prohibit "gnu" ABI (*-gnu) with 32-bit ARM
+Date: Thu, 10 May 2018 19:14:45 +0000
+Message-ID: <40297.patch.58b2e875c212@nixpkgs.nixlore.dev>
+In-Reply-To: <40297@nixpkgs.nixlore.dev>
+References: <40297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40297/commits/58b2e875c212f10129a2320f38f03988dee13bed
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It is ambiguous, and therefore banned within GCC.
-
-@dezgeg doing this separately since it is eval-only, and I can therefore test it myself.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/default.nix |  7 +++++++
+ lib/systems/parse.nix   | 12 ++++++++++--
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40297
-base-commit: 4ed70389d07e3dfeddb090dcd261018178553ca8
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 0e1a10c1f64b..ee4c29660a55 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -50,5 +50,12 @@ rec {
+     } // mapAttrs (n: v: v final.parsed) inspect.predicates
+       // args;
+   in assert final.useAndroidPrebuilt -> final.isAndroid;
++     assert lib.foldl
++       (pass: { assertion, message }:
++         if assertion final
++         then pass
++         else throw message)
++       true
++       (final.parsed.abi.assertions or []);
+     final;
+ }
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 16d657a5435a..08f2fb445de3 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -192,7 +192,15 @@ rec {
+   abis = setTypes types.openAbi {
+     android = {};
+     cygnus = {};
+-    gnu = {};
++    gnu = {
++      assertions = [
++        { assertion = platform: !platform.isAarch32;
++          message = ''
++            The "gnu" ABI is ambiguous on 32-bit ARM. Use "gnueabi" or "gnueabihf" instead.
++          '';
++        }
++      ];
++    };
+     msvc = {};
+     eabi = {};
+     androideabi = {};
+@@ -270,7 +278,7 @@ rec {
+       kernel = getKernel args.kernel;
+       abi =
+         /**/ if args ? abi       then getAbi args.abi
+-        else if isLinux   parsed then abis.gnu
++        else if isLinux   parsed then (if isAarch32 parsed then abis.gnueabi else abis.gnu)
+         else if isWindows parsed then abis.gnu
+         else                     abis.unknown;
+     };
