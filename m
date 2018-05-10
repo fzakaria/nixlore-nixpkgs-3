@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-jade1: init at 3.2
-Date: Thu, 10 May 2018 18:04:27 +0000
-Message-ID: <40293.c388135455@nixpkgs.nixlore.dev>
-In-Reply-To: <40293@nixpkgs.nixlore.dev>
-References: <40293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Get rid of `*Platform.arch`
+Date: Thu, 10 May 2018 18:04:30 +0000
+Message-ID: <40270.rc187410694@nixpkgs.nixlore.dev>
+In-Reply-To: <40270.rc187322268@nixpkgs.nixlore.dev>
+References: <40270@nixpkgs.nixlore.dev> <40270.rc187322268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40293#issuecomment-388135455
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40270#discussion_r187410694
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40293&attempt_id=afc09159-c424-4b9b-b0be-5cfbdc0b76d2)
+> diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
+> @@ -118,7 +118,7 @@ let
+>          "--cross-prefix=${stdenv.cc.targetPrefix}"
+>          "--enable-cross-compile"
+>          "--target_os=linux"
+> -        "--arch=${hostPlatform.arch}"
+> +        "--arch=${hostPlatform.parsed.cpu.name}"
 
-Attempted: theme-jade1
-
-Partial log (click to expand)
-```
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z981zwvnzx7jg58szhrngx9jc8p033cq-theme-jade1-3.2
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/z981zwvnzx7jg58szhrngx9jc8p033cq-theme-jade1-3.2
-checking for references to /build in /nix/store/z981zwvnzx7jg58szhrngx9jc8p033cq-theme-jade1-3.2...
-/nix/store/z981zwvnzx7jg58szhrngx9jc8p033cq-theme-jade1-3.2
-```
+In trying to reconcile `crossSystem`, `system`, `platform`, and @nbp's previously-dead parsing code, yes I had to find some awkward unused namespace at first to avoid breaking things. (`hostPlatform.arch` is inconsistent, but closer to `hostPlatform.platform.gcc.arch`.) Once I do changes like this, I get closer to being able to drop the `parsed` and move everything up a level.
