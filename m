@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skhd: Bump 0.0.14 to 0.1.1
-Date: Thu, 10 May 2018 20:51:52 +0000
-Message-ID: <40292.merged.1525985512@nixpkgs.nixlore.dev>
-In-Reply-To: <40292@nixpkgs.nixlore.dev>
-References: <40292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove lib.meta.enableIfAvailable
+Date: Thu, 10 May 2018 21:00:17 +0000
+Message-ID: <40255.merged.1525986017@nixpkgs.nixlore.dev>
+In-Reply-To: <40255@nixpkgs.nixlore.dev>
+References: <40255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40292
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40255
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a492d16294b14783ee4c96493537bd61173dde6.
+Merged into master as 4ec9c4b37793f88820a28d3aac179e3f3d2b41c4.
