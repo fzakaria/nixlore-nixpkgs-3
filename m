@@ -1,28 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: Clarify that limits.conf doesn't apply to systemd services.
-Date: Thu, 10 May 2018 07:42:05 +0000
-Message-ID: <40267.rc187261833@nixpkgs.nixlore.dev>
-In-Reply-To: <40267.patch.64e28e9c1479@nixpkgs.nixlore.dev>
-References: <40267@nixpkgs.nixlore.dev> <40267.patch.64e28e9c1479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mysqlbackup: fix non-deterministic failure
+Date: Thu, 10 May 2018 07:49:03 +0000
+Message-ID: <40258.rc187262934@nixpkgs.nixlore.dev>
+In-Reply-To: <40258.rc187260006@nixpkgs.nixlore.dev>
+References: <40258@nixpkgs.nixlore.dev> <40258.rc187260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40267#discussion_r187261833
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40258#discussion_r187262934
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/coredump.nix b/nixos/modules/system/boot/coredump.nix
-> @@ -15,8 +15,11 @@ with lib;
->            Enables storing core dumps in systemd.
->            Note that this alone is not enough to enable core dumps. The maximum
->            file size for core dumps must be specified in limits.conf as well. See
-> -          <option>security.pam.loginLimits</option> as well as the limits.conf(5)
-> -          man page.
-> +          <option>security.pam.loginLimits</option> and the limits.conf(5)
-> +          man page (these specify the core dump limits for user login sessions)
-> +          and <option>systemd.extraConfig</option> (where you can specify
+> diff --git a/nixos/tests/mysql-backup.nix b/nixos/tests/mysql-backup.nix
+> @@ -23,17 +23,24 @@ import ./make-test.nix ({ pkgs, ... } : {
+>    testScript =
+>      '' startAll;
+>  
+> +       # delete backup file that may be left over from a previous run
+> +       $master->execute("rm -f /var/backup/mysql/testdb.gz");
 
-> where e.g. ... can be specified
-
-to avoid the use of "you".
+This is not necessary on Hydra. It's useful for repeated test runs on a local machine using `nixos-test-driver` because the disk image isn't rebuilt in that case and the file persists.
