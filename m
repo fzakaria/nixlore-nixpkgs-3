@@ -1,15 +1,23 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Do not kill udev during boot
-Date: Thu, 10 May 2018 13:49:26 +0000
-Message-ID: <40230.c388058705@nixpkgs.nixlore.dev>
-In-Reply-To: <40230@nixpkgs.nixlore.dev>
-References: <40230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arangodb: Add arangodb as a NixOS service
+Date: Thu, 10 May 2018 14:05:36 +0000
+Message-ID: <40167.r118921619@nixpkgs.nixlore.dev>
+In-Reply-To: <40167@nixpkgs.nixlore.dev>
+References: <40167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40230#issuecomment-388058705
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40167#pullrequestreview-118921619
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would think the udev blkid race could be avoided by wrapping certain parts in `udevadm control --stop-exec-queue` and `udevadm control --start-exec-queue` as was proposed in the scylladb thread (and in fact would be the only way to fix the similar races that sometimes happen in NixOS installer tests).
+> But if I remove it, I don't have access to arangosh and else by default.
+
+Correct.
+
+NixOS service modules are only responsible for setting up systemd units. They don't need to install packages into the user environment (which is what `environment.systemPackages = [ pkgs.arangodb ];` does) in order to perform this function.
+
+If users want access to the arangosh administration utilities (such as `arangosh`) then they should add the package to the user environment, just like they would any other package.
+
+This maintains separation of concerns: services create systemd units and user environments set up `$PATH` to make executables available to users.
