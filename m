@@ -1,23 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Simplify float handling
-Date: Thu, 10 May 2018 22:27:18 +0000
-Message-ID: <40306.c388204822@nixpkgs.nixlore.dev>
-In-Reply-To: <40306@nixpkgs.nixlore.dev>
-References: <40306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backup (gem) : remove
+Date: Thu, 10 May 2018 22:55:09 +0000
+Message-ID: <40308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40306#issuecomment-388204822
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40308
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40306&attempt_id=ccca2345-781d-4abb-a0ee-0142965aa178)
 
-Attempted: gcc, glibc
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/b671sg6x66clhzq5i9flgfx9abhrdjcj-gcc-wrapper-7.3.0
-/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27
-```
+It is not working since 18.03 and nobody than me seems to use it, because I couldn't find a package.
+Also I'm not willing to continue maintaining this package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40308
+base-commit: 10c9ec68ac4236959acd45695d8222992b3e7985
