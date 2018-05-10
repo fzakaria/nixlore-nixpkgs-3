@@ -1,43 +1,70 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] slang: 2.3.1a -> 2.3.2
-Date: Thu, 10 May 2018 05:29:39 +0000
-Message-ID: <40274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] slang: 2.3.1a -> 2.3.2
+Date: Thu, 10 May 2018 05:29:40 +0000
+Message-ID: <40274.patch.6e62f01912af@nixpkgs.nixlore.dev>
+In-Reply-To: <40274@nixpkgs.nixlore.dev>
+References: <40274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40274/commits/6e62f01912afe4cd81e993945d731c1cccd9b281
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```ncurses``` was updated in edf201583d6 to 6.1 which caused slang to break on 256 color terminals. One example is ```mc```:
-```
-~ $ mc  
-Unknown terminal: screen-256color
-Check the TERM environment variable.
-Also make sure that the terminal is defined in the terminfo database.
-Alternatively, set the TERMCAP environment variable to the desired
-termcap entry.
-```
-This fixes it (at least for mc but presumable others). The mc change here is super tiny - I thought if we were going to rebuild it anyway due to slang, we might as well clean it up all little.
-
-Cc: @Fuuzetsu @svanderburg
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/slang/default.nix | 23 +++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40274
-base-commit: 3390592cfc5d5406f7316a31661e6b0eeb2d352b
+diff --git a/pkgs/development/libraries/slang/default.nix b/pkgs/development/libraries/slang/default.nix
+index 70e9d6181d92..bcce457e78e8 100644
+--- a/pkgs/development/libraries/slang/default.nix
++++ b/pkgs/development/libraries/slang/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, ncurses, pcre, libpng, zlib, readline, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "slang-2.3.1a";
++  name = "slang-2.3.2";
+   src = fetchurl {
+     url = "http://www.jedsoft.org/releases/slang/${name}.tar.bz2";
+-    sha256 = "0dlcy0hn0j6cj9qj5x6hpb0axifnvzzmv5jqq0wq14fygw0c7w2l";
++    sha256 = "06p379fqn6w38rdpqi98irxi2bf4llb0rja3dlgkqz7nqh7kp7pw";
+   };
+ 
+   outputs = [ "out" "dev" "man" "doc" ];
+@@ -16,10 +16,23 @@ stdenv.mkDerivation rec {
+     sed -i -e "s|/bin/ln|ln|" src/Makefile.in
+     sed -i -e "s|-ltermcap|-lncurses|" ./configure
+   '';
+-  configureFlags = "--with-png=${libpng.dev} --with-z=${zlib.dev} --with-pcre=${pcre.dev} --with-readline=${readline.dev}";
+-  buildInputs = [ pcre libpng zlib readline ] ++ stdenv.lib.optionals (stdenv.isDarwin) [ libiconv ];
++
++  configureFlags = [
++    "--with-png=${libpng.dev}"
++    "--with-z=${zlib.dev}"
++    "--with-pcre=${pcre.dev}"
++    "--with-readline=${readline.dev}"
++  ];
++
++  buildInputs = [
++    pcre libpng zlib readline
++  ] ++ stdenv.lib.optionals (stdenv.isDarwin) [ libiconv ];
++
+   propagatedBuildInputs = [ ncurses ];
+ 
++  # slang 2.3.2 does not support parallel building
++  enableParallelBuilding = false;
++
+   postInstall = ''
+     find "$out"/lib/ -name '*.so' -exec chmod +x "{}" \;
+     sed '/^Libs:/s/$/ -lncurses/' -i "$dev"/lib/pkgconfig/slang.pc
+@@ -29,7 +42,7 @@ stdenv.mkDerivation rec {
+     description = "A multi-platform programmer's library designed to allow a developer to create robust software";
+     homepage = http://www.jedsoft.org/slang/;
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ fuuzetsu ];
+     platforms = platforms.unix;
+-    maintainers = [ maintainers.fuuzetsu ];
+   };
+ }
