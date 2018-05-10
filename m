@@ -1,27 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: update point releases and unify build
-Date: Thu, 10 May 2018 10:53:29 +0000
-Message-ID: <40277.rc187299133@nixpkgs.nixlore.dev>
-In-Reply-To: <40277.rc187281450@nixpkgs.nixlore.dev>
-References: <40277@nixpkgs.nixlore.dev> <40277.rc187281450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.Paranoid: init at 2.05
+Date: Thu, 10 May 2018 10:55:46 +0000
+Message-ID: <40283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277#discussion_r187299133
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40283
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    };
-> +  };
-> +
-> +in rec {
-> +  # We will carry all the supported versions
-> +
-> +  ansible_2_4 = generic {
-> +    version = "2.4.4.0";
+###### Motivation for this change
+Add Paranoid module from CPAN.
 
-I'm not saying it doesn't work - it's just not officially supported. It was more of a question whether we want to package a "tech previer".
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40283
+base-commit: 06269689ebae8b8725041ad9f8716d382a0b3391
