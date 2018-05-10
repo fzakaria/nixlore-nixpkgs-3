@@ -1,61 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible: drop 2.1, 2.2 and 2.3 as they are EOL
-Date: Thu, 10 May 2018 06:39:18 +0000
-Message-ID: <40277.patch.efbeca76fe78@nixpkgs.nixlore.dev>
-In-Reply-To: <40277@nixpkgs.nixlore.dev>
-References: <40277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] misc packages: Fewer cross attrs
+Date: Thu, 10 May 2018 06:49:09 +0000
+Message-ID: <40276.c387968201@nixpkgs.nixlore.dev>
+In-Reply-To: <40276@nixpkgs.nixlore.dev>
+References: <40276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277/commits/efbeca76fe7845d7f2d9c2be7a611f1475bf64a2
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40276#issuecomment-387968201
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/default.nix | 17 -----------------
- pkgs/top-level/all-packages.nix      |  3 ---
- 2 files changed, 20 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40276&attempt_id=6629f1c3-44fb-4456-98e4-6bcc036aec2a)
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index 4d9eff899b92..11ab58bc62f8 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -50,23 +50,6 @@ let
- in rec {
-   # We will carry all the supported versions
- 
--  ansible_2_1 = generic {
--    version = "2.1.6.0";
--    sha256  = "0fhsmarjl9h401pm0gmcy68q80fiq544cxzcxyjzbnxr2a2cimz5";
--    py      = oldJinja;
--  };
--
--  ansible_2_2 = generic {
--    version = "2.2.3.0";
--    sha256  = "141aa76qy9hsc3h02yipyxg39maqq2r2c4nx53lm48kiy0fan66y";
--    py      = oldJinja;
--  };
--
--  ansible_2_3 = generic {
--    version = "2.3.3.0";
--    sha256  = "1yhaqgbx4zlwvi3cklnsqarjhhq28hgbvx603h07cjm1digp2ans";
--  };
--
-   ansible_2_4 = generic {
-     version = "2.4.4.0";
-     sha256  = "0n1k6h0h6av74nw8vq98fmh6q4pq6brpwmx45282vh3bkdmpa0ib";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36532e55f938..3f3ef87b65d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7519,9 +7519,6 @@ with pkgs;
-   augeas = callPackage ../tools/system/augeas { };
- 
-   inherit (callPackages ../tools/admin/ansible {})
--    ansible_2_1
--    ansible_2_2
--    ansible_2_3
-     ansible_2_4
-     ansible_2_5
-     ansible2
+Attempted: cscope, fossil, yacas
+
+Partial log (click to expand)
+```
+building '/nix/store/gnn3rgr7ydxw556gpzh53f6s06pd5lgr-v1.6.1.tar.gz.drv'...
+
+trying https://github.com/grzegorzmazur/yacas/archive/v1.6.1.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   127    0   127    0     0    236      0 --:--:-- --:--:-- --:--:--   236
+100 2549k    0 2549k    0     0   718k      0 --:--:--  0:00:03 --:--:--  969k
+fixed-output derivation produced path '/nix/store/6i0g458rib3mycximbpcfx595lsj8mp9-v1.6.1.tar.gz' with sha256 hash '1rasamszhpl09mf80cm8n6g3xhnnxxrp15h4s6lp1vavf17kk53b' instead of the expected hash '1dmafm3w0lm5w211nwkfzaid1rvvmgskz7k4500pjhgdczx5sd78'
+cannot build derivation '/nix/store/ddli32lp16m8nqc2dn1yi77fl9cqg6wi-yacas-1.6.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ddli32lp16m8nqc2dn1yi77fl9cqg6wi-yacas-1.6.1.drv' failed
+```
