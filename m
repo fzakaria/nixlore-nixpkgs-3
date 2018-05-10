@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] misc packages: Fewer cross attrs
-Date: Thu, 10 May 2018 06:49:18 +0000
-Message-ID: <40276.c387968223@nixpkgs.nixlore.dev>
-In-Reply-To: <40276@nixpkgs.nixlore.dev>
-References: <40276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fontconfig, misc A/V packages: No crossAttrs
+Date: Thu, 10 May 2018 06:52:43 +0000
+Message-ID: <40275.c387968830@nixpkgs.nixlore.dev>
+In-Reply-To: <40275@nixpkgs.nixlore.dev>
+References: <40275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40276#issuecomment-387968223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40275#issuecomment-387968830
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40276&attempt_id=2d105a1b-e6f6-4e81-90b2-d04f4611067c)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40275&attempt_id=3f5c1223-4e24-4d1d-a8d3-ece65aae8357)
 
-Attempted: cscope, fossil, yacas
+Attempted: fontconfig
 
 Partial log (click to expand)
 ```
-building '/nix/store/4ydd32yjhw94ig1bcwh86vafg4d7bzqf-v1.6.1.tar.gz.drv'...
-
-trying https://github.com/grzegorzmazur/yacas/archive/v1.6.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   127    0   127    0     0   1175      0 --:--:-- --:--:-- --:--:--  1165
-100 2549k  100 2549k    0     0   9.9M      0 --:--:-- --:--:-- --:--:--  9.9M
-fixed-output derivation produced path '/nix/store/6i0g458rib3mycximbpcfx595lsj8mp9-v1.6.1.tar.gz' with sha256 hash '1rasamszhpl09mf80cm8n6g3xhnnxxrp15h4s6lp1vavf17kk53b' instead of the expected hash '1dmafm3w0lm5w211nwkfzaid1rvvmgskz7k4500pjhgdczx5sd78'
-cannot build derivation '/nix/store/n3yrza006p9gsy1yxh4mqdwpvqcd6836-yacas-1.6.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/n3yrza006p9gsy1yxh4mqdwpvqcd6836-yacas-1.6.1.drv' failed
+cannot build derivation '/nix/store/i3nyi1vl09nbhj6i4jgv2j06cg1swxzd-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/21psj3hrm2a19gyhq88clqy1wllfvxn8-python-2.7.15.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/ylz0p1bfs74xjlkfiqxr74wpa9ldwjza-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/mmzl44dxhxzawpljyfj0bjpbn0j06q5c-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/605nmqi4bfx2a1vpz45lbf4m2fjq7nd6-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/4bsp7likyvq55m2bxba8ys5y0mwr2wj3-python-2.7.15.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/zj6zl9mcqylp9rvp7l41izvsp4vqjj4k-libxml2-2.9.8.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/dvj5fm0zn0h60ykcx3mqk272rf2b03ci-libxslt-1.1.32.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/38xvb2vvg73gqqxsf5cy0pwazhcvmaz5-fontconfig-2.12.6.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/38xvb2vvg73gqqxsf5cy0pwazhcvmaz5-fontconfig-2.12.6.drv' failed
 ```
