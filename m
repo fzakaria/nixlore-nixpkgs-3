@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] misc packages: Fewer cross attrs
-Date: Thu, 10 May 2018 15:52:31 +0000
-Message-ID: <40276.c388096540@nixpkgs.nixlore.dev>
+Date: Thu, 10 May 2018 15:52:50 +0000
+Message-ID: <40276.c388096640@nixpkgs.nixlore.dev>
 In-Reply-To: <40276@nixpkgs.nixlore.dev>
 References: <40276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40276#issuecomment-388096540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40276#issuecomment-388096640
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40276&attempt_id=2118af4a-e135-41b2-8a0f-e1a1e11c5751)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40276&attempt_id=f3c9c710-c6e7-400e-b463-5f1aae9b9066)
 
-Attempted: cscope, fossil
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: yacas
+Attempted: cscope, fossil, yacas
 
 Partial log (click to expand)
 ```
-to ~/.config/nixpkgs/config.nix.
-
-
-these paths will be fetched (1.48 MiB download, 4.65 MiB unpacked):
-  /nix/store/akaj5h1ni0arprr97vail15v4klx1d7a-fossil-2.6
-  /nix/store/yyzajpm6lj8dydz37q6ccr3nmc97idhq-cscope-15.8b
-copying path '/nix/store/yyzajpm6lj8dydz37q6ccr3nmc97idhq-cscope-15.8b' from 'https://cache.nixos.org'...
-copying path '/nix/store/akaj5h1ni0arprr97vail15v4klx1d7a-fossil-2.6' from 'https://cache.nixos.org'...
-/nix/store/yyzajpm6lj8dydz37q6ccr3nmc97idhq-cscope-15.8b
-/nix/store/akaj5h1ni0arprr97vail15v4klx1d7a-fossil-2.6
+-- Installing: /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/share/yacas/tests/transforms.yts
+-- Installing: /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/share/yacas/tests/test-yacas
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1
+shrinking /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/bin/yacas
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/lib  /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/bin
+patching script interpreter paths in /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1
+/nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1/share/yacas/tests/test-yacas: interpreter directive changed from " /bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/dmcv2fiifmpkfsyy5bv26jl9xaay4vic-yacas-1.6.1...
 ```
