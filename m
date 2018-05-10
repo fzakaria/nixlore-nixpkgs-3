@@ -1,33 +1,32 @@
-From: "cruizh" <cruizh@users.noreply.github.com>
+From: =?utf-8?q?Carlos_Jos=C3=A9_Ruiz-Henestrosa_Ruiz?= <ruizh.cj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: fix icon path
-Date: Thu, 10 May 2018 19:29:36 +0000
-Message-ID: <40298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix tdesktop icon path
+Date: Thu, 10 May 2018 19:29:37 +0000
+Message-ID: <40298.patch.d9e1ed448b04@nixpkgs.nixlore.dev>
+In-Reply-To: <40298@nixpkgs.nixlore.dev>
+References: <40298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40298/commits/d9e1ed448b0459018e787e3f3cafdb64d46bcaaa
 X-GitHub-Login: cruizh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The `.desktop` file now refers to the icon as `telegram` instead of `telegram-desktop`. This caused a placeholder icon to be shown instead.
-
-###### Things done
-Changed path of the tdesktop icon.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/telegram/tdesktop/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40298
-base-commit: 2d88a7b9687c3eb7c364f88400f197a104f57d79
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+index 2588340de1de..7581482504b7 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+@@ -114,7 +114,7 @@ mkDerivation rec {
+     install -m444 "$src/lib/xdg/telegramdesktop.desktop" "$out/share/applications/telegram-desktop.desktop"
+     sed "s,/usr/bin,$out/bin,g" $archPatches/tg.protocol > $out/share/kde4/services/tg.protocol
+     for icon_size in 16 32 48 64 128 256 512; do
+-      install -Dm644 "../../../Telegram/Resources/art/icon''${icon_size}.png" "$out/share/icons/hicolor/''${icon_size}x''${icon_size}/apps/telegram-desktop.png"
++      install -Dm644 "../../../Telegram/Resources/art/icon''${icon_size}.png" "$out/share/icons/hicolor/''${icon_size}x''${icon_size}/apps/telegram.png"
+     done
+   '';
+ 
