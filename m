@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libdvdnav: rm old HandBrake pathes
-Date: Thu, 10 May 2018 08:49:58 +0000
-Message-ID: <40280.patch.3d879e0fcf3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libmkv: rm old HandBrake patches
+Date: Thu, 10 May 2018 08:49:59 +0000
+Message-ID: <40280.patch.e619a49e2e66@nixpkgs.nixlore.dev>
 In-Reply-To: <40280@nixpkgs.nixlore.dev>
 References: <40280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40280/commits/3d879e0fcf3a96a1bbf3f04a19eedfd365132165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40280/commits/e619a49e2e66f061922d9377af1abd899e1c7b23
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,203 +14,129 @@ Content-Transfer-Encoding: 8bit
 
 Patches no longer used in HandBrake upstream
 ---
- .../development/libraries/libdvdnav/4.2.1.nix |   5 +-
- .../libraries/libdvdnav/A08-dvdnav-dup.patch  | 137 ------------------
- .../libdvdnav/P00-mingw-no-examples.patch     |  21 ---
- 3 files changed, 1 insertion(+), 162 deletions(-)
- delete mode 100644 pkgs/development/libraries/libdvdnav/A08-dvdnav-dup.patch
- delete mode 100644 pkgs/development/libraries/libdvdnav/P00-mingw-no-examples.patch
+ .../libraries/libmkv/A01-hbmv-pgs.patch       | 12 --------
+ .../libmkv/A02-audio-out-sampling-freq.patch  | 28 -------------------
+ .../libmkv/P00-mingw-large-file.patch         | 24 ----------------
+ pkgs/development/libraries/libmkv/default.nix | 15 +++-------
+ 4 files changed, 4 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
+ delete mode 100644 pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
+ delete mode 100644 pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
 
-diff --git a/pkgs/development/libraries/libdvdnav/4.2.1.nix b/pkgs/development/libraries/libdvdnav/4.2.1.nix
-index 0d3f8349413c..18e2689002e8 100644
---- a/pkgs/development/libraries/libdvdnav/4.2.1.nix
-+++ b/pkgs/development/libraries/libdvdnav/4.2.1.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch b/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
+deleted file mode 100644
+index 9f863cac4122..000000000000
+--- a/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/include/libmkv.h b/include/libmkv.h
+-index 146a91f..f03d608 100644
+---- a/include/libmkv.h
+-+++ b/include/libmkv.h
+-@@ -94,6 +94,7 @@ extern "C" {
+- #define MK_SUBTITLE_USF    "S_TEXT/USF"
+- #define MK_SUBTITLE_VOBSUB "S_VOBSUB"
+- #define MK_SUBTITLE_BMP    "S_IMAGE/BMP"
+-+#define MK_SUBTITLE_PGS    "S_HDMV/PGS"
+- 
+- /* Official Tags */
+- #define MK_TAG_TITLE		"TITLE"
+diff --git a/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch b/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
+deleted file mode 100644
+index ea31957c1d29..000000000000
+--- a/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/include/libmkv.h b/include/libmkv.h
+-index 146a91f..f03d608 100644
+---- a/include/libmkv.h
+-+++ b/include/libmkv.h
+-@@ -203,6 +204,7 @@ struct mk_TrackConfig_s {
+- 		} video;
+- 		struct {
+- 			float samplingFreq;	/* Sampling Frequency in Hz */
+-+			float outputSamplingFreq;	/* Playback Sampling Frequency in Hz (e.g. for AAC w/SBR) */
+- 			unsigned channels;	/* Number of channels for this track */
+- 			unsigned bitDepth;	/* Bits per sample (PCM) */
+- 		} audio;
+-diff --git a/src/tracks.c b/src/tracks.c
+-index f9c7e48..a2a60ca 100644
+---- a/src/tracks.c
+-+++ b/src/tracks.c
+-@@ -174,6 +174,11 @@ mk_Track *mk_createTrack(mk_Writer *w, mk_TrackConfig *tc)
+- 			/* SamplingFrequency */
+- 			if (mk_writeFloat(v, MATROSKA_ID_AUDIOSAMPLINGFREQ, tc->extra.audio.samplingFreq) < 0)
+- 				return NULL;
+-+			if (tc->extra.audio.outputSamplingFreq) {
+-+				/* Output SamplingFrequency */
+-+				if (mk_writeFloat(v, MATROSKA_ID_AUDIOOUTSAMPLINGFREQ, tc->extra.audio.outputSamplingFreq) < 0)
+-+					return NULL;
+-+			}
+- 			/* Channels */
+- 			if (mk_writeUInt(v, MATROSKA_ID_AUDIOCHANNELS, tc->extra.audio.channels) < 0)
+- 				return NULL;
+diff --git a/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch b/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
+deleted file mode 100644
+index 6a83eacca83e..000000000000
+--- a/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+---- libmkv.orig/src/matroska.c	2009-01-12 23:14:26.000000000 -0800
+-+++ libmkv/src/matroska.c	2009-03-25 15:22:30.000000000 -0700
+-@@ -27,6 +27,11 @@
+- 
+- #include <sys/time.h>
+- 
+-+#if defined( __MINGW32__ )
+-+#undef fseeko
+-+#define fseeko fseeko64
+-+#endif
+-+
+- #define RESERVED_SEEKHEAD 0x100
+- /* 256 bytes should be enough room for our Seek entries. */
+- #define RESERVED_CHAPTERS 0x800
+-@@ -34,7 +39,7 @@
+- 
+- int mk_seekFile(mk_Writer *w, uint64_t pos)
+- {
+--	if (fseek(w->fp, pos, SEEK_SET))
+-+	if (fseeko(w->fp, pos, SEEK_SET))
+- 		return -1;
+- 
+- 	w->f_pos = pos;
+-
+diff --git a/pkgs/development/libraries/libmkv/default.nix b/pkgs/development/libraries/libmkv/default.nix
+index ab451fcd5fde..48e710c208f4 100644
+--- a/pkgs/development/libraries/libmkv/default.nix
++++ b/pkgs/development/libraries/libmkv/default.nix
+@@ -1,26 +1,19 @@
+ { stdenv, fetchgit, libtool, autoconf, automake }:
  
- stdenv.mkDerivation {
-   name = "libdvdnav-4.2.1";
+ stdenv.mkDerivation rec {
+-  name = "libmkv-0.6.5.1p2";
 -  
++  name = "libmkv-${version}";
++  version = "0.6.5.1";
 +
-   src = fetchurl {
-     url = http://dvdnav.mplayerhq.hu/releases/libdvdnav-4.2.1.tar.xz;
-     sha256 = "7fca272ecc3241b6de41bbbf7ac9a303ba25cb9e0c82aa23901d3104887f2372";
-@@ -17,9 +17,6 @@ stdenv.mkDerivation {
-     mkdir -p $out
-   '';
+   src = fetchgit {
+     url = https://github.com/saintdev/libmkv.git;
+-    rev = "refs/tags/0.6.5.1";
++    rev = "refs/tags/${version}";
+     sha256 = "0pr9q7yprndl8d15ir7i7cznvmf1yqpvnsyivv763n6wryssq6dl";
+   };
+ 
+   nativeBuildInputs = [ libtool autoconf automake ];
+ 
+-  # TODO fix library version
+   preConfigure = "sh bootstrap.sh";
  
 -  # From Handbrake
--  patches = [ ./A08-dvdnav-dup.patch ./P00-mingw-no-examples.patch ];
+-  patches = [
+-    ./A01-hbmv-pgs.patch
+-    ./A02-audio-out-sampling-freq.patch
+-    ./P00-mingw-large-file.patch
+-  ];
 -
    meta = {
-     homepage = http://dvdnav.mplayerhq.hu/;
-     description = "A library that implements DVD navigation features such as DVD menus";
-diff --git a/pkgs/development/libraries/libdvdnav/A08-dvdnav-dup.patch b/pkgs/development/libraries/libdvdnav/A08-dvdnav-dup.patch
-deleted file mode 100644
-index c0991b43555a..000000000000
---- a/pkgs/development/libraries/libdvdnav/A08-dvdnav-dup.patch
-+++ /dev/null
-@@ -1,137 +0,0 @@
--Index: src/dvdnav.c
--===================================================================
----- libdvdnav.orig/src/dvdnav.c	(revision 1168)
--+++ libdvdnav/src/dvdnav.c	(working copy)
--@@ -71,6 +71,67 @@
--   return DVDNAV_STATUS_OK;
-- }
-- 
--+dvdnav_status_t dvdnav_dup(dvdnav_t **dest, dvdnav_t *src) {
--+  dvdnav_t *this;
--+
--+  (*dest) = NULL;
--+  this = (dvdnav_t*)malloc(sizeof(dvdnav_t));
--+  if(!this)
--+    return DVDNAV_STATUS_ERR;
--+
--+  memcpy(this, src, sizeof(dvdnav_t));
--+  this->file = NULL;
--+
--+  pthread_mutex_init(&this->vm_lock, NULL);
--+
--+  this->vm = vm_new_copy(src->vm);
--+  if(!this->vm) {
--+    printerr("Error initialising the DVD VM.");
--+    pthread_mutex_destroy(&this->vm_lock);
--+    free(this);
--+    return DVDNAV_STATUS_ERR;
--+  }
--+
--+  /* Start the read-ahead cache. */
--+  this->cache = dvdnav_read_cache_new(this);
--+
--+  (*dest) = this;
--+  return DVDNAV_STATUS_OK;
--+}
--+
--+dvdnav_status_t dvdnav_free_dup(dvdnav_t *this) {
--+
--+#ifdef LOG_DEBUG
--+  fprintf(MSG_OUT, "libdvdnav: free_dup:called\n");
--+#endif
--+
--+  if (this->file) {
--+    pthread_mutex_lock(&this->vm_lock);
--+    DVDCloseFile(this->file);
--+#ifdef LOG_DEBUG
--+    fprintf(MSG_OUT, "libdvdnav: close:file closing\n");
--+#endif
--+    this->file = NULL;
--+    pthread_mutex_unlock(&this->vm_lock);
--+  }
--+
--+  /* Free the VM */
--+  if(this->vm)
--+    vm_free_copy(this->vm);
--+
--+  pthread_mutex_destroy(&this->vm_lock);
--+
--+  /* We leave the final freeing of the entire structure to the cache,
--+   * because we don't know, if there are still buffers out in the wild,
--+   * that must return first. */
--+  if(this->cache)
--+    dvdnav_read_cache_free(this->cache);
--+  else
--+    free(this);
--+
--+  return DVDNAV_STATUS_OK;
--+}
--+
-- dvdnav_status_t dvdnav_open(dvdnav_t** dest, const char *path) {
--   dvdnav_t *this;
--   struct timeval time;
--Index: src/dvdnav/dvdnav.h
--===================================================================
----- libdvdnav.orig/src/dvdnav/dvdnav.h	(revision 1168)
--+++ libdvdnav/src/dvdnav.h	(working copy)
--@@ -89,6 +89,9 @@
--  */
-- dvdnav_status_t dvdnav_open(dvdnav_t **dest, const char *path);
-- 
--+dvdnav_status_t dvdnav_dup(dvdnav_t **dest, dvdnav_t *src);
--+dvdnav_status_t dvdnav_free_dup(dvdnav_t *this);
--+
-- /*
--  * Closes a dvdnav_t previously opened with dvdnav_open(), freeing any
--  * memory associated with it.
--Index: src/vm/vm.c
--===================================================================
----- libdvdnav.orig/src/vm/vm.c	(revision 1168)
--+++ libdvdnav/src/vm/vm.c	(working copy)
--@@ -96,6 +98,7 @@
-- 
-- static pgcit_t* get_MENU_PGCIT(vm_t *vm, ifo_handle_t *h, uint16_t lang);
-- static pgcit_t* get_PGCIT(vm_t *vm);
--+static void vm_close(vm_t *vm);
-- 
-- 
-- /* Helper functions */
--@@ -262,7 +265,7 @@
-- }
-- 
-- void vm_free_vm(vm_t *vm) {
---  vm_stop(vm);
--+  vm_close(vm);
--   free(vm);
-- }
-- 
--@@ -289,12 +292,20 @@
-- 
-- int vm_start(vm_t *vm) {
--   /* Set pgc to FP (First Play) pgc */
--+  if (vm->stopped) {
--+    vm_reset(vm, NULL);
--+    vm->stopped = 0;
--+  }
--   set_FP_PGC(vm);
--   process_command(vm, play_PGC(vm));
--   return !vm->stopped;
-- }
-- 
-- void vm_stop(vm_t *vm) {
--+  vm->stopped = 1;
--+}
--+
--+static void vm_close(vm_t *vm) {
--   if(vm->vmgi) {
--     ifoClose(vm->vmgi);
--     vm->vmgi=NULL;
--@@ -346,7 +357,7 @@
-- 
--   if (vm->dvd && dvdroot) {
--     /* a new dvd device has been requested */
---    vm_stop(vm);
--+    vm_close(vm);
--   }
--   if (!vm->dvd) {
--     vm->dvd = DVDOpen(dvdroot);
-diff --git a/pkgs/development/libraries/libdvdnav/P00-mingw-no-examples.patch b/pkgs/development/libraries/libdvdnav/P00-mingw-no-examples.patch
-deleted file mode 100644
-index 0e0618617359..000000000000
---- a/pkgs/development/libraries/libdvdnav/P00-mingw-no-examples.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff -Naur libdvdnav.orig/Makefile.am libdvdnav/Makefile.am
----- libdvdnav.orig/Makefile.am	2008-10-03 16:11:46.000000000 -0400
--+++ libdvdnav/Makefile.am	2009-04-24 02:53:15.000000000 -0400
--@@ -1,7 +1,7 @@
-- include $(top_srcdir)/misc/Makefile.common
-- 
-- 
---SUBDIRS = src examples doc misc m4
--+SUBDIRS = src doc misc m4
-- 
-- EXTRA_DIST = autogen.sh \
-- 	     AUTHORS \
--diff -Naur libdvdnav.orig/configure.ac libdvdnav/configure.ac
----- libdvdnav.orig/configure.ac	2009-01-08 17:57:11.000000000 -0500
--+++ libdvdnav/configure.ac	2009-04-24 02:52:34.000000000 -0400
--@@ -252,5 +252,4 @@
-- misc/relchk.sh
-- m4/Makefile
-- doc/Makefile
---examples/Makefile
-- ])
+     homepage = https://github.com/saintdev/libmkv;
+     license = stdenv.lib.licenses.gpl2;
