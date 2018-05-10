@@ -1,16 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librsvg refers to the build directory
-Date: Thu, 10 May 2018 19:49:56 +0000
-Message-ID: <40299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] KMyMoney -> 5.0.1
+Date: Thu, 10 May 2018 19:58:30 +0000
+Message-ID: <40300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40299
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40300
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/40197 introduced `installedTests` output to librsvg. You can try running them using `env XDG_DATA_DIRS=$(nix-build -A librsvg.installedTests)/share nix-shell -p gnome-desktop-testing --run 'gnome-desktop-testing-runner'` Unfortunately, they fail because librsvg points to font files in the `/build` directory. I opened an [upstream bug](https://gitlab.gnome.org/GNOME/librsvg/issues/259).
+###### Motivation for this change
+I saw that KMyMoney was removed from the repo.
+I fixed it up last time, i still use it so I'll update it and put myself in as a maintainer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40299
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40300
+base-commit: cc083fa9070cdef426457142a2b38c2708547d51
