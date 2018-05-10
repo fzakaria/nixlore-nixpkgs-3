@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] guile: Remove old crossAttrs
-Date: Thu, 10 May 2018 16:34:46 +0000
-Message-ID: <40290.merged.1525970086@nixpkgs.nixlore.dev>
+Date: Thu, 10 May 2018 16:34:56 +0000
+Message-ID: <40290.c388109097@nixpkgs.nixlore.dev>
 In-Reply-To: <40290@nixpkgs.nixlore.dev>
 References: <40290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40290
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40290#issuecomment-388109097
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b4b24bfa022b3bdeb10c39e25ec7725f7486914.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40290&attempt_id=faa8108f-a691-4c4d-b0bd-69cdf4d6599a)
+
+Attempted: guile
+
+Partial log (click to expand)
+```
+these paths will be fetched (4.70 MiB download, 43.07 MiB unpacked):
+  /nix/store/kzs2waw490473qzkyrf83m6qbjr1iiaw-guile-2.2.3
+copying path '/nix/store/kzs2waw490473qzkyrf83m6qbjr1iiaw-guile-2.2.3' from 'https://cache.nixos.org'...
+/nix/store/kzs2waw490473qzkyrf83m6qbjr1iiaw-guile-2.2.3
+```
