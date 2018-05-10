@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Get rid of `*Platform.arch`
-Date: Thu, 10 May 2018 05:54:18 +0000
-Message-ID: <40272.merged.1525931658@nixpkgs.nixlore.dev>
-In-Reply-To: <40272@nixpkgs.nixlore.dev>
-References: <40272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Get rid of `*Platform.arch`
+Date: Thu, 10 May 2018 05:54:36 +0000
+Message-ID: <40270.merged.1525931676@nixpkgs.nixlore.dev>
+In-Reply-To: <40270@nixpkgs.nixlore.dev>
+References: <40270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40270
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 45cd6090d9a6d2661f7e8b9b7e98ba0aba11316c.
+Merged into master as e659c324484aa610c84ca76424b0e17502789e8c.
