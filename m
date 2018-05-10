@@ -1,33 +1,32 @@
-From: "Michael Brantley" <limeytexan@gmail.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.Paranoid: employ more restrictive blessed path
-Date: Thu, 10 May 2018 10:55:48 +0000
-Message-ID: <40283.patch.777145db87f9@nixpkgs.nixlore.dev>
-In-Reply-To: <40283@nixpkgs.nixlore.dev>
-References: <40283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.ClassEHierarchy: init at 2.00
+Date: Thu, 10 May 2018 11:04:05 +0000
+Message-ID: <40284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40283/commits/777145db87f9d7a9153b1c5fdda7341d66ddcb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40284
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided it would be better to employ an even more restrictive default
-"blessed" path by only including the coreutils package bin directory.
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add Class::EHierarchy module from CPAN.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5237f2a2c8e1..46006366f192 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11964,7 +11964,7 @@ let self = _self // overrides; _self = with self; {
-     preConfigure = ''
-       # Capture the path used when compiling this module as the "blessed"
-       # system path, analogous to the module's own use of '/bin:/sbin'.
--      sed -i "s#__BLESSED_PATH__#$PATH#" lib/Paranoid.pm t/01_init_core.t
-+      sed -i "s#__BLESSED_PATH__#${pkgs.coreutils}/bin#" lib/Paranoid.pm t/01_init_core.t
-     '';
-     meta = {
-       description = "General function library for safer, more secure programming";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40284
+base-commit: 06269689ebae8b8725041ad9f8716d382a0b3391
