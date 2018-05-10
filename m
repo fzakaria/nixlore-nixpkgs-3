@@ -1,23 +1,21 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/mysqlbackup: fix non-deterministic failure
-Date: Thu, 10 May 2018 07:49:03 +0000
-Message-ID: <40258.rc187262934@nixpkgs.nixlore.dev>
-In-Reply-To: <40258.rc187260006@nixpkgs.nixlore.dev>
-References: <40258@nixpkgs.nixlore.dev> <40258.rc187260006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleearth: init at 7.1.8.3036
+Date: Thu, 10 May 2018 07:49:13 +0000
+Message-ID: <40278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40258#discussion_r187262934
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40278
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mysql-backup.nix b/nixos/tests/mysql-backup.nix
-> @@ -23,17 +23,24 @@ import ./make-test.nix ({ pkgs, ... } : {
->    testScript =
->      '' startAll;
->  
-> +       # delete backup file that may be left over from a previous run
-> +       $master->execute("rm -f /var/backup/mysql/testdb.gz");
+Wanted to play with google earth and found #39426.  I took the URL from the AUR PKGBUILD, so it seems like the moving link problem is gone.
 
-This is not necessary on Hydra. It's useful for repeated test runs on a local machine using `nixos-test-driver` because the disk image isn't rebuilt in that case and the file persists.
+I tested it locally and it worked without problems, maybe somebody can test whether it works for them too.
+
+/cc @matthewbauer @woffs as you were involved in the issue to remove the package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40278
+base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
