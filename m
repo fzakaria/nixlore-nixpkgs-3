@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] misc pkgs: Fewer cross attrs
-Date: Thu, 10 May 2018 16:57:26 +0000
-Message-ID: <40291.c388115556@nixpkgs.nixlore.dev>
-In-Reply-To: <40291@nixpkgs.nixlore.dev>
-References: <40291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-URI: 1.73 -> 1.74
+Date: Thu, 10 May 2018 17:05:20 +0000
+Message-ID: <40256.c388118034@nixpkgs.nixlore.dev>
+In-Reply-To: <40256@nixpkgs.nixlore.dev>
+References: <40256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40291#issuecomment-388115556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40256#issuecomment-388118034
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40291&attempt_id=6cb1d02c-e928-4b99-b6c2-ae82b1acc2eb)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40256&attempt_id=b358e508-e20c-4bba-8752-8bf00c2becb7)
 
-Attempted: SDL, SDL2, freetype, libdrm
+Attempted: perlPackages.URI
 
 Partial log (click to expand)
 ```
-
-Alternatively, you may set the environment variables I915_CFLAGS
-and I915_LIBS to avoid the need to call pkg-config.
-See the pkg-config man page for more details.
-builder for '/nix/store/r6wgs59f06a6imh60fgwiafyqch8p3hz-mesa-noglu-17.3.8.drv' failed with exit code 1
-cannot build derivation '/nix/store/wy1hg60im38zxgrq14grvq48c7kb229q-libGL-1.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7dl0lw9a2gkblcfvx5rqyvybwcjib16c-SDL2-2.0.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/cfaw35pm71hx63xx4i6g17w5rxzsx9sf-glu-9.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bl7b8nys6bvmgm1rg5ihcl8ggayzgzp2-SDL-1.2.15.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/7dl0lw9a2gkblcfvx5rqyvybwcjib16c-SDL2-2.0.8.drv', '/nix/store/bl7b8nys6bvmgm1rg5ihcl8ggayzgzp2-SDL-1.2.15.drv' failed
+cannot build derivation '/nix/store/slabx6dhiw9mcn0p6ikm7pwj7qqpllyq-perl-5.24.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/l17ys2spwhfdfnk6spkw824wkws846l2-openssl-1.0.2o.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/cx3lmk782n00kvy7pva78pp37db3rqc5-perl-Test-Needs-0.002005.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/7viz0mf1cjn6a5qy5hbli61b3csy8vnr-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/abm5950f4xpmnz46wivnnnf08gdm2fns-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/vkl8h651x788pcjv09ym49hq2si4rdhf-nghttp2-1.24.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/0xpq42ahwbgrg5iijv02pm4yrrk75i5w-curl-7.59.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/wcrb5a5jx3miwq9mc2fh8h0wqv0dc3cx-URI-1.74.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/wpnc6225sr43447z0zzbi8vxnpsmpwwl-perl-URI-1.74.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/wpnc6225sr43447z0zzbi8vxnpsmpwwl-perl-URI-1.74.drv' failed
 ```
