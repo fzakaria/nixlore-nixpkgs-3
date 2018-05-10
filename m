@@ -1,23 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/mysqlbackup: fix non-deterministic failure
-Date: Thu, 10 May 2018 07:31:03 +0000
-Message-ID: <40258.rc187260006@nixpkgs.nixlore.dev>
-In-Reply-To: <40258.patch.0b1237b4de19@nixpkgs.nixlore.dev>
-References: <40258@nixpkgs.nixlore.dev> <40258.patch.0b1237b4de19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible: update point releases and unify build
+Date: Thu, 10 May 2018 07:32:03 +0000
+Message-ID: <40277.rc187260158@nixpkgs.nixlore.dev>
+In-Reply-To: <40277.rc187257916@nixpkgs.nixlore.dev>
+References: <40277@nixpkgs.nixlore.dev> <40277.rc187257916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40258#discussion_r187260006
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277#discussion_r187260158
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mysql-backup.nix b/nixos/tests/mysql-backup.nix
-> @@ -23,17 +23,24 @@ import ./make-test.nix ({ pkgs, ... } : {
->    testScript =
->      '' startAll;
->  
-> +       # delete backup file that may be left over from a previous run
-> +       $master->execute("rm -f /var/backup/mysql/testdb.gz");
+> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  };
+> +
+> +  ansible_2_5 = generic {
+> +    version = "2.5.2";
+> +    sha256  = "1r9sq30xz3jrvx6yqssj5wmkml1f75rx1amd7g89f3ryngrq6m59";
+> +  };
+> +
+> +  ansible2 = ansible_2_5;
 
-In case the service run just before the test or when does it happen?
+Are you 100% sure? 2.5 looks to be the stable release version on https://docs.ansible.com where 2.4 is listed as a "previous version".
