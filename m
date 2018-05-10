@@ -1,27 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: update point releases and unify build
-Date: Thu, 10 May 2018 13:43:31 +0000
-Message-ID: <40277.rc187333206@nixpkgs.nixlore.dev>
-In-Reply-To: <40277.rc187281450@nixpkgs.nixlore.dev>
-References: <40277@nixpkgs.nixlore.dev> <40277.rc187281450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tio: init at 1.30
+Date: Thu, 10 May 2018 14:05:25 +0000
+Message-ID: <40287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277#discussion_r187333206
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40287
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    };
-> +  };
-> +
-> +in rec {
-> +  # We will carry all the supported versions
-> +
-> +  ansible_2_4 = generic {
-> +    version = "2.4.4.0";
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-for all of them
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40287
+base-commit: 07dc607a8d909e69548e49589f58aa53126e1ce1
