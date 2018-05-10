@@ -1,27 +1,33 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Get rid of `*Platform.arch`
-Date: Thu, 10 May 2018 18:07:47 +0000
-Message-ID: <40270.rc187411567@nixpkgs.nixlore.dev>
-In-Reply-To: <40270.rc187321874@nixpkgs.nixlore.dev>
-References: <40270@nixpkgs.nixlore.dev> <40270.rc187321874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] misc packages: Fewer crossAttrs
+Date: Thu, 10 May 2018 18:22:51 +0000
+Message-ID: <40294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40270#discussion_r187411567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40294
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -11,36 +11,31 @@ rec {
-> [...]
->      fpu = "vfp";
->      platform = platforms.raspberrypi;
->    };
->  
->    armv7l-hf-multiplatform = rec {
-> -    config = "arm-unknown-linux-gnueabihf";
-> -    arch = "armv7-a";
-> +    config = "armv7a-unknown-linux-gnueabihf";
+###### Motivation for this change
 
-It is related in that all the `parsed.cpu.name` stuff would get `arm` instead of `armv7-a`. This is a different string but at least means the same thing. If those build systems just pass `--arch` right to `gcc` with `-march` or whatever, then we should have them use `hostPlatform.platform.gcc.arch` instead of `hostPlatform.parsed.cpu.name`.
+Progress towards #33302 that is unfit for master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40294
+base-commit: f40aa17933bc07d7913fd705b5f8ce50aab86782
