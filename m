@@ -1,15 +1,15 @@
-From: "npreiber" <npreiber@users.noreply.github.com>
+From: "4him" <4him@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-settings could not find the registry key file
-Date: Thu, 03 May 2018 12:37:48 +0000
-Message-ID: <17810.c386281130@nixpkgs.nixlore.dev>
-In-Reply-To: <17810@nixpkgs.nixlore.dev>
-References: <17810@nixpkgs.nixlore.dev>
+Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
+Date: Thu, 10 May 2018 20:46:08 +0000
+Message-ID: <18012.c388180391@nixpkgs.nixlore.dev>
+In-Reply-To: <18012@nixpkgs.nixlore.dev>
+References: <18012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17810#issuecomment-386281130
-X-GitHub-Login: npreiber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-388180391
+X-GitHub-Login: 4him
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+This only solution saved me
