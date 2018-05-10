@@ -1,50 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dit: render issues (ncurses)
-Date: Thu, 10 May 2018 22:13:56 +0000
-Message-ID: <40305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib: Simplify float handling
+Date: Thu, 10 May 2018 22:15:01 +0000
+Message-ID: <40306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40305
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40306
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I noticed that the output get's corrupted when i used PAGE-UP und PAGE-DOWN to navigate through files. Then sometimes characters stay on the display where other should be...
+See https://github.com/NixOS/nixpkgs/commit/73be1b147da3d4db8ed585ce958a4c704e64ade1 for details. The  tl;dr is we had too many sources of truth before.
 
-https://asciinema.org/a/V0gEYXLSzOQuJ05PtFicGPCAk
+###### Things done
 
-visible at 0:32 and 3:56.
-
-@matthiasbeyer is that similar to https://github.com/NixOS/nixpkgs/issues/29355?
-
-here is my upstream bugreport: https://github.com/hishamhm/dit/issues/30
-
-the maintainer asks:
-
->I've had htop users in the past who had similar weird problems when their libncurses version did not match the version of their ncurses headers. Do you happen to have multiple ncurses versions installed?
-
-i think with nix, only the specified dependencies should be visible to the application, right?
-
-for htop, we don't have any special fixes. https://github.com/NixOS/nixpkgs/blob/release-18.03/pkgs/tools/system/htop/default.nix
-
-### Steps to reproduce
-
-1. open text file in dit
-2. scroll und and down
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.39, NixOS, 18.03.132275.2352d46904d (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.03.132275.2352d46904d, nixos-hardware, unstable-18.09pre133640.ea145b68a01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40305
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40306
+base-commit: 938ff5401adc7ae43bd185d8fa610f1fd4f6ead1
