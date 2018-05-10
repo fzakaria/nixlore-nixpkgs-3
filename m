@@ -1,33 +1,73 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-jade1: init at 3.2
-Date: Thu, 10 May 2018 17:49:20 +0000
-Message-ID: <40293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-jade1: init at 3.2
+Date: Thu, 10 May 2018 17:49:21 +0000
+Message-ID: <40293.patch.461903974e25@nixpkgs.nixlore.dev>
+In-Reply-To: <40293@nixpkgs.nixlore.dev>
+References: <40293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40293/commits/461903974e2510fe3e7a5cd82a96c3909501ae14
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [theme-jade-1](https://github.com/madmaxms/theme-jade-1), a fork of the original Linux Mint theme with dark menus, more intensive green and some other modifications.
-
-![screenshot](https://user-images.githubusercontent.com/1217934/39884858-86be89c8-5461-11e8-820f-aebd83c12ac1.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40293
-base-commit: 71a561fc60803913b0cb78b8db9dbfb713da91b3
+ pkgs/misc/themes/jade1/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  6 ++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/misc/themes/jade1/default.nix
+
+diff --git a/pkgs/misc/themes/jade1/default.nix b/pkgs/misc/themes/jade1/default.nix
+new file mode 100644
+index 000000000000..9870b3fefebb
+--- /dev/null
++++ b/pkgs/misc/themes/jade1/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, gtk-engine-murrine }:
++
++stdenv.mkDerivation rec {
++  name = "theme-jade1-${version}";
++  version = "3.2";
++
++  src = fetchFromGitHub {
++    owner = "madmaxms";
++    repo = "theme-jade-1";
++    rev = "v${version}";
++    sha256 = "0lf8cawn2s2x1b9af0cznhqzx3dsr8h18srcwjz7af3y5daxf311";
++  };
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  installPhase = ''
++    mkdir -p $out/share/themes
++    cp -a Jade-1 $out/share/themes
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A fork of the original Linux Mint theme with dark menus, more intensive green and some other modifications";
++    homepage = https://github.com/madmaxms/theme-jade-1;
++    license = with licenses; [ gpl3 ];
++    platforms = platforms.linux;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb37b8a1744f..6e445747be11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19806,10 +19806,12 @@ with pkgs;
+ 
+   numix-sx-gtk-theme = callPackage ../misc/themes/numix-sx { };
+ 
+-  theme-obsidian2 = callPackage ../misc/themes/obsidian2 { };
+-
+   onestepback = callPackage ../misc/themes/onestepback { };
+ 
++  theme-jade1 = callPackage ../misc/themes/jade1 { };
++
++  theme-obsidian2 = callPackage ../misc/themes/obsidian2 { };
++
+   theme-vertex = callPackage ../misc/themes/vertex { };
+ 
+   rox-filer = callPackage ../desktops/rox/rox-filer {
