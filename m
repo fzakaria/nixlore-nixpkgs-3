@@ -1,37 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnused: Remove crossAttrs
-Date: Thu, 10 May 2018 18:29:16 +0000
-Message-ID: <40295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnused: Remove crossAttrs
+Date: Thu, 10 May 2018 18:29:17 +0000
+Message-ID: <40295.patch.8db05ade402e@nixpkgs.nixlore.dev>
+In-Reply-To: <40295@nixpkgs.nixlore.dev>
+References: <40295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40295/commits/8db05ade402e2baac59078ea73fc689bc4b3b1c7
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use a cleaner help2man trick from coreutils.
-
-Progress towards #33302.
-
-###### Things done
-
-Tested on aarch64-linux.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use a cleaner help2man trick from coreutils
 ---
+ pkgs/tools/text/gnused/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40295
-base-commit: 7028dcd5bb492675cee98b9699e3009b7d933c97
+diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
+index 72d632533ffa..b463a92ba741 100644
+--- a/pkgs/tools/text/gnused/default.nix
++++ b/pkgs/tools/text/gnused/default.nix
+@@ -14,13 +14,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ perl ];
+   preConfigure = "patchShebangs ./build-aux/help2man";
+ 
+-  crossAttrs = {
+-    # The tarball ships with a fine prebuilt manpage, but the make rules try to rebuild it,
+-    # which won't work when cross compiling as help2man needs to execute the binaries.
+-    postConfigure = ''
+-      sed -i Makefile -e 's|doc/sed\.1:|dummy:|'
+-    '';
+-  };
++  # Prevents attempts of running 'help2man' on cross-built binaries.
++  PERL = if stdenv.hostPlatform == stdenv.buildPlatform then null else "missing";
+ 
+   meta = {
+     homepage = http://www.gnu.org/software/sed/;
