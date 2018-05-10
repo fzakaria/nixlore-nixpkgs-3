@@ -1,15 +1,15 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: Add a NixOS service
-Date: Mon, 07 May 2018 14:33:38 +0000
-Message-ID: <31880.c387084246@nixpkgs.nixlore.dev>
-In-Reply-To: <31880@nixpkgs.nixlore.dev>
-References: <31880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Automatic modDirVersion / branch
+Date: Thu, 10 May 2018 09:46:46 +0000
+Message-ID: <31610.c388007123@nixpkgs.nixlore.dev>
+In-Reply-To: <31610@nixpkgs.nixlore.dev>
+References: <31610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31880#issuecomment-387084246
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31610#issuecomment-388007123
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@babariviere Sorry, this is still in my personal backlog. Feel free to take it.
+Tried rebasing at https://github.com/teto/nixpkgs/tree/moddir. It won't work when modifying kernel config with a custom `LOCALVERSION`.
