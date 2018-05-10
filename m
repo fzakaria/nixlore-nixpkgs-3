@@ -1,15 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "cruizh" <cruizh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-jade1: init at 3.2
-Date: Thu, 10 May 2018 19:28:42 +0000
-Message-ID: <40293.merged.1525980522@nixpkgs.nixlore.dev>
-In-Reply-To: <40293@nixpkgs.nixlore.dev>
-References: <40293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: fix icon path
+Date: Thu, 10 May 2018 19:29:36 +0000
+Message-ID: <40298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40293
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40298
+X-GitHub-Login: cruizh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d88a7b9687c3eb7c364f88400f197a104f57d79.
+###### Motivation for this change
+The `.desktop` file now refers to the icon as `telegram` instead of `telegram-desktop`. This caused a placeholder icon to be shown instead.
+
+###### Things done
+Changed path of the tdesktop icon.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40298
+base-commit: 2d88a7b9687c3eb7c364f88400f197a104f57d79
