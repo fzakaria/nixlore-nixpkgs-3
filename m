@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.2.1 -> 1.3.0
-Date: Thu, 10 May 2018 17:34:02 +0000
-Message-ID: <40067.r119175986@nixpkgs.nixlore.dev>
-In-Reply-To: <40067@nixpkgs.nixlore.dev>
-References: <40067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined.nix: make test set consistent with release-small.nix
+Date: Thu, 10 May 2018 17:36:59 +0000
+Message-ID: <40131.merged.1525973819@nixpkgs.nixlore.dev>
+In-Reply-To: <40131@nixpkgs.nixlore.dev>
+References: <40131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40067#pullrequestreview-119175986
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40131
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Merged into master as f8d047da50dbc7d012a8d322b4d5e5a0b639733c.
