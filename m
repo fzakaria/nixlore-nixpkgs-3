@@ -1,23 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: path collision between .pytest_cache
-Date: Thu, 10 May 2018 02:30:30 +0000
-Message-ID: <40259.c387933188@nixpkgs.nixlore.dev>
-In-Reply-To: <40259@nixpkgs.nixlore.dev>
-References: <40259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] uclibc: Bump and clean
+Date: Thu, 10 May 2018 04:22:08 +0000
+Message-ID: <40268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40259#issuecomment-387933188
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40268
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like they are both doing manual ```checkPhase``` scripts:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L5276
-&
-https://github.com/NixOS/nixpkgs/blob/5c2d2cbff321387bbada44ba86f7d422f53b88b7/pkgs/development/python-modules/traitlets/default.nix#L26
+Well it does builds on `x86_64`, but nobody would use it there anyways.
 
-I wonder if they aren't needed any more?
+###### Things done
 
-/cc @fridh
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40268
+base-commit: 83fdfb98375e1e191a46884af0e43fa8ec907b05
