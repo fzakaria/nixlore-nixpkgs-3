@@ -1,27 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] pythonPackages.configobj: enable tests
-Date: Thu, 10 May 2018 17:19:55 +0000
-Message-ID: <40231.rc187397653@nixpkgs.nixlore.dev>
-In-Reply-To: <40231.patch.eb2ba8ac0d86@nixpkgs.nixlore.dev>
-References: <40231@nixpkgs.nixlore.dev> <40231.patch.eb2ba8ac0d86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pythonPackages.immutables, pythonPackages.contextvars
+Date: Thu, 10 May 2018 17:22:36 +0000
+Message-ID: <40189.rc187398459@nixpkgs.nixlore.dev>
+In-Reply-To: <40189.patch.1bfa8c294c60@nixpkgs.nixlore.dev>
+References: <40189@nixpkgs.nixlore.dev> <40189.patch.1bfa8c294c60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40231#discussion_r187397653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40189#discussion_r187398459
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/configobj/default.nix b/pkgs/development/python-modules/configobj/default.nix
-> @@ -1,19 +1,29 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "configobj";
->    version = "5.0.6";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "00h9rcmws03xvdlfni11yb60bz3kxfvsj6dg6nrpzj71f03nbxd2";
-> +  src = fetchFromGitHub {
+> diff --git a/pkgs/development/python-modules/contextvars/default.nix b/pkgs/development/python-modules/contextvars/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, immutables }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "contextvars";
+> +  version = "2.2";
+> +  disabled = pythonOlder "3.6";
 
-You might want to add a comment on why you're fetching from GitHub.
+This is a
+
+> backport of Python 3.7 contextvars module (see PEP 567) for Python 3.6
+
+and should therefore be disabled for any version other than 3.6.
