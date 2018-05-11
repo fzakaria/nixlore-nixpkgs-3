@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireless-regdb: 2017.12.23 -> 2018.05.09
-Date: Fri, 11 May 2018 06:32:56 +0000
-Message-ID: <40316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireless-regdb: 2017.12.23 -> 2018.05.09
+Date: Fri, 11 May 2018 06:32:57 +0000
+Message-ID: <40316.patch.7db11e7016e5@nixpkgs.nixlore.dev>
+In-Reply-To: <40316@nixpkgs.nixlore.dev>
+References: <40316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40316/commits/7db11e7016e50551bc62f24ace38c0285bd5f122
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/6eb5b27b95c943023d5aa76dab9d870e
-
-
-
-cc @fpletz for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40316
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
+index 70f217f1b7e9..0805a62b15e0 100644
+--- a/pkgs/data/misc/wireless-regdb/default.nix
++++ b/pkgs/data/misc/wireless-regdb/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wireless-regdb-${version}";
+-  version = "2017.12.23";
++  version = "2018.05.09";
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/network/wireless-regdb/${name}.tar.xz";
+-    sha256 = "1faa394frq0126h2z28kp4dwknx6zqm5nar4552g7rwqvl2yclqf";
++    sha256 = "0db4p8m194cjydrv9q7ygx62v202sighb9pizbn8a29anvm0cmzd";
+   };
+ 
+   dontBuild = true;
