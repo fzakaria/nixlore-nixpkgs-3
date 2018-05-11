@@ -1,19 +1,17 @@
-From: "nuclearsandwich" <nuclearsandwich@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ROS packaging
-Date: Fri, 11 May 2018 14:36:08 +0000
-Message-ID: <11713.c388382570@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 14:51:09 +0000
+Message-ID: <11713.c388387065@nixpkgs.nixlore.dev>
 In-Reply-To: <11713@nixpkgs.nixlore.dev>
 References: <11713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-388382570
-X-GitHub-Login: nuclearsandwich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-388387065
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything yet written about how the pieces fit together for supporting a different packaging system?
+@nuclearsandwich Some languages have tooling in nixpkgs that builds a directory full of symlinks, but a typical Nix thing is to say you want to try out a couple programs without installing them. In that case, you could say, `nix-shell -p ruby imagemagick` and you'd have a shell where the binaries associated with those packages are on `PATH`. That's the approach that doesn't scale to rosdistro variants too far beyond `ros_comm`. ROS somewhat exacerbates the potential problems with the environment variable strategy because you have `PATH`, `ROS_PACKAGE_PATH`, and `PYTHONPATH` off the top of my head.
 
-Not yet. Currently there's some duplicated effort between bloom and superflore with respect to generating templates (although they target different platforms). I think integrating them better so that template creation and population for all platforms is done via bloom and invoked via superflore when building whole rosdistros at once is probably higher in my priority queue than documenting the current state. But I'm not focusing on either at present as they're in a bit of a steady state for our current needs.
-
-Regarding the path size challenges: I'm not too familiar with how Nix manages things under the hood. ROS tools build their own scripts for managing overlays of workspaces and if my weak understanding of Nix isn't totally incorrect it uses symlinks to unify isolated packages under a virtual prefix? Does your current strategy use one or the other or both of these?
+I don't think this is a fatal issue in general, just an observation I wanted to share because it's not often you have things like `exec` fail due to environment size! 😛
