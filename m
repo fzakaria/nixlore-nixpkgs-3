@@ -1,15 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
-Date: Fri, 11 May 2018 09:01:42 +0000
-Message-ID: <40006.c388305887@nixpkgs.nixlore.dev>
-In-Reply-To: <40006@nixpkgs.nixlore.dev>
-References: <40006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Sage on nixos
+Date: Fri, 11 May 2018 15:34:13 +0000
+Message-ID: <39981.c388399730@nixpkgs.nixlore.dev>
+In-Reply-To: <39981@nixpkgs.nixlore.dev>
+References: <39981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-388305887
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#issuecomment-388399730
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also what is the current best practice in regards to target branch for this? Should this go into `staging` instead since we've a large number of rebuilds (caused by `nspr` & `nss`)? (cc @vcunat)
+Can somebody (@7c6f434c, @FRidh?) help me figure out how to avoid all the `inherit xyz` in `default.nix`? I think I need some of `newScope`, `makeScope`, `import pkgs.path { overlays = [ (self: super: {...})] }` and `python.pkgs.override`. But whatever I try, it either eats all my RAM in endless recursion, doesn't recognize the overrides or doesn't allow me to define new packages.
+
+Could someone give me a minimal example how to create a new scope that overrides one python package and one regular pacakge? Something like:
+
+```
+pkgs = nixpkgs.giveMeNewScope (self: super: {
+    glpk = super.glpk.overrideDerivation (...); # regular package
+    numpy = super.python2.pkgs.numpy.override {}; # python package
+    fantasy-py = self.python2.callPackage ./fantasy-py.nix {}; # new python package
+});
+```
