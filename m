@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libraw: 0.18.10 -> 0.18.11
-Date: Fri, 11 May 2018 13:14:51 +0000
-Message-ID: <40346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraw: 0.18.10 -> 0.18.11
+Date: Fri, 11 May 2018 13:14:52 +0000
+Message-ID: <40346.patch.44b2e4342a88@nixpkgs.nixlore.dev>
+In-Reply-To: <40346@nixpkgs.nixlore.dev>
+References: <40346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40346/commits/44b2e4342a888718441a0548e8208251d63bd9ba
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,7 +49,25 @@ These checks were done:
 - ran ‘/nix/store/0ghav8lhx7nd7rl2d7rhyiwycmh2n618-libraw-0.18.11/bin/dcraw_emu help’ got 0 exit code
 - found 0.18.11 with grep in /nix/store/0ghav8lhx7nd7rl2d7rhyiwycmh2n618-libraw-0.18.11
 - directory tree listing: https://gist.github.com/237be4ff577316cefd0205ca6699ea88
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40346
-base-commit: 16b4691dd1b4cc4c551f54bd4220f62244c11a9d
+ pkgs/development/libraries/libraw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+index 1213f93112f6..d70a9fc29f53 100644
+--- a/pkgs/development/libraries/libraw/default.nix
++++ b/pkgs/development/libraries/libraw/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libraw-${version}";
+-  version = "0.18.10";
++  version = "0.18.11";
+ 
+   src = fetchurl {
+     url = "http://www.libraw.org/data/LibRaw-${version}.tar.gz";
+-    sha256 = "0klrzg1cn8ksxqbhx52dldi5bbmad190npnhhgkyr2jzpgrbpj88";
++    sha256 = "07a7k83hx7icahh6jaxfbd7pw5jjm5i11xcqjj31b28d1aj29xvw";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "doc" ];
