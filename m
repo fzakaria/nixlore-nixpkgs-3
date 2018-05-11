@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sundials: 3.1.0 -> 3.1.1
-Date: Fri, 11 May 2018 06:35:29 +0000
-Message-ID: <40317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sundials: 3.1.0 -> 3.1.1
+Date: Fri, 11 May 2018 06:35:30 +0000
+Message-ID: <40317.patch.fa88383b3289@nixpkgs.nixlore.dev>
+In-Reply-To: <40317@nixpkgs.nixlore.dev>
+References: <40317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40317/commits/fa88383b3289ce699d6780b6f26716831e6b87ca
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,26 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.1.1 with grep in /nix/store/fkdjdcj8ydq78an3dxgg2ppalahccla5-sundials-3.1.1
 - directory tree listing: https://gist.github.com/bc116dd93142b639fe041213e8223715
-
-
-
-cc @idontgetoutmuch for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40317
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/development/libraries/sundials/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+index 41f7267fdca9..7bf314997433 100644
+--- a/pkgs/development/libraries/sundials/default.nix
++++ b/pkgs/development/libraries/sundials/default.nix
+@@ -3,12 +3,12 @@
+ stdenv.mkDerivation rec {
+ 
+   pname = "sundials";
+-  version = "3.1.0";
++  version = "3.1.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+   url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
+-  sha256 = "0fnlrpj6qjamxahd70r4vsgv85kxbgh93gxqk5xzf9ln6a7jzm8q";
++  sha256 = "090s8ymhd0g1s1d44fa73r5yi32hb4biwahhbfi327zd64yn8kd2";
+   };
+ 
+   preConfigure = ''
