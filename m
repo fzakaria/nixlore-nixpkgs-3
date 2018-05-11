@@ -1,104 +1,59 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Pauan" <Pauan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prebuilt android cc: Edit wrapper to pass the right -m flags for armv7a
-Date: Fri, 11 May 2018 23:11:16 +0000
-Message-ID: <40387.patch.827ef0914089@nixpkgs.nixlore.dev>
-In-Reply-To: <40387@nixpkgs.nixlore.dev>
-References: <40387@nixpkgs.nixlore.dev>
+Subject: Completely freezes when shutting down / rebooting / logging out
+Date: Fri, 11 May 2018 23:17:31 +0000
+Message-ID: <40388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40387/commits/827ef0914089e1a2bba140b49e1311eff28cc156
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388
+X-GitHub-Login: Pauan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/examples.nix                      |  3 ++
- .../mobile/androidenv/androidndk-pkgs.nix     | 33 ++++++++++++++++---
- 2 files changed, 32 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 897ba448b951..9c43d9b1bbc7 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -31,18 +31,21 @@ rec {
- 
-   armv5te-android-prebuilt = rec {
-     config = "armv5tel-unknown-linux-androideabi";
-+    sdkVer = "21";
-     platform = platforms.armv5te-android;
-     useAndroidPrebuilt = true;
-   };
- 
-   armv7a-android-prebuilt = rec {
-     config = "armv7a-unknown-linux-androideabi";
-+    sdkVer = "21";
-     platform = platforms.armv7a-android;
-     useAndroidPrebuilt = true;
-   };
- 
-   aarch64-android-prebuilt = rec {
-     config = "aarch64-unknown-linux-android";
-+    sdkVer = "21";
-     platform = platforms.aarch64-multiplatform;
-     useAndroidPrebuilt = true;
-   };
-diff --git a/pkgs/development/mobile/androidenv/androidndk-pkgs.nix b/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-index 19fc0dc812d8..f0557390988d 100644
---- a/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-+++ b/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-@@ -15,7 +15,12 @@ let
-     "x86_64-unknown-linux-gnu" = {
-       double = "linux-x86_64";
-     };
--    "arm-unknown-linux-androideabi" = {
-+   "armv5tel-unknown-linux-androideabi" = {
-+      arch = "arm";
-+      triple = "arm-linux-androideabi";
-+      gccVer = "4.8";
-+    };
-+   "armv7a-unknown-linux-androideabi" = {
-       arch = "arm";
-       triple = "arm-linux-androideabi";
-       gccVer = "4.8";
-@@ -59,9 +64,29 @@ rec {
-     cc = binaries;
-     bintools = binutils;
-     libc = targetAndroidndkPkgs.libraries;
--    extraBuildCommands =
-+    extraBuildCommands = lib.optionalString targetPlatform.isAarch32 (let
-+        p = targetPlatform.platform.gcc or {};
-+        float = p.float or (targetPlatform.parsed.abi.float or null);
-+        flags = lib.concatLists [
-+          (lib.optional (p ? arch) "-march=${p.arch}")
-+          (lib.optional (p ? cpu) "-mcpu=${p.cpu}")
-+          (lib.optional (p ? abi) "-mabi=${p.abi}")
-+          (lib.optional (p ? fpu) "-mfpu=${p.fpu}")
-+          (lib.optional (float != null) "-mfloat=${float}")
-+          (lib.optional (p ? float-abi) "-mfloat-abi=${p.float-abi}")
-+          (lib.optional (p ? mode) "-mmode=${p.mode}")
-+        ];
-+      in ''
-+        sed -E -i \
-+          $out/bin/${targetPlatform.config}-cc \
-+          $out/bin/${targetPlatform.config}-c++ \
-+          $out/bin/${targetPlatform.config}-gcc \
-+          $out/bin/${targetPlatform.config}-g++ \
-+          -e '130i    extraBefore+=(-Wl,--fix-cortex-a8)' \
-+          -e 's|^(extraBefore=)\(\)$|\1(${builtins.toString flags})|'
-+      '')
-       # GCC 4.9 is the first relase with "-fstack-protector"
--      lib.optionalString (lib.versionOlder targetInfo.gccVer "4.9") ''
-+      + lib.optionalString (lib.versionOlder targetInfo.gccVer "4.9") ''
-         sed -E \
-         -i $out/nix-support/add-hardening.sh \
-         -e 's|(-fstack-protector)-strong|\1|g'
-@@ -76,7 +101,7 @@ rec {
-   libraries = {
-     name = "bionic-prebuilt";
-     type = "derivation";
--    outPath = "${buildAndroidndk}/libexec/${buildAndroidndk.name}/platforms/android-21/arch-${hostInfo.arch}/usr/";
-+    outPath = "${buildAndroidndk}/libexec/${buildAndroidndk.name}/platforms/android-${hostPlatform.sdkVer}/arch-${hostInfo.arch}/usr/";
-     drvPath = throw "fake derivation, build ${buildAndroidndk} to use";
-   };
- }
+I had used NixOS for several months without any problems, however recently I've had quite a few nasty problems.
+
+With a fresh installation of NixOS unstable, I cannot shutdown, reboot, or log out. When I attempt to do so, everything completely freezes:
+
+1. The screen remains on the KDE desktop.
+
+2. My mouse does not work.
+
+3. My keyboard does not work (even the Numlock button on my keyboard does not work!)
+
+4. In addition, the fan in my computer goes into super-high-speed mode (it makes a lot of noise).
+
+I have tried waiting for hours, and it does not fix it. The only way to fix it is to do a hard shutdown (which is obviously not good at all!)
+
+This problem does not happen with the Live CD or the VirtualBox image, it is only with a fully-installed system. In addition, I did not used to have this problem, so it is a regression.
+
+I am using a laptop, and I don't think it's a configuration problem (a fresh configuration fails, and my old configuration also fails).
+
+[Here are the `journalctl` logs from the time I attempted the shutdown until the hard shutdown.](https://gist.github.com/Pauan/2b65e4449755ec7dc02778ffee4b7373)
+
+### Steps to reproduce
+
+1. Install NixOS unstable.
+
+2. Boot.
+
+3. Shutdown / reboot / logout from the KDE start menu.
+
+   Alternatively, use `shutdown now` or `reboot` in the TTY console.
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.09pre139651.6db7f92cc2a (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40388
