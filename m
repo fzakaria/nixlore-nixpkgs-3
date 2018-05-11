@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bobcat: 4.07.00 -> 4.08.03
-Date: Fri, 11 May 2018 16:14:04 +0000
-Message-ID: <40368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bobcat: 4.07.00 -> 4.08.03
+Date: Fri, 11 May 2018 16:14:05 +0000
+Message-ID: <40368.patch.a62c4af24b84@nixpkgs.nixlore.dev>
+In-Reply-To: <40368@nixpkgs.nixlore.dev>
+References: <40368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40368/commits/a62c4af24b84bef7c7e93a3dbe9f4af5f49210ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,24 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.08.03 with grep in /nix/store/dqhrp35b4vijwd6k77is0ma96vq9arwj-bobcat-4.08.03
 - directory tree listing: https://gist.github.com/d768d97dc8cf8403bf62c2981e533bed
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40368
-base-commit: 2f37fecfa1bf207d07b432ba19874f1569019232
+ pkgs/development/libraries/bobcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/bobcat/default.nix b/pkgs/development/libraries/bobcat/default.nix
+index dd7d6a348671..812ad546f866 100644
+--- a/pkgs/development/libraries/bobcat/default.nix
++++ b/pkgs/development/libraries/bobcat/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bobcat-${version}";
+-  version = "4.07.00";
++  version = "4.08.03";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0ja6rgdw4ng10acp2c0cv9k72i5sgng03i3xi2yshlm2811lgxcs";
++    sha256 = "163mdl8hxids7123bjxmqhcaqyc1dv7hv8k33s713ac6lzawarq2";
+     rev = version;
+     repo = "bobcat";
+     owner = "fbb-git";
