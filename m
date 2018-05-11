@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtmanager: add missing virt-install runtime dependencies
-Date: Fri, 11 May 2018 21:59:40 +0000
-Message-ID: <40380.c388496387@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 22:07:12 +0000
+Message-ID: <40380.c388497671@nixpkgs.nixlore.dev>
 In-Reply-To: <40380@nixpkgs.nixlore.dev>
 References: <40380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40380#issuecomment-388496387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40380#issuecomment-388497671
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40380&attempt_id=205a9094-ee15-4239-8357-1745f9ffa99e)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40380&attempt_id=cdc8b90c-0d07-4f24-a44f-95b681f9d2cf)
 
 Attempted: virtmanager
 
 Partial log (click to expand)
 ```
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
-building of '/nix/store/6bhb5q083wm9wqgfmhfik4x99nmrmmwp-rustc-1.25.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/v6ibjn8kg7xbj3ayhf08caqk13wnwj39-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jrj3zpcll20xh7ymlfqlyjyhjj9xwzr1-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/axb6rhl75fi4aafvyvkl5wavhwhl4ypr-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/x28y9swfsgq008518a0mrwp50fqrcgfn-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1r2zqznx9dm9nj2yr018www7jn3prdn5-adwaita-icon-theme-3.28.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/45d8w7wln74lzjbm6jlfnfzh4g8g0vw5-virt-manager-1.5.1.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/45d8w7wln74lzjbm6jlfnfzh4g8g0vw5-virt-manager-1.5.1.drv' failed
+test [run-pass] run-pass/wf-bound-region-in-object-type.rs ... ok
+test [run-pass] run-pass/where-clause-bounds-inconsistency.rs ... ok
+building of '/nix/store/p5lc7m572zh0bxyn3yzyq1i285db5q6m-rustc-1.25.0.drv' timed out after 4000 seconds
+cannot build derivation '/nix/store/5z491rwbhvkhvzqd05y8386ivrgdwhw3-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/47hnj48iky24gln4kaz783y017pvxj0d-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/c2gkx7n4i96k1pwi631kmiam9vqig627-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/licp5248pmycz535d0y1ijvg5az8fj06-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hl53ysdvc5pzlqmf5cp0rnwlp2agbkyk-adwaita-icon-theme-3.28.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vmanazvxhyizjcavg0riqm7w4y5zrqif-virt-manager-1.5.1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/vmanazvxhyizjcavg0riqm7w4y5zrqif-virt-manager-1.5.1.drv' failed
 ```
