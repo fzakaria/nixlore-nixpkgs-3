@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpica-tools: 20180427 -> 20180508
-Date: Fri, 11 May 2018 15:47:43 +0000
-Message-ID: <40366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpica-tools: 20180427 -> 20180508
+Date: Fri, 11 May 2018 15:47:44 +0000
+Message-ID: <40366.patch.d0415142d3d2@nixpkgs.nixlore.dev>
+In-Reply-To: <40366@nixpkgs.nixlore.dev>
+References: <40366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40366/commits/d0415142d3d223b66c656542f1a11d7e36212841
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,11 +30,25 @@ These checks were done:
 - ran ‘/nix/store/jisv58p5q3zi4q6n88d600fb5n5xli8v-acpica-tools-20180508/bin/acpixtract -h’ got 0 exit code
 - ran ‘/nix/store/jisv58p5q3zi4q6n88d600fb5n5xli8v-acpica-tools-20180508/bin/acpixtract --help’ got 0 exit code
 - directory tree listing: https://gist.github.com/e4b9d9cff7b7db6da524b3560e3405b0
-
-
-
-cc @tadfisher for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40366
-base-commit: 9e9cdd7027e6d941fc08c2eb71ed5423cf4a8f01
+ pkgs/tools/system/acpica-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
+index f26142260fef..edb7828f95b7 100644
+--- a/pkgs/tools/system/acpica-tools/default.nix
++++ b/pkgs/tools/system/acpica-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "acpica-tools-${version}";
+-  version = "20180427";
++  version = "20180508";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "05hczn82dpn7irh8zy9m17hm8r3ngwrbmk69zsldr4k1w3cv40df";
++    sha256 = "1n7lqmv77kg28drahvxzybwl9v4hzwi8i7xkpgliclfcp5ff909b";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
