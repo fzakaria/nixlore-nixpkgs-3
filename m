@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emby: 3.4.0.0 -> 3.4.1.0
-Date: Fri, 11 May 2018 15:32:42 +0000
-Message-ID: <40365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emby: 3.4.0.0 -> 3.4.1.0
+Date: Fri, 11 May 2018 15:32:43 +0000
+Message-ID: <40365.patch.17b23bc17c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <40365@nixpkgs.nixlore.dev>
+References: <40365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40365/commits/17b23bc17c8e368f0e01fac823e0a470552c42c4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.4.1.0 with grep in /nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0
 - directory tree listing: https://gist.github.com/76a13ccb17597b24c0fcba7d3b372222
-
-
-
-cc @fadenb for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40365
-base-commit: 188fdf5bd06de23bd289e2617bb01fb51928fdf9
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 4defe9787ba3..f781e1114ebe 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.4.0.0";
++  version = "3.4.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
+-    sha256 = "1936d5bcrf23av5nc8yh6708gxngsbkh86gvmzpsv3d33jgqv1nl";
++    sha256 = "08jr6v8xhmiwbby0lfvpjrlma280inwh5qp6v4p93lzd07fjynh5";
+   };
+ 
+   buildInputs = with pkgs; [
