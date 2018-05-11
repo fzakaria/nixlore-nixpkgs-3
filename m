@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarshal: 0.7.0 -> 0.8.0
-Date: Fri, 11 May 2018 07:25:34 +0000
-Message-ID: <40320.c388283745@nixpkgs.nixlore.dev>
-In-Reply-To: <40320@nixpkgs.nixlore.dev>
-References: <40320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scowl: 2017.08.24 -> 2018.04.16
+Date: Fri, 11 May 2018 07:31:12 +0000
+Message-ID: <40322.c388284980@nixpkgs.nixlore.dev>
+In-Reply-To: <40322@nixpkgs.nixlore.dev>
+References: <40322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40320#issuecomment-388283745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40322#issuecomment-388284980
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40320&attempt_id=f090aab0-ebce-4dcb-a459-4bf33c8c049a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40322&attempt_id=cdfeaab3-2e03-4145-843b-c6ddaf3397bf)
 
-Attempted: remarshal
+Attempted: scowl
 
 Partial log (click to expand)
 ```
-                        input format
-  -of {json,toml,yaml}, --output-format {json,toml,yaml}
-                        output format
-  --indent-json         indent JSON output
-  --yaml-style {,',",|,>}
-                        YAML formatting style
-  --wrap WRAP           wrap the data in a map type with the given key
-  --unwrap UNWRAP       only output the data stored under the given key
-  -v, --version         show program's version number and exit
-/nix/store/7719prf1g04jg7g6fhm2gar3zfhjc1v1-remarshal-0.8.0
+british_z en-gb-ize
+canadian en-ca
+australian en-au
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16/lib
+patching script interpreter paths in /nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16
+checking for references to /build in /nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16...
+/nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16
 ```
