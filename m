@@ -1,20 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice starts with warnings
-Date: Fri, 11 May 2018 18:03:33 +0000
-Message-ID: <39831.c388440665@nixpkgs.nixlore.dev>
-In-Reply-To: <39831@nixpkgs.nixlore.dev>
-References: <39831@nixpkgs.nixlore.dev>
+Subject: Re: curtsies broken
+Date: Fri, 11 May 2018 18:20:17 +0000
+Message-ID: <39850.c388445287@nixpkgs.nixlore.dev>
+In-Reply-To: <39850@nixpkgs.nixlore.dev>
+References: <39850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831#issuecomment-388440665
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39850#issuecomment-388445287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c  You fixed this issue. However, when I run it without specifying `LC_ALL=C` I get the following.
-```
-(soffice:31960): Gtk-WARNING **:<time>.198: Locale not supported by C library.
-        Using the fallback 'C' locale.
-```
-It should output *which* locale is not supported and it should also output which ones *are* to make it easy to resolve the problem.
+`/nix/store/ij1fzas5yrvqcpxmswk8pmwpwlnjllb7-nixpkgs-unstable-2018-03-13` seems to be outdated (`2018-03-13`). Please try a newer revision.
