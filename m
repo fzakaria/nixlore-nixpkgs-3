@@ -1,58 +1,31 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages: fix binutils path on Darwin
-Date: Fri, 11 May 2018 15:06:41 +0000
-Message-ID: <40360.patch.d35604d91078@nixpkgs.nixlore.dev>
-In-Reply-To: <40360@nixpkgs.nixlore.dev>
-References: <40360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.71.0 -> 0.72.0
+Date: Fri, 11 May 2018 15:08:30 +0000
+Message-ID: <40358.c388392362@nixpkgs.nixlore.dev>
+In-Reply-To: <40358@nixpkgs.nixlore.dev>
+References: <40358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40360/commits/d35604d9107844db233976c41ccbdb3138f37bf4
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40358#issuecomment-388392362
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40358&attempt_id=4597c82d-a88e-4d5b-b1e8-0884b8481442)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 6c00e58d9e73..451fc1dc6fee 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -392,7 +392,7 @@ let
-     nat = [ pkgs.which ];
-     nat_nblast = [ pkgs.which ];
-     nat_templatebrains = [ pkgs.which ];
--    pbdZMQ = lib.optionals stdenv.isDarwin [ pkgs.binutils.bintools ];
-+    pbdZMQ = lib.optionals stdenv.isDarwin [ pkgs.darwin.binutils ];
-     RMark = [ pkgs.which ];
-     RPushbullet = [ pkgs.which ];
-     qtpaint = [ pkgs.cmake ];
-@@ -409,7 +409,7 @@ let
-     fftw = [ pkgs.pkgconfig ];
-     geoCount = [ pkgs.pkgconfig ];
-     gdtools = [ pkgs.pkgconfig ];
--    JuniperKernel = lib.optionals stdenv.isDarwin [ pkgs.binutils.bintools ];
-+    JuniperKernel = lib.optionals stdenv.isDarwin [ pkgs.darwin.binutils ];
-     kza = [ pkgs.pkgconfig ];
-     magick = [ pkgs.pkgconfig ];
-     mwaved = [ pkgs.pkgconfig ];
-@@ -759,7 +759,7 @@ let
-     JuniperKernel = old.JuniperKernel.overrideDerivation (attrs: {
-       postPatch = ''
-         for file in {R,src}/*.R; do
--            sed -i 's#system("which \(otool\|install_name_tool\)"[^)]*)#"${pkgs.binutils.bintools}/bin/\1"#g' $file
-+            sed -i 's#system("which \(otool\|install_name_tool\)"[^)]*)#"${pkgs.darwin.cctools}/bin/\1"#g' $file
-         done
-       '';
-       preConfigure = ''
-@@ -774,7 +774,7 @@ let
-     pbdZMQ = old.pbdZMQ.overrideDerivation (attrs: {
-       postPatch = lib.optionalString stdenv.isDarwin ''
-         for file in R/*.{r,r.in}; do
--            sed -i 's#system("which \(\w\+\)"[^)]*)#"${pkgs.binutils.bintools}/bin/\1"#g' $file
-+            sed -i 's#system("which \(\w\+\)"[^)]*)#"${pkgs.darwin.cctools}/bin/\1"#g' $file
-         done
-       '';
-     });
+Attempted: flow
+
+Partial log (click to expand)
+```
+cp _build/src/flow.native bin/flow
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0
+shrinking /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0/bin/flow
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0/bin
+patching script interpreter paths in /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0
+checking for references to /build in /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0...
+/nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0
+```
