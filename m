@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sfml: 2.4.2 -> 2.5.0
-Date: Fri, 11 May 2018 07:21:33 +0000
-Message-ID: <40324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sfml: 2.4.2 -> 2.5.0
+Date: Fri, 11 May 2018 07:21:34 +0000
+Message-ID: <40324.patch.a70442a7d4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <40324@nixpkgs.nixlore.dev>
+References: <40324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40324/commits/a70442a7d4cf3220abdc100bfe170486b4ba69d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,28 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.5.0 with grep in /nix/store/j708rilms5fpihj454xv4m8yph07v3y5-sfml-2.5.0
 - directory tree listing: https://gist.github.com/2efaabd811738a49adb17b7c96980837
-
-
-
-cc @astsmtl for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40324
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/development/libraries/sfml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sfml/default.nix b/pkgs/development/libraries/sfml/default.nix
+index d34280c16246..f52b7905c6ec 100644
+--- a/pkgs/development/libraries/sfml/default.nix
++++ b/pkgs/development/libraries/sfml/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ let
+-  version = "2.4.2";
++  version = "2.5.0";
+ in
+ 
+ stdenv.mkDerivation rec {
+   name = "sfml-${version}";
+   src = fetchurl {
+     url = "https://github.com/SFML/SFML/archive/${version}.tar.gz";
+-    sha256 = "cf268fb487e4048c85e5b2f53d62596854762c98cba1c1b61ccd91f78253ef4b";
++    sha256 = "1x3yvhdrln5b6h4g5r4mds76gq8zsxw6icxqpwqkmxsqcq5yviab";
+   };
+   buildInputs = [ cmake libX11 freetype libjpeg openal flac libvorbis glew
+                   libXrandr libXrender udev xcbutilimage
