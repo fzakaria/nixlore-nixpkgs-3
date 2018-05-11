@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.13 -> 1.14
-Date: Fri, 11 May 2018 06:40:01 +0000
-Message-ID: <40312.c388275256@nixpkgs.nixlore.dev>
-In-Reply-To: <40312@nixpkgs.nixlore.dev>
-References: <40312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2017.12.23 -> 2018.05.09
+Date: Fri, 11 May 2018 06:43:50 +0000
+Message-ID: <40316.c388275940@nixpkgs.nixlore.dev>
+In-Reply-To: <40316@nixpkgs.nixlore.dev>
+References: <40316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40312#issuecomment-388275256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40316#issuecomment-388275940
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40312&attempt_id=243eb928-4ee2-4822-81cc-f7cc22fb8f5b)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40316&attempt_id=fa7ec357-273e-4f42-8b70-075631570c89)
 
-Attempted: wayland-protocols
+Attempted: wireless-regdb
 
 Partial log (click to expand)
 ```
-gcc -DMONOLITH -I.. -I../include  -fPIC -DOPENSSL_PIC -DOPENSSL_THREADS -D_REENTRANT -DDSO_DLFCN -DHAVE_DLFCN_H -Wa,--noexecstack -O3 -Wall -DSHA1_ASM -DSHA256_ASM -DSHA512_ASM   -c -o ca.o ca.c
-gcc -DMONOLITH -I.. -I../include  -fPIC -DOPENSSL_PIC -DOPENSSL_THREADS -D_REENTRANT -DDSO_DLFCN -DHAVE_DLFCN_H -Wa,--noexecstack -O3 -Wall -DSHA1_ASM -DSHA256_ASM -DSHA512_ASM   -c -o pkcs7.o pkcs7.c
-gcc -DMONOLITH -I.. -I../include  -fPIC -DOPENSSL_PIC -DOPENSSL_THREADS -D_REENTRANT -DDSO_DLFCN -DHAVE_DLFCN_H -Wa,--noexecstack -O3 -Wall -DSHA1_ASM -DSHA256_ASM -DSHA512_ASM   -c -o crl2p7.o crl2p7.c
-gcc -DMONOLITH -I.. -I../include  -fPIC -DOPENSSL_PIC -DOPENSSL_THREADS -D_REENTRANT -DDSO_DLFCN -DHAVE_DLFCN_H -Wa,--noexecstack -O3 -Wall -DSHA1_ASM -DSHA256_ASM -DSHA512_ASM   -c -o crl.o crl.c
-building of '/nix/store/ghiafj94z1jd682rvqn36n3lvplgmaz9-openssl-1.0.2o.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/nlw4zflc3hsmamd7mzxvix9hcy5247b0-python-2.7.15.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/d4jcrcsmk5m9c33aglaklwwbwhq4x9pk-libxml2-2.9.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/y3rlpriwcr7imgq8j2schglc6bd3pjxd-wayland-1.15.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0ib8k3mdjh1r6g4z5wh9jaxf3ff0pkwm-wayland-protocols-1.14.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/0ib8k3mdjh1r6g4z5wh9jaxf3ff0pkwm-wayland-protocols-1.14.drv' failed
+install -m 644 -t /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09//lib/crda/ regulatory.bin
+install -m 644 -t /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09//lib/firmware regulatory.db regulatory.db.p7s
+install -m 755 -d /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09//share/man//man5/
+install -m 644 -t /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09//share/man//man5/ regulatory.bin.5.gz regulatory.db.5.gz
+post-installation fixup
+gzipping man pages under /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09/lib
+patching script interpreter paths in /nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09
+/nix/store/rgnc3c16baqx9xrf779axnck4y30jklk-wireless-regdb-2018.05.09
 ```
