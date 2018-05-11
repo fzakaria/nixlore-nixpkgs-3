@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add pythonPackages.outcome, pythonPackages.trio
-Date: Fri, 11 May 2018 14:43:34 +0000
-Message-ID: <40191.rc187635805@nixpkgs.nixlore.dev>
-In-Reply-To: <40191.patch.46fa7ab68633@nixpkgs.nixlore.dev>
-References: <40191@nixpkgs.nixlore.dev> <40191.patch.46fa7ab68633@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch restarted X server
+Date: Fri, 11 May 2018 14:44:33 +0000
+Message-ID: <40218.c388385104@nixpkgs.nixlore.dev>
+In-Reply-To: <40218@nixpkgs.nixlore.dev>
+References: <40218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40191#discussion_r187635805
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40218#issuecomment-388385104
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/outcome/default.nix b/pkgs/development/python-modules/outcome/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0cqwakzigw0602dxlb7c1882jwr8hn5nrxk1l8iwlmzc9whh48wn";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +  propagatedBuildInputs = [ attrs ];
-> +  doCheck = false;
+I think #37739 is a bit different (17.09 -> 18.03, IIRC I was fine on nixos-unstable at the time of that issue) but both seem to be related to systemd.
 
-add a comment why
+But #39791 could be identical. The same thing happend to me recently on `nixos-unstable` and is reproducible. Unfortunately I didn't had time to have a closer look yet. In my case I suspect that it was due to restarting `systemd-logind` (`After=systemd-logind.service`) or `systemd` (`systemctl daemon-reexec`).
+
+`Restart=always` is fine ("Configures whether the service shall be restarted when the service process exits, is killed, or a timeout is reached", see `man systemd.service`).
