@@ -1,31 +1,76 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "MaCXyLo" <MaCXyLo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfpc: 4.1.1 -> 4.1.2
-Date: Fri, 11 May 2018 09:17:17 +0000
-Message-ID: <40330.c388309523@nixpkgs.nixlore.dev>
-In-Reply-To: <40330@nixpkgs.nixlore.dev>
-References: <40330@nixpkgs.nixlore.dev>
+Subject: virtual folders doesn't work on mate desktop
+Date: Fri, 11 May 2018 09:49:23 +0000
+Message-ID: <40331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40330#issuecomment-388309523
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40331
+X-GitHub-Login: MaCXyLo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40330&attempt_id=08ba49f8-22cc-4cd6-9c9a-8fa2412b8776)
+## Issue description
 
-Attempted: pdfpc
+if i click on the mate desktop on virtual folders...
+"Could not display "computer:///", The file is of a unkown type
+"Could not display "trash:///", The file is of a unkown type
+"Could not display "network:///", Caja cannot handle "network" locations.
 
-Partial log (click to expand)
+However, when i fix the virtual folders with the lower configuration, mate is not able to handle the links for fresh mounted directories. 
+
+It's also not possible to access workgroups over the "Browse Network" link. 
+
+### Steps to reproduce
+
+defined several things in the configuration.nix file:
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2
-shrinking /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2/bin/.pdfpc-wrapped
-gzipping man pages under /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2/bin
-patching script interpreter paths in /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2
-checking for references to /build in /nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2...
-/nix/store/c2hcrk26x5cl94karp9jznsp1rpdy7yq-pdfpc-4.1.2
+services.xserver.desktopManager.mate.enable = true;
+
+environment.systemPackages = with pkgs; {
+ cifs-utils gvfs samba
+};
+
+nixpkgs.config.packageOverrides = pkgs: {
+ mate = pkgs.mate // {
+   gvfs = pkgs.gvfs;
+};
+};
+
+environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.mate.gvfs}/lib/gio/modules" ];
+
+services.samba = {
+  enable = true;
+  securityType = "user";
+  extraConfig = ''
+    workgroup = WORKGROUP
+    server string = smbnix
+    netbios name = smbnix
+    security = user
+    guest account = nobody
+    map to guest = bad user
+  '';
+};
+
+networking.firewall.enable = true;
+networking.firewall.allowPing = true;
+networking.firewall.allowedTCPPorts = [ 445 139 ];
+networking.firewall.allowedUDPPorts = [ 137 138 ];
 ```
+
+## Technical details
+
+```
+[developer@nixos:/etc/nixos]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.38, NixOS, 18.03.132229.7cbf6ca1c84 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-18.03"`
+ - channels(developer): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40331
