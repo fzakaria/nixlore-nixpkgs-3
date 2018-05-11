@@ -1,34 +1,32 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: remove assertion (allow 5GHz channels)
-Date: Fri, 11 May 2018 10:57:23 +0000
-Message-ID: <40334.patch.35375aa7edee@nixpkgs.nixlore.dev>
-In-Reply-To: <40334@nixpkgs.nixlore.dev>
-References: <40334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.9.0 -> 0.9.1
+Date: Fri, 11 May 2018 11:00:25 +0000
+Message-ID: <40335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40334/commits/35375aa7edeec272947179d78328667bc928ca3a
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40335
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/hostapd.nix | 5 -----
- 1 file changed, 5 deletions(-)
+###### Motivation for this change
+Update [kitty](https://github.com/kovidgoyal/kitty)
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index bf2d0916fa36..63f56437d1c8 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -151,11 +151,6 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    assertions = [
--      { assertion = (cfg.channel >= 1 && cfg.channel <= 13);
--        message = "channel must be between 1 and 13";
--      }];
--
-     environment.systemPackages =  [ pkgs.hostapd ];
- 
-     systemd.services.hostapd =
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40335
+base-commit: b7074a600bfb39cfd5385fca2b0c24966b5f7ba4
