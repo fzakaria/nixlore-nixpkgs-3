@@ -1,31 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment: remove bashism from patch
-Date: Fri, 11 May 2018 01:30:51 +0000
-Message-ID: <40311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment: remove bashism from patch
+Date: Fri, 11 May 2018 01:30:52 +0000
+Message-ID: <40311.patch.8408c36da9e1@nixpkgs.nixlore.dev>
+In-Reply-To: <40311@nixpkgs.nixlore.dev>
+References: <40311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40311/commits/8408c36da9e12067544df981c0f1481865f5525e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `mv -v "$f"{,.orig}` command is not working in the machine where the binary cache is built.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40311
-base-commit: 10c9ec68ac4236959acd45695d8222992b3e7985
+ pkgs/desktops/enlightenment/enlightenment.suid-exes.patch | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/enlightenment.suid-exes.patch b/pkgs/desktops/enlightenment/enlightenment.suid-exes.patch
+index 7a89309c89ff..f53f6ffa7ca8 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.suid-exes.patch
++++ b/pkgs/desktops/enlightenment/enlightenment.suid-exes.patch
+@@ -14,9 +14,9 @@
+  for x in "$@" ; do
+ -	chown root "$DESTDIR/$x"
+ -	chmod a=rx,u+xs "$DESTDIR/$x"
+-+	f="$DESTDIR/$x";
+++	f="$DESTDIR$x";
+ +	b=$(basename "$f".orig)
+-+	mv -v "$f"{,.orig}
+++	mv -v "$f" "$f".orig
+ +	ln -sv /run/wrappers/bin/"$b" "$f"
+ +	echo "    \"$b\".source = \"$f.orig\";" >> $w
+  done
