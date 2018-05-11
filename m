@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rabbitmq-c: 0.8.0 -> 0.9.0
-Date: Fri, 11 May 2018 07:19:45 +0000
-Message-ID: <40323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rabbitmq-c: 0.8.0 -> 0.9.0
+Date: Fri, 11 May 2018 07:19:46 +0000
+Message-ID: <40323.patch.f93e43d936a8@nixpkgs.nixlore.dev>
+In-Reply-To: <40323@nixpkgs.nixlore.dev>
+References: <40323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40323/commits/f93e43d936a8dfe4b3d09f8e9c1247228af87114
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +26,27 @@ These checks were done:
 - ran ‘/nix/store/4k9n5w1zcpnx1qq6rvdy2nc7zl7pkb7i-rabbitmq-c-0.9.0/bin/amqp-delete-queue --help’ got 0 exit code
 - found 0.9.0 with grep in /nix/store/4k9n5w1zcpnx1qq6rvdy2nc7zl7pkb7i-rabbitmq-c-0.9.0
 - directory tree listing: https://gist.github.com/15d9dcbdbc027933140607d48794a9a3
-
-
-
-cc @wkennington for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40323
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/development/libraries/rabbitmq-c/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rabbitmq-c/default.nix b/pkgs/development/libraries/rabbitmq-c/default.nix
+index c841d82ccce0..2a0125de01f1 100644
+--- a/pkgs/development/libraries/rabbitmq-c/default.nix
++++ b/pkgs/development/libraries/rabbitmq-c/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rabbitmq-c-${version}";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alanxz";
+     repo = "rabbitmq-c";
+     rev = "v${version}";
+-    sha256 = "0vjh1q3hyzrq1iiddy28vvwpwwn4px00mjc2hqp4zgfpis2xlqbj";
++    sha256 = "1mhzxyh9pmpxjjbyy8hd34gm39sxf73r1ldk8zjfsfbs26ggrppz";
+   };
+ 
+   buildInputs = [ cmake openssl popt xmlto ];
