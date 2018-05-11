@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: port to qt5
-Date: Fri, 11 May 2018 16:55:15 +0000
-Message-ID: <40371.c388422096@nixpkgs.nixlore.dev>
-In-Reply-To: <40371@nixpkgs.nixlore.dev>
-References: <40371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.1.1 -> 3.93.1.14
+Date: Fri, 11 May 2018 17:44:30 +0000
+Message-ID: <40370.c388435416@nixpkgs.nixlore.dev>
+In-Reply-To: <40370@nixpkgs.nixlore.dev>
+References: <40370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40371#issuecomment-388422096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40370#issuecomment-388435416
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40371&attempt_id=9137709d-3ba3-4a86-9389-5a69392448a9)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40370&attempt_id=79201398-2b38-4956-9fc1-2cc3658c8708)
 
-Attempted: git-cola
+Attempted: adapta-gtk-theme
 
 Partial log (click to expand)
 ```
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/lib  /nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/bin
-patching script interpreter paths in /nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1
-/nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/share/git-cola/bin/ssh-askpass-darwin: interpreter directive changed from " /bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/share/git-cola/bin/git-xbase: interpreter directive changed from "/usr/bin/env python" to "/nix/store/l9j2jsc9flrbmpf799nw9wdq59gpwms8-python-2.7.14/bin/python"
-/nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/share/git-cola/bin/ssh-askpass: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1...
-wrapping `/nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/bin/git-cola'...
-wrapping `/nix/store/mhi1jl84wbvymy2dxgcf1h4y2qafm07h-git-cola-3.1/bin/git-dag'...
-postPatchMkspecs
+cannot build derivation '/nix/store/l9ks7xcyfiy3yiym85ygprzm70k58ll7-gnome-settings-daemon-3.28.1.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/kybnxc6zli0j1b5ipfw47xpf8z7926nm-mutter-3.28.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/r4b5z7716bkp8ghj31askinblvdywcb6-network-manager-applet-1.8.10.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/cv1qnafm8qkh3sparkv912bsj8cb28bc-webkitgtk-2.20.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0lnpl1kilcimdzv1zq0a64fk773npjpv-gnome-online-accounts-3.28.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/avsnl6w48bm9hicwkqvqm9w77wmjnmis-libgdata-0.17.9.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fi0qn226jn2hp4ijkif01qy8qnvgxlny-evolution-data-server-3.28.2.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/6696760vngg2gws869i58r33p8j1wksp-gnome-shell-3.28.1.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/5jhd9qra97n0gk0rdl49i8mg86rykps0-adapta-gtk-theme-3.93.1.14.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/5jhd9qra97n0gk0rdl49i8mg86rykps0-adapta-gtk-theme-3.93.1.14.drv' failed
 ```
