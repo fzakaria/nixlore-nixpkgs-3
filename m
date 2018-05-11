@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skrooge: 2.12.0 -> 2.13.0
-Date: Fri, 11 May 2018 07:58:16 +0000
-Message-ID: <40325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skrooge: 2.12.0 -> 2.13.0
+Date: Fri, 11 May 2018 07:58:17 +0000
+Message-ID: <40325.patch.f7f906722c87@nixpkgs.nixlore.dev>
+In-Reply-To: <40325@nixpkgs.nixlore.dev>
+References: <40325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40325/commits/f7f906722c87ee177981826fccb95fe989b6a8f6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,25 @@ These checks were done:
 - ran ‘/nix/store/l83qij463yvk1nqxahdcm9amfnp7zdm8-skrooge-2.13.0/bin/skroogeconvert --help’ got 0 exit code
 - found 2.13.0 with grep in /nix/store/l83qij463yvk1nqxahdcm9amfnp7zdm8-skrooge-2.13.0
 - directory tree listing: https://gist.github.com/699ec87fffb73399c86ad11632ed9b17
-
-
-
-cc @jokogr for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40325
-base-commit: 406e9d25b5fcd6a5c352fc2a4f828e418248e5bf
+ pkgs/applications/office/skrooge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+index cd83205172bf..e2abba26ff71 100644
+--- a/pkgs/applications/office/skrooge/default.nix
++++ b/pkgs/applications/office/skrooge/default.nix
+@@ -7,11 +7,11 @@
+ 
+ mkDerivation rec {
+   name = "skrooge-${version}";
+-  version = "2.12.0";
++  version = "2.13.0";
+ 
+   src = fetchurl {
+     url = "http://download.kde.org/stable/skrooge/${name}.tar.xz";
+-    sha256 = "0f7jwl05y4gjwasjcbsx2rrva81abyf0hgdbkh7h3dl7nxz9h6g1";
++    sha256 = "1f1k0fkfhism1jyx3yxi8rdf1jrmp2vaphmz7fgh9hk18ndvss7d";
+   };
+ 
+   nativeBuildInputs = [
