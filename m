@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediainfo: 18.03.1 -> 18.05
-Date: Fri, 11 May 2018 11:10:13 +0000
-Message-ID: <40337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediainfo: 18.03.1 -> 18.05
+Date: Fri, 11 May 2018 11:10:14 +0000
+Message-ID: <40337.patch.2f935b94b23b@nixpkgs.nixlore.dev>
+In-Reply-To: <40337@nixpkgs.nixlore.dev>
+References: <40337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40337/commits/2f935b94b23bd69c262821896c87c6f135408dbb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - ran ‘/nix/store/5ckclh9xvqkrp4a329s8w294ggv0mm48-mediainfo-18.05/bin/mediainfo -h’ got 0 exit code
 - ran ‘/nix/store/5ckclh9xvqkrp4a329s8w294ggv0mm48-mediainfo-18.05/bin/mediainfo --help’ got 0 exit code
 - directory tree listing: https://gist.github.com/5fa8e019ba53a84987e3b8d9e47a91af
-
-
-
-cc @devhell for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40337
-base-commit: 2f6ac31deecbbc4e05b2cc4809f2a632bea07974
+ pkgs/applications/misc/mediainfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index dcc2a1bf43ce..5b2f8125f72c 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.03.1";
++  version = "18.05";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "1mpwbqvw6awni5jq7i5yqvf6wgwjc37sl42q20rdq2agdlslqrkr";
++    sha256 = "0rgsfplisf729n1j3fyg82wpw88aahisrddn5wq9yx8hz6m96h6r";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
