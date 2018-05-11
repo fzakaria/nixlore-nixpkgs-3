@@ -1,46 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncurses: use a different mirror / archive
-Date: Fri, 11 May 2018 14:29:30 +0000
-Message-ID: <40354.patch.686e2a83a8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <40354@nixpkgs.nixlore.dev>
-References: <40354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.8.929 -> 0.8.953
+Date: Fri, 11 May 2018 14:30:43 +0000
+Message-ID: <40349.c388380965@nixpkgs.nixlore.dev>
+In-Reply-To: <40349@nixpkgs.nixlore.dev>
+References: <40349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40354/commits/686e2a83a8bb198cb532224d302bdaac7bd4eea6
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40349#issuecomment-388380965
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ncurses version we use was taken down by upstream. Another mirror
-that was added is now also unavailable.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40349&attempt_id=39ab685d-6bc3-4bb0-8d0a-0f12b1f96503)
 
-This commit points to a new mirror on GitHub. The hash is however
-different.
+Attempted: jackett
 
-https://github.com/NixOS/nixpkgs/issues/35264
----
- pkgs/development/libraries/ncurses/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index f8a35e41cd61..707682b26158 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -17,14 +17,8 @@ stdenv.mkDerivation rec {
-   name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
- 
-   src = fetchurl {
--    urls = [
--      # Remove this mirror on next upgrade, it's only needed because upstream took ncurses-6.0-20171125.tgz down!
--      "http://bld1.alpinelinux.org/distfiles/v3.5/ncurses-${version}.tgz"
--
--      "ftp://ftp.invisible-island.net/ncurses/current/ncurses-${version}.tgz"
--      "https://invisible-mirror.net/archives/ncurses/current/ncurses-${version}.tgz"
--    ];
--    sha256 = "11adzj0k82nlgpfrflabvqn2m7fmhp2y6pd7ivmapynxqb9vvb92";
-+    url = https://github.com/mirror/ncurses/archive/8d3ea9021573747ecd129228ba7782a03243f62c.tar.gz;
-+    sha256 = "0pn5zksizs2h127zfxnf48f7f9ac4lgi6h8jhr1h8hl994s3bp32";
-   };
- 
-   patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
+Partial log (click to expand)
+```
+make[4]: *** [Makefile:51: profile-do--basic--all] Error 2
+make[3]: *** [Makefile:47: profiles-do--all] Error 2
+make[2]: *** [Makefile:614: all-local] Error 2
+make[2]: Leaving directory '/build/mono-5.0.1.1/runtime'
+make[1]: *** [Makefile:532: all-recursive] Error 1
+make[1]: Leaving directory '/build/mono-5.0.1.1'
+make: *** [Makefile:462: all] Error 2
+builder for '/nix/store/scjj8j0vlwgiqcwwiv7h7x8i17av96xy-mono-5.0.1.1.drv' failed with exit code 2
+cannot build derivation '/nix/store/ipw3xx3gpy5rha8a0665a8bx685fi9w6-jackett-0.8.953.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/ipw3xx3gpy5rha8a0665a8bx685fi9w6-jackett-0.8.953.drv' failed
+```
