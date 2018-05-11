@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.4.0.0 -> 3.4.1.0
-Date: Fri, 11 May 2018 15:51:44 +0000
-Message-ID: <40365.c388404777@nixpkgs.nixlore.dev>
-In-Reply-To: <40365@nixpkgs.nixlore.dev>
-References: <40365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mail-parser: init at 3.3.1
+Date: Fri, 11 May 2018 15:51:55 +0000
+Message-ID: <40353.rc187656013@nixpkgs.nixlore.dev>
+In-Reply-To: <40353.patch.fb7340d3e546@nixpkgs.nixlore.dev>
+References: <40353@nixpkgs.nixlore.dev> <40353.patch.fb7340d3e546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40365#issuecomment-388404777
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353#discussion_r187656013
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40365&attempt_id=870103d9-3f1e-47b1-9e49-2dde3f856b1d)
+> diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +     inherit pname version;
+> +     sha256 = "0w8hwcld67j6hqzjycbbqk6pvsjpg0a5si6fzzdhzdh7h55y6gd9";
+> +   };
+> +
+> +  propagatedBuildInputs = [ ipaddress six simplejson ];
+> +
+> +  meta = with stdenv.lib; {
+> +     description = "A mail parser for python 2 and 3";
 
-Attempted: emby
-
-Partial log (click to expand)
-```
-glibPreInstallPhase
-installing
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0/bin
-patching script interpreter paths in /nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0
-checking for references to /build in /nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0...
-/nix/store/vpqjd5im4xkpjb6lvvs668n4df2v8mbg-emby-3.4.1.0
-```
+wrong indentation
