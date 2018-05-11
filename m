@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: fix binutils path on Darwin
-Date: Fri, 11 May 2018 23:10:08 +0000
-Message-ID: <40360.c388507183@nixpkgs.nixlore.dev>
-In-Reply-To: <40360@nixpkgs.nixlore.dev>
-References: <40360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
+Date: Fri, 11 May 2018 23:10:24 +0000
+Message-ID: <40356.c388507225@nixpkgs.nixlore.dev>
+In-Reply-To: <40356@nixpkgs.nixlore.dev>
+References: <40356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40360#issuecomment-388507183
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-388507225
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 is this intensional?
-
-If so what's the difference between `binutils`, `darwin.binutils` and `darwin.cctools`?
+`hardeningDisable=all`
