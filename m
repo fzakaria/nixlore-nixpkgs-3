@@ -2,14 +2,14 @@ From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] googleearth: 7.1.4.1529 -> 7.1.8.3036-r0
 Date: Fri, 11 May 2018 01:00:43 +0000
-Message-ID: <37655.c388228780@nixpkgs.nixlore.dev>
+Message-ID: <37655.closed.1526000443@nixpkgs.nixlore.dev>
 In-Reply-To: <37655@nixpkgs.nixlore.dev>
 References: <37655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37655#issuecomment-388228780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37655
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #40278.
+Closed without merging.
