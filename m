@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sleuthkit: 4.6.0 -> 4.6.1
-Date: Fri, 11 May 2018 07:07:17 +0000
-Message-ID: <40319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sleuthkit: 4.6.0 -> 4.6.1
+Date: Fri, 11 May 2018 07:07:18 +0000
+Message-ID: <40319.patch.cbbd556473c4@nixpkgs.nixlore.dev>
+In-Reply-To: <40319@nixpkgs.nixlore.dev>
+References: <40319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40319/commits/cbbd556473c40b4094e865d92c38eb9acfef6383
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,11 +52,28 @@ These checks were done:
 - ran ‘/nix/store/pc0f17b5r90g2xvf1yqp2cs44hzgmwzb-sleuthkit-4.6.1/bin/jpeg_extract help’ got 0 exit code
 - found 4.6.1 with grep in /nix/store/pc0f17b5r90g2xvf1yqp2cs44hzgmwzb-sleuthkit-4.6.1
 - directory tree listing: https://gist.github.com/11dd945b5f40cfc632e6fca6df6a6600
-
-
-
-cc @7c6f434c for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40319
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/tools/system/sleuthkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+index 616498593972..ad16746a2666 100644
+--- a/pkgs/tools/system/sleuthkit/default.nix
++++ b/pkgs/tools/system/sleuthkit/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, libewf, afflib, openssl, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.6.0";
++  version = "4.6.1";
+   name = "sleuthkit-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "sleuthkit";
+     repo = "sleuthkit";
+     rev = name;
+-    sha256 = "0m5ll5sx0pxkn58y582b3v90rsfdrh8dm02kmv61psd0k6q0p91x";
++    sha256 = "1hf783mwa5ws9qvjpj6zgvivi0cfhs8r8m1869ajz5m80lv8fggw";
+   };
+ 
+   postPatch = ''
