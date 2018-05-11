@@ -1,33 +1,34 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "Assassinkin" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.mail-parser: init at 3.3.1
-Date: Fri, 11 May 2018 14:19:32 +0000
-Message-ID: <40353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add psyanticy as maintainer
+Date: Fri, 11 May 2018 14:19:33 +0000
+Message-ID: <40353.patch.dd51a4a19e82@nixpkgs.nixlore.dev>
+In-Reply-To: <40353@nixpkgs.nixlore.dev>
+References: <40353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353/commits/dd51a4a19e823b9828d93e8fdcb4a48648f0508e
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mail-parser is not only a wrapper for email Python Standard Library. It gives an easy way to pass from raw mail to Python object.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40353
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6b9d2a16c53e..c49561da51bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3021,6 +3021,11 @@
+     email = "philipp@xndr.de";
+     name = "Philipp Steinpaß";
+   };
++  psyanticy = {
++    email = "iuns@outlook.fr";
++    github = "Assassinkin";
++    name = "Psyanticy";
++  };
+   puffnfresh = {
+     email = "brian@brianmckenna.org";
+     github = "puffnfresh";
