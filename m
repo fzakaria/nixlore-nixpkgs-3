@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.91 -> 2.4.92
-Date: Fri, 11 May 2018 19:36:34 +0000
-Message-ID: <40348.c388465084@nixpkgs.nixlore.dev>
-In-Reply-To: <40348@nixpkgs.nixlore.dev>
-References: <40348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 0.68.1 -> 0.69.0
+Date: Fri, 11 May 2018 19:57:20 +0000
+Message-ID: <40375.c388470053@nixpkgs.nixlore.dev>
+In-Reply-To: <40375@nixpkgs.nixlore.dev>
+References: <40375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40348#issuecomment-388465084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40375#issuecomment-388470053
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40348&attempt_id=a37ec0e9-879c-420f-b8b9-1aabf0f68e19)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40375&attempt_id=8cc2ca6f-c299-4687-9507-14141693c9ad)
 
-Attempted: libdrm
+Attempted: home-assistant
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin/modetest
-shrinking /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin/proptest
-shrinking /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin/modeprint
-shrinking /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin/kms-universal-planes
-shrinking /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin/kms-steal-crtc
-strip is /nix/store/6acxxjiawywkry256piddiskp13j1kl2-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin/bin
-patching script interpreter paths in /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin
-checking for references to /build in /nix/store/zrvf2vkgfcnrcvd7i0md2rmayvy81j82-libdrm-2.4.92-bin...
-/nix/store/hzvfviycgyallidyw4wril517cjngxmk-libdrm-2.4.92
+
+=============================== warnings summary ===============================
+tests/components/test_init.py::TestComponentsCore::test_turn_on_to_not_block_for_domains_without_service
+  /nix/store/wsqdmbvnl02jfl2897nfwx407plj79dp-python3-3.6.5/lib/python3.6/unittest/case.py:605: RuntimeWarning: coroutine 'test_turn_on_to_not_block_for_domains_without_serv' was never awaited
+    testMethod()
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============================== 1 tests deselected ==============================
+============ 167 passed, 1 deselected, 1 warnings in 19.01 seconds =============
+/nix/store/ic2sjsm6chj2f6imh35cpr4azczrf4g6-homeassistant-0.69.0
 ```
