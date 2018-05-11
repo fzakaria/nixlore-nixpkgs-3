@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picard-tools: 2.18.3 -> 2.18.4
-Date: Fri, 11 May 2018 08:48:36 +0000
-Message-ID: <40329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picard-tools: 2.18.3 -> 2.18.4
+Date: Fri, 11 May 2018 08:48:37 +0000
+Message-ID: <40329.patch.376364c99c89@nixpkgs.nixlore.dev>
+In-Reply-To: <40329@nixpkgs.nixlore.dev>
+References: <40329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40329/commits/376364c99c89fe30c6c7ad4a1f258e6b8816cf15
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.18.4 with grep in /nix/store/k62ym9i08d0w9sgmdjjfyy4lf2n9ig7p-picard-tools-2.18.4
 - directory tree listing: https://gist.github.com/4d9e3062e701681d9b53033dc9511663
-
-
-
-cc @jbedo for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40329
-base-commit: b04deca324b6328f1a18a959521e52f41c1a0c8a
+ pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
+index ed90ed5aa047..e215b6f3862e 100644
+--- a/pkgs/applications/science/biology/picard-tools/default.nix
++++ b/pkgs/applications/science/biology/picard-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "picard-tools-${version}";
+-  version = "2.18.3";
++  version = "2.18.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
+-    sha256 = "0w4v30vnyr549hd9lhj1sm69whssabqvhfrbavxfjbl2k9fw83qf";
++    sha256 = "0qwalb49g8s6dswhhk12ny33xzzj38xa2rj6p6ar0hrwh7aijlqc";
+   };
+ 
+   buildInputs = [ jre makeWrapper ];
