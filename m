@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] falkon: 3.0.0 -> 3.0.1
-Date: Fri, 11 May 2018 15:05:27 +0000
-Message-ID: <40359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] falkon: 3.0.0 -> 3.0.1
+Date: Fri, 11 May 2018 15:05:28 +0000
+Message-ID: <40359.patch.095219565f04@nixpkgs.nixlore.dev>
+In-Reply-To: <40359@nixpkgs.nixlore.dev>
+References: <40359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40359/commits/095219565f04916fe5589e7c4757cfb0b777e567
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.0.1 with grep in /nix/store/daa848kdkmv0l77b796h86djs0yn2wwh-falkon-3.0.1
 - directory tree listing: https://gist.github.com/f0235aa275d8b64a8b8f61cf7b328049
-
-
-
-cc @peterhoeg for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40359
-base-commit: 188fdf5bd06de23bd289e2617bb01fb51928fdf9
+ pkgs/applications/networking/browsers/falkon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+index de56a0605b86..9dad2df7fd0a 100644
+--- a/pkgs/applications/networking/browsers/falkon/default.nix
++++ b/pkgs/applications/networking/browsers/falkon/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "falkon-${version}";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "KDE";
+     repo   = "falkon";
+     rev    = "v${version}";
+-    sha256 = "148idxvx32iwg18m3b7s22awcijnbrywz9r8gnfrq6gpwr0m2jna";
++    sha256 = "1ay1ljrdjcfqwjv4rhf4psh3dfihnvhpmpqcayd3p9lh57x7fh41";
+   };
+ 
+   preConfigure = ''
