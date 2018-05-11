@@ -1,15 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] enlightenment: remove bashism from patch
-Date: Fri, 11 May 2018 02:06:56 +0000
-Message-ID: <40311.c388238059@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 02:07:05 +0000
+Message-ID: <40311.c388238087@nixpkgs.nixlore.dev>
 In-Reply-To: <40311@nixpkgs.nixlore.dev>
 References: <40311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40311#issuecomment-388238059
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40311#issuecomment-388238087
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build enlightenment.enlightenment
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40311&attempt_id=74ae1534-5cc1-4140-bbf9-538c9ea45941)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: enlightenment.enlightenment
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
