@@ -1,41 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmpi: 3.0.1 -> 3.1.0
-Date: Fri, 11 May 2018 13:14:11 +0000
-Message-ID: <40344.patch.f20942a022d8@nixpkgs.nixlore.dev>
-In-Reply-To: <40344@nixpkgs.nixlore.dev>
-References: <40344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.plover.dev: 4.0.0.dev6 -> 4.0.0.dev8
+Date: Fri, 11 May 2018 13:14:32 +0000
+Message-ID: <40345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40344/commits/f20942a022d89b4b111dd3bd63cf18174a72d510
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40345
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openmpi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 2d3b9780090d..1748ebd5f3cd 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -8,15 +8,15 @@
- }:
- 
- let
--  majorVersion = "3.0";
--  minorVersion = "1";
-+  majorVersion = "3.1";
-+  minorVersion = "0";
- 
- in stdenv.mkDerivation rec {
-   name = "openmpi-${majorVersion}.${minorVersion}";
- 
-   src = fetchurl {
-     url = "http://www.open-mpi.org/software/ompi/v${majorVersion}/downloads/${name}.tar.bz2";
--    sha256 = "0pbqrm5faf57nasy1s81wqivl7zvxmv8lzjh8hvb0f3qxv8m0d36";
-+    sha256 = "0v7hrmf1z5d1rmm0z5gi79l536j3z5s5b0kf9q5rr1fc4i0h8p5j";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40345
+base-commit: 16b4691dd1b4cc4c551f54bd4220f62244c11a9d
