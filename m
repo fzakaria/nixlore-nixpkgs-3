@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dunst: 1.3.1 -> 1.3.2
-Date: Fri, 11 May 2018 15:14:41 +0000
-Message-ID: <40361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dunst: 1.3.1 -> 1.3.2
+Date: Fri, 11 May 2018 15:14:42 +0000
+Message-ID: <40361.patch.c1ba2cfb616f@nixpkgs.nixlore.dev>
+In-Reply-To: <40361@nixpkgs.nixlore.dev>
+References: <40361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40361/commits/c1ba2cfb616fb8b55cd4ae3eee85dcc48a740871
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/41nqz94x6682ylch4vhg5pca977ffsd0-dunst-1.3.2/bin/dunst --version’ and found version 1.3.2
 - found 1.3.2 with grep in /nix/store/41nqz94x6682ylch4vhg5pca977ffsd0-dunst-1.3.2
 - directory tree listing: https://gist.github.com/e6f68836d92d5855b650ece5004da126
-
-
-
-cc @domenkozar for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40361
-base-commit: 188fdf5bd06de23bd289e2617bb01fb51928fdf9
+ pkgs/applications/misc/dunst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+index 5396299943c5..75640b2c54ec 100644
+--- a/pkgs/applications/misc/dunst/default.nix
++++ b/pkgs/applications/misc/dunst/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dunst-${version}";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dunst-project";
+     repo = "dunst";
+     rev = "v${version}";
+-    sha256 = "0i518v2z9fklzl5w60gkwwmg30yz3bd0k4rxjrxjabx73pvxm1mz";
++    sha256 = "1kqlshaflp306yrjjmc28pghi1y5p24vdx4bxf8i4n9khdawb514";
+   };
+ 
+   nativeBuildInputs = [ perl pkgconfig which systemd ];
