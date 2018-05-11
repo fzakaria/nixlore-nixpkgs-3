@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remarshal: 0.7.0 -> 0.8.0
-Date: Fri, 11 May 2018 07:10:00 +0000
-Message-ID: <40320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remarshal: 0.7.0 -> 0.8.0
+Date: Fri, 11 May 2018 07:10:01 +0000
+Message-ID: <40320.patch.672bd92ed3b5@nixpkgs.nixlore.dev>
+In-Reply-To: <40320@nixpkgs.nixlore.dev>
+References: <40320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40320/commits/672bd92ed3b5911d25c3dec5a300738a6ddedd4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -99,11 +101,27 @@ These checks were done:
 - ran ‘/nix/store/8cafzxn7ffa6kzy55xf7y0hslgwnn4br-remarshal-0.8.0/bin/yaml2yaml --version’ and found version 0.8.0
 - found 0.8.0 with grep in /nix/store/8cafzxn7ffa6kzy55xf7y0hslgwnn4br-remarshal-0.8.0
 - directory tree listing: https://gist.github.com/8dc1ba1b525a1d9d051b9cbbbf7fbe08
-
-
-
-cc @offlinehacker for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40320
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/development/tools/remarshal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/remarshal/default.nix b/pkgs/development/tools/remarshal/default.nix
+index 23c9768f7e05..79cca444a1e9 100644
+--- a/pkgs/development/tools/remarshal/default.nix
++++ b/pkgs/development/tools/remarshal/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "remarshal";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "dbohdan";
+     repo   = "remarshal";
+     rev    = "v${version}";
+-    sha256 = "1wsgvzfp40lvly7nyyhv9prip4vi32rfc8kdji587jpw28zc1dfb";
++    sha256 = "192r1mfd5yj6kg6fqmkjngdlgn25g5rkvm0p6xaflpvavnhvhnsj";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
