@@ -1,31 +1,49 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "James Kay" <james@hadean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.plover.dev: 4.0.0.dev6 -> 4.0.0.dev8
-Date: Fri, 11 May 2018 13:14:32 +0000
-Message-ID: <40345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.plover.dev: 4.0.0.dev6 -> 4.0.0.dev8
+Date: Fri, 11 May 2018 13:14:33 +0000
+Message-ID: <40345.patch.354a603c8d4c@nixpkgs.nixlore.dev>
+In-Reply-To: <40345@nixpkgs.nixlore.dev>
+References: <40345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40345/commits/354a603c8d4cc3662f8b07795215c9bdc1486994
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/plover/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40345
-base-commit: 16b4691dd1b4cc4c551f54bd4220f62244c11a9d
+diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
+index 09558ff4c47f..b9323ece1f44 100644
+--- a/pkgs/applications/misc/plover/default.nix
++++ b/pkgs/applications/misc/plover/default.nix
+@@ -24,7 +24,7 @@
+ 
+   dev = with python36Packages; buildPythonPackage rec {
+     name    = "plover-${version}";
+-    version = "4.0.0.dev6";
++    version = "4.0.0.dev8";
+ 
+     meta = with stdenv.lib; {
+       description = "OpenSteno Plover stenography software";
+@@ -34,14 +34,14 @@
+ 
+     src = fetchurl {
+       url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
+-      sha256 = "067rkpqnjjxwyv9cwh9i925ndba6fvj6q0r56lizy0l26b4jc8rp";
++      sha256 = "1wxkmik1zyw5gqig5r0cas5v6f5408fbnximzw610rdisqy09rxp";
+     };
+ 
+     # I'm not sure why we don't find PyQt5 here but there's a similar
+     # sed on many of the platforms Plover builds for
+     postPatch = "sed -i /PyQt5/d setup.cfg";
+ 
+-    buildInputs           = [ pytest mock ];
+-    propagatedBuildInputs = [ Babel pyqt5 xlib pyserial appdirs ];
++    checkInputs           = [ pytest mock ];
++    propagatedBuildInputs = [ Babel pyqt5 xlib pyserial appdirs wcwidth ];
+   };
+ }
