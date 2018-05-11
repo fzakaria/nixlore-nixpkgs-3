@@ -1,34 +1,42 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/systems/inspect: Fix after assertions
-Date: Fri, 11 May 2018 23:11:14 +0000
-Message-ID: <40387.patch.f4de66977749@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib/systems: Add assertion to "android" ABI
+Date: Fri, 11 May 2018 23:11:15 +0000
+Message-ID: <40387.patch.28bacc2093a4@nixpkgs.nixlore.dev>
 In-Reply-To: <40387@nixpkgs.nixlore.dev>
 References: <40387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40387/commits/f4de66977749f733b9a13d5f03550960ff800b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40387/commits/28bacc2093a43c21f34a192397d2b2561a9fd29d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Function are never equal in Nix, so we need to filter out this attribute
-in ABIs.
+This is analogous to the GNU assertion.
 ---
- lib/systems/inspect.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ lib/systems/parse.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 9960954e4649..c0c283469fe9 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -3,6 +3,9 @@ with import ./parse.nix { inherit lib; };
- with lib.attrsets;
- with lib.lists;
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 02ca3a6b3614..3dba5ad46984 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -199,8 +199,16 @@ rec {
+     msvc         = {};
+     eabi         = {};
  
-+let abis_ = abis; in
-+let abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) abis_; in
-+
- rec {
-   patterns = rec {
-     isi686         = { cpu = cpuTypes.i686; };
+-    androideabi  = {};
+-    android      = {};
++    androideabi  = { float = "hard"; };
++    android      = {
++      assertions = [
++        { assertion = platform: !platform.isAarch32;
++          message = ''
++            The "android" ABI is not for 32-bit ARM. Use "androideabi" instead.
++          '';
++        }
++      ];
++    };
+ 
+     gnueabi      = { float = "soft"; };
+     gnueabihf    = { float = "hard"; };
