@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebsockets: 2.4.2 -> 3.0.0
-Date: Fri, 11 May 2018 11:21:24 +0000
-Message-ID: <40340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebsockets: 2.4.2 -> 3.0.0
+Date: Fri, 11 May 2018 11:21:25 +0000
+Message-ID: <40340.patch.d37d217f6f7f@nixpkgs.nixlore.dev>
+In-Reply-To: <40340@nixpkgs.nixlore.dev>
+References: <40340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40340/commits/d37d217f6f7f9179f79fa0de65b959368891fe8a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.0.0 with grep in /nix/store/m8jcyxq9zxn19vzwmvy8jld4kmjcwnmj-libwebsockets-3.0.0
 - directory tree listing: https://gist.github.com/3fda3b4331b75bec575d1a71ba21e84a
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40340
-base-commit: 9c174783a1302b5c2afa2273173177384332f58b
+ pkgs/development/libraries/libwebsockets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+index 3bc04f9ae3db..1147c9606ad4 100644
+--- a/pkgs/development/libraries/libwebsockets/default.nix
++++ b/pkgs/development/libraries/libwebsockets/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libwebsockets-${version}";
+-  version = "2.4.2";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "warmcat";
+     repo = "libwebsockets";
+     rev = "v${version}";
+-    sha256 = "0gbprzsi054f9gr31ihcf0cq7zfkybrmdp6894pmzb5hcv4wnh9i";
++    sha256 = "0cz4f05qd9b2bm27h5pkwym2cl7ff73lgirzwjppwf9b18if58yv";
+   };
+ 
+   buildInputs = [ cmake openssl zlib libuv ];
