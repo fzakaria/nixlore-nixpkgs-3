@@ -1,31 +1,31 @@
-From: "Scott Trinh" <scott@scotttrinh.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: Fix second instance of same typo
-Date: Fri, 11 May 2018 14:42:59 +0000
-Message-ID: <40357.patch.ce8738976686@nixpkgs.nixlore.dev>
-In-Reply-To: <40357@nixpkgs.nixlore.dev>
-References: <40357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: use a different mirror / archive
+Date: Fri, 11 May 2018 14:45:10 +0000
+Message-ID: <40354.c388385276@nixpkgs.nixlore.dev>
+In-Reply-To: <40354@nixpkgs.nixlore.dev>
+References: <40354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40357/commits/ce87389766868d219815af42fa7b552671413e56
-X-GitHub-Login: scotttrinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40354#issuecomment-388385276
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/configuration.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40354&attempt_id=e6463d41-e0fa-44f5-b95f-fea1f60b8de5)
 
-diff --git a/doc/configuration.xml b/doc/configuration.xml
-index 76c4e28b05da..c91f38f30930 100644
---- a/doc/configuration.xml
-+++ b/doc/configuration.xml
-@@ -416,7 +416,7 @@ cp ${myProfile} $out/etc/profile.d/my-profile.sh
-         nox
-         silver-searcher
-       ];
--      pathsToLink = [ "/share/man" "/share/doc" /bin" "/etc" ];
-+      pathsToLink = [ "/share/man" "/share/doc" "/bin" "/etc" ];
-       extraOutputsToInstall = [ "man" "doc" ];
-     };
-   };
+Attempted: ncurses
+
+Partial log (click to expand)
+```
+rmdir: failed to remove '/nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin': Directory not empty
+Moving /nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin/tabs to /nix/store/9zk8dychqrj9vkj6bdmr1qvf2cznwraf-ncurses-6.0-20171125/bin/tabs
+rmdir: failed to remove '/nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin': Directory not empty
+Moving /nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin/tic to /nix/store/9zk8dychqrj9vkj6bdmr1qvf2cznwraf-ncurses-6.0-20171125/bin/tic
+rmdir: failed to remove '/nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin': Directory not empty
+Moving /nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin/tput to /nix/store/9zk8dychqrj9vkj6bdmr1qvf2cznwraf-ncurses-6.0-20171125/bin/tput
+rmdir: failed to remove '/nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin': Directory not empty
+Moving /nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin/tset to /nix/store/9zk8dychqrj9vkj6bdmr1qvf2cznwraf-ncurses-6.0-20171125/bin/tset
+rmdir: failed to remove '/nix/store/1ivjhxnw8ckgw73g7gjca89nqmyrcwj3-ncurses-6.0-20171125-dev/bin': Directory not empty
+/nix/store/9zk8dychqrj9vkj6bdmr1qvf2cznwraf-ncurses-6.0-20171125
+```
