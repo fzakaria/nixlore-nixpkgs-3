@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scowl: 2017.08.24 -> 2018.04.16
-Date: Fri, 11 May 2018 07:31:18 +0000
-Message-ID: <40322.c388284999@nixpkgs.nixlore.dev>
-In-Reply-To: <40322@nixpkgs.nixlore.dev>
-References: <40322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.36.0 -> 0.36.1
+Date: Fri, 11 May 2018 07:32:05 +0000
+Message-ID: <40321.c388285152@nixpkgs.nixlore.dev>
+In-Reply-To: <40321@nixpkgs.nixlore.dev>
+References: <40321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40322#issuecomment-388284999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40321#issuecomment-388285152
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40322&attempt_id=1f6ec7be-e5a6-4630-85d0-216ae3454bf5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40321&attempt_id=1bacbb98-be45-42ab-9964-ac88ceb25b8c)
 
-Attempted: scowl
+Attempted: rust-bindgen
 
 Partial log (click to expand)
 ```
-british en-gb-ise
-british_s en-gb-ise
-british_z en-gb-ize
-canadian en-ca
-australian en-au
+cp: -r not specified; omitting directory 'target/release/.fingerprint'
+cp: -r not specified; omitting directory 'target/release/incremental'
 post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8ha75c1nzc7dpdsqbq2dkbckrm6j00in-scowl-2018.04.16/lib
-patching script interpreter paths in /nix/store/8ha75c1nzc7dpdsqbq2dkbckrm6j00in-scowl-2018.04.16
-/nix/store/8ha75c1nzc7dpdsqbq2dkbckrm6j00in-scowl-2018.04.16
+shrinking RPATHs of ELF executables and libraries in /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1
+shrinking /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1/bin/.bindgen-wrapped
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1/bin
+patching script interpreter paths in /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1
+checking for references to /build in /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1...
+/nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1
 ```
