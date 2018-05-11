@@ -1,34 +1,37 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mesos-slave: start after docker
-Date: Fri, 11 May 2018 17:50:14 +0000
-Message-ID: <40373.patch.ec00b6fbb366@nixpkgs.nixlore.dev>
-In-Reply-To: <40373@nixpkgs.nixlore.dev>
-References: <40373@nixpkgs.nixlore.dev>
+Subject: NULL devices?
+Date: Fri, 11 May 2018 17:52:56 +0000
+Message-ID: <40374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40373/commits/ec00b6fbb3669e1852f537a8b624c6102f3eeb32
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40374
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If docker is enabled, start mesos-slave.service after docker.service
-to avoid a race condition that could result in mesos-slave to fail
-with "Failed to create docker: Timed out getting docker version"
----
- nixos/modules/services/misc/mesos-slave.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+```
+[   21.729762] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[   21.743078] (NULL device *): hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+```
 
-diff --git a/nixos/modules/services/misc/mesos-slave.nix b/nixos/modules/services/misc/mesos-slave.nix
-index effa29b64f63..468c7f36ecc5 100644
---- a/nixos/modules/services/misc/mesos-slave.nix
-+++ b/nixos/modules/services/misc/mesos-slave.nix
-@@ -187,7 +187,7 @@ in {
-     systemd.services.mesos-slave = {
-       description = "Mesos Slave";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
-+      after = [ "network.target" ] ++ optionals cfg.withDocker [ "docker.service" ] ;
-       path = [ pkgs.runtimeShellPackage ];
-       serviceConfig = {
-         ExecStart = ''
+Also, https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1666653. 
+
+Yes, it's "just a warning", but I think we can all agree that we do not want to see such things.
+
+### Steps to reproduce
+Unknown
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.18, NixOS, 18.03.git.45cd609 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - channels(coretemp): `"nixos-18.03.132192.ce0d9d638de"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40374
