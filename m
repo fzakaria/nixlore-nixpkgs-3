@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mail-parser: init at 3.3.1
-Date: Fri, 11 May 2018 16:35:57 +0000
-Message-ID: <40353.c388417015@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 16:36:25 +0000
+Message-ID: <40353.c388417157@nixpkgs.nixlore.dev>
 In-Reply-To: <40353@nixpkgs.nixlore.dev>
 References: <40353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353#issuecomment-388417015
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353#issuecomment-388417157
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.mail-parser python3.pkgs.mail-parser
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40353&attempt_id=58bb41d4-3f9e-42ab-a6ba-e7cc5a6e8be3)
+
+Attempted: python2.pkgs.mail-parser, python3.pkgs.mail-parser
+
+Partial log (click to expand)
+```
+reading manifest file 'mail_parser.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'mail_parser.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+error: build of '/nix/store/hw75k2xvyns149wixzg2s32k4xjv95bb-python3.6-mail-parser-3.3.1.drv' failed
+```
