@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfpc: 4.1.1 -> 4.1.2
-Date: Fri, 11 May 2018 09:00:33 +0000
-Message-ID: <40330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfpc: 4.1.1 -> 4.1.2
+Date: Fri, 11 May 2018 09:00:34 +0000
+Message-ID: <40330.patch.2648cdecbe62@nixpkgs.nixlore.dev>
+In-Reply-To: <40330@nixpkgs.nixlore.dev>
+References: <40330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40330/commits/2648cdecbe62bdaf0a506fd38d9541d46c23111b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 4.1.2 with grep in /nix/store/5mwaxcqfbb807ywds98xl27rrwb51nv1-pdfpc-4.1.2
 - directory tree listing: https://gist.github.com/5767dc3e3f368aaecb0c729b053b9209
-
-
-
-cc @pSub for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40330
-base-commit: b04deca324b6328f1a18a959521e52f41c1a0c8a
+ pkgs/applications/misc/pdfpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
+index f3fd091363f0..e61613a4b305 100644
+--- a/pkgs/applications/misc/pdfpc/default.nix
++++ b/pkgs/applications/misc/pdfpc/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "pdfpc";
+-  version = "4.1.1";
++  version = "4.1.2";
+ 
+   src = fetchFromGitHub {
+     repo = "pdfpc";
+     owner = "pdfpc";
+     rev = "v${version}";
+-    sha256 = "1yjh9rx49d24wlwg44r2a6b5scybp8l1fi9wyf05sig6zfziw1mm";
++    sha256 = "01c2bswvxqk4biidpfj3hzf0kdk69i56ibk2wfi8v50qm105psli";
+   };
+ 
+   nativeBuildInputs = [
