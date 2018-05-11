@@ -1,33 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] android cross: Support 32-bit too
-Date: Fri, 11 May 2018 23:11:13 +0000
-Message-ID: <40387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/systems/inspect: Fix after assertions
+Date: Fri, 11 May 2018 23:11:14 +0000
+Message-ID: <40387.patch.f4de66977749@nixpkgs.nixlore.dev>
+In-Reply-To: <40387@nixpkgs.nixlore.dev>
+References: <40387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40387/commits/f4de66977749f733b9a13d5f03550960ff800b0b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I didn't do this initially because there were a few things I wanted to research/clean. That is all done now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Function are never equal in Nix, so we need to filter out this attribute
+in ABIs.
 ---
+ lib/systems/inspect.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40387
-base-commit: 98a1b899455fe138013770426bd9f0d64da20b64
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 9960954e4649..c0c283469fe9 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -3,6 +3,9 @@ with import ./parse.nix { inherit lib; };
+ with lib.attrsets;
+ with lib.lists;
+ 
++let abis_ = abis; in
++let abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) abis_; in
++
+ rec {
+   patterns = rec {
+     isi686         = { cpu = cpuTypes.i686; };
