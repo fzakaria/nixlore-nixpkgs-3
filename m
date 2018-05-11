@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: 20180427 -> 20180508
-Date: Fri, 11 May 2018 16:21:34 +0000
-Message-ID: <40366.c388413106@nixpkgs.nixlore.dev>
-In-Reply-To: <40366@nixpkgs.nixlore.dev>
-References: <40366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerline-go: 1.10.0 -> 1.11.0
+Date: Fri, 11 May 2018 16:24:04 +0000
+Message-ID: <40369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40366#issuecomment-388413106
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40369
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40366&attempt_id=c7bdad65-9951-42c4-9793-e76e95e80df8)
+###### Motivation for this change
+As the maintainer of `powerline-go`, I update and test the package.
 
-Attempted: acpica-tools
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpinames
-shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpihelp
-shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpiexec
-shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpidump
-shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpibin
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin
-patching script interpreter paths in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508
-checking for references to /build in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508...
-/nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40369
+base-commit: 2f37fecfa1bf207d07b432ba19874f1569019232
