@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.youtube-dl: 2018.05.01 -> 2018.05.09
-Date: Fri, 11 May 2018 01:08:11 +0000
-Message-ID: <40310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.youtube-dl: 2018.05.01 -> 2018.05.09
+Date: Fri, 11 May 2018 01:08:12 +0000
+Message-ID: <40310.patch.97dde3ca009c@nixpkgs.nixlore.dev>
+In-Reply-To: <40310@nixpkgs.nixlore.dev>
+References: <40310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40310/commits/97dde3ca009caeb5283235d16d4b7ebd59972ce3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +27,25 @@ These checks were done:
 - ran ‘/nix/store/0shcgv9l70mwrzwsii5hgya7nx89j6w6-youtube-dl-2018.05.09/bin/youtube-dl --version’ and found version 2018.05.09
 - found 2018.05.09 with grep in /nix/store/0shcgv9l70mwrzwsii5hgya7nx89j6w6-youtube-dl-2018.05.09
 - directory tree listing: https://gist.github.com/e65e7afdbb0bcdbcf461cd2a77c6ad50
-
-
-
-cc @bluescreen303 @phreedom @AndersonTorres @fuuzetsu @fpletz for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40310
-base-commit: 10c9ec68ac4236959acd45695d8222992b3e7985
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index d2e490373da0..19173de41e5f 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   pname = "youtube-dl";
+-  version = "2018.05.01";
++  version = "2018.05.09";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "1mpyqdyjip5a6nn8lj1kaaab4pj75js6i8qzgap8bmn0k46awb1n";
++    sha256 = "0sl4bi2jls3417rd62awbqdq1b6wskkjbfwpnyw4a61qarfxid1d";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
