@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-bindgen: 0.36.0 -> 0.36.1
-Date: Fri, 11 May 2018 07:17:29 +0000
-Message-ID: <40321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-bindgen: 0.36.0 -> 0.36.1
+Date: Fri, 11 May 2018 07:17:30 +0000
+Message-ID: <40321.patch.2fdd897191b8@nixpkgs.nixlore.dev>
+In-Reply-To: <40321@nixpkgs.nixlore.dev>
+References: <40321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40321/commits/2fdd897191b8c351a16b0b0c73c56da833708ec9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +25,27 @@ These checks were done:
 - ran ‘/nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1/bin/bindgen --version’ and found version 0.36.1
 - found 0.36.1 with grep in /nix/store/vpn165c8nv09k30dsl7gx0crzbdzw4im-rust-bindgen-0.36.1
 - directory tree listing: https://gist.github.com/6731d17415819fe988768028fda0e150
-
-
-
-cc @ralith for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40321
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/development/tools/rust/bindgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 2f4c89ab43be..36fa1019705f 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -4,13 +4,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-bindgen-${version}";
+-  version = "0.36.0";
++  version = "0.36.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang-nursery";
+     repo = "rust-bindgen";
+     rev = "v${version}";
+-    sha256 = "1bpya490qh2jvq99mdlcifj6mgn3yxr0sqas6y5xw842b46g6hi6";
++    sha256 = "0y99dvkbkd4vhac26dmc3bwf6z2m85p2il7mndvv8liam012pkbz";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
