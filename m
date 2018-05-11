@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediainfo-gui: 18.03.1 -> 18.05
-Date: Fri, 11 May 2018 11:14:46 +0000
-Message-ID: <40338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediainfo-gui: 18.03.1 -> 18.05
+Date: Fri, 11 May 2018 11:14:47 +0000
+Message-ID: <40338.patch.584f8f07b77d@nixpkgs.nixlore.dev>
+In-Reply-To: <40338@nixpkgs.nixlore.dev>
+References: <40338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40338/commits/584f8f07b77da2c6e2c558bb338ccb7e08d156f2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +21,25 @@ These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/c27b5456712218aff8abefa573efd9d6
-
-
-
-cc @devhell for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40338
-base-commit: 2f6ac31deecbbc4e05b2cc4809f2a632bea07974
+ pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index 4fa3b4ee4353..b6ec3305cb3a 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -2,11 +2,11 @@
+ , desktop-file-utils, libSM, imagemagick }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.03.1";
++  version = "18.05";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "1mpwbqvw6awni5jq7i5yqvf6wgwjc37sl42q20rdq2agdlslqrkr";
++    sha256 = "0rgsfplisf729n1j3fyg82wpw88aahisrddn5wq9yx8hz6m96h6r";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
