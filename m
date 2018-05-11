@@ -1,37 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libb2: fix build on ARM
-Date: Fri, 11 May 2018 15:15:48 +0000
-Message-ID: <40362.patch.167f5ed1232e@nixpkgs.nixlore.dev>
-In-Reply-To: <40362@nixpkgs.nixlore.dev>
-References: <40362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Add more configure flag helpers
+Date: Fri, 11 May 2018 15:17:45 +0000
+Message-ID: <40363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40362/commits/167f5ed1232ebe81ca682acb004970508403cc06
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40363
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libb2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libb2/default.nix b/pkgs/development/libraries/libb2/default.nix
-index 5ba2f9a0b97b..58961a18df17 100644
---- a/pkgs/development/libraries/libb2/default.nix
-+++ b/pkgs/development/libraries/libb2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoconf, automake, libtool }:
-+{ stdenv, hostPlatform, fetchurl, autoconf, automake, libtool }:
- 
- stdenv.mkDerivation rec {
-   name = "libb2-${version}";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     ./autogen.sh
-   '';
- 
--  configureFlags = [ "--enable-fat=yes" ];
-+  configureFlags = stdenv.lib.optional hostPlatform.isx86 "--enable-fat=yes";
- 
-   nativeBuildInputs = [ autoconf automake libtool ];
- 
+Add with/without to match enable/disable, and add `--{enable,with}-key=value` versions of both.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40363
+base-commit: 188fdf5bd06de23bd289e2617bb01fb51928fdf9
