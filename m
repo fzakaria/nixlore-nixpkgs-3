@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scowl: 2017.08.24 -> 2018.04.16
-Date: Fri, 11 May 2018 07:19:11 +0000
-Message-ID: <40322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scowl: 2017.08.24 -> 2018.04.16
+Date: Fri, 11 May 2018 07:19:12 +0000
+Message-ID: <40322.patch.35a3194e7f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <40322@nixpkgs.nixlore.dev>
+References: <40322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40322/commits/35a3194e7f6bd965f72660e83f468a092d4e6ac4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,27 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2018.04.16 with grep in /nix/store/amyjmpkyvsn53x3fac7b01mwyi9jl30i-scowl-2018.04.16
 - directory tree listing: https://gist.github.com/e67c69e3e02df834f3b040f36b261c13
-
-
-
-cc @7c6f434c for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40322
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/data/misc/scowl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/scowl/default.nix b/pkgs/data/misc/scowl/default.nix
+index e54dc3fa9feb..c90b8aa7e37d 100644
+--- a/pkgs/data/misc/scowl/default.nix
++++ b/pkgs/data/misc/scowl/default.nix
+@@ -5,13 +5,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "scowl";
+-  version = "2017.08.24";
++  version = "2018.04.16";
+ 
+   src = fetchFromGitHub {
+     owner = "en-wl";
+     repo = "wordlist";
+     rev = "rel-${version}";
+-    sha256 = "16mgk6scbw8i38g63kh60bsnzgzfs8gvvz2n5jh4x5didbwly8nz";
++    sha256 = "0p0hgg5y88bb802z210cdk1c4fjwlpxxkci6yph3fk7g6s9xc73g";
+   };
+ 
+   postPatch = ''
