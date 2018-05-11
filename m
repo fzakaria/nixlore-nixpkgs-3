@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mesos: fix non-deterministic service and test failure
-Date: Fri, 11 May 2018 19:01:56 +0000
-Message-ID: <40373.c388456496@nixpkgs.nixlore.dev>
-In-Reply-To: <40373@nixpkgs.nixlore.dev>
-References: <40373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 3.0.1 -> 3.1.0
+Date: Fri, 11 May 2018 19:05:09 +0000
+Message-ID: <40344.c388457346@nixpkgs.nixlore.dev>
+In-Reply-To: <40344@nixpkgs.nixlore.dev>
+References: <40344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40373#issuecomment-388456496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40344#issuecomment-388457346
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40373&attempt_id=af83aa73-482c-4077-818b-b433883f1b49)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40344&attempt_id=ca1afd6c-e3be-4cc9-ab80-40561a141eea)
 
-Attempted: tests.mesos
+Attempted: openmpi
 
 Partial log (click to expand)
 ```
-slave: exit status 0
-master: running command: sync
-master: exit status 0
-test script finished in 33.51s
-cleaning up
-killing slave (pid 593)
-killing master (pid 605)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/qx6a946nmdqs95kvw0b6px09ir7977sn-vm-test-run-mesos
+shrinking /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/bin/prun
+shrinking /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/bin/orte-dvm
+shrinking /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/bin/ompi_info
+shrinking /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/bin/oshmem_info
+gzipping man pages under /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/lib  /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0/bin
+patching script interpreter paths in /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0
+checking for references to /build in /nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0...
+/nix/store/c1bas7mszncmfpggx081h9qblikvimaj-openmpi-3.1.0
 ```
