@@ -1,23 +1,31 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Release Notes for 18.03 do not tell how to upgrade
-Date: Fri, 11 May 2018 19:25:50 +0000
-Message-ID: <40351.c388462428@nixpkgs.nixlore.dev>
-In-Reply-To: <40351@nixpkgs.nixlore.dev>
-References: <40351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 3.0.1 -> 3.1.0
+Date: Fri, 11 May 2018 19:27:44 +0000
+Message-ID: <40344.c388462865@nixpkgs.nixlore.dev>
+In-Reply-To: <40344@nixpkgs.nixlore.dev>
+References: <40344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40351#issuecomment-388462428
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40344#issuecomment-388462865
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `system.stateVersion` correctly is tricky because it requires keeping track of the history of changes which are controlled by `system.stateVersion`. 
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40344&attempt_id=04782675-96c5-483d-8a76-720f6540a709)
 
-For instance, in 17.09 the default version of postgres was changed so `stateVersion = "17.03"` is used to keep the old postgres and hence allow postgres to read the existing database files. So, lets say you're using postgres and decide to keep it the same, so you leave `system.stateVersion` alone. 
+Attempted: openmpi
 
-Then comes the next release which states that `stateVersion` affects `matrix-synapse`. If you don't use `matrix-synapse` you may be inclined to think that setting `stateVersion` to 18.03 is safe, when in fact it's not because because the `system.stateVersion` rules from the previous release could still be in play.
-
-One way to handle this (for now) is to maintain a `system.stateVersion` matrix; A (HTML) table which shows the possible `system.stateVersion` values and what they do. That way such important information is not buried in years-worth of release notes.
-
-The real way to fix this is to have Nix support for package deprecation. That way package devs have a way to programmatically say *please don't use this package anymore, use this instead, and please do so before upgrading to the next release.* But thus far I've found it quite challenging to crack this nut.
+Partial log (click to expand)
+```
+shrinking /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/lib/libmpi.so.40.10.0
+shrinking /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/lib/openmpi/libompi_dbg_msgq.so
+shrinking /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/lib/libopen-rte.so.40.10.0
+shrinking /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/lib/libopen-pal.so.40.10.0
+gzipping man pages under /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/share/man/
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/lib  /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0/bin
+patching script interpreter paths in /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0
+checking for references to /build in /nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0...
+/nix/store/q8v548mprrclklw0nycwgv8cx8yih8jc-openmpi-3.1.0
+```
