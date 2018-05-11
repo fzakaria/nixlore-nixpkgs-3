@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfilezilla: 0.12.1 -> 0.12.2
-Date: Fri, 11 May 2018 13:15:28 +0000
-Message-ID: <40347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfilezilla: 0.12.1 -> 0.12.2
+Date: Fri, 11 May 2018 13:15:29 +0000
+Message-ID: <40347.patch.4b0c2a0ba173@nixpkgs.nixlore.dev>
+In-Reply-To: <40347@nixpkgs.nixlore.dev>
+References: <40347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40347/commits/4b0c2a0ba173a5c0a2e00b0b2337dddb82c886e6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.12.2 with grep in /nix/store/1a0qm1j932zsiysy0hjhs8fvg3hsq6cf-libfilezilla-0.12.2
 - directory tree listing: https://gist.github.com/13640dfb6e0ad1f3a5005c8c75cbc6c1
-
-
-
-cc @pSub for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40347
-base-commit: 16b4691dd1b4cc4c551f54bd4220f62244c11a9d
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 3b27ffc6d386..f3a6983acae2 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.12.1";
++  version = "0.12.2";
+ 
+   src = fetchurl {
+     url = "http://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
+-    sha256 = "1gbqm42dd0m3fvqz3bk53889479dvn8679zp6ba8a9q2br2wkvv0";
++    sha256 = "1v461hwdk74whp89s490dj1z18gfqf9bz9140m5f11rsvrpid33p";
+   };
+ 
+   meta = with stdenv.lib; {
