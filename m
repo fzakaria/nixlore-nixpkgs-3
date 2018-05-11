@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maxscale: init at 2.1.17
-Date: Fri, 11 May 2018 18:57:21 +0000
-Message-ID: <33835.c388455370@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 19:07:13 +0000
+Message-ID: <33835.c388457840@nixpkgs.nixlore.dev>
 In-Reply-To: <33835@nixpkgs.nixlore.dev>
 References: <33835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33835#issuecomment-388455370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33835#issuecomment-388457840
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33835&attempt_id=81e49fc6-131e-4676-8dd5-2255f7c2f200)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33835&attempt_id=12f1038c-1723-4221-a6c9-9ae8f9a41b43)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: maxscale
+Attempted: maxscale
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fcmqkl37i0x2dcaxk7bc3ykkm73m1432-libui-3.1a
+shrinking /nix/store/fcmqkl37i0x2dcaxk7bc3ykkm73m1432-libui-3.1a/lib/libui.so.0
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fcmqkl37i0x2dcaxk7bc3ykkm73m1432-libui-3.1a/lib
+patching script interpreter paths in /nix/store/fcmqkl37i0x2dcaxk7bc3ykkm73m1432-libui-3.1a
+checking for references to /build in /nix/store/fcmqkl37i0x2dcaxk7bc3ykkm73m1432-libui-3.1a...
+cannot build derivation '/nix/store/q3brzkabfdz9q5bqy5w4hhnv7j6znjzj-maxscale-2.1.16.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/q3brzkabfdz9q5bqy5w4hhnv7j6znjzj-maxscale-2.1.16.drv' failed
 ```
