@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: qt5.qtwebengine: Fix darwin build
-Date: Fri, 11 May 2018 09:40:59 +0000
-Message-ID: <40149.c388315120@nixpkgs.nixlore.dev>
-In-Reply-To: <40149@nixpkgs.nixlore.dev>
-References: <40149@nixpkgs.nixlore.dev>
+Subject: Re: Moving Linux Kernels out of all-packages.nix
+Date: Fri, 11 May 2018 09:46:43 +0000
+Message-ID: <40190.c388316521@nixpkgs.nixlore.dev>
+In-Reply-To: <40190@nixpkgs.nixlore.dev>
+References: <40190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40149#issuecomment-388315120
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190#issuecomment-388316521
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build qt5.qtwebengine
+So you mean `linux_4_4` would become `linuxKernels.linux_4_4` or something like that? Sounds kind of meh to me given that we already have a quite a number of different conventions of referring to different versions of the same package (see https://github.com/NixOS/nixpkgs/issues/17625) and this would bring a yet another convention.
 
-Ok patch applied in 79dcdce63387d8b0c624abbc00d00acaa7912a43
+On the source level I do agree there are a number of annoyances. The package set of out-of-tree kernel modules (search for `linuxPackagesFor`) is getting quite big and probably deserves its own file. The list of patches to apply should probably not be in `all-packages.nix`. Not having `linux_4_4` and `linuxPackages_4_4` next to each other in the source is kind of annoying when dropping those packages as you have to remember to hunt for the other occurence 50 lines up/down.
