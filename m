@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-go: 1.10.0 -> 1.11.0
-Date: Fri, 11 May 2018 18:38:13 +0000
-Message-ID: <40369.c388450382@nixpkgs.nixlore.dev>
-In-Reply-To: <40369@nixpkgs.nixlore.dev>
-References: <40369@nixpkgs.nixlore.dev>
+Subject: ghcWithPackages: haddock should use NIX_GHC_LIBDIR by default
+Date: Fri, 11 May 2018 18:46:39 +0000
+Message-ID: <40377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40369#issuecomment-388450382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40377
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40369&attempt_id=1390f11f-9eb0-4de3-b377-47181b0ccd2e)
-
-Attempted: powerline-go
-
-Partial log (click to expand)
+## Issue description (and steps to reproduce)
 ```
-/private/tmp/nix-build-powerline-go-1.11.0.drv-0/go /private/tmp/nix-build-powerline-go-1.11.0.drv-0
-/private/tmp/nix-build-powerline-go-1.11.0.drv-0
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qdnddl12awx9wp8mqi967b8prhrwbi4i-powerline-go-1.11.0-bin/bin
-patching script interpreter paths in /nix/store/qdnddl12awx9wp8mqi967b8prhrwbi4i-powerline-go-1.11.0-bin
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/s6xc4jl6qfmz16vawcl0hr1qcrgf2p1s-powerline-go-1.11.0
-/nix/store/s6xc4jl6qfmz16vawcl0hr1qcrgf2p1s-powerline-go-1.11.0/share/go/src/github.com/justjanne/powerline-go/generatePreview.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-/nix/store/qdnddl12awx9wp8mqi967b8prhrwbi4i-powerline-go-1.11.0-bin
+$ nix-shell '<nixpkgs>' -A haskellPackages.parsec.env
+
+[nix-shell:...]$ ghc --print-libdir
+/nix/store/11vv8qns24ikhdfhdyhflgwc34j2j5zf-ghc-8.0.2-with-packages/lib/ghc-8.0.2
+
+[nix-shell:...]$ haddock --print-ghc-libdir
+/nix/store/snpnx6gdggvjpdig04n4q7x2yd1bgjbb-ghc-8.0.2/lib/ghc-8.0.2
+
+[nix-shell:....]$ haddock -B$NIX_GHC_LIBDIR --print-ghc-libdir
+/nix/store/11vv8qns24ikhdfhdyhflgwc34j2j5zf-ghc-8.0.2-with-packages/lib/ghc-8.0.2
 ```
+## Expected behavior:
+
+The haddock executable, like the ghc executable, should probably be a shell script that uses -B internally, so that all three commands above return the same path.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3243.bca2ee28db4 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3243.bca2ee28db4"`
+ - channels(b): `"unstable-18.09pre139651.6db7f92cc2a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40377
