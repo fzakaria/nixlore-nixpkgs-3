@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpd: 2.0.20180503 -> 2.1
-Date: Fri, 11 May 2018 11:45:59 +0000
-Message-ID: <40341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniupnpd: 2.0.20180503 -> 2.1
+Date: Fri, 11 May 2018 11:46:00 +0000
+Message-ID: <40341.patch.59e45f4088ab@nixpkgs.nixlore.dev>
+In-Reply-To: <40341@nixpkgs.nixlore.dev>
+References: <40341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40341/commits/59e45f4088abc4b0d3600ada30ad9ad9c429add4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 2.1 with grep in /nix/store/1gdrqzzksdxk4vnbgaa2zlsvyx1qdn7h-miniupnpd-2.1
 - directory tree listing: https://gist.github.com/033415d078a1ec6d4641ed723b27e29b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40341
-base-commit: 9c174783a1302b5c2afa2273173177384332f58b
+ pkgs/tools/networking/miniupnpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
+index 2f907df8dcac..07112d1497af 100644
+--- a/pkgs/tools/networking/miniupnpd/default.nix
++++ b/pkgs/tools/networking/miniupnpd/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, iptables, libuuid, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "miniupnpd-2.0.20180503";
++  name = "miniupnpd-2.1";
+ 
+   src = fetchurl {
+     url = "http://miniupnp.free.fr/files/download.php?file=${name}.tar.gz";
+-    sha256 = "031aw66b09ij2yv640xjbp302vkwr8ima5cz7a0951jzhqbfs6xn";
++    sha256 = "1hg0zzvvzfgpnmngmd3ffnsk9x18lwlxlpw5jgh7y6b1jrvr824m";
+     name = "${name}.tar.gz";
+   };
+ 
