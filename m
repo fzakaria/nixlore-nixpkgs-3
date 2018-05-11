@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.webkitgtk: 2.20.1 -> 2.20.2
-Date: Fri, 11 May 2018 06:31:56 +0000
-Message-ID: <40315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.webkitgtk: 2.20.1 -> 2.20.2
+Date: Fri, 11 May 2018 06:31:57 +0000
+Message-ID: <40315.patch.c3e3e2fa031e@nixpkgs.nixlore.dev>
+In-Reply-To: <40315@nixpkgs.nixlore.dev>
+References: <40315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40315/commits/c3e3e2fa031edc360871699cb9f2ca8e09ab0859
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,29 @@ These checks were done:
 - ran ‘/nix/store/h4aballc6wsb4kj32kcjcx5x4vbax6fj-webkitgtk-2.20.2/bin/WebKitWebDriver --help’ got 0 exit code
 - found 2.20.2 with grep in /nix/store/h4aballc6wsb4kj32kcjcx5x4vbax6fj-webkitgtk-2.20.2
 - directory tree listing: https://gist.github.com/e3496e2d8a6b933a107141f5caecb92d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40315
-base-commit: 805b3ecc55804e56946cf5de130d0b5e3839e8df
+ pkgs/development/libraries/webkitgtk/2.20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
+index 3cc26b512c89..8b25a20d8eb9 100644
+--- a/pkgs/development/libraries/webkitgtk/2.20.nix
++++ b/pkgs/development/libraries/webkitgtk/2.20.nix
+@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "webkitgtk-${version}";
+-  version = "2.20.1";
++  version = "2.20.2";
+ 
+   meta = {
+     description = "Web content rendering engine, GTK+ port";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "0nc9dj05dbk31ciip08b3rdsfja7ckc5mgagrj030fafza2k5r23";
++    sha256 = "1qi6nnj4qidzija1am9xscwjxwfqwhiy7x39ndriqgzh86i97znz";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
