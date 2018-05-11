@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: 3.0.0 -> 3.0.1
-Date: Fri, 11 May 2018 16:21:04 +0000
-Message-ID: <40359.c388412977@nixpkgs.nixlore.dev>
-In-Reply-To: <40359@nixpkgs.nixlore.dev>
-References: <40359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20180427 -> 20180508
+Date: Fri, 11 May 2018 16:21:34 +0000
+Message-ID: <40366.c388413106@nixpkgs.nixlore.dev>
+In-Reply-To: <40366@nixpkgs.nixlore.dev>
+References: <40366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40359#issuecomment-388412977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40366#issuecomment-388413106
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40359&attempt_id=73948ae3-f1be-4b07-a244-4e860345efb7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40366&attempt_id=c7bdad65-9951-42c4-9793-e76e95e80df8)
 
-Attempted: falkon
+Attempted: acpica-tools
 
 Partial log (click to expand)
 ```
-[4813/17529] CXX obj/third_party/icu/bundled_icuuc/stubdata.o
-[4814/17529] CXX obj/third_party/icu/bundled_icui18n/repattrn.o
-[4815/17529] CXX obj/third_party/icu/bundled_icui18n/cpdtrans.o
-[4816/17529] CXX obj/third_party/icu/bundled_icui18n/windtfmt.o
-[4817/17529] CXX obj/third_party/icu/bundled_icuuc/uidna.o
-[4818/17529] CXX obj/third_party/icu/bundled_icui18n/uspoof_impl.o
-[4819/17529] CXX obj/third_party/icu/bundled_icui18n/vzone.o
-building of '/nix/store/j8zfhsjxn7vkm8lzps9202wa0skjnygx-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/w8z2hg6slgwbazcslczp4b05q1gydqx0-falkon-3.0.1.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/w8z2hg6slgwbazcslczp4b05q1gydqx0-falkon-3.0.1.drv' failed
+shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpinames
+shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpihelp
+shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpiexec
+shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpidump
+shrinking /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin/acpibin
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508/bin
+patching script interpreter paths in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508
+checking for references to /build in /nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508...
+/nix/store/nziqpyw8ixvdajilc2nw2n4bkbsmh6jb-acpica-tools-20180508
 ```
