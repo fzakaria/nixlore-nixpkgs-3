@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hstr: 1.24 -> 1.25
-Date: Fri, 11 May 2018 14:06:32 +0000
-Message-ID: <40352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hstr: 1.24 -> 1.25
+Date: Fri, 11 May 2018 14:06:33 +0000
+Message-ID: <40352.patch.e399e9a37d09@nixpkgs.nixlore.dev>
+In-Reply-To: <40352@nixpkgs.nixlore.dev>
+References: <40352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40352/commits/e399e9a37d0914a6dbe67604c0ae231a9eae67d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +25,25 @@ These checks were done:
 - ran ‘/nix/store/7z31mpl2b4dh98vvb04nx4hzrrh5k6ak-hstr-1.25/bin/hstr --help’ got 0 exit code
 - found 1.25 with grep in /nix/store/7z31mpl2b4dh98vvb04nx4hzrrh5k6ak-hstr-1.25
 - directory tree listing: https://gist.github.com/78f6aa615325f274537cb003e3aabf26
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40352
-base-commit: 5f8ee95642587a4186dacc0beb978193507d6255
+ pkgs/applications/misc/hstr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
+index db50b0d2169a..026cf9ecc14a 100644
+--- a/pkgs/applications/misc/hstr/default.nix
++++ b/pkgs/applications/misc/hstr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "hstr-${version}";
+-  version = "1.24";
++  version = "1.25";
+ 
+   src = fetchurl {
+     url = "https://github.com/dvorka/hstr/releases/download/${version}/hh-${version}-src.tgz";
+-    sha256 = "0w8is777fwq6r17zhl9xwrv9f7vanllzjiasx1pg6pxvppq7rh0x";
++    sha256 = "10njj0a3s5czv497wk3whka3gxr7vmhabs12vaw7kgb07h4ssnhg";
+   };
+ 
+   buildInputs = [ readline ncurses ];
