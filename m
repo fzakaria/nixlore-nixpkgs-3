@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picard-tools: 2.18.3 -> 2.18.4
-Date: Fri, 11 May 2018 09:09:37 +0000
-Message-ID: <40329.c388307689@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 09:09:38 +0000
+Message-ID: <40329.c388307692@nixpkgs.nixlore.dev>
 In-Reply-To: <40329@nixpkgs.nixlore.dev>
 References: <40329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40329#issuecomment-388307689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40329#issuecomment-388307692
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40329&attempt_id=4519658d-b492-422f-a7fd-f711d9bd32d7)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40329&attempt_id=8815c0a4-5617-4286-8596-4677225de6f7)
 
 Attempted: picard-tools
 
 Partial log (click to expand)
 ```
-building '/nix/store/vq2vhh90r25k7zimlkczzl64xyc9p433-picard.jar.drv'...
+building '/nix/store/2a9ml1z7vvam35bxy67a8wm8rsj6sxpi-picard.jar.drv'...
 
 trying https://github.com/broadinstitute/picard/releases/download/2.18.4/picard.jar
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-100   600    0   600    0     0   1115      0 --:--:-- --:--:-- --:--:--  1115
-100 12.6M  100 12.6M    0     0  3065k      0  0:00:04  0:00:04 --:--:-- 3646k
-building '/nix/store/9k6ayflpvs7wj9h7z7yz7dfnpjpy3c92-picard-tools-2.18.4.drv'...
+100   600    0   600    0     0   1382      0 --:--:-- --:--:-- --:--:--  1382
+100 12.6M  100 12.6M    0     0  2766k      0  0:00:04  0:00:04 --:--:-- 3259k
+building '/nix/store/625npc7msi0wkdz5lhdbpq2xljx4nsng-picard-tools-2.18.4.drv'...
 installing
-/nix/store/k62ym9i08d0w9sgmdjjfyy4lf2n9ig7p-picard-tools-2.18.4
+/nix/store/jjd9m3ab7b2w72x07nndvxdlgar37zpx-picard-tools-2.18.4
 ```
