@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init bulletml and rrootage
-Date: Wed, 09 May 2018 11:15:57 +0000
-Message-ID: <35482.c387706066@nixpkgs.nixlore.dev>
-In-Reply-To: <35482@nixpkgs.nixlore.dev>
-References: <35482@nixpkgs.nixlore.dev>
+Subject: Re: ncurses: file removed from server
+Date: Fri, 11 May 2018 14:14:35 +0000
+Message-ID: <35264.reopened.1526048075@nixpkgs.nixlore.dev>
+In-Reply-To: <35264@nixpkgs.nixlore.dev>
+References: <35264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35482#issuecomment-387706066
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35264
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The x86_64-linux failure is spurious.
-
-darwin says `ld: unknown option: -soname`. From what I found it seems to require -install_name instead of -soname
+Reopened.
