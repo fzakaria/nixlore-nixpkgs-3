@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hstr: 1.24 -> 1.25
-Date: Fri, 11 May 2018 14:17:59 +0000
-Message-ID: <40352.c388377277@nixpkgs.nixlore.dev>
-In-Reply-To: <40352@nixpkgs.nixlore.dev>
-References: <40352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.mail-parser: init at 3.3.1
+Date: Fri, 11 May 2018 14:19:32 +0000
+Message-ID: <40353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40352#issuecomment-388377277
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40353
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40352&attempt_id=0f596d70-a927-4097-9c21-71c3b219ef69)
+###### Motivation for this change
 
-Attempted: hstr
+mail-parser is not only a wrapper for email Python Standard Library. It gives an easy way to pass from raw mail to Python object.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25
-shrinking /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25/bin/hstr
-shrinking /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25/bin/hh
-gzipping man pages under /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25/bin
-patching script interpreter paths in /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25
-checking for references to /build in /nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25...
-/nix/store/i86rvgfqdkd1wyrpcy5y18yz1zpvlhb9-hstr-1.25
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40353
+base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
