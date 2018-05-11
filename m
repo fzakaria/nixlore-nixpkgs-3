@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.12.0 -> 2.13.0
-Date: Fri, 11 May 2018 09:13:40 +0000
-Message-ID: <40325.c388308628@nixpkgs.nixlore.dev>
-In-Reply-To: <40325@nixpkgs.nixlore.dev>
-References: <40325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: 4.1.1 -> 4.1.2
+Date: Fri, 11 May 2018 09:13:43 +0000
+Message-ID: <40328.c388308640@nixpkgs.nixlore.dev>
+In-Reply-To: <40328@nixpkgs.nixlore.dev>
+References: <40328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40325#issuecomment-388308628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40328#issuecomment-388308640
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40325&attempt_id=76149e0d-35d0-491b-a058-2ef4ae29246d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40328&attempt_id=bf617ae0-cef4-4ad3-8b01-cbc568cf93f9)
 
-Attempted: skrooge
+Attempted: powerdns
 
 Partial log (click to expand)
 ```
-[4738/17529] CXX obj/third_party/icu/bundled_icuuc/uhash_us.o
-[4739/17529] CXX obj/third_party/icu/bundled_icuuc/ucurr.o
-[4740/17529] CXX obj/third_party/icu/bundled_icuuc/uiter.o
-[4741/17529] CXX obj/third_party/icu/bundled_icuuc/udata.o
-[4742/17529] CXX obj/third_party/icu/bundled_icuuc/ustr_cnv.o
-[4743/17529] AR obj/third_party/angle/libtranslator.a
-[4744/17529] CXX obj/third_party/icu/bundled_icuuc/ulistformatter.o
-building of '/nix/store/j8zfhsjxn7vkm8lzps9202wa0skjnygx-qtwebengine-5.10.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/47213805xyssc1l94mfrpbjiqn2d3z1i-skrooge-2.13.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/47213805xyssc1l94mfrpbjiqn2d3z1i-skrooge-2.13.0.drv' failed
+shrinking /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/lib/pdns/libremotebackend.so
+shrinking /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/lib/pdns/librandombackend.so
+shrinking /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/sbin/pdns_server
+gzipping man pages under /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/lib  /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/bin  /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/sbin
+patching script interpreter paths in /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2
+checking for references to /build in /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2...
+moving /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/sbin/* to /nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2/bin
+/nix/store/wc0f44gmgaxq2qh1w1x9k3i8z0z7i304-powerdns-4.1.2
 ```
