@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.71.0 -> 0.72.0
-Date: Fri, 11 May 2018 14:47:05 +0000
-Message-ID: <40358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.71.0 -> 0.72.0
+Date: Fri, 11 May 2018 14:47:06 +0000
+Message-ID: <40358.patch.0de345285d97@nixpkgs.nixlore.dev>
+In-Reply-To: <40358@nixpkgs.nixlore.dev>
+References: <40358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40358/commits/0de345285d9727dcb77f7dc1056f4d3ee494e17b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +23,28 @@ These checks were done:
 - ran ‘/nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0/bin/flow version’ and found version 0.72.0
 - found 0.72.0 with grep in /nix/store/sxq54vh13q17bn31lsz9gszx4abr8qcc-flow-0.72.0
 - directory tree listing: https://gist.github.com/cf04036cc5756f0589397f496e3e5e87
-
-
-
-cc @puffnfresh @globin for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40358
-base-commit: 188fdf5bd06de23bd289e2617bb01fb51928fdf9
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 31bc1848d580..7ba4bbf25d12 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -4,14 +4,14 @@
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.71.0";
++  version = "0.72.0";
+   name = "flow-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "1z9qf3kahaincy3i3ynqx7gr1sf470ym8h690a0kc7ah5fwsyr5w";
++    sha256 = "1lfnl1crwkygzbv3l85n30dqsfz627xrnmn4z3zxh7lazir5h8b8";
+   };
+ 
+   installPhase = ''
