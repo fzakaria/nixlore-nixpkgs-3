@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-guest-agent: init module
-Date: Wed, 09 May 2018 23:22:52 +0000
-Message-ID: <39099.merged.1525908172@nixpkgs.nixlore.dev>
-In-Reply-To: <39099@nixpkgs.nixlore.dev>
-References: <39099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Fri, 11 May 2018 01:39:47 +0000
+Message-ID: <39482.c388234242@nixpkgs.nixlore.dev>
+In-Reply-To: <39482@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39099
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#issuecomment-388234242
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6f752c51ee69aa508995db509c5c70b1253f8f.
+I have some commits coming, don't pull please.
