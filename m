@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-iris: 3.17.5 -> 3.18.0
-Date: Fri, 11 May 2018 11:07:44 +0000
-Message-ID: <40336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-iris: 3.17.5 -> 3.18.0
+Date: Fri, 11 May 2018 11:07:45 +0000
+Message-ID: <40336.patch.c977bd493a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <40336@nixpkgs.nixlore.dev>
+References: <40336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40336/commits/c977bd493a5b65d03ac00d0c879a97b3d16427d8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.18.0 with grep in /nix/store/nldsjybf1v0fbjnbfgcknykr4q6fjq9c-Mopidy-Iris-3.18.0
 - directory tree listing: https://gist.github.com/0ad20de473538813e443e421603c7997
-
-
-
-cc @rvolosatovs for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40336
-base-commit: 2f6ac31deecbbc4e05b2cc4809f2a632bea07974
+ pkgs/applications/audio/mopidy/iris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index cfd2a4173da7..eb4dce814166 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.17.5";
++  version = "3.18.0";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "011bccvjy1rdrc43576hgfb7md404ziqmkam6na2z6v9km1b9gwr";
++    sha256 = "0j56pj7cqymdk22bjw33c9rz4n36k693gs3w6kg6y68as8l6qpvb";
+   };
+ 
+   propagatedBuildInputs = [
