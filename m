@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlink: 0.10.0 -> 0.12.1
-Date: Fri, 11 May 2018 06:49:59 +0000
-Message-ID: <40318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlink: 0.10.0 -> 0.12.1
+Date: Fri, 11 May 2018 06:50:00 +0000
+Message-ID: <40318.patch.f743a83a72d7@nixpkgs.nixlore.dev>
+In-Reply-To: <40318@nixpkgs.nixlore.dev>
+References: <40318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40318/commits/f743a83a72d745db477915c815e56f24fe70c694
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,11 +29,28 @@ These checks were done:
 - ran ‘/nix/store/7rxcwgcznrsqj6kkvrxi8j2ggjx3il4v-streamlink-0.12.1/bin/streamlink --version’ and found version 0.12.1
 - found 0.12.1 with grep in /nix/store/7rxcwgcznrsqj6kkvrxi8j2ggjx3il4v-streamlink-0.12.1
 - directory tree listing: https://gist.github.com/09fbfb8c035d471bd38a592acf455d9a
-
-
-
-cc @dezgeg @zraexy for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40318
-base-commit: 2230b07393b356907334abb7d5aafc8aadfcf457
+ pkgs/applications/video/streamlink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
+index 9ff54bd681f8..3f5f0c05c308 100644
+--- a/pkgs/applications/video/streamlink/default.nix
++++ b/pkgs/applications/video/streamlink/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, pythonPackages, fetchFromGitHub, rtmpdump, ffmpeg }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "0.10.0";
++  version = "0.12.1";
+   name = "streamlink-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "streamlink";
+     repo = "streamlink";
+     rev = "${version}";
+-    sha256 = "1p9gkwcvqlnv09ihqh71nh82nnmq9ybp1v8d8kd2vhkg1vm5ximn";
++    sha256 = "0r63fjp5qhnbp5kr4w2nn3gnj0wr0ik1pw1gyry8jl9rp2jq9db5";
+   };
+ 
+   checkInputs = with pythonPackages; [ pytest mock requests-mock ];
