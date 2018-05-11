@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
-Date: Fri, 11 May 2018 09:35:58 +0000
-Message-ID: <39536.rc187567042@nixpkgs.nixlore.dev>
+Date: Fri, 11 May 2018 09:39:03 +0000
+Message-ID: <39536.rc187567740@nixpkgs.nixlore.dev>
 In-Reply-To: <39536.rc187558120@nixpkgs.nixlore.dev>
 References: <39536@nixpkgs.nixlore.dev> <39536.rc187558120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r187567042
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r187567740
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,16 @@ Content-Transfer-Encoding: 8bit
 > -    "CONFDIR=/etc/iproute2"
 > +    "CONFDIR=/run/iproute2"
 
-I was looking for a way to unify the setting too but not sure how to do it. I just tried sthg but it fails. Any suggestion ? Thanks for your patience
+Yes I think you would do this like:
+
+```
+"CONFDIR=${config.iproute2.confdir or "/run/iproute2"}"
+```
+
+& then add config as an arg.
+
+Also add to your module implementation:
+
+```
+nixpkgs.config.iproute2.confdir = "/run/iproute2"
+```
