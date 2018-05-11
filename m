@@ -1,37 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NULL devices?
-Date: Fri, 11 May 2018 17:52:56 +0000
-Message-ID: <40374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: port to qt5
+Date: Fri, 11 May 2018 17:55:09 +0000
+Message-ID: <40371.c388438390@nixpkgs.nixlore.dev>
+In-Reply-To: <40371@nixpkgs.nixlore.dev>
+References: <40371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40374
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40371#issuecomment-388438390
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40371&attempt_id=7f3ef1e4-9577-432d-8018-cc285bc735ca)
+
+Attempted: git-cola
+
+Partial log (click to expand)
 ```
-[   21.729762] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
-[   21.743078] (NULL device *): hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[5828/17529] CC obj/third_party/ffmpeg/ffmpeg_internal/buffer.o
+[5829/17529] CXX obj/third_party/pdfium/fxge/cfx_gemodule.o
+[5830/17529] CC obj/third_party/ffmpeg/ffmpeg_internal/aac_parser.o
+[5831/17529] CXX obj/third_party/pdfium/fxge/cttfontdesc.o
+[5832/17529] CXX obj/services/service_manager/public/interfaces/interfaces_blink/service.mojom-blink.o
+[5833/17529] CC obj/third_party/ffmpeg/ffmpeg_internal/mux.o
+building of '/nix/store/j8zfhsjxn7vkm8lzps9202wa0skjnygx-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/gaqsi99f9grnn17860b8c9fip9543hym-python2.7-PyQt-5.10.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wn9d7l6ciya7dk0094a7ph5jyxr43a0j-git-cola-3.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/wn9d7l6ciya7dk0094a7ph5jyxr43a0j-git-cola-3.1.drv' failed
 ```
-
-Also, https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1666653. 
-
-Yes, it's "just a warning", but I think we can all agree that we do not want to see such things.
-
-### Steps to reproduce
-Unknown
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.18, NixOS, 18.03.git.45cd609 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - channels(coretemp): `"nixos-18.03.132192.ce0d9d638de"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40374
