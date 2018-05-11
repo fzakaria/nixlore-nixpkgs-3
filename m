@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cava: 0.6.0 -> 0.6.1
-Date: Fri, 11 May 2018 16:36:37 +0000
-Message-ID: <40372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cava: 0.6.0 -> 0.6.1
+Date: Fri, 11 May 2018 16:36:38 +0000
+Message-ID: <40372.patch.31c8d0f87935@nixpkgs.nixlore.dev>
+In-Reply-To: <40372@nixpkgs.nixlore.dev>
+References: <40372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40372/commits/31c8d0f879356910a7e3531b6307c28292efe6aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +22,29 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.6.1 with grep in /nix/store/vgyd88qajn21azx58dlgz6yqkkxdrjg2-cava-0.6.1
 - directory tree listing: https://gist.github.com/53f8a5084fe5a35d7a946122d848491f
-
-
-
-cc @offlinehacker @mirrexagon for testing
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40372
-base-commit: c4f5d559dad3f86071ddb8de02a9f3ed715d13b8
+ pkgs/applications/audio/cava/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
+index 1420627c02a0..439175b090a8 100644
+--- a/pkgs/applications/audio/cava/default.nix
++++ b/pkgs/applications/audio/cava/default.nix
+@@ -3,7 +3,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cava-${version}";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   buildInputs = [
+     alsaLib
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     owner = "karlstav";
+     repo = "cava";
+     rev = version;
+-    sha256 = "01maaq5pfd4a7zilgarwr1nl7jbqyrvir6w7ikchggsckrlk23wr";
++    sha256 = "1kvhqgijs29909w3sq9m0bslx2zxxn4b3i07kdz4hb0dqkppxpjy";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
