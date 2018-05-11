@@ -1,24 +1,15 @@
-From: "dasuxullebt" <dasuxullebt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Release Notes for 18.03 do not tell how to upgrade
-Date: Fri, 11 May 2018 13:55:11 +0000
-Message-ID: <40351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: fix icon path
+Date: Fri, 11 May 2018 13:55:25 +0000
+Message-ID: <40298.merged.1526046925@nixpkgs.nixlore.dev>
+In-Reply-To: <40298@nixpkgs.nixlore.dev>
+References: <40298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40351
-X-GitHub-Login: dasuxullebt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40298
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The [release notes for NixOS 18.03][1] are elaborate, but should contain a few lines where they tell which commands to use to actually upgrade.
-
-### Steps to reproduce
-
-Open browser, go to website.
-
-[1]:https://nixos.org/nixos/manual/release-notes.html#sec-release-18.03
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40351
+Merged into master as 5f8ee95642587a4186dacc0beb978193507d6255.
