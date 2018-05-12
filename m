@@ -1,15 +1,31 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet-svn: mark as broken
-Date: Sat, 12 May 2018 15:37:09 +0000
-Message-ID: <40401.c388563232@nixpkgs.nixlore.dev>
-In-Reply-To: <40401@nixpkgs.nixlore.dev>
-References: <40401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible: update point releases and unify build
+Date: Sat, 12 May 2018 15:37:46 +0000
+Message-ID: <40277.c388563259@nixpkgs.nixlore.dev>
+In-Reply-To: <40277@nixpkgs.nixlore.dev>
+References: <40277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40401#issuecomment-388563232
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277#issuecomment-388563259
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'll bump the git version a little bit more often. Maybe next year? ^_~
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40277&attempt_id=8a73381c-cc73-4639-b725-9ee56e2b4543)
+
+Attempted: ansible, ansible_2_4
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-config'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-connection'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-console'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-doc'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-galaxy'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-inventory'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-playbook'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-pull'...
+wrapping `/nix/store/55by1g9nl21i9q5s5f37mc2yn2c2gr42-python2.7-ansible-2.5.2/bin/ansible-vault'...
+```
