@@ -1,23 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] [18.03] firefox-{esr,} 60
-Date: Sat, 12 May 2018 09:03:08 +0000
-Message-ID: <40396.c388541359@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 09:03:12 +0000
+Message-ID: <40396.c388541362@nixpkgs.nixlore.dev>
 In-Reply-To: <40396@nixpkgs.nixlore.dev>
 References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396#issuecomment-388541359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396#issuecomment-388541362
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40396&attempt_id=baae2efa-3f57-47a2-92eb-175a2ee1fffd)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40396&attempt_id=eb8c2dd2-88a3-4ca0-a4ba-62ccde042d67)
 
 Attempted: nspr, nss
 
 Partial log (click to expand)
 ```
-/nix/store/ryhr1ljccqcnj7qrrwdb6xdqcmg0391s-nspr-4.19
-/nix/store/3mbff5r06yj5kbgysr7j7fh17bwgyjxq-nss-3.36.1
+patching file nss/lib/ckfw/pem/psession.c
+patching file nss/lib/ckfw/pem/pslot.c
+patching file nss/lib/ckfw/pem/ptoken.c
+patching file nss/lib/ckfw/pem/rsawrapr.c
+patching file nss/lib/ckfw/pem/util.c
+patching file lib/freebl/Makefile
+Hunk #1 FAILED at 522.
+1 out of 1 hunk FAILED -- saving rejects to file lib/freebl/Makefile.rej
+builder for '/nix/store/mzvc9r1dwgh07r1r61288q1q40bwvcb1-nss-3.36.1.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/mzvc9r1dwgh07r1r61288q1q40bwvcb1-nss-3.36.1.drv' failed
 ```
