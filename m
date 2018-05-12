@@ -1,29 +1,53 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsv: 0.12.2 -> 0.13.0
-Date: Sat, 12 May 2018 20:05:14 +0000
-Message-ID: <40408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsv: 0.12.2 -> 0.13.0
+Date: Sat, 12 May 2018 20:05:15 +0000
+Message-ID: <40408.patch.59844d7a6e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <40408@nixpkgs.nixlore.dev>
+References: <40408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40408/commits/59844d7a6e1a1fce86f7c9f5e0dada4a447e8f6e
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/xsv/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40408
-base-commit: 8e7f0bc862300e8d9b59f7c603faa330b8efcd1c
+diff --git a/pkgs/tools/text/xsv/default.nix b/pkgs/tools/text/xsv/default.nix
+index 23f172f4ebe1..960449cd0228 100644
+--- a/pkgs/tools/text/xsv/default.nix
++++ b/pkgs/tools/text/xsv/default.nix
+@@ -1,24 +1,22 @@
+ { stdenv, fetchFromGitHub, rustPlatform }:
+ 
+-with rustPlatform;
+-
+-buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   name = "xsv-${version}";
+-  version = "0.12.2";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BurntSushi";
+     repo = "xsv";
+-    rev = "${version}";
+-    sha256 = "0z1z3b6nzaid510jaikkawvpmv4kjphzz84p0hppq6vcp5jy00s2";
++    rev = version;
++    sha256 = "17v1nw36mrarrd5yv4xd3mpc1d7lvhd5786mqkzyyraf78pjg045";
+   };
+ 
+-  cargoSha256 = "0pdzh2xr40dgwravh3i58g602bpszj6c8inggzgmq2kfk8ck6rgj";
++  cargoSha256 = "1qk5wkjm3d4dz5fldlq7rjlm602v0l04hxrbar2j6vhcz9w2r4n6";
+ 
+   meta = with stdenv.lib; {
+     description = "A fast CSV toolkit written in Rust";
+     homepage = https://github.com/BurntSushi/xsv;
+-    license = with licenses; [ unlicense ];
++    license = with licenses; [ unlicense /* or */ mit ];
+     maintainers = [ maintainers.jgertm ];
+     platforms = platforms.all;
+   };
