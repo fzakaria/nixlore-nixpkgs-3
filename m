@@ -1,10 +1,12 @@
-From: "akazakov" <akazakov@users.noreply.github.com>
+From: "Artem Kazakov" <kazakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pants: 1.5.0 -> 1.6.0
-Date: Sat, 12 May 2018 14:42:25 +0000
-Message-ID: <40403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update pants to 1.6.0
+Date: Sat, 12 May 2018 14:42:26 +0000
+Message-ID: <40403.patch.fbe7ebca5fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <40403@nixpkgs.nixlore.dev>
+References: <40403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40403/commits/fbe7ebca5fc0f26acee161c45d075bdbdff4204b
 X-GitHub-Login: akazakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Also fixing the missing dependency (wheel). Not sure when this
 got broken, but 1.5.0 did not work either.
-
-###### Motivation for this change
-Update pantsbuild to the latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/pants/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40403
-base-commit: 6a0ec8d8ccac1d58347ebad8d6efe6c994544eab
+diff --git a/pkgs/development/tools/build-managers/pants/default.nix b/pkgs/development/tools/build-managers/pants/default.nix
+index 54e6d38f716a..b99bc4f6b758 100644
+--- a/pkgs/development/tools/build-managers/pants/default.nix
++++ b/pkgs/development/tools/build-managers/pants/default.nix
+@@ -4,7 +4,7 @@ with stdenv.lib;
+ with pythonPackages;
+ 
+ let
+-  version = "1.5.0";
++  version = "1.6.0";
+ in buildPythonApplication rec {
+   inherit version;
+   pname = "pantsbuild.pants";
+@@ -12,7 +12,7 @@ in buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7c0a1206594c615fce0a7f6daa4ea1028645bc20afa5599c2cf0ad7c06223fa7";
++    sha256 = "0ahvcj33xribypgyh515mb3ack1djr0cq27nlyk0qhwgwv6acfnj";
+   };
+ 
+   prePatch = ''
+@@ -27,7 +27,7 @@ in buildPythonApplication rec {
+     twitter-common-collections setproctitle ansicolors packaging pathspec
+     scandir twitter-common-dirutil psutil requests pystache pex docutils
+     markdown pygments twitter-common-confluence fasteners pywatchman
+-    futures cffi subprocess32 contextlib2 faulthandler pyopenssl
++    futures cffi subprocess32 contextlib2 faulthandler pyopenssl wheel
+   ];
+ 
+   meta = {
