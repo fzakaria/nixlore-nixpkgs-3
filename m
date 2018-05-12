@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch --upgrade goes to tty1
-Date: Sat, 12 May 2018 00:13:58 +0000
-Message-ID: <39791.c388515037@nixpkgs.nixlore.dev>
-In-Reply-To: <39791@nixpkgs.nixlore.dev>
-References: <39791@nixpkgs.nixlore.dev>
+Subject: Re: User environment not updating to system binaries/libraries (persistent)
+Date: Sat, 12 May 2018 11:27:28 +0000
+Message-ID: <39955.c388548623@nixpkgs.nixlore.dev>
+In-Reply-To: <39955@nixpkgs.nixlore.dev>
+References: <39955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39791#issuecomment-388515037
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39955#issuecomment-388548623
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks @primeos!
-Would you like me to test this, and if so, how?
+I suspect using sandboxing would "solve" such issues.
