@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig warning: "/etc/fonts/fonts.conf": blank doesn't take any effect anymore
-Date: Sat, 12 May 2018 07:59:20 +0000
-Message-ID: <40219.c388538264@nixpkgs.nixlore.dev>
-In-Reply-To: <40219@nixpkgs.nixlore.dev>
-References: <40219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmd,dtools,dub: 2.079.0 -> 2.079.1 and wrap ldc2 binary with $CC
+Date: Sat, 12 May 2018 08:56:53 +0000
+Message-ID: <40228.c388541069@nixpkgs.nixlore.dev>
+In-Reply-To: <40228@nixpkgs.nixlore.dev>
+References: <40228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40219#issuecomment-388538264
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40228#issuecomment-388541069
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, any fontconfig without our patches would look into `/etc/fonts/fonts.conf` instead (regardless of version).  That would affect packages that bundle it, be it in binary or source form.
+> The error
+warning: path '/nix/store/540f42qs5p6xsrvbhkr1j0v60clh066b-phobosUnittests-2.067.1' claims to be content-addressed but isn't error: unexpected end-of-file
+was first mentioned in #39951. -> cc @voobscout
+
+This seems to be a regression in nix. Opened https://github.com/NixOS/nix/issues/2155 for it.
