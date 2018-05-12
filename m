@@ -1,203 +1,217 @@
 From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/datadog-agent: Refactor to allow arbitrary check configs
-Date: Sat, 12 May 2018 13:03:27 +0000
-Message-ID: <40399.patch.5a07bb2fc7b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] dd-agent: Simplify inclusion of additional Datadog core integrations
+Date: Sat, 12 May 2018 13:03:28 +0000
+Message-ID: <40399.patch.924016f45f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399/commits/5a07bb2fc7b743d3fea1c9e42a49f622a5ac5532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399/commits/924016f45f0fbe61b6a0db97ce9f2b41b8645dda
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors the datadog-agent (i.e. V6) module to let users configure
-arbitrary checks, not just a limited set, without having to resort to
-linking the files manually and updating the systemd unit.
+Refactors the process used to build the Datadog core integrations to
+be more easily extensible with integrations other than the ones built
+and installed by default.
 
-Checks are now configured via a `services.datadog-agent.checks` option
-which takes an attribute set in which the keys refer directly to
-Datadog check names, and the values are attribute sets representing
-Datadog's configuration structure.
+Documentation has been added in relevant parts of the module to
+describe how the process works.
 
-With this mechanism users can configure arbitrary integrations, for
-example for the `ntp`-check, simply by saying:
+As a high-level overview:
 
-    services.datadog-agent.checks.ntp = {
-      init_config = null;
-      # ... other check configuration options as per Datadog
-      # documentation
+The `datadog-integrations-core` attribute in the top-level package set
+now accepts an extra parameter.
+
+This parameter is an attribute set where each key is the name of a
+Datadog integration as it appears in Datadog's integrations-core
+repository[1], and the value is a function that receives the Python
+package set and returns the required dependencies of this integration.
+
+For example:
+
+    datadog-integrations-core {
+      ntp = (ps: [ ps.ntplib ]);
     };
 
-The previous check-specific configuration options for non-default
-checks have been removed. Disk & network check configuration options
-have been kept rather than making them a `default`-value of the
-`checks`-option because they will be overridden by user-configurations
-in that case.
+This would build the default integrations and, additionally, the `ntp`
+integration.
 
-Relates to NixOS/nixpkgs#40399.
+To support passing the modified Python environment to the
+datadog-agent itself, the `python` key has been moved inside of the
+derivation which means that it will be made overridable.
+
+This relates to NixOS/nixpkgs#40399.
+
+[1]: https://github.com/DataDog/integrations-core
 ---
- .../services/monitoring/datadog-agent.nix     | 119 +++++++++---------
- 1 file changed, 63 insertions(+), 56 deletions(-)
+ pkgs/tools/networking/dd-agent/6.nix          |   5 +-
+ .../networking/dd-agent/integrations-core.nix | 101 +++++++++++-------
+ pkgs/top-level/all-packages.nix               |   5 +-
+ 3 files changed, 69 insertions(+), 42 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-index 65bc7da4e5dd..6b7359934f5c 100644
---- a/nixos/modules/services/monitoring/datadog-agent.nix
-+++ b/nixos/modules/services/monitoring/datadog-agent.nix
-@@ -18,21 +18,25 @@ let
-   // optionalAttrs (cfg.tags != null ) { tags = concatStringsSep ", " cfg.tags; }
-   // cfg.extraConfig;
+diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
+index be5f016c187b..56a71595cea7 100644
+--- a/pkgs/tools/networking/dd-agent/6.nix
++++ b/pkgs/tools/networking/dd-agent/6.nix
+@@ -1,8 +1,6 @@
+ { stdenv, fetchFromGitHub, buildGoPackage, makeWrapper, pythonPackages, pkgconfig }:
  
--  makeConfigDir = entries: mapAttrsToList (name: conf: {
--    source = pkgs.writeText (baseNameOf name) (builtins.toJSON conf);
--    target = "datadog-agent/" + name;
--  }) (filterAttrs (name: conf: conf != null) entries);
+ let
+-  inherit (pythonPackages) python;
 -
--  etcfiles = makeConfigDir
--    { "datadog.yaml" = ddConf;
--      "conf.d/disk.yaml" = cfg.diskConfig;
--      "conf.d/network.yaml" = cfg.networkConfig;
--      "conf.d/postgres.d/conf.yaml" = cfg.postgresqlConfig;
--      "conf.d/nginx.d/conf.yaml" = cfg.nginxConfig;
--      "conf.d/mongo.d/conf.yaml" = cfg.mongoConfig;
--      "conf.d/process.yaml" = cfg.processConfig;
--      "conf.d/jmx.yaml" = cfg.jmxConfig;
--    };
-+  # Generate Datadog configuration files for each configured checks.
-+  # This works because check configurations have predictable paths,
-+  # and because JSON is a valid subset of YAML.
-+  makeCheckConfigs = entries: mapAttrsToList (name: conf: {
-+    source = pkgs.writeText "${name}-check-conf.yaml" (builtins.toJSON conf);
-+    target = "datadog-agent/conf.d/${name}.d/conf.yaml";
-+  }) entries;
-+
-+  defaultChecks = {
-+    disk = cfg.diskCheck;
-+    network = cfg.networkCheck;
-+  };
-+
-+  # Assemble all check configurations and the top-level agent
-+  # configuration.
-+  etcfiles = with pkgs; with builtins; [{
-+    source = writeText "datadog.yaml" (toJSON ddConf);
-+    target = "datadog-agent/datadog.yaml";
-+  }] ++ makeCheckConfigs (cfg.checks // defaultChecks);
+   # keep this in sync with github.com/DataDog/agent-payload dependency
+   payloadVersion = "4.7";
  
- in {
-   options.services.datadog-agent = {
-@@ -93,62 +97,65 @@ in {
-       '';
-      };
+@@ -27,6 +25,9 @@ in buildGoPackage rec {
+   goDeps = ./deps.nix;
+   goPackagePath = "github.com/${owner}/${repo}";
  
--    diskConfig = mkOption {
-+    checks = mkOption {
-+      description = ''
-+        Configuration for all Datadog checks. Keys of this attribute
-+        set will be used as the name of the check to create the
-+        appropriate configuration in `conf.d/$check.d/conf.yaml`.
++  # Explicitly set this here to allow it to be overridden.
++  python = pythonPackages.python;
 +
-+        The configuration is converted into JSON from the plain Nix
-+        language configuration, meaning that you should write
-+        configuration adhering to Datadog's documentation - but in Nix
-+        language.
-+
-+        Refer to the implementation of this module (specifically the
-+        definition of `defaultChecks`) for an example.
-+
-+        Note: The 'disk' and 'network' check are configured in
-+        separate options because they exist by default. Attempting to
-+        override their configuration here will have no effect.
-+      '';
-+
-+      example = {
-+        http_check = {
-+          init_config = null; # sic!
-+          instances = [
-+            {
-+              name = "some-service";
-+              url = "http://localhost:1337/healthz";
-+              tags = [ "some-service" ];
-+            }
-+          ];
-+        };
-+      };
-+
-+      default = {};
-+
-+      # sic! The structure of the values is up to the check, so we can
-+      # not usefully constrain the type further.
-+      type = with types; attrsOf attrs;
-+    };
-+
-+    diskCheck = mkOption {
-       description = "Disk check config";
-       type = types.attrs;
-       default = {
-         init_config = {};
-         instances = [ { use-mount = "no"; } ];
-       };
--     };
-+    };
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
+   PKG_CONFIG_PATH = "${python}/lib/pkgconfig";
  
--    networkConfig = mkOption {
-+    networkCheck = mkOption {
-       description = "Network check config";
-       type = types.attrs;
-       default = {
-         init_config = {};
-         # Network check only supports one configured instance
-         instances = [ { collect_connection_state = false;
--                        excluded_interfaces = [ "lo" "lo0" ]; } ];
-+          excluded_interfaces = [ "lo" "lo0" ]; } ];
-       };
-     };
--
--    postgresqlConfig = mkOption {
--      description = "Datadog PostgreSQL integration configuration";
--      default = null;
--      type = types.nullOr types.attrs;
--    };
--
--    nginxConfig = mkOption {
--      description = "Datadog nginx integration configuration";
--      default = null;
--      type = types.nullOr types.attrs;
--    };
--
--    mongoConfig = mkOption {
--      description = "MongoDB integration configuration";
--      default = null;
--      type = types.nullOr types.attrs;
--    };
--
--    jmxConfig = mkOption {
--      description = "JMX integration configuration";
--      default = null;
--      type = types.nullOr types.attrs;
--    };
--
--    processConfig = mkOption {
--      description = ''
--        Process integration configuration
--
--        See http://docs.datadoghq.com/integrations/process/
--      '';
--      default = null;
--      type = types.nullOr types.attrs;
--    };
--
+diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
+index 2efc82473690..9212209e775b 100644
+--- a/pkgs/tools/networking/dd-agent/integrations-core.nix
++++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
+@@ -1,7 +1,39 @@
+-{ pkgs
+-, python
+-, overrides ? (self: super: {})
+-}:
++# The declarations in this file build the Datadog agent's core
++# integrations. These integrations are tracked in a separate
++# repository[1] outside of the agent's primary repository and provide
++# checks for various kinds of services.
++#
++# Not all services are relevant for all users, however. As some of
++# them depend on various tools and Python packages it is nonsensical
++# to build *all* integrations by default.
++#
++# A set of default integrations is defined and built either way.
++# Additional integrations can be specified by overriding
++# `extraIntegrations` in datadog-integrations-core.
++#
++# In practice the syntax for using this with additional integrations
++# is not the most beautiful, but it works. For example to use
++# datadog-agent from the top-level with the `ntp`-integration
++# included, one could say:
++#
++# let
++#   integrationsWithNtp = datadog-integrations-core {
++#     # Extra integrations map from the integration name (as in the
++#     # integrations-core repository) to a function that receives the
++#     # Python package set and returns the required dependencies.g
++#     ntp = (ps: [ ps.ntplib ]);
++#   };
++#
++# in ddAgentWithNtp = datadog-agent.overrideAttrs(_ : {
++#   python = integrationsWithNtp.python;
++# });
++#
++# The NixOS module 'datadog-agent' provides a simplified interface to
++# this. Please see the module itself for more information.
++#
++# [1]: https://github.com/DataDog/integrations-core
++
++{ pkgs, python, extraIntegrations ? {} }:
+ 
+ with pkgs.lib;
+ 
+@@ -14,6 +46,7 @@ let
    };
+   version = "git-2018-05-27";
+ 
++  # Build helper to build a single datadog integration package.
+   buildIntegration = { pname, ... }@args: python.pkgs.buildPythonPackage (args // {
+     inherit src version;
+     name = "datadog-integration-${pname}-${version}";
+@@ -27,40 +60,32 @@ let
+     doCheck = false;
+   });
+ 
+-  packages = (self: {
+-    python = python.withPackages (ps: with self; [ disk network postgres nginx mongo ]);
 -
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package pkgs.sysstat pkgs.procps ];
+-    datadog_checks_base = buildIntegration {
+-      pname = "checks-base";
+-      sourceRoot = "datadog_checks_base";
+-      propagatedBuildInputs = with self; with python.pkgs; [ requests protobuf prometheus_client uuid simplejson uptime ];
+-    };
+-
+-    disk = buildIntegration {
+-      pname = "disk";
+-      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base psutil ];
+-    };
+-
+-    network = buildIntegration {
+-      pname = "network";
+-      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base psutil ];
+-    };
+-
+-    postgres = buildIntegration {
+-      pname = "postgres";
+-      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base pg8000 psycopg2 ];
+-    };
+-
+-    nginx = buildIntegration {
+-      pname = "nginx";
+-      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base ];
+-    };
++  # Base package depended on by all other integrations.
++  datadog_checks_base = buildIntegration {
++    pname = "checks-base";
++    sourceRoot = "datadog_checks_base";
++    propagatedBuildInputs = with python.pkgs; [
++      requests protobuf prometheus_client uuid simplejson uptime
++    ];
++  };
  
-@@ -189,7 +196,7 @@ in {
-         serviceConfig.PermissionsStartOnly = true;
-       };
+-    mongo = buildIntegration {
+-      pname = "mongo";
+-      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base pymongo ];
+-    };
++  # Default integrations that should be built:
++  defaultIntegrations = {
++    disk     = (ps: [ ps.psutil ]);
++    mongo    = (ps: [ ps.pymongo ]);
++    network  = (ps: [ ps.psutil ]);
++    nginx    = (ps: []);
++    postgres = (ps: with ps; [ pg8000 psycopg2 ]);
++  };
  
--      dd-jmxfetch = lib.mkIf (cfg.jmxConfig != null) (makeService {
-+      dd-jmxfetch = lib.mkIf (lib.hasAttr "jmx" cfg.checks) (makeService {
-         description = "Datadog JMX Fetcher";
-         path = [ cfg.package pkgs.python pkgs.sysstat pkgs.procps pkgs.jdk ];
-         serviceConfig.ExecStart = "${cfg.package}/bin/dd-jmxfetch";
+-  });
++  # All integrations (default + extra):
++  integrations = defaultIntegrations // extraIntegrations;
++  builtIntegrations = mapAttrs (pname: fdeps: buildIntegration {
++    inherit pname;
++    propagatedBuildInputs = (fdeps python.pkgs) ++ [ datadog_checks_base ];
++  }) integrations;
+ 
+-in fix' (extends overrides packages)
++in builtIntegrations // {
++  inherit datadog_checks_base;
++  python = python.withPackages (_: (attrValues builtIntegrations));
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 323a5daab3cc..3d50a280ac5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15674,10 +15674,11 @@ with pkgs;
+ 
+   dd-agent = callPackage ../tools/networking/dd-agent/5.nix { };
+   datadog-agent = callPackage ../tools/networking/dd-agent/6.nix {
+-    pythonPackages = datadog-integrations-core;
++    pythonPackages = datadog-integrations-core {};
+   };
+-  datadog-integrations-core = callPackage ../tools/networking/dd-agent/integrations-core.nix {
++  datadog-integrations-core = extras: callPackage ../tools/networking/dd-agent/integrations-core.nix {
+     python = python27;
++    extraIntegrations = extras;
+   };
+ 
+   ddgr = callPackage ../applications/misc/ddgr { };
