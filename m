@@ -1,33 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [18.03] firefox-{esr,} 60
-Date: Sat, 12 May 2018 08:13:05 +0000
-Message-ID: <40396@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] sqlite: 3.21.0 -> 3.22.0
+Date: Sat, 12 May 2018 08:13:06 +0000
+Message-ID: <40396.patch.f0ee54f751a5@nixpkgs.nixlore.dev>
+In-Reply-To: <40396@nixpkgs.nixlore.dev>
+References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/f0ee54f751a5b68f6adb3217ac3ff4395dc87f35
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #40006
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6450c1941991c219e4388a69328e050c65cd861f)
 ---
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40396
-base-commit: 7dde6517ebfa404e70b353f2062b9e72f5fc15e4
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 0625183fb7de..95a32c62a726 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -3,11 +3,11 @@
+ assert interactive -> readline != null && ncurses != null;
+ 
+ stdenv.mkDerivation {
+-  name = "sqlite-3.21.0";
++  name = "sqlite-3.22.0";
+ 
+   src = fetchurl {
+-    url = "http://sqlite.org/2017/sqlite-autoconf-3210000.tar.gz";
+-    sha256 = "1qxvzdjwzw6k0kqjfabj86rnq87xdbwbca7laxxdhnh0fmkm3pfp";
++    url = "http://sqlite.org/2018/sqlite-autoconf-3220000.tar.gz";
++    sha256 = "04n6hnw2g818d7r92cp2608kd5mhzyysy83k29kbq1mp709an918";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
