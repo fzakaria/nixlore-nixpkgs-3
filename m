@@ -1,22 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] truffleHog: init at 2.0.91
-Date: Sat, 12 May 2018 04:25:34 +0000
-Message-ID: <40391.rc187763914@nixpkgs.nixlore.dev>
-In-Reply-To: <40391.patch.3fc1694e8ae7@nixpkgs.nixlore.dev>
-References: <40391@nixpkgs.nixlore.dev> <40391.patch.3fc1694e8ae7@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 04:25:57 +0000
+Message-ID: <40391.rc187763920@nixpkgs.nixlore.dev>
+In-Reply-To: <40391.patch.5efce7c43d26@nixpkgs.nixlore.dev>
+References: <40391@nixpkgs.nixlore.dev> <40391.patch.5efce7c43d26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#discussion_r187763914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#discussion_r187763920
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21110,6 +21110,8 @@ with pkgs;
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2843,20 +2843,39 @@ in {
+> [...]
+> +    src = self.fetchPypi {
+> +      inherit pname version;
+> +      sha256 = "0a9in1jfv9ssxhckl6sasw45bhm762y2r5ikgb2pk2g8yqdc6z64";
+>      };
 >  
->    tup = callPackage ../development/tools/build-managers/tup { };
->  
-> +  truffleHog = python3.pkgs.callPackage ../tools/security/truffleHog { };
+> -    buildInputs = with self; [ mock nose ];
+> -    propagatedBuildInputs = with self; [ gitdb ];
+> +    buildInputs = with self; [ mock nose ddt ];
 
-Please pass `python3` or `python3Packages` as an argument instead. This will allow overriding of specific dependencies' versions if necessary.
+`checkInputs`
