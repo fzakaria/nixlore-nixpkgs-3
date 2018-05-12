@@ -1,23 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rprospero" <rprospero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sat, 12 May 2018 22:58:50 +0000
-Message-ID: <40393.rc187785082@nixpkgs.nixlore.dev>
-In-Reply-To: <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev> <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sasmodels: fix build
+Date: Sat, 12 May 2018 23:02:39 +0000
+Message-ID: <40381.c388589239@nixpkgs.nixlore.dev>
+In-Reply-To: <40381@nixpkgs.nixlore.dev>
+References: <40381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r187785082
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40381#issuecomment-388589239
+X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-> @@ -1,14 +1,18 @@
->  { stdenv, appleDerivation }:
->  
->  appleDerivation {
-> -  preConfigure = "cd libiconv";
-> +  preConfigure = "cd libiconv" #TODO: This `cd` should be in postUnpack, not preConfigure; otherwise, autoreconfHook breaks
-
-This TODO is done on staging.
+I'll try and figure out what's going on with sasview this week.
