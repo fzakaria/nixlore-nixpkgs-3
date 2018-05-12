@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 1.8.0 -> 1.9.0
-Date: Sat, 12 May 2018 13:24:24 +0000
-Message-ID: <38731.c388555026@nixpkgs.nixlore.dev>
-In-Reply-To: <38731@nixpkgs.nixlore.dev>
-References: <38731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus-glib: 0.108 -> 0.110
+Date: Sat, 12 May 2018 13:52:56 +0000
+Message-ID: <38736.c388556785@nixpkgs.nixlore.dev>
+In-Reply-To: <38736@nixpkgs.nixlore.dev>
+References: <38736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38731#issuecomment-388555026
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38736#issuecomment-388556785
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous versions did build fine on Darwin (https://hydra.nixos.org/build/72585478/nixlog/2)
+@jtojnar Since it's deprecated anyway, why bother with an update? I think this can be closed.
