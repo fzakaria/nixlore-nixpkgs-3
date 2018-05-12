@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.30.1
-Date: Sat, 12 May 2018 14:04:48 +0000
-Message-ID: <39530.r119627271@nixpkgs.nixlore.dev>
-In-Reply-To: <39530@nixpkgs.nixlore.dev>
-References: <39530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
+Date: Sat, 12 May 2018 15:28:10 +0000
+Message-ID: <39536.c388562678@nixpkgs.nixlore.dev>
+In-Reply-To: <39536@nixpkgs.nixlore.dev>
+References: <39536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39530#pullrequestreview-119627271
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#issuecomment-388562678
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@matthewbauer is that conform to what you requested, if yes feel free to squash & merge.
+many packets depend on iproute so I am interested in having this small change upstream.
