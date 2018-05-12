@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Ghcjs 8.2 & 8.4
-Date: Sat, 12 May 2018 06:34:08 +0000
-Message-ID: <40392.c388534278@nixpkgs.nixlore.dev>
-In-Reply-To: <40392@nixpkgs.nixlore.dev>
-References: <40392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 0.68.1 -> 0.69.0
+Date: Sat, 12 May 2018 06:47:30 +0000
+Message-ID: <40375.c388534883@nixpkgs.nixlore.dev>
+In-Reply-To: <40375@nixpkgs.nixlore.dev>
+References: <40375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40392#issuecomment-388534278
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40375#issuecomment-388534883
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems rebasing caused the build to fail.
+> colorlog is only used by the check_config script. Do you need this?
+
+I don't, but I have used it - I think it makes sense to have it working to ease things for new users.
