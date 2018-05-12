@@ -1,15 +1,15 @@
-From: "jcrben" <jcrben@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Test Failures (ZTF) for NixOS 18.09
-Date: Sat, 12 May 2018 01:34:29 +0000
-Message-ID: <40145.c388521159@nixpkgs.nixlore.dev>
-In-Reply-To: <40145@nixpkgs.nixlore.dev>
-References: <40145@nixpkgs.nixlore.dev>
+Subject: Re: XQuartz fails to build
+Date: Sat, 12 May 2018 04:59:42 +0000
+Message-ID: <40196.closed.1526101182@nixpkgs.nixlore.dev>
+In-Reply-To: <40196@nixpkgs.nixlore.dev>
+References: <40196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40145#issuecomment-388521159
-X-GitHub-Login: jcrben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40196
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this discussion could be consolidated with https://github.com/NixOS/nixpkgs/issues/40257?
+Closed.
