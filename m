@@ -1,35 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materia-theme: unset $name in install script
-Date: Sat, 12 May 2018 21:27:00 +0000
-Message-ID: <40409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materia-theme: unset $name in install script
+Date: Sat, 12 May 2018 21:27:01 +0000
+Message-ID: <40409.patch.70ef1faa253d@nixpkgs.nixlore.dev>
+In-Reply-To: <40409@nixpkgs.nixlore.dev>
+References: <40409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409/commits/70ef1faa253d635b0d492406363ceb7f472041e5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- `install.sh` uses a global environment variable called `name`, if defined,
+- install.sh uses a global environment variable called $name, if defined,
 to name the theme. This is an issue because nix sets this variable to
 the package name.
 
-- Replace `gnome-themes-standard` with `gnome-themes-extra`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Replace gnome-themes-standard to gnome-themes-extra.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40409
-base-commit: 2a613506af060d17ef26fea9e363403fdd820b7c
+ pkgs/misc/themes/materia-theme/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/materia-theme/default.nix b/pkgs/misc/themes/materia-theme/default.nix
+index 69a874d07c3f..4b6d364a8569 100644
+--- a/pkgs/misc/themes/materia-theme/default.nix
++++ b/pkgs/misc/themes/materia-theme/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ gnome3.glib libxml2 bc ];
+ 
+-  buildInputs = [ gnome3.gnome-themes-standard gdk_pixbuf librsvg ];
++  buildInputs = [ gnome3.gnome-themes-extra gdk_pixbuf librsvg ];
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
+@@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
+       -e "s|if .*which gnome-shell.*;|if true;|" \
+       -e "s|CURRENT_GS_VERSION=.*$|CURRENT_GS_VERSION=${gnome3.version}|"
+     mkdir -p $out/share/themes
+-    ./install.sh --dest $out/share/themes
++    # name is used internally by the package installation script
++    name= ./install.sh --dest $out/share/themes
+     rm $out/share/themes/*/COPYING
+   '';
+ 
