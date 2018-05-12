@@ -1,38 +1,34 @@
-From: "volth" <volth@webmaster.ms>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] sqlite: 3.21.0 -> 3.22.0
-Date: Sat, 12 May 2018 08:13:06 +0000
-Message-ID: <40396.patch.f0ee54f751a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] sqlite: Raising max variable number and max expr depth values
+Date: Sat, 12 May 2018 08:13:07 +0000
+Message-ID: <40396.patch.b10689510bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <40396@nixpkgs.nixlore.dev>
 References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/f0ee54f751a5b68f6adb3217ac3ff4395dc87f35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/b10689510bf1ff94a595167519af708fc99c053d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6450c1941991c219e4388a69328e050c65cd861f)
+fixes #36293
+
+(cherry picked from commit fe5f012d074e9d7fb332288b53bd90b8587bf134)
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 0625183fb7de..95a32c62a726 100644
+index 95a32c62a726..b8b7d0c701dd 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -3,11 +3,11 @@
- assert interactive -> readline != null && ncurses != null;
+@@ -31,6 +31,8 @@ stdenv.mkDerivation {
+     "-DSQLITE_ENABLE_UNLOCK_NOTIFY"
+     "-DSQLITE_SOUNDEX"
+     "-DSQLITE_SECURE_DELETE"
++    "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
++    "-DSQLITE_MAX_EXPR_DEPTH=10000"
+   ];
  
- stdenv.mkDerivation {
--  name = "sqlite-3.21.0";
-+  name = "sqlite-3.22.0";
- 
-   src = fetchurl {
--    url = "http://sqlite.org/2017/sqlite-autoconf-3210000.tar.gz";
--    sha256 = "1qxvzdjwzw6k0kqjfabj86rnq87xdbwbca7laxxdhnh0fmkm3pfp";
-+    url = "http://sqlite.org/2018/sqlite-autoconf-3220000.tar.gz";
-+    sha256 = "04n6hnw2g818d7r92cp2608kd5mhzyysy83k29kbq1mp709an918";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+   # Test for features which may not be available at compile time
