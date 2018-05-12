@@ -1,51 +1,31 @@
-From: "Artem Kazakov" <kazakov@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update pants to 1.6.0
-Date: Sat, 12 May 2018 14:42:26 +0000
-Message-ID: <40403.patch.fbe7ebca5fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <40403@nixpkgs.nixlore.dev>
-References: <40403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libraw: 0.18.7 -> 0.18.11 [18.03]
+Date: Sat, 12 May 2018 14:46:34 +0000
+Message-ID: <40402.c388560037@nixpkgs.nixlore.dev>
+In-Reply-To: <40402@nixpkgs.nixlore.dev>
+References: <40402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40403/commits/fbe7ebca5fc0f26acee161c45d075bdbdff4204b
-X-GitHub-Login: akazakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40402#issuecomment-388560037
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixing the missing dependency (wheel). Not sure when this
-got broken, but 1.5.0 did not work either.
----
- pkgs/development/tools/build-managers/pants/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40402&attempt_id=d8bc0dd7-a8ab-45c4-8940-8384710891b8)
 
-diff --git a/pkgs/development/tools/build-managers/pants/default.nix b/pkgs/development/tools/build-managers/pants/default.nix
-index 54e6d38f716a..b99bc4f6b758 100644
---- a/pkgs/development/tools/build-managers/pants/default.nix
-+++ b/pkgs/development/tools/build-managers/pants/default.nix
-@@ -4,7 +4,7 @@ with stdenv.lib;
- with pythonPackages;
- 
- let
--  version = "1.5.0";
-+  version = "1.6.0";
- in buildPythonApplication rec {
-   inherit version;
-   pname = "pantsbuild.pants";
-@@ -12,7 +12,7 @@ in buildPythonApplication rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7c0a1206594c615fce0a7f6daa4ea1028645bc20afa5599c2cf0ad7c06223fa7";
-+    sha256 = "0ahvcj33xribypgyh515mb3ack1djr0cq27nlyk0qhwgwv6acfnj";
-   };
- 
-   prePatch = ''
-@@ -27,7 +27,7 @@ in buildPythonApplication rec {
-     twitter-common-collections setproctitle ansicolors packaging pathspec
-     scandir twitter-common-dirutil psutil requests pystache pex docutils
-     markdown pygments twitter-common-confluence fasteners pywatchman
--    futures cffi subprocess32 contextlib2 faulthandler pyopenssl
-+    futures cffi subprocess32 contextlib2 faulthandler pyopenssl wheel
-   ];
- 
-   meta = {
+Attempted: libraw, krita, shotwell, gthumb, nomacs
+
+Partial log (click to expand)
+```
+[1458/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/Shared/SharedStringHashTableReadOnly.cpp.o
+[1459/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/Shared/SharedStringHashTable.cpp.o
+[1460/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/NetworkSession.cpp.o
+[1461/2153] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/Platform/IPC/ArgumentCoders.cpp.o
+building of '/nix/store/3hhn75x4kvkk4wl7lvn9fnynqynl01ax-webkitgtk-2.20.2.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/wjs7aip8qbgnqvrfqpgsagqn7b8hf41i-gnome-online-accounts-3.26.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/4dzmjf5g4d3wmp8s0xbps1i369429hw2-gthumb-3.6.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/g3nm37bcsi867mk084vs4nfk875b7dl5-libgdata-0.17.9.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/53j1q3pbxgdxgq08ya9fw0sk2skvr1v3-shotwell-0.27.4.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/4dzmjf5g4d3wmp8s0xbps1i369429hw2-gthumb-3.6.0.drv', '/nix/store/53j1q3pbxgdxgq08ya9fw0sk2skvr1v3-shotwell-0.27.4.drv', '/nix/store/k9yspzcijxjd6q43n2gsfr8k4szkcdip-krita-3.3.3.drv' failed
+```
