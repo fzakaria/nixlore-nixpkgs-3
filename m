@@ -1,15 +1,31 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
-Date: Sat, 12 May 2018 06:29:01 +0000
-Message-ID: <40356.c388534040@nixpkgs.nixlore.dev>
-In-Reply-To: <40356@nixpkgs.nixlore.dev>
-References: <40356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable tests in language-nix
+Date: Sat, 12 May 2018 06:30:59 +0000
+Message-ID: <40394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-388534040
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40394
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely sure how to disable hardening for only tests... but hopefully I did it correctly now.
+They currently fail on 32-bit linux
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40394
+base-commit: c839771129f17cad501effb6676b0e0cde5cbd0b
