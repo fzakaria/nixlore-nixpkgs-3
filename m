@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Test Failures (ZTF) for NixOS 18.09
-Date: Sat, 12 May 2018 20:20:18 +0000
-Message-ID: <40145.c388580414@nixpkgs.nixlore.dev>
-In-Reply-To: <40145@nixpkgs.nixlore.dev>
-References: <40145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: init at 2018-04-07
+Date: Sat, 12 May 2018 21:59:08 +0000
+Message-ID: <40217.c388586164@nixpkgs.nixlore.dev>
+In-Reply-To: <40217@nixpkgs.nixlore.dev>
+References: <40217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40145#issuecomment-388580414
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40217#issuecomment-388586164
+X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more about policy while #40257 is about fixing specific tests, so I'd prefer to keep them separate.
+Fixed.
+Thanks for the review and explanation, I won't make that mistake again :)
