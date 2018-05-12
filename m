@@ -1,36 +1,42 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] firefox-esr: 52.7.3esr -> 52.7.4esr
-Date: Sat, 12 May 2018 08:13:11 +0000
-Message-ID: <40396.patch.548e907d54b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] firefox: use fetchzip instead of fetchurl
+Date: Sat, 12 May 2018 08:13:12 +0000
+Message-ID: <40396.patch.c46f78774736@nixpkgs.nixlore.dev>
 In-Reply-To: <40396@nixpkgs.nixlore.dev>
 References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/548e907d54b78447022eb6cc3ddda0aa6dee9a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/c46f78774736774489a75374332e5974b5292c94
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c259ecc04e77a0783b6be49c5b97bd44ab555154)
+(cherry picked from commit 1a708fc0633a8d5e2477e7e5c8d3d70baf951ab2)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index e632ba21ca0c..62444629224e 100644
+index 62444629224e..bc62d257d497 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -41,10 +41,10 @@ rec {
+@@ -1,4 +1,5 @@
+-{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchFromGitHub, fetchpatch }:
++{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchzip
++, fetchFromGitHub, fetchpatch }:
  
-   firefox-esr = common rec {
-     pname = "firefox-esr";
--    version = "52.7.3esr";
-+    version = "52.7.4esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "31y3qrslg61724vmly6gr1lqcrqgpkh3zsl8riax45gizfcp3qbgkvmd5wwfn9fiwjqi6ww3i08j51wxrfxcxznv7c6qzsvzzc30mgw";
-+      sha512 = "971ac97a749e5d322fec95ca1e86af5b633deab37d2d8fb49ab129c7ba20753a802c620315bc5b92a0a7ab7afe00e71aca04b3238670c4732d8e6816c645f53a";
+ let
+ 
+@@ -19,9 +20,9 @@ rec {
+   firefox = common rec {
+     pname = "firefox";
+     version = "59.0.3";
+-    src = fetchurl {
++    src = fetchzip {
+       url = "https://hg.mozilla.org/releases/mozilla-release/archive/6b51784853e47e091d213d421a19cb623af718f0.tar.bz2";
+-      sha512 = "2dh2hp307iz90969i8r96hdmd0d2v2d5zjp0n3klsn789sd6b3jdznb4mc5ghpm2rpcl48rqakw6apvmhidcahc1zbc1fq6j6a86jqp";
++      sha512 = "0wcvs0lzdddbrxp8prg1w1g4xq9xqzvqlgs9r22zjblfnp703nw82zr09ys7jd63mr77g3rgglhi3d5k42aqrbmsx1r5dn5qqf5jlkz";
      };
  
-     patches = nixpkgsPatches
+     patches = nixpkgsPatches ++ [
