@@ -1,15 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsv: 0.12.2 -> 0.13.0
-Date: Sat, 12 May 2018 21:30:27 +0000
-Message-ID: <40408.merged.1526160627@nixpkgs.nixlore.dev>
-In-Reply-To: <40408@nixpkgs.nixlore.dev>
-References: <40408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materia-theme: unset $name in install script
+Date: Sat, 12 May 2018 21:32:45 +0000
+Message-ID: <40409.rc187783709@nixpkgs.nixlore.dev>
+In-Reply-To: <40409.patch.70ef1faa253d@nixpkgs.nixlore.dev>
+References: <40409@nixpkgs.nixlore.dev> <40409.patch.70ef1faa253d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409#discussion_r187783709
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed126ddd237ec4b6fe4e549f6134b7222301a17a.
+> diff --git a/pkgs/misc/themes/materia-theme/default.nix b/pkgs/misc/themes/materia-theme/default.nix
+> @@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      patchShebangs install.sh
+>      sed -i install.sh \
+> +      -e "/^THEME_NAME=.*/a unset name" \
+
+A little bit less intrusive would be:
+
+```bash
+(
+  unset name # used internally by installation script
+  ./install --dest $out/share/themes
+)
+```
