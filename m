@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xquartz: fix build
 Date: Sat, 12 May 2018 19:43:06 +0000
-Message-ID: <40407.c388578274@nixpkgs.nixlore.dev>
-In-Reply-To: <40407@nixpkgs.nixlore.dev>
-References: <40407@nixpkgs.nixlore.dev>
+Message-ID: <40407.rc187781484@nixpkgs.nixlore.dev>
+In-Reply-To: <40407.patch.7e14bdca57bc@nixpkgs.nixlore.dev>
+References: <40407@nixpkgs.nixlore.dev> <40407.patch.7e14bdca57bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407#issuecomment-388578274
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407#discussion_r187781484
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work as expected for you? I was a little concerned that there might still be some patches needed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12864,12 +12864,11 @@ with pkgs;
+> [...]
+>        dbus libuuid openssl gperf m4 libevdev tradcpp libinput mcpp makeWrapper autoreconfHook
+> -      autoconf automake libtool mtdev pixman
+> +      autoconf automake libtool mtdev pixman libGL libGLU
+>        cairo epoxy;
+>      inherit (buildPackages) pkgconfig xmlto asciidoc flex bison;
+>      inherit (darwin) apple_sdk cf-private libobjc;
+>      bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
+> -    mesa = libGL;
+
+looks like this is still needed somewhere (eval fail)
