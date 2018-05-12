@@ -1,22 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sat, 12 May 2018 20:54:05 +0000
-Message-ID: <40393.rc187783033@nixpkgs.nixlore.dev>
-In-Reply-To: <40393.rc187767584@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev> <40393.rc187767584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sasmodels: fix build
+Date: Sat, 12 May 2018 20:57:11 +0000
+Message-ID: <40381.c388582371@nixpkgs.nixlore.dev>
+In-Reply-To: <40381@nixpkgs.nixlore.dev>
+References: <40381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r187783033
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40381#issuecomment-388582371
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -402,6 +406,21 @@ stdenv.mkDerivation ({
->          export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
->          # TODO: is this still valid?
->          export NIX_${ghcCommandCaps}_DOCDIR="${ghcEnv}/share/doc/ghc/html"
-> +        export LD_LIBRARY_PATH="''${LD_LIBRARY_PATH:+''${LD_LIBRARY_PATH}:}${
-
-What is the right way to register this with Cabal?
+If you like we could merge this anyway since `pythonPackages.sasmodels` builds fine, and fix `sasview` in a separate PR. Your choice...
