@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: 1.7.1 -> 1.7.2
-Date: Sat, 12 May 2018 11:56:27 +0000
-Message-ID: <40333.merged.1526126187@nixpkgs.nixlore.dev>
-In-Reply-To: <40333@nixpkgs.nixlore.dev>
-References: <40333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 27.9.0 -> 27.9.1
+Date: Sat, 12 May 2018 11:57:20 +0000
+Message-ID: <40332.c388550130@nixpkgs.nixlore.dev>
+In-Reply-To: <40332@nixpkgs.nixlore.dev>
+References: <40332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40332#issuecomment-388550130
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32558af970435de96be7fea08e3eabce96334ddb.
+(aarch64-linux failure predates update)
