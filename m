@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Spock-api-ghcjs_doesn=E2=80=99t_find_ghcjs-base?=
-Date: Wed, 25 Apr 2018 11:34:06 +0000
-Message-ID: <18789.closed.1524656046@nixpkgs.nixlore.dev>
-In-Reply-To: <18789@nixpkgs.nixlore.dev>
-References: <18789@nixpkgs.nixlore.dev>
+Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
+Date: Sat, 12 May 2018 23:48:47 +0000
+Message-ID: <19022.c388590987@nixpkgs.nixlore.dev>
+In-Reply-To: <19022@nixpkgs.nixlore.dev>
+References: <19022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18789
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-388590987
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Touchpads and trackpoints are generally unstable right now, at least with libinput - I discuss this a bit more at https://github.com/NixOS/nixos-hardware/issues/56
