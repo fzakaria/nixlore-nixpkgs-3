@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-c: 0.8.0 -> 0.9.0
-Date: Sat, 12 May 2018 12:02:21 +0000
-Message-ID: <40323.merged.1526126541@nixpkgs.nixlore.dev>
-In-Reply-To: <40323@nixpkgs.nixlore.dev>
-References: <40323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.36.0 -> 0.36.1
+Date: Sat, 12 May 2018 12:02:37 +0000
+Message-ID: <40321.merged.1526126557@nixpkgs.nixlore.dev>
+In-Reply-To: <40321@nixpkgs.nixlore.dev>
+References: <40321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40321
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb950e22e1cfbca677e09deb56342aed6294b752.
+Merged into master as 366b16d8e10f9a700d45d5f2d95fc906f6257292.
