@@ -1,110 +1,128 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] datadog-integrations-core: init at git-2018-05-27
-Date: Sat, 12 May 2018 13:03:24 +0000
-Message-ID: <40399.patch.fb6679151a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/dd-agent: Fix dodgy temp files
+Date: Sat, 12 May 2018 13:03:25 +0000
+Message-ID: <40399.patch.51618113f481@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399/commits/fb6679151a7bd0d9ecc485cc7e0524b82a2adf01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399/commits/51618113f4813b6d500f9ac153c8f57234ef5fd0
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+DataDog was dropping PID files and and python pickle files in
+/tmp. Move these to private directories as a precaution.
 ---
- .../networking/dd-agent/integrations-core.nix | 66 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  7 +-
- 2 files changed, 72 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/dd-agent/integrations-core.nix
+ .../services/monitoring/dd-agent/dd-agent.nix | 80 ++++++++++---------
+ 1 file changed, 41 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
-new file mode 100644
-index 000000000000..2efc82473690
---- /dev/null
-+++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
-@@ -0,0 +1,66 @@
-+{ pkgs
-+, python
-+, overrides ? (self: super: {})
-+}:
-+
-+with pkgs.lib;
-+
-+let
-+  src = pkgs.fetchFromGitHub {
-+    owner = "DataDog";
-+    repo = "integrations-core";
-+    rev = "7be76e73969a8b9c993903681b300e1dd32f4b4d";
-+    sha256 = "1qsqzm5iswgv9jrflh5mvbz9a7js7jf42cb28lzdzsp45iwfs2aa";
-+  };
-+  version = "git-2018-05-27";
-+
-+  buildIntegration = { pname, ... }@args: python.pkgs.buildPythonPackage (args // {
-+    inherit src version;
-+    name = "datadog-integration-${pname}-${version}";
-+
-+    postPatch = ''
-+      # jailbreak install_requires
-+      sed -i 's/==.*//' requirements.in
-+      cp requirements.in requirements.txt
-+    '';
-+    sourceRoot = "source/${args.sourceRoot or pname}";
-+    doCheck = false;
-+  });
-+
-+  packages = (self: {
-+    python = python.withPackages (ps: with self; [ disk network postgres nginx mongo ]);
-+
-+    datadog_checks_base = buildIntegration {
-+      pname = "checks-base";
-+      sourceRoot = "datadog_checks_base";
-+      propagatedBuildInputs = with self; with python.pkgs; [ requests protobuf prometheus_client uuid simplejson uptime ];
-+    };
-+
-+    disk = buildIntegration {
-+      pname = "disk";
-+      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base psutil ];
-+    };
-+
-+    network = buildIntegration {
-+      pname = "network";
-+      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base psutil ];
-+    };
-+
-+    postgres = buildIntegration {
-+      pname = "postgres";
-+      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base pg8000 psycopg2 ];
-+    };
-+
-+    nginx = buildIntegration {
-+      pname = "nginx";
-+      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base ];
-+    };
-+
-+    mongo = buildIntegration {
-+      pname = "mongo";
-+      propagatedBuildInputs = with self; with python.pkgs; [ datadog_checks_base pymongo ];
-+    };
-+
-+  });
-+
-+in fix' (extends overrides packages)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 475ddb722e3b..323a5daab3cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15673,7 +15673,12 @@ with pkgs;
-   dbvisualizer = callPackage ../applications/misc/dbvisualizer {};
+diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+index cf65b6c28cf2..abc8d65d58f2 100644
+--- a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
++++ b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+@@ -114,13 +114,22 @@ let
+ in {
+   options.services.dd-agent = {
+     enable = mkOption {
+-      description = "Whether to enable the dd-agent montioring service";
++      description = ''
++        Whether to enable the dd-agent v5 monitoring service.
++        For datadog-agent v6, see <option>services.datadog-agent.enable</option>.
++      '';
+       default = false;
+       type = types.bool;
+     };
  
-   dd-agent = callPackage ../tools/networking/dd-agent/5.nix { };
--  datadog-agent = callPackage ../tools/networking/dd-agent/6.nix { };
-+  datadog-agent = callPackage ../tools/networking/dd-agent/6.nix {
-+    pythonPackages = datadog-integrations-core;
-+  };
-+  datadog-integrations-core = callPackage ../tools/networking/dd-agent/integrations-core.nix {
-+    python = python27;
-+  };
+     api_key = mkOption {
+-      description = "The Datadog API key to associate the agent with your account";
++      description = ''
++        The Datadog API key to associate the agent with your account.
++
++        Warning: this key is stored in cleartext within the world-readable
++        Nix store! Consider using the new v6
++        <option>services.datadog-agent</option> module instead.
++      '';
+       example = "ae0aa6a8f08efa988ba0a17578f009ab";
+       type = types.str;
+     };
+@@ -188,48 +197,41 @@ in {
  
-   ddgr = callPackage ../applications/misc/ddgr { };
+     users.groups.datadog.gid = config.ids.gids.datadog;
  
+-    systemd.services.dd-agent = {
+-      description = "Datadog agent monitor";
+-      path = [ pkgs."dd-agent" pkgs.python pkgs.sysstat pkgs.procps pkgs.gohai ];
+-      wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = "${pkgs.dd-agent}/bin/dd-agent foreground";
+-        User = "datadog";
+-        Group = "datadog";
+-        Restart = "always";
+-        RestartSec = 2;
++    systemd.services = let
++      makeService = attrs: recursiveUpdate {
++        path = [ pkgs.dd-agent pkgs.python pkgs.sysstat pkgs.procps pkgs.gohai ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          User = "datadog";
++          Group = "datadog";
++          Restart = "always";
++          RestartSec = 2;
++          PrivateTmp = true;
++        };
++        restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig processConfig ];
++      } attrs;
++    in {
++      dd-agent = makeService {
++        description = "Datadog agent monitor";
++        serviceConfig.ExecStart = "${pkgs.dd-agent}/bin/dd-agent foreground";
+       };
+-      restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig processConfig ];
+-    };
+ 
+-    systemd.services.dogstatsd = {
+-      description = "Datadog statsd";
+-      path = [ pkgs."dd-agent" pkgs.python pkgs.procps ];
+-      wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = "${pkgs.dd-agent}/bin/dogstatsd start";
+-        User = "datadog";
+-        Group = "datadog";
+-        Type = "forking";
+-        PIDFile = "/tmp/dogstatsd.pid";
+-        Restart = "always";
+-        RestartSec = 2;
++      dogstatsd = makeService {
++        description = "Datadog statsd";
++        environment.TMPDIR = "/run/dogstatsd";
++        serviceConfig = {
++          ExecStart = "${pkgs.dd-agent}/bin/dogstatsd start";
++          Type = "forking";
++          PIDFile = "/run/dogstatsd/dogstatsd.pid";
++          RuntimeDirectory = "dogstatsd";
++        };
+       };
+-      restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig processConfig ];
+-    };
+ 
+-    systemd.services.dd-jmxfetch = lib.mkIf (cfg.jmxConfig != null) {
+-      description = "Datadog JMX Fetcher";
+-      path = [ pkgs."dd-agent" pkgs.python pkgs.sysstat pkgs.procps pkgs.jdk ];
+-      wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = "${pkgs.dd-agent}/bin/dd-jmxfetch";
+-        User = "datadog";
+-        Group = "datadog";
+-        Restart = "always";
+-        RestartSec = 2;
++      dd-jmxfetch = lib.mkIf (cfg.jmxConfig != null) {
++        description = "Datadog JMX Fetcher";
++        path = [ pkgs.dd-agent pkgs.python pkgs.sysstat pkgs.procps pkgs.jdk ];
++        serviceConfig.ExecStart = "${pkgs.dd-agent}/bin/dd-jmxfetch";
+       };
+-      restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig ];
+     };
+ 
+     environment.etc = etcfiles;
