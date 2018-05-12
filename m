@@ -1,17 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: fix binutils path on Darwin
-Date: Sat, 12 May 2018 00:23:07 +0000
-Message-ID: <40360.r119609528@nixpkgs.nixlore.dev>
-In-Reply-To: <40360@nixpkgs.nixlore.dev>
-References: <40360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/kafka: fix and refactor tests
+Date: Sat, 12 May 2018 00:39:11 +0000
+Message-ID: <40390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40360#pullrequestreview-119609528
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40390
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I'd just make them all `darwin.binutils`, because that was how it evaluated before. But the bottom two substitutions are fine.
+The tests for Apache Kafka 0.9, 0.10, 0.11, and 1.0 always failed for i686-linux and sometimes failed for x86_64-linux on Hydra.
+
+- Refactor into single file for all versions
+- Improve timing, prevent non-deterministic failures
+- Fix tests for i686-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40390
+base-commit: 6a96dc041727859cd36a861d37c8b68d26c41933
