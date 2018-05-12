@@ -1,44 +1,44 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Make libiconv build for iOS with prefixed tools
-Date: Sat, 12 May 2018 06:22:07 +0000
-Message-ID: <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ios-rebuild: Unbreak build
+Date: Sat, 12 May 2018 06:22:08 +0000
+Message-ID: <40393.patch.ceb8f6e38f39@nixpkgs.nixlore.dev>
 In-Reply-To: <40393@nixpkgs.nixlore.dev>
 References: <40393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393/commits/4956767f534c99d44988c623ab1dcddd25124502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393/commits/ceb8f6e38f39a90637c113116aa42e112b62e6be
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needs to link with a C compiler, not linker directly
 ---
- .../darwin/apple-source-releases/libiconv/default.nix  | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/node-packages/default-v6.nix | 1 +
+ pkgs/development/node-packages/default-v8.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-index d9b3dfb74049..3cee697366bb 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-@@ -1,14 +1,18 @@
- { stdenv, appleDerivation }:
+diff --git a/pkgs/development/node-packages/default-v6.nix b/pkgs/development/node-packages/default-v6.nix
+index 2be09eb16324..97f759ef0cbe 100644
+--- a/pkgs/development/node-packages/default-v6.nix
++++ b/pkgs/development/node-packages/default-v6.nix
+@@ -59,6 +59,7 @@ nodePackages // {
  
- appleDerivation {
--  preConfigure = "cd libiconv";
-+  preConfigure = "cd libiconv"
-+    + stdenv.lib.optionalString stdenv.hostPlatform.isiOS ''
-+
-+      sed -i 's/darwin\*/ios\*/g' configure libcharset/configure
-+    '';
+   ios-deploy = nodePackages.ios-deploy.override (oldAttrs: {
+     preRebuild = ''
++      LD=$CC
+       tmp=$(mktemp -d)
+       ln -s /usr/bin/xcodebuild $tmp
+       export PATH="$PATH:$tmp"
+diff --git a/pkgs/development/node-packages/default-v8.nix b/pkgs/development/node-packages/default-v8.nix
+index ed0477a639a7..701648da2280 100644
+--- a/pkgs/development/node-packages/default-v8.nix
++++ b/pkgs/development/node-packages/default-v8.nix
+@@ -59,6 +59,7 @@ nodePackages // {
  
-   postInstall = ''
-     mv $out/lib/libiconv.dylib $out/lib/libiconv-nocharset.dylib
--    install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
-+    ${stdenv.cc.bintools.targetPrefix}install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
- 
-     # re-export one useless symbol; ld will reject a dylib that only reexports other dylibs
--    echo 'void dont_use_this(){}' | clang -dynamiclib -x c - -current_version 2.4.0 \
-+    echo 'void dont_use_this(){}' | ${stdenv.cc.bintools.targetPrefix}clang -dynamiclib -x c - -current_version 2.4.0 \
-       -compatibility_version 7.0.0 -current_version 7.0.0 -o $out/lib/libiconv.dylib \
-       -Wl,-reexport_library -Wl,$out/lib/libiconv-nocharset.dylib \
-       -Wl,-reexport_library -Wl,$out/lib/libcharset.dylib
+   ios-deploy = nodePackages.ios-deploy.override (oldAttrs: {
+     preRebuild = ''
++      LD=$CC
+       tmp=$(mktemp -d)
+       ln -s /usr/bin/xcodebuild $tmp
+       export PATH="$PATH:$tmp"
