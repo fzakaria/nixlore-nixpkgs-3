@@ -1,33 +1,32 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: fix gperf error on dev-version
-Date: Sat, 12 May 2018 13:25:26 +0000
-Message-ID: <40400.patch.ba4b1d2beede@nixpkgs.nixlore.dev>
-In-Reply-To: <40400@nixpkgs.nixlore.dev>
-References: <40400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnunet-svn: mark as broken
+Date: Sat, 12 May 2018 13:26:48 +0000
+Message-ID: <40401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40400/commits/ba4b1d2beedeeb2a20a71d3685457d3f36f1813d
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40401
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ 50%] Generating auto/api/private/dispatch_wrappers.c.generated.h, ../../include/api/private/dispatch_wrappers.h.generated.h
-[ 50%] Generating auto/funcs.generated.h, ../../funcs_data.mpack
-/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash: ../../../.deps/usr/bin/gperf: No such file or directory
----
- pkgs/applications/editors/neovim/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Gnunet switched develpoment from svn to git and removed the svn repositories. A replacement -svn package has already been added.
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index 149f7804a799..480b749d201c 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -75,6 +75,7 @@ let
- 
-     cmakeFlags = [
-       "-DLUA_PRG=${luaPackages.lua}/bin/lua"
-+      "-DGPERF_PRG=${gperf}/bin/gperf"
-     ];
- 
-     # triggers on buffer overflow bug while running tests
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40401
+base-commit: 6a0ec8d8ccac1d58347ebad8d6efe6c994544eab
