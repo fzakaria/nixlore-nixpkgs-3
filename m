@@ -1,47 +1,40 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] nss: removed aarch64 patch
-Date: Sat, 12 May 2018 08:13:15 +0000
-Message-ID: <40396.patch.bcb1f176fbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] nspr: 4.18 -> 4.19
+Date: Sat, 12 May 2018 08:13:16 +0000
+Message-ID: <40396.patch.7416cbd33dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <40396@nixpkgs.nixlore.dev>
 References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/bcb1f176fbcbd9a23860d5050fccc97518b1c50e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/7416cbd33dbcec66fae5b966e41c9f0ced4f7adc
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the update to 3.36 the patch introduced with e96473b is no longer
-required.
+(cherry picked from commit 05a2f8f4a7be373153f95e07ee4625d77e41095b)
 ---
- pkgs/development/libraries/nss/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 840b349035b1..29d6e9a5670a 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -1,13 +1,6 @@
- { stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames }:
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 17805f32afb1..ce18498ee858 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl
+ , CoreServices ? null }:
  
- let
--
--  # Fix aarch64 build, shouldn't be needed after 3.35
--  aarch64Patch = fetchurl {
--    url = https://hg.mozilla.org/projects/nss/raw-rev/74e679158d1b;
--    sha256 = "1lhs4h32mb2al3z461yylk227nid769di1pdjr7p0kqm2z1qm3jq";
--  };
--
-   nssPEM = fetchurl {
-     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-@@ -29,8 +22,6 @@ in stdenv.mkDerivation rec {
+-let version = "4.18"; in
++let version = "4.19"; in
  
-   prePatch = ''
-     xz -d < ${nssPEM} | patch -p1
--  '' + stdenv.lib.optionalString stdenv.isAarch64 ''
--      (cd nss && patch -p1 < ${aarch64Patch})
-   '';
+ stdenv.mkDerivation {
+   name = "nspr-${version}";
  
-   patches =
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "0d7vr3wrgp73qbywrvdkikk8vq1s1n9vhf62db80g1zqkg05g5mq";
++    sha256 = "0agpv3f17h8kmzi0ifibaaxc1k3xc0q61wqw3l6r2xr2z8bmkn9f";
+   };
+ 
+   outputs = [ "out" "dev" ];
