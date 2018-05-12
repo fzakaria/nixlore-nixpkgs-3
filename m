@@ -1,119 +1,87 @@
 From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gitdb2: init at 2.0.3
-Date: Sat, 12 May 2018 01:25:36 +0000
-Message-ID: <40391.patch.318ce72a050a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] GitPython: 2.0.8 -> 2.1.9
+Date: Sat, 12 May 2018 01:25:37 +0000
+Message-ID: <40391.patch.5efce7c43d26@nixpkgs.nixlore.dev>
 In-Reply-To: <40391@nixpkgs.nixlore.dev>
 References: <40391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391/commits/318ce72a050a32ba2d0f5ce1192ae7c039e9c323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391/commits/5efce7c43d269c7e95a17c289ce6ca146341cfcf
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also move gitdb and gitdb2 to the new python module structure.
+Also moves GitPython into the newer python module folder structure.
 ---
- .../python-modules/gitdb/default.nix          | 23 ++++++++++++++++
- .../python-modules/gitdb2/default.nix         | 23 ++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 ++-----------------
- 3 files changed, 48 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/gitdb/default.nix
- create mode 100644 pkgs/development/python-modules/gitdb2/default.nix
+ .../python-modules/GitPython/default.nix      | 24 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +------------------
+ 2 files changed, 25 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/GitPython/default.nix
 
-diff --git a/pkgs/development/python-modules/gitdb/default.nix b/pkgs/development/python-modules/gitdb/default.nix
+diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
 new file mode 100644
-index 000000000000..ceca6e3719b4
+index 000000000000..c2f3706923a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/gitdb/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, smmap }:
++++ b/pkgs/development/python-modules/GitPython/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, gitdb2, mock, nose, ddt }:
 +
 +buildPythonPackage rec {
-+  pname = "gitdb";
-+  version = "0.6.4";
++  version = "2.1.9";
++  pname = "GitPython";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0n4n2c7rxph9vs2l6xlafyda5x1mdr8xy16r9s3jwnh3pqkvrsx3";
++    sha256 = "0a9in1jfv9ssxhckl6sasw45bhm762y2r5ikgb2pk2g8yqdc6z64";
 +  };
 +
-+  propagatedBuildInputs = [ smmap ];
++  checkInputs = [ mock nose ddt ];
++  propagatedBuildInputs = [ gitdb2 ];
 +
-+  # Bunch of tests fail because they need an actual git repo
++  # Tests require a git repo
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Git Object Database";
++    description = "Python Git Library";
 +    maintainers = [ ];
-+    homepage = https://github.com/gitpython-developers/gitdb;
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/gitdb2/default.nix b/pkgs/development/python-modules/gitdb2/default.nix
-new file mode 100644
-index 000000000000..1ebbd3de7850
---- /dev/null
-+++ b/pkgs/development/python-modules/gitdb2/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, smmap2 }:
-+
-+buildPythonPackage rec {
-+  pname = "gitdb2";
-+  version = "2.0.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "02azg62mr99b7cllyjrly77np3vw32y8nrxpa2xjapiyaga2j3mn";
-+  };
-+
-+  propagatedBuildInputs = [ smmap2 ];
-+
-+  # Bunch of tests fail because they need an actual git repo
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Git Object Database";
-+    maintainers = [ ];
-+    homepage = https://github.com/gitpython-developers/gitdb;
++    homepage = https://github.com/gitpython-developers/GitPython;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e1ece5c77c2..f20b6d2f2473 100644
+index f20b6d2f2473..c3435520877e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2820,31 +2820,9 @@ in {
+@@ -2824,30 +2824,7 @@ in {
  
-   gpy = callPackage ../development/python-modules/gpy { };
+   gitdb2 = callPackage ../development/python-modules/gitdb2 { };
  
--  gitdb = buildPythonPackage rec {
--    name = "gitdb-0.6.4";
-+  gitdb = callPackage ../development/python-modules/gitdb { };
- 
+-  GitPython = buildPythonPackage rec {
+-    version = "2.0.8";
+-    name = "GitPython-${version}";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gitdb/${name}.tar.gz";
--      sha256 = "0n4n2c7rxph9vs2l6xlafyda5x1mdr8xy16r9s3jwnh3pqkvrsx3";
+-      url = "mirror://pypi/G/GitPython/GitPython-${version}.tar.gz";
+-      sha256 = "7c03d1130f903aafba6ae5b89ccf8eb433a995cd3120cbb781370e53fc4eb222";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ smmap ];
+-    buildInputs = with self; [ mock nose ];
+-    propagatedBuildInputs = with self; [ gitdb ];
 -
--    checkPhase = ''
--      nosetests
--    '';
--
--    doCheck = false; # Bunch of tests fail because they need an actual git repo
+-    # All tests error with
+-    # InvalidGitRepositoryError: /tmp/nix-build-python2.7-GitPython-1.0.1.drv-0/GitPython-1.0.1
+-    # Maybe due to being in a chroot?
+-    doCheck = false;
 -
 -    meta = {
--      description = "Git Object Database";
+-      description = "Python Git Library";
 -      maintainers = with maintainers; [ ];
--      homepage = https://github.com/gitpython-developers/gitdb;
+-      homepage = https://github.com/gitpython-developers/GitPython;
 -      license = licenses.bsd3;
 -    };
--
 -  };
-+  gitdb2 = callPackage ../development/python-modules/gitdb2 { };
++  GitPython = callPackage ../development/python-modules/GitPython { };
  
-   GitPython = buildPythonPackage rec {
-     version = "2.0.8";
+   git-annex-adapter = callPackage ../development/python-modules/git-annex-adapter {
+     inherit (pkgs.gitAndTools) git-annex;
