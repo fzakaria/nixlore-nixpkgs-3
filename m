@@ -1,46 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] materia-theme: unset $name in install script
-Date: Sat, 12 May 2018 21:27:01 +0000
-Message-ID: <40409.patch.70ef1faa253d@nixpkgs.nixlore.dev>
-In-Reply-To: <40409@nixpkgs.nixlore.dev>
-References: <40409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsv: 0.12.2 -> 0.13.0
+Date: Sat, 12 May 2018 21:29:23 +0000
+Message-ID: <40408.c388584299@nixpkgs.nixlore.dev>
+In-Reply-To: <40408@nixpkgs.nixlore.dev>
+References: <40408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409/commits/70ef1faa253d635b0d492406363ceb7f472041e5
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40408#issuecomment-388584299
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- install.sh uses a global environment variable called $name, if defined,
-to name the theme. This is an issue because nix sets this variable to
-the package name.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40408&attempt_id=adf844b5-75c0-4ae5-8f65-1007b5c5db6c)
 
-- Replace gnome-themes-standard to gnome-themes-extra.
----
- pkgs/misc/themes/materia-theme/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Attempted: xsv
 
-diff --git a/pkgs/misc/themes/materia-theme/default.nix b/pkgs/misc/themes/materia-theme/default.nix
-index 69a874d07c3f..4b6d364a8569 100644
---- a/pkgs/misc/themes/materia-theme/default.nix
-+++ b/pkgs/misc/themes/materia-theme/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gnome3.glib libxml2 bc ];
- 
--  buildInputs = [ gnome3.gnome-themes-standard gdk_pixbuf librsvg ];
-+  buildInputs = [ gnome3.gnome-themes-extra gdk_pixbuf librsvg ];
- 
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
- 
-@@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
-       -e "s|if .*which gnome-shell.*;|if true;|" \
-       -e "s|CURRENT_GS_VERSION=.*$|CURRENT_GS_VERSION=${gnome3.version}|"
-     mkdir -p $out/share/themes
--    ./install.sh --dest $out/share/themes
-+    # name is used internally by the package installation script
-+    name= ./install.sh --dest $out/share/themes
-     rm $out/share/themes/*/COPYING
-   '';
- 
+Partial log (click to expand)
+```
+cp: -r not specified; omitting directory 'target/release/incremental'
+cp: -r not specified; omitting directory 'target/release/native'
+cp: -r not specified; omitting directory 'target/release/examples'
+cp: -r not specified; omitting directory 'target/release/deps'
+cp: -r not specified; omitting directory 'target/release/build'
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wr4rr9aym8lmyl1v4qaiwxmka1dyybzg-xsv-0.13.0/bin
+patching script interpreter paths in /nix/store/wr4rr9aym8lmyl1v4qaiwxmka1dyybzg-xsv-0.13.0
+/nix/store/wr4rr9aym8lmyl1v4qaiwxmka1dyybzg-xsv-0.13.0
+```
