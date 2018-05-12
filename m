@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
-Date: Sat, 12 May 2018 09:49:17 +0000
-Message-ID: <40006.c388543751@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 10:52:27 +0000
+Message-ID: <40006.c388546878@nixpkgs.nixlore.dev>
 In-Reply-To: <40006@nixpkgs.nixlore.dev>
 References: <40006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-388543751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-388546878
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40006&attempt_id=88c80840-33fc-4108-9b17-fe7c4c560152)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40006&attempt_id=6aae43b2-62b7-4fdd-8d22-159e5981f439)
 
 Attempted: nss
 
