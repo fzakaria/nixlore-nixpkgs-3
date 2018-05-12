@@ -1,32 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl-sdr: 0.5.3 -> 0.5.4
-Date: Sat, 12 May 2018 12:50:05 +0000
-Message-ID: <40398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl-sdr: 0.5.3 -> 0.5.4
+Date: Sat, 12 May 2018 12:50:06 +0000
+Message-ID: <40398.patch.408563d055e7@nixpkgs.nixlore.dev>
+In-Reply-To: <40398@nixpkgs.nixlore.dev>
+References: <40398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40398/commits/408563d055e7043ecdf9571bafeb4ad1208e63af
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump (first one since 2014!). Support for newer dongles. New features.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rtl-sdr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40398
-base-commit: da45c8278c670eef69cb9f51f1a5456fe1b9cb11
+diff --git a/pkgs/applications/misc/rtl-sdr/default.nix b/pkgs/applications/misc/rtl-sdr/default.nix
+index f1c3cbc55577..92e96a7fb5ee 100644
+--- a/pkgs/applications/misc/rtl-sdr/default.nix
++++ b/pkgs/applications/misc/rtl-sdr/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rtl-sdr-${version}";
+-  version = "0.5.3";
++  version = "0.5.4";
+ 
+   src = fetchgit {
+     url = "git://git.osmocom.org/rtl-sdr.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "1dh52xcvxkjb3mj80wlm20grz8cqf5wipx2ksi91ascz12b5pym6";
++    sha256 = "0c56a9dhlqgs6y15ns0mn4r5giz0x6y7x151jcq755f711pc3y01";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
