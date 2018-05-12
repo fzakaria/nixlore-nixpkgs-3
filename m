@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 0.68.1 -> 0.69.0
-Date: Sat, 12 May 2018 05:38:35 +0000
-Message-ID: <40375.c388531729@nixpkgs.nixlore.dev>
-In-Reply-To: <40375@nixpkgs.nixlore.dev>
-References: <40375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix some GHC dependencies on iOS
+Date: Sat, 12 May 2018 06:22:06 +0000
+Message-ID: <40393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40375#issuecomment-388531729
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40375&attempt_id=c33e88c9-431b-4784-bd16-c74c6efd42c7)
+###### Motivation for this change
 
-Attempted: home-assistant, python
+This fixes a few iOS related packages, particularly with the goal of fixing GHC dependencies. GHC itself does not quite build yet, but its dependencies do.
 
-Partial log (click to expand)
-```
+###### Things done
 
-=============================== warnings summary ===============================
-tests/components/test_init.py::TestComponentsCore::test_turn_on_to_not_block_for_domains_without_service
-  /nix/store/wsqdmbvnl02jfl2897nfwx407plj79dp-python3-3.6.5/lib/python3.6/unittest/case.py:605: RuntimeWarning: coroutine 'test_turn_on_to_not_block_for_domains_without_serv' was never awaited
-    testMethod()
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-=================== 168 passed, 1 warnings in 19.10 seconds ====================
-/nix/store/jic9dgr855x0y645czsagsms01p4c67i-homeassistant-0.69.0
-/nix/store/ydxpyrgfqj6z7lqnv059566l7kpn35j3-python-2.7.14
-```
+---
+
+/cc @ryantrinkle @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40393
+base-commit: 136f1c470665a9328bb4120f3a4d9af774dadb2d
