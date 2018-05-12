@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtl-sdr: 0.5.3 -> 0.5.4
-Date: Sat, 12 May 2018 21:36:00 +0000
-Message-ID: <40398.c388584704@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 21:36:02 +0000
+Message-ID: <40398.c388584706@nixpkgs.nixlore.dev>
 In-Reply-To: <40398@nixpkgs.nixlore.dev>
 References: <40398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40398#issuecomment-388584704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40398#issuecomment-388584706
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40398&attempt_id=ee9a05d1-0d74-4fcc-941b-1aece3fd4b25)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40398&attempt_id=d7f90d9d-9d2d-41c8-9e6c-c6eac4d2bfcf)
 
 Attempted: rtl-sdr
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin/rtl_test
-shrinking /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin/rtl_fm
-shrinking /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin/rtl_eeprom
-shrinking /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin/rtl_adsb
-shrinking /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin/rtl_power
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/lib  /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4/bin
-patching script interpreter paths in /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4
-checking for references to /build in /nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4...
-/nix/store/6h3iylam6y5chw3rn6ic6w3mj9yc53gd-rtl-sdr-0.5.4
+shrinking /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/bin/rtl_fm
+shrinking /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/bin/rtl_test
+shrinking /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/bin/rtl_tcp
+shrinking /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/bin/rtl_sdr
+shrinking /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/lib/librtlsdr.so.0.5.4
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/lib  /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4/bin
+patching script interpreter paths in /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4
+checking for references to /build in /nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4...
+/nix/store/n8p8hpmsf8xwpsvppcmbj90r496rnbwq-rtl-sdr-0.5.4
 ```
