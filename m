@@ -1,17 +1,23 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] truffleHog: init at 2.0.91
-Date: Sat, 12 May 2018 15:03:04 +0000
-Message-ID: <40391.c388561096@nixpkgs.nixlore.dev>
-In-Reply-To: <40391@nixpkgs.nixlore.dev>
-References: <40391@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 15:09:51 +0000
+Message-ID: <40391.rc187775185@nixpkgs.nixlore.dev>
+In-Reply-To: <40391.rc187763914@nixpkgs.nixlore.dev>
+References: <40391@nixpkgs.nixlore.dev> <40391.rc187763914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#issuecomment-388561096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#discussion_r187775185
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx guys; the newer python module structure looks a lot cleaner and nicer!  I've refactored this into four commits: the first one moves `smmap2`, the second `gitdb2`, the third `GitPython`, and the last one `truffleHog`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21110,6 +21110,8 @@ with pkgs;
+>  
+>    tup = callPackage ../development/tools/build-managers/tup { };
+>  
+> +  truffleHog = python3.pkgs.callPackage ../tools/security/truffleHog { };
 
-`smmap2` and `gitdb2` come from the same repo as `smmap` and `gitdb`, but they're different packages on pypi and have different import names.  It looks like `GitPython` is the only one that was using these, at least within nixpkgs; I know what generally prefer to keep as few versions as possible (ideally just 1), but for majors do we usually drop them or leave them around in case someone is using them?  At least within NixPkgs I think it'd be OK to delete the `smmap` and `gitdb` packages.
+Like this?
+`  truffleHog = pythonPackages.callPackage ../tools/security/truffleHog { };`
