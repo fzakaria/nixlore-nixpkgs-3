@@ -1,22 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sat, 12 May 2018 22:58:15 +0000
-Message-ID: <40393.rc187785075@nixpkgs.nixlore.dev>
-In-Reply-To: <40393.rc187767584@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev> <40393.rc187767584@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 22:58:50 +0000
+Message-ID: <40393.rc187785082@nixpkgs.nixlore.dev>
+In-Reply-To: <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
+References: <40393@nixpkgs.nixlore.dev> <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r187785075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r187785082
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -402,6 +406,21 @@ stdenv.mkDerivation ({
->          export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
->          # TODO: is this still valid?
->          export NIX_${ghcCommandCaps}_DOCDIR="${ghcEnv}/share/doc/ghc/html"
-> +        export LD_LIBRARY_PATH="''${LD_LIBRARY_PATH:+''${LD_LIBRARY_PATH}:}${
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+> @@ -1,14 +1,18 @@
+>  { stdenv, appleDerivation }:
+>  
+>  appleDerivation {
+> -  preConfigure = "cd libiconv";
+> +  preConfigure = "cd libiconv" #TODO: This `cd` should be in postUnpack, not preConfigure; otherwise, autoreconfHook breaks
 
-Err sorry that would be for the cflags link part. Maybe Cabal has an `--extra-framework-dirs`?
+This TODO is done on staging.
