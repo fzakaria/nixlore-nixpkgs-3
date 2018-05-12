@@ -1,25 +1,47 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
+Subject: [PATCH 10/13] nss: removed aarch64 patch
 Date: Sat, 12 May 2018 08:13:15 +0000
-Message-ID: <40393.rc187767721@nixpkgs.nixlore.dev>
-In-Reply-To: <40393.r119620548@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev> <40393.r119620548@nixpkgs.nixlore.dev>
+Message-ID: <40396.patch.bcb1f176fbcb@nixpkgs.nixlore.dev>
+In-Reply-To: <40396@nixpkgs.nixlore.dev>
+References: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r187767721
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396/commits/bcb1f176fbcbd9a23860d5050fccc97518b1c50e
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -34,6 +34,10 @@ in
->  , enableStaticLibraries ? true
->  , enableHsc2hsViaAsm ? hostPlatform.isWindows && stdenv.lib.versionAtLeast ghc.version "8.4"
->  , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
-> +# On macOS, statically linking against system frameworks is not supported;
-> +# see https://developer.apple.com/library/content/qa/qa1118/_index.html
-> +# They must be propagated to the environment of any executable linking with the library
-> +, libraryDarwinFrameworkDepends ? [], executableDarwinFrameworkDepends ? []
+With the update to 3.36 the patch introduced with e96473b is no longer
+required.
+---
+ pkgs/development/libraries/nss/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-Cabal refers to these dependencies simply as `frameworks` [in its `BuildInfo` type](http://hackage.haskell.org/package/Cabal-2.2.0.1/docs/Distribution-PackageDescription.html#t:BuildInfo), therefore I think we should adopt that nomenclature and simply call them `framework` here, too, rather than `darwinFramework`.
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 840b349035b1..29d6e9a5670a 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -1,13 +1,6 @@
+ { stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames }:
+ 
+ let
+-
+-  # Fix aarch64 build, shouldn't be needed after 3.35
+-  aarch64Patch = fetchurl {
+-    url = https://hg.mozilla.org/projects/nss/raw-rev/74e679158d1b;
+-    sha256 = "1lhs4h32mb2al3z461yylk227nid769di1pdjr7p0kqm2z1qm3jq";
+-  };
+-
+   nssPEM = fetchurl {
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+@@ -29,8 +22,6 @@ in stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     xz -d < ${nssPEM} | patch -p1
+-  '' + stdenv.lib.optionalString stdenv.isAarch64 ''
+-      (cd nss && patch -p1 < ${aarch64Patch})
+   '';
+ 
+   patches =
