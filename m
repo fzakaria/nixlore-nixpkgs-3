@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: Clarify that limits.conf doesn't apply to systemd services.
-Date: Sat, 12 May 2018 15:44:58 +0000
-Message-ID: <40267.merged.1526139898@nixpkgs.nixlore.dev>
-In-Reply-To: <40267@nixpkgs.nixlore.dev>
-References: <40267@nixpkgs.nixlore.dev>
+Subject: Re: unibilium can't find ncurses terminfo dir
+Date: Sat, 12 May 2018 15:46:22 +0000
+Message-ID: <40404.closed.1526139982@nixpkgs.nixlore.dev>
+In-Reply-To: <40404@nixpkgs.nixlore.dev>
+References: <40404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40267
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40404
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f79a4fe118943b0d8dcc3aa475079ad3cfd7986.
+Closed.
