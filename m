@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] materia-theme: unset $name in install script
-Date: Sat, 12 May 2018 21:55:02 +0000
-Message-ID: <40409.c388585917@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 21:55:39 +0000
+Message-ID: <40409.merged.1526162139@nixpkgs.nixlore.dev>
 In-Reply-To: <40409@nixpkgs.nixlore.dev>
 References: <40409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409#issuecomment-388585917
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40409
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40409&attempt_id=3e679b7f-1c46-4d65-8901-e8927e587a63)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: materia-theme
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as 82e58d8458090953d03d7a618b1087006abb4635.
