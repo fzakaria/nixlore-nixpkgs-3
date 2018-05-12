@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: update point releases and unify build
-Date: Sat, 12 May 2018 15:49:01 +0000
-Message-ID: <40277.merged.1526140141@nixpkgs.nixlore.dev>
-In-Reply-To: <40277@nixpkgs.nixlore.dev>
-References: <40277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: fix binutils path on Darwin
+Date: Sat, 12 May 2018 15:49:51 +0000
+Message-ID: <40360.c388564050@nixpkgs.nixlore.dev>
+In-Reply-To: <40360@nixpkgs.nixlore.dev>
+References: <40360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40277
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40360#issuecomment-388564050
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f259f3e322bb76f4792a058f863e64bd4d8bac5.
+Right. Adding `which` to the test in #34766 works. My bad.
+However, this does not solve another problem in which `which otool` calls `/usr/bin/otool` in a user environment. I think we have two options: to add the subs or to use `propagatedUserEnvPkgs`, maybe?
