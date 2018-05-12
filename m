@@ -1,35 +1,44 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sat, 12 May 2018 06:22:06 +0000
-Message-ID: <40393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Make libiconv build for iOS with prefixed tools
+Date: Sat, 12 May 2018 06:22:07 +0000
+Message-ID: <40393.patch.4956767f534c@nixpkgs.nixlore.dev>
+In-Reply-To: <40393@nixpkgs.nixlore.dev>
+References: <40393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393/commits/4956767f534c99d44988c623ab1dcddd25124502
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes a few iOS related packages, particularly with the goal of fixing GHC dependencies. GHC itself does not quite build yet, but its dependencies do.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../darwin/apple-source-releases/libiconv/default.nix  | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-/cc @ryantrinkle @Ericson2314
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40393
-base-commit: 136f1c470665a9328bb4120f3a4d9af774dadb2d
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+index d9b3dfb74049..3cee697366bb 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+@@ -1,14 +1,18 @@
+ { stdenv, appleDerivation }:
+ 
+ appleDerivation {
+-  preConfigure = "cd libiconv";
++  preConfigure = "cd libiconv"
++    + stdenv.lib.optionalString stdenv.hostPlatform.isiOS ''
++
++      sed -i 's/darwin\*/ios\*/g' configure libcharset/configure
++    '';
+ 
+   postInstall = ''
+     mv $out/lib/libiconv.dylib $out/lib/libiconv-nocharset.dylib
+-    install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
++    ${stdenv.cc.bintools.targetPrefix}install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
+ 
+     # re-export one useless symbol; ld will reject a dylib that only reexports other dylibs
+-    echo 'void dont_use_this(){}' | clang -dynamiclib -x c - -current_version 2.4.0 \
++    echo 'void dont_use_this(){}' | ${stdenv.cc.bintools.targetPrefix}clang -dynamiclib -x c - -current_version 2.4.0 \
+       -compatibility_version 7.0.0 -current_version 7.0.0 -o $out/lib/libiconv.dylib \
+       -Wl,-reexport_library -Wl,$out/lib/libiconv-nocharset.dylib \
+       -Wl,-reexport_library -Wl,$out/lib/libcharset.dylib
