@@ -1,13 +1,13 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xquartz: fix build
-Date: Sat, 12 May 2018 19:43:06 +0000
-Message-ID: <40407.rc187781484@nixpkgs.nixlore.dev>
-In-Reply-To: <40407.patch.7e14bdca57bc@nixpkgs.nixlore.dev>
-References: <40407@nixpkgs.nixlore.dev> <40407.patch.7e14bdca57bc@nixpkgs.nixlore.dev>
+Date: Sat, 12 May 2018 19:43:40 +0000
+Message-ID: <40407.rc187781495@nixpkgs.nixlore.dev>
+In-Reply-To: <40407.rc187781484@nixpkgs.nixlore.dev>
+References: <40407@nixpkgs.nixlore.dev> <40407.rc187781484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407#discussion_r187781484
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407#discussion_r187781495
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
 > -    mesa = libGL;
 
-looks like this is still needed somewhere (eval fail)
+I know and have a fix; I'm just looking at other things in the meantime.
