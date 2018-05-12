@@ -1,86 +1,33 @@
-From: "pandaman64" <kointosudesuyo@infoseek.jp>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qasm2image: init at 0.5.0
-Date: Sat, 12 May 2018 08:06:46 +0000
-Message-ID: <40395.patch.1642e85877a5@nixpkgs.nixlore.dev>
-In-Reply-To: <40395@nixpkgs.nixlore.dev>
-References: <40395@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [18.03] firefox-{esr,} 60
+Date: Sat, 12 May 2018 08:13:05 +0000
+Message-ID: <40396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40395/commits/1642e85877a5313ac732bae940893e53d56d8301
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40396
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qasm2image/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/qasm2image/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/qasm2image/default.nix b/pkgs/development/python-modules/qasm2image/default.nix
-new file mode 100644
-index 000000000000..174e0871ca2f
---- /dev/null
-+++ b/pkgs/development/python-modules/qasm2image/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cairocffi
-+, cairosvg
-+, cffi
-+, qiskit
-+, svgwrite
-+, colorama
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "qasm2image";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nelimeee";
-+    repo = "qasm2image";
-+    rev = "7f3c3e4d1701b8b284ef0352aa3a47722ebbbcaa";
-+    sha256 = "129xlpwp36h2czzw1wcl8df2864zg3if2gaad1v18ah1cf68b0f3";
-+  };
-+
-+  propagatedBuildInputs = [
-+    cairocffi
-+    cairosvg
-+    cffi
-+    qiskit
-+    svgwrite
-+  ];
-+
-+  checkInputs = [
-+    colorama
-+  ];
-+  checkPhase = ''
-+    ${python.interpreter} tests/launch_tests.py
-+  '';
-+
-+  meta = {
-+    description = "A Python module to visualise quantum circuit";
-+    homepage    = https://github.com/nelimeee/qasm2image;
-+    license     = lib.licenses.cecill-b;
-+    maintainers = with lib.maintainers; [
-+      pandaman
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17f3b27ebf94..f4f189f72a21 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18205,6 +18205,8 @@ EOF
-   IBMQuantumExperience = callPackage ../development/python-modules/ibmquantumexperience { };
- 
-   qiskit = callPackage ../development/python-modules/qiskit { };
-+
-+  qasm2image = callPackage ../development/python-modules/qasm2image { };
- });
- 
- in fix' (extends overrides packages)
+Backport of #40006
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40396
+base-commit: 7dde6517ebfa404e70b353f2062b9e72f5fc15e4
