@@ -1,31 +1,25 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: systemd.services.*.environment: fix type
-Date: Sun, 13 May 2018 01:29:06 +0000
-Message-ID: <40416.patch.fb2a8d66699c@nixpkgs.nixlore.dev>
-In-Reply-To: <40416@nixpkgs.nixlore.dev>
-References: <40416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: introduce `config.pythonPackageOverrides` for proper overrides
+Date: Sun, 13 May 2018 01:30:17 +0000
+Message-ID: <40417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40416/commits/fb2a8d66699c96d6a687eb71ebfcca08e3405037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40417
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd-unit-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The way it was done before didn't even really work because it inherited
+top-level `packageOverrides` into `python-packages.nix` and top-level
+`packageOverrides` has a different type.
 
-diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index 5255f1a1b97a..2cff25a8c854 100644
---- a/nixos/modules/system/boot/systemd-unit-options.nix
-+++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -217,7 +217,7 @@ in rec {
- 
-     environment = mkOption {
-       default = {};
--      type = with types; attrsOf (nullOr (either str package));
-+      type = with types; attrsOf (nullOr (either str (either path package)));
-       example = { PATH = "/foo/bar/bin"; LANG = "nl_NL.UTF-8"; };
-       description = "Environment variables passed to the service's processes.";
-     };
+This patch copies the way Haskell and R do the same thing.
+
+- [X] Now it works.
+- [X] Nothing changes if you don't use any overrides.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40417
+base-commit: 714aff4004cbd8396624f798a485f2d724d1233c
