@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libglvnd: set -Wno-error=array-bounds
-Date: Sun, 13 May 2018 11:17:30 +0000
-Message-ID: <40432.c388619340@nixpkgs.nixlore.dev>
+Date: Sun, 13 May 2018 11:18:06 +0000
+Message-ID: <40432.c388619363@nixpkgs.nixlore.dev>
 In-Reply-To: <40432@nixpkgs.nixlore.dev>
 References: <40432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40432#issuecomment-388619340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40432#issuecomment-388619363
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40432&attempt_id=d3cba387-1099-40bb-bef8-ddfd75d26f12)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40432&attempt_id=818ee887-801b-459e-85f7-984c6e6f7d48)
 
 Attempted: nasm
 
@@ -26,6 +26,6 @@ In file included from ./include/nasm.h:46,
  ^~~~
 cc1: some warnings being treated as errors
 make: *** [Makefile:75: asm/nasm.o] Error 1
-builder for '/nix/store/q1ll3km6l5crfz1sjb8ixfpwd8v5iq6m-nasm-2.13.03.drv' failed with exit code 2
-error: build of '/nix/store/q1ll3km6l5crfz1sjb8ixfpwd8v5iq6m-nasm-2.13.03.drv' failed
+builder for '/nix/store/d722jywi6vg56acmwgnvl6dqbdp663g7-nasm-2.13.03.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/d722jywi6vg56acmwgnvl6dqbdp663g7-nasm-2.13.03.drv' failed
 ```
