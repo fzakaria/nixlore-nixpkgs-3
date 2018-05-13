@@ -1,33 +1,42 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update rspamd
-Date: Sun, 13 May 2018 12:49:27 +0000
-Message-ID: <40434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mkChangedOptionModule: don't set default value for 'from'
+Date: Sun, 13 May 2018 12:49:28 +0000
+Message-ID: <40434.patch.07cfa1a67e38@nixpkgs.nixlore.dev>
+In-Reply-To: <40434@nixpkgs.nixlore.dev>
+References: <40434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40434/commits/07cfa1a67e387e833fc4ee96c1484c333bd8c8fd
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Deprecate rmilter and all this more configurable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Be able to test aliased options with isDefined.
 ---
+ lib/modules.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40434
-base-commit: 91e9f1d737bc2d4942cc78f063b167e16fae4b47
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 6c8033322a54..848de12d30f7 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -647,7 +647,17 @@ rec {
+      result of the change function
+   */
+   mkChangedOptionModule = from: to: changeFn:
+-    mkMergedOptionModule [ from ] to changeFn;
++    { config, options, ... }:
++    { options = setAttrByPath from (mkOption {
++        visible = false;
++      });
++      config =
++        let opt = getAttrFromPath from options; in {
++          warnings =
++            optional opt.isDefined
++              "The option `${showOption from}' defined in ${showFiles opt.files} has been changed to `${showOption to}' that has a different type. Please read `${showOption to}' documentation and update your configuration accordingly.";
++        } // setAttrByPath to (mkIf opt.isDefined (changeFn config));
++    };
+ 
+   /* Like ‘mkRenamedOptionModule’, but doesn't show a warning. */
+   mkAliasOptionModule = from: to: doRename {
