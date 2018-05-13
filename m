@@ -1,49 +1,39 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pypy: Change libPrefix from pypy5.10 to pypy2.7
-Date: Sun, 13 May 2018 21:12:33 +0000
-Message-ID: <40459.patch.f96349c45658@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pypy: Remove redundant --withmod-* flags
+Date: Sun, 13 May 2018 21:12:34 +0000
+Message-ID: <40459.patch.91333c1740f4@nixpkgs.nixlore.dev>
 In-Reply-To: <40459@nixpkgs.nixlore.dev>
 References: <40459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40459/commits/f96349c45658174d33836ea6c2b5528473977284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40459/commits/91333c1740f45fe55ae248dddc9c86f057f02310
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid conflicting with pypy3, as per
-https://github.com/NixOS/nixpkgs/pull/34066#issuecomment-359155484.
+--allworkingmodules is already the default.
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- .../development/interpreters/python/pypy/2.7/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/python/pypy/2.7/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/pypy/2.7/default.nix b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-index d95707ecb22d..3e2aa9d8d83c 100644
+index 3e2aa9d8d83c..854467e65a88 100644
 --- a/pkgs/development/interpreters/python/pypy/2.7/default.nix
 +++ b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-@@ -10,19 +10,16 @@
- assert zlibSupport -> zlib != null;
+@@ -66,12 +66,7 @@ in stdenv.mkDerivation rec {
+     ${pythonForPypy.interpreter} rpython/bin/rpython \
+       --make-jobs="$NIX_BUILD_CORES" \
+       -Ojit \
+-      --batch pypy/goal/targetpypystandalone.py \
+-      --withmod-_minimal_curses \
+-      --withmod-unicodedata \
+-      --withmod-thread \
+-      --withmod-bz2 \
+-      --withmod-_multiprocessing
++      --batch pypy/goal/targetpypystandalone.py
+   '';
  
- let
--  majorVersion = "6.0";
--  minorVersion = "0";
--  minorVersionSuffix = "";
-+  version = "6.0.0";
-   pythonVersion = "2.7";
--  version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
--  libPrefix = "pypy${majorVersion}";
-+  libPrefix = "pypy${pythonVersion}";
-   sitePackages = "site-packages";
- 
-   pythonForPypy = python.withPackages (ppkgs: [ ppkgs.pycparser ]);
- 
- in stdenv.mkDerivation rec {
-   name = "pypy-${version}";
--  inherit majorVersion version pythonVersion;
-+  inherit version pythonVersion;
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
+   setupHook = python-setup-hook sitePackages;
