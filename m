@@ -1,31 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libglvnd: set -Wno-error=array-bounds
-Date: Sun, 13 May 2018 11:06:47 +0000
-Message-ID: <40432.patch.dca5315020b3@nixpkgs.nixlore.dev>
-In-Reply-To: <40432@nixpkgs.nixlore.dev>
-References: <40432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: remove liblapackWithAtlas dependency
+Date: Sun, 13 May 2018 11:10:44 +0000
+Message-ID: <40430.c388618999@nixpkgs.nixlore.dev>
+In-Reply-To: <40430@nixpkgs.nixlore.dev>
+References: <40430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40432/commits/dca5315020b3cb18066be766439d7100fc238633
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40430#issuecomment-388618999
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libglvnd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40430&attempt_id=af996ee9-272d-4a93-bb30-a7a73d210056)
 
-diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index 7e1a2b549681..0661c56f0160 100644
---- a/pkgs/development/libraries/libglvnd/default.nix
-+++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -20,6 +20,8 @@ in stdenv.mkDerivation rec {
-     "-UDEFAULT_EGL_VENDOR_CONFIG_DIRS"
-     # FHS paths are added so that non-NixOS applications can find vendor files.
-     "-DDEFAULT_EGL_VENDOR_CONFIG_DIRS=\"${driverLink}/share/glvnd/egl_vendor.d:/etc/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d\""
-+
-+    "-Wno-error=array-bounds"
-   ];
- 
-   # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
+The following builds were skipped because they don't evaluate on x86_64-darwin: giac
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
