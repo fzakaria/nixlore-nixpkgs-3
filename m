@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: remove liblapackWithAtlas dependency
-Date: Sun, 13 May 2018 16:26:58 +0000
-Message-ID: <40430.c388638870@nixpkgs.nixlore.dev>
-In-Reply-To: <40430@nixpkgs.nixlore.dev>
-References: <40430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update rspamd
+Date: Sun, 13 May 2018 16:30:57 +0000
+Message-ID: <40434.c388639133@nixpkgs.nixlore.dev>
+In-Reply-To: <40434@nixpkgs.nixlore.dev>
+References: <40434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40430#issuecomment-388638870
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40434#issuecomment-388639133
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40430&attempt_id=b5c0df71-8d87-4df9-9954-11d0b52fd894)
+ceb90ac5e8ac90484d5984dc0ebdaeb7cb2b1b20 LGTM, closes #40414.
 
-Attempted: giac-with-xcas
+I think my #40418 is a much better fix for what 07cfa1a67e387e833fc4ee96c1484c333bd8c8fd and new `import` lines in 87957763d11a3b19b2defdfb99ca9ea4386147b0 try to do. I think we hit the same bug in the core, but I like my change more because 07cfa1a67e387e833fc4ee96c1484c333bd8c8fd looks like a work-around that duplicates a piece of `doRename`, and I just fixed `doRename`.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59/bin/cas_help
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59/lib  /nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59/bin
-patching script interpreter paths in /nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59
-/nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/cxdmh98g0lvl1dyq304c1lq7f90dh01f-perl-5.24.3/bin/perl"
-checking for references to /build in /nix/store/wcay68cjj3cirxnhlif1p3w5yjpa5gcx-giac-with-xcas-1.4.9-59...
-shrinking RPATHs of ELF executables and libraries in /nix/store/bfs69ypbk20cj09swwa64aqk12iydp5s-giac-with-xcas-1.4.9-59-doc
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/bfs69ypbk20cj09swwa64aqk12iydp5s-giac-with-xcas-1.4.9-59-doc
-checking for references to /build in /nix/store/bfs69ypbk20cj09swwa64aqk12iydp5s-giac-with-xcas-1.4.9-59-doc...
-```
+As to the rest, I'm not sure we should just straight up remove `rmilter`. nixos-mailserver project, for instance, depends on it.
