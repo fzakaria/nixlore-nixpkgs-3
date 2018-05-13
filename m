@@ -1,51 +1,35 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: thinkpad module: Refusing to run without usable config file!
-Date: Sun, 13 May 2018 18:49:33 +0000
-Message-ID: <40452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytorch: 0.3.1 -> 0.4.0
+Date: Sun, 13 May 2018 18:50:20 +0000
+Message-ID: <40453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40452
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40453
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 
-Specifying 
-```
-services.thinkfan.enable = true;
-```
-results in 
+###### Motivation for this change
 
-```
-Refusing to run without usable config file!
-```
+Upgrade PyTorch from 0.3.1 to 0.4.0.
 
-Even this fails:
-```
-services.thinkfan.enable = true;
-services.thinkfan.sensor = "/proc/acpi/ibm/fan";
-```
+###### Things done
 
-### Steps to reproduce
-The file I do have is:
-
-```
-cat /proc/acpi/ibm/fan 
-status:         enabled
-speed:          3986
-level:          auto
-```
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.18, NixOS, 18.03.git.ef74caf (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - channels(coretemp): `"nixos-18.03.132192.ce0d9d638de"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40452
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40453
+base-commit: 8cdbdfb3edd09b3f4cd56ca75fa001b9bc9b4e6c
