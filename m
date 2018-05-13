@@ -1,40 +1,34 @@
-From: "whs" <whs@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-compute-engine add user with outdated bash
-Date: Sun, 13 May 2018 10:27:01 +0000
-Message-ID: <40428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sass: 3.4.22 -> 3.5.6
+Date: Sun, 13 May 2018 10:30:52 +0000
+Message-ID: <40429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40428
-X-GitHub-Login: whs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40429
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-As google-compute-engine package [substitute bash from bash package](https://github.com/NixOS/nixpkgs/blob/a2981671523416ad5c9a49de8c16ac8fccb2306b/pkgs/tools/virtualization/google-compute-engine/default.nix#L28:30), it will cause the [useradd](https://github.com/GoogleCloudPlatform/compute-image-packages/blob/80de6f802ca2e92627a81d77d9c89c7c5b54b85d/google_compute_engine/accounts/accounts_utils.py#L31) command to add user using the bash package available at build time.
+###### Motivation for this change
 
-Since this is a login shell for human users, I believe `/run/current-system/sw/bin/bash` would be a more sensible value.
+Update
 
-For example, I've seen tab completion and prompt breaking in the current build.
+###### Things done
 
-### Steps to reproduce
-1. Run image on Google Cloud
-2. ssh in the machine
-3. Observe that the shell is `\[\][root@test-nix:~]#\[\]` and tab completion does not work
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.40, NixOS, 18.09pre139886.183f56f2d62 (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40428
+cc @romildo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40429
+base-commit: a2981671523416ad5c9a49de8c16ac8fccb2306b
