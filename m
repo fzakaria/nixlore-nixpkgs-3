@@ -1,47 +1,31 @@
 From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libressl_2_7: init at 2.7.3
-Date: Sun, 13 May 2018 13:51:37 +0000
-Message-ID: <40440.patch.4371e5be0b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libressl: use https url in metadata
+Date: Sun, 13 May 2018 13:51:38 +0000
+Message-ID: <40440.patch.3e293b2dc3e8@nixpkgs.nixlore.dev>
 In-Reply-To: <40440@nixpkgs.nixlore.dev>
 References: <40440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40440/commits/4371e5be0b5f5c45491915658dc20ed6b93e0469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40440/commits/3e293b2dc3e80490c5275f9b9db69c1232ef757b
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libressl/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                 | 3 ++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libressl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 51162979e630..7e9f187b1f18 100644
+index 7e9f187b1f18..5dfb61f172ff 100644
 --- a/pkgs/development/libraries/libressl/default.nix
 +++ b/pkgs/development/libraries/libressl/default.nix
-@@ -43,4 +43,9 @@ in {
-     version = "2.6.4";
-     sha256 = "07yi37a2ghsgj2b4w30q1s4d2inqnix7ika1m21y57p9z71212k3";
-   };
-+
-+  libressl_2_7 = generic {
-+    version = "2.7.3";
-+    sha256 = "1597kj9jy3jyw52ys19sd4blg2gkam5q0rqdxbnrnvnyw67hviqn";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a386721febb..3a4357a6ec3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10947,7 +10947,8 @@ with pkgs;
+@@ -26,7 +26,7 @@ let
  
-   inherit (callPackages ../development/libraries/libressl { })
-     libressl_2_5
--    libressl_2_6;
-+    libressl_2_6
-+    libressl_2_7;
- 
-   libressl = libressl_2_5;
- 
+     meta = with lib; {
+       description = "Free TLS/SSL implementation";
+-      homepage    = "http://www.libressl.org";
++      homepage    = "https://www.libressl.org";
+       platforms   = platforms.all;
+       maintainers = with maintainers; [ thoughtpolice wkennington fpletz globin ];
+     };
