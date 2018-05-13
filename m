@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: re-add lapack without atlas
-Date: Sun, 13 May 2018 22:57:25 +0000
-Message-ID: <40458.c388662118@nixpkgs.nixlore.dev>
-In-Reply-To: <40458@nixpkgs.nixlore.dev>
-References: <40458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libressl: init at 2.7, change url to https
+Date: Sun, 13 May 2018 23:21:26 +0000
+Message-ID: <40440.merged.1526253686@nixpkgs.nixlore.dev>
+In-Reply-To: <40440@nixpkgs.nixlore.dev>
+References: <40440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40458#issuecomment-388662118
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40440
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40458&attempt_id=4496bbb9-c671-40ee-99a2-1bff7ead3b66)
-
-Attempted: giac
-
-Partial log (click to expand)
-```
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/lib  /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/bin
-patching script interpreter paths in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59
-/nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/13fsgz2l89qflb0ycc5lyxgigpral6g6-perl-5.24.3/bin/perl"
-checking for references to /build in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc
-checking for references to /build in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc...
-/nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59
-```
+Merged into master as 09204fe806ffac69c889cbd892187e00afaf6e81.
