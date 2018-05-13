@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mixxx: 2.0.0 -> 2.1.0
-Date: Sun, 13 May 2018 03:30:39 +0000
-Message-ID: <39106.rc187788114@nixpkgs.nixlore.dev>
-In-Reply-To: <39106.rc187707075@nixpkgs.nixlore.dev>
-References: <39106@nixpkgs.nixlore.dev> <39106.rc187707075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Sun, 13 May 2018 23:24:01 +0000
+Message-ID: <39482.c388663491@nixpkgs.nixlore.dev>
+In-Reply-To: <39482@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39106#discussion_r187788114
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#issuecomment-388663491
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/vamp/default.nix b/pkgs/development/libraries/audio/vamp/default.nix
-> @@ -1,28 +1,30 @@
-> [...]
-> +{ stdenv, fetchFromGitHub, pkgconfig, libsndfile }:
->  
->  rec {
->  
-> -  vampSDK = stdenv.mkDerivation {
-> -    name = "vamp-sdk-2.5";
-> +  vampSDK = stdenv.mkDerivation rec {
-> +    name = "vamp-sdk-${version}";
-
-@GrahamcOfBorg eval
+Ah that was embarrassing.
