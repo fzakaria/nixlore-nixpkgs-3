@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.03] graylog: 2.4.3 -> 2.4.4
-Date: Sun, 13 May 2018 18:28:20 +0000
-Message-ID: <40450.c388646369@nixpkgs.nixlore.dev>
-In-Reply-To: <40450@nixpkgs.nixlore.dev>
-References: <40450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: 1.10.0 -> 1.10.6
+Date: Sun, 13 May 2018 18:29:00 +0000
+Message-ID: <40451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40450#issuecomment-388646369
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40451
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40450&attempt_id=e7b8312e-097d-4a2c-bcd4-3ccb6ed2a990)
+###### Motivation for this change
+UX improvements esp. for trackpoints and touchpads
 
-Attempted: graylog
+Note: `nix-shell -p --run "nox-review-wip"` locked up my computer for a while (walked away) and then **failed**, gist at https://gist.github.com/jcrben/b16aefebafd3921dd27a44eb3c72362c - I wonder if the lockup might've caused an issue ('GC Warning: Repeated allocation of very large block (appr. size 217088): May lead to memory leak and poor performance')
 
-Partial log (click to expand)
-```
-source root is graylog-2.4.4
-setting SOURCE_DATE_EPOCH to timestamp 1525264957 of file graylog-2.4.4/plugin/graylog-plugin-threatintel-2.4.4.jar
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/hvhn2s6glb2mb5klqrb8yj5bbbf2rhii-graylog-2.4.4
-/nix/store/hvhn2s6glb2mb5klqrb8yj5bbbf2rhii-graylog-2.4.4/bin/.graylogctl-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/i2wr98av5x68cif4z9zzkq37i5ji74dq-bash-4.4-p12/bin/bash"
-/nix/store/hvhn2s6glb2mb5klqrb8yj5bbbf2rhii-graylog-2.4.4
-```
+Technically I built 1.10.5 from scratch and that succeeded. 1.10.6 just has some tweaks for hardware I don't have, but I will build it to be safe esp given this nox-review.
+
+Background:
+* Commits are at https://github.com/wayland-project/libinput/commits/1.10-branch
+* Announcements and various discussion at https://lists.freedesktop.org/archives/wayland-devel/ - also left some comments pointing to interesting outstanding bugs at https://github.com/NixOS/nixos-hardware/issues/56 for those interested in digging into hysteresis and acceleration profiles.
+
+This seems better for my thinkpad t460s altho still not as good as my macbook running darwin. Did not test on any other hardware.
+
+cc @codyopel @wkennington @ryantm
+
+PS: noticed the last update was semi-automated, curious about how that works
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40451
+base-commit: 642bed4b3e0d1b0a8f8d9bfea8d5c99cf7941c2f
