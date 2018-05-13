@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: set -Wno-error=array-bounds
-Date: Sun, 13 May 2018 11:18:06 +0000
-Message-ID: <40432.c388619363@nixpkgs.nixlore.dev>
-In-Reply-To: <40432@nixpkgs.nixlore.dev>
-References: <40432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: remove liblapackWithAtlas dependency
+Date: Sun, 13 May 2018 11:20:04 +0000
+Message-ID: <40430.c388619441@nixpkgs.nixlore.dev>
+In-Reply-To: <40430@nixpkgs.nixlore.dev>
+References: <40430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40432#issuecomment-388619363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40430#issuecomment-388619441
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40432&attempt_id=818ee887-801b-459e-85f7-984c6e6f7d48)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40430&attempt_id=941c9622-96a5-41e6-8566-959b80de483e)
 
-Attempted: nasm
+Attempted: giac
 
 Partial log (click to expand)
 ```
-gcc -c -g -O3 -fwrapv -U__STRICT_ANSI__ -fno-common -Werror=attributes -W -Wall -pedantic -Wc90-c99-compat -Wno-long-long -Werror=implicit -Werror=missing-braces -Werror=return-type -Werror=trigraphs -Werror=pointer-arith -Werror=missing-prototypes -Werror=missing-declarations -Werror=comment -Werror=vla -DHAVE_CONFIG_H -I. -I. -I./include -I./include -I./x86 -I./x86 -I./asm -I./asm -I./disasm -I./disasm -I./output -I./output -o asm/nasm.o asm/nasm.c
-In file included from ./include/nasm.h:46,
-                 from asm/nasm.c:47:
-./include/nasmlib.h:194:1: error: 'pure' attribute on function returning 'void' [-Werror=attributes]
- void pure_func seg_init(void);
- ^~~~
-cc1: some warnings being treated as errors
-make: *** [Makefile:75: asm/nasm.o] Error 1
-builder for '/nix/store/d722jywi6vg56acmwgnvl6dqbdp663g7-nasm-2.13.03.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/d722jywi6vg56acmwgnvl6dqbdp663g7-nasm-2.13.03.drv' failed
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59/lib  /nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59/bin
+patching script interpreter paths in /nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59
+/nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/13fsgz2l89qflb0ycc5lyxgigpral6g6-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59...
+shrinking RPATHs of ELF executables and libraries in /nix/store/cykhvwa16lasn30sqmdngckxagzhqip3-giac-1.4.9-59-doc
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cykhvwa16lasn30sqmdngckxagzhqip3-giac-1.4.9-59-doc
+checking for references to /build in /nix/store/cykhvwa16lasn30sqmdngckxagzhqip3-giac-1.4.9-59-doc...
+/nix/store/wn2lkbl6b8j42gqxw43q9bbhhfd8py1h-giac-1.4.9-59
 ```
