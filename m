@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "AdrianVovk" <AdrianVovk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: re-add lapack without atlas
-Date: Sun, 13 May 2018 22:49:00 +0000
-Message-ID: <40458.c388661712@nixpkgs.nixlore.dev>
-In-Reply-To: <40458@nixpkgs.nixlore.dev>
-References: <40458@nixpkgs.nixlore.dev>
+Subject: DMD or related packages are broken on NixOS 18.09
+Date: Sun, 13 May 2018 22:49:08 +0000
+Message-ID: <40461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40458#issuecomment-388661712
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40461
+X-GitHub-Login: AdrianVovk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40458&attempt_id=06f1c34a-a86d-4bac-a2dc-77f6c985ade7)
+## Issue description
 
-Attempted: giac
+dmd/druntime/phobos (Not exacly sure which one - I don't know the language) fails to build.
 
-Partial log (click to expand)
+I tried to install Tilix on NixOS 18.09 and it fails with [this log](https://pastebin.com/sTkAWeaf). I know nothing about D so I cannot give many more details. I do not know exactly where or why it fails.
+
+### Steps to reproduce
+
+Try to install tilix on NixOS 18.09. It will fail because dependencies failed to build.
+
+## Technical details
 ```
-shrinking /nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59/lib/libgiac.so.0.0.0
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59/lib  /nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59/bin
-patching script interpreter paths in /nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59
-/nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/cxdmh98g0lvl1dyq304c1lq7f90dh01f-perl-5.24.3/bin/perl"
-checking for references to /build in /nix/store/98r5a59bip3f94yhfb04z4gw1v9dj788-giac-1.4.9-59...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7m00wxwnpydh6v0jsz2sxn8x4k6y8jn8-giac-1.4.9-59-doc
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7m00wxwnpydh6v0jsz2sxn8x4k6y8jn8-giac-1.4.9-59-doc
-checking for references to /build in /nix/store/7m00wxwnpydh6v0jsz2sxn8x4k6y8jn8-giac-1.4.9-59-doc...
+Please warning: Nix search path entry '/home/adrian/.nix-defexpr/channels' does not exist, ignoring
+warning: Nix search path entry '/home/adrian/.nix-defexpr/channels' does not exist, ignoring
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.09pre139651.6db7f92cc2a (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos"`
+ - channels(adrian): `""`
+warning: Nix search path entry '/home/adrian/.nix-defexpr/channels' does not exist, ignoring
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40461
