@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On system with nsscache required "cannot find name for user"
-Date: Thu, 10 May 2018 00:45:34 +0000
-Message-ID: <36297.c387916871@nixpkgs.nixlore.dev>
-In-Reply-To: <36297@nixpkgs.nixlore.dev>
-References: <36297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-cli: 0.10.17 -> 2.0.27
+Date: Sun, 13 May 2018 08:43:39 +0000
+Message-ID: <36528.c388610988@nixpkgs.nixlore.dev>
+In-Reply-To: <36528@nixpkgs.nixlore.dev>
+References: <36528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36297#issuecomment-387916871
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36528#issuecomment-388610988
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into the same problem, but with `sssd` and `libnss_sss.so`.  Assuming that we don't want to modify the host OS (RHEL 7.4 in my case), is the best way forward to set an overlay that adds `sssd` as a dependency of `glibc`, as berdario suggests?
+Thanks for the PR. This is a huge change, and would be very hard to maintain I'm afraid. How do you plan to maintain this?
