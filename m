@@ -1,46 +1,34 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.kernel: config: fix DEBUG_INFO setting
-Date: Sun, 13 May 2018 01:34:31 +0000
-Message-ID: <40419.patch.5f10257d00ae@nixpkgs.nixlore.dev>
-In-Reply-To: <40419@nixpkgs.nixlore.dev>
-References: <40419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-gtk-config: Set path for GSettings schemas
+Date: Sun, 13 May 2018 01:36:51 +0000
+Message-ID: <40420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40419/commits/5f10257d00aec753e3ecf31a70bae0172655a0c2
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40420
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Fixes: #38919
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 4af5889fd1cd..5ef30e4df952 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -37,7 +37,12 @@ with stdenv.lib;
-   DEBUG_STACKOVERFLOW n
-   SCHEDSTATS n
-   DETECT_HUNG_TASK y
--  DEBUG_INFO n # Not until we implement a separate debug output
-+
-+  ${if (features.debug or false) then ''
-+    DEBUG_INFO y
-+  '' else ''
-+    DEBUG_INFO n
-+  ''}
- 
-   ${optionalString (versionOlder version "4.4") ''
-     CPU_NOTIFIER_ERROR_INJECT? n
-@@ -704,9 +709,5 @@ with stdenv.lib;
-     DEBUG_MEMORY_INIT? y
-   ''}
- 
--  ${optionalString (features.debug or false)  ''
--    DEBUG_INFO y
--  ''}
--
-   ${extraConfig}
- ''
+The KCModule is patched to set the appropriate environment variables in
+the parent process when it is initialized.
+
+### Testing
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40420
+base-commit: 714aff4004cbd8396624f798a485f2d724d1233c
