@@ -1,15 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sun, 13 May 2018 22:54:18 +0000
-Message-ID: <40393.c388661978@nixpkgs.nixlore.dev>
-In-Reply-To: <40393@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: re-add lapack without atlas
+Date: Sun, 13 May 2018 22:57:25 +0000
+Message-ID: <40458.c388662118@nixpkgs.nixlore.dev>
+In-Reply-To: <40458@nixpkgs.nixlore.dev>
+References: <40458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#issuecomment-388661978
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40458#issuecomment-388662118
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 what about the `env` changes? Should I remove those from this PR?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40458&attempt_id=4496bbb9-c671-40ee-99a2-1bff7ead3b66)
+
+Attempted: giac
+
+Partial log (click to expand)
+```
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/lib  /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/bin
+patching script interpreter paths in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59
+/nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/13fsgz2l89qflb0ycc5lyxgigpral6g6-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc
+checking for references to /build in /nix/store/fzrhbjan6zv3fp63pscikwzpmv1v30mp-giac-1.4.9-59-doc...
+/nix/store/5wf347fbsv1ds18y1msfkdps4z93p7ff-giac-1.4.9-59
+```
