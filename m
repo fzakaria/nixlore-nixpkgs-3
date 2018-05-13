@@ -1,21 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meson could be bumped from 0.44.0 to 0.46.0
-Date: Sun, 13 May 2018 03:02:41 +0000
-Message-ID: <40422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.6 -> 1.8.6-20180501-git, switch to fetchFromGitHub
+Date: Sun, 13 May 2018 03:06:25 +0000
+Message-ID: <40415.c388597677@nixpkgs.nixlore.dev>
+In-Reply-To: <40415@nixpkgs.nixlore.dev>
+References: <40415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40422
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40415#issuecomment-388597677
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40415&attempt_id=eb32f959-5965-43b4-ae27-440b542859aa)
 
-meson is on version 0.44.0 in nixpkgs. There already is a version 0.46.0.
-Sadly there is a bug in meson 0.44.0 , which hinders me from packaging with it (the problem is with https://github.com/sardemff7/eventd, I have a workaround, but it's not nice). That bug is already fixed in meson 0.44.1. It would be nice if someone came around for a version bump.
+Attempted: uim
 
-Sadly that will probably trigger a lot of package rebuilding …
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40422
+Partial log (click to expand)
+```
+/nix/store/4nnnvcskcd1ns89hm73g240hnyvzw4gf-uim-1.8.6-20180501-git
+```
