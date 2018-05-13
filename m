@@ -1,38 +1,17 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stage-1: remove tuxonice handling
-Date: Sun, 13 May 2018 00:32:22 +0000
-Message-ID: <40413.patch.3873c9ad69ed@nixpkgs.nixlore.dev>
-In-Reply-To: <40413@nixpkgs.nixlore.dev>
-References: <40413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rspamd: 1.6.6 -> 1.7.3
+Date: Sun, 13 May 2018 01:24:24 +0000
+Message-ID: <40414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40413/commits/3873c9ad69ed5e2092f6b993af396d9dad9ac32b
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40414
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-1-init.sh | 9 ---------
- 1 file changed, 9 deletions(-)
+Update.
 
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 1facf419ed06..92e68b72664a 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -405,15 +405,6 @@ lustrateRoot () {
- 
- 
- 
--
--# Try to resume - all modules are loaded now.
--if test -e /sys/power/tuxonice/resume; then
--    if test -n "$(cat /sys/power/tuxonice/resume)"; then
--        echo 0 > /sys/power/tuxonice/user_interface/enabled
--        echo 1 > /sys/power/tuxonice/do_resume || echo "failed to resume..."
--    fi
--fi
--
- if test -e /sys/power/resume -a -e /sys/power/disk; then
-     if test -n "@resumeDevice@" && waitDevice "@resumeDevice@"; then
-         resumeDev="@resumeDevice@"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40414
+base-commit: cbd150087eb25d6851ca2c3ef4b18169bd5e725e
