@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] (Installation media) Bootloader artwork refresh
-Date: Sun, 13 May 2018 04:44:56 +0000
-Message-ID: <33686.rc187788813@nixpkgs.nixlore.dev>
+Date: Sun, 13 May 2018 14:52:07 +0000
+Message-ID: <33686.rc187803554@nixpkgs.nixlore.dev>
 In-Reply-To: <33686.rc187233771@nixpkgs.nixlore.dev>
 References: <33686@nixpkgs.nixlore.dev> <33686.rc187233771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33686#discussion_r187788813
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33686#discussion_r187803554
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +            "
 > +    # Make our own efi program, we can't rely on `grub-install` since it seems to
 
-> This wouldn't have been an issue with installer/cd-dvd/iso-image.nix before since systemd-boot was used, and not grub.
+> Is there a reason neither before nor after your PR does the installer use the modules used by NixOS proper to make the menu entries?
 
-Oh I see, so it does change the default for the installer, but not NixOS itself as you say. Is there a reason neither before nor after your PR does the installer use the modules used by NixOS proper to make the menu entries?
+I wondered the same thing while porting over the configuration; maybe the others working on this part before know why it doesn't use the modules.
 
-Overall I think this looks good, but I don't really feel comfortable merging myself because I *never* work on this part of the repo. I'm sure you've gotten similar responses before :(. I suppose if it did use other shared modules I mentioned above, then we could separate from the mechanism (being able to do these different themed bootloaders), from the policy on on *both* user installations and the installer. The mechanism part I could actually review, and then the policy part would be very small.
+* * *
 
-On the other hand, you've clearly but a lot of work testing and writing this, and so I feel bad asking you to do a lot more per the above. Maybe we can find who worked on this stuff before (@domenkozar? @grahamc?) and get them to review?
+> I suppose if it did use other shared modules I mentioned above, then we could separate from the mechanism
+
+> On the other hand, you've clearly but a lot of work testing and writing this, and so I feel bad asking you to do a lot more per the above
+
+Don't feel bad, I clearly see why using NixOS modules to implement this change would be better! I probably should look into making the grub modules support themes properly, so that it's possible to use the same theme once installed, and then look into using it for the installer module. This, though, shouldn't stop this from being tested and merged. Support for this through module would build upon the same foundations I guess.
