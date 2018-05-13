@@ -1,27 +1,33 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Install shell completions for beets, borg, exa, youtube-dl
-Date: Sun, 13 May 2018 20:52:11 +0000
-Message-ID: <40457.rc187812966@nixpkgs.nixlore.dev>
-In-Reply-To: <40457.rc187812746@nixpkgs.nixlore.dev>
-References: <40457@nixpkgs.nixlore.dev> <40457.rc187812746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giac: re-add lapack without atlas
+Date: Sun, 13 May 2018 20:53:20 +0000
+Message-ID: <40458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40457#discussion_r187812966
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40458
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-> @@ -44,11 +44,20 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      mkdir -p $out/share/man
->      cp -R docs/_build/man $out/share/man/man1
-> +
-> +    mkdir -p $out/share/bash-completion/completions
-> +    cp scripts/shell_completions/bash/borg $out/share/bash-completion/completions/
-> +
-> +    mkdir -p $out/share/fish/completions
-> +    cp scripts/shell_completions/fish/borg.fish $out/share/fish/completions/
+###### Motivation for this change
 
-Done.
+Fixes the remaining liblapack configureFlag, see #40430.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40458
+base-commit: 88fa50c2f2bbc472fe7169eac8f2a1b2312ef03b
