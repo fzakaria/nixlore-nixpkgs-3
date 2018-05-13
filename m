@@ -1,22 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] truffleHog: init at 2.0.91
-Date: Sun, 13 May 2018 15:47:13 +0000
-Message-ID: <40391.rc187805268@nixpkgs.nixlore.dev>
-In-Reply-To: <40391.rc187793595@nixpkgs.nixlore.dev>
-References: <40391@nixpkgs.nixlore.dev> <40391.rc187793595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.4.0 -> 3.5.0
+Date: Sun, 13 May 2018 15:48:42 +0000
+Message-ID: <40439.merged.1526226522@nixpkgs.nixlore.dev>
+In-Reply-To: <40439@nixpkgs.nixlore.dev>
+References: <40439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#discussion_r187805268
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40439
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21110,6 +21110,8 @@ with pkgs;
->  
->    tup = callPackage ../development/tools/build-managers/tup { };
->  
-> +  truffleHog = pythonPackages.callPackage ../tools/security/truffleHog { };
-
-Lowercased and swapped to `callPackage`; thanks!  Should I reword the commit message to `trufflehog: init at 2.0.91`, or leave it consistent with the pypi name?
+Merged into master as 468c09edc6d3e4c9f0ee84636cf0e795792d3e71.
