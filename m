@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: 2.7.14 -> 2.7.15 (bugfix + security)
-Date: Sun, 13 May 2018 07:13:32 +0000
-Message-ID: <40005.c388606505@nixpkgs.nixlore.dev>
-In-Reply-To: <40005@nixpkgs.nixlore.dev>
-References: <40005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bitstring: 2.1.1 -> 3.0.0
+Date: Sun, 13 May 2018 13:33:56 +0000
+Message-ID: <40034.c388627122@nixpkgs.nixlore.dev>
+In-Reply-To: <40034@nixpkgs.nixlore.dev>
+References: <40034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40005#issuecomment-388606505
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40034#issuecomment-388627122
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau yes, I first wanted to see whether the actual version bump would work out well, before adding your change. Considering staging is stuck there isn't really any hurry either.
+Building `libbap` takes a long time but eventually succeeds, even on darwin, AFAICT.
