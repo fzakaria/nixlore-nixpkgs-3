@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Do not kill udev during boot 17.09
-Date: Sun, 13 May 2018 17:25:46 +0000
-Message-ID: <40234.c388642591@nixpkgs.nixlore.dev>
-In-Reply-To: <40234@nixpkgs.nixlore.dev>
-References: <40234@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant: nl80211: Failed to open /proc/sys/net/ipv4/conf/p2p-dev-wlp4s0/drop_unicast_in_l2_multicast: No such file or directory
+Date: Sun, 13 May 2018 17:52:59 +0000
+Message-ID: <40089.c388644250@nixpkgs.nixlore.dev>
+In-Reply-To: <40089@nixpkgs.nixlore.dev>
+References: <40089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40234#issuecomment-388642591
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40089#issuecomment-388644250
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok nevermind then. I didn’t realize it was breaking booting.
+@matthewbauer Yes, it's a wireless networking device displayed by `iwconfig`.
