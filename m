@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: fix on Darwin
-Date: Fri, 11 May 2018 13:18:56 +0000
-Message-ID: <31637.closed.1526044736@nixpkgs.nixlore.dev>
-In-Reply-To: <31637@nixpkgs.nixlore.dev>
-References: <31637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] kerberos_server: allow choosing MIT or Heimdal
+Date: Sun, 13 May 2018 10:15:26 +0000
+Message-ID: <31832.c388615888@nixpkgs.nixlore.dev>
+In-Reply-To: <31832@nixpkgs.nixlore.dev>
+References: <31832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31637
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832#issuecomment-388615888
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased onto latest staging due to conflict. Not sure if I have permissions to run borg tests, so here goes:
+
+@GrahamcOfBorg test kerberos.mit kerberos.heimdal
