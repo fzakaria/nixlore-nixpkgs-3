@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
-Date: Sun, 13 May 2018 06:03:02 +0000
-Message-ID: <40393.c388603829@nixpkgs.nixlore.dev>
-In-Reply-To: <40393@nixpkgs.nixlore.dev>
-References: <40393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xquartz: fix build
+Date: Sun, 13 May 2018 06:59:55 +0000
+Message-ID: <40407.c388605962@nixpkgs.nixlore.dev>
+In-Reply-To: <40407@nixpkgs.nixlore.dev>
+References: <40407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#issuecomment-388603829
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407#issuecomment-388605962
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Also, should this PR be pointing at `master` or `staging`?
+Yes, that failure gets fixed when I revert your commit.  That's on master.  Curiously, here in this PR the build does not get broken (I tested that yesterday).  I'll try to fix master later today (in ~12h).
