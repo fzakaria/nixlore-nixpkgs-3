@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.9.6 -> 1.13.0
-Date: Sun, 13 May 2018 20:46:24 +0000
-Message-ID: <40412.merged.1526244384@nixpkgs.nixlore.dev>
-In-Reply-To: <40412@nixpkgs.nixlore.dev>
-References: <40412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Install shell completions for beets, borg, exa, youtube-dl
+Date: Sun, 13 May 2018 20:52:11 +0000
+Message-ID: <40457.rc187812966@nixpkgs.nixlore.dev>
+In-Reply-To: <40457.rc187812746@nixpkgs.nixlore.dev>
+References: <40457@nixpkgs.nixlore.dev> <40457.rc187812746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40412
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40457#discussion_r187812966
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cb25c4406222745350d1df6ed9b93cc08f598d3.
+> diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
+> @@ -44,11 +44,20 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      mkdir -p $out/share/man
+>      cp -R docs/_build/man $out/share/man/man1
+> +
+> +    mkdir -p $out/share/bash-completion/completions
+> +    cp scripts/shell_completions/bash/borg $out/share/bash-completion/completions/
+> +
+> +    mkdir -p $out/share/fish/completions
+> +    cp scripts/shell_completions/fish/borg.fish $out/share/fish/completions/
+
+Done.
