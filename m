@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasview: fix build
-Date: Sun, 13 May 2018 12:35:01 +0000
-Message-ID: <40433.c388623688@nixpkgs.nixlore.dev>
-In-Reply-To: <40433@nixpkgs.nixlore.dev>
-References: <40433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avocode: init at 2.26.0
+Date: Sun, 13 May 2018 12:48:02 +0000
+Message-ID: <40425.c388624446@nixpkgs.nixlore.dev>
+In-Reply-To: <40425@nixpkgs.nixlore.dev>
+References: <40425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40433#issuecomment-388623688
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40425#issuecomment-388624446
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @xeji @rprospero
+@FRidh Thanks for feedback. Updated the PR.
