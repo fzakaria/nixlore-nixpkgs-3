@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtmanager: add missing virt-install runtime dependencies
-Date: Sun, 13 May 2018 17:57:25 +0000
-Message-ID: <40380.c388644525@nixpkgs.nixlore.dev>
+Date: Sun, 13 May 2018 17:58:11 +0000
+Message-ID: <40380.merged.1526234291@nixpkgs.nixlore.dev>
 In-Reply-To: <40380@nixpkgs.nixlore.dev>
 References: <40380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40380#issuecomment-388644525
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40380
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40380&attempt_id=a5bd25bc-7486-4cc8-94be-4e72c424e47c)
-
-Attempted: virtmanager
-
-Partial log (click to expand)
-```
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/share/virt-manager/virt-install: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/ydxpyrgfqj6z7lqnv059566l7kpn35j3-python-2.7.14/bin/python2"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/share/virt-manager/virt-manager: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/ydxpyrgfqj6z7lqnv059566l7kpn35j3-python-2.7.14/bin/python2"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/share/virt-manager/virt-xml: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/ydxpyrgfqj6z7lqnv059566l7kpn35j3-python-2.7.14/bin/python2"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/bin/.virt-xml-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/sh"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/bin/.virt-manager-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/sh"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/bin/.virt-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/sh"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/bin/.virt-convert-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/sh"
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1/bin/.virt-clone-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/a4qslf0yfs44mhnbagarn232sjnckhy0-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1...
-/nix/store/agxr64vpg5596k6shsmznaywbx350ymv-virt-manager-1.5.1
-```
+Merged into master as 66d204188b21e3156907e66165c2898076145bd2.
