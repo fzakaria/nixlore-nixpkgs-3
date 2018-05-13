@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.kernel: config: fix DEBUG_INFO setting
-Date: Sun, 13 May 2018 02:18:36 +0000
-Message-ID: <40419.c388596157@nixpkgs.nixlore.dev>
-In-Reply-To: <40419@nixpkgs.nixlore.dev>
-References: <40419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests: add jbake
+Date: Sun, 13 May 2018 02:34:07 +0000
+Message-ID: <40421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40419#issuecomment-388596157
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40421
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40419&attempt_id=2b982c38-8641-488b-98de-4f353a3d8751)
+###### Motivation for this change
 
-Attempted: linuxPackages.kernel
+Adding test to prevent bot upgrades from causing issues.
 
-Partial log (click to expand)
-```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/5jd8n292mx875d67qm8n73i2a1pv9sdx-linux-4.14.40
-```
+###### Things done
+
+tested with `nix-build nixos/tests/jbake.nix`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40421
+base-commit: 75305528ab1d7cc9ae1e180173436e12b6c7fd80
