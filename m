@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: remove liblapackWithAtlas dependency
-Date: Sun, 13 May 2018 11:10:44 +0000
-Message-ID: <40430.c388618999@nixpkgs.nixlore.dev>
-In-Reply-To: <40430@nixpkgs.nixlore.dev>
-References: <40430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nasm: set -Wno-error=attributes for gcc8
+Date: Sun, 13 May 2018 11:12:01 +0000
+Message-ID: <40431.c388619050@nixpkgs.nixlore.dev>
+In-Reply-To: <40431@nixpkgs.nixlore.dev>
+References: <40431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40430#issuecomment-388618999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40431#issuecomment-388619050
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40430&attempt_id=af996ee9-272d-4a93-bb30-a7a73d210056)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40431&attempt_id=cc43b57f-4a72-4346-bae7-7fe03a73d8e1)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: giac
+Attempted: nasm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03
+shrinking /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03/bin/nasm
+shrinking /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03/bin/ndisasm
+gzipping man pages under /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03/share/man/
+strip is /nix/store/85wqgd5aj4g57g1fsrnmdbq4mf1kz957-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03/bin
+patching script interpreter paths in /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03
+checking for references to /build in /nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03...
+/nix/store/qp2kna32dyya1r89kj0niqr6adxyfb2f-nasm-2.13.03
 ```
