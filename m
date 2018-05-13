@@ -1,31 +1,22 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Explain usage of unpackCmd
-Date: Sun, 13 May 2018 09:01:12 +0000
-Message-ID: <40425.patch.9b764b143562@nixpkgs.nixlore.dev>
-In-Reply-To: <40425@nixpkgs.nixlore.dev>
-References: <40425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] truffleHog: init at 2.0.91
+Date: Sun, 13 May 2018 09:02:13 +0000
+Message-ID: <40391.rc187793595@nixpkgs.nixlore.dev>
+In-Reply-To: <40391.patch.3fc1694e8ae7@nixpkgs.nixlore.dev>
+References: <40391@nixpkgs.nixlore.dev> <40391.patch.3fc1694e8ae7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40425/commits/9b764b1435627ff165b538124dc545c8a87a8f4f
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40391#discussion_r187793595
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/avocode/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21110,6 +21110,8 @@ with pkgs;
+>  
+>    tup = callPackage ../development/tools/build-managers/tup { };
+>  
+> +  truffleHog = pythonPackages.callPackage ../tools/security/truffleHog { };
 
-diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
-index 6102758efea6..7bcbc8f2e400 100644
---- a/pkgs/applications/graphics/avocode/default.nix
-+++ b/pkgs/applications/graphics/avocode/default.nix
-@@ -56,6 +56,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ unzip ];
- 
-+  # src is producing multiple folder on unzip so we must
-+  # override unpackCmd to extract it into newly created folder
-   unpackCmd = ''
-     mkdir out
-     unzip $curSrc -d out
+Can you keep the attribute entirely lowercase, and the same for the folder of the package.
