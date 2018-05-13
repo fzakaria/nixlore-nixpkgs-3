@@ -1,33 +1,31 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doRename: use visible attribute
-Date: Sun, 13 May 2018 12:52:17 +0000
-Message-ID: <40435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doRename: use visible attribute
+Date: Sun, 13 May 2018 12:52:18 +0000
+Message-ID: <40435.patch.5539bff42094@nixpkgs.nixlore.dev>
+In-Reply-To: <40435@nixpkgs.nixlore.dev>
+References: <40435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40435/commits/5539bff42094ffdb9dddb633b740ea55b5bb40cd
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Looks like a bug.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40435
-base-commit: 91e9f1d737bc2d4942cc78f063b167e16fae4b47
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 6c8033322a54..b518e4de4bc6 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -666,6 +666,7 @@ rec {
+       { options = setAttrByPath from (mkOption {
+           description = "Alias of <option>${showOption to}</option>.";
+           apply = x: use (toOf config);
++          inherit visible;
+         });
+         config = {
+           warnings =
