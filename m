@@ -1,12 +1,12 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] guile-1.8: Fix and clean up `libtool` propagation fixes
-Date: Sun, 13 May 2018 15:49:05 +0000
-Message-ID: <40446.patch.9a4cc93522ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] guile: Fix and clean up `libtool` propagation fixes
+Date: Sun, 13 May 2018 15:49:06 +0000
+Message-ID: <40446.patch.d77dab3ecc3b@nixpkgs.nixlore.dev>
 In-Reply-To: <40446@nixpkgs.nixlore.dev>
 References: <40446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40446/commits/9a4cc93522aeee59fafe01bcba65d1675675f9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40446/commits/d77dab3ecc3b7db3724368966ce791c378739a90
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 Fixes #37548
 
-(cherry picked from commit 2119041dbf4323ff3e92e605b70b75fc2c252741)
+(cherry picked from commit 72984210ab06dc3a56a1c2b666f3528ec5dcaadf)
 ---
- pkgs/development/interpreters/guile/1.8.nix | 34 +++++++++++++++------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ pkgs/development/interpreters/guile/2.0.nix     | 16 ++++++++++------
+ pkgs/development/interpreters/guile/default.nix | 16 ++++++++++------
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
-index 6a2fdbdea436..cf42c9a7b683 100644
---- a/pkgs/development/interpreters/guile/1.8.nix
-+++ b/pkgs/development/interpreters/guile/1.8.nix
-@@ -24,18 +24,18 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index afd90397e232..2c9aec5b6952 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -27,12 +27,15 @@
    nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
-   buildInputs = [ readline libtool ];
+   buildInputs = [ readline libtool libunistring libffi ];
  
--  propagatedBuildInputs = [ gmp ];
--
--  patches = [ ./cpp-4.5.patch ];
+-  propagatedBuildInputs = [ gmp boehmgc ]
+-    # XXX: These ones aren't normally needed here, but since
+-    # `libguile-2.0.la' reads `-lltdl -lunistring', adding them here will add
 +  propagatedBuildInputs = [
-+    gmp
- 
++    gmp boehmgc
++
 +    # XXX: These ones aren't normally needed here, but `libguile*.la' has '-l'
 +    # flags for them without corresponding '-L' flags. Adding them here will add
-+    # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
-+    # see below.
-+    libtool
+     # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
+     # see below.
+-    ++ [ libtool libunistring ];
++    libtool libunistring
 +  ];
  
--  postInstall = ''
--    wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
--  '';
+   enableParallelBuilding = true;
  
--  preBuild = ''
--    sed -e '/lt_dlinit/a  lt_dladdsearchdir("'$out/lib'");' -i libguile/dynl.c
--  '';
-+  patches = [ ./cpp-4.5.patch ];
+@@ -70,11 +73,12 @@
  
-   # Guile needs patching to preset results for the configure tests
-   # about pthreads, which work only in native builds.
-@@ -45,6 +45,22 @@ stdenv.mkDerivation rec {
-     fi
-   '';
- 
-+  preBuild = ''
-+    sed -e '/lt_dlinit/a  lt_dladdsearchdir("'$out/lib'");' -i libguile/dynl.c
-+  '';
-+
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+   postInstall = ''
+     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+-
 +  ''
-+    # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
-+    # why `--with-libunistring-prefix' and similar options coming from
-+    # `AC_LIB_LINKFLAGS_BODY' don't work on NixOS/x86_64.
+     # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
+     # why `--with-libunistring-prefix' and similar options coming from
+     # `AC_LIB_LINKFLAGS_BODY' don't work on NixOS/x86_64.
+-    sed -i "$out/lib/pkgconfig/guile-2.0.pc"    \
 +  + ''
 +    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
-+        -e "s|-lltdl|-L${libtool.lib}/lib -lltdl|g"
-+  '';
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+             s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
+index dc6e18ae1afd..3d5c51dc420b 100644
+--- a/pkgs/development/interpreters/guile/default.nix
++++ b/pkgs/development/interpreters/guile/default.nix
+@@ -28,12 +28,15 @@
+   nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
+   buildInputs = [ readline libtool libunistring libffi ];
+ 
+-  propagatedBuildInputs = [ gmp boehmgc ]
+-    # XXX: These ones aren't normally needed here, but since
+-    # `libguile-2.0.la' reads `-lltdl -lunistring', adding them here will add
++  propagatedBuildInputs = [
++    gmp boehmgc
 +
-   # One test fails.
-   # ERROR: file: "libtest-asmobs", message: "file not found"
-   # This is fixed here:
++    # XXX: These ones aren't normally needed here, but `libguile*.la' has '-l'
++    # flags for them without corresponding '-L' flags. Adding them here will add
+     # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
+     # see below.
+-    ++ [ libtool libunistring ];
++    libtool libunistring
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -66,11 +69,12 @@
+ 
+   postInstall = ''
+     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+-
++  ''
+     # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
+     # why `--with-libunistring-prefix' and similar options coming from
+     # `AC_LIB_LINKFLAGS_BODY' don't work on NixOS/x86_64.
+-    sed -i "$out/lib/pkgconfig/guile-2.2.pc"    \
++  + ''
++    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+             s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
