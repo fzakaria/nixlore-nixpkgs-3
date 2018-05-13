@@ -1,120 +1,155 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Guile: Fix cross-compilation
-Date: Sun, 13 May 2018 15:44:36 +0000
-Message-ID: <40445.patch.0fcad047b956@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] guile: Fix cross more, including 1.8
+Date: Sun, 13 May 2018 15:44:37 +0000
+Message-ID: <40445.patch.841568265875@nixpkgs.nixlore.dev>
 In-Reply-To: <40445@nixpkgs.nixlore.dev>
 References: <40445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40445/commits/0fcad047b9563f5b5ec4442d5337d8fc5f802397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40445/commits/8415682658752910f9142165d483f861aa8d99be
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f79fa7794176c11530a3be3f05ffbc10f1e53003)
+(cherry picked from commit 76bc1d3fae46f28dd28cad8bc998dba74d03285e)
 ---
- pkgs/development/interpreters/guile/2.0.nix     | 10 +++++-----
- pkgs/development/interpreters/guile/default.nix | 10 +++++-----
- pkgs/development/interpreters/guile/riscv.patch | 13 +++++++++++++
- 3 files changed, 23 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/interpreters/guile/riscv.patch
+ pkgs/development/interpreters/guile/1.8.nix   | 37 +++++++++++--------
+ pkgs/development/interpreters/guile/2.0.nix   | 17 +++++----
+ .../interpreters/guile/default.nix            | 15 +++++---
+ 3 files changed, 41 insertions(+), 28 deletions(-)
 
+diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
+index c50a5fbab077..6a2fdbdea436 100644
+--- a/pkgs/development/interpreters/guile/1.8.nix
++++ b/pkgs/development/interpreters/guile/1.8.nix
+@@ -1,25 +1,33 @@
+-{ fetchurl, stdenv, libtool, readline, gmp
+-, gawk, makeWrapper }:
++{ stdenv, buildPackages
++, buildPlatform, hostPlatform
++, fetchurl, makeWrapper, gawk, pkgconfig
++, libtool, readline, gmp
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "guile-1.8.8";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/guile/" + name + ".tar.gz";
++    url = "mirror://gnu/guile/${name}.tar.gz";
+     sha256 = "0l200a0v7h8bh0cwz6v7hc13ds39cgqsmfrks55b1rbj5vniyiy3";
+   };
+ 
+-  patches = [ ./cpp-4.5.patch ];
+-
+   outputs = [ "out" "dev" "info" ];
+   setOutputFlags = false; # $dev gets into the library otherwise
+ 
+   # GCC 4.6 raises a number of set-but-unused warnings.
+   configureFlags = [ "--disable-error-on-warning" ];
+ 
+-  nativeBuildInputs = [ makeWrapper gawk ];
+-  propagatedBuildInputs = [ readline gmp libtool ];
+-  selfNativeBuildInput = true;
++  depsBuildBuild = [ buildPackages.stdenv.cc ]
++    ++ stdenv.lib.optional (hostPlatform != buildPlatform)
++                           buildPackages.buildPackages.guile_1_8;
++  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
++  buildInputs = [ readline libtool ];
++
++  propagatedBuildInputs = [ gmp ];
++
++  patches = [ ./cpp-4.5.patch ];
++
+ 
+   postInstall = ''
+     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+@@ -46,17 +54,16 @@ stdenv.mkDerivation rec {
+   setupHook = ./setup-hook.sh;
+ 
+   meta = {
+-    description = "GNU Guile, an embeddable Scheme interpreter";
++    description = "Embeddable Scheme implementation";
++    homepage    = http://www.gnu.org/software/guile/;
++    license     = stdenv.lib.licenses.lgpl2Plus;
++    maintainers = [ stdenv.lib.maintainers.ludo ];
++    platforms   = stdenv.lib.platforms.unix;
++
+     longDescription = ''
+       GNU Guile is an interpreter for the Scheme programming language,
+       packaged as a library that can be embedded into programs to make
+       them extensible.  It supports many SRFIs.
+     '';
+-
+-    homepage = http://www.gnu.org/software/guile/;
+-    license = stdenv.lib.licenses.lgpl2Plus;
+-
+-    maintainers = [ stdenv.lib.maintainers.ludo ];
+-    platforms = stdenv.lib.platforms.unix;
+   };
+ }
 diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index 5746300fca09..ea8ff924064a 100644
+index ea8ff924064a..afd90397e232 100644
 --- a/pkgs/development/interpreters/guile/2.0.nix
 +++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
- , libffi, gawk, makeWrapper, fetchpatch, coverageAnalysis ? null, gnu ? null
--, hostPlatform
-+, hostPlatform, buildPackages
+@@ -1,6 +1,8 @@
+-{ fetchurl, stdenv, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
+-, libffi, gawk, makeWrapper, fetchpatch, coverageAnalysis ? null, gnu ? null
+-, hostPlatform, buildPackages
++{ stdenv, buildPackages
++, buildPlatform, hostPlatform
++, fetchpatch, fetchurl, makeWrapper, gawk, pkgconfig
++, libffi, libtool, readline, gmp, boehmgc, libunistring
++, coverageAnalysis ? null, gnu ? null
  }:
  
  # Do either a coverage analysis build or a standard build.
-@@ -19,7 +19,9 @@
+@@ -19,12 +21,13 @@
    outputs = [ "out" "dev" "info" ];
    setOutputFlags = false; # $dev gets into the library otherwise
  
--  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ makeWrapper gawk pkgconfig ] ++
-+    stdenv.lib.optional stdenv.isCross buildPackages.buildPackages.guile_2_0;
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ makeWrapper gawk pkgconfig ] ++
+-    stdenv.lib.optional stdenv.isCross buildPackages.buildPackages.guile_2_0;
++  depsBuildBuild = [ buildPackages.stdenv.cc ]
++    ++ stdenv.lib.optional (hostPlatform != buildPlatform)
++                           buildPackages.buildPackages.guile_2_0;
++  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
    buildInputs = [ readline libtool libunistring libffi ];
-   propagatedBuildInputs = [ gmp boehmgc ]
+-  propagatedBuildInputs = [ gmp boehmgc ]
  
-@@ -29,9 +31,6 @@
-     # see below.
-     ++ [ libtool libunistring ];
- 
--  # A native Guile 2.0 is needed to cross-build Guile.
--  selfNativeBuildInput = true;
--
-   enableParallelBuilding = true;
- 
-   patches = [ ./disable-gc-sensitive-tests.patch ./eai_system.patch ./clang.patch
-@@ -40,6 +39,7 @@
-       url = "http://git.savannah.gnu.org/cgit/guile.git/patch/?id=2fbde7f02adb8c6585e9baf6e293ee49cd23d4c4";
-       sha256 = "0p6c1lmw1iniq03z7x5m65kg3lq543kgvdb4nrxsaxjqf3zhl77v";
-     })
-+    ./riscv.patch
-   ] ++
-     (stdenv.lib.optional (coverageAnalysis != null) ./gcov-file-name.patch);
- 
++  propagatedBuildInputs = [ gmp boehmgc ]
+     # XXX: These ones aren't normally needed here, but since
+     # `libguile-2.0.la' reads `-lltdl -lunistring', adding them here will add
+     # the needed `-L' flags.  As for why the `.la' file lacks the `-L' flags,
 diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
-index e10c5fbb5684..fc7cd2b60ead 100644
+index fc7cd2b60ead..dc6e18ae1afd 100644
 --- a/pkgs/development/interpreters/guile/default.nix
 +++ b/pkgs/development/interpreters/guile/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
- , libffi, gawk, makeWrapper, fetchpatch, coverageAnalysis ? null, gnu ? null
--, hostPlatform
-+, hostPlatform, buildPackages
+@@ -1,6 +1,8 @@
+-{ fetchurl, stdenv, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
+-, libffi, gawk, makeWrapper, fetchpatch, coverageAnalysis ? null, gnu ? null
+-, hostPlatform, buildPackages
++{ stdenv, buildPackages
++, buildPlatform, hostPlatform
++, fetchurl, makeWrapper, gawk, pkgconfig
++, libffi, libtool, readline, gmp, boehmgc, libunistring
++, coverageAnalysis ? null, gnu ? null
  }:
  
  # Do either a coverage analysis build or a standard build.
-@@ -20,7 +20,9 @@
+@@ -20,9 +22,10 @@
    outputs = [ "out" "dev" "info" ];
    setOutputFlags = false; # $dev gets into the library otherwise
  
--  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ makeWrapper gawk pkgconfig ] ++
-+    stdenv.lib.optional stdenv.isCross buildPackages.buildPackages.guile;
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ makeWrapper gawk pkgconfig ] ++
+-    stdenv.lib.optional stdenv.isCross buildPackages.buildPackages.guile;
++  depsBuildBuild = [ buildPackages.stdenv.cc ]
++    ++ stdenv.lib.optional (hostPlatform != buildPlatform)
++                           buildPackages.buildPackages.guile;
++  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
    buildInputs = [ readline libtool libunistring libffi ];
  
    propagatedBuildInputs = [ gmp boehmgc ]
-@@ -30,13 +32,11 @@
-     # see below.
-     ++ [ libtool libunistring ];
- 
--  # A native Guile 2.0 is needed to cross-build Guile.
--  selfNativeBuildInput = true;
--
-   enableParallelBuilding = true;
- 
-   patches = [
-     ./eai_system.patch
-+    ./riscv.patch
-   ] ++
-     (stdenv.lib.optional (coverageAnalysis != null) ./gcov-file-name.patch);
- 
-diff --git a/pkgs/development/interpreters/guile/riscv.patch b/pkgs/development/interpreters/guile/riscv.patch
-new file mode 100644
-index 000000000000..b835e1613838
---- /dev/null
-+++ b/pkgs/development/interpreters/guile/riscv.patch
-@@ -0,0 +1,13 @@
-+diff --git a/module/system/base/target.scm b/module/system/base/target.scm
-+index 95ab8d8c9..93616f4a3 100644
-+--- a/module/system/base/target.scm
-++++ b/module/system/base/target.scm
-+@@ -86,6 +86,8 @@
-+              (endianness big))
-+             ((string=? "aarch64" cpu)
-+              (endianness little))
-++            ((string-match "riscv[1-9][0-9]*" cpu)
-++             (endianness little))
-+             (else
-+              (error "unknown CPU endianness" cpu)))))
-+ 
