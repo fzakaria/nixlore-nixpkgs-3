@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] guile: Backport cross fixes
-Date: Sun, 13 May 2018 16:06:37 +0000
-Message-ID: <40445.c388637562@nixpkgs.nixlore.dev>
-In-Reply-To: <40445@nixpkgs.nixlore.dev>
-References: <40445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-gtk-config: Set path for GSettings schemas
+Date: Sun, 13 May 2018 16:10:56 +0000
+Message-ID: <40447.c388637879@nixpkgs.nixlore.dev>
+In-Reply-To: <40447@nixpkgs.nixlore.dev>
+References: <40447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40445#issuecomment-388637562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40447#issuecomment-388637879
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40445&attempt_id=9ac7deea-46af-43ab-924e-6ff28f6fae6c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40447&attempt_id=84def183-bf89-40da-8e41-aae498c06083)
 
-Attempted: guile
+Attempted: kde-gtk-config
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/6g8r311qbk354zjy77cbsasrbzsclysb-guile-2.2.3
-/nix/store/6g8r311qbk354zjy77cbsasrbzsclysb-guile-2.2.3/bin/.guile-snarf-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/h6815iv0gcn7hq1nk6qc1rzsv7x9gcz7-bash-4.4-p12/bin/sh"
-/nix/store/6g8r311qbk354zjy77cbsasrbzsclysb-guile-2.2.3/bin/guild: interpreter directive changed from "/bin/sh" to "/nix/store/h6815iv0gcn7hq1nk6qc1rzsv7x9gcz7-bash-4.4-p12/bin/sh"
-/nix/store/6g8r311qbk354zjy77cbsasrbzsclysb-guile-2.2.3/bin/guile-config: interpreter directive changed from "/bin/sh" to "/nix/store/h6815iv0gcn7hq1nk6qc1rzsv7x9gcz7-bash-4.4-p12/bin/sh"
-strip is /nix/store/fzixki6zkmy20iphspkriknmvv0rfcg7-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dd9icm49ymhh3lq46dca1znsp99qz09r-guile-2.2.3-dev/lib
-patching script interpreter paths in /nix/store/dd9icm49ymhh3lq46dca1znsp99qz09r-guile-2.2.3-dev
-strip is /nix/store/fzixki6zkmy20iphspkriknmvv0rfcg7-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/qz35d7nm1izc5kc1fms7sahib95ri6f2-guile-2.2.3-info
-/nix/store/6g8r311qbk354zjy77cbsasrbzsclysb-guile-2.2.3
+shrinking /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2/lib/libexec/gtk3_preview
+shrinking /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2/lib/libexec/gtk_preview
+shrinking /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2/lib/libexec/reload_gtk_apps
+shrinking /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2/lib/qt-5.10/plugins/kcm_kdegtkconfig.so
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+/nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2
+stripping (with command strip and flags -S) in /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2/lib
+patching script interpreter paths in /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2
+checking for references to /build in /nix/store/r8xwbrqp86zd2lrnvcxsg45b34vg8lnf-kde-gtk-config-5.12.2...
+postPatchMkspecs
 ```
