@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uim: 1.8.6 -> 1.8.6-20180501-git, switch to fetchFromGitHub
-Date: Sun, 13 May 2018 15:50:36 +0000
-Message-ID: <40415.c388636565@nixpkgs.nixlore.dev>
-In-Reply-To: <40415@nixpkgs.nixlore.dev>
-References: <40415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-gtk-config: Set path for GSettings schemas
+Date: Sun, 13 May 2018 15:57:07 +0000
+Message-ID: <40447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40415#issuecomment-388636565
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40447
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40415&attempt_id=ad76d719-987e-4653-8fbd-dfbb481db0e5)
+Fixes: #38919
 
-Attempted: uim
+The KCModule is patched to set the appropriate environment variables in
+the parent process when it is initialized.
 
-Partial log (click to expand)
-```
-                          ^~~~
-make[3]: *** [Makefile:913: mark.lo] Error 1
-make[3]: Leaving directory '/build/source/sigscheme/libgcroots'
-make[2]: *** [Makefile:1000: all-recursive] Error 1
-make[2]: Leaving directory '/build/source/sigscheme/libgcroots'
-make[1]: *** [Makefile:540: all-recursive] Error 1
-make[1]: Leaving directory '/build/source/sigscheme'
-make: *** [Makefile:651: all-recursive] Error 1
-builder for '/nix/store/16wnmn1b5j55sxzkmkbhbkkjyqgrmzrn-uim-1.8.6-20180501-git.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/16wnmn1b5j55sxzkmkbhbkkjyqgrmzrn-uim-1.8.6-20180501-git.drv' failed
-```
+### Testing
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40447
+base-commit: b88d66ce058b5f2894aa08ea4e97d3f35e134837
