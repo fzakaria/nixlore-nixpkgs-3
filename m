@@ -1,39 +1,45 @@
 From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graylog: 2.4.3 -> 2.4.4
-Date: Sun, 13 May 2018 18:25:01 +0000
-Message-ID: <40450.patch.7d8dbc5f52bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graylog: wrap graylogctl
+Date: Sun, 13 May 2018 18:25:02 +0000
+Message-ID: <40450.patch.8252dee6581a@nixpkgs.nixlore.dev>
 In-Reply-To: <40450@nixpkgs.nixlore.dev>
 References: <40450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40450/commits/7d8dbc5f52bcb56d7ecfb374408ddf5af6e383e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40450/commits/8252dee6581ad09bc22db99213656b69251278ad
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08eba842b071971dd42df24e12160a1d78f7c3b4)
-Reason: 2.4.4 contains a security fix
+Wrapper ensures graylogctl script can find java
+
+(cherry picked from commit 9817b4aa5f6a1a2ee44866bd77ef72132a0b8891)
 ---
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/graylog/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index b9945a3afd38..cc7addb668e4 100644
+index cc7addb668e4..f79be961378b 100644
 --- a/pkgs/tools/misc/graylog/default.nix
 +++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, makeWrapper, jre_headless }:
  
  stdenv.mkDerivation rec {
--  version = "2.4.3";
-+  version = "2.4.4";
-   name = "graylog-${version}";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "0kwgg9m9sqzl4y2ri69fpi7w9961psbmfdq3avjsbgbs60ly1hn6";
-+    sha256 = "0wiqwwsy306hr7zn57f5hvh8wvcc2q46x0hdlabi0n9m44wk993i";
-   };
- 
+   version = "2.4.4";
+@@ -12,9 +12,13 @@ stdenv.mkDerivation rec {
    dontBuild = true;
+   dontStrip = true;
+ 
++  buildInputs = [ makeWrapper ];
++  makeWrapperArgs = [ "--prefix" "PATH" ":" "${jre_headless}/bin" ];
++
+   installPhase = ''
+     mkdir -p $out
+     cp -r {graylog.jar,lib,bin,plugin,data} $out
++    wrapProgram $out/bin/graylogctl $makeWrapperArgs
+   '';
+ 
+   meta = with stdenv.lib; {
