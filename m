@@ -1,15 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable channel ist stuck, hydra eval fails (too many heap sections)
-Date: Sun, 13 May 2018 21:14:36 +0000
-Message-ID: <40456.c388656494@nixpkgs.nixlore.dev>
-In-Reply-To: <40456@nixpkgs.nixlore.dev>
-References: <40456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-shell: 3.28.1 -> 3.28.2
+Date: Sun, 13 May 2018 21:18:43 +0000
+Message-ID: <40460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40456#issuecomment-388656494
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40460
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually are we sure that he stateversion is harmless? There are tons of them- one per eval. Not sure if that could break something but it’s possible. Maybe someone can try reverting that change.
+###### Motivation for this change
+
+New gnome shell version (including mutter).
+
+###### Things done
+
+Tested that things run in a VM.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40460
+base-commit: 6a5b1fd72e41de368b227b06c547eee294763611
