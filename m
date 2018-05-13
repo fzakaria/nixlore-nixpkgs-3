@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sshisk" <sshisk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasview: fix build
-Date: Sun, 13 May 2018 12:50:12 +0000
-Message-ID: <40433.c388624553@nixpkgs.nixlore.dev>
-In-Reply-To: <40433@nixpkgs.nixlore.dev>
-References: <40433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doRename: use visible attribute
+Date: Sun, 13 May 2018 12:52:17 +0000
+Message-ID: <40435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40433#issuecomment-388624553
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40435
+X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40433&attempt_id=f1c47dc3-7690-4991-a5d4-017e1bb3502e)
+###### Motivation for this change
 
-Attempted: sasview
+Looks like a bug.
 
-Partial log (click to expand)
-```
-test/sasinvariant/test/utest_data_handling.py ......................     [ 91%]
-test/sasinvariant/test/utest_use_cases.py ...............                [100%]
+###### Things done
 
-=============================== warnings summary ===============================
-test/sasdataloader/test/utest_generic_file_reader_class.py::TestFileReader
-  cannot collect test class 'TestFileReader' because it has a __init__ constructor
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-=================== 170 passed, 1 warnings in 11.06 seconds ====================
-/nix/store/b3glnyirlpclaakla2282y09lpkmr39i-sasview-unstable-2018-05-05
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40435
+base-commit: 91e9f1d737bc2d4942cc78f063b167e16fae4b47
