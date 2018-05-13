@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: fix build by adding mesa_noglu for dri package
-Date: Sun, 13 May 2018 13:49:27 +0000
-Message-ID: <40438.c388628179@nixpkgs.nixlore.dev>
-In-Reply-To: <40438@nixpkgs.nixlore.dev>
-References: <40438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sasview: fix build
+Date: Sun, 13 May 2018 13:49:55 +0000
+Message-ID: <40433.c388628207@nixpkgs.nixlore.dev>
+In-Reply-To: <40433@nixpkgs.nixlore.dev>
+References: <40433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40438#issuecomment-388628179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40433#issuecomment-388628207
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40438&attempt_id=fc82d75d-0091-4ec0-924c-63719ebebbbf)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40433&attempt_id=4f09601f-235f-44ce-8575-8f799f8450e5)
 
-Attempted: xorg.xorgserver
+Attempted: sasview
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/30gji627150ii5nzl9clh7gzkb2ym6cn-apple-framework-CoreServices' from 'https://cache.nixos.org'...
-copying path '/nix/store/2gwyz8nh8bkr0ncws5dxw17y3ah5pqks-apple-lib-xpc' from 'https://cache.nixos.org'...
-copying path '/nix/store/bpy9jaq47ndxz1bibss7d8q7j7sspj0i-apple-framework-IOSurface' from 'https://cache.nixos.org'...
-copying path '/nix/store/mn1m357hmxh6w3wvpwf6qwi0z79i8b3p-apple-framework-CoreGraphics' from 'https://cache.nixos.org'...
-copying path '/nix/store/ff5ic7wzd711nzvn1k2232k5hrwnm9n6-apple-framework-CoreText' from 'https://cache.nixos.org'...
-copying path '/nix/store/b3bmvjazj0advcxck5fx1cqyfvf1xblq-apple-framework-ImageIO' from 'https://cache.nixos.org'...
-copying path '/nix/store/9szr7ia76n34kvs6iwv9zvd3xmbhfv6q-apple-framework-ApplicationServices' from 'https://cache.nixos.org'...
-copying path '/nix/store/mip6m99gl0d3n1dc5d4axc6lmb26j5hg-apple-framework-Foundation' from 'https://cache.nixos.org'...
-copying path '/nix/store/3yp2c2jwsg6n86gmd2w0g54pljm0sc8a-xorg-server-1.18.4' from 'https://cache.nixos.org'...
-/nix/store/3yp2c2jwsg6n86gmd2w0g54pljm0sc8a-xorg-server-1.18.4
+                 from memoryviewattrs.cpp:580:
+/nix/store/9ib9731m2av0dxpnj36gdwr48c6qmzvd-python2.7-numpy-1.14.2/lib/python2.7/site-packages/numpy/core/include/numpy/npy_1_7_deprecated_api.h:15:2: warning: #warning "Using deprecated NumPy API, disable it by " "#defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION" [-Wcpp]
+ #warning "Using deprecated NumPy API, disable it by " \
+  ^~~~~~~
+acquired default
+acquired Global_A
+building of '/nix/store/57yvs2z6ji0i3j7hmap49l1irn9kfc79-python2.7-Cython-0.28.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/q71h6yqffh2a9pl7ifsf21yhcn6h1dqp-python2.7-h5py-2.7.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gybldkhspfw3yhp8k7mq51a9x33drpw4-sasview-unstable-2018-05-05.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/gybldkhspfw3yhp8k7mq51a9x33drpw4-sasview-unstable-2018-05-05.drv' failed
 ```
