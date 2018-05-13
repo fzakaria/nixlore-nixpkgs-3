@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: remove liblapackWithAtlas dependency
-Date: Sun, 13 May 2018 20:53:51 +0000
-Message-ID: <40430.c388655262@nixpkgs.nixlore.dev>
-In-Reply-To: <40430@nixpkgs.nixlore.dev>
-References: <40430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Install shell completions for beets, borg, exa, youtube-dl
+Date: Sun, 13 May 2018 21:04:37 +0000
+Message-ID: <40457.merged.1526245477@nixpkgs.nixlore.dev>
+In-Reply-To: <40457@nixpkgs.nixlore.dev>
+References: <40457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40430#issuecomment-388655262
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40457
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't like just  leaving that flag lying around, so for completions sake: https://github.com/NixOS/nixpkgs/pull/40458
+Merged into master as 6a5b1fd72e41de368b227b06c547eee294763611.
