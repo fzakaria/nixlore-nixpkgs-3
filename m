@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell: build Setup.hs with a separate pkgdb
-Date: Sun, 13 May 2018 05:52:45 +0000
-Message-ID: <39735.c388603473@nixpkgs.nixlore.dev>
-In-Reply-To: <39735@nixpkgs.nixlore.dev>
-References: <39735@nixpkgs.nixlore.dev>
+Subject: Re: Simple application with haskell and sdl2 segfaults
+Date: Sun, 13 May 2018 13:10:43 +0000
+Message-ID: <39965.c388625734@nixpkgs.nixlore.dev>
+In-Reply-To: <39965@nixpkgs.nixlore.dev>
+References: <39965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39735#issuecomment-388603473
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39965#issuecomment-388625734
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti what do you say to this? I'll happily volunteer to fix the eval errors if @kirelagin doesn't beat me to it, but we need approval on the concept.
+@ocharles I'm not quite sure I understand. I think yes..? (How could it be otherwise?)
+
+@matthewbauer strangely enough, this now outputs:
+```
+Renderer.hs: SDLCallFailed {sdlExceptionCaller = "SDL.Video.createRenderer", sdlFunction = "SDL_CreateRenderer", sdlExceptionError = "Couldn't find matching render driver"}
+```
