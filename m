@@ -1,43 +1,40 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] exa: install man page and shell completions
-Date: Sun, 13 May 2018 20:16:06 +0000
-Message-ID: <40457.patch.5948024c4094@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] youtube-dl: install zsh completion
+Date: Sun, 13 May 2018 20:16:07 +0000
+Message-ID: <40457.patch.0764d5992c0c@nixpkgs.nixlore.dev>
 In-Reply-To: <40457@nixpkgs.nixlore.dev>
 References: <40457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40457/commits/5948024c40942999f5411914767f6a8bde9739b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40457/commits/0764d5992c0caf539fc3abe711a6f8c5a50d8c4e
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/exa/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/tools/misc/youtube-dl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
-index c07420821ed4..2e6753cec347 100644
---- a/pkgs/tools/misc/exa/default.nix
-+++ b/pkgs/tools/misc/exa/default.nix
-@@ -23,6 +23,20 @@ buildRustPackage rec {
-     libiconv darwin.apple_sdk.frameworks.Security ]
-   ;
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index d2e490373da0..29ece1b8b0fb 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -38,11 +38,16 @@ buildPythonApplication rec {
+         ++ optional phantomjsSupport phantomjs2;
+     in [ ''--prefix PATH : "${makeBinPath packagesToBinPath}"'' ];
  
 +  postInstall = ''
-+    mkdir -p $out/share/man/man1
-+    cp contrib/man/exa.1 $out/share/man/man1/
-+
-+    mkdir -p $out/share/bash-completion/completions
-+    cp contrib/completions.bash $out/share/bash-completion/completions/exa
-+
-+    mkdir -p $out/share/fish/vendor_completions.d
-+    cp contrib/completions.fish $out/share/fish/vendor_completions.d/exa.fish
-+
 +    mkdir -p $out/share/zsh/site-functions
-+    cp contrib/completions.zsh $out/share/zsh/site-functions/_exa
++    cp youtube-dl.zsh $out/share/zsh/site-functions/_youtube-dl
 +  '';
 +
-   # Some tests fail, but Travis ensures a proper build
+   # Requires network
    doCheck = false;
  
+   meta = {
+-    homepage = http://rg3.github.io/youtube-dl/;
++    homepage = https://rg3.github.io/youtube-dl/;
+     repositories.git = https://github.com/rg3/youtube-dl.git;
+     description = "Command-line tool to download videos from YouTube.com and other sites";
+     longDescription = ''
