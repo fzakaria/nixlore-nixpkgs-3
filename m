@@ -1,62 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] guile: Remove old crossAttrs
-Date: Sun, 13 May 2018 15:44:40 +0000
-Message-ID: <40445.patch.130a0cbde6fe@nixpkgs.nixlore.dev>
-In-Reply-To: <40445@nixpkgs.nixlore.dev>
-References: <40445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.4.0 -> 3.5.0
+Date: Sun, 13 May 2018 15:45:25 +0000
+Message-ID: <40439.c388636238@nixpkgs.nixlore.dev>
+In-Reply-To: <40439@nixpkgs.nixlore.dev>
+References: <40439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40445/commits/130a0cbde6feae6b51f35a007c78cc8a25a6c3c9
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40439#issuecomment-388636238
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We fixed the linker issue with propagated dependencies.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40439&attempt_id=b4d68484-c9d8-4b3a-99dc-1776f6541d21)
 
-(cherry picked from commit 515ca1a7c8ca1c57b472826ae2b5dd2965b8b4bf)
----
- pkgs/development/interpreters/guile/2.0.nix     | 9 ---------
- pkgs/development/interpreters/guile/default.nix | 9 ---------
- 2 files changed, 18 deletions(-)
+Attempted: matomo
 
-diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index 2c9aec5b6952..3a11dc78c6cb 100644
---- a/pkgs/development/interpreters/guile/2.0.nix
-+++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -92,15 +92,6 @@
- 
-   setupHook = ./setup-hook-2.0.sh;
- 
--  crossAttrs.preConfigure =
--    stdenv.lib.optionalString (hostPlatform.isHurd)
--       # On GNU, libgc depends on libpthread, but the cross linker doesn't
--       # know where to find libpthread, which leads to erroneous test failures
--       # in `configure', where `-pthread' and `-lpthread' aren't explicitly
--       # passed.  So it needs some help (XXX).
--       "export LDFLAGS=-Wl,-rpath-link=${gnu.libpthreadCross}/lib";
--
--
-   meta = {
-     description = "Embeddable Scheme implementation";
-     homepage    = http://www.gnu.org/software/guile/;
-diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
-index 3d5c51dc420b..748b3c5e200a 100644
---- a/pkgs/development/interpreters/guile/default.nix
-+++ b/pkgs/development/interpreters/guile/default.nix
-@@ -88,15 +88,6 @@
- 
-   setupHook = ./setup-hook-2.2.sh;
- 
--  crossAttrs.preConfigure =
--    stdenv.lib.optionalString (hostPlatform.isHurd)
--       # On GNU, libgc depends on libpthread, but the cross linker doesn't
--       # know where to find libpthread, which leads to erroneous test failures
--       # in `configure', where `-pthread' and `-lpthread' aren't explicitly
--       # passed.  So it needs some help (XXX).
--       "export LDFLAGS=-Wl,-rpath-link=${gnu.libpthreadCross}/lib";
--
--
-   meta = {
-     description = "Embeddable Scheme implementation";
-     homepage    = http://www.gnu.org/software/guile/;
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/bin
+patching script interpreter paths in /nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/misc/composer/build-xhprof.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/misc/composer/clean-xhprof.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/misc/cron/archive.sh: interpreter directive changed from "/bin/sh -e" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh -e"
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/vendor/maxmind/web-service-common/dev-bin/release.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/vendor/leafo/lessphp/package.sh: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0/share/vendor/pear/archive_tar/sync-php4: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0...
+/nix/store/02f2vwj2z7rpdrsh09fb65fzc9g988lc-matomo-3.5.0
+```
