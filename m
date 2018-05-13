@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.12.0 -> 0.13.0
-Date: Sun, 13 May 2018 16:02:03 +0000
-Message-ID: <40424.c388637266@nixpkgs.nixlore.dev>
-In-Reply-To: <40424@nixpkgs.nixlore.dev>
-References: <40424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guile: Do nothing!
+Date: Sun, 13 May 2018 16:04:01 +0000
+Message-ID: <40446.c388637389@nixpkgs.nixlore.dev>
+In-Reply-To: <40446@nixpkgs.nixlore.dev>
+References: <40446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40424#issuecomment-388637266
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40446#issuecomment-388637389
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great if you and @rdnetto4 can merge your PRs into one.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40446&attempt_id=2a595a6e-6e11-47f5-bab3-ada55359c02e)
+
+Attempted: guile
+
+Partial log (click to expand)
+```
+/nix/store/0v780mylaycy81qgrb61qcxiprw9jxzx-guile-2.2.3
+```
