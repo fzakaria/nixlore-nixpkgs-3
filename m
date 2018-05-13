@@ -1,24 +1,17 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.kernel: config: fix DEBUG_INFO setting
-Date: Sun, 13 May 2018 04:35:56 +0000
-Message-ID: <40419.rc187788747@nixpkgs.nixlore.dev>
-In-Reply-To: <40419.patch.5f10257d00ae@nixpkgs.nixlore.dev>
-References: <40419@nixpkgs.nixlore.dev> <40419.patch.5f10257d00ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
+Date: Sun, 13 May 2018 05:39:46 +0000
+Message-ID: <40356.c388603025@nixpkgs.nixlore.dev>
+In-Reply-To: <40356@nixpkgs.nixlore.dev>
+References: <40356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40419#discussion_r187788747
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-388603025
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -37,7 +37,12 @@ with stdenv.lib;
->    DEBUG_STACKOVERFLOW n
->    SCHEDSTATS n
->    DETECT_HUNG_TASK y
-> -  DEBUG_INFO n # Not until we implement a separate debug output
-> +
-> +  ${if (features.debug or false) then ''
+I have re-patched the tests on darwin now :)
 
-OOC, why the `features.debug or false`; isn't the `or false` unnecessary?
+As for the error, I'm really not sure. According to your stack trace the commands didn't leave any sort of error in STDOUT/STDERR...
