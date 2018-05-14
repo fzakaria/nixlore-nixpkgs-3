@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andreabedini" <andreabedini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccnet: 6.1.7 -> 6.1.8
-Date: Mon, 14 May 2018 12:33:21 +0000
-Message-ID: <40495.c388800493@nixpkgs.nixlore.dev>
-In-Reply-To: <40495@nixpkgs.nixlore.dev>
-References: <40495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.docker-pycreds: 0.2.2 -> 0.2.3
+Date: Mon, 14 May 2018 12:34:33 +0000
+Message-ID: <40498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40495#issuecomment-388800493
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40498
+X-GitHub-Login: andreabedini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40495&attempt_id=73130f7a-5315-4013-9c2c-3d65ac5861f3)
+###### Motivation for this change
 
-Attempted: ccnet
+Version update (needed for pythonPackages.docker 3.3.0)
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8
-shrinking /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8/lib/libccnet.so.0.0.0
-shrinking /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8/bin/ccnet
-shrinking /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8/bin/ccnet-init
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8/lib  /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8/bin
-patching script interpreter paths in /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8
-checking for references to /build in /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8...
-/nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40498
+base-commit: 899173a4e3930702f16c8a34498845c1e9c11f30
