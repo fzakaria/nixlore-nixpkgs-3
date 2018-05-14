@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yrd: init at 0.5.3
-Date: Mon, 14 May 2018 07:36:09 +0000
-Message-ID: <40166.c388724099@nixpkgs.nixlore.dev>
-In-Reply-To: <40166@nixpkgs.nixlore.dev>
-References: <40166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventstore: 4.1.0 -> 4.1.1
+Date: Mon, 14 May 2018 09:31:43 +0000
+Message-ID: <40112.c388755322@nixpkgs.nixlore.dev>
+In-Reply-To: <40112@nixpkgs.nixlore.dev>
+References: <40112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40166#issuecomment-388724099
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40112#issuecomment-388755322
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, you basically have to `rebase -i` your branch and `push
---force`. Something such as https://stackoverflow.com/questions/35703556/what-is-squashing-commits-in-git.
+Also seems to happen in the old version.
