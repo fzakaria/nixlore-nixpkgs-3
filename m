@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocurl: 0.8.0 -> 0.8.1
-Date: Mon, 14 May 2018 07:12:50 +0000
-Message-ID: <40475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocurl: 0.8.0 -> 0.8.1
+Date: Mon, 14 May 2018 07:12:51 +0000
+Message-ID: <40475.patch.79d39de93a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <40475@nixpkgs.nixlore.dev>
+References: <40475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40475/commits/79d39de93a1d2420cf9cd8cec933a7f4fdcc6320
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,24 @@ These checks were done:
 - found 0.8.1 with grep in /nix/store/g76kv7vaw650ibv0rv7544biwpzrdisw-ocurl-0.8.1
 - directory tree listing: https://gist.github.com/3093abaf0dd2e39a2eb0d107f14fe8db
 - du listing: https://gist.github.com/6e66e0fd5554664ca460eaa3e19a44aa
-
-
-meta.description for ocamlPackages.ocurl is: '"OCaml bindings to libcurl"'.
-
-cc @bennofs for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40475
-base-commit: f53d22edd68112b2a269539e00fdb5bbb45ae379
+ pkgs/development/ocaml-modules/ocurl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 73ffd7f41ea9..4b6bea31b40c 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, pkgconfig, ocaml, findlib, fetchurl, curl, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ocurl-0.8.0";
++  name = "ocurl-0.8.1";
+   src = fetchurl {
+     url = "http://ygrek.org.ua/p/release/ocurl/${name}.tar.gz";
+-    sha256 = "0292knvm9g038br0dc03lcsnbjqycyiqha256dp4bxkz3vmmz4wr";
++    sha256 = "08ldzbx1k3mbjc01fmzsn86ll4paf331bcjss6iig6y6hgc9q3ry";
+   };
+ 
+   buildInputs = [ pkgconfig ocaml findlib ncurses ];
