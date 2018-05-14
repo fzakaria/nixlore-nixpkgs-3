@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccnet: 6.1.7 -> 6.1.8
-Date: Mon, 14 May 2018 12:19:16 +0000
-Message-ID: <40495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccnet: 6.1.7 -> 6.1.8
+Date: Mon, 14 May 2018 12:19:17 +0000
+Message-ID: <40495.patch.4cc4285da410@nixpkgs.nixlore.dev>
+In-Reply-To: <40495@nixpkgs.nixlore.dev>
+References: <40495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40495/commits/4cc4285da410a37cf2041e70a651c6b1d1130e21
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,10 +24,28 @@ These checks were done:
 - found 6.1.8 with grep in /nix/store/k21v52qac99ppn2ba80ywki05cv6m65r-ccnet-6.1.8
 - directory tree listing: https://gist.github.com/275cfa6377f77e502dcc0309bb683687
 - du listing: https://gist.github.com/f2f22837494355a9bf385b8432a4b210
-
-
-meta.description for ccnet is: '"A framework for writing networked applications in C"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40495
-base-commit: 465ac109418af6ce3257b7cb22a72e6fbc70c5f7
+ pkgs/tools/networking/ccnet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/ccnet/default.nix b/pkgs/tools/networking/ccnet/default.nix
+index 408fd0f8c8fe..6fac4a282d01 100644
+--- a/pkgs/tools/networking/ccnet/default.nix
++++ b/pkgs/tools/networking/ccnet/default.nix
+@@ -1,13 +1,13 @@
+ {stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.1.7";
+-  seafileVersion = "6.1.7";
++  version = "6.1.8";
++  seafileVersion = "6.1.8";
+   name = "ccnet-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/haiwen/ccnet/archive/v${version}.tar.gz";
+-    sha256 = "1kkzdxa9r7sw1niwniznfkvilgvb7q039wq07cfk73qs3231bj7r";
++    sha256 = "0qlpnrz30ldrqnvbj59d54qdghxpxc5lsq6kf3dw2b93jnzkcmmm";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which autoreconfHook vala python ];
