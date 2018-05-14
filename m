@@ -1,20 +1,17 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libreoffice starts with warnings
-Date: Mon, 14 May 2018 08:34:17 +0000
-Message-ID: <39831.c388739070@nixpkgs.nixlore.dev>
+Date: Mon, 14 May 2018 09:17:34 +0000
+Message-ID: <39831.c388751380@nixpkgs.nixlore.dev>
 In-Reply-To: <39831@nixpkgs.nixlore.dev>
 References: <39831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831#issuecomment-388739070
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831#issuecomment-388751380
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It prints 1 and nothing else.
-```
-i18n.defaultLocale = "de_DE.UTF-8"; # only thing related to locales. 
-```
+If Perl doesn't complain, I might have (previously) broken something in the wrapper…
 
-What you did is a net improvement. Just for form I will close this issue.
+If you run `libreoffice.libreoffice`, does it complain the same way about locale?
