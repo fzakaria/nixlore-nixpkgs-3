@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] links: 2.15 -> 2.16
-Date: Mon, 14 May 2018 08:02:50 +0000
-Message-ID: <40479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] links: 2.15 -> 2.16
+Date: Mon, 14 May 2018 08:02:51 +0000
+Message-ID: <40479.patch.32af57118955@nixpkgs.nixlore.dev>
+In-Reply-To: <40479@nixpkgs.nixlore.dev>
+References: <40479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40479/commits/32af5711895551fdf6804d2684f7e5e9ae503b60
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,26 @@ These checks were done:
 - found 2.16 with grep in /nix/store/bqfvaiwnj8bg69d0amarchz9yq7hsg8l-links2-2.16
 - directory tree listing: https://gist.github.com/63794d9062d2bfacd2eb8e3d67b1e882
 - du listing: https://gist.github.com/d1615a45d8130ac6fdfa50f96b788387
-
-
-meta.description for links is: '"A small browser with some graphics support"'.
-
-cc @7c6f434c @viric for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40479
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ pkgs/applications/networking/browsers/links2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
+index 7c007e228f81..bb8eb83d6bf0 100644
+--- a/pkgs/applications/networking/browsers/links2/default.nix
++++ b/pkgs/applications/networking/browsers/links2/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.15";
++  version = "2.16";
+   name = "links2-${version}";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/download/links-${version}.tar.bz2";
+-    sha256 = "1jp3xyvp87a188b4kg5ycqahrazj7928zncgsznzn54w8d5iqahy";
++    sha256 = "0gsa2gpb1grhssl5jzpc5pa0zi21mxi8g25rh5bacl70slw31w42";
+   };
+ 
+   buildInputs = with stdenv.lib;
