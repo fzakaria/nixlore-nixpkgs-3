@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Mon, 14 May 2018 09:28:09 +0000
-Message-ID: <40399.rc187888225@nixpkgs.nixlore.dev>
-In-Reply-To: <40399.patch.51618113f481@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev> <40399.patch.51618113f481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-frameworks: 5.45 -> 5.46
+Date: Mon, 14 May 2018 09:50:57 +0000
+Message-ID: <40486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r187888225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40486
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
-> @@ -188,50 +257,71 @@ in {
-> [...]
-> +      # dogstatsd is a separate process in dd-agent v5, but integrated
-> +      # into datadog-agent v6.
-> +      dogstatsd = mkIf (!newDog) (makeService {
-> +        description = "Datadog statsd";
-> +        serviceConfig = {
-> +          ExecStart = "${cfg.package}/bin/dogstatsd";
-> +          Type = "forking";
-> +          PIDFile = "/tmp/dogstatsd.pid";
+###### Motivation for this change
 
-`/tmp/` is a strange place for this. I hope statsd checks that no other user has created a malicious symlink there.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @bkchr @ttuegel @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40486
+base-commit: 4574bb70fc1af82ca96c588bf16bb5ff09429bde
