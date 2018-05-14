@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] accountsservice: 0.6.47 -> 0.6.49
-Date: Mon, 14 May 2018 13:01:51 +0000
-Message-ID: <40500.c388808285@nixpkgs.nixlore.dev>
-In-Reply-To: <40500@nixpkgs.nixlore.dev>
-References: <40500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byacc: 20170709 -> 20180510
+Date: Mon, 14 May 2018 13:06:03 +0000
+Message-ID: <40499.c388809431@nixpkgs.nixlore.dev>
+In-Reply-To: <40499@nixpkgs.nixlore.dev>
+References: <40499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40500#issuecomment-388808285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40499#issuecomment-388809431
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40500&attempt_id=aad1d358-d712-45e5-aef4-f360e8023c95)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40499&attempt_id=f3b8061e-446a-41c7-a7b8-24c768b107af)
 
-Attempted: accountsservice
+Attempted: byacc
 
 Partial log (click to expand)
 ```
-Removing /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/share/gtk-doc
-rmdir: failed to remove '/nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/share': Directory not empty
-shrinking RPATHs of ELF executables and libraries in /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49
-shrinking /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/lib/libaccountsservice.so.0.0.0
-shrinking /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/libexec/.accounts-daemon-wrapped
+/nix/store/k6pzkhdivfd205wg942m98n198pklhg3-coreutils-8.29/bin/install -c -m 644 ./yacc.1 /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510/share/man/man1/`echo yacc.1| sed 's/1$//'|sed 's,x,x,'|sed 's/$/1/'`
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510
+shrinking /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510/bin/yacc
+gzipping man pages under /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510/share/man/
 strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/lib  /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49/libexec
-patching script interpreter paths in /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49
-checking for references to /build in /nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49...
-/nix/store/b4jrpam8ir544lsk9syyrscq0a8m9h5d-accountsservice-0.6.49
+stripping (with command strip and flags -S) in /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510/bin
+patching script interpreter paths in /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510
+checking for references to /build in /nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510...
+/nix/store/0f0zqi48rj7frjx5wdj1mr2i73y8pnm2-byacc-20180510
 ```
