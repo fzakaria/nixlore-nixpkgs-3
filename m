@@ -1,32 +1,36 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.9.0.375 -> 1.9.0.381
-Date: Mon, 14 May 2018 07:55:34 +0000
-Message-ID: <40477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.9.0.375 -> 1.9.0.381
+Date: Mon, 14 May 2018 07:55:35 +0000
+Message-ID: <40477.patch.b15375130fef@nixpkgs.nixlore.dev>
+In-Reply-To: <40477@nixpkgs.nixlore.dev>
+References: <40477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40477/commits/b15375130fefc66e2cf8314515cb430c79c657db
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update clojure, see [changelog](https://groups.google.com/forum/#!topic/clojure/QFDvFHKLXHY)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40477
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 4340b68d8f74..4843653e5dc2 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "clojure-${version}";
+-  version = "1.9.0.375";
++  version = "1.9.0.381";
+ 
+   src = fetchurl {
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "17a82dw5akhzlz4az9bh6s8rnz6nfgq50d8si0lwg212niq3c599";
++    sha256 = "18aqfjm6vbhlflxdnpcr9gib00zg2ys5hck4kfxr9rc4aylnn9pi";
+   };
+ 
+   buildInputs = [ makeWrapper ];
