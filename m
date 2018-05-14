@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: 0.3.1 -> 0.4.0
-Date: Mon, 14 May 2018 20:54:57 +0000
-Message-ID: <40453.c388959604@nixpkgs.nixlore.dev>
-In-Reply-To: <40453@nixpkgs.nixlore.dev>
-References: <40453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimap2: init at 2.10
+Date: Mon, 14 May 2018 21:34:27 +0000
+Message-ID: <40523.merged.1526333667@nixpkgs.nixlore.dev>
+In-Reply-To: <40523@nixpkgs.nixlore.dev>
+References: <40523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40453#issuecomment-388959604
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40523
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh As far as I’m aware, it should work fine on aarch64, as long as you wait for it to build. Do we generally remove platforms just for taking more than an hour to build?
+Merged into master as 4e7d08cd97bb93daf60ebe4a6716b248324adca8.
