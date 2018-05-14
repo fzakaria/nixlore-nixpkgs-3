@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fstrm: 0.3.2 -> 0.4.0
-Date: Mon, 14 May 2018 10:17:11 +0000
-Message-ID: <40489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fstrm: 0.3.2 -> 0.4.0
+Date: Mon, 14 May 2018 10:17:12 +0000
+Message-ID: <40489.patch.07f6510a133e@nixpkgs.nixlore.dev>
+In-Reply-To: <40489@nixpkgs.nixlore.dev>
+References: <40489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40489/commits/07f6510a133e1ba7a98a4c70c85b32039bd3dab9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,10 +23,27 @@ These checks were done:
 - found 0.4.0 with grep in /nix/store/p9y2vcrsa056xibh0y1xaz750mdcc5yq-fstrm-0.4.0-bin
 - directory tree listing: https://gist.github.com/5cc213160a9ec091c9e767b95bfe2cdd
 - du listing: https://gist.github.com/c4b1f58631938c0cad031ac2dc920011
-
-
-meta.description for fstrm is: '"Frame Streams implementation in C"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40489
-base-commit: 4574bb70fc1af82ca96c588bf16bb5ff09429bde
+ pkgs/development/libraries/fstrm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fstrm/default.nix b/pkgs/development/libraries/fstrm/default.nix
+index 9c4bf00347c4..372cb50d05cf 100644
+--- a/pkgs/development/libraries/fstrm/default.nix
++++ b/pkgs/development/libraries/fstrm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fstrm-${version}";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "farsightsec";
+     repo = "fstrm";
+     rev = "v${version}";
+-    sha256 = "135m0d4z1wbiaazs3bh6z53a35mgs33gvfki8pl4xfaw9cfcfpd2";
++    sha256 = "11i8b3wy6j3z3fcv816xccxxlrfkczdr8bm2gnan6yv4ppbji4ny";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
