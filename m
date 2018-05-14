@@ -1,15 +1,32 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.12.0 -> 0.13.0
-Date: Mon, 14 May 2018 06:23:43 +0000
-Message-ID: <40424.c388709356@nixpkgs.nixlore.dev>
-In-Reply-To: <40424@nixpkgs.nixlore.dev>
-References: <40424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: fix broken link to staging policy
+Date: Mon, 14 May 2018 06:24:56 +0000
+Message-ID: <40473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40424#issuecomment-388709356
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40473
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, Bazel 0.13 builds projects successfully with the following commit: https://github.com/mboes/nixpkgs/commit/40c18d97333d2067fe67b42c3d744c0ddaada643.
+###### Motivation for this change
+Important policy
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40473
+base-commit: f53d22edd68112b2a269539e00fdb5bbb45ae379
