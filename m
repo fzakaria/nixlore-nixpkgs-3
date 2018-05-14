@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stubby: 0.2.2 -> 0.2.3
-Date: Mon, 14 May 2018 02:29:41 +0000
-Message-ID: <40465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stubby: 0.2.2 -> 0.2.3
+Date: Mon, 14 May 2018 02:29:42 +0000
+Message-ID: <40465.patch.15875263491d@nixpkgs.nixlore.dev>
+In-Reply-To: <40465@nixpkgs.nixlore.dev>
+References: <40465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40465/commits/15875263491ddd9ff077bca73fb5950198ab26a4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,29 @@ These checks were done:
 - ran ‘/nix/store/f1ycc05g0mc6vpz59wwsg8a2ikg67pjm-stubby-0.2.3/bin/stubby -V’ and found version 0.2.3
 - found 0.2.3 with grep in /nix/store/f1ycc05g0mc6vpz59wwsg8a2ikg67pjm-stubby-0.2.3
 - directory tree listing: https://gist.github.com/5e53c11fefe1a4b45ac73905083dcbd6
+
 - du listing: https://gist.github.com/1f5e9d63405c461f5a846e92de6cf816
-
-meta.description for stubby is: '"A local DNS Privacy stub resolver (using DNS-over-TLS)"'.
-
-cc @leenaars for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40465
-base-commit: 8a32c801babd81ef1a47c54209f21f5f4933aa08
+ pkgs/tools/networking/stubby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/stubby/default.nix b/pkgs/tools/networking/stubby/default.nix
+index bd611af24263..2882ba217398 100644
+--- a/pkgs/tools/networking/stubby/default.nix
++++ b/pkgs/tools/networking/stubby/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   pname = "stubby";
+   name = "${pname}-${version}";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "getdnsapi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zq7h3jx6v821phcbjp348ncdicx9s4gqkj7mcz8kd6ps902iag8";
++    sha256 = "1n02dj1hvh0aml54asxj42f0j9wfgiyavbh0gr0j9lm4f2xcd60w";
+   };
+ 
+   nativeBuildInputs = [ libtool m4 libbsd libyaml autoreconfHook ];
