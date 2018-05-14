@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.mlt: 6.6.0 -> 6.8.0
-Date: Mon, 14 May 2018 08:08:51 +0000
-Message-ID: <40481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.mlt: 6.6.0 -> 6.8.0
+Date: Mon, 14 May 2018 08:08:52 +0000
+Message-ID: <40481.patch.c56dcb430d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <40481@nixpkgs.nixlore.dev>
+References: <40481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40481/commits/c56dcb430d8c4c279699e0358bb09dc6e34278b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,27 @@ These checks were done:
 - found 6.8.0 with grep in /nix/store/xp3sq5n9xcqwibdcwlnw1kndc67ykpb9-mlt-6.8.0
 - directory tree listing: https://gist.github.com/486acd53034e92704cc044a92c6e32ef
 - du listing: https://gist.github.com/ff98100a51f78de609043361454df0b1
-
-
-meta.description for libsForQt5.mlt is: '"Open source multimedia framework, designed for television broadcasting"'.
-
-cc @cillianderoiste for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40481
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ pkgs/development/libraries/mlt/qt-5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index 27f7cf31cbf2..96b21601ccae 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -7,13 +7,13 @@ let inherit (stdenv.lib) getDev; in
+ 
+ stdenv.mkDerivation rec {
+   name = "mlt-${version}";
+-  version = "6.6.0";
++  version = "6.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "0b2fq0819r7n141l6hhr66hpayqqcmjr2yxw9azxkapg1h0div6q";
++    sha256 = "0hmxlz3i9yasw5jdkrczak8shzlnpi1acaahn50lvgg9b14kg7b8";
+   };
+ 
+   buildInputs = [
