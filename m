@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.6.1 -> 0.6.3
-Date: Mon, 14 May 2018 02:45:34 +0000
-Message-ID: <40469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.6.1 -> 0.6.3
+Date: Mon, 14 May 2018 02:45:35 +0000
+Message-ID: <40469.patch.9346d1373bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <40469@nixpkgs.nixlore.dev>
+References: <40469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40469/commits/9346d1373bf0e8c83032934e7cf316ed3b0f6f9f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,12 +32,27 @@ These checks were done:
 - found 0.6.3 with grep in /nix/store/prjh0vgnnn80ba9im4j9minjivsa8bj4-xonsh-0.6.3
 - directory tree listing: https://gist.github.com/c4698aa16268961773b245a4b849a9f0
 - du listing: https://gist.github.com/db7c65ccf5f4bf3c4457401c300d1862
-
-
-meta.description for xonsh is: '"A Python-ish, BASHwards-compatible shell"'.
-
-cc @spwhitt @garbas @vrthra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40469
-base-commit: 8a32c801babd81ef1a47c54209f21f5f4933aa08
+ pkgs/shells/xonsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index a923602cdd76..8f117b788e7d 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "xonsh-${version}";
+-  version = "0.6.1";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "scopatz";
+     repo = "xonsh";
+     rev = version;
+-    sha256= "0lxjklwj267q0ikqab8p743sjvm44gq1w7mp80c7hgrn2ndvrypg";
++    sha256= "1893kkxvalx8ycjl27gixkh979kkp4ra00zb7m6a8cdllx6yhsgi";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
