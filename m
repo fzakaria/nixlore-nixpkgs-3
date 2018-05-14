@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-panel: 1.20.1 -> 1.21.0
-Date: Mon, 14 May 2018 07:58:43 +0000
-Message-ID: <40478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-panel: 1.20.1 -> 1.21.0
+Date: Mon, 14 May 2018 07:58:44 +0000
+Message-ID: <40478.patch.d6974a11b2d0@nixpkgs.nixlore.dev>
+In-Reply-To: <40478@nixpkgs.nixlore.dev>
+References: <40478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40478/commits/d6974a11b2d0b4c5c92c40a2ef9f4ebe8abf86bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,12 +30,25 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/2hb3j91z25jra21whapq7cpwsr7m4fj1-mate-panel-1.21.0
 - directory tree listing: https://gist.github.com/ea7810820311098527d7248a349b1657
 - du listing: https://gist.github.com/967206660f695b80197cc7440dee23d5
-
-
-meta.description for mate.mate-panel is: '"The MATE panel"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40478
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index df1c15bddd37..c0c3cd48376e 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-panel-${version}";
+-  version = "1.20.1";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1vmvn93apvq6r9m823zyrncbxgsjr4nmigw9k4s4n05z8zd8wy8k";
++    sha256 = "0vn523jscmxhyv80fmrnvk1wmyp4kdzr4g7yypqnsg4kg2gmr7x0";
+   };
+ 
+   nativeBuildInputs = [
