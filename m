@@ -1,32 +1,75 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.asyncssh: init at 1.13.0
-Date: Mon, 14 May 2018 23:13:43 +0000
-Message-ID: <40527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.asyncssh: init at 1.12.2
+Date: Mon, 14 May 2018 23:13:44 +0000
+Message-ID: <40527.patch.e528ffa0392b@nixpkgs.nixlore.dev>
+In-Reply-To: <40527@nixpkgs.nixlore.dev>
+References: <40527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40527/commits/e528ffa0392b75ffb5c3cebdd6cfaf0953f77b19
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed this
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/asyncssh/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncssh/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40527
-base-commit: 60ffad555d0d9235f8e16a9cedf177452379c3dc
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+new file mode 100644
+index 000000000000..8e945f9f5286
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, cryptography
++, bcrypt, gssapi, libnacl, libsodium, nettle, pyopenssl }:
++
++buildPythonPackage rec {
++  pname = "asyncssh";
++  version = "1.12.2";
++  disabled = pythonOlder "3.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "154zgl527dach974w8fad0aw326rnhxsrx79svad8vz7wn4dycv9";
++  };
++
++  propagatedBuildInputs = [ 
++    bcrypt
++    cryptography
++    gssapi
++    libnacl
++    libsodium
++    nettle
++    pyopenssl
++  ];
++
++  # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
++  postPatch = ''
++    rm ./tests/sspi_stub.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Provides an asynchronous client and server implementation of the SSHv2 protocol on top of the Python asyncio framework";
++    homepage = https://pypi.python.org/pypi/asyncssh;
++    license = licenses.epl10;
++    maintainers = with maintainers; [ worldofpeace ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51553ea0e56e..843de5bcda8f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -539,6 +539,8 @@ in {
+ 
+   asyncio = callPackage ../development/python-modules/asyncio {};
+ 
++  asyncssh = callPackage ../development/python-modules/asyncssh { };
++
+   python-fontconfig = callPackage ../development/python-modules/python-fontconfig { };
+ 
+   funcsigs = callPackage ../development/python-modules/funcsigs { };
