@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.29.0 -> 0.29.2
-Date: Mon, 14 May 2018 08:04:33 +0000
-Message-ID: <40480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.29.0 -> 0.29.2
+Date: Mon, 14 May 2018 08:04:34 +0000
+Message-ID: <40480.patch.0fb640e29d3c@nixpkgs.nixlore.dev>
+In-Reply-To: <40480@nixpkgs.nixlore.dev>
+References: <40480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40480/commits/0fb640e29d3c0388ccb72ebf5f025edfff98646f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,12 +22,25 @@ These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - directory tree listing: https://gist.github.com/40a08752e83dd27b03a5e553c6f89582
 - du listing: https://gist.github.com/fe6508f6abc39c37b41465ae8e9efd81
-
-
-meta.description for metabase is: '"The easy, open source way for everyone in your company to ask questions and learn from data."'.
-
-cc @schneefux @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40480
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index 4eae86b00b0f..f329b1088499 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "metabase-${version}";
+-  version = "0.29.0";
++  version = "0.29.2";
+ 
+   src = fetchurl {
+     url = "http://downloads.metabase.com/v${version}/metabase.jar";
+-    sha256 = "1dfq06cm8k36pkqpng4cd8ax8cdxbcssww4vapq2w9ccflpnlam2";
++    sha256 = "02cba755mfim8q403gj02ggc0gg4ckcyalxkw09k0jqi5irdi4h1";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
