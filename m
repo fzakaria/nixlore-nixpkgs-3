@@ -1,55 +1,63 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnl: 3.3.0 -> 3.4.0
-Date: Mon, 14 May 2018 03:11:24 +0000
-Message-ID: <40470.patch.d9dadce7589a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.libnl-python: init at 3.4.0
+Date: Mon, 14 May 2018 03:11:25 +0000
+Message-ID: <40470.patch.0d17a57afab1@nixpkgs.nixlore.dev>
 In-Reply-To: <40470@nixpkgs.nixlore.dev>
 References: <40470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470/commits/d9dadce7589a77f9cc2d3ca763b6bf4ec082a004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470/commits/0d17a57afab1d33874d03e2fe397116cec2dcbda
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Netlink is the userspace <-> kernelspace communication protocol.
 ---
- pkgs/os-specific/linux/libnl/default.nix | 6 +++---
- pkgs/top-level/python-packages.nix       | 3 +++
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/libnl/default.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
-index c79a4314d6f1..52b5b272fb60 100644
+index 52b5b272fb60..1caf91b0bb69 100644
 --- a/pkgs/os-specific/linux/libnl/default.nix
 +++ b/pkgs/os-specific/linux/libnl/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig }:
+@@ -1,4 +1,5 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig }:
++{ stdenv, file, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig
++, pythonSupport ? true, swig ? null, python}:
  
--let version = "3.3.0"; in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    name = "libnl-${version}";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     repo = "libnl";
-     owner = "thom311";
-     rev = "libnl${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "1796kyq2lkhz2802v9kp32vlxf8ynlyqgyw9nhmry3qh5d0ahcsv";
-+    sha256 = "1bqf1f5glwf285sa98k5pkj9gg79lliixk1jk85j63v5510fbagp";
+@@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1bqf1f5glwf285sa98k5pkj9gg79lliixk1jk85j63v5510fbagp";
    };
  
-   outputs = [ "bin" "dev" "out" "man" ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be41d5eef493..64f9178cd871 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6951,6 +6951,9 @@ in {
+-  outputs = [ "bin" "dev" "out" "man" ];
++  outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional pythonSupport "py";
  
-   pylru = callPackage ../development/python-modules/pylru { };
+   patches = stdenv.lib.optional stdenv.hostPlatform.isMusl
+     (fetchpatch {
+@@ -21,7 +22,22 @@ stdenv.mkDerivation rec {
  
-+  libnl-python = disabledIf isPy3k
-+    (toPythonModule (pkgs.libnl.override{pythonSupport=true; inherit python; })).py;
+   enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ autoreconfHook bison flex pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook bison flex pkgconfig file ]
++    ++ lib.optional pythonSupport swig;
 +
-   lark-parser = callPackage ../development/python-modules/lark-parser { };
++  postBuild = lib.optionalString (pythonSupport) ''
++      cd python
++      ${python}/bin/python setup.py install --prefix=../pythonlib
++      cd -
++  '';
++
++  postFixup = lib.optionalString pythonSupport ''
++    mv "pythonlib/" "$py"
++  '';
++
++  passthru = {
++    inherit pythonSupport;
++  };
  
-   lazy-object-proxy = buildPythonPackage rec {
+   meta = with lib; {
+     inherit version;
