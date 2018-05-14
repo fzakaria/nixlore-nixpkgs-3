@@ -1,23 +1,39 @@
 From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.12.0 -> 0.13.0
-Date: Mon, 14 May 2018 21:56:14 +0000
-Message-ID: <40424.c388975874@nixpkgs.nixlore.dev>
-In-Reply-To: <40424@nixpkgs.nixlore.dev>
-References: <40424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bazel 0.13
+Date: Mon, 14 May 2018 22:03:23 +0000
+Message-ID: <40525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40424#issuecomment-388975874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525
 X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's true that the Bazel build does use sed and other tools, so there might be something I'm missing for customBash to be able to find them, maybe stdenv.shell already includes all tools available to nix derivations?
+###### Motivation for this change
 
-From what I can tell `sed`, `grep` and the like are only used in tests or other scripts not executed during build time of Bazel itself. I haven't tried running the tests, but for this reason, I'd be surprised if they work.
+Upgrade to latest upstream.
 
-Now, Bazel might use `sed` from the user's `PATH` when building a user project, since `PATH` is not expunged. It might also use whatever `gcc` it finds on the path. Maybe not ideal, but that's a larger change to consider and not a blocker to upgrading to bazel-0.13.
+There is already #40424 and #40205 that propose much the same thing. But the latter is currently just a change to the version number and sha256 sum, which doesn't build on NixOS. And the former propose far more changes in this PR that are certainly worth considering, but not on the critical path to upgrading to Bazel 0.13.
 
-> Builds with Bazel are already non-reproducible if you switch the installation method: Bazel installed with Nix will use binaries from the Nix store, including java and gcc, and Bazel installed from other package managers will use binaries installed in the system, whichever they might be.
+As per #39585, this change furthermore contains a change in package maintainer.
 
-Different kind of reproducibility. I guess I should have said "portability" instead. Ultimately, as a rule author, I don't want to have to write rules in one way when in Nixpkgs (which I can't detect reliably) and another elsewhere. As a developer, I don't want my users to have to pass extra flags on the command-line, or not, depending on their distribution. It's unclear to me whether that's still the case with your proposed changes. In any case, I submit that these are interesting changes but ought to be considered in a separate PR.
+As noted in #40205, with this PR Tensorflow doesn't build due to Bazel 0.13 removing features that were previously deprecated. This needs to be addressed still.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40525
+base-commit: 95eb2fa40e6f0edd625abdafe7d7b76e0c722263
