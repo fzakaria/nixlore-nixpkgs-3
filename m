@@ -1,15 +1,47 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "amckinlay" <amckinlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: znapzend broken
-Date: Mon, 14 May 2018 23:23:28 +0000
-Message-ID: <40516.c388993632@nixpkgs.nixlore.dev>
-In-Reply-To: <40516@nixpkgs.nixlore.dev>
-References: <40516@nixpkgs.nixlore.dev>
+Subject: gpg does not have fallback non-graphical pinentry on macOS
+Date: Mon, 14 May 2018 23:23:37 +0000
+Message-ID: <40528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40516#issuecomment-388993632
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40528
+X-GitHub-Login: amckinlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It almost certainly tried to run it and since it didn't get a non-zero exit code, or a help message, it didn't comment on it. I'll add an issue to warn about binaries that return non-zero exit codes; we will see if that gets annoying, since nixpkgs-update doesn't really know how to run specific binaries.
+## Issue description
+
+Without configuration, any gpg command that requires pinentry fails either explicitly or silently when invoked from a non-graphical session.
+
+E.g., if logged in both via SSH and a local graphical session, invoking gpg through SSH appears to hang while waiting for a graphical pinentry dialogue displayed in the other session. It is not apparent to the SSH user what is happening at first, since the user might not be in physical proximity to the remote machine, or the user's graphical session is in the background (i.e., fast user switching).
+
+E.g., if logged in only via SSH, gpg explicitly fails with `error sending to agent: No pinentry`.
+
+gpg should ship with a textual pinentry fallback by default.
+
+### Steps to reproduce
+
+(over SSH)
+```
+someones-imac:~ someone$ gpg --import secret.asc
+gpg: directory '/Users/someone/.gnupg' created
+gpg: keybox '/Users/someone/.gnupg/pubring.kbx' created
+gpg: /Users/someone/.gnupg/trustdb.gpg: trustdb created
+gpg: key 7F0E3A2FA4778096: public key "Sir Example <example@example.com>" imported
+^C
+gpg: signal Interrupt caught ... exiting
+
+```
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.5.0, macOS 10.13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixpkgs-18.09pre139198.9d0b6b9dfc9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40528
