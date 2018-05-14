@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neomutt: 20180323 -> 20180512
-Date: Mon, 14 May 2018 07:46:59 +0000
-Message-ID: <40476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neomutt: 20180323 -> 20180512
+Date: Mon, 14 May 2018 07:47:00 +0000
+Message-ID: <40476.patch.6b93c2e7fffb@nixpkgs.nixlore.dev>
+In-Reply-To: <40476@nixpkgs.nixlore.dev>
+References: <40476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40476/commits/6b93c2e7fffb9ce1eb4670d81d5119fbb94dccd4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,37 @@ These checks were done:
 - found 20180512 with grep in /nix/store/ww06xw1m1b0r4fy308kwa6vvj4cyy1yk-neomutt-20180512
 - directory tree listing: https://gist.github.com/8d13b2cd77148163ee7c664ce4cdba07
 - du listing: https://gist.github.com/9755eddec256452bf53913477fd2bebb
-
-
-meta.description for neomutt is: '"A small but very powerful text-based mail client"'.
-
-cc @cstrahan @erikryb @jfrankenau @vrthra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40476
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ .../applications/networking/mailreaders/neomutt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index 7bd0ea70dc63..2ae58721188e 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -15,14 +15,14 @@ let
+   '';
+ 
+ in stdenv.mkDerivation rec {
+-  version = "20180323";
++  version = "20180512";
+   name = "neomutt-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "neomutt";
+     repo   = "neomutt";
+     rev    = "neomutt-${version}";
+-    sha256 = "0wxk1fqxk9pf2s43mw7diixv3hpwdry1cyr2xh119gqjc27lrc5w";
++    sha256 = "12779h2ich6w79bm2wgaaxd9hr6kpxavj4bdrnvm44a0r02kk2vl";
+   };
+ 
+   buildInputs = [
+@@ -53,7 +53,7 @@ in stdenv.mkDerivation rec {
+       --replace /etc/mime.types ${mime-types}/etc/mime.types
+ 
+     # The string conversion tests all fail with the first version of neomutt
+-    # that has tests (20180223) as well as 20180323 so we disable them for now.
++    # that has tests (20180223) as well as 20180512 so we disable them for now.
+     # I don't know if that is related to the tests or our build environment.
+     # Try again with a later release.
+     sed -i '/rfc2047/d' test/Makefile.autosetup test/main.c
