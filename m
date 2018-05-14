@@ -1,27 +1,29 @@
 From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nice to have: spectre checker as a module
-Date: Mon, 14 May 2018 18:51:44 +0000
-Message-ID: <40515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos cups: support for socket activation [WIP]
+Date: Mon, 14 May 2018 18:55:33 +0000
+Message-ID: <40491.rc188061062@nixpkgs.nixlore.dev>
+In-Reply-To: <40491.patch.b126c999f16e@nixpkgs.nixlore.dev>
+References: <40491@nixpkgs.nixlore.dev> <40491.patch.b126c999f16e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40491#discussion_r188061062
 X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-spectre checker requires one to load the `cpuid` module for best results. If spectre checker would be a module, users wouldn't need to know that. 
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -259,8 +280,31 @@ in
+> [...]
+>        };
+> -    };
+>  
+> +      startWhenNeeded = mkOption {
+> +        type = types.bool;
+> +        default = true;
+> +        description = ''
+> +          Start CUPS processes on demand.
 
-Similar for the requirement to have readelf (binutils package) available, which is a missing dependency of the spectre checker script.
+Specifying expected extra latency on a specific piece of hardware would be useful. Something like
 
-Preferred interface is the standard `programs.spectre*.enable = true;` interface
- 
-I already have this working on my machine, so this is just a "nice to have"-thing. 
-
-## Technical details
-
-Applies to 18.03 and `master`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40515
+`On my Intel-<specific model> this delays a printing dialog by 2.4 seconds`.
