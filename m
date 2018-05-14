@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapPython breaks python programs that uses parantheses around future imports
-Date: Mon, 14 May 2018 16:14:35 +0000
-Message-ID: <40427.c388874666@nixpkgs.nixlore.dev>
-In-Reply-To: <40427@nixpkgs.nixlore.dev>
-References: <40427@nixpkgs.nixlore.dev>
+Subject: Add nix->plist serialization functions
+Date: Mon, 14 May 2018 16:18:17 +0000
+Message-ID: <40508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40427#issuecomment-388874666
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40508
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this change the original module name?
+## Issue description
+@LnL7 has nice serialization code for turning nix data into Apple's `plist` file format. I've extended it slightly here: https://github.com/LnL7/nix-darwin/pull/78
+
+Could we put this in `nixpkgs` somewhere? If so, where?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40508
