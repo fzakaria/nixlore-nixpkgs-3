@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20180412 -> 20180512
-Date: Mon, 14 May 2018 12:21:59 +0000
-Message-ID: <40496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20180412 -> 20180512
+Date: Mon, 14 May 2018 12:22:00 +0000
+Message-ID: <40496.patch.d8c9aff5dcfc@nixpkgs.nixlore.dev>
+In-Reply-To: <40496@nixpkgs.nixlore.dev>
+References: <40496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40496/commits/d8c9aff5dcfc76e04fe7ff4bac5e83edbb96d1e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,25 @@ These checks were done:
 - found 20180512 with grep in /nix/store/hwlmx1k0a81j7mlvbmrw9lh85a9fg0p1-chirp-daily-20180512
 - directory tree listing: https://gist.github.com/6c874faee515e55192c80420f78625dc
 - du listing: https://gist.github.com/a39fb2733ffbb945eb83d739a8314d38
-
-
-meta.description for chirp is: '"A free, open-source tool for programming your amateur radio"'.
-
-cc @the-kenny for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40496
-base-commit: 465ac109418af6ce3257b7cb22a72e6fbc70c5f7
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index b8fc63c2c9ed..54f36663454e 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chirp-daily-${version}";
+-  version = "20180412";
++  version = "20180512";
+ 
+   src = fetchurl {
+     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "17wpxqzifz6grw9xzg9q9vr58vm2xd50fhd64c3ngdhxcnq2dpj9";
++    sha256 = "111pijr0v36n3yg0p58mgvfxvz088axnxvgfhs8cblssi931mimm";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
