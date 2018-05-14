@@ -1,32 +1,32 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] gcc: reset default to gcc7 on darwin
-Date: Mon, 14 May 2018 19:30:27 +0000
-Message-ID: <40519.patch.836404df95a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] gcc8: mark as broken on darwin
+Date: Mon, 14 May 2018 19:30:28 +0000
+Message-ID: <40519.patch.87fd200b9a66@nixpkgs.nixlore.dev>
 In-Reply-To: <40519@nixpkgs.nixlore.dev>
 References: <40519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40519/commits/836404df95a653494abd843e56dd639d6e1bfd77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40519/commits/87fd200b9a66a0dd0d7e01247ed30643d98f31fa
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/gcc/8/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3aaeb5bad116..0993d59df560 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6072,7 +6072,8 @@ with pkgs;
-   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { };
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 2465e6149c0a..494f37c25e4f 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -439,6 +439,9 @@ stdenv.mkDerivation ({
+       stdenv.lib.platforms.linux ++
+       stdenv.lib.platforms.freebsd ++
+       stdenv.lib.platforms.darwin;
++
++    # See #40038
++    broken = stdenv.isDarwin;
+   };
+ }
  
-   gccFun = callPackage ../development/compilers/gcc/7;
--  gcc = gcc8;
-+  # Temporary solution until #40038 is fixed
-+  gcc = if hostPlatform.isDarwin then gcc7 else gcc8;
-   gcc-unwrapped = gcc.cc;
- 
-   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
