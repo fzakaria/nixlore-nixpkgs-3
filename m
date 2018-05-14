@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Pauan" <Pauan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osrm-backend: 5.17.2 -> 5.18.0
-Date: Mon, 14 May 2018 06:29:12 +0000
-Message-ID: <40472.c388710301@nixpkgs.nixlore.dev>
-In-Reply-To: <40472@nixpkgs.nixlore.dev>
-References: <40472@nixpkgs.nixlore.dev>
+Subject: Re: Completely freezes when shutting down / rebooting / logging out
+Date: Mon, 14 May 2018 06:29:18 +0000
+Message-ID: <40388.c388710315@nixpkgs.nixlore.dev>
+In-Reply-To: <40388@nixpkgs.nixlore.dev>
+References: <40388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40472#issuecomment-388710301
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388#issuecomment-388710315
+X-GitHub-Login: Pauan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40472&attempt_id=60ccc7f1-5fef-4e55-95f8-0a5d9d0418d8)
+@matthewbauer I have an Intel video card, and also an Nvidia video card.
 
-Attempted: osrm-backend
+The `services.xserver.videoDrivers` is the default (which is `[ "ati" "cirrus" "intel" "vesa" "vmware" "modesetting" ]`), so I guess it's loading the `intel` driver. [Here is the `glxinfo` for my computer.](https://gist.github.com/Pauan/8d0fe01813a47871bc2711ce4195766a)
 
-Partial log (click to expand)
-```
-shrinking /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin/osrm-contract
-shrinking /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin/osrm-customize
-shrinking /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin/osrm-partition
-shrinking /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin/osrm-extract
-shrinking /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin/osrm-components
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/lib  /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0/bin
-patching script interpreter paths in /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0
-checking for references to /build in /nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0...
-/nix/store/9ifqvi6p9jgijhpp2d6wl0vg6nkczbmy-osrm-backend-5.18.0
-```
+When I disable X/sddm/plasma, the same problem happens. [Here is the output of `journalctl` for the non-X attempt.](https://gist.github.com/Pauan/d95bd12697c430ca716c0b2f9a94a387) I'm not sure if it's relevant, but the last on-screen message that I see is `Started mdadm-shutdown.service.`, and after that it hangs.
+
+I tried running `lspci`, but it got stuck at 100% CPU and never finished. When I tried killing it, it refused to be killed, and I got [these `journalctl` messages.](https://gist.github.com/Pauan/e3076e6f105ce620b669b043bc01880e)
+
+It will take quite some time for me to test out other distros to see if it's a problem on them or not.
