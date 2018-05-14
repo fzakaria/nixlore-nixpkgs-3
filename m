@@ -1,32 +1,31 @@
-From: "jcrben" <jcrben@users.noreply.github.com>
+From: "Ben Creasy" <ben@bencreasy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs: fix broken link to staging policy
-Date: Mon, 14 May 2018 06:24:56 +0000
-Message-ID: <40473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs: fix broken link to staging policy
+Date: Mon, 14 May 2018 06:24:57 +0000
+Message-ID: <40473.patch.18ae1b6d314b@nixpkgs.nixlore.dev>
+In-Reply-To: <40473@nixpkgs.nixlore.dev>
+References: <40473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40473/commits/18ae1b6d314bf4fb30cf7a901e6ef357795a6323
 X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Important policy
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/submitting-changes.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40473
-base-commit: f53d22edd68112b2a269539e00fdb5bbb45ae379
+diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+index ffa3a90b5eb6..6c6f808f631e 100644
+--- a/doc/submitting-changes.xml
++++ b/doc/submitting-changes.xml
+@@ -476,7 +476,7 @@ Additional information.
+      <para>
+       It's only for non-breaking mass-rebuild commits. That means it's not to
+       be used for testing, and changes must have been well tested already.
+-      <link xlink:href="http://comments.gmane.org/gmane.linux.distributions.nixos/13447">Read
++      <link xlink:href="https://web.archive.org/web/20160528180406/http://comments.gmane.org/gmane.linux.distributions.nixos/13447">Read
+       policy here</link>.
+      </para>
+     </listitem>
