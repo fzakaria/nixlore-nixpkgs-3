@@ -1,32 +1,19 @@
-From: "Mathieu Boespflug" <m@tweag.io>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bazel: Set mboes as maintainer
-Date: Mon, 14 May 2018 22:03:25 +0000
-Message-ID: <40525.patch.6f03c349ed4d@nixpkgs.nixlore.dev>
-In-Reply-To: <40525@nixpkgs.nixlore.dev>
-References: <40525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] eclipse packages: 4.7.2 -> 4.7.3a
+Date: Mon, 14 May 2018 22:04:31 +0000
+Message-ID: <40526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525/commits/6f03c349ed4dff3f5d7e3ae7df141b0db954eb38
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40526
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per #39585
----
- pkgs/development/tools/build-managers/bazel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 889c147569d9..1dac9513f948 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/bazelbuild/bazel/";
-     description = "Build tool that builds code quickly and reliably";
-     license = licenses.asl20;
--    maintainers = [ maintainers.philandstuff ];
-+    maintainers = [ maintainers.mboes ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- 
+To update Eclipse.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40526
+base-commit: a3e434014977a9d178d650920bc60dda2289d420
