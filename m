@@ -1,36 +1,55 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [RFC] pythonPackages.libnl: init+bump at 3.4.0
-Date: Mon, 14 May 2018 03:11:23 +0000
-Message-ID: <40470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libnl: 3.3.0 -> 3.4.0
+Date: Mon, 14 May 2018 03:11:24 +0000
+Message-ID: <40470.patch.d9dadce7589a@nixpkgs.nixlore.dev>
+In-Reply-To: <40470@nixpkgs.nixlore.dev>
+References: <40470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470/commits/d9dadce7589a77f9cc2d3ca763b6bf4ec082a004
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netlink is the userspace <-> kernelspace coomunication protocol.
-
-###### Motivation for this change
-I need it
-Note: I don't know if it's because netlink examples are outdated or because of my packaging but
-`import netlink.genl.capi`, one would need to do `import netlink.genl._capi`. Maybe I should rename _capi.so to capi.so ?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libnl/default.nix | 6 +++---
+ pkgs/top-level/python-packages.nix       | 3 +++
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40470
-base-commit: b33e666b0aa9570d1859450ea4e9b60bbb3acc16
+diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+index c79a4314d6f1..52b5b272fb60 100644
+--- a/pkgs/os-specific/linux/libnl/default.nix
++++ b/pkgs/os-specific/linux/libnl/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig }:
+ 
+-let version = "3.3.0"; in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "libnl-${version}";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     repo = "libnl";
+     owner = "thom311";
+     rev = "libnl${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1796kyq2lkhz2802v9kp32vlxf8ynlyqgyw9nhmry3qh5d0ahcsv";
++    sha256 = "1bqf1f5glwf285sa98k5pkj9gg79lliixk1jk85j63v5510fbagp";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index be41d5eef493..64f9178cd871 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6951,6 +6951,9 @@ in {
+ 
+   pylru = callPackage ../development/python-modules/pylru { };
+ 
++  libnl-python = disabledIf isPy3k
++    (toPythonModule (pkgs.libnl.override{pythonSupport=true; inherit python; })).py;
++
+   lark-parser = callPackage ../development/python-modules/lark-parser { };
+ 
+   lazy-object-proxy = buildPythonPackage rec {
