@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepass: 2.39 -> 2.39.1
-Date: Mon, 14 May 2018 10:05:32 +0000
-Message-ID: <40488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepass: 2.39 -> 2.39.1
+Date: Mon, 14 May 2018 10:05:33 +0000
+Message-ID: <40488.patch.6e57dc57c02e@nixpkgs.nixlore.dev>
+In-Reply-To: <40488@nixpkgs.nixlore.dev>
+References: <40488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40488/commits/6e57dc57c02e8d31f7901854be9e7b3523a28ade
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,25 @@ These checks were done:
 - found 2.39.1 with grep in /nix/store/qgy0xnizyq301xhnqrklr75b59y6k7ni-keepass-2.39.1
 - directory tree listing: https://gist.github.com/78c15efa16b6307a93c5f5336a99df32
 - du listing: https://gist.github.com/c18c593ba095ab336bc0102838e529ca
-
-
-meta.description for keepass is: '"GUI password manager with strong cryptography"'.
-
-cc @AndrewMorsillo @obadz @joncojonathan @jraygauthier for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40488
-base-commit: 4574bb70fc1af82ca96c588bf16bb5ff09429bde
+ pkgs/applications/misc/keepass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
+index 8676ba70858f..53b965a1bb70 100644
+--- a/pkgs/applications/misc/keepass/default.nix
++++ b/pkgs/applications/misc/keepass/default.nix
+@@ -3,11 +3,11 @@
+ 
+ with builtins; buildDotnetPackage rec {
+   baseName = "keepass";
+-  version = "2.39";
++  version = "2.39.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/keepass/KeePass-${version}-Source.zip";
+-    sha256 = "05mrbzlkr2h42cls6xhas76dg8kyic4fijwckrh0b0qv5pp71c11";
++    sha256 = "0y69w9zzxqj7xrn632bw6bibrknjbx1k3qcvi9axn67sqmzaka00";
+   };
+ 
+   sourceRoot = ".";
