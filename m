@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] azure-cli: 0.10.17 -> 2.0.27
-Date: Sun, 13 May 2018 08:43:39 +0000
-Message-ID: <36528.c388610988@nixpkgs.nixlore.dev>
-In-Reply-To: <36528@nixpkgs.nixlore.dev>
-References: <36528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.isort: 4.2.5 -> 4.3.4
+Date: Mon, 14 May 2018 14:04:50 +0000
+Message-ID: <36426.c388828677@nixpkgs.nixlore.dev>
+In-Reply-To: <36426@nixpkgs.nixlore.dev>
+References: <36426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36528#issuecomment-388610988
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36426#issuecomment-388828677
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR. This is a huge change, and would be very hard to maintain I'm afraid. How do you plan to maintain this?
+Is there reasons do not merge this request?
