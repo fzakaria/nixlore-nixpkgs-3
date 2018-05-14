@@ -1,36 +1,29 @@
-From: "Eric Bailey" <e.bailey@sportradar.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: 2.8.2 -> 2.9.0
-Date: Mon, 14 May 2018 18:39:44 +0000
-Message-ID: <40514.patch.49d7ced3c1fd@nixpkgs.nixlore.dev>
-In-Reply-To: <40514@nixpkgs.nixlore.dev>
-References: <40514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] DataDog Agent v6
+Date: Mon, 14 May 2018 18:42:09 +0000
+Message-ID: <40399.rc188056997@nixpkgs.nixlore.dev>
+In-Reply-To: <40399.rc187809103@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev> <40399.rc187809103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514/commits/49d7ced3c1fda6e17dbe90c1b415af821c4c4c78
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r188056997
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  in [
+> +    "-ldflags=${ldFlags}"
+> +  ];
+> +  buildFlags = "-tags cpython";
+> +
+> +  # DataDog use paths relative to the agent binary, so fix these.
+> +  postPatch = ''
+> +    sed -e "s|PyChecksPath =.*|PyChecksPath = \"$bin/${python.sitePackages}\"|" \
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index a49ff486d961..ae9dc3bbc34a 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -5,10 +5,10 @@ let
-          then "linux-amd64"
-          else "darwin-amd64";
-   checksum = if isLinux
--             then "1lr2s66kln6rp3sb156br9nfx51bdy654vdjr4vnncz4kp3mljv1"
--             else "04y4ii0w4s00z831q1wzxz6qkc8qfrhwzdrq3wwvrcl0413cza50";
-+             then "0bnjpiivhsxhl45ab32vzf6crv4z8nbq5kcjkvlbcbswdbgp0pq6"
-+             else "0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp";
-   pname = "helm";
--  version = "2.8.2";
-+  version = "2.9.0";
- in
- stdenv.mkDerivation {
-   name = "${pname}-${version}";
+You are right. In that case 
+
+`sed -e 's|PyChecksPath =.*|PyChecksPath = "'"$bin"'/${python.sitePackages}"|' \`
