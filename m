@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timescaledb: 0.9.1 -> 0.9.2
-Date: Mon, 14 May 2018 02:33:10 +0000
-Message-ID: <40468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timescaledb: 0.9.1 -> 0.9.2
+Date: Mon, 14 May 2018 02:33:11 +0000
+Message-ID: <40468.patch.8c231e018fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <40468@nixpkgs.nixlore.dev>
+References: <40468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40468/commits/8c231e018fd953da131b2b8fd39d4ec6ac6a31b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,29 @@ These checks were done:
 - found 0.9.2 with grep in /nix/store/m28fll152hk6ik9fiz2jy66qccjxklq3-timescaledb-0.9.2
 - directory tree listing: https://gist.github.com/a922008862652d9f3c6f2e2a678c4c71
 - du listing: https://gist.github.com/8c5a0a1374fbb013168d4197d67ba214
-
-
-meta.description for timescaledb is: '"Scales PostgreSQL for time-series data via automatic partitioning across time and space"'.
-
-cc @volth for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40468
-base-commit: 8a32c801babd81ef1a47c54209f21f5f4933aa08
+ pkgs/servers/sql/postgresql/timescaledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/timescaledb/default.nix b/pkgs/servers/sql/postgresql/timescaledb/default.nix
+index e1a4aed3b7e4..ce298cb2745d 100644
+--- a/pkgs/servers/sql/postgresql/timescaledb/default.nix
++++ b/pkgs/servers/sql/postgresql/timescaledb/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "timescaledb-${version}";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     owner  = "timescale";
+     repo   = "timescaledb";
+     rev    = "refs/tags/${version}";
+-    sha256 = "00k8fk5a1xpv9nxlmafnngk31wh80h6m72vsl1hnyq7nhby7ylic";
++    sha256 = "1zgyd407skqbsw2zj3l9hixwlisnj82yb6hbq5khjg9k0ifvvgyp";
+   };
+ 
+   # Fix the install phase which tries to install into the pgsql extension dir,
