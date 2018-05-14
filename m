@@ -1,33 +1,32 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gcc,gcc8: {revert gcc to gcc7, mark gcc8 as broken} on Darwin
-Date: Mon, 14 May 2018 19:30:26 +0000
-Message-ID: <40519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gcc: reset default to gcc7 on darwin
+Date: Mon, 14 May 2018 19:30:27 +0000
+Message-ID: <40519.patch.836404df95a6@nixpkgs.nixlore.dev>
+In-Reply-To: <40519@nixpkgs.nixlore.dev>
+References: <40519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40519/commits/836404df95a653494abd843e56dd639d6e1bfd77
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #40038.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40519
-base-commit: 116cce8b5f868c18b91e67fb3b5ba0eed093e62e
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3aaeb5bad116..0993d59df560 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6072,7 +6072,8 @@ with pkgs;
+   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { };
+ 
+   gccFun = callPackage ../development/compilers/gcc/7;
+-  gcc = gcc8;
++  # Temporary solution until #40038 is fixed
++  gcc = if hostPlatform.isDarwin then gcc7 else gcc8;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
