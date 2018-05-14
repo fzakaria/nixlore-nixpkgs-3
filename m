@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osrm-backend: 5.17.2 -> 5.18.0
-Date: Mon, 14 May 2018 06:03:58 +0000
-Message-ID: <40472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osrm-backend: 5.17.2 -> 5.18.0
+Date: Mon, 14 May 2018 06:03:59 +0000
+Message-ID: <40472.patch.d0d15f7ffc21@nixpkgs.nixlore.dev>
+In-Reply-To: <40472@nixpkgs.nixlore.dev>
+References: <40472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40472/commits/d0d15f7ffc21e6c6c1ae3a3526ec08362260077f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,12 +46,27 @@ These checks were done:
 - found 5.18.0 with grep in /nix/store/9qxw8mgxq15czqp580vwxwkc70mc3l2g-osrm-backend-5.18.0
 - directory tree listing: https://gist.github.com/dfbc55be9a7c8ad0f9dc070af96865e2
 - du listing: https://gist.github.com/8791bb0044495bd4d8dbf95ab3f97175
-
-
-meta.description for osrm-backend is: '"Open Source Routing Machine computes shortest paths in a graph. It was designed to run well with map data from the Openstreetmap Project"'.
-
-cc @erictapen for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40472
-base-commit: f53d22edd68112b2a269539e00fdb5bbb45ae379
+ pkgs/servers/osrm-backend/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index 3b11f26d6ce2..04fd2e37b357 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "osrm-backend-${version}";
+-  version = "5.17.2";
++  version = "5.18.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner  = "Project-OSRM";
+     repo   = "osrm-backend";
+-    sha256 = "0ar94wpsc2vr6pn4x5wy7mkpjlilgnyw545wm0l78174q43460y9";
++    sha256 = "0ffdw02rgjb4z7xi8fk97c0hl1i7z04csjh3yd18zsb19bk1mkva";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
