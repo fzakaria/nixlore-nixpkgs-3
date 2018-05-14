@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.caja: 1.21.0 -> 1.21.1
-Date: Mon, 14 May 2018 12:25:17 +0000
-Message-ID: <40497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.caja: 1.21.0 -> 1.21.1
+Date: Mon, 14 May 2018 12:25:18 +0000
+Message-ID: <40497.patch.4850e698f7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <40497@nixpkgs.nixlore.dev>
+References: <40497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40497/commits/4850e698f7e0b384e62f6b5439ed36d8c2ff26ac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,12 +30,25 @@ These checks were done:
 - found 1.21.1 with grep in /nix/store/vpa6y0jj5wa85md64941j0mmd5h8w269-caja-1.21.1
 - directory tree listing: https://gist.github.com/46fb531ddeedf504b1610ffcaf01f09f
 - du listing: https://gist.github.com/5396435fca3703ee457ac3c66b5c0121
-
-
-meta.description for mate.caja is: '"File manager for the MATE desktop"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40497
-base-commit: 465ac109418af6ce3257b7cb22a72e6fbc70c5f7
+ pkgs/desktops/mate/caja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+index 9643c9a34164..a04dbb27a88b 100644
+--- a/pkgs/desktops/mate/caja/default.nix
++++ b/pkgs/desktops/mate/caja/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "caja-${version}";
+-  version = "1.21.0";
++  version = "1.21.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0v8zx5rzqh1zkwizkpdckmwm6004cv9sbjghzgz3049xzcqm371g";
++    sha256 = "013lmngnm0i2746qrkkyhg62kyh4cjdd0i634cz5fm7ah65ylxg4";
+   };
+ 
+   nativeBuildInputs = [
