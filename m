@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] accountsservice: 0.6.47 -> 0.6.49
-Date: Mon, 14 May 2018 12:44:48 +0000
-Message-ID: <40500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] accountsservice: 0.6.47 -> 0.6.49
+Date: Mon, 14 May 2018 12:44:49 +0000
+Message-ID: <40500.patch.7d631f897836@nixpkgs.nixlore.dev>
+In-Reply-To: <40500@nixpkgs.nixlore.dev>
+References: <40500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40500/commits/7d631f8978365d508dbe67d2156ecaa1b0d5e400
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,25 @@ These checks were done:
 - found 0.6.49 with grep in /nix/store/5n1xmzvhis54f8vahhwxv4pn2k82sqmc-accountsservice-0.6.49
 - directory tree listing: https://gist.github.com/d4f52cc42677c263ff034c14fb7741e3
 - du listing: https://gist.github.com/0a90eaba29c57c4f54c36a659416df96
-
-
-meta.description for accountsservice is: '"D-Bus interface for user account query and manipulation"'.
-
-cc @pSub for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40500
-base-commit: 465ac109418af6ce3257b7cb22a72e6fbc70c5f7
+ pkgs/development/libraries/accountsservice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index 289bc45d2037..ddff61dbed09 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "accountsservice-${version}";
+-  version = "0.6.47";
++  version = "0.6.49";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/accountsservice/accountsservice-${version}.tar.xz";
+-    sha256 = "038k7p2fqqcycwbh1ik4rjlnzddkf9j9wf0risjabccqj33znkp3";
++    sha256 = "032ndvs18gla49dvc9vg35cwczg0wpv2wscp1m3yjfdqdpams7i5";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
