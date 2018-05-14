@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libite: 2.0.1 -> 2.0.2
-Date: Mon, 14 May 2018 09:01:26 +0000
-Message-ID: <40484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libite: 2.0.1 -> 2.0.2
+Date: Mon, 14 May 2018 09:01:27 +0000
+Message-ID: <40484.patch.f1a68dbcfd84@nixpkgs.nixlore.dev>
+In-Reply-To: <40484@nixpkgs.nixlore.dev>
+References: <40484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40484/commits/f1a68dbcfd84778b8dc85bf8f967bde1c883f62f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +23,27 @@ These checks were done:
 - found 2.0.2 with grep in /nix/store/naarzbhrc25il5apxf2s1d6npnv5bdwj-libite-2.0.2
 - directory tree listing: https://gist.github.com/5c0e5f0b94104a500555ba038e45c2bf
 - du listing: https://gist.github.com/4fa4a3663027f65a44561a901994afc7
-
-
-meta.description for libite is: '"Lightweight library of frog DNA"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40484
-base-commit: 0db951db83fba507899a2db163255f67a95d3440
+ pkgs/development/libraries/libite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libite/default.nix b/pkgs/development/libraries/libite/default.nix
+index 51a7ab4851c3..7580c1b092e2 100644
+--- a/pkgs/development/libraries/libite/default.nix
++++ b/pkgs/development/libraries/libite/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libite-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "troglobit";
+     repo = "libite";
+     rev = "v${version}";
+-    sha256 = "07zypi3f02ygl7h5yc9sy136iiwgdi3r3nkjai9bq4gzjmzsvyl9";
++    sha256 = "0qk7231c1xwvjhkc9w7hasvafvgns10cx9kdhfdbc4r1hsh6d1ca";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
