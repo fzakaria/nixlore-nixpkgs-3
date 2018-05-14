@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: 2.2.4 -> 2.3.0
-Date: Mon, 14 May 2018 10:58:24 +0000
-Message-ID: <40493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: 2.2.4 -> 2.3.0
+Date: Mon, 14 May 2018 10:58:25 +0000
+Message-ID: <40493.patch.17ccab6b1241@nixpkgs.nixlore.dev>
+In-Reply-To: <40493@nixpkgs.nixlore.dev>
+References: <40493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40493/commits/17ccab6b124183b90d4c5fd2c7252024ae10c978
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,12 +40,26 @@ These checks were done:
 - found 2.3.0 with grep in /nix/store/6zxb4kpk3mk347ypcxdc2dymq9gl37w7-gdal-2.3.0
 - directory tree listing: https://gist.github.com/b6bcad3891a98e65991899121540cc85
 - du listing: https://gist.github.com/f89d55b943a68b1550b8eff3f204f27f
-
-
-meta.description for gdal is: '"Translator library for raster geospatial data formats"'.
-
-cc @marcweber for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40493
-base-commit: 84c1df0c2cb7ae16031974cdd74bcc4758ffd640
+ pkgs/development/libraries/gdal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 562d79b00921..873d71d178bc 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -8,12 +8,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.2.4";
++  version = "2.3.0";
+   name = "gdal-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.osgeo.org/gdal/${version}/${name}.tar.xz";
+-    sha256 = "0y1237m2wilxgrsd0cdjpbf1zj9z954sd8518g53hlmkmk8v27j4";
++    sha256 = "18iaamzkn0lipizynvspf3bs5qzgcy36hn6bbi941q8dlfdf8xbg";
+   };
+ 
+   buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
