@@ -1,20 +1,35 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unibilium can't find ncurses terminfo dir
-Date: Mon, 14 May 2018 13:27:37 +0000
-Message-ID: <40404.c388815948@nixpkgs.nixlore.dev>
-In-Reply-To: <40404@nixpkgs.nixlore.dev>
-References: <40404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos:_stumpwm:_switch_from_package_marked_as_broke?= =?utf-8?q?n_to_working_quick=E2=80=A6?=
+Date: Mon, 14 May 2018 14:09:00 +0000
+Message-ID: <40501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40404#issuecomment-388815948
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40501
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side note, this may be a good time to split the terminfo database in a separate ncurses output. A `terminfo` output would be consistent with urxvt. Now unibilium would only depend on the terminfo database at runtime, and not other ncurses files.
+nixos: stumpwm: switch from package marked as broken to working quicklisp package
 
-@teto I think the issue was that ncurses does not accept /etc/terminfo as --with-terminfo-dirs or --with-default-terminfo-dir because it tries to install its files there, or some other issue. You are much welcome to investigate this further, an I would gladly review your patches.
+###### Motivation for this change
 
-You need to be _very_ careful about hard-coded defaults, because you need to support various non-nixos platforms where they may not exist. 
-In this case, it is safer to make ncurses depend on a known set of self-provided terminfo files than to take chances finding none in /etc/terminfo. Plus, there is nearly no terminfo files that are outside of the default terminfo database. The only know use-case for this is urxvt.
+`services.xserver.windowManager.stumpwm.enable` is currently not working as it uses a stumpwm package explicitly marked as broken (`pkgs.stumpwm`). This pull request simply switches to an alternative stumpwm package (`pkgs.lispPackages.stumpwm`) already in NixPkgs, and which is not broken. Furthermore, this package has been built using quicklisp and, arguably, should be the preferred option.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40501
+base-commit: 640c9779968bb98a047aa2d59770a7d3daa35871
