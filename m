@@ -1,32 +1,51 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 5.0.4 -> 5.0.5
-Date: Mon, 14 May 2018 02:32:30 +0000
-Message-ID: <40466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 5.0.4 -> 5.0.5
+Date: Mon, 14 May 2018 02:32:31 +0000
+Message-ID: <40466.patch.68ae161f5365@nixpkgs.nixlore.dev>
+In-Reply-To: <40466@nixpkgs.nixlore.dev>
+References: <40466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40466/commits/68ae161f5365bb863b382ded3eb6d7f20090bf56
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- * [Updates dbeaver 5.0.5](https://dbeaver.io/2018/05/13/dbeaver-5-0-5/).
- * Updates URLs to the new domain name.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dbeaver/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40466
-base-commit: 8a32c801babd81ef1a47c54209f21f5f4933aa08
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index edc1497294fc..23b98200d142 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dbeaver-ce-${version}";
+-  version = "5.0.4";
++  version = "5.0.5";
+ 
+   desktopItem = makeDesktopItem {
+     name = "dbeaver";
+@@ -29,8 +29,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
+-    sha256 = "0dfs2xa490dypp4qz8v0wj6d2bjnfqhjmlskpzrf8ih416lz1bd3";
++    url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
++    sha256 = "1rcskrv8d3rjcfcn1sxzcaxnvmzgdsbjc9m11li8i4rln712ysza";
+   };
+ 
+   installPhase = ''
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://dbeaver.jkiss.org;
++    homepage = https://dbeaver.io/;
+     description = "Universal SQL Client for developers, DBA and analysts. Supports MySQL, PostgreSQL, MariaDB, SQLite, and more";
+     longDescription = ''
+       Free multi-platform database tool for developers, SQL programmers, database
