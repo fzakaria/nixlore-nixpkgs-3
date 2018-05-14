@@ -1,27 +1,36 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <e.bailey@sportradar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 2.8.2 -> 2.9.0
-Date: Mon, 14 May 2018 18:39:43 +0000
-Message-ID: <40514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 2.8.2 -> 2.9.0
+Date: Mon, 14 May 2018 18:39:44 +0000
+Message-ID: <40514.patch.49d7ced3c1fd@nixpkgs.nixlore.dev>
+In-Reply-To: <40514@nixpkgs.nixlore.dev>
+References: <40514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514/commits/49d7ced3c1fda6e17dbe90c1b415af821c4c4c78
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40514
-base-commit: 318970454971380d62a12c07fbf60b6e36c34aae
+ pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index a49ff486d961..ae9dc3bbc34a 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -5,10 +5,10 @@ let
+          then "linux-amd64"
+          else "darwin-amd64";
+   checksum = if isLinux
+-             then "1lr2s66kln6rp3sb156br9nfx51bdy654vdjr4vnncz4kp3mljv1"
+-             else "04y4ii0w4s00z831q1wzxz6qkc8qfrhwzdrq3wwvrcl0413cza50";
++             then "0bnjpiivhsxhl45ab32vzf6crv4z8nbq5kcjkvlbcbswdbgp0pq6"
++             else "0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp";
+   pname = "helm";
+-  version = "2.8.2";
++  version = "2.9.0";
+ in
+ stdenv.mkDerivation {
+   name = "${pname}-${version}";
