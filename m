@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.6.1 -> 0.6.3
-Date: Mon, 14 May 2018 03:04:43 +0000
-Message-ID: <40469.c388684261@nixpkgs.nixlore.dev>
-In-Reply-To: <40469@nixpkgs.nixlore.dev>
-References: <40469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [RFC] pythonPackages.libnl: init+bump at 3.4.0
+Date: Mon, 14 May 2018 03:11:23 +0000
+Message-ID: <40470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40469#issuecomment-388684261
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40469&attempt_id=8a6806c0-750d-4de4-a98b-3eb88c715478)
+Netlink is the userspace <-> kernelspace coomunication protocol.
 
-Attempted: xonsh
+###### Motivation for this change
+I need it
+Note: I don't know if it's because netlink examples are outdated or because of my packaging but
+`import netlink.genl.capi`, one would need to do `import netlink.genl._capi`. Maybe I should rename _capi.so to capi.so ?
 
-Partial log (click to expand)
-```
-tests/test_xoreutils.py ......                                           [ 99%]
-tests/aliases/test_source.py ..                                          [100%]
+###### Things done
 
-=============================== warnings summary ===============================
-None
-  [pytest] section in setup.cfg files is deprecated, use [tool:pytest] instead.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-===== 3001 passed, 18 skipped, 4 deselected, 1 warnings in 178.52 seconds ======
-/nix/store/zcx17pzn585xba145hagnaiqwm91926y-xonsh-0.6.3
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40470
+base-commit: b33e666b0aa9570d1859450ea4e9b60bbb3acc16
