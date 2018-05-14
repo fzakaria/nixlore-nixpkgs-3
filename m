@@ -1,25 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flent: init at 1.2.2
-Date: Mon, 14 May 2018 15:41:44 +0000
-Message-ID: <40506.rc188001679@nixpkgs.nixlore.dev>
-In-Reply-To: <40506.patch.b14f809bb101@nixpkgs.nixlore.dev>
-References: <40506@nixpkgs.nixlore.dev> <40506.patch.b14f809bb101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.4.0 -> 3.5.0
+Date: Mon, 14 May 2018 15:42:50 +0000
+Message-ID: <40439.c388863896@nixpkgs.nixlore.dev>
+In-Reply-To: <40439@nixpkgs.nixlore.dev>
+References: <40439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40506#discussion_r188001679
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40439#issuecomment-388863896
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flent/default.nix b/pkgs/applications/networking/flent/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, buildPythonApplication, fetchFromGitHub, matplotlib, netperf, procps, pyqt5 }:
-> +
-> +buildPythonApplication rec {
-> +  name = "flent-${version}";
-> +  version = "1.2.2";
+@xeji thanks!
 
-pname="flent"
-version=...
-are enough, buildPythonApplication will generate the name
+/me goes back at having fun with privacy policies and data asset registers…
