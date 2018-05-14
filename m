@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Mon, 14 May 2018 09:25:04 +0000
-Message-ID: <40399.rc187887372@nixpkgs.nixlore.dev>
-In-Reply-To: <40399.rc187809103@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev> <40399.rc187809103@nixpkgs.nixlore.dev>
+Date: Mon, 14 May 2018 09:26:36 +0000
+Message-ID: <40399.rc187887792@nixpkgs.nixlore.dev>
+In-Reply-To: <40399.patch.51618113f481@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev> <40399.patch.51618113f481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r187887372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r187887792
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+> @@ -188,50 +257,71 @@ in {
 > [...]
-> +  in [
-> +    "-ldflags=${ldFlags}"
-> +  ];
-> +  buildFlags = "-tags cpython";
-> +
-> +  # DataDog use paths relative to the agent binary, so fix these.
-> +  postPatch = ''
-> +    sed -e "s|PyChecksPath =.*|PyChecksPath = \"$bin/${python.sitePackages}\"|" \
+> +        restartTriggers = [ cfg.package ddConf5 diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig processConfig ];
+> +      } attrs;
+> +    in {
+> +      dd-agent = makeService ({
+> +        description = "Datadog agent monitor";
+> +      } // (if newDog then {
+> +          preStart = ''
+> +            chown datadog /etc/dd-agent
 
-I don't think `$bin` would be expanded in this case.
+This is not done recursively?
