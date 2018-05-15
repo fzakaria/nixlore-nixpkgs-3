@@ -1,88 +1,35 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gitea: Add options to enable a timer with optional interval
-Date: Tue, 15 May 2018 19:24:23 +0000
-Message-ID: <40565.patch.ce42182d13db@nixpkgs.nixlore.dev>
-In-Reply-To: <40565@nixpkgs.nixlore.dev>
-References: <40565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: Fix build and setup hook
+Date: Tue, 15 May 2018 19:55:18 +0000
+Message-ID: <40566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40565/commits/ce42182d13db1721d49709779ea6b3f8a93280fd
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40566
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will run gitea dump and create a backup file for gitea every so
-often as the interval is defined to do.
----
- nixos/modules/services/misc/gitea.nix | 51 +++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 9f7e1ea8c49d..2d0f66de037d 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -164,6 +164,30 @@ in
-         };
-       };
- 
-+      dump = {
-+        enable = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = ''
-+            Enable a timer that runs gitea dump to generate backup-files of the
-+            current gitea database and repositories.
-+          '';
-+        };
-+
-+        interval = mkOption {
-+          type = types.str;
-+          default = "04:31";
-+          example = "hourly";
-+          description = ''
-+            Run a gitea dump at this interval. Runs by default at 04:31 every day.
-+
-+            The format is described in
-+            <citerefentry><refentrytitle>systemd.time</refentrytitle>
-+            <manvolnum>7</manvolnum></citerefentry>.
-+          '';
-+        };
-+      };
-+
-       appName = mkOption {
-         type = types.str;
-         default = "gitea: Gitea Service";
-@@ -326,5 +350,32 @@ in
-         name = "gitea-database-password";
-         text = cfg.database.password;
-       })));
-+
-+    systemd.services.gitea-dump = {
-+       description = "gitea dump";
-+       after = [ "gitea.service" ];
-+       wantedBy = [ "default.target" ];
-+       path = [ gitea.bin ];
-+
-+       environment = {
-+         USER = cfg.user;
-+         HOME = cfg.stateDir;
-+         GITEA_WORK_DIR = cfg.stateDir;
-+       };
-+
-+       serviceConfig = {
-+         Type = "oneshot";
-+         User = cfg.user;
-+         ExecStart = "${gitea.bin}/bin/gitea dump";
-+         WorkingDirectory = cfg.stateDir;
-+       };
-+    };
-+
-+    systemd.timers.gitea-dump = {
-+      description = "Update timer for gitea-dump";
-+      partOf = [ "gitea-dump.service" ];
-+      wantedBy = [ "timers.target" ];
-+      timerConfig.OnCalendar = cfg.dump.interval;
-+    };
-   };
- }
+I screwed this up in 330ca731e88ec015181c43d92ae8f7c77cf0226a / https://github.com/NixOS/nixpkgs/pull/40529. I'm sorry.
+
+###### Things done
+
+Testing building Darwin stdenv (includes CMake).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40566
+base-commit: 71bbe836b9d03166b4252c18b2746ad620566152
