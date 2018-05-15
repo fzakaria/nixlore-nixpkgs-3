@@ -1,36 +1,33 @@
-From: "markuskowa" <markus.kowalewski@gmail.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] hwloc: 1.11.9 -> 1.11.10 (#40382)
-Date: Tue, 15 May 2018 21:52:28 +0000
-Message-ID: <40574.patch.03d4694e6110@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] neovim: fix gperf error on dev-version
+Date: Tue, 15 May 2018 21:52:29 +0000
+Message-ID: <40574.patch.ba4b1d2beede@nixpkgs.nixlore.dev>
 In-Reply-To: <40574@nixpkgs.nixlore.dev>
 References: <40574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/03d4694e6110fa9c16e88ee74085ea2068c27494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/ba4b1d2beedeeb2a20a71d3685457d3f36f1813d
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+[ 50%] Generating auto/api/private/dispatch_wrappers.c.generated.h, ../../include/api/private/dispatch_wrappers.h.generated.h
+[ 50%] Generating auto/funcs.generated.h, ../../funcs_data.mpack
+/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash: ../../../.deps/usr/bin/gperf: No such file or directory
 ---
- pkgs/development/libraries/hwloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
-index ad39a4fde319..90a16bcf7f94 100644
---- a/pkgs/development/libraries/hwloc/default.nix
-+++ b/pkgs/development/libraries/hwloc/default.nix
-@@ -7,11 +7,11 @@ assert x11Support -> libX11 != null && cairo != null;
- with stdenv.lib;
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 149f7804a799..480b749d201c 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -75,6 +75,7 @@ let
  
- stdenv.mkDerivation rec {
--  name = "hwloc-1.11.9";
-+  name = "hwloc-1.11.10";
+     cmakeFlags = [
+       "-DLUA_PRG=${luaPackages.lua}/bin/lua"
++      "-DGPERF_PRG=${gperf}/bin/gperf"
+     ];
  
-   src = fetchurl {
-     url = "http://www.open-mpi.org/software/hwloc/v1.11/downloads/${name}.tar.bz2";
--    sha256 = "0r2im1s5lp7zjwqalcqcnlxx0dsky1bnx5waf2r3rmj888c36hrr";
-+    sha256 = "1ryibcng40xcq22lsj85fn2vcvrksdx9rr3wwxpq8dw37lw0is1b";
-   };
- 
-   configureFlags = [
+     # triggers on buffer overflow bug while running tests
