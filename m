@@ -1,36 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atom: 1.26.1 -> 1.27.0
-Date: Tue, 15 May 2018 18:35:53 +0000
-Message-ID: <40563.patch.87b0afb00699@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atom: add myself as maintainer
+Date: Tue, 15 May 2018 18:35:54 +0000
+Message-ID: <40563.patch.36a4e5437299@nixpkgs.nixlore.dev>
 In-Reply-To: <40563@nixpkgs.nixlore.dev>
 References: <40563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40563/commits/87b0afb0069950ee6573a911906b1cca7b2da9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40563/commits/36a4e543729903bf3ad8e1ed25ab507538bc8a92
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/atom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/atom/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index f646fab86294..606f5db89f6a 100644
+index 606f5db89f6a..225ec6a9456f 100644
 --- a/pkgs/applications/editors/atom/default.nix
 +++ b/pkgs/applications/editors/atom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atom-${version}";
--  version = "1.26.1";
-+  version = "1.27.0";
- 
-   src = fetchurl {
-     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
--    sha256 = "0g83qj9siq1vr2v46rzjf3dy2gns9krh6xlh7w3bhrgfk0vqkm11";
-+    sha256 = "1r37s6ndxyib644v7nlgha1pkcnz7kxpmlkhh41l5jp4dpc6iik6";
-     name = "${name}.deb";
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     description = "A hackable text editor for the 21st Century";
+     homepage = https://atom.io/;
+     license = licenses.mit;
+-    maintainers = [ maintainers.offline maintainers.nequissimus maintainers.ysndr ];
++    maintainers = with maintainers; [ offline nequissimus synthetica ysndr ];
+     platforms = [ "x86_64-linux" ];
    };
- 
+ }
