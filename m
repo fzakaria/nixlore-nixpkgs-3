@@ -1,30 +1,31 @@
-From: "Yorick" <yorick.vanpelt@serokell.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] module-list: add youtrack module to list
-Date: Tue, 15 May 2018 15:35:11 +0000
-Message-ID: <40555.patch.261d99351984@nixpkgs.nixlore.dev>
-In-Reply-To: <40555@nixpkgs.nixlore.dev>
-References: <40555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.6 -> 1.8.6-20180501-git, switch to fetchFromGitHub
+Date: Tue, 15 May 2018 15:37:27 +0000
+Message-ID: <40415.c389212647@nixpkgs.nixlore.dev>
+In-Reply-To: <40415@nixpkgs.nixlore.dev>
+References: <40415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40555/commits/261d993519842a655a5532093ea840cea3ce51b7
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40415#issuecomment-389212647
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40415&attempt_id=e824f02b-bc69-47a2-a7da-9de46c1ca413)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e6a041b90333..04881d6db369 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -650,6 +650,7 @@
-   ./services/web-apps/tt-rss.nix
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/quassel-webserver.nix
-+  ./services/web-apps/youtrack.nix
-   ./services/web-servers/apache-httpd/default.nix
-   ./services/web-servers/caddy.nix
-   ./services/web-servers/fcgiwrap.nix
+The following builds were skipped because they don't evaluate on aarch64-linux: uim
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
