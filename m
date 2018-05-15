@@ -1,15 +1,19 @@
-From: "euantorano" <euantorano@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge pull request #1 from pacien/patch-2
-Date: Tue, 15 May 2018 16:15:04 +0000
-Message-ID: <40556.patch.b3ce67be3004@nixpkgs.nixlore.dev>
-In-Reply-To: <40556@nixpkgs.nixlore.dev>
-References: <40556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell generic-builder: add doHpack (defaults to false)
+Date: Tue, 15 May 2018 16:15:47 +0000
+Message-ID: <40557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556/commits/b3ce67be300445f8625bec33c2426b621c878e63
-X-GitHub-Login: euantorano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40557
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b3ce67be300445f8625bec33c2426b621c878e63 is a merge and has no patch of its own.]
+Follow up on https://github.com/NixOS/nixpkgs/issues/25010
+
+I've verified that `nix-build -A haskellPackages.mtl` is a noop with this change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40557
+base-commit: d0210b0fdc5701eeaf5d2b546c90e69d3addafeb
