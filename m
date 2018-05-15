@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configuration not kept after reboot
-Date: Tue, 15 May 2018 20:16:08 +0000
-Message-ID: <40533.c389298889@nixpkgs.nixlore.dev>
-In-Reply-To: <40533@nixpkgs.nixlore.dev>
-References: <40533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 2.8.2 -> 2.9.0
+Date: Tue, 15 May 2018 20:22:17 +0000
+Message-ID: <40514.c389300621@nixpkgs.nixlore.dev>
+In-Reply-To: <40514@nixpkgs.nixlore.dev>
+References: <40514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40533#issuecomment-389298889
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514#issuecomment-389300621
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After nixos-rebuild, can you figure out the location of google-music-player-desktop-player? I wonder if it is somehow installed in some directory that is getting removed.
-
-```
-command -v google-music-player-desktop-player
-```
+@GrahamcOfBorg build kubernetes-helm
