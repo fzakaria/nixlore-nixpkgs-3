@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nim: 0.17.2 -> 0.18.0
-Date: Tue, 15 May 2018 22:41:23 +0000
-Message-ID: <40556.c389336686@nixpkgs.nixlore.dev>
-In-Reply-To: <40556@nixpkgs.nixlore.dev>
-References: <40556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: 1.6pre2276_9203440 -> 1.6.1pre2622_f10999a
+Date: Tue, 15 May 2018 22:42:21 +0000
+Message-ID: <40570.c389336902@nixpkgs.nixlore.dev>
+In-Reply-To: <40570@nixpkgs.nixlore.dev>
+References: <40570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556#issuecomment-389336686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40570#issuecomment-389336902
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40556&attempt_id=e4bff088-37c1-4dee-9696-52d0282dd536)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40570&attempt_id=179703e0-aa61-47f5-b503-7fa21db46c88)
 
-Attempted: nim
+Attempted: nixopsUnstable
 
 Partial log (click to expand)
 ```
-PASS: unicode.nim C                                                (2.81278396 secs)
-PASS: unittest.nim C                                               (3.72890306 secs)
-PASS: uri.nim C                                                    (2.71527100 secs)
-PASS: volatile.nim C                                               (2.51350784 secs)
-PASS: xmldom.nim C                                                 (2.75856400 secs)
-PASS: xmldomparser.nim C                                           (3.58045912 secs)
-PASS: xmlparser.nim C                                              (3.54025602 secs)
-PASS: xmltree.nim C                                                (3.08069110 secs)
-building of '/nix/store/hi55zssabj9lb140gxjfq16ddbv9whyi-nim-0.18.0.drv' timed out after 1800 seconds
-error: build of '/nix/store/hi55zssabj9lb140gxjfq16ddbv9whyi-nim-0.18.0.drv' failed
+'nix/vpc-subnet.nix' -> '/nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/share/nix/nixops/vpc-subnet.nix'
+'nix/vpc.nix' -> '/nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/share/nix/nixops/vpc.nix'
+post-installation fixup
+gzipping man pages under /nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/share/man/
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/lib  /nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/bin
+patching script interpreter paths in /nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a
+/nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/share/nix/nixops/generate-ec2-properties.py: interpreter directive changed from " /usr/bin/env python2" to "/nix/store/10f4qxb00wk9j6cicd9h1qzwqgnc36ji-python-2.7.14/bin/python2"
+wrapping `/nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a/bin/.nixops-wrapped'...
+/nix/store/h1r37phfvxi3fsvrqlmz7mncjbca8lz8-nixops-1.6.1pre2622_f10999a
 ```
