@@ -1,38 +1,19 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-manual: Fixes build
-Date: Tue, 15 May 2018 12:30:36 +0000
-Message-ID: <40547.patch.10361f7425fb@nixpkgs.nixlore.dev>
-In-Reply-To: <40547@nixpkgs.nixlore.dev>
-References: <40547@nixpkgs.nixlore.dev>
+Subject: Re: GSConnect GNOME Shell extension unable to find typelib
+Date: Tue, 15 May 2018 12:33:58 +0000
+Message-ID: <40474.c389150205@nixpkgs.nixlore.dev>
+In-Reply-To: <40474@nixpkgs.nixlore.dev>
+References: <40474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40547/commits/10361f7425fbc7765dee9c98b4bb67418b7d2177
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40474#issuecomment-389150205
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the manual crashed with the following error:
-```
-manual-combined.xml:2917: element xref: validity error : IDREF attribute linkend references an unknown ID "opt-boot.initrd.extraKernelModules"
-```
----
- nixos/doc/manual/configuration/linux-kernel.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@hedning You would need to wrap the `@DATADIR@/service/daemon.js`, and remove `gjs` from `Exec=` in the `.desktop` and `.service` files.
 
-diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
-index 0990e9d932ba..6502aaec83e5 100644
---- a/nixos/doc/manual/configuration/linux-kernel.xml
-+++ b/nixos/doc/manual/configuration/linux-kernel.xml
-@@ -50,9 +50,9 @@ nixpkgs.config.packageOverrides = pkgs:
- <xref linkend="opt-boot.kernelModules"/> = [ "fuse" "kvm-intel" "coretemp" ];
- </programlisting>
-   If the module is required early during the boot (e.g. to mount the root file
--  system), you can use <xref linkend="opt-boot.initrd.extraKernelModules"/>:
-+  system), you can use <xref linkend="opt-boot.initrd.kernelModules"/>:
- <programlisting>
--<xref linkend="opt-boot.initrd.extraKernelModules"/> = [ "cifs" ];
-+<xref linkend="opt-boot.initrd.kernelModules"/> = [ "cifs" ];
- </programlisting>
-   This causes the specified modules and their dependencies to be added to the
-   initial ramdisk.
+Hopefully, the upstream will be more packaging friendly, now that the extension is [considered for inclusion into Ubuntu](https://www.omgubuntu.co.uk/2018/05/ubuntu-18-10-gsconnect-extension-by-default).
+
+cc @etu, who tried to package this.
