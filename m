@@ -1,10 +1,12 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-manual: Fixes build
-Date: Tue, 15 May 2018 12:30:35 +0000
-Message-ID: <40547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-manual: Fixes build
+Date: Tue, 15 May 2018 12:30:36 +0000
+Message-ID: <40547.patch.10361f7425fb@nixpkgs.nixlore.dev>
+In-Reply-To: <40547@nixpkgs.nixlore.dev>
+References: <40547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40547/commits/10361f7425fbc7765dee9c98b4bb67418b7d2177
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +16,23 @@ Building the manual crashed with the following error:
 ```
 manual-combined.xml:2917: element xref: validity error : IDREF attribute linkend references an unknown ID "opt-boot.initrd.extraKernelModules"
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/configuration/linux-kernel.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40547
-base-commit: 1092a243075472f875a399b162847cfcdf652a2e
+diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
+index 0990e9d932ba..6502aaec83e5 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.xml
++++ b/nixos/doc/manual/configuration/linux-kernel.xml
+@@ -50,9 +50,9 @@ nixpkgs.config.packageOverrides = pkgs:
+ <xref linkend="opt-boot.kernelModules"/> = [ "fuse" "kvm-intel" "coretemp" ];
+ </programlisting>
+   If the module is required early during the boot (e.g. to mount the root file
+-  system), you can use <xref linkend="opt-boot.initrd.extraKernelModules"/>:
++  system), you can use <xref linkend="opt-boot.initrd.kernelModules"/>:
+ <programlisting>
+-<xref linkend="opt-boot.initrd.extraKernelModules"/> = [ "cifs" ];
++<xref linkend="opt-boot.initrd.kernelModules"/> = [ "cifs" ];
+ </programlisting>
+   This causes the specified modules and their dependencies to be added to the
+   initial ramdisk.
