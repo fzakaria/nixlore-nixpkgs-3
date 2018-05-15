@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
-Date: Tue, 15 May 2018 03:48:59 +0000
-Message-ID: <40529.merged.1526356139@nixpkgs.nixlore.dev>
-In-Reply-To: <40529@nixpkgs.nixlore.dev>
-References: <40529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Remove uses of crossConfig and add strictDeps
+Date: Tue, 15 May 2018 03:49:23 +0000
+Message-ID: <40539.c389034277@nixpkgs.nixlore.dev>
+In-Reply-To: <40539@nixpkgs.nixlore.dev>
+References: <40539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40539#issuecomment-389034277
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 71bbe836b9d03166b4252c18b2746ad620566152.
+Going to wait for the dust to settle a bit on #40529 first.
