@@ -1,27 +1,24 @@
 From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gams: init at 25.02
-Date: Tue, 15 May 2018 13:04:54 +0000
-Message-ID: <39603.rc188277943@nixpkgs.nixlore.dev>
-In-Reply-To: <39603.rc186256036@nixpkgs.nixlore.dev>
-References: <39603@nixpkgs.nixlore.dev> <39603.rc186256036@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 13:05:00 +0000
+Message-ID: <39603.rc188277968@nixpkgs.nixlore.dev>
+In-Reply-To: <39603.rc186256049@nixpkgs.nixlore.dev>
+References: <39603@nixpkgs.nixlore.dev> <39603.rc186256049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r188277943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r188277968
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${version}/linux/linux_x64_64_sfx.exe";
-> +    sha256 = "4f95389579f33ff7c2586838a2c19021aa0746279555cbb51aa6e0efd09bd297";
-> +  };
-> +  unpackCmd = "unzip $src";
-> +  buildInputs = [ unzip file ];
-> +  dontBuild = true;
-> +  binaries = [ "decisc" "gmsbncux.out" "eigenvalue" "mcfilter" "gmsptnux.out" "csv2gdx" "gdx2veda" "endecrypt" "eigenvector" "gmsderux.out" "gmsba_ux.out" "gmsdi_ux.out" "gmssb_ux.out" "sqlite3" "gamskeep" "gmsck_ux.out" "gmsgewux.out" "finlib" "apilib" "noalib" "gmsls_ux.out" "gmsdetux.out" "gmsxa_ux.out" "gmscr_ux.out" "gmsunzip" "scenred2" "mps2gms" "gdxrename" "gmscvpux.out" "gmsckbux.out" "bib2gms" "gmsbaxux.out" "gmszip" "gmscvlux.out" "decism" "gmsecpux.out" "gmsbd_ux.out" "gdxdiff" "gamscmex.out" "gamsinst" "invert" "gmscv_ux.out" "chk4upd" "gdxmerge" "gmscvnux.out" "gmsmd_ux.out" "cholesky" "gmsunpack" "gdxdump" "gmsge_ux.out" "gamslib" "gdxcopy" "gmsgenux.out" "gmsex_ux.out" "gdx2sqlite" "hexdump" "gmsja_ux.out" "datalib" "gmscvaux.out" "testlib" "gdxrank" "gmsdesux.out" "gmsmceux.out" "scenred" "gdxtroll" "csdp" "gmsmn_ux.out" "emplib" "gams" ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -637,6 +637,11 @@ with pkgs;
+>  
+>    genymotion = callPackage ../development/mobile/genymotion { };
+>  
+> +  gams = callPackage ../tools/misc/gams {
+> +    license = config.gams.license or null;
+> +    optgams = config.gams.optgams or null;
 
-thansk
+awesome
