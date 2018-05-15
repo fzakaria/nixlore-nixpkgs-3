@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
-Date: Tue, 15 May 2018 17:14:53 +0000
-Message-ID: <39536.rc188366912@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 17:21:55 +0000
+Message-ID: <39536.rc188369155@nixpkgs.nixlore.dev>
 In-Reply-To: <39536.rc187775752@nixpkgs.nixlore.dev>
 References: <39536@nixpkgs.nixlore.dev> <39536.rc187775752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r188366912
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r188369155
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    "CONFDIR=/etc/iproute2"
 > +    "CONFDIR=${config.networking.iproute2.confDir or "/run/iproute2"}"
 
-It's fine now
+many thanks for shepharding.
