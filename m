@@ -1,39 +1,63 @@
 From: "Notkea" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] Replace outdated nodejs
-Date: Tue, 15 May 2018 16:15:02 +0000
-Message-ID: <40556.patch.ab1a1460a782@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] Disable non-runnable tests
+Date: Tue, 15 May 2018 16:15:03 +0000
+Message-ID: <40556.patch.04f678c48fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <40556@nixpkgs.nixlore.dev>
 References: <40556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556/commits/ab1a1460a78240e2c474085294b5a37ab5a468ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556/commits/04f678c48fbfcfb505d099408deaf394554f112e
 X-GitHub-Login: euantorano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/nim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/nim/default.nix | 32 +++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-index dd5c5fd9b414..da7592035370 100644
+index da7592035370..de383410b9c6 100644
 --- a/pkgs/development/compilers/nim/default.nix
 +++ b/pkgs/development/compilers/nim/default.nix
-@@ -1,6 +1,6 @@
- # based on https://github.com/nim-lang/Nim/blob/v0.18.0/.travis.yml
+@@ -51,15 +51,33 @@ stdenv.mkDerivation rec {
+       --suffix PATH : ${lib.makeBinPath [ stdenv.cc ]}
+   '';
  
--{ stdenv, lib, fetchurl, makeWrapper, nodejs, openssl, pcre, readline, sqlite, boehmgc, sfml, tzdata, coreutils }:
-+{ stdenv, lib, fetchurl, makeWrapper, nodejs-slim-8_x, openssl, pcre, readline, sqlite, boehmgc, sfml, tzdata, coreutils }:
+-  postPatch = ''
+-    substituteInPlace ./tests/async/tioselectors.nim --replace "/bin/sleep" "sleep"
+-    substituteInPlace ./tests/osproc/tworkingdir.nim --replace "/usr/bin" "${coreutils}/bin"
+-    substituteInPlace ./tests/stdlib/ttimes.nim --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+-  '';
++  postPatch =
++    let disableTest = ''sed -i '1i discard \"\"\"\n  disabled: true\n\"\"\"\n\n' '';
++        disableCompile = ''sed -i -e 's/^/#/' '';
++    in ''
++      substituteInPlace ./tests/async/tioselectors.nim --replace "/bin/sleep" "sleep"
++      substituteInPlace ./tests/osproc/tworkingdir.nim --replace "/usr/bin" "${coreutils}/bin"
++      substituteInPlace ./tests/stdlib/ttimes.nim --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++
++      # disable supposedly broken tests
++      ${disableTest} ./tests/errmsgs/tproper_stacktrace2.nim
++      ${disableTest} ./tests/vm/trgba.nim
++
++      # disable tests requiring network access (not available in the build container)
++      ${disableTest} ./tests/stdlib/thttpclient.nim
++      ${disableTest} ./tests/cpp/tasync_cpp.nim
++      ${disableTest} ./tests/niminaction/Chapter7/Tweeter/src/tweeter.nim
++
++      # disable tests requiring un-downloadable dependencies (using nimble, which isn't available in the fetch phase)
++      ${disableCompile} ./tests/manyloc/keineschweine/keineschweine.nim
++      ${disableTest} ./tests/manyloc/keineschweine/keineschweine.nim
++      ${disableCompile} ./tests/manyloc/nake/nakefile.nim
++      ${disableTest} ./tests/manyloc/nake/nakefile.nim
++      ${disableCompile} ./tests/manyloc/named_argument_bug/main.nim
++      ${disableTest} ./tests/manyloc/named_argument_bug/main.nim
++    '';
  
- stdenv.mkDerivation rec {
-   name = "nim-${version}";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   #    as part of building it, so it cannot be read-only
- 
-   buildInputs = [
--    makeWrapper nodejs tzdata coreutils
-+    makeWrapper nodejs-slim-8_x tzdata coreutils
-     openssl pcre readline sqlite boehmgc sfml
-   ];
+   checkPhase = ''
+-    ./bin/nimble --nimbleDir:./nimbledir --accept --verbose install zip opengl sdl1 jester@#head niminst
+-    echo "nimblepath=\"./nimbledir/pkgs/\" >> ./config/nim.cfg
+     ./koch tests
+   '';
  
