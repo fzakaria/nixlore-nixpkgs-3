@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: run api service and make socket activatable
-Date: Tue, 15 May 2018 20:52:02 +0000
-Message-ID: <40534.rc188432065@nixpkgs.nixlore.dev>
-In-Reply-To: <40534.rc188211646@nixpkgs.nixlore.dev>
-References: <40534@nixpkgs.nixlore.dev> <40534.rc188211646@nixpkgs.nixlore.dev>
+Subject: Re: web-ext does not work
+Date: Tue, 15 May 2018 20:56:58 +0000
+Message-ID: <40271.c389310806@nixpkgs.nixlore.dev>
+In-Reply-To: <40271@nixpkgs.nixlore.dev>
+References: <40271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40534#discussion_r188432065
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40271#issuecomment-389310806
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/rkt.nix b/nixos/modules/virtualisation/rkt.nix
-> @@ -39,26 +47,97 @@ in
-> [...]
-> +          SocketUser = "root";
-> +          SocketGroup = "root";
-> +          RemoveOnStop = true;
-> +        };
->        };
->      };
->  
-> +    systemd.tmpfiles.rules = [
-
-Which services creates this usually?
+Looks like an old version of ```ansi-styles``` is somehow pulled in. We probably need to just add web-ext to nodePackages_8_x.
