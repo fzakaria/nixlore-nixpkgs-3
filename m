@@ -1,33 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backport: haskellPackages: Fix overriding all-cabal-hashes
-Date: Tue, 15 May 2018 18:30:24 +0000
-Message-ID: <40561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Fix overriding all-cabal-hashes
+Date: Tue, 15 May 2018 18:30:25 +0000
+Message-ID: <40561.patch.81a48c858136@nixpkgs.nixlore.dev>
+In-Reply-To: <40561@nixpkgs.nixlore.dev>
+References: <40561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40561/commits/81a48c8581368f1aa12548c9996d91e3221247fa
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just a nice little feature that doesn't work as intended on 18.03 currently. EDIT: See #37825
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40561
-base-commit: 888792545e8f5a2854d4523f978b74bba32dd8a5
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index d528230b77cf..7b512e46da80 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -15,7 +15,7 @@ let
+ 
+   haskellPackages = pkgs.callPackage makePackageSet {
+     package-set = initialPackages;
+-    inherit stdenv haskellLib ghc buildHaskellPackages extensible-self;
++    inherit stdenv haskellLib ghc buildHaskellPackages extensible-self all-cabal-hashes;
+   };
+ 
+   commonConfiguration = configurationCommon { inherit pkgs haskellLib; };
