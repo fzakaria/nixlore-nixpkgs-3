@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: fix setup and nixos test
-Date: Tue, 15 May 2018 12:10:30 +0000
-Message-ID: <40522.merged.1526386230@nixpkgs.nixlore.dev>
-In-Reply-To: <40522@nixpkgs.nixlore.dev>
-References: <40522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: add CONFIG_KEY_DH_OPERATIONS
+Date: Tue, 15 May 2018 12:12:34 +0000
+Message-ID: <40546.r120203063@nixpkgs.nixlore.dev>
+In-Reply-To: <40546@nixpkgs.nixlore.dev>
+References: <40546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40522
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40546#pullrequestreview-120203063
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91365cd23abc28395b78b53d67b280f5b159a906.
+Approved.
+
+`iwd` is already in nixpkgs, so reasonable that we would enable options that it relies on.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
