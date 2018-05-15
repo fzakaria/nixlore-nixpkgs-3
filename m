@@ -1,22 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: Add extra framework dirs
-Date: Tue, 15 May 2018 02:42:24 +0000
-Message-ID: <40442.rc188151525@nixpkgs.nixlore.dev>
-In-Reply-To: <40442.rc187804953@nixpkgs.nixlore.dev>
-References: <40442@nixpkgs.nixlore.dev> <40442.rc187804953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: Remove crossAttrs
+Date: Tue, 15 May 2018 02:46:05 +0000
+Message-ID: <40538.c389025426@nixpkgs.nixlore.dev>
+In-Reply-To: <40538@nixpkgs.nixlore.dev>
+References: <40538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40442#discussion_r188151525
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40538#issuecomment-389025426
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -242,6 +242,9 @@ stdenv.mkDerivation ({
->        if [ -d "$p/lib" ]; then
->          configureFlags+=" --extra-lib-dirs=$p/lib"
->        fi
-> +      if [[ -d "$p/Library/Frameworks" ]]; then
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40538&attempt_id=36dcdd2d-eafd-45a3-a36d-5d274a485934)
 
-I have no idea. CC @NixOS/darwin-maintainers. I think it best we merge this and then sort out all that later. But thanks for making me aware :).
+The following builds were skipped because they don't evaluate on x86_64-darwin: pam
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
