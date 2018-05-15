@@ -1,29 +1,23 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
-Date: Tue, 15 May 2018 11:36:18 +0000
-Message-ID: <40529.rc188253985@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 11:38:06 +0000
+Message-ID: <40529.rc188254489@nixpkgs.nixlore.dev>
 In-Reply-To: <40529.patch.330ca731e88e@nixpkgs.nixlore.dev>
 References: <40529@nixpkgs.nixlore.dev> <40529.patch.330ca731e88e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#discussion_r188253985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#discussion_r188254489
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-> @@ -29,20 +29,17 @@ cmakeConfigurePhase() {
-> [...]
-> +    #
-> +    # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
-> +    # strip. Otherwise they are taken to be relative to the source root of the
-> +    # package being built.
-> +    cmakeFlags="-DCMAKE_CXX_COMPILER=$CXX $cmakeFlags"
-> +    cmakeFlags="-DCMAKE_C_COMPILER=$CC $cmakeFlags"
-> +    cmakeFlags="-DCMAKE_AR=$(command -v $AR) $cmakeFlags"
-> +    cmakeFlags="-DCMAKE_RANLIB=$(command -v $RANLAB) $cmakeFlags"
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -57,7 +57,8 @@ rec {
+>      # InstallCheck phase
+>      , doInstallCheck ? config.doCheckByDefault or false
+>  
+> -    , crossConfig ? null
+> +    , # TODO(@Ericson2314): Make always true and remove
 
-Typo.
-
-Also these are now being set in native builds which doesn't seem very desirable.
+There is no business having these sorts of TODO comments until it's accepted (via an RFC) that it will be done.
