@@ -1,36 +1,44 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 1.14.1077.45-1 -> 1.15.1147.42-1
-Date: Tue, 15 May 2018 02:27:16 +0000
-Message-ID: <40536.patch.e7ff1c4b8f75@nixpkgs.nixlore.dev>
-In-Reply-To: <40536@nixpkgs.nixlore.dev>
-References: <40536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam: Remove crossAttrs
+Date: Tue, 15 May 2018 02:33:52 +0000
+Message-ID: <40537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40536/commits/e7ff1c4b8f757ee656ebc9558821ae21845b389e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40537
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It turns out none of this stuff is needed. The docs aren't evenly built
+properly anyways so the build trivially succeeds either way, due to what
+looks like upstream misunderstanding automake. If I try to build the
+docs manually in a cross shell (before and after this change), there's a
+make rule error such that some HTML files aren't even attempted to be
+built and then a copy fails.
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 6bd9614e08de..8eae85099fb7 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -13,11 +13,11 @@
- stdenv.mkDerivation rec {
-   name = "${product}-${version}";
-   product = "vivaldi";
--  version = "1.14.1077.45-1";
-+  version = "1.15.1147.42-1";
- 
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/stable/${product}-stable_${version}_amd64.deb";
--    sha256 = "0b4iviar927jx6xqyrzgzb3p4p617zm4an1np8jnldadq2a0p56d";
-+    sha256 = "15cajvn2sv05qdp3y538n2xvyy3il49q8zi5928z1mfirjz3dlwh";
-   };
- 
-   unpackPhase = ''
+Even if this was all fixed, these been a good number of cross fixes
+upstream getting them to use CC_FOR_BUILD and other good stuff, so I
+doubt such hacks would be needed.
+
+###### Motivation for this change
+
+Progress towards #40531 and #33302.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40537
+base-commit: 669f9453dc94c5ab24a425536b98c7f4d5cce359
