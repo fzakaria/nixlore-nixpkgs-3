@@ -1,17 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-vm: fix script syntax and VM args
-Date: Fri, 11 May 2018 07:14:58 +0000
-Message-ID: <34409.c388281569@nixpkgs.nixlore.dev>
-In-Reply-To: <34409@nixpkgs.nixlore.dev>
-References: <34409@nixpkgs.nixlore.dev>
+Subject: Re: Remove cruft from platform descriptions
+Date: Tue, 15 May 2018 00:14:56 +0000
+Message-ID: <34274.c389002193@nixpkgs.nixlore.dev>
+In-Reply-To: <34274@nixpkgs.nixlore.dev>
+References: <34274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34409#issuecomment-388281569
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-389002193
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The same error happens on current master.
-
-I hadn't noticed that before pushing. I actually ran my tests against an outdated branch and only cherry-picked the commit. I was able to reproduce the issue on master and might be able to push a fix on the weekend.
+I made a bunch of changes so this is now true. All the examples contain at most `config`, `platform`, and additional platform-specific flags like `useIosPrebuilt` that are new and don't overlap. Yay!
