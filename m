@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.8.1 -> 1.9.0
-Date: Tue, 15 May 2018 13:36:08 +0000
-Message-ID: <40513.c389168896@nixpkgs.nixlore.dev>
-In-Reply-To: <40513@nixpkgs.nixlore.dev>
-References: <40513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add support for SSL in ocamlPackage.conduit.
+Date: Tue, 15 May 2018 13:38:49 +0000
+Message-ID: <40552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40513#issuecomment-389168896
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40552
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40513&attempt_id=d61c249e-635e-4b34-a8d2-0e4fc0d6ae5f)
+###### Motivation for this change
 
-Attempted: kops
+This makes it possible to run the example given at https://github.com/mirage/ocaml-cohttp#client-tutorial
 
-Partial log (click to expand)
-```
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/docker/docker/hack/generate-authors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/grpc-ecosystem/go-grpc-prometheus/test_all.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/golang/protobuf/ptypes/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash -e"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/json-iterator/go/test.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/weaveworks/mesh/lint: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/ugorji/go/codec/prebuild.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/ugorji/go/codec/tests.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/vmware/govmomi/scripts/license.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/xij4p7d7qrgjrn8v1hnjaknagkic2cjz-kops-1.9.0/share/go/src/k8s.io/kops/vendor/github.com/vmware/govmomi/scripts/contributors.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash -e"
-/nix/store/nc6zq67xrbi37f71am4zix3axr0p60sh-kops-1.9.0-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40552
+base-commit: 4c2913215c9b1139a2d4a1afe1f831c8bcc06b4f
