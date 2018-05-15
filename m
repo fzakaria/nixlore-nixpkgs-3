@@ -1,15 +1,33 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i7z: do not build the GUI by default
-Date: Tue, 15 May 2018 04:41:23 +0000
-Message-ID: <40540.c389040769@nixpkgs.nixlore.dev>
-In-Reply-To: <40540@nixpkgs.nixlore.dev>
-References: <40540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check-{ups,nwc}-health: update to release versions
+Date: Tue, 15 May 2018 04:46:37 +0000
+Message-ID: <40541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40540#issuecomment-389040769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40541
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @bluescreen303
+###### Motivation for this change
+
+We were pulling random git commits - use released versions instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40541
+base-commit: 0e6fb50954bda292bc5108307ffe06c733815dca
