@@ -1,15 +1,27 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gcc,gcc8: {revert gcc to gcc7, mark gcc8 as broken} on Darwin
-Date: Tue, 15 May 2018 13:51:02 +0000
-Message-ID: <40519.c389173919@nixpkgs.nixlore.dev>
-In-Reply-To: <40519@nixpkgs.nixlore.dev>
-References: <40519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: run api service and make socket activatable
+Date: Tue, 15 May 2018 13:51:41 +0000
+Message-ID: <40534.rc188294615@nixpkgs.nixlore.dev>
+In-Reply-To: <40534.rc188211646@nixpkgs.nixlore.dev>
+References: <40534@nixpkgs.nixlore.dev> <40534.rc188211646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40519#issuecomment-389173919
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40534#discussion_r188294615
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heavy_check_mark:
+> diff --git a/nixos/modules/virtualisation/rkt.nix b/nixos/modules/virtualisation/rkt.nix
+> @@ -39,26 +47,97 @@ in
+> [...]
+> +          SocketUser = "root";
+> +          SocketGroup = "root";
+> +          RemoveOnStop = true;
+> +        };
+>        };
+>      };
+>  
+> +    systemd.tmpfiles.rules = [
+
+Upstream wants it
