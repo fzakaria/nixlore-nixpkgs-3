@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "euantorano" <euantorano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixopsUnstable: 1.6pre2276_9203440 -> 1.6.1pre2622_f10999a
-Date: Tue, 15 May 2018 21:17:38 +0000
-Message-ID: <40570.c389316583@nixpkgs.nixlore.dev>
-In-Reply-To: <40570@nixpkgs.nixlore.dev>
-References: <40570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nim: 0.17.2 -> 0.18.0
+Date: Tue, 15 May 2018 21:19:24 +0000
+Message-ID: <40556.c389317031@nixpkgs.nixlore.dev>
+In-Reply-To: <40556@nixpkgs.nixlore.dev>
+References: <40556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40570#issuecomment-389316583
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556#issuecomment-389317031
+X-GitHub-Login: euantorano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40570&attempt_id=d0b25bcb-4690-4874-8156-38e856de5522)
+It looks like most of the failures are related to missing binaries:
 
-Attempted: nixopsUnstable
+- `/usr/bin/env`
+- `/bin/sleep`
 
-Partial log (click to expand)
+There's also an interesting one relating to boehm GC:
+
 ```
-patching script interpreter paths in /nix/store/m6zzpjpiniimgpdqmfs986imqnhbbb9l-python2.7-libvirt-4.1.0
-checking for references to /build in /nix/store/m6zzpjpiniimgpdqmfs986imqnhbbb9l-python2.7-libvirt-4.1.0...
-running install tests
-..
-----------------------------------------------------------------------
-Ran 2 tests in 0.244s
-
-OK
-cannot build derivation '/nix/store/gg8fy8ryr21hv466wvnxax9kmxmjpx8l-nixops-1.6.1pre2622_f10999a.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/gg8fy8ryr21hv466wvnxax9kmxmjpx8l-nixops-1.6.1pre2622_f10999a.drv' failed
+could not load: libgc.so.1
+compile with -d:nimDebugDlOpen for more information
 ```
+
+I'm going to mention this in the Nim IRC channel and see if anybody has any ideas about the above and some of the other issues (such as `cannot open 'jester'`).
