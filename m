@@ -1,53 +1,50 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] xsv: 0.12.2 -> 0.13.0
-Date: Tue, 15 May 2018 21:52:18 +0000
-Message-ID: <40574.patch.59844d7a6e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gnome3.gnome-shell: fix libgnomekdb path
+Date: Tue, 15 May 2018 21:52:19 +0000
+Message-ID: <40574.patch.0e57b81b2dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <40574@nixpkgs.nixlore.dev>
 References: <40574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/59844d7a6e1a1fce86f7c9f5e0dada4a447e8f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/0e57b81b2dd69a9fdf2166cdf2d2c129176081de
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/xsv/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-shell/default.nix    |  1 +
+ .../desktops/gnome-3/core/gnome-shell/fix-paths.patch | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/text/xsv/default.nix b/pkgs/tools/text/xsv/default.nix
-index 23f172f4ebe1..960449cd0228 100644
---- a/pkgs/tools/text/xsv/default.nix
-+++ b/pkgs/tools/text/xsv/default.nix
-@@ -1,24 +1,22 @@
- { stdenv, fetchFromGitHub, rustPlatform }:
- 
--with rustPlatform;
--
--buildRustPackage rec {
-+rustPlatform.buildRustPackage rec {
-   name = "xsv-${version}";
--  version = "0.12.2";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "xsv";
--    rev = "${version}";
--    sha256 = "0z1z3b6nzaid510jaikkawvpmv4kjphzz84p0hppq6vcp5jy00s2";
-+    rev = version;
-+    sha256 = "17v1nw36mrarrd5yv4xd3mpc1d7lvhd5786mqkzyyraf78pjg045";
-   };
- 
--  cargoSha256 = "0pdzh2xr40dgwravh3i58g602bpszj6c8inggzgmq2kfk8ck6rgj";
-+  cargoSha256 = "1qk5wkjm3d4dz5fldlq7rjlm602v0l04hxrbar2j6vhcz9w2r4n6";
- 
-   meta = with stdenv.lib; {
-     description = "A fast CSV toolkit written in Rust";
-     homepage = https://github.com/BurntSushi/xsv;
--    license = with licenses; [ unlicense ];
-+    license = with licenses; [ unlicense /* or */ mit ];
-     maintainers = [ maintainers.jgertm ];
-     platforms = platforms.all;
-   };
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+index 6b1e15bbc993..ae9aa047ba02 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+@@ -59,6 +59,7 @@ in stdenv.mkDerivation rec {
+     })
+     (substituteAll {
+       src = ./fix-paths.patch;
++      inherit (gnome3) libgnomekbd;
+       inherit unzip;
+     })
+   ];
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+index 7b7ff85a7c81..32a0cc476da0 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+@@ -9,3 +9,14 @@
+                                            null,
+                                            GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
+                                            null);
++--- a/js/ui/status/keyboard.js
+++++ b/js/ui/status/keyboard.js
++@@ -1019,7 +1019,7 @@
++         if (xkbVariant.length > 0)
++             description = description + '\t' + xkbVariant;
++ 
++-        Util.spawn(['gkbd-keyboard-display', '-l', description]);
+++        Util.spawn(['@libgnomekbd@/bin/gkbd-keyboard-display', '-l', description]);
++     },
++ 
++     _containerGetPreferredWidth: function(container, for_height, alloc) {
