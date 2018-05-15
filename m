@@ -1,16 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
-Date: Tue, 15 May 2018 11:09:55 +0000
-Message-ID: <39482.c389129465@nixpkgs.nixlore.dev>
-In-Reply-To: <39482@nixpkgs.nixlore.dev>
-References: <39482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
+Date: Tue, 15 May 2018 14:50:21 +0000
+Message-ID: <39536.rc188317318@nixpkgs.nixlore.dev>
+In-Reply-To: <39536.rc187775752@nixpkgs.nixlore.dev>
+References: <39536@nixpkgs.nixlore.dev> <39536.rc187775752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#issuecomment-389129465
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r188317318
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, it still does the same error even if I make meguca an npmjs.org package with _exactly_ all the correct dependencies.
-I believe this may be a nodePackages issue.
+> diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+> @@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
+>      "HDRDIR=$(TMPDIR)/include/iproute2" # Don't install headers
+>    ];
+>  
+> +  # enable iproute2 module if you want this folder to be created
+>    buildFlags = [
+> -    "CONFDIR=/etc/iproute2"
+> +    "CONFDIR=${config.networking.iproute2.confDir or "/run/iproute2"}"
+
+Ok yeah just using /run/iproute2 makes sense.
