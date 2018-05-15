@@ -1,15 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.8.1 -> 1.9.0
-Date: Tue, 15 May 2018 12:59:58 +0000
-Message-ID: <40513.c389157497@nixpkgs.nixlore.dev>
-In-Reply-To: <40513@nixpkgs.nixlore.dev>
-References: <40513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] staruml: 2.6.0 -> 2.8.1, fix internal node binary
+Date: Tue, 15 May 2018 13:00:38 +0000
+Message-ID: <40551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40513#issuecomment-389157497
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40551
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @zimbatm @offlinehacker
+###### Motivation for this change
+Fixes #40503
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40551
+base-commit: a7f79620accdb40282fef1d50d86762a978a8ed7
