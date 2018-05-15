@@ -1,30 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos: services.xserver.desktopManager.xterm.enable: fix type
-Date: Tue, 15 May 2018 21:52:39 +0000
-Message-ID: <40574.patch.44d612d6e518@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] nixos: systemd.services.*.environment: fix type
+Date: Tue, 15 May 2018 21:52:40 +0000
+Message-ID: <40574.patch.fb2a8d66699c@nixpkgs.nixlore.dev>
 In-Reply-To: <40574@nixpkgs.nixlore.dev>
 References: <40574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/44d612d6e5188cf6fcb3f2fefb0116e2c979e9c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/fb2a8d66699c96d6a687eb71ebfcca08e3405037
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/xterm.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/system/boot/systemd-unit-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
-index 29752ff405e2..6ff1ef0e4c9a 100644
---- a/nixos/modules/services/x11/desktop-managers/xterm.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
-@@ -12,6 +12,7 @@ in
-   options = {
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 5255f1a1b97a..2cff25a8c854 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -217,7 +217,7 @@ in rec {
  
-     services.xserver.desktopManager.xterm.enable = mkOption {
-+      type = types.bool;
-       default = true;
-       description = "Enable a xterm terminal as a desktop manager.";
+     environment = mkOption {
+       default = {};
+-      type = with types; attrsOf (nullOr (either str package));
++      type = with types; attrsOf (nullOr (either str (either path package)));
+       example = { PATH = "/foo/bar/bin"; LANG = "nl_NL.UTF-8"; };
+       description = "Environment variables passed to the service's processes.";
      };
