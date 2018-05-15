@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package flatpak
-Date: Tue, 15 May 2018 12:19:34 +0000
-Message-ID: <32807.closed.1526386774@nixpkgs.nixlore.dev>
-In-Reply-To: <32807@nixpkgs.nixlore.dev>
-References: <32807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: 1.8.0 -> 1.9.0.273, new tools!
+Date: Tue, 15 May 2018 18:09:29 +0000
+Message-ID: <32695.closed.1526407769@nixpkgs.nixlore.dev>
+In-Reply-To: <32695@nixpkgs.nixlore.dev>
+References: <32695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32807
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32695
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
