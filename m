@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: add CONFIG_KEY_DH_OPERATIONS
-Date: Tue, 15 May 2018 12:14:41 +0000
-Message-ID: <40546.c389145035@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 12:19:23 +0000
+Message-ID: <40546.c389146250@nixpkgs.nixlore.dev>
 In-Reply-To: <40546@nixpkgs.nixlore.dev>
 References: <40546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40546#issuecomment-389145035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40546#issuecomment-389146250
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40546&attempt_id=125ef400-afd8-4524-8d50-578459be25c2)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40546&attempt_id=3e0dce56-ae53-4d86-aaaa-93364383fb72)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: linux
+Attempted: linux
 
 Partial log (click to expand)
 ```
-while evaluating the attribute 'linux_4_14' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13480:3:
-while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13480:16:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/linux-4.14.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-while evaluating 'buildLinux' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13772:16, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/linux-4.14.nix[0m:5:1:
-while evaluating 'callPackageWith' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:113:35, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix[0m:13772:23:
-while evaluating 'makeOverridable' at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:72:24, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:117:8:
-while evaluating anonymous function at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/generic.nix[0m:1:1, called from [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix[0m:74:12:
-assertion failed at [1m/private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel/generic.nix[0m:45:1
-
+GOT: #
+GOT: # configuration written to .config
+GOT: #
+GOT: make[1]: Leaving directory '/build/linux-4.14.40/build'
+GOT: make: Leaving directory '/build/linux-4.14.40'
+warning: unused option: ARM_KPROBES_TEST
+error: unused option: CONFIG_KEY_DH_OPERATIONS
+builder for '/nix/store/shxnmj39fa049hwvm4djllpf6skl564m-linux-config-4.14.40.drv' failed with exit code 255
+cannot build derivation '/nix/store/bqgkh0dilrwjcca5ah8fv4iqxyrg2gqx-linux-4.14.40.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bqgkh0dilrwjcca5ah8fv4iqxyrg2gqx-linux-4.14.40.drv' failed
 ```
