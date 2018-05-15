@@ -1,15 +1,45 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove uses of crossConfig and add strictDeps
-Date: Tue, 15 May 2018 15:04:09 +0000
-Message-ID: <40539.closed.1526396649@nixpkgs.nixlore.dev>
-In-Reply-To: <40539@nixpkgs.nixlore.dev>
-References: <40539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/statsd: refactor test
+Date: Tue, 15 May 2018 15:05:47 +0000
+Message-ID: <40554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40539
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40554
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+`statsd` is a daemon written in `node` to gather statistics over UDP.
+The current test ensures that a port is open, but the basic
+functionality isn't sufficiently tested.
+
+This patch contains the following changes:
+
+* Simplified port scanning (`waitForOpenPort` rather than `netcat` magic).
+
+* Issue a TCP command to check the health of the `statsd` server.
+
+* Simple script to check if `statsd` receives data over UDP and confirms
+  the basic functionality of the TCP interface on `8126` for admin
+  purposes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40554
+base-commit: 380cdd8dd71398721909cd7560f8d0ded44abe21
