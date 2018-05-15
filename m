@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Flatpak
-Date: Tue, 15 May 2018 11:24:40 +0000
-Message-ID: <33371.c389132807@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 11:30:50 +0000
+Message-ID: <33371.c389134188@nixpkgs.nixlore.dev>
 In-Reply-To: <33371@nixpkgs.nixlore.dev>
 References: <33371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371#issuecomment-389132807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371#issuecomment-389134188
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33371&attempt_id=d5cbdc29-099a-4711-8e3a-4a5d3d863d5a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33371&attempt_id=28c3266c-66b3-4545-a285-21cfce04b29a)
 
 Attempted: flatpak, flatpak-builder, gnome3.gnome-software, xdg-desktop-portal, xdg-desktop-portal-gtk
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/i869w73vh1g1xakcvkl6dmjvsp2319mx-flatpak-builder-0.10.10-man
-gzipping man pages under /nix/store/i869w73vh1g1xakcvkl6dmjvsp2319mx-flatpak-builder-0.10.10-man/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/i869w73vh1g1xakcvkl6dmjvsp2319mx-flatpak-builder-0.10.10-man
-checking for references to /build in /nix/store/i869w73vh1g1xakcvkl6dmjvsp2319mx-flatpak-builder-0.10.10-man...
-/nix/store/47qnd74gyfgpphy47ad1w3ag25ap9rzf-flatpak-0.11.7
-/nix/store/pj8gzxjwhgdpda63caas5v9a03xvwrjj-flatpak-builder-0.10.10
-/nix/store/9jkvcaxj7gvs451h8822pwm03x006gb7-gnome-software-3.28.1
-/nix/store/fq2lgygl84swnlx34zqnzy27qz95vkvk-xdg-desktop-portal-0.11
-/nix/store/cr2d72nj7baan815qxzpwr3sc9dh5g78-xdg-desktop-portal-gtk-0.11
+shrinking /nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11/libexec/xdg-desktop-portal-gtk
+strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11/lib  /nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11/libexec
+patching script interpreter paths in /nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11
+checking for references to /build in /nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11...
+/nix/store/4q8zlfq383gz6n91vlh9wzxr76v4n13m-flatpak-0.11.7
+/nix/store/15zk9y06l2yz3bndwj7d1b8qfkin7x1q-flatpak-builder-0.10.10
+/nix/store/xxbmr0qg39ag6srb8wvg7ydibva5742h-gnome-software-3.28.1
+/nix/store/ymxjiqd4px3y27x6bj61w7gpivrzx6ji-xdg-desktop-portal-0.11
+/nix/store/9aafq37xfr9a6q4q6bag6g3vfkk76mfa-xdg-desktop-portal-gtk-0.11
 ```
