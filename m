@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yegle" <yegle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thin-provisioning-tools: 0.7.5 -> 0.7.6, fix w/musl, enable parallel
-Date: Tue, 15 May 2018 20:18:15 +0000
-Message-ID: <40559.c389299510@nixpkgs.nixlore.dev>
-In-Reply-To: <40559@nixpkgs.nixlore.dev>
-References: <40559@nixpkgs.nixlore.dev>
+Subject: Version bump request: altair-2.0
+Date: Tue, 15 May 2018 20:20:22 +0000
+Message-ID: <40569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559#issuecomment-389299510
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40569
+X-GitHub-Login: yegle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40559&attempt_id=1b6f93ff-8245-4a62-9ba8-3fbcf0addeaf)
+## Issue description
+https://altair-viz.github.io/ recently released 2.0 and I'm hoping to get an updated version.
 
-Attempted: thin-provisioning-tools
+While you are at it, could we also get `vega_datasets` in nixpkgs?
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6
-shrinking /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6/sbin/pdata_tools
-gzipping man pages under /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6/share/man/
-strip is /nix/store/k4w0i2ja8g2xxgx46i8h5m4bzcf6g9pj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6/sbin
-patching script interpreter paths in /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6
-checking for references to /build in /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6...
-moving /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6/sbin/* to /nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6/bin
-/nix/store/vckn68z6bnp50sccg1fzqz2jbapnq8ki-thin-provisioning-tools-0.7.6
-```
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/iz6is2lssv9myy46750s69n1ihca37m3-nix-info
+copying path '/nix/store/iz6is2lssv9myy46750s69n1ihca37m3-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.0-6-amd64, Debian GNU/Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(ych): `"nixpkgs-18.09pre140156.0e6fb50954b"`
+ - nixpkgs: `$HOME/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40569
