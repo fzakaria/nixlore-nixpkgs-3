@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thin-provisioning-tools: 0.7.5 -> 0.7.6, fix w/musl, enable parallel
-Date: Tue, 15 May 2018 18:23:06 +0000
-Message-ID: <40559.rc188388864@nixpkgs.nixlore.dev>
-In-Reply-To: <40559.patch.4056b41f95fe@nixpkgs.nixlore.dev>
-References: <40559@nixpkgs.nixlore.dev> <40559.patch.4056b41f95fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backport: haskellPackages: Fix overriding all-cabal-hashes
+Date: Tue, 15 May 2018 18:30:24 +0000
+Message-ID: <40561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559#discussion_r188388864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40561
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-> @@ -2,19 +2,26 @@
-> [...]
-> 
->    nativeBuildInputs = [ autoreconfHook ];
-> 
->    buildInputs = [ expat libaio boost ];
-> 
-> +  postPatch = stdenv.lib.optional stdenv.hostPlatform.isMusl ''
-> +    sed -i -e '/PAGE_SIZE/d' -e '1i#include <limits.h>' \
-> +      block-cache/io_engine.h unit-tests/io_engine_t.cc
+###### Motivation for this change
 
-A patch might be better here.
+Just a nice little feature that doesn't work as intended on 18.03 currently. EDIT: See #37825
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40561
+base-commit: 888792545e8f5a2854d4523f978b74bba32dd8a5
