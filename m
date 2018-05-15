@@ -1,53 +1,37 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell generic-builder: add doHpack (defaults to false)
-Date: Tue, 15 May 2018 16:15:48 +0000
-Message-ID: <40557.patch.a145a0d25c14@nixpkgs.nixlore.dev>
-In-Reply-To: <40557@nixpkgs.nixlore.dev>
-References: <40557@nixpkgs.nixlore.dev>
+Subject: psppire (pspp) not working
+Date: Tue, 15 May 2018 16:30:27 +0000
+Message-ID: <40558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40557/commits/a145a0d25c14012eab2cbef10d9e389b0db9ec52
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40558
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 3 ++-
- pkgs/development/haskell-modules/lib.nix             | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+## Issue description
+psppire (pspp) segfault when pressing open file menu
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 3ab77c42cbba..a733bfc81c06 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -44,6 +44,7 @@ in
- , maintainers ? []
- , doCoverage ? false
- , doHaddock ? !(ghc.isHaLVM or false)
-+, doHpack ? false
- , passthru ? {}
- , pkgconfigDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? [], benchmarkPkgconfigDepends ? []
- , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? []
-@@ -302,7 +303,7 @@ stdenv.mkDerivation ({
-       echo >&2 "*** abort because of serious configure-time warning from Cabal"
-       exit 1
-     fi
--
-+    ${optionalString doHpack "${buildHaskellPackages.hpack}/bin/hpack"}
-     export GHC_PACKAGE_PATH="$packageConfDir:"
- 
-     runHook postConfigure
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index ff86e06979c1..983de75802bc 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -185,6 +185,8 @@ rec {
- 
-   disableHardening = drv: flags: overrideCabal drv (drv: { hardeningDisable = flags; });
- 
-+  doHpack = drv: overrideCabal drv (drv: { doHpack = true; });
-+
-   /* Let Nix strip the binary files.
-    * This removes debugging symbols.
-    */
+
+No GSettings schemas are installed on the system
+
+
+### Steps to reproduce
+nix-shell -p pspp --run psppire
+file -> open
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.39, NixOS, 18.09pre139651.6db7f92cc2a (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.2`                                                                                                                                                                
+ - channels(IITaudio): `"master, nixos"`                                                                                                                                                         
+ - channels(gitlab-runner): `"nixpkgs-18.03pre117013.aebdc892d6"`                                                                                                                                
+ - channels(root): `"nixos-18.09pre139651.6db7f92cc2a"`                                                                                                                                          
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40558
