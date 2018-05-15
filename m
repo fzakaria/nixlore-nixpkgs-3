@@ -1,27 +1,66 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.stdpp: init at 1.1
-Date: Tue, 15 May 2018 20:59:25 +0000
-Message-ID: <40571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.stdpp: init at 1.1
+Date: Tue, 15 May 2018 20:59:26 +0000
+Message-ID: <40571.patch.42462d7b6696@nixpkgs.nixlore.dev>
+In-Reply-To: <40571@nixpkgs.nixlore.dev>
+References: <40571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40571/commits/42462d7b6696d39f1ec1ae7169f94fb90e1f436f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40571
-base-commit: e0d6edddd7f3df2cecbe24c527f8dc5286564235
+ .../development/coq-modules/stdpp/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/stdpp/default.nix
+
+diff --git a/pkgs/development/coq-modules/stdpp/default.nix b/pkgs/development/coq-modules/stdpp/default.nix
+new file mode 100644
+index 000000000000..91801850ebfb
+--- /dev/null
++++ b/pkgs/development/coq-modules/stdpp/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchzip, coq }:
++
++stdenv.mkDerivation {
++  name = "coq${coq.coq-version}-stdpp-1.1";
++  src = fetchzip {
++    url = "https://gitlab.mpi-sws.org/robbertkrebbers/coq-stdpp/-/archive/coq-stdpp-1.1.0/coq-stdpp-coq-stdpp-1.1.0.tar.gz";
++    sha256 = "0z8zl288x9w32w06sjax01jcpy12wd5i3ygps58dl2hfy7r3lwg0";
++  };
++
++  buildInputs = [ coq ];
++
++  enableParallelBuilding = true;
++
++  installFlags = [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
++
++  meta = {
++    homepage = "https://gitlab.mpi-sws.org/robbertkrebbers/coq-stdpp";
++    description = "An extended “Standard Library” for Coq";
++    inherit (coq.meta) platforms;
++    license = stdenv.lib.licenses.bsd3;
++    maintainers = [ stdenv.lib.maintainers.vbgl ];
++  };
++
++  passthru = {
++    compatibleCoqVersions = v: stdenv.lib.versionAtLeast v "8.6";
++  };
++
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index e21445b423d0..519d1cb9ed46 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -36,6 +36,7 @@ let
+       paco = callPackage ../development/coq-modules/paco {};
+       QuickChick = callPackage ../development/coq-modules/QuickChick {};
+       ssreflect = callPackage ../development/coq-modules/ssreflect { };
++      stdpp = callPackage ../development/coq-modules/stdpp { };
+       tlc = callPackage ../development/coq-modules/tlc {};
+     };
+ 
