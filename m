@@ -1,29 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove uses of crossConfig and add strictDeps
-Date: Tue, 15 May 2018 18:22:25 +0000
-Message-ID: <40539.rc188388605@nixpkgs.nixlore.dev>
-In-Reply-To: <40539.patch.330ca731e88e@nixpkgs.nixlore.dev>
-References: <40539@nixpkgs.nixlore.dev> <40539.patch.330ca731e88e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
+Date: Tue, 15 May 2018 18:52:59 +0000
+Message-ID: <40529.rc188398290@nixpkgs.nixlore.dev>
+In-Reply-To: <40529.rc188253985@nixpkgs.nixlore.dev>
+References: <40529@nixpkgs.nixlore.dev> <40529.rc188253985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40539#discussion_r188388605
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#discussion_r188398290
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-> @@ -80,19 +80,23 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+> @@ -29,20 +29,17 @@ cmakeConfigurePhase() {
 > [...]
-> +    "-DCMAKE_C_COMPILER=${stdenv.cc.targetPrefix}cc"
-> +    "-DCMAKE_AR=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
-> +    "-DCMAKE_RANLIB=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
-> +    "-DCMAKE_STRIP=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
-> +   ] ++ (if useSharedLibraries then [ "--no-system-jsoncpp" "--system-libs" ] else [ "--no-system-libs" ]) # FIXME: cleanup
-> +     ++ optional (useQt4 || withQt5) "--qt-gui"
-> +     ++ ["--"]
-> +     ++ optionals (!useNcurses) [ "-DBUILD_CursesDialog=OFF" ];
+> +    #
+> +    # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
+> +    # strip. Otherwise they are taken to be relative to the source root of the
+> +    # package being built.
+> +    cmakeFlags="-DCMAKE_CXX_COMPILER=$CXX $cmakeFlags"
+> +    cmakeFlags="-DCMAKE_C_COMPILER=$CC $cmakeFlags"
+> +    cmakeFlags="-DCMAKE_AR=$(command -v $AR) $cmakeFlags"
+> +    cmakeFlags="-DCMAKE_RANLIB=$(command -v $RANLAB) $cmakeFlags"
 
-This seems to break native building of cmake: https://hydra.nixos.org/build/74265837/nixlog/1 .
-
-Can someone take a look at this? Lots of things dep on cmake! :)
+Thanks you for the catch.
