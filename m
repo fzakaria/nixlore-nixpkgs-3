@@ -1,25 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
-Date: Tue, 15 May 2018 16:23:12 +0000
-Message-ID: <39536.rc188351372@nixpkgs.nixlore.dev>
-In-Reply-To: <39536.rc187775752@nixpkgs.nixlore.dev>
-References: <39536@nixpkgs.nixlore.dev> <39536.rc187775752@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 16:36:32 +0000
+Message-ID: <39536.merged.1526402192@nixpkgs.nixlore.dev>
+In-Reply-To: <39536@nixpkgs.nixlore.dev>
+References: <39536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r188351372
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-> @@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
->      "HDRDIR=$(TMPDIR)/include/iproute2" # Don't install headers
->    ];
->  
-> +  # enable iproute2 module if you want this folder to be created
->    buildFlags = [
-> -    "CONFDIR=/etc/iproute2"
-> +    "CONFDIR=${config.networking.iproute2.confDir or "/run/iproute2"}"
-
-do you want me to hardcode it or current Pr is fine ?
+Merged into master as a3e434014977a9d178d650920bc60dda2289d420.
