@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kalsan" <kalsan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: platforms: linux -> unix; rm cmake dep
-Date: Tue, 15 May 2018 19:27:08 +0000
-Message-ID: <40553.merged.1526412428@nixpkgs.nixlore.dev>
-In-Reply-To: <40553@nixpkgs.nixlore.dev>
-References: <40553@nixpkgs.nixlore.dev>
+Subject: Re: fatal error: gnu/stubs-soft.h: No such file or directory (Raspberry Pi 3, Raspbian)
+Date: Tue, 15 May 2018 19:33:58 +0000
+Message-ID: <40502.c389286801@nixpkgs.nixlore.dev>
+In-Reply-To: <40502@nixpkgs.nixlore.dev>
+References: <40502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40553
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40502#issuecomment-389286801
+X-GitHub-Login: kalsan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b54f76e86286b9c1ca58496e789f16508b61a771.
+The build succeeded! Just by using `nix-channel --update`. Duration: Below 12h. `hello` is now installed and running.
