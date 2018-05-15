@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano: 2.9.4 -> 2.9.7
-Date: Tue, 15 May 2018 18:47:30 +0000
-Message-ID: <40562.c389273207@nixpkgs.nixlore.dev>
-In-Reply-To: <40562@nixpkgs.nixlore.dev>
-References: <40562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atom: 1.26.1 -> 1.27.0
+Date: Tue, 15 May 2018 18:47:35 +0000
+Message-ID: <40563.c389273231@nixpkgs.nixlore.dev>
+In-Reply-To: <40563@nixpkgs.nixlore.dev>
+References: <40563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40562#issuecomment-389273207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40563#issuecomment-389273231
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40562&attempt_id=f2c0746f-bc51-42ef-a657-d64f740d31e3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40563&attempt_id=b7cc02a3-7183-42f5-9cc7-4d7736b32185)
 
-Attempted: nano
+Attempted: atom
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/gm3y2sgw5b9q22pv50lkvbxr5wv8jsi9-nano-2.9.7/bin/nano
-gzipping man pages under /nix/store/gm3y2sgw5b9q22pv50lkvbxr5wv8jsi9-nano-2.9.7/share/man/
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gm3y2sgw5b9q22pv50lkvbxr5wv8jsi9-nano-2.9.7/bin
-patching script interpreter paths in /nix/store/gm3y2sgw5b9q22pv50lkvbxr5wv8jsi9-nano-2.9.7
-checking for references to /build in /nix/store/gm3y2sgw5b9q22pv50lkvbxr5wv8jsi9-nano-2.9.7...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fgxrlvlahykkai08gfq49afl20xqwgkf-nano-2.9.7-info
-strip is /nix/store/gp7fylxwn18b7pl2c18ks89hsiaxyfvf-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fgxrlvlahykkai08gfq49afl20xqwgkf-nano-2.9.7-info
-checking for references to /build in /nix/store/fgxrlvlahykkai08gfq49afl20xqwgkf-nano-2.9.7-info...
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/resources/app/apm/node_modules/node-gyp/gyp/gyp: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/resources/app/apm/node_modules/open/vendor/xdg-open: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/resources/app/apm/node_modules/ajv/scripts/prepare-tests: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/resources/app/apm/node_modules/ajv/scripts/travis-gh-pages: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/bin/.atom-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0...
+cannot find section .dynamic
+file /nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/atom had a PT_GNU_STACK program header, converted
+file /nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0/share/atom/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
+/nix/store/z6r71mw21rcldzpndz09y4bhxw0mb0w3-atom-1.27.0
 ```
