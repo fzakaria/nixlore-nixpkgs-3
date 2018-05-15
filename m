@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Bazel 0.13
-Date: Tue, 15 May 2018 09:40:31 +0000
-Message-ID: <40525.c389107151@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 09:46:21 +0000
+Message-ID: <40525.c389108867@nixpkgs.nixlore.dev>
 In-Reply-To: <40525@nixpkgs.nixlore.dev>
 References: <40525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-389107151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-389108867
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40525&attempt_id=643d9b3f-2e77-421c-8594-cda52a82a16e)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40525&attempt_id=51ac9162-97da-4bf9-97f6-ccb64053c37f)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel
+Attempted: bazel
 
 Partial log (click to expand)
 ```
+[2,076 / 2,210] no action
+INFO: Elapsed time: 217.383s, Critical Path: 53.88s
+[2,076 / 2,210] no action
+INFO: 1706 processes: 1488 local, 218 worker.
+[2,076 / 2,210] no action
+FAILED: Build did NOT complete successfully
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+ERROR: Could not build Bazel
+builder for '/nix/store/ahjv8qhsacyd6difl940v9bxdgyd7h6v-bazel-0.13.0.drv' failed with exit code 1
+error: build of '/nix/store/ahjv8qhsacyd6difl940v9bxdgyd7h6v-bazel-0.13.0.drv' failed
 ```
