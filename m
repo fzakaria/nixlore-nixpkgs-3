@@ -1,20 +1,15 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: taffybar-1.0.2: gcc command line is too long because of repeated flags
-Date: Mon, 14 May 2018 19:31:39 +0000
-Message-ID: <40013.c388935380@nixpkgs.nixlore.dev>
+Date: Tue, 15 May 2018 03:13:27 +0000
+Message-ID: <40013.c389029495@nixpkgs.nixlore.dev>
 In-Reply-To: <40013@nixpkgs.nixlore.dev>
 References: <40013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40013#issuecomment-388935380
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40013#issuecomment-389029495
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 am running into this as well on a private project.
-
-```
-/nix/store/8b0gj3bmcy5bh1zcnhn0146199b3m5kb-clang-wrapper-5.0.1/bin/clang: line 183:
-/nix/store/p85m242dg1zd85ln3cg0agx0q1n0n6h0-clang-5.0.1/bin/clang: Argument list too long
-```
+After #40529 (#40539 on 18.03) is merged, we should try setting `strictDeps = true` across the board in Haskell builds. This will remove a lot of duplicate flags.
