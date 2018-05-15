@@ -1,37 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nano: 2.9.6 -> 2.9.7
-Date: Tue, 15 May 2018 18:32:00 +0000
-Message-ID: <40562.patch.0f30db422249@nixpkgs.nixlore.dev>
-In-Reply-To: <40562@nixpkgs.nixlore.dev>
-References: <40562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atom: 1.26.1 -> 1.27.0
+Date: Tue, 15 May 2018 18:35:52 +0000
+Message-ID: <40563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40562/commits/0f30db4222491bfde951b9702818913ed86d0186
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40563
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://git.savannah.gnu.org/cgit/nano.git/tree/ChangeLog?h=v2.9.7
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index f5598b3365bb..c29cbe52872e 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -20,11 +20,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "nano-${version}";
--  version = "2.9.6";
-+  version = "2.9.7";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.xz";
--    sha256 = "1inl8ljkc711969ncwy7irf0464psasikg1g42l0g4sfpdz50wx3";
-+    sha256 = "1ga4sdk3ikx1ilggc6c77vyfpbmq3nrhg6svgglpf5sv60bv0jmn";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+https://github.com/atom/atom/releases/tag/v1.27.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40563
+base-commit: 1af7302dd40e5f43b37414f1dd91ed4b11cf76b1
