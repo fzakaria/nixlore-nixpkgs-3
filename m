@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC] pythonPackages.libnl: init+bump at 3.4.0
-Date: Tue, 15 May 2018 08:54:38 +0000
-Message-ID: <40470.c389093940@nixpkgs.nixlore.dev>
-In-Reply-To: <40470@nixpkgs.nixlore.dev>
-References: <40470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: run api service and make socket activatable
+Date: Tue, 15 May 2018 08:56:21 +0000
+Message-ID: <40534.rc188211646@nixpkgs.nixlore.dev>
+In-Reply-To: <40534.patch.5d710f37e2c1@nixpkgs.nixlore.dev>
+References: <40534@nixpkgs.nixlore.dev> <40534.patch.5d710f37e2c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470#issuecomment-389093940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40534#discussion_r188211646
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All packages in python that do not take `libnl` from `pkgs.` can potentially inherit the wrong package.
+> diff --git a/nixos/modules/virtualisation/rkt.nix b/nixos/modules/virtualisation/rkt.nix
+> @@ -39,26 +47,97 @@ in
+> [...]
+> +          SocketUser = "root";
+> +          SocketGroup = "root";
+> +          RemoveOnStop = true;
+> +        };
+>        };
+>      };
+>  
+> +    systemd.tmpfiles.rules = [
+
+Can you explain why all these files are needed?
