@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thin-provisioning-tools: 0.7.5 -> 0.7.6, fix w/musl, enable parallel
-Date: Tue, 15 May 2018 19:19:17 +0000
-Message-ID: <40559.c389282544@nixpkgs.nixlore.dev>
-In-Reply-To: <40559@nixpkgs.nixlore.dev>
-References: <40559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/gitea: Enable configuring of derivation and a systemd timer for creation of backups
+Date: Tue, 15 May 2018 19:24:21 +0000
+Message-ID: <40565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559#issuecomment-389282544
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40565
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40559&attempt_id=ebbc8c2b-2805-45c5-a2b6-78ea885b1d33)
+###### Motivation for this change
+Before I moved my gitea to NixOS I had a systemd-timer to do `gitea dump` ever so often to have dumps of my configuration, repositories and database. I miss this because I find it comforting to have a dump of things every now and then.
 
-Attempted: thin-provisioning-tools
+I also added the option to be able to configure which derivation of gitea to use :smile:
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6
-shrinking /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6/sbin/pdata_tools
-gzipping man pages under /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6/share/man/
-strip is /nix/store/mgyvr3kil9qv0mywikpi0dbli061bpg4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6/sbin
-patching script interpreter paths in /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6
-checking for references to /build in /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6...
-moving /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6/sbin/* to /nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6/bin
-/nix/store/fl3633lrf4lpczjfkp7435n66w043wm4-thin-provisioning-tools-0.7.6
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @disassembler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40565
+base-commit: 4810776809a0107859f2b117d8248b4431032513
