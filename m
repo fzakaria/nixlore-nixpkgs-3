@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-{ups,nwc}-health: update to release versions
-Date: Tue, 15 May 2018 21:18:37 +0000
-Message-ID: <40541.c389316838@nixpkgs.nixlore.dev>
-In-Reply-To: <40541@nixpkgs.nixlore.dev>
-References: <40541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocurl: 0.8.0 -> 0.8.1
+Date: Tue, 15 May 2018 21:19:22 +0000
+Message-ID: <40475.c389317021@nixpkgs.nixlore.dev>
+In-Reply-To: <40475@nixpkgs.nixlore.dev>
+References: <40475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40541#issuecomment-389316838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40475#issuecomment-389317021
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40541&attempt_id=457ef1fe-02ac-4262-adf1-c8425e78c401)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40475&attempt_id=b6be0e1f-9d5b-45ba-b84d-9cd5c92bca22)
 
-Attempted: check-nwc-health
+Attempted: ocamlPackages.ocurl
 
 Partial log (click to expand)
 ```
-make[2]: Entering directory '/private/tmp/nix-build-check_nwc_health-7.0.1.3.drv-0/check_nwc_health-7.0.1.3'
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-check_nwc_health-7.0.1.3.drv-0/check_nwc_health-7.0.1.3'
-make[1]: Leaving directory '/private/tmp/nix-build-check_nwc_health-7.0.1.3.drv-0/check_nwc_health-7.0.1.3'
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9wa4mvdiyrjwmwv66nyvgxfcqijzkkz7-check_nwc_health-7.0.1.3/libexec  /nix/store/9wa4mvdiyrjwmwv66nyvgxfcqijzkkz7-check_nwc_health-7.0.1.3/bin
-patching script interpreter paths in /nix/store/9wa4mvdiyrjwmwv66nyvgxfcqijzkkz7-check_nwc_health-7.0.1.3
-/nix/store/9wa4mvdiyrjwmwv66nyvgxfcqijzkkz7-check_nwc_health-7.0.1.3
+these paths will be fetched (46.17 MiB download, 209.44 MiB unpacked):
+  /nix/store/1916bk9yzdny1v2gqjw8acrm8j9hgp2x-ocaml-4.05.0
+  /nix/store/gsfd4vx06hb07wvp7yk51bvsr5zdxrda-ocurl-0.8.1
+copying path '/nix/store/1916bk9yzdny1v2gqjw8acrm8j9hgp2x-ocaml-4.05.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/gsfd4vx06hb07wvp7yk51bvsr5zdxrda-ocurl-0.8.1' from 'https://cache.nixos.org'...
+/nix/store/gsfd4vx06hb07wvp7yk51bvsr5zdxrda-ocurl-0.8.1
 ```
