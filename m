@@ -1,34 +1,37 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cura: fix invisible sidebar and install missing materials
-Date: Tue, 15 May 2018 08:58:10 +0000
-Message-ID: <40544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cura: fix invisible sidebar
+Date: Tue, 15 May 2018 08:58:11 +0000
+Message-ID: <40544.patch.08f0c4361c73@nixpkgs.nixlore.dev>
+In-Reply-To: <40544@nixpkgs.nixlore.dev>
+References: <40544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40544/commits/08f0c4361c73d1a41049378c13cccaa6a94c4419
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The sidebar is invisible (cf. Ultimaker/Cura#3370) due to a wrong dependency and Cura is unable to create new materials without one to base it upon.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @abbradar
+ pkgs/applications/misc/cura/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40544
-base-commit: 640b6359ae316750f02c36f17557e4ed9ffcdf44
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index edb10a0f6671..ede69bbc116b 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, python3, qtbase, qtquickcontrols, curaengine }:
++{ mkDerivation, lib, fetchFromGitHub, cmake, python3, qtbase, qtquickcontrols2, curaengine }:
+ 
+ mkDerivation rec {
+   name = "cura-${version}";
+@@ -11,7 +11,7 @@ mkDerivation rec {
+     sha256 = "0yaya0ww92qjm7g31q85m5f95nwdapldjx1kdf1ar4yzwh4r15rp";
+   };
+ 
+-  buildInputs = [ qtbase qtquickcontrols ];
++  buildInputs = [ qtbase qtquickcontrols2 ];
+   propagatedBuildInputs = with python3.pkgs; [ uranium zeroconf pyserial numpy-stl ];
+   nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
+ 
