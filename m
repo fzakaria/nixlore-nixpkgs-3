@@ -1,86 +1,36 @@
-From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
+From: "markuskowa" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] compsize: init at 2018-04-07 (#40217)
-Date: Tue, 15 May 2018 21:52:27 +0000
-Message-ID: <40574.patch.da0883134532@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] hwloc: 1.11.9 -> 1.11.10 (#40382)
+Date: Tue, 15 May 2018 21:52:28 +0000
+Message-ID: <40574.patch.03d4694e6110@nixpkgs.nixlore.dev>
 In-Reply-To: <40574@nixpkgs.nixlore.dev>
 References: <40574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/da0883134532ee35a4d7c477ae0a1fcb0380605b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40574/commits/03d4694e6110fa9c16e88ee74085ea2068c27494
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix             |  5 ++++
- pkgs/os-specific/linux/compsize/default.nix | 30 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 3 files changed, 37 insertions(+)
- create mode 100644 pkgs/os-specific/linux/compsize/default.nix
+ pkgs/development/libraries/hwloc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b8746b04283b..fe9b45a6b220 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -43,6 +43,11 @@
-     github = "ChengCat";
-     name = "Yucheng Zhang";
-   };
-+  CrazedProgrammer = {
-+    email = "crazedprogrammer@gmail.com";
-+    github = "CrazedProgrammer";
-+    name = "CrazedProgrammer";
-+  };
-   CrystalGamma = {
-     email = "nixos@crystalgamma.de";
-     github = "CrystalGamma";
-diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
-new file mode 100644
-index 000000000000..a18011836f97
---- /dev/null
-+++ b/pkgs/os-specific/linux/compsize/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, btrfs-progs }:
-+
-+stdenv.mkDerivation rec {
-+  name = "compsize-${version}";
-+  version = "2018-04-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "kilobyte";
-+    repo = "compsize";
-+    rev = "903f772e37fc0ac6d6cf94ddbc98c691763c1e62";
-+    sha256 = "0jps8n0xsdh4mcww5q29rzysbv50iq6rmihxrf99lzgrw0sw5m7k";
-+  };
-+
-+  buildInputs = [ btrfs-progs ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/man/man8
-+    install -m 0755 compsize $out/bin
-+    install -m 0444 compsize.8 $out/share/man/man8
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "btrfs: Find compression type/ratio on a file or set of files";
-+    homepage    = https://github.com/kilobyte/compsize;
-+    license     = licenses.gpl2;
-+    maintainers = with maintainers; [ CrazedProgrammer ];
-+    platforms   = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49bd8adaf333..a65dfde553c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1062,6 +1062,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Foundation AddressBook;
+diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
+index ad39a4fde319..90a16bcf7f94 100644
+--- a/pkgs/development/libraries/hwloc/default.nix
++++ b/pkgs/development/libraries/hwloc/default.nix
+@@ -7,11 +7,11 @@ assert x11Support -> libX11 != null && cairo != null;
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "hwloc-1.11.9";
++  name = "hwloc-1.11.10";
+ 
+   src = fetchurl {
+     url = "http://www.open-mpi.org/software/hwloc/v1.11/downloads/${name}.tar.bz2";
+-    sha256 = "0r2im1s5lp7zjwqalcqcnlxx0dsky1bnx5waf2r3rmj888c36hrr";
++    sha256 = "1ryibcng40xcq22lsj85fn2vcvrksdx9rr3wwxpq8dw37lw0is1b";
    };
  
-+  compsize = callPackage ../os-specific/linux/compsize { };
-+
-   coturn = callPackage ../servers/coturn { };
- 
-   coursier = callPackage ../development/tools/coursier {};
+   configureFlags = [
