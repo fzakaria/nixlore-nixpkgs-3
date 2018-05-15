@@ -1,16 +1,25 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlassian-jira: 7.7.0 -> 7.9 and add bash to service path
-Date: Tue, 15 May 2018 15:42:31 +0000
-Message-ID: <39074.c389214457@nixpkgs.nixlore.dev>
-In-Reply-To: <39074@nixpkgs.nixlore.dev>
-References: <39074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
+Date: Tue, 15 May 2018 16:23:12 +0000
+Message-ID: <39536.rc188351372@nixpkgs.nixlore.dev>
+In-Reply-To: <39536.rc187775752@nixpkgs.nixlore.dev>
+References: <39536@nixpkgs.nixlore.dev> <39536.rc187775752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39074#issuecomment-389214457
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536#discussion_r188351372
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 could we backport the first commit (15e44477b38963c5d0e0462b03a62316940608ba) to stable?
-(not sure if non patch update ok to backport?)
+> diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+> @@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
+>      "HDRDIR=$(TMPDIR)/include/iproute2" # Don't install headers
+>    ];
+>  
+> +  # enable iproute2 module if you want this folder to be created
+>    buildFlags = [
+> -    "CONFDIR=/etc/iproute2"
+> +    "CONFDIR=${config.networking.iproute2.confDir or "/run/iproute2"}"
+
+do you want me to hardcode it or current Pr is fine ?
