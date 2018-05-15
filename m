@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 1.14.1077.45-1 -> 1.15.1147.42-1
-Date: Tue, 15 May 2018 02:37:37 +0000
-Message-ID: <40536.c389024225@nixpkgs.nixlore.dev>
-In-Reply-To: <40536@nixpkgs.nixlore.dev>
-References: <40536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: Add extra framework dirs
+Date: Tue, 15 May 2018 02:42:24 +0000
+Message-ID: <40442.rc188151525@nixpkgs.nixlore.dev>
+In-Reply-To: <40442.rc187804953@nixpkgs.nixlore.dev>
+References: <40442@nixpkgs.nixlore.dev> <40442.rc187804953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40536#issuecomment-389024225
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40442#discussion_r188151525
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40536&attempt_id=726c0c63-72cb-48ee-8214-32fedc92c100)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -242,6 +242,9 @@ stdenv.mkDerivation ({
+>        if [ -d "$p/lib" ]; then
+>          configureFlags+=" --extra-lib-dirs=$p/lib"
+>        fi
+> +      if [[ -d "$p/Library/Frameworks" ]]; then
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: vivaldi
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I have no idea. CC @NixOS/darwin-maintainers. I think it best we merge this and then sort out all that later. But thanks for making me aware :).
