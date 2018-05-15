@@ -1,10 +1,12 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc7: Enable arm erratum 843419 on aarch64
-Date: Tue, 15 May 2018 21:30:01 +0000
-Message-ID: <40572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc7: Enable arm erratum 843419 on aarch64
+Date: Tue, 15 May 2018 21:30:02 +0000
+Message-ID: <40572.patch.685ec6a542ac@nixpkgs.nixlore.dev>
+In-Reply-To: <40572@nixpkgs.nixlore.dev>
+References: <40572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40572/commits/685ec6a542ac47a4dca09af23e76cbdf5f38aeef
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -46,23 +48,19 @@ init! exitcode=0x0000000b
 ```
 Suse has done the same to circumvent crashes with hostname resolving in
 glibc 2.27 on aarch64.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/7/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40572
-base-commit: 977c207f2295b0b17cb6fbf97c9c6c7656977e11
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 54ac2c45d892..559512743220 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -381,6 +381,7 @@ stdenv.mkDerivation ({
+       "--with-gnu-as" "--without-gnu-ld"
+     ]
+     ++ optional (targetPlatform == hostPlatform && targetPlatform.libc == "musl") "--disable-libsanitizer"
++    ++ optional (targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
+   ;
+ 
+   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
