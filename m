@@ -1,35 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 1.14.1077.45-1 -> 1.15.1147.42-1
-Date: Tue, 15 May 2018 02:27:15 +0000
-Message-ID: <40536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 1.14.1077.45-1 -> 1.15.1147.42-1
+Date: Tue, 15 May 2018 02:27:16 +0000
+Message-ID: <40536.patch.e7ff1c4b8f75@nixpkgs.nixlore.dev>
+In-Reply-To: <40536@nixpkgs.nixlore.dev>
+References: <40536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40536/commits/e7ff1c4b8f757ee656ebc9558821ae21845b389e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 1.15.1147.42-1.
-
-[Vivaldi 1.15 : Just Better](https://vivaldi.com/blog/vivaldi-1-15-just-better/)
-
-[Minor update to Vivaldi 1.15](https://vivaldi.com/blog/minor-update-to-vivaldi-1-15/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40536
-base-commit: 669f9453dc94c5ab24a425536b98c7f4d5cce359
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 6bd9614e08de..8eae85099fb7 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -13,11 +13,11 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "vivaldi";
+-  version = "1.14.1077.45-1";
++  version = "1.15.1147.42-1";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/stable/${product}-stable_${version}_amd64.deb";
+-    sha256 = "0b4iviar927jx6xqyrzgzb3p4p617zm4an1np8jnldadq2a0p56d";
++    sha256 = "15cajvn2sv05qdp3y538n2xvyy3il49q8zi5928z1mfirjz3dlwh";
+   };
+ 
+   unpackPhase = ''
