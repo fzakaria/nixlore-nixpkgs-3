@@ -1,19 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice starts with warnings
-Date: Tue, 15 May 2018 10:59:22 +0000
-Message-ID: <39831.c389127132@nixpkgs.nixlore.dev>
-In-Reply-To: <39831@nixpkgs.nixlore.dev>
-References: <39831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gams: init at 25.02
+Date: Tue, 15 May 2018 12:48:10 +0000
+Message-ID: <39603.rc188272794@nixpkgs.nixlore.dev>
+In-Reply-To: <39603.rc186255979@nixpkgs.nixlore.dev>
+References: <39603@nixpkgs.nixlore.dev> <39603.rc186255979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39831#issuecomment-389127132
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603#discussion_r188272794
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I try to fix in the wrapper things I can reproduce easily. And I don't want to complain to upstream about things I cannot reproduce, either… (also: I don't use NixOS mainline; and I think manipulating the environment that is needed only for LibreOffice could be reasonably done on the level of the wrapper — maybe optionally).
+> diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  buildInputs = [ unzip file ];
+> +  dontBuild = true;
+> +  binaries = [ "decisc" "gmsbncux.out" "eigenvalue" "mcfilter" "gmsptnux.out" "csv2gdx" "gdx2veda" "endecrypt" "eigenvector" "gmsderux.out" "gmsba_ux.out" "gmsdi_ux.out" "gmssb_ux.out" "sqlite3" "gamskeep" "gmsck_ux.out" "gmsgewux.out" "finlib" "apilib" "noalib" "gmsls_ux.out" "gmsdetux.out" "gmsxa_ux.out" "gmscr_ux.out" "gmsunzip" "scenred2" "mps2gms" "gdxrename" "gmscvpux.out" "gmsckbux.out" "bib2gms" "gmsbaxux.out" "gmszip" "gmscvlux.out" "decism" "gmsecpux.out" "gmsbd_ux.out" "gdxdiff" "gamscmex.out" "gamsinst" "invert" "gmscv_ux.out" "chk4upd" "gdxmerge" "gmscvnux.out" "gmsmd_ux.out" "cholesky" "gmsunpack" "gdxdump" "gmsge_ux.out" "gamslib" "gdxcopy" "gmsgenux.out" "gmsex_ux.out" "gdx2sqlite" "hexdump" "gmsja_ux.out" "datalib" "gmscvaux.out" "testlib" "gdxrank" "gmsdesux.out" "gmsmceux.out" "scenred" "gdxtroll" "csdp" "gmsmn_ux.out" "emplib" "gams" ];
+> +  installPhase = with lib;
+> +      concatStrings [''
+> +        mkdir -p "$out/bin"
+> +        cp -a * "$out/"
+> +        ${if license != null then "cp ${license} \"$out/gamslice.txt\"" else ""}
 
-For example: apparently, even with the same restricted environment LibreOffice complains about locale and Perl doesn't. If I could reproduce that behaviour locally, I would have an opinion what is the saner way to debug and triage and maybe fix it…
-
-If you are willing to do some more random experiments, maybe creating a completely fresh/empty user account and comparing the behaviour there could help localizing the difference…
+its kind of optional you can see if your gams file is valid but not solve it
