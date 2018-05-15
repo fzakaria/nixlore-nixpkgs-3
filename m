@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg does not have fallback non-graphical pinentry on macOS
-Date: Tue, 15 May 2018 17:35:28 +0000
-Message-ID: <40528.c389250635@nixpkgs.nixlore.dev>
-In-Reply-To: <40528@nixpkgs.nixlore.dev>
-References: <40528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: 1.8.1 -> 1.9.0
+Date: Tue, 15 May 2018 17:56:40 +0000
+Message-ID: <40513.c389257284@nixpkgs.nixlore.dev>
+In-Reply-To: <40513@nixpkgs.nixlore.dev>
+References: <40513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40528#issuecomment-389250635
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40513#issuecomment-389257284
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bug in pinentry-mac, but something that I would like to fix. See this comment from pinentry-mac:
-
-https://github.com/GPGTools/pinentry-mac/blob/master/Source/main.m#L52-L82
+Thanks!
