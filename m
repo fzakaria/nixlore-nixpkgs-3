@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RDY] iproute: copy files in /etc
-Date: Tue, 15 May 2018 16:36:32 +0000
-Message-ID: <39536.merged.1526402192@nixpkgs.nixlore.dev>
-In-Reply-To: <39536@nixpkgs.nixlore.dev>
-References: <39536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracker-miners: switch to meson, some tweaks
+Date: Tue, 15 May 2018 16:57:04 +0000
+Message-ID: <39534.c389238800@nixpkgs.nixlore.dev>
+In-Reply-To: <39534@nixpkgs.nixlore.dev>
+References: <39534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39536
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39534#issuecomment-389238800
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3e434014977a9d178d650920bc60dda2289d420.
+Could you please report it and add a comment with the link?
