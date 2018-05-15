@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thin-provisioning-tools: 0.7.5 -> 0.7.6, fix w/musl, enable parallel
-Date: Tue, 15 May 2018 21:22:25 +0000
-Message-ID: <40559.c389317755@nixpkgs.nixlore.dev>
-In-Reply-To: <40559@nixpkgs.nixlore.dev>
-References: <40559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nim: 0.17.2 -> 0.18.0
+Date: Tue, 15 May 2018 21:22:54 +0000
+Message-ID: <40556.c389317888@nixpkgs.nixlore.dev>
+In-Reply-To: <40556@nixpkgs.nixlore.dev>
+References: <40556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559#issuecomment-389317755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556#issuecomment-389317888
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40559&attempt_id=8edb2a1d-d0c2-4035-af32-3f3103509d58)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40556&attempt_id=140b170c-8d56-4526-b218-17590c18b545)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: thin-provisioning-tools
+Attempted: nim
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+[0m[32mPASS: [36mcyclecollector C -d:release -d:useRealtimeGC                [34m (3.80109406 secs)
+[0m[32mPASS: [36mcyclecollector C --gc:markAndSweep                          [34m (12.70519304 secs)
+[0m[32mPASS: [36mcyclecollector C -d:release --gc:markAndSweep               [34m (3.17882490 secs)
+[0m[32mPASS: [36mcyclecollector C --gc:boehm                                 [34m (9.18015599 secs)
+[0m[32mPASS: [36mcyclecollector C -d:release --gc:boehm                      [34m (1.86113405 secs)
+[0mFAILURE! total: 105 passed: 87 skipped: 0
+/build/nim-0.18.0/tests/testament/tester html
+tests failed
+builder for '/nix/store/z06gxc7y7jrr9z7493dw1xhy8pm85bx7-nim-0.18.0.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/z06gxc7y7jrr9z7493dw1xhy8pm85bx7-nim-0.18.0.drv' failed
 ```
