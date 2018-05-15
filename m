@@ -1,15 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
-Date: Tue, 15 May 2018 08:24:41 +0000
-Message-ID: <40529.c389085476@nixpkgs.nixlore.dev>
-In-Reply-To: <40529@nixpkgs.nixlore.dev>
-References: <40529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: pipenv 11.9.0 -> 2018.5.18
+Date: Tue, 15 May 2018 08:46:10 +0000
+Message-ID: <40542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#issuecomment-389085476
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40542
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit late to the show. I'm obviously happy with this, though I don't find the name `strictDeps` particularly more enlightening than `crossConfig` was. What's strict about them? :D
+Updates pipenv to latest version. Also, 11.9.0 is broken on nixos.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40542
+base-commit: 640b6359ae316750f02c36f17557e4ed9ffcdf44
