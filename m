@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 2.8.2 -> 2.9.0
-Date: Tue, 15 May 2018 22:26:12 +0000
-Message-ID: <40514.c389333136@nixpkgs.nixlore.dev>
-In-Reply-To: <40514@nixpkgs.nixlore.dev>
-References: <40514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/statsd: refactor test
+Date: Tue, 15 May 2018 22:27:44 +0000
+Message-ID: <40554.c389333497@nixpkgs.nixlore.dev>
+In-Reply-To: <40554@nixpkgs.nixlore.dev>
+References: <40554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514#issuecomment-389333136
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40554#issuecomment-389333497
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@xeji increased the timeouts to 120 minutes (`-w 120`), thanks for your feedback %)
