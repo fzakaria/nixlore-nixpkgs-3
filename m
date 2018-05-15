@@ -1,33 +1,30 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] thin-provisioning-tools: fix build w/musl re:PAGE_SIZE
-Date: Tue, 15 May 2018 17:05:32 +0000
-Message-ID: <40559.patch.42e4f90afb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] thin-provisioning-tools: enable parallel building
+Date: Tue, 15 May 2018 17:05:33 +0000
+Message-ID: <40559.patch.de810b8180fb@nixpkgs.nixlore.dev>
 In-Reply-To: <40559@nixpkgs.nixlore.dev>
 References: <40559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559/commits/42e4f90afb6476faf5245e175a0d68bd383e4ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559/commits/de810b8180fb0926b82c76694a7e5a97f3ca3469
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/thin-provisioning-tools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/thin-provisioning-tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-index 26fca485fec2..64b059bbfea0 100644
+index 64b059bbfea0..163e783e9e13 100644
 --- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
 +++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+       block-cache/io_engine.h unit-tests/io_engine_t.cc
+   '';
  
-   buildInputs = [ expat libaio boost ];
- 
-+  postPatch = stdenv.lib.optional stdenv.hostPlatform.isMusl ''
-+    sed -i -e '/PAGE_SIZE/d' -e '1i#include <limits.h>' \
-+      block-cache/io_engine.h unit-tests/io_engine_t.cc
-+  '';
++  enableParallelBuilding = true;
 +
    meta = with stdenv.lib; {
      homepage = https://github.com/jthornber/thin-provisioning-tools/;
