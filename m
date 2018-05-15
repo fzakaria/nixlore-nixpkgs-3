@@ -1,31 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Semantimancer" <Semantimancer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 2.8.2 -> 2.9.0
-Date: Tue, 15 May 2018 20:43:31 +0000
-Message-ID: <40514.c389306821@nixpkgs.nixlore.dev>
-In-Reply-To: <40514@nixpkgs.nixlore.dev>
-References: <40514@nixpkgs.nixlore.dev>
+Subject: Re: Configuration not kept after reboot
+Date: Tue, 15 May 2018 20:47:10 +0000
+Message-ID: <40533.c389307940@nixpkgs.nixlore.dev>
+In-Reply-To: <40533@nixpkgs.nixlore.dev>
+References: <40533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40514#issuecomment-389306821
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40533#issuecomment-389307940
+X-GitHub-Login: Semantimancer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40514&attempt_id=a1750aa8-68f3-4acf-9bc2-de743a8b0905)
+Some of the folks over on the reddit thread think it might be a case of accidentally booting into a previous generation, or not having my boot partition set up correctly. I'm still looking into that, but here is that output, both before and after the rebuild.
 
-Attempted: kubernetes-helm
+Also included a listing from /nix/store, in case that would be helpful.
 
-Partial log (click to expand)
 ```
-building '/nix/store/xhv6gn7lzzbhmp8zxsbvv9vnpdmzci67-helm-2.9.0.drv'...
-building
-installing
-linux-amd64/
-linux-amd64/LICENSE
-linux-amd64/helm
-linux-amd64/README.md
-/nix/store/8sd7p53snnl8iszbif15mkax2mivj424-stdenv-linux/setup: line 1227: /nix/store/k0n34jysfaxky40vmlgi4kgcp38rj816-helm-2.9.0/bin/helm: cannot execute binary file: Exec format error
-builder for '/nix/store/xhv6gn7lzzbhmp8zxsbvv9vnpdmzci67-helm-2.9.0.drv' failed with exit code 126
-[31;1merror:[0m build of '/nix/store/xhv6gn7lzzbhmp8zxsbvv9vnpdmzci67-helm-2.9.0.drv' failed
+$ google-play-music-desktop-player
+google-play-music-desktop-player: command not found
+
+$ command -v google-music-player-desktop-player
+
+$ ls /nix/store/ | grep google
+8pm7rrkfa4ddvy3mg6jpgracfcsxdzi9-google-play-music-desktop-player-4.4.1
+gj8srkdpkh6wwhzp7bywm009vbr6gk7n-google-play-music-desktop-player_4.4.1_amd64.deb.drv
+z45kclrv56pzm3n28936d03sirh6ki97-google-play-music-desktop-player-4.4.1.drv
+
+$ sudo nixos-rebuild switch 
+[sudo] password for ben: 
+building Nix...
+building the system configuration...
+activating the configuration...
+setting up /etc...
+setting up tmpfiles
+reloading the following units: dbus.service
+restarting the following units: polkit.service
+
+$ command -v google-play-music-desktop-player 
+/run/current-system/sw/bin/google-play-music-desktop-player
+
+$ ls /nix/store/ | grep google
+8pm7rrkfa4ddvy3mg6jpgracfcsxdzi9-google-play-music-desktop-player-4.4.1
+gj8srkdpkh6wwhzp7bywm009vbr6gk7n-google-play-music-desktop-player_4.4.1_amd64.deb.drv
+z45kclrv56pzm3n28936d03sirh6ki97-google-play-music-desktop-player-4.4.1.drv
 ```
