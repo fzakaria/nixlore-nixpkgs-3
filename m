@@ -1,25 +1,20 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fatal error: gnu/stubs-soft.h: No such file or directory (Raspberry Pi 3, Raspbian)
-Date: Tue, 15 May 2018 11:44:33 +0000
-Message-ID: <40502.c389137477@nixpkgs.nixlore.dev>
-In-Reply-To: <40502@nixpkgs.nixlore.dev>
-References: <40502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: fix setup and nixos test
+Date: Tue, 15 May 2018 11:52:56 +0000
+Message-ID: <40522.c389139541@nixpkgs.nixlore.dev>
+In-Reply-To: <40522@nixpkgs.nixlore.dev>
+References: <40522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40502#issuecomment-389137477
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40522#issuecomment-389139541
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt `nix-channel --update` gives an updated version yet, as it hasn't gone through the automatic builds and tests yet. What you can do instead is to clone this repo and do e.g.
+@xeji thanks a lot for your feedback!
 
-````
-nix-build /path/to/my/nixpkgs/clone -A hello
-````
-Incidentally, my unofficial ARM build farm (described at https://nixos.wiki/wiki/NixOS_on_ARM) seems to have built master successfully last night, so you can avoid building the entire world by adding this to `/etc/nix/nix.conf`:
+> This takes quite long on my local machine because the service starts up slowly. May time out on Hydra. But let's see before we make this more complicated.
 
-````
-substituters = http://nixos-arm.dezgeg.me/channel
-trusted-public-keys = nixos-arm.dezgeg.me-1:xBaUKS3n17BZPKeyxL4JfbTqECsT+ysbDJz29kLFRW0=% cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-````
+Unfortunately yes, it takes some time to start the `nexus` service (especially the first time in a new environment).
+But you're right, let's see how it works on Hydra and then check if we have to improve the test :)
