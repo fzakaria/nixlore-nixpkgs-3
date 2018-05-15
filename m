@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Do not kill udev during boot 17.09
-Date: Tue, 15 May 2018 19:27:45 +0000
-Message-ID: <40234.merged.1526412465@nixpkgs.nixlore.dev>
-In-Reply-To: <40234@nixpkgs.nixlore.dev>
-References: <40234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multibootusb: init at 9.2.0
+Date: Tue, 15 May 2018 21:17:35 +0000
+Message-ID: <40184.c389316571@nixpkgs.nixlore.dev>
+In-Reply-To: <40184@nixpkgs.nixlore.dev>
+References: <40184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40234
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40184#issuecomment-389316571
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 73d231c48856b6db9824c1ceb3b7315846d08f8a.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40184&attempt_id=0712bd8b-efbc-45c1-bc74-83e7c7b9d1fa)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: multibootusb
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
