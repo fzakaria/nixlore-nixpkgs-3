@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: init at 1.5.2
-Date: Wed, 16 May 2018 19:43:39 +0000
-Message-ID: <40575.c389642181@nixpkgs.nixlore.dev>
-In-Reply-To: <40575@nixpkgs.nixlore.dev>
-References: <40575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urn: init at 0.7.1
+Date: Wed, 16 May 2018 19:46:17 +0000
+Message-ID: <40611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40575#issuecomment-389642181
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40611
+X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40575&attempt_id=e6e28ac4-975c-445e-895f-8720e0d1308e)
+###### Motivation for this change
 
-Attempted: cargo-update
+Adds [Urn](https://urn-lang.com/), a powerful Lisp dialect which compiles to Lua.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2
-shrinking /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2/bin/cargo-install-update-config
-shrinking /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2/bin/cargo-install-update
-shrinking /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2/lib/cargo-update/build_script_build
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2/lib  /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2/bin
-patching script interpreter paths in /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2
-checking for references to /build in /nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2...
-/nix/store/w6pn67dy557wv31igvkcv701ndk0cr3b-cargo-update-1.5.2
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40611
+base-commit: 5427a1a3831ac7f6a08a2c7c73406af3dbfa49f3
