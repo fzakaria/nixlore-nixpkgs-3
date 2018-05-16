@@ -1,89 +1,132 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] g4py: fix after bump to 10.04.1
-Date: Wed, 16 May 2018 22:03:48 +0000
-Message-ID: <40618.patch.4d33e289b521@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] geant4: move parameter definitions from all-packages, use system zlib, use qt5
+Date: Wed, 16 May 2018 22:03:49 +0000
+Message-ID: <40618.patch.f3049d020ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <40618@nixpkgs.nixlore.dev>
 References: <40618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618/commits/4d33e289b521228c7e0437d4135d132cc56d0236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618/commits/f3049d020ab065c61541bb551ad5eab70cdc49f0
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../physics/geant4/g4py/configure.patch       | 12 --------
- .../libraries/physics/geant4/g4py/default.nix | 29 +++++++------------
- 2 files changed, 11 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/development/libraries/physics/geant4/g4py/configure.patch
+ .../libraries/physics/geant4/default.nix      | 41 ++++++-------------
+ pkgs/top-level/all-packages.nix               | 21 +---------
+ 2 files changed, 14 insertions(+), 48 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/geant4/g4py/configure.patch b/pkgs/development/libraries/physics/geant4/g4py/configure.patch
-deleted file mode 100644
-index 886618abd34a..000000000000
---- a/pkgs/development/libraries/physics/geant4/g4py/configure.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- environments/g4py/configure	2014-03-17 22:47:05.000000000 +1100
--+++ environments/g4py/configure	2014-09-01 15:33:46.523637686 +1000
--@@ -4,9 +4,6 @@
-- # ======================================================================
-- export LANG=C
-- 
---PATH=/bin:/usr/bin
---export PATH
---
-- # ======================================================================
-- # testing the echo features
-- # ======================================================================
-diff --git a/pkgs/development/libraries/physics/geant4/g4py/default.nix b/pkgs/development/libraries/physics/geant4/g4py/default.nix
-index 8d6dfdca47d0..197b842ff476 100644
---- a/pkgs/development/libraries/physics/geant4/g4py/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/g4py/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, cmake, xercesc
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 2130e3feffa3..57d6a87b5943 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -1,55 +1,40 @@
+-{ enableMultiThreading ? false
++{ enableMultiThreading ? true
+ , enableG3toG4         ? false
+ , enableInventor       ? false
+ , enableGDML           ? false
+ , enableQT             ? false
+ , enableXM             ? false
+-, enableOpenGLX11      ? false
++, enableOpenGLX11      ? true
+ , enableRaytracerX11   ? false
  
- # The target version of Geant4
- , geant4
-@@ -8,30 +8,23 @@
- , boost
+ # Standard build environment with cmake.
+ , stdenv, fetchurl, cmake
+ 
+ # Optional system packages, otherwise internal GEANT4 packages are used.
+-, clhep ? null
+-, expat ? null
+-, zlib  ? null
++, clhep ? null # not packaged currently
++, expat
++, zlib
+ 
+ # For enableGDML.
+-, xercesc ? null
++, xercesc
+ 
+ # For enableQT.
+-, qt ? null # qt4SDK or qt5SDK
++, qtbase
+ 
+ # For enableXM.
+-, motif ? null # motif or lesstif
++, motif
+ 
+ # For enableInventor
+ , coin3d
+ , soxt
+-, libXpm ? null
++, libXpm
+ 
+ # For enableQT, enableXM, enableOpenGLX11, enableRaytracerX11.
+-, libGLU_combined ? null
+-, xlibsWrapper ? null
+-, libXmu ? null
++, libGLU_combined
++, xlibsWrapper
++, libXmu
  }:
  
-+let
-+  # g4py does not support MT and will fail to build against MT geant
-+  geant4_nomt = geant4.override { enableMultiThreading = false; };
-+in
-+
- stdenv.mkDerivation rec {
--  inherit (geant4) version src;
-+  inherit (geant4_nomt) version src;
-   name = "g4py-${version}";
- 
--  # ./configure overwrites $PATH, which clobbers everything.
--  patches = [ ./configure.patch ];
--  patchFlags = "-p0";
+-# G4persistency library with support for GDML
+-assert enableGDML -> xercesc != null;
 -
--  configurePhase = ''
--    export PYTHONPATH=$PYTHONPATH:${geant4}/lib64:$prefix
-+  sourceRoot = "geant4.10.04.p01/environments/g4py";
+-# If enableQT, Qt4/5 User Interface and Visualization drivers.
+-assert enableQT -> qt != null;
+-
+-# Motif User Interface and Visualisation drivers.
+-assert enableXM -> motif != null;
+-
+-# OpenGL/X11 User Interface and Visualisation drivers.
+-assert enableQT || enableXM || enableOpenGLX11 || enableRaytracerX11 -> libGLU_combined   != null;
+-assert enableQT || enableXM || enableOpenGLX11 || enableRaytracerX11 -> xlibsWrapper    != null;
+-assert enableQT || enableXM || enableOpenGLX11 || enableRaytracerX11 -> libXmu != null;
+-assert enableInventor -> libXpm != null;
+-
+ stdenv.mkDerivation rec {
+   version = "10.4.1";
+   name = "geant4-${version}";
+@@ -82,7 +67,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ clhep expat zlib libGLU_combined xlibsWrapper libXmu ]
+     ++ stdenv.lib.optionals enableGDML [ xercesc ]
+     ++ stdenv.lib.optionals enableXM [ motif ]
+-    ++ stdenv.lib.optionals enableQT [ qt ]
++    ++ stdenv.lib.optionals enableQT [ qtbase ]
+     ++ stdenv.lib.optionals enableInventor [ libXpm coin3d soxt ];
  
--    source ${geant4}/share/Geant4-*/geant4make/geant4make.sh
--    cd environments/g4py
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ geant4_nomt xercesc boost python ];
+   postFixup = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2452b73f9610..e8152077633f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21286,26 +21286,7 @@ with pkgs;
  
--    ./configure linux64 --prefix=$prefix \
--                        --with-g4install-dir=${geant4} \
--                        --with-python-incdir=${python}/include/python${python.majorVersion} \
--                        --with-python-libdir=${python}/lib \
--                        --with-boost-incdir=${boost.dev}/include \
--                        --with-boost-libdir=${boost.out}/lib
--  '';
-+  GEANT4_INSTALL = geant4_nomt;
+   fastnlo = callPackage ../development/libraries/physics/fastnlo { };
  
-   enableParallelBuilding = true;
--  buildInputs = [ geant4 boost python ];
+-  geant4 = callPackage ../development/libraries/physics/geant4 {
+-    enableMultiThreading = true;
+-    enableG3toG4         = false;
+-    enableInventor       = false;
+-    enableGDML           = false;
+-    enableQT             = false;
+-    enableXM             = false;
+-    enableOpenGLX11      = true;
+-    enableRaytracerX11   = false;
+-
+-    # Optional system packages, otherwise internal GEANT4 packages are used.
+-    clhep = null;
+-    zlib  = null;
+-
+-    # For enableGDML.
+-    xercesc = null;
+-
+-    # For enableQT.
+-    qt = null; # qt4SDK or qt5SDK
+-  };
++  geant4 = libsForQt5.callPackage ../development/libraries/physics/geant4 { };
  
-   setupHook = ./setup-hook.sh;
+   cernlib = callPackage ../development/libraries/physics/cernlib { };
  
