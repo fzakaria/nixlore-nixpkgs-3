@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyncall: init at 1.0
-Date: Wed, 16 May 2018 15:52:29 +0000
-Message-ID: <40596.merged.1526485949@nixpkgs.nixlore.dev>
-In-Reply-To: <40596@nixpkgs.nixlore.dev>
-References: <40596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook 0.1.5 -> 0.1.7
+Date: Wed, 16 May 2018 16:00:33 +0000
+Message-ID: <40580.merged.1526486433@nixpkgs.nixlore.dev>
+In-Reply-To: <40580@nixpkgs.nixlore.dev>
+References: <40580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40596
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40580
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bbe4e96188d962cd0e69e37c0f7976490d4bb63.
+Merged into master as 978845967858c9edb544484bc97d152bc2ffab44.
