@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtchan: init at v0.100
-Date: Tue, 15 May 2018 23:13:35 +0000
-Message-ID: <40471.c389343696@nixpkgs.nixlore.dev>
-In-Reply-To: <40471@nixpkgs.nixlore.dev>
-References: <40471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
+Date: Wed, 16 May 2018 00:17:37 +0000
+Message-ID: <40529.c389354938@nixpkgs.nixlore.dev>
+In-Reply-To: <40529@nixpkgs.nixlore.dev>
+References: <40529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40471#issuecomment-389343696
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#issuecomment-389354938
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't, that's why I manually specified the `installPhase`.
-As for Darwin not building, I'll just set the platform to linux.
+@srhb well, saner name doesn't get me out of the obligation of actually documenting this in the manual!
