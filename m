@@ -1,23 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Pauan" <Pauan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minor improvement to nix installation instructions
-Date: Wed, 16 May 2018 04:07:28 +0000
-Message-ID: <40521.rc188498228@nixpkgs.nixlore.dev>
-In-Reply-To: <40521.rc188124341@nixpkgs.nixlore.dev>
-References: <40521@nixpkgs.nixlore.dev> <40521.rc188124341@nixpkgs.nixlore.dev>
+Subject: Re: Completely freezes when shutting down / rebooting / logging out
+Date: Wed, 16 May 2018 04:37:03 +0000
+Message-ID: <40388.c389391916@nixpkgs.nixlore.dev>
+In-Reply-To: <40388@nixpkgs.nixlore.dev>
+References: <40388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40521#discussion_r188498228
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388#issuecomment-389391916
+X-GitHub-Login: Pauan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing-from-other-distro.xml b/nixos/doc/manual/installation/installing-from-other-distro.xml
-> @@ -47,7 +47,7 @@
->      Short version:
->     </para>
->  <screen>
-> -$ bash &lt;(curl https://nixos.org/nix/install)
-> +$ curl https://nixos.org/nix/install | bash
+@coretemp Indeed, I am aware of the risks of using unstable. I was not blaming anyone. And if nobody used unstable, who would find these bugs before they hit stable?
 
-It should support generic sh. This matches the instruction on https://nixos.org/nix/.
+Though I'm a little confused: it seems like my problem is with the kernel (it happens even with X disabled), so what does that have to do with Intel?
+
+----
+
+I will try out 18.03 (stable) and see if that fixes the problem.
