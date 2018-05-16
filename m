@@ -1,71 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: fix build on aarch64 with version >= 60
-Date: Wed, 16 May 2018 19:19:42 +0000
-Message-ID: <40610.patch.780d122d7274@nixpkgs.nixlore.dev>
-In-Reply-To: <40610@nixpkgs.nixlore.dev>
-References: <40610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iasl: 20180313 -> 20180508, temporary fix for upstream issue #387
+Date: Wed, 16 May 2018 19:22:57 +0000
+Message-ID: <40608.c389636167@nixpkgs.nixlore.dev>
+In-Reply-To: <40608@nixpkgs.nixlore.dev>
+References: <40608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40610/commits/780d122d727423542213b202f5efe8d1cc3d3a2a
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608#issuecomment-389636167
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The firefox build fails with an error referring to ssse2 which doesn't
-exist on aarch64.
----
- .../networking/browsers/firefox/common.nix             |  4 +++-
- .../networking/browsers/firefox/packages.nix           | 10 ++++++++--
- 2 files changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5b88a61afce6..9a3da4307146 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -28,7 +28,9 @@
- # WARNING: NEVER set any of the options below to `true` by default.
- # Set to `privacySupport` or `false`.
- 
--, webrtcSupport ? !privacySupport
-+# webrtcSupport breaks the aarch64 build on version >= 60.
-+# https://bugzilla.mozilla.org/show_bug.cgi?id=1434589
-+, webrtcSupport ? (if lib.versionAtLeast version "60" && stdenv.isAarch64 then false else !privacySupport)
- , geolocationSupport ? !privacySupport
- , googleAPISupport ? geolocationSupport
- , crashreporterSupport ? false
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 33bdb62929e6..35a818dd6c96 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -12,6 +12,12 @@ let
-     ./fix-pa-context-connect-retval.patch
-   ];
- 
-+  firefox60_aarch64_skia_patch = fetchpatch {
-+      name = "aarch64-skia.patch";
-+      url = https://src.fedoraproject.org/rpms/firefox/raw/8cff86d95da3190272d1beddd45b41de3148f8ef/f/build-aarch64-skia.patch;
-+      sha256 = "11acb0ms4jrswp7268nm2p8g8l4lv8zc666a5bqjbb09x9k6b78k";
-+  };
-+
- in
- 
- rec {
-@@ -26,7 +32,7 @@ rec {
- 
-     patches = nixpkgsPatches ++ [
-       ./no-buildconfig.patch
--    ];
-+    ] ++ lib.optional stdenv.isAarch64 firefox60_aarch64_skia_patch;
- 
-     meta = {
-       description = "A web browser built from Firefox source tree";
-@@ -68,7 +74,7 @@ rec {
- 
-     patches = nixpkgsPatches ++ [
-       ./no-buildconfig.patch
--    ];
-+    ] ++ lib.optional stdenv.isAarch64 firefox60_aarch64_skia_patch;
- 
-     meta = firefox.meta // {
-       description = "A web browser built from Firefox Extended Support Release source tree";
+d2f2132 can be cherry-picked back into master if we want btw
