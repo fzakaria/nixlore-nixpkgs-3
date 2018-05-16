@@ -1,22 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 4.8.0 -> 4.10.0
-Date: Wed, 16 May 2018 19:08:10 +0000
-Message-ID: <40603.c389631925@nixpkgs.nixlore.dev>
-In-Reply-To: <40603@nixpkgs.nixlore.dev>
-References: <40603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pacvim: init at 2018-05-16
+Date: Wed, 16 May 2018 19:11:42 +0000
+Message-ID: <40607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40603#issuecomment-389631925
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40607
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40603&attempt_id=58614a1d-bbf7-426a-a257-b804a3e4e29e)
+###### Motivation for this change
+Seen [on reddit](https://www.reddit.com/r/programming/comments/8jq5sl/a_cli_game_to_learn_vim/)
 
-Attempted: mattermost
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/m44grvcwkvfxizcyyzfczfxm09ym5fb8-mattermost-4.10.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40607
+base-commit: f3fcf1b0a9b0398620b5fa9b40268ef651aa373e
