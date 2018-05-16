@@ -1,24 +1,32 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/auto-patchelf: Various fixes
-Date: Wed, 16 May 2018 17:32:12 +0000
-Message-ID: <40598.c389602163@nixpkgs.nixlore.dev>
-In-Reply-To: <40598@nixpkgs.nixlore.dev>
-References: <40598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avocode: 2.26.0 -> 2.26.1
+Date: Wed, 16 May 2018 17:49:11 +0000
+Message-ID: <40601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40598#issuecomment-389602163
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40601
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig The fixup of the runtime dependencies is something I am not sure about anymore. From the nixpkgs manual:
-> All packages within the runtimeDependencies environment variable are unconditionally added to executables, which is useful for programs that use dlopen(3) to load libraries at runtime.
+###### Motivation for this change
+Upgrade avocode from 2.26.0 to 2.26.1 and cleanup `postFixup`
 
-So I am basically breaking this use case - they are not added unconditionally, but only when the .so is needed. I could introduce a new variable, or do you see any way to fix my use case? To elaborate my use case more clearly:
+###### Things done
 
-### My use case
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I have a package (Citrix icaclient) that is distributed in binary form only, and that has a lot of .so and executable files. So instead of calling `patchelf` for every file with the correct packages, this hook seems to automate this work by giving it a list of all packages that **could** contain the .so files, so the rpath for each individual file is built on the dependencies a file needs.
+---
 
-The only other location where `runtimeDependencies` is used seems to be cudatoolkit, but the package doesn't add this hook so I guess it's never run anyway.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40601
+base-commit: 136f1c470665a9328bb4120f3a4d9af774dadb2d
