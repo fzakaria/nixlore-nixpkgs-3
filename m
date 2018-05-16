@@ -1,35 +1,34 @@
-From: "udono" <udono@users.noreply.github.com>
+From: "Udo Spallek" <udono@virtual-things.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix/tryton update
-Date: Wed, 16 May 2018 18:34:32 +0000
-Message-ID: <40606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] udono: Add myself to maintainer list
+Date: Wed, 16 May 2018 18:34:33 +0000
+Message-ID: <40606.patch.0f8749b092d8@nixpkgs.nixlore.dev>
+In-Reply-To: <40606@nixpkgs.nixlore.dev>
+References: <40606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40606/commits/0f8749b092d8b28c91255546892d7af6643ff617
 X-GitHub-Login: udono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Tryton client (tryton) and server (trytond) package to new upstream release 4.8 last maintained by @johbo .
-Add all extra dependencies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-used instead `nox-review pr 40606`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40606
-base-commit: 641a62305305692c294ab3f67c597bc90067a667
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 790b72c039e3..9fa89838d164 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3895,6 +3895,11 @@
+     github = "typetetris";
+     name = "Eric Wolf";
+   };
++  udono = {
++    email = "udono@virtual-things.biz";
++    github = "udono";
++    name = "Udo Spallek";
++  };
+   unode = {
+     email = "alves.rjc@gmail.com";
+     github = "unode";
