@@ -1,35 +1,19 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "johnae" <johnae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iasl: Temporary fix for acpica/acpica/#387
-Date: Wed, 16 May 2018 19:13:30 +0000
-Message-ID: <40608.patch.482a41f025a2@nixpkgs.nixlore.dev>
-In-Reply-To: <40608@nixpkgs.nixlore.dev>
-References: <40608@nixpkgs.nixlore.dev>
+Subject: Re: staruml: unable to load old files, broken devtools, locale warnings
+Date: Wed, 16 May 2018 19:14:42 +0000
+Message-ID: <40585.c389633797@nixpkgs.nixlore.dev>
+In-Reply-To: <40585@nixpkgs.nixlore.dev>
+References: <40585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608/commits/482a41f025a275d2f60f3d0067ca30912f146ee6
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40585#issuecomment-389633797
+X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/iasl/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I have the same or similar error when trying to load libsystemd.so dynamically. This problem wasn't present when using libsystemd 237. This is what I see:
 
-diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
-index 6cf4c85fb200..a514672016f6 100644
---- a/pkgs/development/compilers/iasl/default.nix
-+++ b/pkgs/development/compilers/iasl/default.nix
-@@ -9,7 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1n7lqmv77kg28drahvxzybwl9v4hzwi8i7xkpgliclfcp5ff909b";
-   };
- 
--  NIX_CFLAGS_COMPILE = "-O3";
-+  NIX_CFLAGS_COMPILE = [
-+    "-O3"
-+    # See: https://github.com/acpica/acpica/issues/387:
-+    "-Wno-error=format-overflow"
-+  ];
- 
-   buildFlags = "iasl";
- 
+```
+lib/systemd-journal.moon:3: /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libc.so.6: version `GLIBC_2.27' not found (required by /nix/store/izpra5d6slpacbq8mgx5vanz5axv9fny-systemd-238-lib/lib/libsystemd.so)
+```
