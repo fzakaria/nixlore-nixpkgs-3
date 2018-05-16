@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpack: fix up broken paths
-Date: Wed, 16 May 2018 13:29:55 +0000
-Message-ID: <40591.c389518847@nixpkgs.nixlore.dev>
-In-Reply-To: <40591@nixpkgs.nixlore.dev>
-References: <40591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm6: default to gcc7 instead of gcc8
+Date: Wed, 16 May 2018 13:42:49 +0000
+Message-ID: <40592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40591#issuecomment-389518847
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40592
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40591&attempt_id=08f48a19-e6cd-497f-b51c-614fa7fcbdd8)
+###### Motivation for this change
 
-Attempted: mpack
+See https://hydra.nixos.org/build/73839948
 
-Partial log (click to expand)
-```
-moving /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/man to /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6
-shrinking /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/bin/munpack
-shrinking /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/bin/mpack
-gzipping man pages under /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/share/man/
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6/bin
-patching script interpreter paths in /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6
-checking for references to /build in /nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6...
-/nix/store/266q7kpnsa7whalf4hlrlxdk5lhs1cjx-mpack-1.6
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40592
+base-commit: da5a692fcd561f690fe46807de179c85e7f75263
