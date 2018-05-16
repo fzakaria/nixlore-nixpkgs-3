@@ -1,15 +1,15 @@
-From: "Pauan" <Pauan@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Completely freezes when shutting down / rebooting / logging out
-Date: Wed, 16 May 2018 05:51:52 +0000
-Message-ID: <40388.c389402511@nixpkgs.nixlore.dev>
-In-Reply-To: <40388@nixpkgs.nixlore.dev>
-References: <40388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.6 -> 1.8.6-20180501-git, switch to fetchFromGitHub
+Date: Wed, 16 May 2018 05:54:19 +0000
+Message-ID: <40415.merged.1526450059@nixpkgs.nixlore.dev>
+In-Reply-To: <40415@nixpkgs.nixlore.dev>
+References: <40415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388#issuecomment-389402511
-X-GitHub-Login: Pauan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40415
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just now tested 18.03.132336.ef74cafd3e5 (from https://nixos.org/nixos/download.html), and I get the exact same problem.
+Merged into master as 0b439d8d7d423cf8adfc489dc3cfbd7d935fb5e3.
