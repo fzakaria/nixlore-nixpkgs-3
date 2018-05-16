@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] geant4 overhaul
-Date: Wed, 16 May 2018 23:20:20 +0000
-Message-ID: <40618.c389695902@nixpkgs.nixlore.dev>
-In-Reply-To: <40618@nixpkgs.nixlore.dev>
-References: <40618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.1.2 -> 5.1.3
+Date: Wed, 16 May 2018 23:23:18 +0000
+Message-ID: <40621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-389695902
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40621
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=a8365844-4684-4ed4-8b86-5ec9188a8245)
+###### Motivation for this change
+Bugfix for Firefox in [the latest release](https://github.com/grafana/grafana/releases/tag/v5.1.3)
 
-Attempted: g4py, geant4
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash ../libtool --tag CXX --tag disable-shared   --mode=compile /build/build/./gcc/xgcc -shared-libgcc -B/build/build/./gcc -nostdinc++ -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib    -I/build/gcc-7.3.0/libstdc++-v3/../libgcc -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include/aarch64-unknown-linux-gnu -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include -I/build/gcc-7.3.0/libstdc++-v3/libsupc++   -prefer-pic -D_GLIBCXX_SHARED -fno-implicit-templates -Wall -Wextra -Wwrite-strings -Wcast-qual -Wabi  -fdiagnostics-show-location=once    -ffunction-sections -fdata-sections  -frandom-seed=new_opa.lo -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib  -std=gnu++1z -c ../../../../gcc-7.3.0/libstdc++-v3/libsupc++/new_opa.cc
-/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash ../libtool --tag CXX --tag disable-shared   --mode=compile /build/build/./gcc/xgcc -shared-libgcc -B/build/build/./gcc -nostdinc++ -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib    -I/build/gcc-7.3.0/libstdc++-v3/../libgcc -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include/aarch64-unknown-linux-gnu -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include -I/build/gcc-7.3.0/libstdc++-v3/libsupc++   -prefer-pic -D_GLIBCXX_SHARED -fno-implicit-templates -Wall -Wextra -Wwrite-strings -Wcast-qual -Wabi  -fdiagnostics-show-location=once    -ffunction-sections -fdata-sections  -frandom-seed=new_opant.lo -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib  -std=gnu++1z -c ../../../../gcc-7.3.0/libstdc++-v3/libsupc++/new_opant.cc
-/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash ../libtool --tag CXX --tag disable-shared   --mode=compile /build/build/./gcc/xgcc -shared-libgcc -B/build/build/./gcc -nostdinc++ -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib    -I/build/gcc-7.3.0/libstdc++-v3/../libgcc -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include/aarch64-unknown-linux-gnu -I/build/build/aarch64-unknown-linux-gnu/libstdc++-v3/include -I/build/gcc-7.3.0/libstdc++-v3/libsupc++   -prefer-pic -D_GLIBCXX_SHARED -fno-implicit-templates -Wall -Wextra -Wwrite-strings -Wcast-qual -Wabi  -fdiagnostics-show-location=once    -ffunction-sections -fdata-sections  -frandom-seed=new_opva.lo -O2 -I/nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -B/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib/ -idirafter /nix/store/2f7lbnlwa8hrn1b25cl3cv5jaxln6s53-glibc-2.27-dev/include -idirafter /nix/store/vb30lb3gcacx271d0zkp8wxka738fh85-gcc-7.3.0/lib/gcc/aarch64-unknown-linux-gnu/7.3.0/include-fixed -Wl,-rpath,/nix/store/b2iddxg0z4dwffz4pldxs7255f1z2wzw-gfortran-7.3.0-lib/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-rpath -Wl,/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib -Wl,-L/nix/store/14wyhz52r2fz8gxjrjk3h7gr1h1qpb0j-glibc-2.27/lib  -std=gnu++1z -c ../../../../gcc-7.3.0/libstdc++-v3/libsupc++/new_opva.cc
-building of '/nix/store/ik5ndd18iwq6g8bb97s035liaw188r36-gfortran-7.3.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/9qqxyydncd109mwlr3i43lr564z37ysk-gfortran-wrapper-7.3.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/2327nfjq44klykfhl5lp1zhm4lcks23p-openblas-0.2.20.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s24x3cf3aq3r4pq7iw7zh9vhhii4vfqm-python2.7-numpy-1.14.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ikw6kmwcdbsdv8wa7w38jkvq56j76b8k-boost-1.66_0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/h8p76k8rvhqjwwnbq9q9l4v1z9n4apn3-g4py-10.4.1.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/h8p76k8rvhqjwwnbq9q9l4v1z9n4apn3-g4py-10.4.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40621
+base-commit: e3b3eac630b686dac89895eab6a4d9245362d5f4
