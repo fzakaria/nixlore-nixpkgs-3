@@ -1,56 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos sedutil: module for setting up kernel parameters
-Date: Wed, 16 May 2018 04:24:46 +0000
-Message-ID: <40581.patch.c33d8f3d6dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <40581@nixpkgs.nixlore.dev>
-References: <40581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: add support for hidpi mode
+Date: Wed, 16 May 2018 04:34:42 +0000
+Message-ID: <40579.c389391611@nixpkgs.nixlore.dev>
+In-Reply-To: <40579@nixpkgs.nixlore.dev>
+References: <40579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40581/commits/c33d8f3d6dd4fbf5fc943187e75a3bad15e9e3e8
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40579#issuecomment-389391611
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix      |  1 +
- nixos/modules/programs/sedutil.nix | 18 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 nixos/modules/programs/sedutil.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40579&attempt_id=5d4d980b-0138-43a3-9485-89f3118349d0)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e7f28c670bed..adaab86b3af6 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -100,6 +100,7 @@
-   ./programs/qt5ct.nix
-   ./programs/rootston.nix
-   ./programs/screen.nix
-+  ./programs/sedutil.nix
-   ./programs/slock.nix
-   ./programs/shadow.nix
-   ./programs/shell.nix
-diff --git a/nixos/modules/programs/sedutil.nix b/nixos/modules/programs/sedutil.nix
-new file mode 100644
-index 000000000000..7efc80f4abba
---- /dev/null
-+++ b/nixos/modules/programs/sedutil.nix
-@@ -0,0 +1,18 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs.sedutil;
-+
-+in {
-+  options.programs.sedutil.enable = mkEnableOption "sedutil";
-+
-+  config = mkIf cfg.enable {
-+    boot.kernelParams = [
-+      "libata.allow_tpm=1"
-+    ];
-+
-+    environment.systemPackages = with pkgs; [ sedutil ];
-+  };
-+}
+Attempted: sddm
+
+Partial log (click to expand)
+```
+  /nix/store/m35k1sqhwhv8qsc4klh6s9a6383c2jbn-qtsvg-5.10.1-bin
+  /nix/store/qf0dffnsvri4k6asy65yd3h43d81q1sg-qtsvg-5.10.1
+  /nix/store/rk0vw8cls6h8b6q34vfiihag3k96v464-sddm-0.17.0
+copying path '/nix/store/3cs8nx00ny4hp09djbpp7mq42aqjqmhi-qtdeclarative-5.10.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/qf0dffnsvri4k6asy65yd3h43d81q1sg-qtsvg-5.10.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/bfjsc9n81ng11bkzqkffpm0h51222g5i-qtxmlpatterns-5.10.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/m35k1sqhwhv8qsc4klh6s9a6383c2jbn-qtsvg-5.10.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/fqq12lc3bq67d782bn6hxn471kg9jjff-qtdeclarative-5.10.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/rk0vw8cls6h8b6q34vfiihag3k96v464-sddm-0.17.0' from 'https://cache.nixos.org'...
+/nix/store/rk0vw8cls6h8b6q34vfiihag3k96v464-sddm-0.17.0
+```
