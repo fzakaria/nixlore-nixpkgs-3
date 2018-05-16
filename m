@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongodb-compass: init at 1.13.1
-Date: Wed, 16 May 2018 19:37:52 +0000
-Message-ID: <40199.c389640495@nixpkgs.nixlore.dev>
+Date: Wed, 16 May 2018 19:38:01 +0000
+Message-ID: <40199.c389640528@nixpkgs.nixlore.dev>
 In-Reply-To: <40199@nixpkgs.nixlore.dev>
 References: <40199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40199#issuecomment-389640495
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40199#issuecomment-389640528
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mongodb-compass
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40199&attempt_id=3d9a2f14-2521-411c-90bc-69b67d9fadca)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: mongodb-compass
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
