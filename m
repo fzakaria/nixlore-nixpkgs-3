@@ -1,26 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proposal/idea: setup-hook that scans for "unexpected" NT_GNU_ABI_TAG values
-Date: Wed, 16 May 2018 03:01:29 +0000
-Message-ID: <40578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sddm: add support for hidpi mode
+Date: Wed, 16 May 2018 04:18:20 +0000
+Message-ID: <40579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40578
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40579
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After investigating #38832, I thought it would be nice to learn from this ("fool me once, shame on you; fool me twice, shame on me") and do at least the simple thing of adding a setup-hook that checks that none of the ELF files (executables/shared libraries) produced by our builds has an unexpected requirement re:kernel minimum version.
+This doesn't actually work yet as sddm 0.17 is slightly broken but it will from 0.18 so we might as well get ready for it and this doesn't break anything.
 
-Probably wouldn't be too hard to put together, does this sound like a good idea?
+References:
+  1. https://github.com/sddm/sddm/issues/894
+  2. https://github.com/sddm/sddm/pull/992
 
-Not sure how likely this is to be a problem again, but if nothing else would be nice to ensure we don't have this already in other packages and to avoid regressing in the future :).
+###### Things done
 
-Just wanted to make a note of this to get some feedback about this, before I forgot it entirely :).
-
-If it sounds good I can look into it, but am happy to let someone else do so if you're interested :).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40578
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40579
+base-commit: a0f7ee0e60c27b2759ff64c43836f9ec09aac914
