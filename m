@@ -1,28 +1,43 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross-compiling Clang fails because clang-tblgen must be run.
-Date: Wed, 16 May 2018 18:26:55 +0000
-Message-ID: <40602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: 4.8.0 -> 4.10.0
+Date: Wed, 16 May 2018 18:28:21 +0000
+Message-ID: <40603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40602
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40603
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Like LLVM (see https://github.com/NixOS/nixpkgs/issues/39170), clang needs a tblgen binary that's both built and run at package build time, and this is problematic for cross-compiling clang itself for the same reasons. Unfortunately, unlike llvm-tblgen, clang-tblgen is not installed by clang's build system.
+###### Motivation for this change
 
-There was a patch upstream to fix this:
+1. new version
+2. We were compiling the server and then overwriting it with a binary from the binary distribution. See https://github.com/NixOS/nixpkgs/pull/39876 for details.
 
-https://reviews.llvm.org/D10916#change-9P8m0KkVhKUz
+In the future, we should figure out how to build the webapp instead of using the binary distribution. I attempted this and opened this issue regarding building the webapp:
 
-But it was rejected on the premise that clang-tblgen isn't useful for anything other than building clang. Given this, I'm not sure what upstream views as the "right" way to cross-compile clang. Perhaps you're meant to just build a native clang-tblgen manually and use that?
+https://github.com/mattermost/mattermost-server/issues/8806
 
-As a workaround we could apply the rejected makefile patch so that clang-tblgen gets installed, then use `${buildPackages.clang}/bin/clang-tblgen` when `buildPlatform != hostPlatform`.
+cc @Mic92 for review
 
-### Steps to reproduce
-In nixpkgs master: `nix-build -E "with import ./default.nix {crossSystem = (import ./lib).systems.examples.aarch64-multiplatform;}; llvmPackages_5.clang"`
+###### Things done
+
+- [x] rewrote derivation as two separate derivations combined with buildEnv
+- [x] tested NixOS service
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40602
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40603
+base-commit: 136f1c470665a9328bb4120f3a4d9af774dadb2d
