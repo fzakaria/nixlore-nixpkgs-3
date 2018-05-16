@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 0.13
-Date: Wed, 16 May 2018 17:41:16 +0000
-Message-ID: <40525.c389604995@nixpkgs.nixlore.dev>
-In-Reply-To: <40525@nixpkgs.nixlore.dev>
-References: <40525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix some GHC dependencies on iOS
+Date: Wed, 16 May 2018 17:44:51 +0000
+Message-ID: <40393.rc188713680@nixpkgs.nixlore.dev>
+In-Reply-To: <40393.rc187785082@nixpkgs.nixlore.dev>
+References: <40393@nixpkgs.nixlore.dev> <40393.rc187785082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-389604995
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40393#discussion_r188713680
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this breaks the build of tensorflow and would require us to bump it to 1.8  according to discussion in #40205 . I'd rather wait for someone familiar with tensorflow to test if 1.8 really works before we merge this.
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+> @@ -1,14 +1,18 @@
+>  { stdenv, appleDerivation }:
+>  
+>  appleDerivation {
+> -  preConfigure = "cd libiconv";
+> +  preConfigure = "cd libiconv" #TODO: This `cd` should be in postUnpack, not preConfigure; otherwise, autoreconfHook breaks
+
+You could do `hostPlatofrm.isiOS`. This is already a Darwin-specific version of libiconv.
