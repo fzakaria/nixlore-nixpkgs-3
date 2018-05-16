@@ -1,15 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kerberos_server: allow choosing MIT or Heimdal
-Date: Sun, 13 May 2018 10:40:40 +0000
-Message-ID: <31832.c388617370@nixpkgs.nixlore.dev>
-In-Reply-To: <31832@nixpkgs.nixlore.dev>
-References: <31832@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade to 18.03pre120540.b8f7027360 breaks Xorg under VirtualBox
+Date: Wed, 16 May 2018 20:01:22 +0000
+Message-ID: <31889.c389647187@nixpkgs.nixlore.dev>
+In-Reply-To: <31889@nixpkgs.nixlore.dev>
+References: <31889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832#issuecomment-388617370
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31889#issuecomment-389647187
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, seems I can't start borg tests. @matthewbauer could you please test it again and merge if possible?
+Is this still an issue on 18.03? IIRC we included a fix for this.
