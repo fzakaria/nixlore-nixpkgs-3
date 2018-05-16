@@ -1,19 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] top-level: build winePackages on Hydra
-Date: Wed, 16 May 2018 23:07:53 +0000
-Message-ID: <40620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] top-level: build winePackages on Hydra
+Date: Wed, 16 May 2018 23:07:54 +0000
+Message-ID: <40620.patch.570b1e52c68c@nixpkgs.nixlore.dev>
+In-Reply-To: <40620@nixpkgs.nixlore.dev>
+References: <40620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40620/commits/570b1e52c68cf7e3e70dd653c38648af1eeb353d
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use case: I would like to work around https://bugs.winehq.org/show_bug.cgi?id=41930, and that requires Wine build with `openglSupport = false;`. That currently means I have to build Wine. It would be neat to be able to use `winePackages.minimal` from cache.
-
-The same concern largely applies to `wineUnstable`, which is the latest development release of Wine without experimental staging patches on top of it. Staging breaks many apps (which is why those patches aren't merged upstream), but some crucial fix might have been merged recently and is not in stable yet. (This, for example, applies to The Sims 4).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40620
-base-commit: e3b3eac630b686dac89895eab6a4d9245362d5f4
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb7059212f4b..76ef39d5c6eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21209,7 +21209,7 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  winePackages = rec {
++  winePackages = recurseIntoAttrs rec {
+     minimal = callPackage ../misc/emulators/wine {
+       wineRelease = config.wine.release or "stable";
+       wineBuild = config.wine.build or "wine32";
