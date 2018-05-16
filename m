@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fac: 1.0.4 -> 1.1.0
-Date: Wed, 16 May 2018 15:47:04 +0000
-Message-ID: <40597.c389568033@nixpkgs.nixlore.dev>
-In-Reply-To: <40597@nixpkgs.nixlore.dev>
-References: <40597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyncall: init at 1.0
+Date: Wed, 16 May 2018 15:47:50 +0000
+Message-ID: <40596.c389568309@nixpkgs.nixlore.dev>
+In-Reply-To: <40596@nixpkgs.nixlore.dev>
+References: <40596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40597#issuecomment-389568033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40596#issuecomment-389568309
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40597&attempt_id=9d51e007-69a9-4f59-af3e-1f6c0b61ce6b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40596&attempt_id=d36c0ee9-ee31-4749-9ec7-e799bf1490db)
 
-Attempted: fac
+Attempted: dyncall
 
 Partial log (click to expand)
 ```
-rmdir: failed to remove '/nix/store/111aks9gxyrvkdqsg4wyakz6yh3yy1b6-fac-1.1.0/share': Directory not empty
-gzipping man pages under /nix/store/6ckhv3yahf7bqdqzm9rx99wij11r1haf-fac-1.1.0-bin/share/man/
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6ckhv3yahf7bqdqzm9rx99wij11r1haf-fac-1.1.0-bin/bin
-patching script interpreter paths in /nix/store/6ckhv3yahf7bqdqzm9rx99wij11r1haf-fac-1.1.0-bin
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/111aks9gxyrvkdqsg4wyakz6yh3yy1b6-fac-1.1.0
-/nix/store/111aks9gxyrvkdqsg4wyakz6yh3yy1b6-fac-1.1.0/share/go/src/github.com/mkchoi212/fac/assets/doc/convert-to-man: interpreter directive changed from "/bin/sh -e" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh -e"
-/nix/store/111aks9gxyrvkdqsg4wyakz6yh3yy1b6-fac-1.1.0/share/go/src/github.com/mkchoi212/fac/fac-642a3ad/assets/doc/convert-to-man: interpreter directive changed from "/bin/sh -e" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh -e"
-/nix/store/6ckhv3yahf7bqdqzm9rx99wij11r1haf-fac-1.1.0-bin
+cp libdynload_s.a /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0/lib
+cp /build/dyncall-1.0/./dynload/dynload.h  /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0/include
+make[1]: Leaving directory '/build/dyncall-1.0/dynload'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0/lib
+patching script interpreter paths in /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0
+checking for references to /build in /nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0...
+/nix/store/wyhbk489cxxz1inql33n8kvdz86w2pas-dyncall-1.0
 ```
