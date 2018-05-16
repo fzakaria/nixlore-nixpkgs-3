@@ -1,31 +1,67 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sedutil: init at 1.15.1 and corresponding nixos module
-Date: Wed, 16 May 2018 04:24:44 +0000
-Message-ID: <40581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sedutil: init at 1.15.1
+Date: Wed, 16 May 2018 04:24:45 +0000
+Message-ID: <40581.patch.517589f1ffdb@nixpkgs.nixlore.dev>
+In-Reply-To: <40581@nixpkgs.nixlore.dev>
+References: <40581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40581/commits/517589f1ffdbc549a812afeee0163d8eb0f3fd0c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/sedutil/default.nix | 28 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/sedutil/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40581
-base-commit: a0f7ee0e60c27b2759ff64c43836f9ec09aac914
+diff --git a/pkgs/tools/security/sedutil/default.nix b/pkgs/tools/security/sedutil/default.nix
+new file mode 100644
+index 000000000000..343992a6322f
+--- /dev/null
++++ b/pkgs/tools/security/sedutil/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  name = "sedutil-${version}";
++  version = "1.15.1";
++
++  src = fetchFromGitHub {
++    owner  = "Drive-Trust-Alliance";
++    repo   = "sedutil";
++    rev    = version;
++    sha256 = "0zg5v27vbrzzl2vqzks91zj48z30qgcshkqkm1g8ycnhi145l0mf";
++  };
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "DTA sedutil Self encrypting drive software";
++    homepage    = https://www.drivetrust.com;
++    license     = licenses.gpl3;
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98001c416fae..bc37c3572173 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -625,6 +625,8 @@ with pkgs;
+ 
+   ecdsautils = callPackage ../tools/security/ecdsautils { };
+ 
++  sedutil = callPackage ../tools/security/sedutil { };
++
+   elvish = callPackage ../shells/elvish { };
+ 
+   encryptr = callPackage ../tools/security/encryptr {
