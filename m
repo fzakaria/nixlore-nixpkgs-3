@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iasl: 20180313 -> 20180508, temporary fix for upstream issue #387
-Date: Wed, 16 May 2018 19:48:53 +0000
-Message-ID: <40608.c389643608@nixpkgs.nixlore.dev>
-In-Reply-To: <40608@nixpkgs.nixlore.dev>
-References: <40608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boogie: enable usage as a vim plugin
+Date: Wed, 16 May 2018 19:50:27 +0000
+Message-ID: <40612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608#issuecomment-389643608
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40612
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40608&attempt_id=3adda72d-5ad3-47a5-8575-bd89885a2dca)
+###### Motivation for this change
 
-Attempted: iasl
+have syntax highlighting for boogie files in vim.
 
-Partial log (click to expand)
-```
+cc @taktoa as maintainer
 
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
-shrinking /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508/bin/iasl
-strip is /nix/store/85wqgd5aj4g57g1fsrnmdbq4mf1kz957-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508/bin
-patching script interpreter paths in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
-checking for references to /build in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508...
-/nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40612
+base-commit: f3fcf1b0a9b0398620b5fa9b40268ef651aa373e
