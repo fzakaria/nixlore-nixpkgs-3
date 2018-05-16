@@ -1,17 +1,29 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: add doHpack (defaults to false)
-Date: Wed, 16 May 2018 16:15:18 +0000
-Message-ID: <40557.r120715035@nixpkgs.nixlore.dev>
-In-Reply-To: <40557@nixpkgs.nixlore.dev>
-References: <40557@nixpkgs.nixlore.dev>
+Subject: ATK gobject introspection broken on macOS
+Date: Wed, 16 May 2018 16:21:56 +0000
+Message-ID: <40599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40557#pullrequestreview-120715035
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40599
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not a fan of this addition. I am not aware of any single package in Nixpkgs that actually needs this feature, and user packages that do need it can easily achieve this functionality by calling `hpack` in the `preConfigure` hook. Therefore. I'd rather not add this feature to our generic builder.
+## Issue description
 
-I would prefer to have this feature as a re-usable combinator function in `haskell.lib`.
+Try running redshift-gtk & observe error.
+
+The ATK .gir location is incorrect. There is an @rpath in the path. It looks like it’s a meson issue.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40599
