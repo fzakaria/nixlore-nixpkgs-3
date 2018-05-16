@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 0.13
-Date: Wed, 16 May 2018 22:45:45 +0000
-Message-ID: <40525.c389689625@nixpkgs.nixlore.dev>
-In-Reply-To: <40525@nixpkgs.nixlore.dev>
-References: <40525@nixpkgs.nixlore.dev>
+Subject: Re: Add nix->plist serialization functions
+Date: Wed, 16 May 2018 23:44:52 +0000
+Message-ID: <40508.c389700033@nixpkgs.nixlore.dev>
+In-Reply-To: <40508@nixpkgs.nixlore.dev>
+References: <40508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-389689625
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40508#issuecomment-389700033
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it would also be acceptable to keep version 0.12 around until tensorflow gets upgraded
+This works for me:
+```
+with import <nixpkgs> {};
+writeText "test" (builtins.toJSON {
+  a = 0.33333333333333333333333333333333333;
+})
+```
+It truncates at like 6 digits, so not a real double I guess.
