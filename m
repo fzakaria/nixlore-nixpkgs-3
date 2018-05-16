@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "andreabedini" <andreabedini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
-Date: Wed, 16 May 2018 00:36:43 +0000
-Message-ID: <40529.c389357797@nixpkgs.nixlore.dev>
-In-Reply-To: <40529@nixpkgs.nixlore.dev>
-References: <40529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docker-pycreds: 0.2.2 -> 0.2.3
+Date: Wed, 16 May 2018 01:04:46 +0000
+Message-ID: <40498.c389361964@nixpkgs.nixlore.dev>
+In-Reply-To: <40498@nixpkgs.nixlore.dev>
+References: <40498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#issuecomment-389357797
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40498#issuecomment-389361964
+X-GitHub-Login: andreabedini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha oops sorry re:revert on my random branch O:).  Already dropped it on that branch, but the mention lives on! Silly github.
+@FRidh apologies, the correct name of the attribute (?) is "nixpkgs.pythonPackages.docker_pycreds"
