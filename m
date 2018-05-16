@@ -1,30 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proposal/idea: setup-hook that scans for "unexpected" NT_GNU_ABI_TAG values
-Date: Wed, 16 May 2018 18:29:46 +0000
-Message-ID: <40578.c389620064@nixpkgs.nixlore.dev>
-In-Reply-To: <40578@nixpkgs.nixlore.dev>
-References: <40578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: fix cross compiling for v4, v5, v6.
+Date: Wed, 16 May 2018 18:29:58 +0000
+Message-ID: <40604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40578#issuecomment-389620064
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40604
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, we have this hack in pkgs/development/libraries/glibc/common.nix which affects the numbers:
+###### Motivation for this change
+Allows LLVM versions 4, 5, and 6 to be cross-compiled by relying on `${buildPackages.llvmPackages.llvm}/bin/llvm-tblgen` when cross-compiling.
 
-oh yeah! Okay, tyvm for information.  That indeed probably explains the 3.2.0 paths-- and why I have so many :).
+###### Things done
 
-So would it be fair to say we currently require 3.2.0-esque kernels currently? (3.2.0+ OR heavily patched distribution kernels....?)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-How about this:
+---
 
-* ABI tags should be avoided as much as possible (can't be wrong if don't exist)
-* If set, should be <= 2.6.32 -- which may be changed in the future?
-
-I don't mean we simply strip them out, at least not without considering "why" they're set commonly-- in case there is an important reason.
-
-The inability to handle patched kernels elegantly is the consequence of this feature not really making sense for its intended purpose-- and why I'm advocating purging its use where possible.
-
-And of course it'd be nice to work everywhere, forever! :P.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40604
+base-commit: 14285a780627ff814c6f4dff773a1971845cd740
