@@ -1,62 +1,53 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xbmcPlugins.osmc-skin: init at 17.0.4
-Date: Wed, 16 May 2018 12:07:02 +0000
-Message-ID: <40588.patch.1edc7ae63917@nixpkgs.nixlore.dev>
-In-Reply-To: <40588@nixpkgs.nixlore.dev>
-References: <40588@nixpkgs.nixlore.dev>
+Subject: slimserver: indexing doesn't work
+Date: Wed, 16 May 2018 12:27:53 +0000
+Message-ID: <40589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40588/commits/1edc7ae63917ee28de05a0ec43ae550652e2af93
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40589
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/plugins.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  1 +
- 2 files changed, 23 insertions(+)
+## Issue description
+The slimserver service in NixOS 18.03 doesn't complete the indexing of
+media due to a missing dependency.
 
-diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index 01e134afee6f..f263182c6fc1 100644
---- a/pkgs/applications/video/kodi/plugins.nix
-+++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -338,4 +338,26 @@ rec {
- 
-     extraBuildInputs = [ zlib ];
-   };
-+
-+  osmc-skin = mkKodiPlugin rec {
-+
-+    plugin = "osmc-skin";
-+    namespace = "skin.osmc";
-+    version = "17.0.4";
-+
-+    src = fetchFromGitHub {
-+      owner = "osmc";
-+      repo = namespace;
-+      rev = "a9268937f49286bab9fb49de430b8aafd7a60a9e";
-+      sha256 = "1b3fm02annsq58pcfc985glrmh21rmqksdj3q8wn6gyza06jdf3v";
-+    };
-+
-+    meta = with stdenv.lib; {
-+      homepage = https://github.com/omsc/skin.osmc;
-+      description = "The default skin for OSMC";
-+      platforms = platforms.all;
-+      maintainers = with maintainers; [ worldofpeace ];
-+      license = licenses.cc-by-nc-sa-30;
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e269cbb956ac..ff810774b27b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18620,6 +18620,7 @@ with pkgs;
-       ++ optionals (config.kodi.enableHyperLauncher or false)
-            (with hyper-launcher; [ plugin service pdfreader ])
-       ++ optional (config.kodi.enableJoystick or false) joystick
-+      ++ optional (config.kodi.enableOSMCskin or false) osmc-skin
-       ++ optional (config.kodi.enableSVTPlay or false) svtplay
-       ++ optional (config.kodi.enableSteamController or false) steam-controller
-       ++ optional (config.kodi.enableSteamLauncher or false) steam-launcher
+### Steps to reproduce
+Enable slimserver by adding the following line to `configuration.nix`:
+
+```nix
+  services.slimserver.enable = true;
+```
+
+Then build & install this configuration. Then connect to the port 9000
+using a browser and configure the service to scan a directory
+containing some (audio) media files. In my installation the service
+aborts the scan with the following lines dumped to the log visible by
+running `journalctl -eu slimserver`:
+
+```
+[18-05-16 12:42:33.4502] main::main (331) Error: Failed when running main scan: [Can't locate Media/Scan.pm in @INC (you may need to install the Media::Scan module) ...
+BEGIN failed--compilation aborted at /nix/store/wm3zzp1j3x248kaa0kr4a2rlraqd1bln-perl-slimserver-7.9.0/Slim/Utils/Scanner/LMS.pm line 18.
+Compilation failed in require at /nix/store/wm3zzp1j3x248kaa0kr4a2rlraqd1bln-perl-slimserver-7.9.0/Slim/Media/MediaFolderScan.pm line 78.
+]
+[18-05-16 12:42:33.4506] main::main (332) Error: Skipping post-process & Not updating lastRescanTime!
+        (in cleanup) Internal error: Root Logger not initialized. at /nix/store/wm3zzp1j3x248kaa0kr4a2rlraqd1bln-perl-slimserver-7.9.0/lib/perl5/site_perl/Log/Log4perl/Logger.pm line 580.
+        (in cleanup) Internal error: Root Logger not initialized. at /nix/store/wm3zzp1j3x248kaa0kr4a2rlraqd1bln-perl-slimserver-7.9.0/lib/perl5/site_perl/Log/Log4perl/Logger.pm line 580
+```
+
+See also the discussion on the AUR package page at https://aur.archlinux.org/packages/logitechmediaserver/?comments=all
+
+## Technical details
+
+- system: `"x86_64-linux"`
+- host os: `Linux 4.15.18, NixOS, 18.03.132336.ef74cafd3e5 (Impala)`
+- multi-user?: `no`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.0.1`
+- channels(root): `"nixos-18.03.132336.ef74cafd3e5"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40589
