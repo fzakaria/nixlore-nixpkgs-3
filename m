@@ -1,19 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: init at 1.5.2
-Date: Wed, 16 May 2018 19:47:32 +0000
-Message-ID: <40575.c389643222@nixpkgs.nixlore.dev>
-In-Reply-To: <40575@nixpkgs.nixlore.dev>
-References: <40575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iasl: 20180313 -> 20180508, temporary fix for upstream issue #387
+Date: Wed, 16 May 2018 19:48:53 +0000
+Message-ID: <40608.c389643608@nixpkgs.nixlore.dev>
+In-Reply-To: <40608@nixpkgs.nixlore.dev>
+References: <40608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40575#issuecomment-389643222
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608#issuecomment-389643608
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually that's probably not needed. I think we need to make curl propagate in cargo:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40608&attempt_id=3adda72d-5ad3-47a5-8575-bd89885a2dca)
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/default-crate-overrides.nix#L22
+Attempted: iasl
 
-/cc @mic92
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
+shrinking /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508/bin/iasl
+strip is /nix/store/85wqgd5aj4g57g1fsrnmdbq4mf1kz957-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508/bin
+patching script interpreter paths in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
+checking for references to /build in /nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508...
+/nix/store/y1j2164fir52qvasvbwdlc9r8i3izpmq-iasl-20180508
+```
