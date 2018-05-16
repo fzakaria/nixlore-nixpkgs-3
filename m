@@ -1,52 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dyncall: install cmake modules, man pages, use upstream's preferred URL
-Date: Wed, 16 May 2018 21:11:20 +0000
-Message-ID: <40615.patch.c8996506e136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyncall: install cmake modules, man pages, use upstream's preferred URL
+Date: Wed, 16 May 2018 21:22:49 +0000
+Message-ID: <40615.c389670150@nixpkgs.nixlore.dev>
 In-Reply-To: <40615@nixpkgs.nixlore.dev>
 References: <40615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40615/commits/c8996506e136cc8cbe4131d2514b801ddca1a3b1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40615#issuecomment-389670150
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/dyncall/default.nix | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40615&attempt_id=3057fc7b-f909-4629-804c-be89fb87d8c0)
 
-diff --git a/pkgs/development/libraries/dyncall/default.nix b/pkgs/development/libraries/dyncall/default.nix
-index b60f61299f32..704f5c51c9c9 100644
---- a/pkgs/development/libraries/dyncall/default.nix
-+++ b/pkgs/development/libraries/dyncall/default.nix
-@@ -10,12 +10,26 @@ stdenv.mkDerivation rec {
-     sha256 = "d1b6d9753d67dcd4d9ea0708ed4a3018fb5bfc1eca5f37537fba2bc4f90748f2";
-   };
- 
--  doCheck = true;
--  checkTarget = "run-tests";
-+  # XXX: broken tests, failures masked, lets avoid crashing a bunch for now :)
-+  doCheck = false;
-+
-+  # install bits not automatically installed
-+  postInstall = ''
-+    # install cmake modules to make using dyncall easier
-+    # This is essentially what -DINSTALL_CMAKE_MODULES=ON if using cmake build
-+    # We don't use the cmake-based build since it installs different set of headers
-+    # (mostly fewer headers, but installs dyncall_alloc_wx.h "instead" dyncall_alloc.h)
-+    # and we'd have to patch the cmake module installation to not use CMAKE_ROOT anyway :).
-+    install -D -t $out/lib/cmake ./buildsys/cmake/Modules/Find*.cmake
-+
-+    # manpages are nice, install them
-+    # doing this is in the project's "ToDo", so check this when updating!
-+    install -D -t $out/share/man/man3 ./*/*.3
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Highly dynamic multi-platform foreign function call interface library";
--    homepage = http://dyncall.org;
-+    homepage = http://www.dyncall.org;
-     license = licenses.isc;
-     maintainers = with maintainers; [ dtzWill ];
-   };
+Attempted: dyncall
+
+Partial log (click to expand)
+```
+cp /build/dyncall-1.0/./dynload/dynload.h  /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0/include
+make[1]: Leaving directory '/build/dyncall-1.0/dynload'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0
+gzipping man pages under /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0/lib
+patching script interpreter paths in /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0
+checking for references to /build in /nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0...
+/nix/store/876j6af8jm8bms8vjz8rf71rh6x2x2y0-dyncall-1.0
+```
