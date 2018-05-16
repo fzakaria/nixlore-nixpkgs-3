@@ -1,32 +1,48 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Meghea Iulian" <iulian.meghea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avocode: 2.26.0 -> 2.26.1
-Date: Wed, 16 May 2018 17:49:11 +0000
-Message-ID: <40601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avocode: 2.26.0 -> 2.26.1
+Date: Wed, 16 May 2018 17:49:12 +0000
+Message-ID: <40601.patch.cff25e4b93f5@nixpkgs.nixlore.dev>
+In-Reply-To: <40601@nixpkgs.nixlore.dev>
+References: <40601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40601/commits/cff25e4b93f59f8775d2024454d6cfd139fb501f
 X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade avocode from 2.26.0 to 2.26.1 and cleanup `postFixup`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/avocode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40601
-base-commit: 136f1c470665a9328bb4120f3a4d9af774dadb2d
+diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
+index 7bcbc8f2e400..c1e2da20e548 100644
+--- a/pkgs/applications/graphics/avocode/default.nix
++++ b/pkgs/applications/graphics/avocode/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "avocode-${version}";
+-  version = "2.26.0";
++  version = "2.26.1";
+ 
+   src = fetchurl {
+     url = "https://media.avocode.com/download/avocode-app/${version}/avocode-${version}-linux.zip";
+-    sha256 = "11d3nlshyzh5aqf5vsvnjwhr9qn8a2kd848x0ylv91y9p9njgsl5";
++    sha256 = "0npwwz5m4klswc32fs82icpqqfx9v4786sksiwykj75dsznyv3x8";
+   };
+ 
+   libPath = stdenv.lib.makeLibraryPath (with xorg; with gnome2; [
+@@ -81,9 +81,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/avocode
+     for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/avocode
+-        patchelf --set-rpath ${libPath}:$out/ $file
++      patchelf --set-rpath ${libPath}:$out/ $file
+     done
+   '';
+ 
