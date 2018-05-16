@@ -1,27 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/auto-patchelf: Various fixes
-Date: Wed, 16 May 2018 20:26:05 +0000
-Message-ID: <40598.rc188760928@nixpkgs.nixlore.dev>
-In-Reply-To: <40598.rc188702493@nixpkgs.nixlore.dev>
-References: <40598@nixpkgs.nixlore.dev> <40598.rc188702493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iasl: 20180313 -> 20180508
+Date: Wed, 16 May 2018 20:36:00 +0000
+Message-ID: <40613.c389656857@nixpkgs.nixlore.dev>
+In-Reply-To: <40613@nixpkgs.nixlore.dev>
+References: <40613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40598#discussion_r188760928
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40613#issuecomment-389656857
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -156,9 +149,21 @@ autoPatchelf() {
-> [...]
-> -    cachedDependencies+=(
-> -        $(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \))
-> -    )
-> +    # This error is ignored, because $prefix is not defined in this script.
-> +    # shellcheck disable=SC2154
-> +    while IFS='' read -r -d $'\0' file; do
-> +        cachedDependencies+=("$file")
-> +    done < <(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \) -print0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40613&attempt_id=8512ac2e-161e-4607-b42f-d33dc629471a)
 
-@bjornfor Oh was it?!
+Attempted: iasl
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508
+shrinking /nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508/bin/iasl
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508/bin
+patching script interpreter paths in /nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508
+checking for references to /build in /nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508...
+/nix/store/7npniq2lclj2j9dll49i5d9iv2a7m1a3-iasl-20180508
+```
