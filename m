@@ -1,35 +1,34 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: fix compilation on gcc8
-Date: Wed, 16 May 2018 18:31:04 +0000
-Message-ID: <40605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: fix compilation on gcc8
+Date: Wed, 16 May 2018 18:31:05 +0000
+Message-ID: <40605.patch.344d3570ade7@nixpkgs.nixlore.dev>
+In-Reply-To: <40605@nixpkgs.nixlore.dev>
+References: <40605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40605/commits/344d3570ade75410d23bb17f2c9f214f3f306c0c
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Not compiling under gcc8: https://hydra.nixos.org/build/74376049
-
-###### Things done
-
-Added flag `-Wno-error=format-truncation`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dhcp/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40605
-base-commit: 283a61a8003ec533333be9c4411f758b8719e845
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 8b1ac864a434..41a83770fed4 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -33,7 +33,10 @@ stdenv.mkDerivation rec {
+     "--localstatedir=/var"
+   ] ++ stdenv.lib.optionals (openldap != null) [ "--with-ldap" "--with-ldapcrypto" ];
+ 
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=pointer-compare" ];
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=pointer-compare"
++    "-Wno-error=format-truncation"
++  ];
+ 
+   installFlags = [ "DESTDIR=\${out}" ];
+ 
