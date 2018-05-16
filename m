@@ -1,37 +1,71 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: fix build on aarch64 with version >= 60
-Date: Wed, 16 May 2018 19:19:39 +0000
-Message-ID: <40609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: fix build on aarch64 with version >= 60
+Date: Wed, 16 May 2018 19:19:40 +0000
+Message-ID: <40609.patch.11af138321f4@nixpkgs.nixlore.dev>
+In-Reply-To: <40609@nixpkgs.nixlore.dev>
+References: <40609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40609/commits/11af138321f4251ac83e0d8338c44b6303e70216
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 The firefox build fails with an error referring to ssse2 which doesn't
 exist on aarch64.
-
-Additionally the skia code needs some patching since it tries to access functions which aren't declared on aarch64.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/firefox/common.nix             |  4 +++-
+ .../networking/browsers/firefox/packages.nix           | 10 ++++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40609
-base-commit: 7394e5b15afd1eb78df62c63081da263a50b08fb
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index e8e1862d7f83..9f16fb2a3e8e 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -28,7 +28,9 @@
+ # WARNING: NEVER set any of the options below to `true` by default.
+ # Set to `privacySupport` or `false`.
+ 
+-, webrtcSupport ? !privacySupport
++# webrtcSupport breaks the aarch64 build on version >= 60.
++# https://bugzilla.mozilla.org/show_bug.cgi?id=1434589
++, webrtcSupport ? (if lib.versionAtLeast version "60" && stdenv.isAarch64 then false else !privacySupport)
+ , geolocationSupport ? !privacySupport
+ , googleAPISupport ? geolocationSupport
+ , crashreporterSupport ? false
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 33c034c84013..5082ae78b4f8 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -12,6 +12,12 @@ let
+     ./fix-pa-context-connect-retval.patch
+   ];
+ 
++  firefox60_aarch64_skia_patch = fetchpatch {
++      name = "aarch64-skia.patch";
++      url = https://src.fedoraproject.org/rpms/firefox/raw/8cff86d95da3190272d1beddd45b41de3148f8ef/f/build-aarch64-skia.patch;
++      sha256 = "11acb0ms4jrswp7268nm2p8g8l4lv8zc666a5bqjbb09x9k6b78k";
++  };
++
+ in
+ 
+ rec {
+@@ -26,7 +32,7 @@ rec {
+ 
+     patches = nixpkgsPatches ++ [
+       ./no-buildconfig.patch
+-    ];
++    ] ++ lib.optional stdenv.isAarch64 firefox60_aarch64_skia_patch;
+ 
+     meta = {
+       description = "A web browser built from Firefox source tree";
+@@ -77,7 +83,7 @@ rec {
+ 
+     patches = nixpkgsPatches ++ [
+       ./no-buildconfig.patch
+-    ];
++    ] ++ lib.optional stdenv.isAarch64 firefox60_aarch64_skia_patch;
+ 
+     meta = firefox.meta // {
+       description = "A web browser built from Firefox Extended Support Release source tree";
