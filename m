@@ -1,51 +1,33 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm: add support for hidpi mode
-Date: Wed, 16 May 2018 04:18:21 +0000
-Message-ID: <40579.patch.b368a1103b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <40579@nixpkgs.nixlore.dev>
-References: <40579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook 0.1.5 -> 0.1.7
+Date: Wed, 16 May 2018 04:18:26 +0000
+Message-ID: <40580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40579/commits/b368a1103b8e088d4a73c5953a610142afd65724
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40580
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/display-managers/sddm.nix        | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index 2d4cb8aa20a5..df782e82ed15 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -65,6 +65,10 @@ let
-     XauthPath=${pkgs.xorg.xauth}/bin/xauth
-     DisplayCommand=${Xsetup}
-     DisplayStopCommand=${Xstop}
-+    EnableHidpi=${if cfg.enableHidpi then "true" else "false"}
-+
-+    [Wayland]
-+    EnableHidpi=${if cfg.enableHidpi then "true" else "false"}
- 
-     ${optionalString cfg.autoLogin.enable ''
-     [Autologin]
-@@ -95,6 +99,17 @@ in
-         '';
-       };
- 
-+      enableHidpi = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable automatic HiDPI mode.
-+          </para>
-+          <para>
-+          Versions up to 0.17 are broken so this only works from 0.18 onwards.
-+        '';
-+      };
-+
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
+It's the version we use in rust-lang/rust
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40580
+base-commit: a0f7ee0e60c27b2759ff64c43836f9ec09aac914
