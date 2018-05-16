@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Remove crossConfig and add strictDeps
-Date: Wed, 16 May 2018 15:10:14 +0000
-Message-ID: <40529.c389554346@nixpkgs.nixlore.dev>
-In-Reply-To: <40529@nixpkgs.nixlore.dev>
-References: <40529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: run api service and make socket activatable
+Date: Wed, 16 May 2018 15:13:11 +0000
+Message-ID: <40534.rc188663713@nixpkgs.nixlore.dev>
+In-Reply-To: <40534.rc188211646@nixpkgs.nixlore.dev>
+References: <40534@nixpkgs.nixlore.dev> <40534.rc188211646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40529#issuecomment-389554346
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40534#discussion_r188663713
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Ah no worries. I see that it was your own branch from the get go. And, FWIW since I did break staging, anyone would have full right to revert this PR on it too per the official policy, IIRC. So I couldn't complain in that case either :).
+> diff --git a/nixos/modules/virtualisation/rkt.nix b/nixos/modules/virtualisation/rkt.nix
+> @@ -39,26 +47,97 @@ in
+> [...]
+> +          SocketUser = "root";
+> +          SocketGroup = "root";
+> +          RemoveOnStop = true;
+> +        };
+>        };
+>      };
+>  
+> +    systemd.tmpfiles.rules = [
+
+Files that are simply part of the package distribution aren't added - so we need to add it to ```/etc/tmpfiles.d``` like it's done here or alternatively ```builtins.readFile```. In any case, there is no need to re-invent the wheel so I will adjust this to use the file distributes with upstream. We could it it similarly for the units.
