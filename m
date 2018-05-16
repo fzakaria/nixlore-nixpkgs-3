@@ -1,36 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iasl: 20180313 -> 20180508, temporary fix for upstream issue #387
-Date: Wed, 16 May 2018 19:13:28 +0000
-Message-ID: <40608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iasl: 20180313 -> 20180508
+Date: Wed, 16 May 2018 19:13:29 +0000
+Message-ID: <40608.patch.d2f213216001@nixpkgs.nixlore.dev>
+In-Reply-To: <40608@nixpkgs.nixlore.dev>
+References: <40608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40608/commits/d2f213216001232aa979f48b15a71999850635e0
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See also:
-
-- https://github.com/acpica/acpica/issues/387
-- https://hydra.nixos.org/build/73825354
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40608
-base-commit: 283a61a8003ec533333be9c4411f758b8719e845
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 22f80ae559f7..6cf4c85fb200 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iasl-${version}";
+-  version = "20180313";
++  version = "20180508";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "05ab2xfv9wqwbzjaa9xqgrvvan87rxv29hw48h1gcckpc5smp2wm";
++    sha256 = "1n7lqmv77kg28drahvxzybwl9v4hzwi8i7xkpgliclfcp5ff909b";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
