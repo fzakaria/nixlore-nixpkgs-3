@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sedutil: init at 1.15.1 and corresponding nixos module
-Date: Wed, 16 May 2018 05:21:26 +0000
-Message-ID: <40581.c389397702@nixpkgs.nixlore.dev>
-In-Reply-To: <40581@nixpkgs.nixlore.dev>
-References: <40581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacsPackages.emacs-libvterm: init at unstable-2017-11-24
+Date: Wed, 16 May 2018 06:05:03 +0000
+Message-ID: <40583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40581#issuecomment-389397702
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40583
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40581&attempt_id=6a1dd5ff-772c-4489-ac47-3ecea560e9f0)
+###### Motivation for this change
+https://github.com/akermu/emacs-libvterm is a full terminal emulator for emacs using https://github.com/neovim/libvterm.
 
-Attempted: sedutil
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6s8dfyliidj9rb9gx728xb738nphfg48-libtool-2.4.6/bin
-checking for references to /build in /nix/store/6s8dfyliidj9rb9gx728xb738nphfg48-libtool-2.4.6...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hizqf1panb68fkhpb6ixrzdzfcqqmf3g-libtool-2.4.6-lib
-shrinking /nix/store/hizqf1panb68fkhpb6ixrzdzfcqqmf3g-libtool-2.4.6-lib/lib/libltdl.so.7.3.1
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hizqf1panb68fkhpb6ixrzdzfcqqmf3g-libtool-2.4.6-lib/lib
-checking for references to /build in /nix/store/hizqf1panb68fkhpb6ixrzdzfcqqmf3g-libtool-2.4.6-lib...
-building '/nix/store/9wnhng7lx8x0gb2rlwzvf44k2a2gsvks-hook.drv'...
-/nix/store/czbb03w33j3gw7fi4a97cvccfpr2j8md-sedutil-1.15.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I broke out libvterm from the neovim package, otherwise the derivation is unchanged.
+cc @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40583
+base-commit: 4592ed6e439b7a5a54b1679cb2f00cf08e1c0d4a
