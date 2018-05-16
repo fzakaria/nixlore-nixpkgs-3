@@ -1,35 +1,46 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boogie: enable usage as a vim plugin
-Date: Wed, 16 May 2018 19:50:27 +0000
-Message-ID: <40612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boogie: enable usage as a vim plugin
+Date: Wed, 16 May 2018 19:50:28 +0000
+Message-ID: <40612.patch.0bfa4e819590@nixpkgs.nixlore.dev>
+In-Reply-To: <40612@nixpkgs.nixlore.dev>
+References: <40612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40612/commits/0bfa4e8195900771aeb732ef23febb2fc99fe4dd
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-have syntax highlighting for boogie files in vim.
-
-cc @taktoa as maintainer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/dotnet-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40612
-base-commit: f3fcf1b0a9b0398620b5fa9b40268ef651aa373e
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 43182b3f2aaa..e5be04182ca0 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -318,11 +318,23 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     postInstall = ''
+         mkdir -pv "$out/lib/dotnet/${baseName}"
+         ln -sv "${pkgs.z3}/bin/z3" "$out/lib/dotnet/${baseName}/z3.exe"
++
++        # so that this derivation can be used as a vim plugin to install syntax highlighting
++        vimdir=$out/share/vim-plugins/boogie
++        install -Dt $vimdir/syntax/ Util/vim/syntax/boogie.vim
++        mkdir $vimdir/ftdetect
++        echo 'au BufRead,BufNewFile *.bpl set filetype=boogie' > $vimdir/ftdetect/bpl.vim
+     '';
+ 
+     meta = with stdenv.lib; {
+       description = "An intermediate verification language";
+       homepage = "https://github.com/boogie-org/boogie";
++      longDescription = ''
++        Boogie is an intermediate verification language (IVL), intended as a
++        layer on which to build program verifiers for other languages.
++
++        This derivation may be used as a vim plugin to provide syntax highlighting.
++      '';
+       license = licenses.mspl;
+       maintainers = [ maintainers.taktoa ];
+       platforms = with platforms; (linux ++ darwin);
