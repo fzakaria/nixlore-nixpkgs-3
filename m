@@ -1,22 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ATK gobject introspection broken on macOS
-Date: Wed, 16 May 2018 17:55:38 +0000
-Message-ID: <40599.c389609503@nixpkgs.nixlore.dev>
-In-Reply-To: <40599@nixpkgs.nixlore.dev>
-References: <40599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/auto-patchelf: Various fixes
+Date: Wed, 16 May 2018 18:02:56 +0000
+Message-ID: <40598.rc188719375@nixpkgs.nixlore.dev>
+In-Reply-To: <40598.rc188702493@nixpkgs.nixlore.dev>
+References: <40598@nixpkgs.nixlore.dev> <40598.rc188702493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40599#issuecomment-389609503
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40598#discussion_r188719375
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either problem is with the `meson` patch or the `gobjectIntrospection` one.
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -156,9 +149,21 @@ autoPatchelf() {
+> [...]
+> -    cachedDependencies+=(
+> -        $(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \))
+> -    )
+> +    # This error is ignored, because $prefix is not defined in this script.
+> +    # shellcheck disable=SC2154
+> +    while IFS='' read -r -d $'\0' file; do
+> +        cachedDependencies+=("$file")
+> +    done < <(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \) -print0)
 
-```ShellSession
-$ cat (nix-build -A atk.dev --system x86_64-darwin)/share/gir-1.0/Atk-1.0.gir | grep shared-library
-             shared-library="/nix/store/j5vlkkv64p7ppq27j4xvh7qn5aihlc5z-atk-2.28.1/lib/@rpath/libatk-1.0.0.dylib"
-$ cat (nix-build -A atk.dev --system x86_64-linux)/share/gir-1.0/Atk-1.0.gir | grep shared-library
-             shared-library="/nix/store/32d67c4dsgqzsll3jm33pksa1dq167z9-atk-2.28.1/lib/libatk-1.0.so.0"
-```
+There is also `shopt -s lastpipe` btw but that is a fairly recent bash feature (sadly `nix-shell` uses impure bash).
