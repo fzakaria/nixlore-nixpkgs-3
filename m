@@ -1,40 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: proposal/idea: setup-hook that scans for "unexpected" NT_GNU_ABI_TAG values
-Date: Wed, 16 May 2018 18:08:58 +0000
-Message-ID: <40578.c389613623@nixpkgs.nixlore.dev>
+Date: Wed, 16 May 2018 18:18:06 +0000
+Message-ID: <40578.c389616452@nixpkgs.nixlore.dev>
 In-Reply-To: <40578@nixpkgs.nixlore.dev>
 References: <40578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40578#issuecomment-389613623
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40578#issuecomment-389616452
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. Well AFAICT on master and staging "glibc" itself at least doesn't seem to be this way-- nor does the first thing I tried, "gzip":
-
-```console
-$ readelf -n /nix/store/l1cq6ybv11ps2hdfp708j5fvx4rn3crx-glibc-2.27-bin/bin/iconv
-
-Displaying notes found in: .note.ABI-tag
-  Owner                 Data size	Description
-  GNU                  0x00000010	NT_GNU_ABI_TAG (ABI version tag)
-    OS: Linux, ABI: 2.6.32
-
-Displaying notes found in: .note.gnu.build-id
-  Owner                 Data size	Description
-  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)
-    Build ID: 582bb51aa6f6cd6ab6a0607dd649c413a5c39963
-```
-
-```console
-$ readelf -n /nix/store/cvs1nka6x25k7w20jii2srymlx9njy4s-gzip-1.9/bin/gzip
-
-Displaying notes found in: .note.ABI-tag
-  Owner                 Data size	Description
-  GNU                  0x00000010	NT_GNU_ABI_TAG (ABI version tag)
-    OS: Linux, ABI: 2.6.32
-```
-
-So maybe we fixed this or something? Or am I looking at the wrong paths?
+Right, we have this hack in `pkgs/development/libraries/glibc/common.nix` which affects the numbers:
+````
+      /* Allow running with RHEL 6 -like kernels.  The patch adds an exception
+        for glibc to accept 2.6.32 and to tag the ELFs as 2.6.32-compatible
+        (otherwise the loader would refuse libc).
+        Note that glibc will fully work only on their heavily patched kernels
+        and we lose early mismatch detection on 2.6.32.
+````
+If you have paths that have the new glibc but from the time before the patch was added, then that would explain the `3.2.0` entries.
