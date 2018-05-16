@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "AdrianVovk" <AdrianVovk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
-Date: Wed, 16 May 2018 05:53:18 +0000
-Message-ID: <33219.closed.1526449998@nixpkgs.nixlore.dev>
-In-Reply-To: <33219@nixpkgs.nixlore.dev>
-References: <33219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: add gnome3.gnome-builder
+Date: Wed, 16 May 2018 10:52:51 +0000
+Message-ID: <33270.c389477699@nixpkgs.nixlore.dev>
+In-Reply-To: <33270@nixpkgs.nixlore.dev>
+References: <33270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#issuecomment-389477699
+X-GitHub-Login: AdrianVovk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Has this been abandoned?
