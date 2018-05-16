@@ -1,39 +1,55 @@
-From: "sheganinans" <sheganinans@users.noreply.github.com>
+From: "Aistis Raulinaitis" <sheganinans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Pijul 0.8.0 -> 0.10.0
-Date: Wed, 16 May 2018 23:35:38 +0000
-Message-ID: <40622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Pijul 0.8.0 -> 0.10.0
+Date: Wed, 16 May 2018 23:35:39 +0000
+Message-ID: <40622.patch.734c5cce54cd@nixpkgs.nixlore.dev>
+In-Reply-To: <40622@nixpkgs.nixlore.dev>
+References: <40622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622/commits/734c5cce54cd54f1e188ef66a43fdf47d49f802e
 X-GitHub-Login: sheganinans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-__This is a non-trivial verision bump.__
-
-Had to make quite a few changes:
-
-- `sourceRoot` was removed because `target/release` is now located the root directory not in `${name}/pijul`
-- added `pkgconfig`, `libsodium`, and `openssl`
-
-__Requires additional testing.__
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/pijul/default.nix          | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40622
-base-commit: e3b3eac630b686dac89895eab6a4d9245362d5f4
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index 1a8fe6f5fe5c..1feda4776232 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -1,24 +1,25 @@
+-{ stdenv, fetchurl, rustPlatform, darwin }:
++{ stdenv, fetchurl, rustPlatform, darwin, libsodium, openssl, pkgconfig }:
+ 
+ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "pijul-${version}";
+-  version = "0.8.0";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "https://pijul.org/releases/${name}.tar.gz";
+-    sha256 = "00pi03yp2bgnjpsz2hgaapxfw2i4idbjqc88cagpvn4yr1612wqx";
++    sha256 = "1lkipcp83rfsj9yqddvb46dmqdf2ch9njwvjv8f3g91rmfjcngys";
+   };
+ 
+-  sourceRoot = "${name}/pijul";
++  nativeBuildInputs = [ pkgconfig ];
+ 
+-  buildInputs = stdenv.lib.optionals stdenv.isDarwin
+-    (with darwin.apple_sdk.frameworks; [ Security ]);
++  buildInputs = [ libsodium openssl ] ++
++    stdenv.lib.optionals stdenv.isDarwin
++      (with darwin.apple_sdk.frameworks; [ Security ]);
+ 
+   doCheck = false;
+ 
+-  cargoSha256 = "1cnr08qbpia3336l37k1jli20d7kwnrw2gys8s9mg271cb4vdx03";
++  cargoSha256 = "1419mlxa4p53hm5qzfd1yi2k0n1bcv8kaslls1nyx661vknhfamw";
+ 
+   meta = with stdenv.lib; {
+     description = "A distributed version control system";
