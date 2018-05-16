@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt510 binaries broken on 18.03 on non-NixOS
-Date: Wed, 16 May 2018 00:02:09 +0000
-Message-ID: <38832.c389352073@nixpkgs.nixlore.dev>
-In-Reply-To: <38832@nixpkgs.nixlore.dev>
-References: <38832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add stubby resolver daemon service module
+Date: Wed, 16 May 2018 13:16:31 +0000
+Message-ID: <38667.merged.1526476591@nixpkgs.nixlore.dev>
+In-Reply-To: <38667@nixpkgs.nixlore.dev>
+References: <38667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38832#issuecomment-389352073
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38667
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically: https://github.com/qt/qtbase/blob/5.10/src/corelib/global/minimum-linux_p.h#L76
-
-Hopefully we can disable these without much fuss.   I suppose there's the question of whether disabling their use is detrimental to users running kernels that support them... thoughts on this?
-
-(cc @ttuegel as code owner of qt-5; sorry for the verbose path I took to get to this point :3)
+Merged into master as 380cdd8dd71398721909cd7560f8d0ded44abe21.
