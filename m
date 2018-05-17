@@ -1,21 +1,31 @@
-From: "sheganinans" <sheganinans@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
-Date: Thu, 17 May 2018 22:26:47 +0000
-Message-ID: <39317.c390033551@nixpkgs.nixlore.dev>
-In-Reply-To: <39317@nixpkgs.nixlore.dev>
-References: <39317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixes cargo-edit
+Date: Thu, 17 May 2018 22:27:37 +0000
+Message-ID: <39348.c390033699@nixpkgs.nixlore.dev>
+In-Reply-To: <39348@nixpkgs.nixlore.dev>
+References: <39348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317#issuecomment-390033551
-X-GitHub-Login: sheganinans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39348#issuecomment-390033699
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that Carnix seems to be the right direction in the future but I'm not sure if such a huge default.nix file is the right way to go in the current moment.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39348&attempt_id=15734e44-e58e-4a1c-8e25-00895012daa2)
 
-If there was some way to factor out the shared nix expressions out into their own files and then have the Pijul default.nix file reference the default.nix files that it depends on, cleaning up the main Pijul default.nix, that would be the correct solution.
+Attempted: cargo-edit
 
-I am very excited about the future of Carnix and what it will accomplish for the nix/rust ecosystem, having all of crates.io automagically built by Carnix, similarly to how Nix currently packages Haskell libraries and binaries is absolutely "The Right Thing (tm)" but this PR seems to be a bit unwieldy for a rather simple version bump. 
-
-Either way, I think that waiting for 0.10.1 would be the right thing to do as well, since it includes an important bugfix.
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/b86ahc9kn0pawdlipasypiakh3hqaimf-rust_serde_urlencoded-0.5.1.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/fvikljysrja6m498ig108gcc9j4nykaf-rust_tokio-core-0.1.8.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/0hcqsnq5riakgjk24kz2mdyl3dy2swaj-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/0rzxi5glx14758dyv09v19027kbszjbp-rust_tokio-proto-0.1.1.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/7cb1jyi0farwynmw59bbj1g3nljvb96m-rust_tokio-tls-0.1.3.drv': 21 dependencies couldn't be built
+cannot build derivation '/nix/store/37rsgk9rbgfn7kiz6bk5q92yll1nggf5-rust_hyper-0.11.1.drv': 30 dependencies couldn't be built
+cannot build derivation '/nix/store/6n2d22qwd6gcqsqq6wlf1d0b7aw6r187-rust_hyper-tls-0.1.2.drv': 38 dependencies couldn't be built
+cannot build derivation '/nix/store/4sbh09x6dn4wbk09y5hgisfz95mkxym3-rust_reqwest-0.7.1.drv': 52 dependencies couldn't be built
+cannot build derivation '/nix/store/6ywp8rpplbdj6rkmadkqw5ljkdywq9yp-cargo-edit-0.2.0.drv': 75 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/6ywp8rpplbdj6rkmadkqw5ljkdywq9yp-cargo-edit-0.2.0.drv' failed
+```
