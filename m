@@ -1,19 +1,15 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils: Since Version 2.30 strip is broken
-Date: Thu, 17 May 2018 15:26:09 +0000
-Message-ID: <40397.c389906762@nixpkgs.nixlore.dev>
-In-Reply-To: <40397@nixpkgs.nixlore.dev>
-References: <40397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Ghcjs 8.2 & 8.4
+Date: Thu, 17 May 2018 15:32:05 +0000
+Message-ID: <40392.c389908843@nixpkgs.nixlore.dev>
+In-Reply-To: <40392@nixpkgs.nixlore.dev>
+References: <40392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40397#issuecomment-389906762
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40392#issuecomment-389908843
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried it with all three patches [1][2][3] but dmd still can't link anything.
-
-[1] https://sourceware.org/bugzilla/show_bug.cgi?id=22741
-[2] https://sourceware.org/bugzilla/show_bug.cgi?id=22829
-[3] https://sourceware.org/bugzilla/show_bug.cgi?id=22836
+Ok we have what seems to be a working workaround for the panic. So I think this is good to merge. @peti what do you think?
