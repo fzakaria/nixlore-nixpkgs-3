@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensc: 0.17.0 -> 0.18.0
-Date: Thu, 17 May 2018 09:53:20 +0000
-Message-ID: <40650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensc: 0.17.0 -> 0.18.0
+Date: Thu, 17 May 2018 09:53:21 +0000
+Message-ID: <40650.patch.3bec610cf33d@nixpkgs.nixlore.dev>
+In-Reply-To: <40650@nixpkgs.nixlore.dev>
+References: <40650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40650/commits/3bec610cf33d6f754ea362cd982e66a788784f8f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,12 +45,27 @@ These checks were done:
 - found 0.18.0 with grep in /nix/store/4dhwvyjqklvgf9a1mgdw1grkg8vlswv5-opensc-0.18.0
 - directory tree listing: https://gist.github.com/1276953ac55af68ec597ce6744192684
 - du listing: https://gist.github.com/b02c245b9a13433013450fc258e41a01
-
-
-meta.description for opensc is: '"Set of libraries and utilities to access smart cards"'.
-
-cc @viric @wkennington for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40650
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/tools/security/opensc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+index e727180fa3f0..819c01a0893f 100644
+--- a/pkgs/tools/security/opensc/default.nix
++++ b/pkgs/tools/security/opensc/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opensc-${version}";
+-  version = "0.17.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "OpenSC";
+     rev = version;
+-    sha256 = "1mgcf698zhpqzamd52547scdws7mhdva377kc3chpr455n0mw8g0";
++    sha256 = "1shwx1rkmnygk2dp0q8pbvnxcg96bn570vch9yq34gs42ryskihf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
