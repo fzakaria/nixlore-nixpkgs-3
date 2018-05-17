@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soapyhackrf: 0.3.2 -> 0.3.3
-Date: Thu, 17 May 2018 07:34:29 +0000
-Message-ID: <40643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soapyhackrf: 0.3.2 -> 0.3.3
+Date: Thu, 17 May 2018 07:34:30 +0000
+Message-ID: <40643.patch.0357c514aeaa@nixpkgs.nixlore.dev>
+In-Reply-To: <40643@nixpkgs.nixlore.dev>
+References: <40643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40643/commits/0357c514aeaae4217f0e86728dc0c76794804cc9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +24,29 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/2cb235b01daec8f6f3de0f0217e17bda
 - du listing: https://gist.github.com/4ad265d40e6ea8558f6cccfbfb8d9d35
-
-
-meta.description for soapyhackrf is: '"SoapySDR plugin for HackRF devices"'.
-
-cc @markuskowa for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40643
-base-commit: 899173a4e3930702f16c8a34498845c1e9c11f30
+ pkgs/applications/misc/soapyhackrf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/soapyhackrf/default.nix b/pkgs/applications/misc/soapyhackrf/default.nix
+index f5543af9c60b..2c5dd058ced3 100644
+--- a/pkgs/applications/misc/soapyhackrf/default.nix
++++ b/pkgs/applications/misc/soapyhackrf/default.nix
+@@ -3,7 +3,7 @@
+ } :
+ 
+ let
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+ in stdenv.mkDerivation {
+   name = "soapyhackrf-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "pothosware";
+     repo = "SoapyHackRF";
+     rev = "soapy-hackrf-${version}";
+-    sha256 = "1sgx2nk8yrzfwisjfs9mw0xwc47bckzi17p42s2pbv7zcxzpb66p";
++    sha256 = "1awn89z462500gb3fjb7x61b1znkjri9n1d39bqfip1qk4s11pxc";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
