@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkwave: 3.3.89 -> 3.3.90
-Date: Thu, 17 May 2018 13:30:18 +0000
-Message-ID: <40670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkwave: 3.3.89 -> 3.3.90
+Date: Thu, 17 May 2018 13:30:19 +0000
+Message-ID: <40670.patch.ae9ca7736eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <40670@nixpkgs.nixlore.dev>
+References: <40670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40670/commits/ae9ca7736eb09fa3653e8f6b6695072cb60c05e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,12 +41,25 @@ These checks were done:
 - found 3.3.90 with grep in /nix/store/hhpifj7x2j4nr80kiksdhqyfny1hlyvh-gtkwave-3.3.90
 - directory tree listing: https://gist.github.com/cf30f5f6dd398a3083156aed84f02f36
 - du listing: https://gist.github.com/6d77f0a1fdfe06cfe325c3873fdfd97c
-
-
-meta.description for gtkwave is: '"VCD/Waveform viewer for Unix and Win32"'.
-
-cc @thoughtpolice @viric for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40670
-base-commit: dd2b5b9400f7181c4babc4e7366eee846b2f74ab
+ pkgs/applications/science/electronics/gtkwave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
+index 671c53365aba..4ca489c40b3f 100644
+--- a/pkgs/applications/science/electronics/gtkwave/default.nix
++++ b/pkgs/applications/science/electronics/gtkwave/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gtkwave-${version}";
+-  version = "3.3.89";
++  version = "3.3.90";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/gtkwave/${name}.tar.gz";
+-    sha256 = "1j7byy0kmapa66dp17gjvs4pa4gckjccljydixswdknpxs5ma45g";
++    sha256 = "1q1fi0nqja9d8xj24h7ykvnpms6zqgn24jmyj1mxn48qig301c6m";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
