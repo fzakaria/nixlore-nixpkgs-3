@@ -1,76 +1,31 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maxx: switch to autoPatchelfHook
-Date: Thu, 17 May 2018 20:07:14 +0000
-Message-ID: <40703.patch.636fce50fef3@nixpkgs.nixlore.dev>
-In-Reply-To: <40703@nixpkgs.nixlore.dev>
-References: <40703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ace: 6.4.7 -> 6.4.8
+Date: Thu, 17 May 2018 20:11:36 +0000
+Message-ID: <40696.c389994686@nixpkgs.nixlore.dev>
+In-Reply-To: <40696@nixpkgs.nixlore.dev>
+References: <40696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703/commits/636fce50fef349302e1e237c7cbb45231c635bd3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40696#issuecomment-389994686
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/maxx/default.nix | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40696&attempt_id=18f87545-0fc0-46b7-a6d4-d711ec570bf7)
 
-diff --git a/pkgs/desktops/maxx/default.nix b/pkgs/desktops/maxx/default.nix
-index 69d16c9b20a1..10fa745d9787 100644
---- a/pkgs/desktops/maxx/default.nix
-+++ b/pkgs/desktops/maxx/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, makeWrapper, libredirect, gcc-unwrapped, bash, gtk-engine-murrine, gtk_engines, librsvg
-+{ stdenv, fetchurl, makeWrapper, autoPatchelfHook
-+, libredirect, gcc-unwrapped, bash, gtk-engine-murrine, gtk_engines, librsvg
- 
- , libX11, libXext, libXi, libXau, libXrender, libXft, libXmu, libSM, libXcomposite, libXfixes, libXpm
- , libXinerama, libXdamage, libICE, libXtst, libXaw, fontconfig, pango, cairo, glib, libxml2, atk, gtk2
-@@ -9,11 +10,6 @@
- let
-   version = "Indy-1.1.0";
- 
--  deps = [
--    stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
--    libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk2
--    gdk_pixbuf libGL ncurses
--  ];
-   runtime_deps = [
-     xclock xsettingsd
-   ];
-@@ -31,7 +27,12 @@ in stdenv.mkDerivation {
-     })
-   ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-+  buildInputs = [
-+    stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
-+    libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk2
-+    gdk_pixbuf libGL ncurses
-+  ];
- 
-   buildPhase = ''
-     while IFS= read -r -d ''$'\0' i; do
-@@ -58,15 +59,11 @@ in stdenv.mkDerivation {
-       --prefix PATH : ${stdenv.lib.makeBinPath runtime_deps}
- 
-     while IFS= read -r -d ''$'\0' i; do
--      if isELF "$i"; then
--        bin=`patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"; echo $?`
--        patchelf --set-rpath "$maxx/lib64:$maxx/OpenMotif-2.1.32/lib64:$maxx/OpenMotif-2.3.1/lib64:${stdenv.lib.makeLibraryPath deps}" "$i"
--        if [ "$bin" -eq 0 ]; then
--          wrapProgram "$i" \
--            --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
--            --set NIX_REDIRECTS /opt/MaXX=$maxx \
--            --prefix PATH : $maxx/sbin
--        fi
-+      if isExecutable "$i"; then
-+        wrapProgram "$i" \
-+          --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-+          --set NIX_REDIRECTS /opt/MaXX=$maxx \
-+          --prefix PATH : $maxx/sbin
-       fi
-     done < <(find "$maxx" -type f -print0)
- 
+Attempted: ace
+
+Partial log (click to expand)
+```
+shrinking /nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/lib/libACE.so.6.4.8
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/lib  /nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/bin
+patching script interpreter paths in /nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8
+/nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/share/ace/bin/depgen.pl: interpreter directive changed from " /usr/bin/perl" to "/nix/store/lind05r5ydb20phsj39zf7kyjkavwj02-perl-5.24.3/bin/perl"
+/nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/share/ace/bin/add_rel_link.sh: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+/nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/share/ace/bin/mpc.pl: interpreter directive changed from " /usr/bin/perl" to "/nix/store/lind05r5ydb20phsj39zf7kyjkavwj02-perl-5.24.3/bin/perl"
+/nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8/share/ace/bin/mwc.pl: interpreter directive changed from " /usr/bin/perl" to "/nix/store/lind05r5ydb20phsj39zf7kyjkavwj02-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8...
+/nix/store/yg6b6q4q8qmvjlfdm0aq7074avlpzgxm-ace-6.4.8
+```
