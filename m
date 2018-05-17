@@ -1,45 +1,31 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] oracle-instantclient: prefix LD_LIBRARY_PATH
-Date: Thu, 17 May 2018 17:15:04 +0000
-Message-ID: <40688.patch.ccb4558a91f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] oracle-instantclient: patchelf and wrap adrci and genezi, too
+Date: Thu, 17 May 2018 17:15:05 +0000
+Message-ID: <40688.patch.7824c60a4398@nixpkgs.nixlore.dev>
 In-Reply-To: <40688@nixpkgs.nixlore.dev>
 References: <40688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40688/commits/ccb4558a91f6466eb2aee4caeb8cb6dd42b8a082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40688/commits/7824c60a439810bc068db5d67756161ac62527fa
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/oracle-instantclient/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/oracle-instantclient/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-index 9abb3e5f9e05..edb07800d98b 100644
+index edb07800d98b..6ed3e584fa34 100644
 --- a/pkgs/development/libraries/oracle-instantclient/default.nix
 +++ b/pkgs/development/libraries/oracle-instantclient/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, requireFile, glibc, patchelf, rpmextract, libaio, odbcSupport ? false, unixODBC }:
-+{ stdenv, requireFile, glibc, patchelf, rpmextract, libaio, makeWrapper, odbcSupport ? false, unixODBC }:
+@@ -66,7 +66,7 @@ in stdenv.mkDerivation rec {
+                $lib
+     done
  
- assert odbcSupport -> unixODBC != null;
- 
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
-   buildInputs = [ glibc ] ++
-     optional odbcSupport unixODBC;
- 
--  nativeBuildInputs = [ rpmextract patchelf ];
-+  nativeBuildInputs = [ rpmextract patchelf makeWrapper ];
- 
-   buildCommand = ''
-     mkdir -p "${name}"
-@@ -70,6 +70,7 @@ in stdenv.mkDerivation rec {
+-    for exe in $out/bin/sqlplus; do
++    for exe in $out/bin/{adrci,genezi,sqlplus}; do
        patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
                 --force-rpath --set-rpath "$out/lib:${libaio}/lib" \
                 $exe
-+      wrapProgram $exe --prefix LD_LIBRARY_PATH ":" $out/lib
-     done
-   '';
- 
