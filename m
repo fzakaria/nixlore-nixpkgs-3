@@ -1,26 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mlieberman85" <mlieberman85@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfutils: add patch that fixes compilation under gcc8
-Date: Thu, 17 May 2018 23:10:23 +0000
-Message-ID: <40705.rc189126748@nixpkgs.nixlore.dev>
-In-Reply-To: <40705.rc189119829@nixpkgs.nixlore.dev>
-References: <40705@nixpkgs.nixlore.dev> <40705.rc189119829@nixpkgs.nixlore.dev>
+Subject: nixos-container destroy gives incorrect error if not running with super user privileges
+Date: Thu, 17 May 2018 23:19:19 +0000
+Message-ID: <40709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40705#discussion_r189126748
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40709
+X-GitHub-Login: mlieberman85
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-> @@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
->      sha256 = "0rp0r54z44is49c594qy7hr211nhb00aa5y7z74vsybbaxslg10z";
->    };
->  
-> -  patches = ./debug-info-from-env.patch;
-> +  patches = [
-> +    ./debug-info-from-env.patch
-> +    # From: https://patchwork.openembedded.org/patch/149575/
-> +    ./0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch
+## Issue description
+`nixos-container destroy` gives incorrect error if not running with super user privileges.
 
-This URL then http://git.openembedded.org/openembedded-core/plain/meta/recipes-devtools/elfutils/files/0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch?id=49aae1d75ff1c6a9643c30a8cc5776a2ffa83dd3
+It gives following error:
+`nixos-container: cannot destroy declarative container (remove it from your configuration.nix instead)`
+
+I would expect it to give a permissions error. It looks like this happens when trying to test write permission on the containers conf.
+
+See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/virtualization/nixos-container/nixos-container.pl#L285-L287
+
+### Steps to reproduce
+As unprivileged user with sudo permissions:
+```
+sudo nixos-container create test
+nixos-container destroy test
+```
+
+## Technical details
+nixos-version - 18.03.131792.becbe4dbe16 (Impala)
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.131792.becbe4dbe16 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40709
