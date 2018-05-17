@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] sqlite: 3.22.0 -> 3.23.1
-Date: Thu, 17 May 2018 02:35:04 +0000
-Message-ID: <40626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] sqlite: 3.22.0 -> 3.23.1
+Date: Thu, 17 May 2018 02:35:05 +0000
+Message-ID: <40626.patch.a6d8d54e7927@nixpkgs.nixlore.dev>
+In-Reply-To: <40626@nixpkgs.nixlore.dev>
+References: <40626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40626/commits/a6d8d54e7927bff4d478a27aa72f3b9ce1bc001a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,26 @@ https://sqlite.org/releaselog/3_23_1.html
 
 Adds CLI support for SQLite archive files:
 https://sqlite.org/sqlar.html
-
-Requires zlib support, so added as dep.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Haven't looked at fallout of this yet O:).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40626
-base-commit: cd1fb3babf420a8f85f07beb61a9769f38adfa24
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index b8b7d0c701dd..a3e61e3c0ac2 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -3,11 +3,11 @@
+ assert interactive -> readline != null && ncurses != null;
+ 
+ stdenv.mkDerivation {
+-  name = "sqlite-3.22.0";
++  name = "sqlite-3.23.1";
+ 
+   src = fetchurl {
+-    url = "http://sqlite.org/2018/sqlite-autoconf-3220000.tar.gz";
+-    sha256 = "04n6hnw2g818d7r92cp2608kd5mhzyysy83k29kbq1mp709an918";
++    url = https://sqlite.org/2018/sqlite-autoconf-3230100.tar.gz;
++    sha256 = "09ggapjhqjb2pzk0wkfczil77plijg3d77m2bpzlwx2y7ql2p14j";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
