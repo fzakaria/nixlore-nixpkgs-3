@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: 17.11.5 -> 17.11.6
-Date: Thu, 17 May 2018 07:19:56 +0000
-Message-ID: <40638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: 17.11.5 -> 17.11.6
+Date: Thu, 17 May 2018 07:19:57 +0000
+Message-ID: <40638.patch.ce66d1e107a2@nixpkgs.nixlore.dev>
+In-Reply-To: <40638@nixpkgs.nixlore.dev>
+References: <40638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40638/commits/ce66d1e107a25c256d939f30a95fca458b1773c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,12 +46,25 @@ These checks were done:
 - found 17.11.6 with grep in /nix/store/gbpm6sx1rwp2lmnp7yrfjc3r2h23phfy-slurm-17.11.6
 - directory tree listing: https://gist.github.com/0ffd9947a47c7ae0c652e324187d5503
 - du listing: https://gist.github.com/bd3c3fd1d7767df585125655414ee7a7
-
-
-meta.description for slurm is: '"Simple Linux Utility for Resource Management"'.
-
-cc @jagajaga for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40638
-base-commit: d20354c234d313c3f9b852f2d2c2c03092f3ad45
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index b0460f21bfaf..8d0401591755 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "slurm-${version}";
+-  version = "17.11.5";
++  version = "17.11.6";
+ 
+   src = fetchurl {
+     url = "https://download.schedmd.com/slurm/${name}.tar.bz2";
+-    sha256 = "07ghyyz12k4rksm06xf7dshwp1ndm13zphdbqja99401q4xwbx9r";
++    sha256 = "0bdsrrzjfdqain1wwjpxmxq4fzsmy25ichax1p923rsaykl5xilp";
+   };
+ 
+   outputs = [ "out" "dev" ];
