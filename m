@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nauty: 26r7 -> 26r10
-Date: Thu, 17 May 2018 10:57:56 +0000
-Message-ID: <40655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nauty: 26r7 -> 26r10
+Date: Thu, 17 May 2018 10:57:57 +0000
+Message-ID: <40655.patch.de49ba6c3f17@nixpkgs.nixlore.dev>
+In-Reply-To: <40655@nixpkgs.nixlore.dev>
+References: <40655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40655/commits/de49ba6c3f17574104d11c817ca3a60649a57cfb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -61,12 +63,24 @@ These checks were done:
 - 0 of 40 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/3bca602211d416ba58097f4f8880b6d0
 - du listing: https://gist.github.com/4ac19efe14e18aae8fece0ec1a500bf1
-
-
-meta.description for nauty is: '"Programs for computing automorphism groups of graphs and digraphs"'.
-
-cc @7c6f434c for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40655
-base-commit: 2c91ab54c947e7b283d98da3f970a69414273348
+ pkgs/applications/science/math/nauty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/nauty/default.nix b/pkgs/applications/science/math/nauty/default.nix
+index 36ac84ece25f..d7b4707420be 100644
+--- a/pkgs/applications/science/math/nauty/default.nix
++++ b/pkgs/applications/science/math/nauty/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl}:
+ stdenv.mkDerivation rec {
+   name = "nauty-${version}";
+-  version = "26r7";
++  version = "26r10";
+   src = fetchurl {
+     url = "http://pallini.di.uniroma1.it/nauty${version}.tar.gz";
+-    sha256 = "1indcc1im7s5x89x0xn4699izw1wwars1aanpmf8jibnw66n9dcp";
++    sha256 = "16pdklh066z6mx424wkisr88fz9divn2caj7ggs03wy3y848spq6";
+   };
+   buildInputs = [];
+   installPhase = ''
