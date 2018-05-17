@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it possible to revive rpm-14.3 alongside rpm-14.4
-Date: Thu, 17 May 2018 15:34:16 +0000
-Message-ID: <40683.c389909587@nixpkgs.nixlore.dev>
-In-Reply-To: <40683@nixpkgs.nixlore.dev>
-References: <40683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.1 -> 1.44.2
+Date: Thu, 17 May 2018 15:37:42 +0000
+Message-ID: <40681.c389910856@nixpkgs.nixlore.dev>
+In-Reply-To: <40681@nixpkgs.nixlore.dev>
+References: <40681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40683#issuecomment-389909587
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40681#issuecomment-389910856
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this will depend on whether there is a legitimate reason to need that missing header from librpm-so.7. If it's a trivial change, it seems like we can expect other packages to update to rpm 14.4 fairly quickly. Otherwise we may need to revive the old version (of course we will also need to add old versions of rpm dependencies as well).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40681&attempt_id=b7f09531-eb60-4e22-ad39-9f36e34f992d)
+
+Attempted: e2fsprogs
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/0fignl8x7yzh7rihhp5w593zb5zp4saz-e2fsprogs-1.44.2...
+shrinking RPATHs of ELF executables and libraries in /nix/store/r5ihdg9gxva2irky1w4ywznf9cvlabjp-e2fsprogs-1.44.2-man
+gzipping man pages under /nix/store/r5ihdg9gxva2irky1w4ywznf9cvlabjp-e2fsprogs-1.44.2-man/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/r5ihdg9gxva2irky1w4ywznf9cvlabjp-e2fsprogs-1.44.2-man
+checking for references to /build in /nix/store/r5ihdg9gxva2irky1w4ywznf9cvlabjp-e2fsprogs-1.44.2-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/4i8my6qzjyhk6q784dhcpbsqhc32n240-e2fsprogs-1.44.2-info
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/4i8my6qzjyhk6q784dhcpbsqhc32n240-e2fsprogs-1.44.2-info
+checking for references to /build in /nix/store/4i8my6qzjyhk6q784dhcpbsqhc32n240-e2fsprogs-1.44.2-info...
+```
