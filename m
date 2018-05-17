@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babl: 0.1.46 -> 0.1.48
-Date: Thu, 17 May 2018 19:40:43 +0000
-Message-ID: <40699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babl: 0.1.46 -> 0.1.48
+Date: Thu, 17 May 2018 19:40:44 +0000
+Message-ID: <40699.patch.85cc1364adfe@nixpkgs.nixlore.dev>
+In-Reply-To: <40699@nixpkgs.nixlore.dev>
+References: <40699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40699/commits/85cc1364adfed5c439c6dea6f1563af2220c276a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.1.48 with grep in /nix/store/1pffxdly3bs42aqxf9zzmh3kcn304r8i-babl-0.1.48
 - directory tree listing: https://gist.github.com/42f46e6f60e3db18a7a54f4ec1c31b80
 - du listing: https://gist.github.com/3382dcb9c594fd5e06a9432be1c8d80b
-
-
-meta.description for babl is: '"Image pixel format conversion library"'.
-
-cc @jtojnar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40699
-base-commit: 99b4eb99872c46fd10aacdab4162be0f09f817f0
+ pkgs/development/libraries/babl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+index 285f4dea802a..ac9056d1e033 100644
+--- a/pkgs/development/libraries/babl/default.nix
++++ b/pkgs/development/libraries/babl/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babl-0.1.46";
++  name = "babl-0.1.48";
+ 
+   src = fetchurl {
+     url = "http://ftp.gtk.org/pub/babl/0.1/${name}.tar.bz2";
+-    sha256 = "0nwyhvfca6m35wjcccvwca7fcihzgdfyc012qi703y5d3cxl1hmv";
++    sha256 = "0596flzqzdlq4y6lsg34szh1ffgyccghp8y1k9h4d3jwymfd16xy";
+   };
+ 
+   doCheck = true;
