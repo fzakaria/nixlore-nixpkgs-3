@@ -1,36 +1,15 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Adds more asserts
-Date: Thu, 17 May 2018 06:51:49 +0000
-Message-ID: <40636.patch.b9644b389b41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/nix from buildpackages
+Date: Thu, 17 May 2018 06:52:08 +0000
+Message-ID: <40636.c389763568@nixpkgs.nixlore.dev>
 In-Reply-To: <40636@nixpkgs.nixlore.dev>
 References: <40636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40636/commits/b9644b389b4105f6b60c80c71b4daa11dc29ec3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40636#issuecomment-389763568
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/nix-prefetch-scripts/default.nix    | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index a2ff38ab3004..f63640d683db 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -2,6 +2,13 @@
-   git, subversion, mercurial, bazaar, cvs, unzip, curl, gnused, coreutils, nix
- }:
- 
-+# these scripts should only be run on the build machine
-+# and as such the target and host for these scripts should
-+# be identical.
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+# these scripts are also only supported on Linux and Darwin
-+assert stdenv.targetPlatform.isUnix;
-+
- let mkPrefetchScript = tool: src: deps:
-   stdenv.mkDerivation {
-     name = "nix-prefetch-${tool}";
+@Ericson2314 what do you think? Plausible?
