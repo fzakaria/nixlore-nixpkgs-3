@@ -1,31 +1,54 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Ensure build/hostPatform when cross compiling from macOS
-Date: Thu, 17 May 2018 07:22:48 +0000
-Message-ID: <40639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Ensure build/hostPatform when cross compiling from macOS
+Date: Thu, 17 May 2018 07:22:49 +0000
+Message-ID: <40639.patch.2c7742653c99@nixpkgs.nixlore.dev>
+In-Reply-To: <40639@nixpkgs.nixlore.dev>
+References: <40639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40639/commits/2c7742653c999b15d1173dbb91e890c50173acc8
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/2.7/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                              | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40639
-base-commit: d20354c234d313c3f9b852f2d2c2c03092f3ad45
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index 98e5b4b1da0e..7f116e3230cb 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -153,7 +153,7 @@ let
+     ++ optional hostPlatform.isCygwin expat
+     ++ [ db gdbm ncurses sqlite readline ]
+     ++ optionals x11Support [ tcl tk xlibsWrapper libX11 ]
+-    ++ optionals stdenv.isDarwin ([ CF ] ++ optional (configd != null) configd);
++    ++ optionals hostPlatform.isDarwin ([ CF ] ++ optional (configd != null) configd);
+   nativeBuildInputs =
+     optionals (hostPlatform != buildPlatform)
+     [ buildPackages.stdenv.cc buildPackages.python ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66bdda119d0b..99a7286b6227 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7294,7 +7294,7 @@ with pkgs;
+ 
+   python27 = callPackage ../development/interpreters/python/cpython/2.7 {
+     self = python27;
+-    inherit (darwin) CF configd;
++    inherit (buildPackages.darwin) CF configd;
+   };
+   python34 = callPackage ../development/interpreters/python/cpython/3.4 {
+     inherit (darwin) CF configd;
+@@ -10489,7 +10489,7 @@ with pkgs;
+     else callPackage ../development/libraries/libunwind { };
+ 
+   libuv = callPackage ../development/libraries/libuv {
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
++    inherit (buildPackages.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
+   };
+ 
+   libv4l = lowPrio (v4l_utils.override {
