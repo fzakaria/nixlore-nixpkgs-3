@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prosody: 0.10.0 -> 0.10.1
-Date: Thu, 17 May 2018 09:06:33 +0000
-Message-ID: <40645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prosody: 0.10.0 -> 0.10.1
+Date: Thu, 17 May 2018 09:06:34 +0000
+Message-ID: <40645.patch.7dfed921b192@nixpkgs.nixlore.dev>
+In-Reply-To: <40645@nixpkgs.nixlore.dev>
+References: <40645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40645/commits/7dfed921b192d5916bd77c43824dbeefcfa91346
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,26 @@ These checks were done:
 - found 0.10.1 with grep in /nix/store/9vcfnh0ghw9qmljbmpb52l5xwq8b8k4i-prosody-0.10.1
 - directory tree listing: https://gist.github.com/e1e8caae1a498d8e07f1c35d990846d3
 - du listing: https://gist.github.com/9b3a9c7a8711da781e548e894e848cdc
-
-
-meta.description for prosody is: '"Open-source XMPP application server written in Lua"'.
-
-cc @fpletz @globin for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40645
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/servers/xmpp/prosody/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 2d0e1a529dac..6f092dd80cde 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -25,12 +25,12 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.10.0";
++  version = "0.10.1";
+   name = "prosody-${version}";
+ 
+   src = fetchurl {
+     url = "http://prosody.im/downloads/source/${name}.tar.gz";
+-    sha256 = "1644jy5dk46vahmh6nna36s79k8k668sbi3qamjb4q3c4m3y853l";
++    sha256 = "1kmmpkkgymg1r8r0k8j83pgmiskg1phl8hmpzjrnvlvsfnrnjplr";
+   };
+ 
+   communityModules = fetchhg {
