@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pencil crashes on launch
-Date: Thu, 17 May 2018 15:44:17 +0000
-Message-ID: <40675.c389913088@nixpkgs.nixlore.dev>
-In-Reply-To: <40675@nixpkgs.nixlore.dev>
-References: <40675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] programs/nix-index.nix: init module
+Date: Thu, 17 May 2018 15:48:25 +0000
+Message-ID: <40679.rc189008828@nixpkgs.nixlore.dev>
+In-Reply-To: <40679.patch.ad6769578a62@nixpkgs.nixlore.dev>
+References: <40679@nixpkgs.nixlore.dev> <40679.patch.ad6769578a62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40675#issuecomment-389913088
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40679#discussion_r189008828
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So digging into this, I've realized that it's a Yarn/Electron app just like RocketChat (#39604). I'd really like us to get these kinds of apps working from source (right now pencil is just built from the .deb file). Otherwise we have to deal with random issues like this.
+> diff --git a/nixos/modules/programs/nix-index.nix b/nixos/modules/programs/nix-index.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +  # Wrap nix-locate to use cache
+> +  nix-locate = pkgs.runCommand "nix-locate" {
+> +    buildInputs = [pkgs.makeWrapper];
+> +  } ''
+> +mkdir -p $out/bin
+> +makeWrapper ${pkgs.nix-index}/bin/nix-locate $out/bin/nix-locate \
+> +  --add-flags "-d ${cache}"
+> +  '';
+
+is that indentation ok with nixpkgs style ? I tend to align 2 spaces right of the upper starting `''` so I wonder
