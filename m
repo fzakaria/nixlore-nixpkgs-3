@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jhiccup: 2.0.8 -> 2.0.9
-Date: Thu, 17 May 2018 13:43:40 +0000
-Message-ID: <40671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jhiccup: 2.0.8 -> 2.0.9
+Date: Thu, 17 May 2018 13:43:41 +0000
+Message-ID: <40671.patch.1723bcc685e5@nixpkgs.nixlore.dev>
+In-Reply-To: <40671@nixpkgs.nixlore.dev>
+References: <40671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40671/commits/1723bcc685e56c54022336a8790406bf822512e2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 2.0.9 with grep in /nix/store/di6qgm16dycmq6xg4jhwbmin207kykkr-jhiccup-2.0.9
 - directory tree listing: https://gist.github.com/83abe7e20b3fd3db4dd38e3223479de0
 - du listing: https://gist.github.com/196b47d4bb8d9ecf736bb2a7be08ce2c
-
-
-meta.description for jhiccup is: '"Measure JVM application stalls and GC pauses"'.
-
-cc @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40671
-base-commit: dd2b5b9400f7181c4babc4e7366eee846b2f74ab
+ pkgs/development/tools/java/jhiccup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/java/jhiccup/default.nix b/pkgs/development/tools/java/jhiccup/default.nix
+index 03aa841dc7b2..39b573023376 100644
+--- a/pkgs/development/tools/java/jhiccup/default.nix
++++ b/pkgs/development/tools/java/jhiccup/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jhiccup-${version}";
+-  version = "2.0.8";
++  version = "2.0.9";
+ 
+   src = fetchzip {
+     url    = "https://www.azul.com/files/jHiccup-${version}-dist.zip";
+-    sha256 = "1q4wd5ywisgh0f4ic7iglxai0gc8mnl1pkjw1hm1xdij8j5i488g";
++    sha256 = "1y089kzj191j3vclkma4vi1w66pw4jqrnm5z0qw264wqcn0hnq11";
+   };
+ 
+   configurePhase = ":";
