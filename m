@@ -1,40 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] pythonPackages.cx_oracle: fix dlopen, patchelf and fix library path for oracle-instantclient binaries
-Date: Thu, 17 May 2018 19:15:06 +0000
-Message-ID: <40695@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] oracle-instantclient: move rpmextract and patchelf to nativeBuildInputs
+Date: Thu, 17 May 2018 19:15:07 +0000
+Message-ID: <40695.patch.5d8bc7629012@nixpkgs.nixlore.dev>
+In-Reply-To: <40695@nixpkgs.nixlore.dev>
+References: <40695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40695/commits/5d8bc76290129a96ad6c02c0224287abc97be324
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #40688 to release-18.03.
-
-This PR:
- - cleans up the oracle-instantclient expression
- - prefixes `LD_LIBRARY_PATH` for binaries in there
- - `patchelf`s some previously missed binaries
- - bumps pythonPackages.cx_oracle package
- - patches the `odpi` library, so it can find the oracle-instantclient libraries without having to set `ORACLE_HOME`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 276f2897cb567593ae7f071d13bdeec5fad61240)
 ---
+ pkgs/development/libraries/oracle-instantclient/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40695
-base-commit: 58f02f269f72d525f62912e0db254116ddc43ac6
+diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+index 1c629c137796..5affd14708b9 100644
+--- a/pkgs/development/libraries/oracle-instantclient/default.nix
++++ b/pkgs/development/libraries/oracle-instantclient/default.nix
+@@ -34,9 +34,11 @@ in stdenv.mkDerivation rec {
+   srcSqlplus = (requireSource version "1" "sqlplus" "303e82820a10f78e401e2b07d4eebf98b25029454d79f06c46e5f9a302ce5552");
+   srcOdbc = optionalString odbcSupport (requireSource version "2" "odbc" "e870c84d2d4be6f77c0760083b82b7ffbb15a4bf5c93c4e6c84f36d6ed4dfdf1");
+ 
+-  buildInputs = [ glibc patchelf rpmextract ] ++
++  buildInputs = [ glibc ] ++
+     optional odbcSupport unixODBC;
+ 
++  nativeBuildInputs = [ rpmextract patchelf ];
++
+   buildCommand = ''
+     mkdir -p "${name}"
+     cd "${name}"
