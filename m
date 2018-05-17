@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: 1.44.1 -> 1.44.2
-Date: Thu, 17 May 2018 15:18:35 +0000
-Message-ID: <40681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: 1.44.1 -> 1.44.2
+Date: Thu, 17 May 2018 15:18:36 +0000
+Message-ID: <40681.patch.1835f26fae2d@nixpkgs.nixlore.dev>
+In-Reply-To: <40681@nixpkgs.nixlore.dev>
+References: <40681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40681/commits/1835f26fae2ddd5aba8b05834954d8777904b833
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,12 +50,25 @@ These checks were done:
 - found 1.44.2 with grep in /nix/store/3c5r4b2a5cb6cpwr73ahrr03v965hhbg-e2fsprogs-1.44.2-bin
 - directory tree listing: https://gist.github.com/78b13b077d5f9da29fc2b256af44e638
 - du listing: https://gist.github.com/356acc8c1a54a78ab93172cac717d3d5
-
-
-meta.description for e2fsprogs is: '"Tools for creating and checking ext2/ext3/ext4 filesystems"'.
-
-cc @edolstra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40681
-base-commit: 59e18906bc2bb48cf22f279cdced513887d4aed0
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 1c8835a2ed4c..8497dcc0a399 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, pkgconfig, libuuid, gettext, texinfo }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "e2fsprogs-1.44.1";
++  name = "e2fsprogs-1.44.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/e2fsprogs/${name}.tar.gz";
+-    sha256 = "1rn1nvp8kcvjmbh2bxrjfbrz7zz519d52rrxqvc50l0hzs6hda55";
++    sha256 = "0s3znfy26as63gdbskm6pxh3i1106bpxf2jh9dppd8d9lidmmh75";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "info" ];
