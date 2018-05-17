@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debianutils: 4.8.4 -> 4.8.6
-Date: Thu, 17 May 2018 15:04:14 +0000
-Message-ID: <40678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debianutils: 4.8.4 -> 4.8.6
+Date: Thu, 17 May 2018 15:04:15 +0000
+Message-ID: <40678.patch.a529992685c6@nixpkgs.nixlore.dev>
+In-Reply-To: <40678@nixpkgs.nixlore.dev>
+References: <40678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40678/commits/a529992685c6b58a310ada13f21a39852363a64b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,10 +32,26 @@ These checks were done:
 - found 4.8.6 with grep in /nix/store/lzdwpfz2xm977k12qpkvilaaw3sg6f4l-debianutils-4.8.6
 - directory tree listing: https://gist.github.com/d23555dbc7c71f2c0b98dcd75d09c013
 - du listing: https://gist.github.com/58757b8859445f56eba651aa845fe59f
-
-
-meta.description for debianutils is: '"Miscellaneous utilities specific to Debian"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40678
-base-commit: c3383afab468c78d2eab6686a89b07686cd53f37
+ pkgs/tools/misc/debianutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/debianutils/default.nix b/pkgs/tools/misc/debianutils/default.nix
+index d93cc479a803..bec0cbbd2b9b 100644
+--- a/pkgs/tools/misc/debianutils/default.nix
++++ b/pkgs/tools/misc/debianutils/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.8.4";
++  version = "4.8.6";
+   name = "debianutils-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/d/debianutils/debianutils_${version}.tar.xz";
+-    sha256 = "1chypq3dbkgvl16lgzdvqvlr7cdm3814nqmp8ch8j7x6mscsnqf0";
++    sha256 = "0wrz8ak4896f5i8wirijr9hdvc43xzxpg2gjs0snmpys8iqh82fv";
+   };
+ 
+   meta = {
