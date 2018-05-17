@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeld: 1.8.1 -> 1.8.2
-Date: Thu, 17 May 2018 20:06:10 +0000
-Message-ID: <40701.c389992772@nixpkgs.nixlore.dev>
-In-Reply-To: <40701@nixpkgs.nixlore.dev>
-References: <40701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] franz, maxx: switch to autoPatchelfHook
+Date: Thu, 17 May 2018 20:07:12 +0000
+Message-ID: <40703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40701#issuecomment-389992772
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40701&attempt_id=34852b61-7b40-4e49-972b-16cee1f05720)
+###### Motivation for this change
 
-Attempted: babeld
+Make proprietary packages I maintain use autoPatchelfHook
 
-Partial log (click to expand)
-```
-cp -f babeld.man /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2/share/man/man8/babeld.8
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2
-shrinking /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2/bin/babeld
-gzipping man pages under /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2/share/man/
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2/bin
-patching script interpreter paths in /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2
-checking for references to /build in /nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2...
-/nix/store/514iv6lbrgs6lff01qm68mqxy6258x6m-babeld-1.8.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40703
+base-commit: ee57b14c04f1a558964300de00bd5f11b8f8f5bd
