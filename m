@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.9.7
-Date: Thu, 17 May 2018 15:39:02 +0000
-Message-ID: <40512.c389911326@nixpkgs.nixlore.dev>
-In-Reply-To: <40512@nixpkgs.nixlore.dev>
-References: <40512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Ghcjs 8.2 & 8.4
+Date: Thu, 17 May 2018 15:53:51 +0000
+Message-ID: <40392.rc189010825@nixpkgs.nixlore.dev>
+In-Reply-To: <40392.patch.c41675bce0ce@nixpkgs.nixlore.dev>
+References: <40392@nixpkgs.nixlore.dev> <40392.patch.c41675bce0ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40512#issuecomment-389911326
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40392#discussion_r189010825
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40512&attempt_id=43c71740-c13c-4b0e-88e2-e85643cc60aa)
+> diff --git a/pkgs/development/compilers/ghcjs-ng/mk-stage0.nix b/pkgs/development/compilers/ghcjs-ng/mk-stage0.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +, yq
+> +}:
+> +
+> +runCommand "stage0.nix" {
+> +  buildInputs = [cabal2nix yq];
+> +} ''
+> +  (
+> +    printf '{ callPackage, configuredSrc }:\n\n{\n\n'
 
-Attempted: kubernetes
-
-Partial log (click to expand)
-```
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xv43nfpa0hd5faxsg0z096bcs4adrpsl-kubernetes-1.9.7/bin
-patching script interpreter paths in /nix/store/xv43nfpa0hd5faxsg0z096bcs4adrpsl-kubernetes-1.9.7
-gzipping man pages under /nix/store/00sqd1iham82a1y8x0yk5fddww748g7c-kubernetes-1.9.7-man/share/man/
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/00sqd1iham82a1y8x0yk5fddww748g7c-kubernetes-1.9.7-man
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k0v2qcymbh70dnfh9yhxwi8r39jhw9nq-kubernetes-1.9.7-pause/bin
-patching script interpreter paths in /nix/store/k0v2qcymbh70dnfh9yhxwi8r39jhw9nq-kubernetes-1.9.7-pause
-/nix/store/xv43nfpa0hd5faxsg0z096bcs4adrpsl-kubernetes-1.9.7
-```
+Might be worth a comment explaining what this is doing O_O
