@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180420 -> 0.0.20180514
-Date: Thu, 17 May 2018 06:27:05 +0000
-Message-ID: <40631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.wireguard: 0.0.20180420 -> 0.0.20180514
+Date: Thu, 17 May 2018 06:27:06 +0000
+Message-ID: <40631.patch.578004ef28c0@nixpkgs.nixlore.dev>
+In-Reply-To: <40631@nixpkgs.nixlore.dev>
+References: <40631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40631/commits/578004ef28c06b29d9df014c88cd0eef94e7016c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +24,25 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/ed69b3dfb89cc9d82136b356d54d21bb
 - du listing: https://gist.github.com/0f8c8caf71b9d18efa2341ce03a212f1
-
-
-meta.description for linuxPackages.wireguard is: '"A prerelease of an experimental VPN tunnel which is not to be depended upon for security"'.
-
-cc @ericsagnes @mic92 @zx2c4 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40631
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 6e3e444240ac..c5daaabd5be8 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
+ let
+   name = "wireguard-${version}";
+ 
+-  version = "0.0.20180420";
++  version = "0.0.20180514";
+ 
+   src = fetchurl {
+     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "05nsn5pkzvkfsc8z0mm4fdb1znklpmb00v608j8gxlz8z6nd535m";
++    sha256 = "1nk6yj1gdmpar99zzw39n1v795m6fxsrilg37d02jm780rgbd5g8";
+   };
+ 
+   meta = with stdenv.lib; {
