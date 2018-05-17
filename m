@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria: 1.33.1 -> 1.34.0
-Date: Thu, 17 May 2018 19:29:36 +0000
-Message-ID: <40698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria: 1.33.1 -> 1.34.0
+Date: Thu, 17 May 2018 19:29:37 +0000
+Message-ID: <40698.patch.200c3318b0ad@nixpkgs.nixlore.dev>
+In-Reply-To: <40698@nixpkgs.nixlore.dev>
+References: <40698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40698/commits/200c3318b0ad090f25b82273632d10280cc0898c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 1.34.0 with grep in /nix/store/f0hppn5vc107wkq50cr0g4ynjb791g3g-aria2-1.34.0
 - directory tree listing: https://gist.github.com/6c2f66e62f9ea93c98dc5a83ef9ffd34
 - du listing: https://gist.github.com/83ac4ccd9f9514ba26058582ec916e1e
-
-
-meta.description for aria is: '"A lightweight, multi-protocol, multi-source, command-line download utility"'.
-
-cc @k0ral @jgeerds for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40698
-base-commit: 9bca8edce0bb70111d8971d558e745068c3f6041
+ pkgs/tools/networking/aria2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
+index 29186906d27b..87725f51a7fb 100644
+--- a/pkgs/tools/networking/aria2/default.nix
++++ b/pkgs/tools/networking/aria2/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "aria2-${version}";
+-  version = "1.33.1";
++  version = "1.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aria2";
+     repo = "aria2";
+     rev = "release-${version}";
+-    sha256 = "0ai84ijgsvnixwhxkj8if2mj9hcg2a41w81vy8bdvi89h3bmq9zf";
++    sha256 = "0hwqnjyszasr6049vr5mn48slb48v5kw39cbpbxa68ggmhj9bw6m";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
