@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_52: 52.7.4 -> 52.8.0
-Date: Thu, 17 May 2018 08:39:29 +0000
-Message-ID: <40644.c389790637@nixpkgs.nixlore.dev>
-In-Reply-To: <40644@nixpkgs.nixlore.dev>
-References: <40644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ghc, haskell-infra: Improve cross-compilation
+Date: Thu, 17 May 2018 08:41:50 +0000
+Message-ID: <40642.rc188879955@nixpkgs.nixlore.dev>
+In-Reply-To: <40642.rc188866604@nixpkgs.nixlore.dev>
+References: <40642@nixpkgs.nixlore.dev> <40642.rc188866604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40644#issuecomment-389790637
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642#discussion_r188879955
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40644&attempt_id=829270c4-f455-4e10-af92-1498395b44eb)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -142,7 +146,9 @@ let
+>      (enableFeature enableExecutableProfiling (if versionOlder ghc.version "8" then "executable-profiling" else "profiling"))
+>      (enableFeature enableSharedLibraries "shared")
+>      (optionalString (versionAtLeast ghc.version "7.10") (enableFeature doCoverage "coverage"))
+> -    (optionalString (versionOlder "8.4" ghc.version) (enableFeature enableStaticLibraries "static"))
+> +    # --enable-static does not work on windows. This is a bug in GHC.
+> +    # --enable-static will pass -staticlib to ghc, which only works for mach-o and elf.
+> +    (optionalString (!hostPlatform.isWindows && versionOlder "8.4" ghc.version) (enableFeature enableStaticLibraries "static"))
 
-Attempted: spidermonkey_52
+I'll amend the PR, to 
+```
+enableStaticLibraries ? !hostPlatform.isWindows
+```
+and a
+```
+assert (enableStaticLibraries && hostPlatform.isWindows) "can't use `--enable-static` on windows."
+```
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0
-shrinking /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0/bin/js52
-shrinking /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0/lib/libmozjs-52.so
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0/lib  /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0/bin
-patching script interpreter paths in /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0
-/nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0/bin/js52-config: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0...
-/nix/store/3gss3mh2spqr813kh9r7dc55n8f9kw5r-spidermonkey-52.8.0
-```
+The reason why this does not work is not that we can't built static objects, we can, but we can't use
+`-staticlib` on ghc on windows. `-staticlib` rolls all dependencies into a combined archive. While this
+would work on windows if we used gnu ar and MRI script, GHC can't rely on gnu ar, and as such has
+a quck archive concatenation module for gnu and bsd archives only.
