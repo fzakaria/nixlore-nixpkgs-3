@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] programs/nix-index.nix: init module
-Date: Thu, 17 May 2018 15:49:09 +0000
-Message-ID: <40679.rc189009122@nixpkgs.nixlore.dev>
-In-Reply-To: <40679.rc189008828@nixpkgs.nixlore.dev>
-References: <40679@nixpkgs.nixlore.dev> <40679.rc189008828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashplotlib: init at 2017-10-11
+Date: Thu, 17 May 2018 15:49:32 +0000
+Message-ID: <40685.c389914857@nixpkgs.nixlore.dev>
+In-Reply-To: <40685@nixpkgs.nixlore.dev>
+References: <40685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40679#discussion_r189009122
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40685#issuecomment-389914857
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nix-index.nix b/nixos/modules/programs/nix-index.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +  # Wrap nix-locate to use cache
-> +  nix-locate = pkgs.runCommand "nix-locate" {
-> +    buildInputs = [pkgs.makeWrapper];
-> +  } ''
-> +mkdir -p $out/bin
-> +makeWrapper ${pkgs.nix-index}/bin/nix-locate $out/bin/nix-locate \
-> +  --add-flags "-d ${cache}"
-> +  '';
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40685&attempt_id=36778246-0356-43ad-8f8d-dd6daf773338)
 
-Lol probably not
+Attempted: bashplotlib
+
+Partial log (click to expand)
+```
+writing entry points to bashplotlib.egg-info/entry_points.txt
+reading manifest file 'bashplotlib.egg-info/SOURCES.txt'
+writing manifest file 'bashplotlib.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/4s8s1hhb26b8ddhl956pfbqmkmf0y8mv-bashplotlib-2017-10-11
+```
