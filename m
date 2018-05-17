@@ -1,33 +1,36 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Use buildpackages for nix and nix-prefetch-scripts
-Date: Thu, 17 May 2018 06:51:48 +0000
-Message-ID: <40636.patch.9b656a1fbd66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Adds more asserts
+Date: Thu, 17 May 2018 06:51:49 +0000
+Message-ID: <40636.patch.b9644b389b41@nixpkgs.nixlore.dev>
 In-Reply-To: <40636@nixpkgs.nixlore.dev>
 References: <40636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40636/commits/9b656a1fbd6676ea2c1c00b54527e9b25aa7c55b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40636/commits/b9644b389b4105f6b60c80c71b4daa11dc29ec3f
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../package-management/nix-prefetch-scripts/default.nix    | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66bdda119d0b..7cdb5bdcf41d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -940,8 +940,8 @@ with pkgs;
-       install -D $out/bin/${drv.pname} $exe
-       rm -rf $out/{bin,lib,share}
-       makeWrapper $exe $out/bin/${drv.pname} \
--        --prefix PATH ":" "${nix}/bin" \
--        --prefix PATH ":" "${nix-prefetch-scripts}/bin"
-+        --prefix PATH ":" "${buildPackages.nix}/bin" \
-+        --prefix PATH ":" "${buildPackages.nix-prefetch-scripts}/bin"
-       mkdir -p $out/share/{bash-completion/completions,zsh/vendor-completions,fish/completions}
-       $exe --bash-completion-script $exe >$out/share/bash-completion/completions/${drv.pname}
-       $exe --zsh-completion-script $exe >$out/share/zsh/vendor-completions/_${drv.pname}
+diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+index a2ff38ab3004..f63640d683db 100644
+--- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
++++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+@@ -2,6 +2,13 @@
+   git, subversion, mercurial, bazaar, cvs, unzip, curl, gnused, coreutils, nix
+ }:
+ 
++# these scripts should only be run on the build machine
++# and as such the target and host for these scripts should
++# be identical.
++assert stdenv.targetPlatform == stdenv.hostPlatform;
++# these scripts are also only supported on Linux and Darwin
++assert stdenv.targetPlatform.isUnix;
++
+ let mkPrefetchScript = tool: src: deps:
+   stdenv.mkDerivation {
+     name = "nix-prefetch-${tool}";
