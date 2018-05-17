@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librelp: 1.2.15 -> 1.2.16
-Date: Thu, 17 May 2018 12:00:14 +0000
-Message-ID: <40664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librelp: 1.2.15 -> 1.2.16
+Date: Thu, 17 May 2018 12:00:15 +0000
+Message-ID: <40664.patch.b20d2a7f8441@nixpkgs.nixlore.dev>
+In-Reply-To: <40664@nixpkgs.nixlore.dev>
+References: <40664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40664/commits/b20d2a7f8441539e519ff739c3357963d9d1c36a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 1.2.16 with grep in /nix/store/a6787dmhj4xpxwmqk8876gkyg00gr48h-librelp-1.2.16
 - directory tree listing: https://gist.github.com/1f742ba05336ce792bdc905f5cd9dd4d
 - du listing: https://gist.github.com/3677c4e01ab864cae128476ab579a776
-
-
-meta.description for librelp is: '"A reliable logging library"'.
-
-cc @wkennington for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40664
-base-commit: 1d424ba1699a0b955a974ec316f770004eb0f004
+ pkgs/development/libraries/librelp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librelp/default.nix b/pkgs/development/libraries/librelp/default.nix
+index 55bb22e660b0..083ea88301a6 100644
+--- a/pkgs/development/libraries/librelp/default.nix
++++ b/pkgs/development/libraries/librelp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, gnutls, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "librelp-1.2.15";
++  name = "librelp-1.2.16";
+ 
+   src = fetchurl {
+     url = "http://download.rsyslog.com/librelp/${name}.tar.gz";
+-    sha256 = "16d9km99isa4mwk6psf8brny1sfl45dijlkdwzp0yrjnj0nq6cd9";
++    sha256 = "0lzxc2ydjbbs50dalqp2s107ckp63arpk223cigasq0hl395s8qc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
