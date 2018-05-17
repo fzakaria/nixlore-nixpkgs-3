@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krusader: 2.6.0 -> 2.7.0
-Date: Thu, 17 May 2018 13:02:45 +0000
-Message-ID: <40667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krusader: 2.6.0 -> 2.7.0
+Date: Thu, 17 May 2018 13:02:46 +0000
+Message-ID: <40667.patch.a837a1865ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <40667@nixpkgs.nixlore.dev>
+References: <40667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40667/commits/a837a1865ec14b914923bc8d93233c86dbd0f820
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 2.7.0 with grep in /nix/store/qk46il6aq1pyr1fbjfykklcpihj61cng-krusader-2.7.0
 - directory tree listing: https://gist.github.com/d2f674d471fc7a978cf2d1c9e4920a4e
 - du listing: https://gist.github.com/00387b725fabb991524a07962b9bf2fb
-
-
-meta.description for krusader is: '"Norton/Total Commander clone for KDE"'.
-
-cc @svanderburg for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40667
-base-commit: 310aaf863e26e0136565ed9d9c98e25d08a7a936
+ pkgs/applications/misc/krusader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/krusader/default.nix b/pkgs/applications/misc/krusader/default.nix
+index bcf351ff46ae..6dc448c6bf48 100644
+--- a/pkgs/applications/misc/krusader/default.nix
++++ b/pkgs/applications/misc/krusader/default.nix
+@@ -6,13 +6,13 @@
+ 
+ let
+   pname = "krusader";
+-  version = "2.6.0";
++  version = "2.7.0";
+ in mkDerivation rec {
+   name = "krusader-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/${pname}/${version}/${name}.tar.xz";
+-    sha256 = "0f9skfvp0hdml8qq6v22z9293ndijd8kwbpdj7wpvgd6mlya8qbh";
++    sha256 = "09ws3samxnjk0qi9pcfm2rmw0nr5mzn9pzpljgrdb5qj7cmm4hcb";
+   };
+ 
+   meta = with lib; {
