@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntp: 4.2.8p10 -> 4.2.8p11
-Date: Thu, 17 May 2018 11:30:59 +0000
-Message-ID: <40661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntp: 4.2.8p10 -> 4.2.8p11
+Date: Thu, 17 May 2018 11:31:00 +0000
+Message-ID: <40661.patch.65c4a9cf3e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <40661@nixpkgs.nixlore.dev>
+References: <40661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40661/commits/65c4a9cf3e9ce0b4b40b4628cc65d793ea8d3457
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,12 +36,25 @@ These checks were done:
 - found 4.2.8p11 with grep in /nix/store/ib7i3wijfdx2h24aswazaqivr6hfrbip-ntp-4.2.8p11
 - directory tree listing: https://gist.github.com/643849ae077bac0514537c8aa923dd6d
 - du listing: https://gist.github.com/1b2abf7cee80b022945ff72be1eb7070
-
-
-meta.description for ntp is: '"An implementation of the Network Time Protocol"'.
-
-cc @edolstra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40661
-base-commit: ec9bb1bb34f1743c0c533b76cd24ec5f69a15907
+ pkgs/tools/networking/ntp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+index 29f8e1ae2570..1178f5f0107e 100644
+--- a/pkgs/tools/networking/ntp/default.nix
++++ b/pkgs/tools/networking/ntp/default.nix
+@@ -8,11 +8,11 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  name = "ntp-4.2.8p10";
++  name = "ntp-4.2.8p11";
+ 
+   src = fetchurl {
+     url = "http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-4.2/${name}.tar.gz";
+-    sha256 = "17xrk7gxrl3hgg0i73n8qm53knyh01lf0f3l1zx9x6r1cip3dlnx";
++    sha256 = "13i7rp1va29ffjdk08fvsfl6n47zzwsp147zhgb550k8agvkjjpi";
+   };
+ 
+   # The hardcoded list of allowed system calls for seccomp is
