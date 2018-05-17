@@ -1,31 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] App::St: no need for fixup anymore
-Date: Thu, 17 May 2018 15:15:41 +0000
-Message-ID: <40680.patch.a5c9b87d78cc@nixpkgs.nixlore.dev>
-In-Reply-To: <40680@nixpkgs.nixlore.dev>
-References: <40680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debianutils: 4.8.4 -> 4.8.6
+Date: Thu, 17 May 2018 15:16:42 +0000
+Message-ID: <40678.c389903298@nixpkgs.nixlore.dev>
+In-Reply-To: <40678@nixpkgs.nixlore.dev>
+References: <40678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40680/commits/a5c9b87d78cc08354e5a3375a8acc4154d75f6b1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40678#issuecomment-389903298
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW the fixup is the update 1.1.2 -> 1.1.4 is reverted.
----
- pkgs/top-level/perl-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40678&attempt_id=4ed05479-230e-4d11-ad71-32da4c4fad01)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4d06204ad394..8956f9806684 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -372,7 +372,6 @@ let self = _self // overrides; _self = with self; {
-     };
-     postInstall =
-       ''
--        sed -e "1 s|\(.*\)|\1 -I $out/lib/perl5/site_perl|" -i $out/bin/st
-         ($out/bin/st --help || true) | grep Usage
-       '';
-     meta = {
+Attempted: debianutils
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/bin  /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/sbin
+patching script interpreter paths in /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/sbin/remove-shell: interpreter directive changed from "/bin/sh -e" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh -e"
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/sbin/add-shell: interpreter directive changed from "/bin/sh -e" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh -e"
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/sbin/installkernel: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/bin/savelog: interpreter directive changed from " /bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/bin/which: interpreter directive changed from " /bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6...
+moving /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/sbin/* to /nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6/bin
+/nix/store/gmfdcjq3hyvb7r1xwwfrasyv2y0ml60c-debianutils-4.8.6
+```
