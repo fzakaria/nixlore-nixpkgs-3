@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: common method for overriding of libraries
-Date: Tue, 15 May 2018 09:10:45 +0000
-Message-ID: <24154.closed.1526375445@nixpkgs.nixlore.dev>
-In-Reply-To: <24154@nixpkgs.nixlore.dev>
-References: <24154@nixpkgs.nixlore.dev>
+Subject: Re: Improve organization of PHP ecosystem
+Date: Thu, 17 May 2018 15:59:42 +0000
+Message-ID: <24432.c389918376@nixpkgs.nixlore.dev>
+In-Reply-To: <24432@nixpkgs.nixlore.dev>
+References: <24432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24154
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-389918376
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey, what is the state? I'm interested and would like to help!
