@@ -1,42 +1,54 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "chekoopa" <chekoopa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lolcat clashes with travis
-Date: Thu, 17 May 2018 14:18:07 +0000
-Message-ID: <40674@nixpkgs.nixlore.dev>
+Subject: Pencil crashes on launch
+Date: Thu, 17 May 2018 14:21:33 +0000
+Message-ID: <40675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40675
+X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-lolcat seems to clash with travis regarding a LICENSE.md.
+Can't launch Pencil from userspace, it crashes with the stack trace:
+```Hardware acceleration disabled for Linux.
+[16216:0517/221855:FATAL:udev_loader.cc(38)] Check failed: false. 
+#0 0x000001e5839e <unknown>
+#1 0x000001e6e09b <unknown>
+#2 0x000000cbebe4 <unknown>
+#3 0x000000cbdab6 <unknown>
+#4 0x000000cbe4ca <unknown>
+#5 0x000001248442 <unknown>
+#6 0x000001e59066 <unknown>
+#7 0x000001e74595 <unknown>
+#8 0x000001e74888 <unknown>
+#9 0x000001e74cdb <unknown>
+#10 0x000001e4e4a9 <unknown>
+#11 0x000001e8d25e <unknown>
+#12 0x000001eac24a <unknown>
+#13 0x000002707c76 <unknown>
+#14 0x000002707e7e <unknown>
+#15 0x000001eac30e <unknown>
+#16 0x000001ea8893 <unknown>
+#17 0x7f0882b872a7 start_thread
+#18 0x7f087c58257f __GI___clone
 
+Aborted
+```
 ### Steps to reproduce
 
-```
-$ nix-env -iA nixpkgs.travis
-...
-$ nix-env -iA nixpkgs.lolcat
-installing 'lolcat-99.9.11'
-building '/nix/store/7lzj3n3nxa2ghrkxx9ybjqvwv6sammw6-user-environment.drv'...
-error: packages '/nix/store/h1lpzdg5gljg8gppr2l4h38k0iqlq5na-lolcat-99.9.11/lib/ruby/gems/2.4.0/gems/bundler-1.14.6/LICENSE.md' and '/nix/store/c7wraplc7mfnv1q4b2mrpaz1xcrhvpqs-shell-tools/lib/ruby/gems/2.4.0/gems/bundler-1.14.6/LICENSE.md' have the same priority 5; use 'nix-env --set-flag priority NUMBER INSTALLED_PKGNAME' to change the priority of one of the conflicting packages (0 being the highest priority)
-builder for '/nix/store/7lzj3n3nxa2ghrkxx9ybjqvwv6sammw6-user-environment.drv' failed with exit code 1
-error: build of '/nix/store/7lzj3n3nxa2ghrkxx9ybjqvwv6sammw6-user-environment.drv' failed
-```
+- `nix-env -i pencil`
+- `pencil`
 
 ## Technical details
-
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.39, NixOS, 18.09pre139651.6db7f92cc2a (Jellyfish)`
+ - host os: `Linux 4.14.37, NixOS, 18.03.132192.ce0d9d638de (Impala)`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.09pre139651.6db7f92cc2a"`
- - channels(delta): `"nixpkgs-18.09pre140004.425ff431aba"`
- - nixpkgs: `/home/delta/.nix-defexpr/channels/nixpkgs`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40674
+GitHub: https://github.com/NixOS/nixpkgs/issues/40675
