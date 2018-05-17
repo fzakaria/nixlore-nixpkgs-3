@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armadillo: 8.500.0 -> 8.500.1
-Date: Thu, 17 May 2018 19:42:56 +0000
-Message-ID: <40700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armadillo: 8.500.0 -> 8.500.1
+Date: Thu, 17 May 2018 19:42:57 +0000
+Message-ID: <40700.patch.b4974ce25c40@nixpkgs.nixlore.dev>
+In-Reply-To: <40700@nixpkgs.nixlore.dev>
+References: <40700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700/commits/b4974ce25c40777514f14f1fc82b208f3f050495
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 8.500.1 with grep in /nix/store/fgj0bi559rzmrmzm0y0fyfr75wljlwzz-armadillo-8.500.1
 - directory tree listing: https://gist.github.com/6b042c178fafc84e571bb6d2ed67ae65
 - du listing: https://gist.github.com/32fd420f41d621a7b6b540cabbcf3f53
-
-
-meta.description for armadillo is: '"C++ linear algebra library"'.
-
-cc @juliendehos @knedlsepp for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40700
-base-commit: ee57b14c04f1a558964300de00bd5f11b8f8f5bd
+ pkgs/development/libraries/armadillo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index 4c98bbc182c8..abf251f97f97 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, openblasCompat, superlu, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "8.500.0";
++  version = "8.500.1";
+   name = "armadillo-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "1wdvii5sncq3d8dh272s1n79mpcwzz437lyyfwy7gm7vbks6j77m";
++    sha256 = "0bm1g93yr79i74382pq1almakpyf42yipiqkqy742jyzwbxhxr5c";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
