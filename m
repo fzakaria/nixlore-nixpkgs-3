@@ -1,15 +1,15 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Wed, 16 May 2018 22:10:04 +0000
-Message-ID: <30391.c389681880@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: Package googleearth is broken
+Date: Thu, 17 May 2018 19:35:10 +0000
+Message-ID: <30491.closed.1526585710@nixpkgs.nixlore.dev>
+In-Reply-To: <30491@nixpkgs.nixlore.dev>
+References: <30491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-389681880
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30491
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked by https://github.com/Microsoft/WSL/issues/3207
+Closed.
