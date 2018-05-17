@@ -1,16 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment: add xkeyboard-config dependency
-Date: Thu, 17 May 2018 17:23:41 +0000
-Message-ID: <40690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment: add xkeyboard-config dependency
+Date: Thu, 17 May 2018 17:23:42 +0000
+Message-ID: <40690.patch.05d413d0c67d@nixpkgs.nixlore.dev>
+In-Reply-To: <40690@nixpkgs.nixlore.dev>
+References: <40690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40690/commits/05d413d0c67d8da7a23499f2d25cb42cf3439aaa
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 - Add runtime dependence on xkeyboard-config
 
@@ -22,19 +22,62 @@ by mistake.
 patch by mastake.
 
 - Make the explanation for the wrapping of some binaries more clear.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40690
-base-commit: 838bfaa8edf2c1224715eda00f143a5dc363e65a
+ pkgs/desktops/enlightenment/enlightenment.nix | 41 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
+index b0fd5f3db2b2..dc538625bf09 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.nix
++++ b/pkgs/desktops/enlightenment/enlightenment.nix
+@@ -35,15 +35,44 @@ stdenv.mkDerivation rec {
+     gdbm
+     pcre
+     mesa_noglu
++    xkeyboard_config
+   ] ++
+     stdenv.lib.optionals stdenv.isLinux [ libcap ];
+ 
+-  # Instead of setting owner to root and permissions to setuid/setgid
+-  # (which is not allowed for files in /nix/store) of some
+-  # enlightenment programs, the file $out/e-wrappers.nix is created,
+-  # containing the needed configuration for that purpose. It can be
+-  # used in the enlightenment module.
+-  patches = [ ./enlightenment.suid-exes.patch ];
++  patches = [
++    # Some programs installed by enlightenment (to set the cpu frequency,
++    # for instance) need root ownership and setuid/setgid permissions, which
++    # are not allowed for files in /nix/store. Instead of allowing the
++    # installer to try to do this, the file $out/e-wrappers.nix is created,
++    # containing the needed configuration for wrapping those programs. It
++    # can be used in the enlightenment module. The idea is:
++    # 
++    #  1) rename the original binary adding the extension .orig
++    #  2) wrap the renamed binary at /run/wrappers/bin/
++    #  3) create a new symbolic link using the original binary name (in the
++    #     original directory where enlightenment wants it) pointing to the
++    #     wrapper
++
++    ./enlightenment.suid-exes.patch
++  ];
++
++  postPatch = ''
++    # In order to get the available keyboard layouts Enlightenment looks for
++    # the file xorg.lst, that should be provided by xkeyboard-config (when
++    # configured with option --with-xkb-rules-symlink=xorg). Currently
++    # xkeyboard-config is not configured with this option in
++    # NixOS. Therefore it is needed to add base.lst (which xorg.lst would be
++    # a symbolic link to) explicitly as an alternative.
++
++    sed "/#ifdef XKB_BASE/a XKB_BASE \"\/rules\/base.lst\"," \
++      -i src/modules/wizard/page_011.c src/modules/xkbswitch/e_mod_parse.c
++
++    # edge_cc is a binary provided by efl and cannot be found at the directory
++    # given by e_prefix_bin_get(), which is $out/bin
++
++    substituteInPlace src/bin/e_import_config_dialog.c \
++      --replace "e_prefix_bin_get()" "\"${efl}/bin\""
++  '';
+ 
+   mesonFlags = [ "-Dsystemdunitdir=lib/systemd/user" ];
+ 
