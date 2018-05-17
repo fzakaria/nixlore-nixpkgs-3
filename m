@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: 0.4.1060 -> 0.4.1077
-Date: Thu, 17 May 2018 06:35:19 +0000
-Message-ID: <40630.c389760238@nixpkgs.nixlore.dev>
-In-Reply-To: <40630@nixpkgs.nixlore.dev>
-References: <40630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180420 -> 0.0.20180514
+Date: Thu, 17 May 2018 06:37:58 +0000
+Message-ID: <40631.c389760758@nixpkgs.nixlore.dev>
+In-Reply-To: <40631@nixpkgs.nixlore.dev>
+References: <40631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40630#issuecomment-389760238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40631#issuecomment-389760758
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40630&attempt_id=437910d9-1b91-4d78-87a8-a707e77e89e9)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40631&attempt_id=c6578275-c0c6-4a5f-a292-1eb82f5639f4)
 
-Attempted: you-get
+The following builds were skipped because they don't evaluate on x86_64-darwin: linuxPackages.wireguard
 
 Partial log (click to expand)
 ```
-Successfully installed you-get-0.4.1077
-/build/you-get-0.4.1077
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077/lib  /nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077/bin
-patching script interpreter paths in /nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077
-checking for references to /build in /nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077...
-wrapping `/nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077/bin/you-get'...
-/nix/store/4f9b5v05q200z2kcdd831azrvl85y5jj-you-get-0.4.1077
+while evaluating the attribute 'linux_4_14' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13493:3:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13493:16:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
+while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
+while evaluating 'buildLinux' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13785:16, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13785:23:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
+while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
+assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:45:1
+
 ```
