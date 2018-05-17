@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] altcoins.parity-ui: 0.1.1 -> 0.2.1
-Date: Thu, 17 May 2018 09:23:36 +0000
-Message-ID: <40647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altcoins.parity-ui: 0.1.1 -> 0.2.1
+Date: Thu, 17 May 2018 09:23:37 +0000
+Message-ID: <40647.patch.20dd99f7b863@nixpkgs.nixlore.dev>
+In-Reply-To: <40647@nixpkgs.nixlore.dev>
+References: <40647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40647/commits/20dd99f7b86373f7c9b7f2238e5574439b3c2926
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.2.1 with grep in /nix/store/11bn5brs3infc88fhfcxq5zhy8p1fsg3-parity-ui-0.2.1
 - directory tree listing: https://gist.github.com/1087da639a875b39e9704339efd4a70c
 - du listing: https://gist.github.com/d17a3cbf1828838b4d0115d801e376c0
-
-
-meta.description for altcoins.parity-ui is: '"UI for Parity. Fast, light, robust Ethereum implementation"'.
-
-cc @sorpaas for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40647
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/applications/altcoins/parity-ui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/parity-ui/default.nix b/pkgs/applications/altcoins/parity-ui/default.nix
+index 56a95b6d5968..316c1fa3701d 100644
+--- a/pkgs/applications/altcoins/parity-ui/default.nix
++++ b/pkgs/applications/altcoins/parity-ui/default.nix
+@@ -6,11 +6,11 @@ uiEnv = pkgs.callPackage ./env.nix { };
+ 
+ in stdenv.mkDerivation rec {
+   name = "parity-ui-${version}";
+-  version = "0.1.1";
++  version = "0.2.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/parity-js/shell/releases/download/v${version}/parity-ui_${version}_amd64.deb";
+-    sha256 = "1jym6q63m5f4xm06dxiiabhbqnr0hysf2d3swysncs5hg6w00lh3";
++    sha256 = "08gh438mqxj2h8i9hv826bx040wmkmdgsda5grj0k81459vds31l";
+     name = "${name}.deb";
+   };
+ 
