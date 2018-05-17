@@ -1,41 +1,31 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] androidndk: Drop 32bit support
-Date: Thu, 17 May 2018 11:19:43 +0000
-Message-ID: <40659.patch.9f79ac6f3bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <40659@nixpkgs.nixlore.dev>
-References: <40659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hack-font: 3.002 -> 3.003
+Date: Thu, 17 May 2018 11:19:44 +0000
+Message-ID: <40627.c389832625@nixpkgs.nixlore.dev>
+In-Reply-To: <40627@nixpkgs.nixlore.dev>
+References: <40627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40659/commits/9f79ac6f3bbbdee1ea006c292a867184f3985c2c
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40627#issuecomment-389832625
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/androidenv/androidndk.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40627&attempt_id=d197a61a-9639-43e7-8f4e-395ecc712219)
 
-diff --git a/pkgs/development/mobile/androidenv/androidndk.nix b/pkgs/development/mobile/androidenv/androidndk.nix
-index 2fe4005532d4..a9908d67f1d2 100644
---- a/pkgs/development/mobile/androidenv/androidndk.nix
-+++ b/pkgs/development/mobile/androidenv/androidndk.nix
-@@ -6,16 +6,10 @@
- stdenv.mkDerivation rec {
-   name = "android-ndk-r10e";
- 
--  src = if stdenv.system == "i686-linux"
--    then fetchurl {
--      url = "http://dl.google.com/android/ndk/${name}-linux-x86.bin";
--      sha256 = "1xbxra5v3bm6cmxyx8yyya5r93jh5m064aibgwd396xdm8jpvc4j";
--    }
--    else if stdenv.system == "x86_64-linux" then fetchurl {
-+  src = if stdenv.system == "x86_64-linux" then fetchurl {
-       url = "http://dl.google.com/android/ndk/${name}-linux-x86_64.bin";
-       sha256 = "0nhxixd0mq4ib176ya0hclnlbmhm8f2lab6i611kiwbzyqinfb8h";
--    }
--    else throw "platform ${stdenv.system} not supported!";
-+    } else throw "platform ${stdenv.system} not supported!";
- 
-   phases = "buildPhase";
- 
+Attempted: hack-font
+
+Partial log (click to expand)
+```
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   149    0   149    0     0    426      0 --:--:-- --:--:-- --:--:--   426
+100   609    0   609    0     0   1164      0 --:--:-- --:--:-- --:--:--  594k
+100  601k  100  601k    0     0   326k      0  0:00:01  0:00:01 --:--:-- 1063k
+Archive:  /build/file
+  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Bold.ttf
+  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-BoldItalic.ttf
+  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Italic.ttf
+  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Regular.ttf
+/nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003
+```
