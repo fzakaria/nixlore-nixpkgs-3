@@ -1,55 +1,105 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] haskell generic builder: `setupHaskellDepends` should be `nativeBuildInputs
-Date: Thu, 17 May 2018 07:26:50 +0000
-Message-ID: <40642.patch.900862ea3bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] haskell generic builder: Use setup package database for setup-depends
+Date: Thu, 17 May 2018 07:26:51 +0000
+Message-ID: <40642.patch.15759df66072@nixpkgs.nixlore.dev>
 In-Reply-To: <40642@nixpkgs.nixlore.dev>
 References: <40642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/900862ea3bda4ef87dc8b4a8aa78a242d1ae7b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/15759df6607204d960f70420a092178cf65306b7
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because they are just for Setup.hs, so they are just used at build time
-and completely isolated from the normal components' dependencies.
-
-This was previous implemented in 8a8f0408cd9b7fdda1095718107c800057658c44, but
-reverted in e69c7f56419589c0d3296e81f47032fa813cca4b because it broken
-setup-depends non-cross in haskell shell environments (custom Setup.hs in cross
-shell environments has never worked). This version adds a special native
-exception to avoid that breakage.
+Adapted from https://github.com/obsidiansystems/nixpkgs/commit/b69f420121120433220c568e4b35ade539ef60f2 by @Ericson2314
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../haskell-modules/generic-builder.nix       | 54 +++++++++++++------
+ 1 file changed, 39 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 53974ada8009..42f0facef419 100644
+index 42f0facef419..3e191cd23451 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -169,18 +169,22 @@ let
-                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+@@ -194,6 +194,22 @@ let
  
-   nativeBuildInputs = [ ghc nativeGhc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
-+                      setupHaskellDepends ++
-                       buildTools ++ libraryToolDepends ++ executableToolDepends;
-   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends;
--  otherBuildInputs = setupHaskellDepends ++ extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++
-+  otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++
-                      optionals (allPkgconfigDepends != []) allPkgconfigDepends ++
-                      optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends) ++
-                      optionals doBenchmark (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkToolDepends);
+   nativeGhcCommand = "${nativeGhc.targetPrefix}ghc";
+ 
++  buildPkgDb = ghcName: ''
++    if [ -d "$p/lib/${ghcName}/package.conf.d" ]; then
++      cp -f "$p/lib/${ghcName}/package.conf.d/"*.conf $packageConfDir/
++      continue
++    fi
++    if [ -d "$p/include" ]; then
++      configureFlags+=" --extra-include-dirs=$p/include"
++    fi
++    if [ -d "$p/lib" ]; then
++      configureFlags+=" --extra-lib-dirs=$p/lib"
++    fi
++    if [[ -d "$p/Library/Frameworks" ]]; then
++      configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
++    fi
++  '';
 +
-   allBuildInputs = propagatedBuildInputs ++ otherBuildInputs;
+ in
  
-   haskellBuildInputs = stdenv.lib.filter isHaskellPkg allBuildInputs;
-   systemBuildInputs = stdenv.lib.filter isSystemPkg allBuildInputs;
+ assert allPkgconfigDepends != [] -> pkgconfig != null;
+@@ -234,27 +250,31 @@ stdenv.mkDerivation ({
+     echo "Build with ${ghc}."
+     ${optionalString (hasActiveLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
  
--  ghcEnv = ghc.withPackages (p: haskellBuildInputs);
-+  # When not cross compiling, also include Setup.hs dependencies.
-+  ghcEnv = ghc.withPackages (p:
-+    haskellBuildInputs ++ stdenv.lib.optional (!isCross) setupHaskellDepends);
++  '' + (optionalString (setupHaskellDepends != []) ''
++    setupPackageConfDir="$TMPDIR/setup-package.conf.d"
++    mkdir -p $setupPackageConfDir
++  '') + ''
+     packageConfDir="$TMPDIR/package.conf.d"
+     mkdir -p $packageConfDir
  
-   setupCommand = "./Setup";
+     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
+     configureFlags="${concatStringsSep " " defaultConfigureFlags} $configureFlags"
++  ''
++  # We build the Setup.hs on the *build* machine, and as such should only add
++  # dependencies for the build machine.
++  #
++  # pkgs* arrays defined in stdenv/setup.hs
++  + (optionalString (setupHaskellDepends != []) ''
++    for p in "''${pkgsBuildBuild[@]}" "''${pkgsBuildHost[@]}" "''${pkgsBuildTarget[@]}"; do
++      ${buildPkgDb nativeGhc.name}
++    done
++    ${nativeGhcCommand}-pkg --${nativePackageDbFlag}="$setupPackageConfDir" recache
++  '')
  
+-    # host.*Pkgs defined in stdenv/setup.hs
++    # For normal components
++  + ''
+     for p in "''${pkgsHostHost[@]}" "''${pkgsHostTarget[@]}"; do
+-      if [ -d "$p/lib/${ghc.name}/package.conf.d" ]; then
+-        cp -f "$p/lib/${ghc.name}/package.conf.d/"*.conf $packageConfDir/
+-        continue
+-      fi
+-      if [ -d "$p/include" ]; then
+-        configureFlags+=" --extra-include-dirs=$p/include"
+-      fi
+-      if [ -d "$p/lib" ]; then
+-        configureFlags+=" --extra-lib-dirs=$p/lib"
+-      fi
+-      if [[ -d "$p/Library/Frameworks" ]]; then
+-        configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
+-      fi
++      ${buildPkgDb ghc.name}
+     done
+   ''
+   # only use the links hack if we're actually building dylibs. otherwise, the
+@@ -289,7 +309,11 @@ stdenv.mkDerivation ({
+     done
+ 
+     echo setupCompileFlags: $setupCompileFlags
+-    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
++    ${optionalString (setupHaskellDepends != [])
++       ''
++       echo GHC_PACKAGE_PATH="$setupPackageConfDir:"
++       GHC_PACKAGE_PATH="$setupPackageConfDir:" ''
++    }${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
+ 
+     runHook postCompileBuildDriver
+   '';
