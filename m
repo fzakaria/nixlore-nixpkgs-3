@@ -1,15 +1,16 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapyhackrf: 0.3.2 -> 0.3.3
-Date: Thu, 17 May 2018 20:14:14 +0000
-Message-ID: <40643.merged.1526588054@nixpkgs.nixlore.dev>
-In-Reply-To: <40643@nixpkgs.nixlore.dev>
-References: <40643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pijul 0.8.0 -> 0.10.0
+Date: Thu, 17 May 2018 20:20:28 +0000
+Message-ID: <40622.c389997722@nixpkgs.nixlore.dev>
+In-Reply-To: <40622@nixpkgs.nixlore.dev>
+References: <40622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622#issuecomment-389997722
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c521ad3528c00eefc004ab531fbb6fa2c5234a9d.
+#39317 does a similar update but uses carnix. I'm not sure which is the better approach.
+cc @Mic92
