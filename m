@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] you-get: 0.4.1060 -> 0.4.1077
-Date: Thu, 17 May 2018 05:46:18 +0000
-Message-ID: <40630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] you-get: 0.4.1060 -> 0.4.1077
+Date: Thu, 17 May 2018 05:46:19 +0000
+Message-ID: <40630.patch.deb8d43e297f@nixpkgs.nixlore.dev>
+In-Reply-To: <40630@nixpkgs.nixlore.dev>
+References: <40630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40630/commits/deb8d43e297f14512f3f032cf1de4337c7ebc1b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,29 @@ These checks were done:
 - found 0.4.1077 with grep in /nix/store/r1x8qsdcsnh28msjaxqwa4j07ri7s66p-you-get-0.4.1077
 - directory tree listing: https://gist.github.com/7dc27079ec72816d18224787520a534c
 - du listing: https://gist.github.com/ebb4a641370380db9496be5dadc3d499
-
-
-meta.description for you-get is: '"A tiny command line utility to download media contents from the web"'.
-
-cc @ryneeverett for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40630
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/tools/misc/you-get/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
+index f0a8eda00285..bfce454473ad 100644
+--- a/pkgs/tools/misc/you-get/default.nix
++++ b/pkgs/tools/misc/you-get/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonApplication rec {
+   pname = "you-get";
+-  version = "0.4.1060";
++  version = "0.4.1077";
+ 
+   # Tests aren't packaged, but they all hit the real network so
+   # probably aren't suitable for a build environment anyway.
+@@ -10,7 +10,7 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1c4drn6khqrjvyzzsiaracnpcvahbiya6v5p18h2lyl7xia8gk51";
++    sha256 = "1qf4n1zgbr533a0qbxp8548f25jwqdwfl42gi5dyfhm4f1y1jk1a";
+   };
+ 
+   meta = with stdenv.lib; {
