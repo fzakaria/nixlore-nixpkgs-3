@@ -1,19 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat clashes with travis
-Date: Thu, 17 May 2018 15:15:03 +0000
-Message-ID: <40674.c389902735@nixpkgs.nixlore.dev>
-In-Reply-To: <40674@nixpkgs.nixlore.dev>
-References: <40674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] App::St: 1.1.2 -> 1.1.4
+Date: Thu, 17 May 2018 15:15:39 +0000
+Message-ID: <40680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-389902735
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40680
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like a ruby gem issue. Is that LICENSE.md the only conflict?
+Noticed update was available, minor cleanup while at it.
 
-I'll bet we can just delete that in the fixup phase.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-/cc @zimbatm @aneeshusa
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40680
+base-commit: 24f61ca48e02620a6590d66e74ee07cf5cc0e9ec
