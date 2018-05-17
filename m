@@ -1,31 +1,31 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow YAML on other platforms as well.
-Date: Thu, 17 May 2018 07:24:18 +0000
-Message-ID: <40640.patch.8ea265279e65@nixpkgs.nixlore.dev>
-In-Reply-To: <40640@nixpkgs.nixlore.dev>
-References: <40640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: Enable on macOS
+Date: Thu, 17 May 2018 07:24:35 +0000
+Message-ID: <40641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40640/commits/8ea265279e65fb83149691e5cdeec70f1e81c706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40641
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libyaml/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
-index e441d1e6b615..20053190e3bc 100644
---- a/pkgs/development/libraries/libyaml/default.nix
-+++ b/pkgs/development/libraries/libyaml/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     homepage = http://pyyaml.org/;
-     description = "A YAML 1.1 parser and emitter written in C";
-     license = licenses.mit;
--    platforms = platforms.unix;
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ wkennington ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40641
+base-commit: e3a7d55d3e6bf6243fafcd102ccb886bdb495a1b
