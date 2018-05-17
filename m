@@ -1,19 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nice to have: spectre checker as a module
-Date: Thu, 17 May 2018 13:30:53 +0000
-Message-ID: <40515.c389866827@nixpkgs.nixlore.dev>
-In-Reply-To: <40515@nixpkgs.nixlore.dev>
-References: <40515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel 0.13
+Date: Thu, 17 May 2018 13:32:05 +0000
+Message-ID: <40525.c389867180@nixpkgs.nixlore.dev>
+In-Reply-To: <40525@nixpkgs.nixlore.dev>
+References: <40525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40515#issuecomment-389866827
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-389867180
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's an optional dependency, btw. 
-
-I just ran `sudo spectre-meltdown-checker`.
-
-IIRC, it was: https://github.com/speed47/spectre-meltdown-checker/blob/master/spectre-meltdown-checker.sh#L1497.
+@mboes thanks for investigating. Let's keep the old version as `bazel_0_12` and pin `tensorflow` to it for the time being.
