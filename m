@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nsd: 4.1.20 -> 4.1.21
-Date: Thu, 17 May 2018 11:04:50 +0000
-Message-ID: <40656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsd: 4.1.20 -> 4.1.21
+Date: Thu, 17 May 2018 11:04:51 +0000
+Message-ID: <40656.patch.ffd3f884bddc@nixpkgs.nixlore.dev>
+In-Reply-To: <40656@nixpkgs.nixlore.dev>
+References: <40656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40656/commits/ffd3f884bddc31fc0ee38d665672d8aaeeca5e16
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,12 +29,25 @@ These checks were done:
 - found 4.1.21 with grep in /nix/store/vwidqdayh0l8rf5sjq37hr6ygdxrmkbb-nsd-4.1.21
 - directory tree listing: https://gist.github.com/57f572db82ca8e038bcf1c970d13f10e
 - du listing: https://gist.github.com/11c687e733f7222872d6e3733c5f9d0b
-
-
-meta.description for nsd is: '"Authoritative only, high performance, simple and open source name server"'.
-
-cc @hrdinka for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40656
-base-commit: 2c91ab54c947e7b283d98da3f970a69414273348
+ pkgs/servers/dns/nsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
+index b4bd6175f3e7..c1c0d4e425c2 100644
+--- a/pkgs/servers/dns/nsd/default.nix
++++ b/pkgs/servers/dns/nsd/default.nix
+@@ -15,11 +15,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nsd-4.1.20";
++  name = "nsd-4.1.21";
+ 
+   src = fetchurl {
+     url = "http://www.nlnetlabs.nl/downloads/nsd/${name}.tar.gz";
+-    sha256 = "04zph9zli3a0zx1sfphwbxx6f8whdxcjai6w0k7a565vgcfzd5wa";
++    sha256 = "1gfjdgb5nc0nrbpdm36ngxml302khl2lnwkykl3q45byl0sbjn3q";
+   };
+ 
+   prePatch = ''
