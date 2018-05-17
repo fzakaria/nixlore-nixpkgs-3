@@ -1,19 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix ghc bootstrap on non-nixos nonstd-storepath
-Date: Thu, 17 May 2018 17:55:19 +0000
-Message-ID: <40691.r121150915@nixpkgs.nixlore.dev>
-In-Reply-To: <40691@nixpkgs.nixlore.dev>
-References: <40691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] form: init at 4.2.0
+Date: Thu, 17 May 2018 17:55:39 +0000
+Message-ID: <40693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40691#pullrequestreview-121150915
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40693
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Looks good. I'll run some test builds to confirm everything still works fine afterwards.
+###### Things done
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40693
+base-commit: 11b343534578626d1354af507fcfb3572e3aaabe
