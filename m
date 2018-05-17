@@ -1,15 +1,18 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: pythonPackages.macfsevents: init at 0.8.1
-Date: Sun, 13 May 2018 11:12:12 +0000
-Message-ID: <36825.c388619063@nixpkgs.nixlore.dev>
-In-Reply-To: <36825@nixpkgs.nixlore.dev>
-References: <36825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
+Date: Thu, 17 May 2018 11:42:43 +0000
+Message-ID: <36739.c389837964@nixpkgs.nixlore.dev>
+In-Reply-To: <36739@nixpkgs.nixlore.dev>
+References: <36739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36825#issuecomment-388619063
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-389837964
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why this is difficult, but the linked issue has the following comment https://github.com/NixOS/nixpkgs/issues/12346#issuecomment-171516704
+Hey @itorres, 
+I had the same problem and I resolved using this trick from the wiki https://nixos.wiki/wiki/FAQ#How_can_I_install_a_package_from_unstable_while_remaining_on_the_stable_channel.3F
+just yesterday
+I hope it helps
