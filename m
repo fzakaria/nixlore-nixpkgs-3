@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.10.0 -> 0.10.1
-Date: Thu, 17 May 2018 20:26:36 +0000
-Message-ID: <40645.merged.1526588796@nixpkgs.nixlore.dev>
-In-Reply-To: <40645@nixpkgs.nixlore.dev>
-References: <40645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: init at 1.5.2
+Date: Thu, 17 May 2018 20:27:25 +0000
+Message-ID: <40575.c389999931@nixpkgs.nixlore.dev>
+In-Reply-To: <40575@nixpkgs.nixlore.dev>
+References: <40575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40645
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40575#issuecomment-389999931
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43a28c2083dac448056567f908382f70394d2f6a.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40575&attempt_id=ab8e55fe-8a5d-4489-88e1-dfbf0b1c4342)
+
+Attempted: cargo-update
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/zgs2qm8zkjp830vsm8qas2qg1lnq7x4y-rust_thread_local-0.3.5.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/xz8sraly1yrx38189f745jp9m3qalj7i-rust_lazysort-0.2.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/k6r37s27a56b1kng621kpszdj1fia6z4-rust_libgit2-sys-0.6.19.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/63kv3shnwk4d2fpih8znqhrgjyydizlq-rust_regex-0.2.11.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/j29ljyy5a84lglqh15774wdkyvbbdsds-rust_syn-0.13.10.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/p30dak0anxwi0cq3bb0a97avkcdxfz77-rust_url-1.7.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/h5b2zbppygab2bk80a7yki63b03wha86-rust_git2-0.6.11.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/vkwk6r6wqni2aq0b8d4dfwi429f4kgkx-rust_serde_derive-1.0.55.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/33msvccx3jc5ky1z2bnympns5bd4a3fd-cargo-update-1.5.2.drv': 50 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/33msvccx3jc5ky1z2bnympns5bd4a3fd-cargo-update-1.5.2.drv' failed
+```
