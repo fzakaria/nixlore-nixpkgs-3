@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: 21.1.1 -> 21.1.2
-Date: Thu, 17 May 2018 11:22:28 +0000
-Message-ID: <40660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: 21.1.1 -> 21.1.2
+Date: Thu, 17 May 2018 11:22:29 +0000
+Message-ID: <40660.patch.59d23344a3bc@nixpkgs.nixlore.dev>
+In-Reply-To: <40660@nixpkgs.nixlore.dev>
+References: <40660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40660/commits/59d23344a3bc233b2e6e06169ee5288d9b061bdf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 21.1.2 with grep in /nix/store/7ajk0j59wzn7pcynqchqkvlrdwnrgkdq-obs-studio-21.1.2
 - directory tree listing: https://gist.github.com/f501ac763d6c76528c24a40ab59ae620
 - du listing: https://gist.github.com/ed4e17e15dd316ad1aafa8e7e89394a6
-
-
-meta.description for obs-studio is: '"Free and open source software for video recording and live streaming"'.
-
-cc @jb55 @MP2E for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40660
-base-commit: ec9bb1bb34f1743c0c533b76cd24ec5f69a15907
+ pkgs/applications/video/obs-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index f3e2072d6dac..a07a15177d04 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -29,13 +29,13 @@ let
+   optional = stdenv.lib.optional;
+ in stdenv.mkDerivation rec {
+   name = "obs-studio-${version}";
+-  version = "21.1.1";
++  version = "21.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jp9000";
+     repo = "obs-studio";
+     rev = "${version}";
+-    sha256 = "11gr4szjypihp0562r23pvkmaln6vjz1z4y4ls34bmc8n9ixrdcv";
++    sha256 = "1gl6qibvckczk3yl44h3yshml6sn3izwn58qpxils5837rpkwlc5";
+   };
+ 
+   patches = [ ./find-xcb.patch ];
