@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thepeg: 2.1.2 -> 2.1.3
-Date: Thu, 17 May 2018 06:47:49 +0000
-Message-ID: <40634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thepeg: 2.1.2 -> 2.1.3
+Date: Thu, 17 May 2018 06:47:50 +0000
+Message-ID: <40634.patch.2aa3a5dff215@nixpkgs.nixlore.dev>
+In-Reply-To: <40634@nixpkgs.nixlore.dev>
+References: <40634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40634/commits/2aa3a5dff2150b887c5446abc449d679a1a90756
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 2.1.3 with grep in /nix/store/2rb62aaw0nwqkcpkzs579bilyi5sa6jm-thepeg-2.1.3
 - directory tree listing: https://gist.github.com/6c2d35516306fec51d9ede572a078eed
 - du listing: https://gist.github.com/939dc629473c5d502f221cb036db05a2
-
-
-meta.description for thepeg is: '"Toolkit for High Energy Physics Event Generation"'.
-
-cc @veprbl for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40634
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/development/libraries/physics/thepeg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/thepeg/default.nix b/pkgs/development/libraries/physics/thepeg/default.nix
+index 63db874d8480..96c74880be67 100644
+--- a/pkgs/development/libraries/physics/thepeg/default.nix
++++ b/pkgs/development/libraries/physics/thepeg/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "thepeg-${version}";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchurl {
+     url = "http://www.hepforge.org/archive/thepeg/ThePEG-${version}.tar.bz2";
+-    sha256 = "0jbz70ax05w3lpjvz71fnfz35rcjp0jry1nyjpa662714xd6f3va";
++    sha256 = "030wpk78mwb56iph5iqmblsxgzpydsa25bbkv07bihihfm8gds0n";
+   };
+ 
+   buildInputs = [ boost fastjet gsl hepmc lhapdf rivet zlib ];
