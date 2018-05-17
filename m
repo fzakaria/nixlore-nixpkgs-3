@@ -1,105 +1,48 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] haskell generic builder: Use setup package database for setup-depends
-Date: Thu, 17 May 2018 07:26:51 +0000
-Message-ID: <40642.patch.15759df66072@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] haskell generic builder: Disable static libs on Windows because no -staticlib
+Date: Thu, 17 May 2018 07:26:52 +0000
+Message-ID: <40642.patch.4ea33def4670@nixpkgs.nixlore.dev>
 In-Reply-To: <40642@nixpkgs.nixlore.dev>
 References: <40642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/15759df6607204d960f70420a092178cf65306b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/4ea33def46709e90b9f41ccd6fb6a84342ecd926
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from https://github.com/obsidiansystems/nixpkgs/commit/b69f420121120433220c568e4b35ade539ef60f2 by @Ericson2314
+The reason why this does not work is not that we can't built static
+objects, we can, but we can't use `-staticlib` on GHC on windows.
+`-staticlib` rolls all dependencies into a combined archive. While this
+would work on windows if we used gnu ar and MRI script, GHC can't rely
+on GNU ar, and as such has a quick archive concatenation module for GNU
+and BSD archives only.
 ---
- .../haskell-modules/generic-builder.nix       | 54 +++++++++++++------
- 1 file changed, 39 insertions(+), 15 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 42f0facef419..3e191cd23451 100644
+index 3e191cd23451..1b9372c28df5 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -194,6 +194,22 @@ let
+@@ -31,7 +31,7 @@ in
+ , enableSharedExecutables ? false
+ , enableSharedLibraries ? ((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version)
+ , enableDeadCodeElimination ? (!stdenv.isDarwin)  # TODO: use -dead_strip for darwin
+-, enableStaticLibraries ? true
++, enableStaticLibraries ? !hostPlatform.isWindows
+ , enableHsc2hsViaAsm ? hostPlatform.isWindows && stdenv.lib.versionAtLeast ghc.version "8.4"
+ , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
+ , homepage ? "http://hackage.haskell.org/package/${pname}"
+@@ -68,6 +68,10 @@ in
  
-   nativeGhcCommand = "${nativeGhc.targetPrefix}ghc";
+ assert editedCabalFile != null -> revision != null;
  
-+  buildPkgDb = ghcName: ''
-+    if [ -d "$p/lib/${ghcName}/package.conf.d" ]; then
-+      cp -f "$p/lib/${ghcName}/package.conf.d/"*.conf $packageConfDir/
-+      continue
-+    fi
-+    if [ -d "$p/include" ]; then
-+      configureFlags+=" --extra-include-dirs=$p/include"
-+    fi
-+    if [ -d "$p/lib" ]; then
-+      configureFlags+=" --extra-lib-dirs=$p/lib"
-+    fi
-+    if [[ -d "$p/Library/Frameworks" ]]; then
-+      configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
-+    fi
-+  '';
++# --enable-static does not work on windows. This is a bug in GHC.
++# --enable-static will pass -staticlib to ghc, which only works for mach-o and elf.
++assert hostPlatform.isWindows -> enableStaticLibraries == false;
 +
- in
+ let
  
- assert allPkgconfigDepends != [] -> pkgconfig != null;
-@@ -234,27 +250,31 @@ stdenv.mkDerivation ({
-     echo "Build with ${ghc}."
-     ${optionalString (hasActiveLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
- 
-+  '' + (optionalString (setupHaskellDepends != []) ''
-+    setupPackageConfDir="$TMPDIR/setup-package.conf.d"
-+    mkdir -p $setupPackageConfDir
-+  '') + ''
-     packageConfDir="$TMPDIR/package.conf.d"
-     mkdir -p $packageConfDir
- 
-     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
-     configureFlags="${concatStringsSep " " defaultConfigureFlags} $configureFlags"
-+  ''
-+  # We build the Setup.hs on the *build* machine, and as such should only add
-+  # dependencies for the build machine.
-+  #
-+  # pkgs* arrays defined in stdenv/setup.hs
-+  + (optionalString (setupHaskellDepends != []) ''
-+    for p in "''${pkgsBuildBuild[@]}" "''${pkgsBuildHost[@]}" "''${pkgsBuildTarget[@]}"; do
-+      ${buildPkgDb nativeGhc.name}
-+    done
-+    ${nativeGhcCommand}-pkg --${nativePackageDbFlag}="$setupPackageConfDir" recache
-+  '')
- 
--    # host.*Pkgs defined in stdenv/setup.hs
-+    # For normal components
-+  + ''
-     for p in "''${pkgsHostHost[@]}" "''${pkgsHostTarget[@]}"; do
--      if [ -d "$p/lib/${ghc.name}/package.conf.d" ]; then
--        cp -f "$p/lib/${ghc.name}/package.conf.d/"*.conf $packageConfDir/
--        continue
--      fi
--      if [ -d "$p/include" ]; then
--        configureFlags+=" --extra-include-dirs=$p/include"
--      fi
--      if [ -d "$p/lib" ]; then
--        configureFlags+=" --extra-lib-dirs=$p/lib"
--      fi
--      if [[ -d "$p/Library/Frameworks" ]]; then
--        configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
--      fi
-+      ${buildPkgDb ghc.name}
-     done
-   ''
-   # only use the links hack if we're actually building dylibs. otherwise, the
-@@ -289,7 +309,11 @@ stdenv.mkDerivation ({
-     done
- 
-     echo setupCompileFlags: $setupCompileFlags
--    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
-+    ${optionalString (setupHaskellDepends != [])
-+       ''
-+       echo GHC_PACKAGE_PATH="$setupPackageConfDir:"
-+       GHC_PACKAGE_PATH="$setupPackageConfDir:" ''
-+    }${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
- 
-     runHook postCompileBuildDriver
-   '';
+   inherit (stdenv.lib) optional optionals optionalString versionOlder versionAtLeast
