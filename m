@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duperemove: 0.10 -> 0.11
-Date: Thu, 17 May 2018 15:27:52 +0000
-Message-ID: <40684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duperemove: 0.10 -> 0.11
+Date: Thu, 17 May 2018 15:27:53 +0000
+Message-ID: <40684.patch.5c9b2176ba3f@nixpkgs.nixlore.dev>
+In-Reply-To: <40684@nixpkgs.nixlore.dev>
+References: <40684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40684/commits/5c9b2176ba3ffd27c56b4383e6da033b29281901
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,27 @@ These checks were done:
 - found 0.11 with grep in /nix/store/mcgis270lv4waah1f68insh0n8j7ja52-duperemove-0.11
 - directory tree listing: https://gist.github.com/0df1e551a8c77ca4dd4bb8f2783f75c4
 - du listing: https://gist.github.com/4dc88fc1b6adba1caf3a67e67383c3c9
-
-
-meta.description for duperemove is: '"A simple tool for finding duplicated extents and submitting them for deduplication"'.
-
-cc @bluescreen303 @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40684
-base-commit: e5861b8e0da8b13fceab9e841359f51da66664c2
+ pkgs/tools/filesystems/duperemove/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
+index 613ab7bab1ee..4e71d910a5d6 100644
+--- a/pkgs/tools/filesystems/duperemove/default.nix
++++ b/pkgs/tools/filesystems/duperemove/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "duperemove-${version}";
+-  version = "0.10";
++  version = "0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "markfasheh";
+     repo = "duperemove";
+     rev = "v${version}";
+-    sha256 = "1fll0xjg1p3pabgjiddild4ragk9spbdmdzrkq0hv5pxb1qrv7lp";
++    sha256 = "09bwpsvnppl9bm2l5pym5673x04ah3hddb0xip61gdq8ws3ri5yj";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
