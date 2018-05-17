@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkeyboard-config: enable xkb rules symlink
-Date: Thu, 17 May 2018 02:15:05 +0000
-Message-ID: <40625.c389722636@nixpkgs.nixlore.dev>
-In-Reply-To: <40625@nixpkgs.nixlore.dev>
-References: <40625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] sqlite: 3.22.0 -> 3.23.1
+Date: Thu, 17 May 2018 02:35:04 +0000
+Message-ID: <40626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40625#issuecomment-389722636
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40626
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40625&attempt_id=a031c7ec-b3ad-48ae-87b1-767f07592202)
+https://sqlite.org/releaselog/3_23_1.html
 
-Attempted: xkeyboard_config
+(also contains notes for 3.23.0)
 
-Partial log (click to expand)
-```
- /nix/store/jy9knxp7nmw80jkf932axrs1b4p9k4hi-coreutils-8.29/bin/install -c -m 644 xkeyboard-config.pc '/nix/store/203hgar6qvii3fhxk8bh8bwsqnhlxyp2-xkeyboard-config-2.22/share/pkgconfig'
-make[2]: Leaving directory '/build/xkeyboard-config-2.22'
-make[1]: Leaving directory '/build/xkeyboard-config-2.22'
-propagating requisites
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/203hgar6qvii3fhxk8bh8bwsqnhlxyp2-xkeyboard-config-2.22
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/203hgar6qvii3fhxk8bh8bwsqnhlxyp2-xkeyboard-config-2.22/lib
-patching script interpreter paths in /nix/store/203hgar6qvii3fhxk8bh8bwsqnhlxyp2-xkeyboard-config-2.22
-checking for references to /build in /nix/store/203hgar6qvii3fhxk8bh8bwsqnhlxyp2-xkeyboard-config-2.22...
-```
+Adds CLI support for SQLite archive files:
+https://sqlite.org/sqlar.html
+
+Requires zlib support, so added as dep.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Haven't looked at fallout of this yet O:).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40626
+base-commit: cd1fb3babf420a8f85f07beb61a9769f38adfa24
