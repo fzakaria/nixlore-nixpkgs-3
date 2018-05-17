@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python36Packages.uranium: 3.2.1 -> 3.3.0
-Date: Thu, 17 May 2018 06:31:28 +0000
-Message-ID: <40633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python36Packages.uranium: 3.2.1 -> 3.3.0
+Date: Thu, 17 May 2018 06:31:29 +0000
+Message-ID: <40633.patch.1ec3c94a21de@nixpkgs.nixlore.dev>
+In-Reply-To: <40633@nixpkgs.nixlore.dev>
+References: <40633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40633/commits/1ec3c94a21de18c28839ea3b25d8b8aaef0deb41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,29 @@ These checks were done:
 - found 3.3.0 with grep in /nix/store/s5bmfykrkc953i0qhfkmwj6fj1yv3i56-uranium-3.3.0
 - directory tree listing: https://gist.github.com/0c76704986608d25a9223af819e0a259
 - du listing: https://gist.github.com/242655ce87890bfe9b511e44306303de
-
-
-meta.description for python36Packages.uranium is: '"A Python framework for building Desktop applications"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40633
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/development/python-modules/uranium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
+index 774799f3b4d8..0917c5ab6eef 100644
+--- a/pkgs/development/python-modules/uranium/default.nix
++++ b/pkgs/development/python-modules/uranium/default.nix
+@@ -5,7 +5,7 @@ then throw "Uranium not supported for interpreter ${python.executable}"
+ else
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.1";
++  version = "3.3.0";
+   pname = "uranium";
+   name = "${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     owner = "Ultimaker";
+     repo = "Uranium";
+     rev = version;
+-    sha256 = "1p05iw1x3rvb51p6hj57yq6nsjawjba3pyyr4jx924iq96vcc3fz";
++    sha256 = "1rg0l2blndnbdfcgkjc2r29cnjdm009rz8lnc225ilh9d7w1srbb";
+   };
+ 
+   buildInputs = [ python gettext ];
