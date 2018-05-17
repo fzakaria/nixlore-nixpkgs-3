@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsprune: 18.6 -> 19
-Date: Thu, 17 May 2018 13:37:59 +0000
-Message-ID: <40668.c389869067@nixpkgs.nixlore.dev>
-In-Reply-To: <40668@nixpkgs.nixlore.dev>
-References: <40668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ensure build/hostPatform when cross compiling from macOS
+Date: Thu, 17 May 2018 13:38:08 +0000
+Message-ID: <40639.rc188959771@nixpkgs.nixlore.dev>
+In-Reply-To: <40639.patch.2c7742653c99@nixpkgs.nixlore.dev>
+References: <40639@nixpkgs.nixlore.dev> <40639.patch.2c7742653c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40668#issuecomment-389869067
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40639#discussion_r188959771
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40668&attempt_id=51179199-3774-4df8-81d7-f5b87a833281)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10489,7 +10489,7 @@ with pkgs;
+>      else callPackage ../development/libraries/libunwind { };
+>  
+>    libuv = callPackage ../development/libraries/libuv {
+> -    inherit (darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
+> +    inherit (buildPackages.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
 
-The following builds were skipped because they don't evaluate on aarch64-linux: gpsprune
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Same as above.
