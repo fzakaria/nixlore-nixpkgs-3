@@ -1,34 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfutils: add patch that fixes compilation under gcc8
-Date: Thu, 17 May 2018 22:29:31 +0000
-Message-ID: <40705.rc189119829@nixpkgs.nixlore.dev>
-In-Reply-To: <40705.patch.c16d9ecb8b76@nixpkgs.nixlore.dev>
-References: <40705@nixpkgs.nixlore.dev> <40705.patch.c16d9ecb8b76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 8.500.0 -> 8.500.1
+Date: Thu, 17 May 2018 22:32:16 +0000
+Message-ID: <40700.merged.1526596336@nixpkgs.nixlore.dev>
+In-Reply-To: <40700@nixpkgs.nixlore.dev>
+References: <40700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40705#discussion_r189119829
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-> @@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
->      sha256 = "0rp0r54z44is49c594qy7hr211nhb00aa5y7z74vsybbaxslg10z";
->    };
->  
-> -  patches = ./debug-info-from-env.patch;
-> +  patches = [
-> +    ./debug-info-from-env.patch
-> +    # From: https://patchwork.openembedded.org/patch/149575/
-> +    ./0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch
-
-Could you use
-```nix
-# From: https://patchwork.openembedded.org/patch/149575/
-(fetchpatch {
-  name = "0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch";
-  url = https://patchwork.openembedded.org/patch/149575/raw/;
-  sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
-})
-```
+Merged into master as f1323634c1083c3594e6a62a7c2ff065e3e9a36d.
