@@ -1,72 +1,76 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] franz: switch to autoPatchelfHook
-Date: Thu, 17 May 2018 20:07:13 +0000
-Message-ID: <40703.patch.33a94b044835@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maxx: switch to autoPatchelfHook
+Date: Thu, 17 May 2018 20:07:14 +0000
+Message-ID: <40703.patch.636fce50fef3@nixpkgs.nixlore.dev>
 In-Reply-To: <40703@nixpkgs.nixlore.dev>
 References: <40703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703/commits/33a94b0448351215a8d0f5d259327625c53989b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703/commits/636fce50fef349302e1e237c7cbb45231c635bd3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/franz/default.nix      | 26 +++++++------------
- 1 file changed, 10 insertions(+), 16 deletions(-)
+ pkgs/desktops/maxx/default.nix | 29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-index 95e01e586ec2..75df17bd5b01 100644
---- a/pkgs/applications/networking/instant-messengers/franz/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeDesktopItem, makeWrapper
-+{ stdenv, fetchurl, makeDesktopItem, makeWrapper, autoPatchelfHook
- , xorg, gtk2, atk, glib, pango, gdk_pixbuf, cairo, freetype, fontconfig
- , gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
+diff --git a/pkgs/desktops/maxx/default.nix b/pkgs/desktops/maxx/default.nix
+index 69d16c9b20a1..10fa745d9787 100644
+--- a/pkgs/desktops/maxx/default.nix
++++ b/pkgs/desktops/maxx/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, makeWrapper, libredirect, gcc-unwrapped, bash, gtk-engine-murrine, gtk_engines, librsvg
++{ stdenv, fetchurl, makeWrapper, autoPatchelfHook
++, libredirect, gcc-unwrapped, bash, gtk-engine-murrine, gtk_engines, librsvg
  
-@@ -8,17 +8,6 @@ let
+ , libX11, libXext, libXi, libXau, libXrender, libXft, libXmu, libSM, libXcomposite, libXfixes, libXpm
+ , libXinerama, libXdamage, libICE, libXtst, libXaw, fontconfig, pango, cairo, glib, libxml2, atk, gtk2
+@@ -9,11 +10,6 @@
+ let
+   version = "Indy-1.1.0";
  
-   version = "4.0.4";
- 
--  runtimeDeps = [
--    udev libnotify
+-  deps = [
+-    stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
+-    libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk2
+-    gdk_pixbuf libGL ncurses
 -  ];
--  deps = (with xorg; [
--    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
--    libXrender libX11 libXtst libXScrnSaver
--  ]) ++ [
--    gtk2 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
--    gnome2.GConf nss nspr alsaLib cups expat stdenv.cc.cc
--  ] ++ runtimeDeps;
--
-   desktopItem = makeDesktopItem rec {
-     name = "Franz";
-     exec = name;
-@@ -39,16 +28,21 @@ in stdenv.mkDerivation rec {
-   # don't remove runtime deps
-   dontPatchELF = true;
+   runtime_deps = [
+     xclock xsettingsd
+   ];
+@@ -31,7 +27,12 @@ in stdenv.mkDerivation {
+     })
+   ];
  
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-+  buildInputs = (with xorg; [
-+    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
-+    libXrender libX11 libXtst libXScrnSaver
-+  ]) ++ [
-+    gtk2 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
-+    gnome2.GConf nss nspr alsaLib cups expat stdenv.cc.cc
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
++  buildInputs = [
++    stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
++    libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk2
++    gdk_pixbuf libGL ncurses
 +  ];
-+  runtimeDependencies = [ udev.lib libnotify ];
  
-   unpackPhase = ''
-     tar xzf $src
-   '';
+   buildPhase = ''
+     while IFS= read -r -d ''$'\0' i; do
+@@ -58,15 +59,11 @@ in stdenv.mkDerivation {
+       --prefix PATH : ${stdenv.lib.makeBinPath runtime_deps}
  
-   installPhase = ''
--    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" Franz
--    patchelf --set-rpath "$out/opt/franz:${stdenv.lib.makeLibraryPath deps}" Franz
--
-     mkdir -p $out/bin $out/opt/franz
-     cp -r * $out/opt/franz
-     ln -s $out/opt/franz/Franz $out/bin
+     while IFS= read -r -d ''$'\0' i; do
+-      if isELF "$i"; then
+-        bin=`patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"; echo $?`
+-        patchelf --set-rpath "$maxx/lib64:$maxx/OpenMotif-2.1.32/lib64:$maxx/OpenMotif-2.3.1/lib64:${stdenv.lib.makeLibraryPath deps}" "$i"
+-        if [ "$bin" -eq 0 ]; then
+-          wrapProgram "$i" \
+-            --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+-            --set NIX_REDIRECTS /opt/MaXX=$maxx \
+-            --prefix PATH : $maxx/sbin
+-        fi
++      if isExecutable "$i"; then
++        wrapProgram "$i" \
++          --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
++          --set NIX_REDIRECTS /opt/MaXX=$maxx \
++          --prefix PATH : $maxx/sbin
+       fi
+     done < <(find "$maxx" -type f -print0)
+ 
