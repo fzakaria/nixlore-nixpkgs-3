@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usbutils: 009 -> 010
-Date: Thu, 17 May 2018 06:49:10 +0000
-Message-ID: <40635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbutils: 009 -> 010
+Date: Thu, 17 May 2018 06:49:11 +0000
+Message-ID: <40635.patch.b22b19b02161@nixpkgs.nixlore.dev>
+In-Reply-To: <40635@nixpkgs.nixlore.dev>
+References: <40635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40635/commits/b22b19b02161a6fa03e07cddbb29855795fa0db8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,10 +28,25 @@ These checks were done:
 - found 010 with grep in /nix/store/wgq4wwb9dxnhkbih9jscikf2lxhdvbkl-usbutils-010
 - directory tree listing: https://gist.github.com/ea1dc2aa0de1416d4359481ce7edb85e
 - du listing: https://gist.github.com/f46f6ac9b995df459105446dc2761e28
-
-
-meta.description for usbutils is: '"Tools for working with USB devices, such as lsusb"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40635
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/os-specific/linux/usbutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/usbutils/default.nix b/pkgs/os-specific/linux/usbutils/default.nix
+index 31e4a3dd26f6..adb2a0ee2fb1 100644
+--- a/pkgs/os-specific/linux/usbutils/default.nix
++++ b/pkgs/os-specific/linux/usbutils/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libusb1, hwdata }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "usbutils-009";
++  name = "usbutils-010";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/usb/usbutils/${name}.tar.xz";
+-    sha256 = "0q3iavmak2bs9xw486w4xfbjl0hbzii93ssgpr95mxmm9kjz1gwb";
++    sha256 = "06aag4jfgsfjxk563xsp9ik9nadihmasrr37a1gb0vwqni5kdiv1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
