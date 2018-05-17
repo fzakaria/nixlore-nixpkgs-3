@@ -1,15 +1,15 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Add enableBootLibPIC option.
-Date: Wed, 16 May 2018 18:33:22 +0000
-Message-ID: <29829.c389621216@nixpkgs.nixlore.dev>
-In-Reply-To: <29829@nixpkgs.nixlore.dev>
-References: <29829@nixpkgs.nixlore.dev>
+Subject: Re: Google earth package is limited to only i686 at all-packages.nix (but the expression appears to support x86-64)
+Date: Thu, 17 May 2018 19:35:37 +0000
+Message-ID: <29832.closed.1526585737@nixpkgs.nixlore.dev>
+In-Reply-To: <29832@nixpkgs.nixlore.dev>
+References: <29832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29829#issuecomment-389621216
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29832
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC derivations now have `enableRelocatedStaticLibs`.
+Closed.
