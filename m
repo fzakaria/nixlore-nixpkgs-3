@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsscsi: 0.28 -> 0.29
-Date: Thu, 17 May 2018 11:51:03 +0000
-Message-ID: <40663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsscsi: 0.28 -> 0.29
+Date: Thu, 17 May 2018 11:51:04 +0000
+Message-ID: <40663.patch.11cb4e689d31@nixpkgs.nixlore.dev>
+In-Reply-To: <40663@nixpkgs.nixlore.dev>
+References: <40663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40663/commits/11cb4e689d31f6014597ab8c8424a5405dd9d36c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,26 @@ These checks were done:
 - found 0.29 with grep in /nix/store/2z22y23xx308psxsxn605hsizfhll3jd-lsscsi-0.29
 - directory tree listing: https://gist.github.com/8a27d93aa9459ec96b068a78e73f6f1c
 - du listing: https://gist.github.com/1c65dda6f5dc9d0ef0fa880d016dc260
-
-
-meta.description for lsscsi is: '""'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40663
-base-commit: 1d424ba1699a0b955a974ec316f770004eb0f004
+ pkgs/os-specific/linux/lsscsi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lsscsi/default.nix b/pkgs/os-specific/linux/lsscsi/default.nix
+index 084a7e7c9a3b..d250d658282f 100644
+--- a/pkgs/os-specific/linux/lsscsi/default.nix
++++ b/pkgs/os-specific/linux/lsscsi/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation {
+-  name = "lsscsi-0.28";
++  name = "lsscsi-0.29";
+ 
+   src = fetchurl {
+-    url = "http://sg.danny.cz/scsi/lsscsi-0.28.tgz";
+-    sha256 = "0l6xz8545lnfd9f4z974ar1pbzfdkr6c8r56zjrcaazl3ad00p82";
++    url = "http://sg.danny.cz/scsi/lsscsi-0.29.tgz";
++    sha256 = "0538fjgxky03yn7mzyslkyi2af3yy5llsnjjcgjx73x08wd6hv5n";
+   };
+ 
+   preConfigure = ''
