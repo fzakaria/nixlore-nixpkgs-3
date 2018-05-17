@@ -1,30 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5: use gcc7 instead of gcc8
-Date: Thu, 17 May 2018 20:25:31 +0000
-Message-ID: <40704.patch.2a44b5ce6209@nixpkgs.nixlore.dev>
-In-Reply-To: <40704@nixpkgs.nixlore.dev>
-References: <40704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 8.500.0 -> 8.500.1
+Date: Thu, 17 May 2018 20:32:58 +0000
+Message-ID: <40700.c390001739@nixpkgs.nixlore.dev>
+In-Reply-To: <40700@nixpkgs.nixlore.dev>
+References: <40700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40704/commits/2a44b5ce620975f4f88248911da5fe1855c57663
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700#issuecomment-390001739
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40700&attempt_id=f9d861a2-88c4-4cb6-a2ba-10d3b8e5eafa)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f6ffe4423e9..f4c25def8751 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2884,6 +2884,7 @@ with pkgs;
-   };
- 
-   hdf5 = callPackage ../tools/misc/hdf5 {
-+    stdenv = gcc7Stdenv;
-     gfortran = null;
-     szip = null;
-     mpi = null;
+Attempted: armadillo
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloConfig.cmake
+-- Installing: /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloConfigVersion.cmake
+-- Installing: /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1/lib/pkgconfig/armadillo.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1
+shrinking /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1/lib/libarmadillo.so.8.500.1
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1/lib
+patching script interpreter paths in /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1
+checking for references to /build in /nix/store/r78520gng2n8nnvvlb2qhnb7adm3aqwv-armadillo-8.500.1...
+```
