@@ -1,75 +1,69 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] ghc: paxmark all unwraped executables across the board
-Date: Thu, 17 May 2018 07:26:58 +0000
-Message-ID: <40642.patch.6af0c192d15b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] ghc 8.4.2, head: Adjust enableShared enableTerminfo for windows
+Date: Thu, 17 May 2018 07:26:59 +0000
+Message-ID: <40642.patch.03602f8162d9@nixpkgs.nixlore.dev>
 In-Reply-To: <40642@nixpkgs.nixlore.dev>
 References: <40642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/6af0c192d15b3e87f1cf757250f7c8f8b84bd2d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642/commits/03602f8162d96a4c510b935134337070812e1bbf
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shell glob works even as the exact set of executable (filenames) varries
-beween configuations.
 ---
- pkgs/development/compilers/ghc/8.0.2.nix | 2 +-
- pkgs/development/compilers/ghc/8.2.2.nix | 2 +-
- pkgs/development/compilers/ghc/8.4.2.nix | 2 +-
- pkgs/development/compilers/ghc/head.nix  | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/ghc/8.4.2.nix | 7 +++++--
+ pkgs/development/compilers/ghc/head.nix  | 7 +++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index b5cd111f1e51..02cf40e2c664 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
-@@ -166,7 +166,7 @@ stdenv.mkDerivation rec {
-   # zsh and other shells are smart about `{ghc}` but bash isn't, and doesn't
-   # treat that as a unary `{x,y,z,..}` repetition.
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
-+    paxmark m $out/lib/${name}/bin/*
- 
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index 4bd6889d1df8..f6608305fb0d 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -181,7 +181,7 @@ stdenv.mkDerivation rec {
-   # zsh and other shells are smart about `{ghc}` but bash isn't, and doesn't
-   # treat that as a unary `{x,y,z,..}` repetition.
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
-+    paxmark m $out/lib/${name}/bin/*
- 
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
 diff --git a/pkgs/development/compilers/ghc/8.4.2.nix b/pkgs/development/compilers/ghc/8.4.2.nix
-index b432682802e5..e498a67976f2 100644
+index e498a67976f2..70dfaa2dcc57 100644
 --- a/pkgs/development/compilers/ghc/8.4.2.nix
 +++ b/pkgs/development/compilers/ghc/8.4.2.nix
-@@ -173,7 +173,7 @@ stdenv.mkDerivation rec {
-   # zsh and other shells are smart about `{ghc}` but bash isn't, and doesn't
-   # treat that as a unary `{x,y,z,..}` repetition.
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
-+    paxmark m $out/lib/${name}/bin/*
+@@ -22,7 +22,10 @@
  
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+-  enableShared ? !targetPlatform.useAndroidPrebuilt
++  enableShared ? !targetPlatform.isWindows && !targetPlatform.useAndroidPrebuilt
++
++, # Whetherto build terminfo.
++  enableTerminfo ? !targetPlatform.isWindows
+ 
+ , # What flavour to build. An empty string indicates no
+   # specific flavour and falls back to ghc default values.
+@@ -60,7 +63,7 @@ let
+   '';
+ 
+   # Splicer will pull out correct variations
+-  libDeps = platform: [ ncurses ]
++  libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
+     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
+     ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
+ 
 diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index f5a7be5156d7..a1ba5af4c792 100644
+index a1ba5af4c792..29993e8096d5 100644
 --- a/pkgs/development/compilers/ghc/head.nix
 +++ b/pkgs/development/compilers/ghc/head.nix
-@@ -172,7 +172,7 @@ stdenv.mkDerivation rec {
-   # zsh and other shells are smart about `{ghc}` but bash isn't, and doesn't
-   # treat that as a unary `{x,y,z,..}` repetition.
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
-+    paxmark m $out/lib/${name}/bin/*
+@@ -22,7 +22,10 @@
  
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+-  enableShared ? !targetPlatform.useAndroidPrebuilt
++  enableShared ? !targetPlatform.isWindows && !targetPlatform.useAndroidPrebuilt
++
++, # Whetherto build terminfo.
++  enableTerminfo ? !targetPlatform.isWindows
+ 
+ , version ? "8.5.20180118"
+ , # What flavour to build. An empty string indicates no
+@@ -61,7 +64,7 @@ let
+   '';
+ 
+   # Splicer will pull out correct variations
+-  libDeps = platform: [ ncurses ]
++  libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
+     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
+     ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
+ 
