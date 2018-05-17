@@ -1,35 +1,45 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faust2: fix build with llvm 5.0.2 [18.03]
-Date: Thu, 17 May 2018 14:05:47 +0000
-Message-ID: <40672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faust2: fix build with llvm 5.0.2
+Date: Thu, 17 May 2018 14:05:48 +0000
+Message-ID: <40672.patch.e9c135a647c7@nixpkgs.nixlore.dev>
+In-Reply-To: <40672@nixpkgs.nixlore.dev>
+References: <40672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40672/commits/e9c135a647c7900afe52164d11a70296e5411c4d
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build was broken by  llvm: 5.0.1 -> 5.0.2 (#39979)  - error "unknown llvm version".
-Fixed by adding 5.0.2 to the list of known llvm versions.
-Opened upstream issue https://github.com/grame-cncm/faust/issues/181.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+build was broken by  llvm: 5.0.1 -> 5.0.2 (#39979)
 ---
+ pkgs/applications/audio/faust/faust2.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40672
-base-commit: 03b44ad3ed96c5cb20e5ca7dd2b55edd21846fb9
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index 877bd26a5c1b..16d373d22174 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -73,6 +73,13 @@ let
+       sed '52iLLVM_VERSION=${stdenv.lib.getVersion llvm}' -i compiler/Makefile.unix
+     '';
+ 
++    postPatch = ''
++      # fix build with llvm 5.0.2 by adding it to the list of known versions
++      # TODO: check if still needed on next update
++      substituteInPlace compiler/Makefile.unix \
++        --replace "5.0.0 5.0.1" "5.0.0 5.0.1 5.0.2"
++    '';
++
+     # Remove most faust2appl scripts since they won't run properly
+     # without additional paths setup. See faust.wrap,
+     # faust.wrapWithBuildEnv.
+@@ -193,6 +200,7 @@ let
+ 
+       propagatedBuildInputs = [ faust ] ++ propagatedBuildInputs;
+ 
++
+       postFixup = ''
+ 
+         # export parts of the build environment
