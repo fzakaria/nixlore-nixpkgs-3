@@ -1,37 +1,38 @@
-From: "Muhammad Herdiansyah" <herdiansyah@netc.eu>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neofetch: 3.4.0 -> 4.0.0
-Date: Thu, 17 May 2018 10:04:03 +0000
-Message-ID: <40651.patch.f86e3af2f19f@nixpkgs.nixlore.dev>
-In-Reply-To: <40651@nixpkgs.nixlore.dev>
-References: <40651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: 2.0.1 -> 2.0.2
+Date: Thu, 17 May 2018 10:07:35 +0000
+Message-ID: <40652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40651/commits/f86e3af2f19f71b89325dc738ee04f7a0d9cbd2a
-X-GitHub-Login: konimex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40652
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/neofetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 9d0b6b9dfc92a2704e2111aa836f5bdbf8c9ba42)
 
-diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
-index 097eb2408f85..cece77b8d3e6 100644
---- a/pkgs/tools/misc/neofetch/default.nix
-+++ b/pkgs/tools/misc/neofetch/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "neofetch-${version}";
--  version = "3.4.0";
-+  version = "4.0.0";
-   src = fetchFromGitHub {
-     owner = "dylanaraps";
-     repo = "neofetch";
-     rev = version;
--    sha256 = "10h4f7n6bllbq459nm9wppvk65n81zzv556njfqplzw3mpdrbiyx";
-+    sha256 = "1ijg6fmrqjgn87899q8cpbir93hqrq4070wzm62s9nmggdgzx6mn";
-   };
- 
-   dontBuild = true;
+###### Motivation for this change
+This Nix release fix issues such as
+```
+warning: path '/nix/store/540f42qs5p6xsrvbhkr1j0v60clh066b-phobosUnittests-2.067.1' claims to be content-addressed but isn't error: unexpected end-of-file
+```
+See https://github.com/NixOS/nix/issues/2155 for instance.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40652
+base-commit: eab067fd9e18ddd5a3e8e38144f06e83ac8eb0f2
