@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babeld: 1.8.1 -> 1.8.2
-Date: Thu, 17 May 2018 19:50:02 +0000
-Message-ID: <40701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babeld: 1.8.1 -> 1.8.2
+Date: Thu, 17 May 2018 19:50:03 +0000
+Message-ID: <40701.patch.7e29dcf3ccc9@nixpkgs.nixlore.dev>
+In-Reply-To: <40701@nixpkgs.nixlore.dev>
+References: <40701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40701/commits/7e29dcf3ccc91a2bb0209dd76d02911a5284f240
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 1.8.2 with grep in /nix/store/7vd417z6awqq3wyqjg3wzyq3868qfh5f-babeld-1.8.2
 - directory tree listing: https://gist.github.com/560ddce597cdbadf44146673690eeba5
 - du listing: https://gist.github.com/b9dcee589270b1bf6e38fcdac5771b9c
-
-
-meta.description for babeld is: '"Loop-avoiding distance-vector routing protocol"'.
-
-cc @fuuzetsu @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40701
-base-commit: ee57b14c04f1a558964300de00bd5f11b8f8f5bd
+ pkgs/tools/networking/babeld/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/babeld/default.nix b/pkgs/tools/networking/babeld/default.nix
+index 801863fb95a1..9c8f8d31c0cc 100644
+--- a/pkgs/tools/networking/babeld/default.nix
++++ b/pkgs/tools/networking/babeld/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babeld-1.8.1";
++  name = "babeld-1.8.2";
+ 
+   src = fetchurl {
+     url = "http://www.pps.univ-paris-diderot.fr/~jch/software/files/${name}.tar.gz";
+-    sha256 = "1gq6q1zly40ngs9wl3qa3yjvyb6zbqck82fp3n6w2bi9ymrrq94w";
++    sha256 = "1p751zb7h75f8w7jz37432dj610f432jnj37lxhmav9q6aqyrv87";
+   };
+ 
+   preBuild = ''
