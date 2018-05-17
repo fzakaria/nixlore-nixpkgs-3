@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_u2f: 1.0.6 -> 1.0.7
-Date: Thu, 17 May 2018 09:44:03 +0000
-Message-ID: <40649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_u2f: 1.0.6 -> 1.0.7
+Date: Thu, 17 May 2018 09:44:04 +0000
+Message-ID: <40649.patch.7af09d62554f@nixpkgs.nixlore.dev>
+In-Reply-To: <40649@nixpkgs.nixlore.dev>
+References: <40649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40649/commits/7af09d62554ffd6f7ceea60a339bcb319509f911
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 1.0.7 with grep in /nix/store/ny1mv10yj3az2yjn25sla3aybl550rwi-pam_u2f-1.0.7
 - directory tree listing: https://gist.github.com/7da727fb06490bc549a719fda2ada9ab
 - du listing: https://gist.github.com/a984153d959e953899879d365ffc7852
-
-
-meta.description for pam_u2f is: '"A PAM module for allowing authentication with a U2F device"'.
-
-cc @philandstuff for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40649
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/os-specific/linux/pam_u2f/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam_u2f/default.nix b/pkgs/os-specific/linux/pam_u2f/default.nix
+index 5cc235c3104a..58e3f79d42b2 100644
+--- a/pkgs/os-specific/linux/pam_u2f/default.nix
++++ b/pkgs/os-specific/linux/pam_u2f/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "pam_u2f-${version}";
+-  version = "1.0.6";
++  version = "1.0.7";
+ 
+   src     = fetchurl {
+     url = "https://developers.yubico.com/pam-u2f/Releases/${name}.tar.gz";
+-    sha256 = "0fpdb49596zywnbx1cfcx1k83rbs1ylhi1cnn25pq9d3b92hj50h";
++    sha256 = "1kz7d3vr5dag1d5zq14kcp887p5d0q079dy1sqyl8ndi567asjh3";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
