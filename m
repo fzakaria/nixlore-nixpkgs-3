@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libu2f-host: 1.1.5 -> 1.1.6
-Date: Thu, 17 May 2018 11:46:14 +0000
-Message-ID: <40662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libu2f-host: 1.1.5 -> 1.1.6
+Date: Thu, 17 May 2018 11:46:15 +0000
+Message-ID: <40662.patch.596645d5d265@nixpkgs.nixlore.dev>
+In-Reply-To: <40662@nixpkgs.nixlore.dev>
+References: <40662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40662/commits/596645d5d265e9a20a041714ee19585a81e1d9c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 1.1.6 with grep in /nix/store/8jbzdkhk2krc8yc37c9bcxsbmam5csaa-libu2f-host-1.1.6
 - directory tree listing: https://gist.github.com/bc0958f894bcdad9565006be8be45096
 - du listing: https://gist.github.com/e9a255d64be0442f7d14fca45cbcb6f0
-
-
-meta.description for libu2f-host is: '"A C library and command-line tool that implements the host-side of the U2F protocol"'.
-
-cc @wkennington for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40662
-base-commit: 1d424ba1699a0b955a974ec316f770004eb0f004
+ pkgs/development/libraries/libu2f-host/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index 2def14b1c10e..675ca1cd220b 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, json_c, hidapi }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libu2f-host-1.1.5";
++  name = "libu2f-host-1.1.6";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/libu2f-host/Releases/${name}.tar.xz";
+-    sha256 = "159slvjfq4bqslx5amjkk90xnkiv3x0yzvbi54pl2vnzbr1p2azk";
++    sha256 = "19xxwwqfzg3njfpxvhlyxd05wjwsdw3m4lpn7gk31cna6agbp82d";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
