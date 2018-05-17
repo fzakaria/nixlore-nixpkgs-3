@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firejail: 0.9.52 -> 0.9.54
-Date: Thu, 17 May 2018 14:32:11 +0000
-Message-ID: <40676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firejail: 0.9.52 -> 0.9.54
+Date: Thu, 17 May 2018 14:32:12 +0000
+Message-ID: <40676.patch.b1890946af8a@nixpkgs.nixlore.dev>
+In-Reply-To: <40676@nixpkgs.nixlore.dev>
+References: <40676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40676/commits/b1890946af8a2dbf1eb1f5f65fefb2b30c5d71bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,12 +27,27 @@ These checks were done:
 - found 0.9.54 with grep in /nix/store/5zjr9idl48c08apan8gh45wh971i49i9-firejail-0.9.54
 - directory tree listing: https://gist.github.com/3fb76054296d9e45fea3c47ae6a9f03f
 - du listing: https://gist.github.com/a732bad0be0159f527ca4e8c532400ed
-
-
-meta.description for firejail is: '"Namespace-based sandboxing tool for Linux"'.
-
-cc @7c6f434c for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40676
-base-commit: dd2b5b9400f7181c4babc4e7366eee846b2f74ab
+ pkgs/os-specific/linux/firejail/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index 1c7ebce9f877..9f2374e75a88 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="firejail";
+-    version="0.9.52";
++    version="0.9.54";
+     name="${baseName}-${version}";
+-    hash="0w8l8z4j7iph8fp7rchhnfsrik3f00f9v5xr191fp38fphzcj56s";
+-    url="https://vorboss.dl.sourceforge.net/project/firejail/firejail/firejail-0.9.52.tar.xz";
+-    sha256="0w8l8z4j7iph8fp7rchhnfsrik3f00f9v5xr191fp38fphzcj56s";
++    hash="0mkpqlhi1vxiwd1pmlsk02vpydy1gj61k1gi3zlz6qw84xa6i6ff";
++    url="https://vorboss.dl.sourceforge.net/project/firejail/firejail/firejail-0.9.54.tar.xz";
++    sha256="0mkpqlhi1vxiwd1pmlsk02vpydy1gj61k1gi3zlz6qw84xa6i6ff";
+   };
+   buildInputs = [
+     which
