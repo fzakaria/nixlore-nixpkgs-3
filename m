@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] geant4 overhaul
-Date: Thu, 17 May 2018 17:33:52 +0000
-Message-ID: <40618.c389947535@nixpkgs.nixlore.dev>
-In-Reply-To: <40618@nixpkgs.nixlore.dev>
-References: <40618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 17.11.5 -> 17.11.6
+Date: Thu, 17 May 2018 17:34:34 +0000
+Message-ID: <40638.c389947745@nixpkgs.nixlore.dev>
+In-Reply-To: <40638@nixpkgs.nixlore.dev>
+References: <40638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-389947535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40638#issuecomment-389947745
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=336bb428-7836-431c-9fe7-c3c1708f653d)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40638&attempt_id=d132a22e-aa64-4273-9085-5965a3a5db91)
 
-Attempted: g4py, geant4
+Attempted: python2Packages.pyslurm, python3Packages.pyslurm
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1/lib/Geant4/G4track.so
-shrinking /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1/lib/Geant4/G4processes.so
-shrinking /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1/lib/Geant4/G4global.so
-shrinking /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1/lib/Geant4/G4intercoms.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1/lib
-patching script interpreter paths in /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1
-checking for references to /build in /nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1...
-/nix/store/pjnb8kydrz83g3hnq08kn32d9yjd7h6z-g4py-10.4.1
-/nix/store/iq9h5far92hx5jwg0b49icrqhmg3596d-geant4-10.4.1
+INFO:
+INFO: Cython version 0.28.1 installed
+INFO:
+INFO: Clean - checking for objects to clean
+INFO: Clean - completed
+INFO: Build - Found Slurm header in /nix/store/0zdhjnlf6xjjj96aw439mylqj4mkhpj5-slurm-17.11.6-dev/include
+INFO: Build - Detected Slurm version - 0x110b06 (17.11.06)
+ERROR: Build - Incorrect slurm version detected, require Slurm-17.11.00 to slurm-17.11.05
+builder for '/nix/store/hk0id3ciiq489mvy4zf5l4y3276n7lh2-python3.6-pyslurm-20180427.drv' failed with exit code 1
+error: build of '/nix/store/4s92c138rw10g6jj11mpb5gz228pfmcv-python2.7-pyslurm-20180427.drv', '/nix/store/hk0id3ciiq489mvy4zf5l4y3276n7lh2-python3.6-pyslurm-20180427.drv' failed
 ```
