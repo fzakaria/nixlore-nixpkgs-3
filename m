@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpsprune: 18.6 -> 19
-Date: Thu, 17 May 2018 13:22:10 +0000
-Message-ID: <40668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpsprune: 18.6 -> 19
+Date: Thu, 17 May 2018 13:22:11 +0000
+Message-ID: <40668.patch.b0a2f84a19d1@nixpkgs.nixlore.dev>
+In-Reply-To: <40668@nixpkgs.nixlore.dev>
+References: <40668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40668/commits/b0a2f84a19d100b57d2589e2eb52a096aa75ee83
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 19 with grep in /nix/store/akzrr13fzbw4ympkxcjp4v434hbfw6nb-gpsprune-19
 - directory tree listing: https://gist.github.com/093deda67a3697cfb7ceb5e487494b74
 - du listing: https://gist.github.com/c4d02de001bcd6a66916da90695ae515
-
-
-meta.description for gpsprune is: '"Application for viewing, editing and converting GPS coordinate data"'.
-
-cc @rycee for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40668
-base-commit: 310aaf863e26e0136565ed9d9c98e25d08a7a936
+ pkgs/applications/misc/gpsprune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gpsprune/default.nix b/pkgs/applications/misc/gpsprune/default.nix
+index a51ec8c1b044..3c40457062bf 100644
+--- a/pkgs/applications/misc/gpsprune/default.nix
++++ b/pkgs/applications/misc/gpsprune/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gpsprune-${version}";
+-  version = "18.6";
++  version = "19";
+ 
+   src = fetchurl {
+     url = "http://activityworkshop.net/software/gpsprune/gpsprune_${version}.jar";
+-    sha256 = "1ii9pkj24jcwzs225nyi17ks07dfc5x3940hpqrsb5xzxy2vkw7q";
++    sha256 = "0n08fg55zgpfg1f6lq0n3ngi0n8af1r0rhmbnpik5mjng4m9g3x5";
+   };
+ 
+   phases = [ "installPhase" ];
