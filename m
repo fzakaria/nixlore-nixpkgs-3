@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ace: 6.4.7 -> 6.4.8
-Date: Thu, 17 May 2018 19:17:43 +0000
-Message-ID: <40696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ace: 6.4.7 -> 6.4.8
+Date: Thu, 17 May 2018 19:17:44 +0000
+Message-ID: <40696.patch.3080ddb7c4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <40696@nixpkgs.nixlore.dev>
+References: <40696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40696/commits/3080ddb7c4fa6419391327fe7d17673052dbe772
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 6.4.8 with grep in /nix/store/2bjwljxg8xr8f44h622mqc3xacy9419y-ace-6.4.8
 - directory tree listing: https://gist.github.com/246159b0e45b5fe1369de042fd0534cf
 - du listing: https://gist.github.com/dc07102e153c9c3a7f97e1fe743aed1b
-
-
-meta.description for ace is: '"ADAPTIVE Communication Environment"'.
-
-cc @nico202 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40696
-base-commit: bd648f321c2c1e52a4b8d2a7d7183ba076937ac4
+ pkgs/development/libraries/ace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ace/default.nix b/pkgs/development/libraries/ace/default.nix
+index d61315f7db85..e428b9a8c785 100644
+--- a/pkgs/development/libraries/ace/default.nix
++++ b/pkgs/development/libraries/ace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ace-${version}";
+-  version = "6.4.7";
++  version = "6.4.8";
+ 
+   src = fetchurl {
+     url = "http://download.dre.vanderbilt.edu/previous_versions/ACE-${version}.tar.bz2";
+-    sha256 = "1zbncdxkkwnx4aphy0apnp7xn4aspxvq2h9bbjh33dpsy0j81afd";
++    sha256 = "190cyfs2najph2yycyj8abzddwa8s4wx8lx38iv237plwfl2308g";
+   };
+ 
+   enableParallelBuilding = true;
