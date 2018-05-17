@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hack-font: 3.002 -> 3.003
-Date: Thu, 17 May 2018 11:19:36 +0000
-Message-ID: <40627.c389832591@nixpkgs.nixlore.dev>
-In-Reply-To: <40627@nixpkgs.nixlore.dev>
-References: <40627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Androidndk
+Date: Thu, 17 May 2018 11:19:42 +0000
+Message-ID: <40659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40627#issuecomment-389832591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40659
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40627&attempt_id=768f9c59-a5ce-430a-91b9-22ffacaa86b6)
+###### Motivation for this change
 
-Attempted: hack-font
+Adds newer versions of the android NDK.
 
-Partial log (click to expand)
-```
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   149    0   149    0     0   1839      0 --:--:-- --:--:-- --:--:--  1862
-100   609    0   609    0     0   3480      0 --:--:-- --:--:-- --:--:--  3480
-100  601k  100  601k    0     0  1526k      0 --:--:-- --:--:-- --:--:-- 1526k
-Archive:  /build/file
-  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Bold.ttf
-  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-BoldItalic.ttf
-  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Italic.ttf
-  inflating: /nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003/share/fonts/hack/Hack-Regular.ttf
-/nix/store/ah9gyp7rxak9ig2q829myn6172jn302f-hack-font-3.003
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40659
+base-commit: ec9bb1bb34f1743c0c533b76cd24ec5f69a15907
