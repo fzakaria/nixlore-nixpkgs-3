@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 8.500.0 -> 8.500.1
-Date: Thu, 17 May 2018 19:56:07 +0000
-Message-ID: <40700.c389989571@nixpkgs.nixlore.dev>
-In-Reply-To: <40700@nixpkgs.nixlore.dev>
-References: <40700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlar: init at 2018-01-07
+Date: Thu, 17 May 2018 20:00:16 +0000
+Message-ID: <40702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700#issuecomment-389989571
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40702
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40700&attempt_id=d5a5edc6-f5fd-42e6-9386-f329f65fe5c6)
+Dedicated utility (vs `sqlite3 -A` in recent versions)
+and minimal support for mounting via FUSE!
 
-Attempted: armadillo
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/lib/libarmadillo.dylib
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloLibraryDepends.cmake
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloLibraryDepends-release.cmake
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloConfig.cmake
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/share/Armadillo/CMake/ArmadilloConfigVersion.cmake
--- Installing: /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/lib/pkgconfig/armadillo.pc
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1/lib
-patching script interpreter paths in /nix/store/5gfgb36x22lch94x6lk671rbp9d96fvv-armadillo-8.500.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40702
+base-commit: ee57b14c04f1a558964300de00bd5f11b8f8f5bd
