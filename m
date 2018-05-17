@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpra: 2.2.6 -> 2.3
-Date: Thu, 17 May 2018 05:45:23 +0000
-Message-ID: <40629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpra: 2.2.6 -> 2.3
+Date: Thu, 17 May 2018 05:45:24 +0000
+Message-ID: <40629.patch.b8966f5d87d0@nixpkgs.nixlore.dev>
+In-Reply-To: <40629@nixpkgs.nixlore.dev>
+References: <40629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40629/commits/b8966f5d87d0cd3623bd67a050c6e16c16fe1964
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,12 +35,25 @@ These checks were done:
 - found 2.3 with grep in /nix/store/qj6c3wgczrd94h9xc80nx6idcimyx77r-xpra-2.3
 - directory tree listing: https://gist.github.com/9e03a45b8255a45b7df6fbcf24b6f408
 - du listing: https://gist.github.com/a48b995e2d458e3b9da00ae42675dbe6
-
-
-meta.description for xpra is: '"Persistent remote applications for X"'.
-
-cc @offlinehacker for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40629
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/tools/X11/xpra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 9bc13b3260da..f8174a03cacf 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -12,11 +12,11 @@ let
+   inherit (python2Packages) python cython buildPythonApplication;
+ in buildPythonApplication rec {
+   name = "xpra-${version}";
+-  version = "2.2.6";
++  version = "2.3";
+ 
+   src = fetchurl {
+     url = "http://xpra.org/src/${name}.tar.xz";
+-    sha256 = "1zyynghhzjbgnmzcibm17wpj9f7jy31d7dr373li8cwg2yl2swyz";
++    sha256 = "0kq0ambpy8r7m3wxdp79cgxgnl9yfmr19lv88f617gnv0sp0aarp";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
