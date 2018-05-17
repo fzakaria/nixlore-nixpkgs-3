@@ -1,15 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 8.500.0 -> 8.500.1
-Date: Thu, 17 May 2018 22:32:16 +0000
-Message-ID: <40700.merged.1526596336@nixpkgs.nixlore.dev>
-In-Reply-To: <40700@nixpkgs.nixlore.dev>
-References: <40700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nms: init at 0.3.3
+Date: Thu, 17 May 2018 22:43:54 +0000
+Message-ID: <40707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40700
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40707
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1323634c1083c3594e6a62a7c2ff065e3e9a36d.
+###### Motivation for this change
+Saw this one on reddit too, pretty cool tool :)
+
+Edit: https://github.com/bartobri/no-more-secrets
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40707
+base-commit: 0d319657efdbefa967df77a10057bbd346ea0bdd
