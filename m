@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dash: 0.5.10 -> 0.5.10.1
-Date: Thu, 17 May 2018 14:52:36 +0000
-Message-ID: <40677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dash: 0.5.10 -> 0.5.10.1
+Date: Thu, 17 May 2018 14:52:37 +0000
+Message-ID: <40677.patch.391a2b376d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <40677@nixpkgs.nixlore.dev>
+References: <40677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40677/commits/391a2b376d0f0223a743023e618d273de0204d25
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,10 +24,25 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/c7533f80b4151e29fb67f31acbea016b
 - du listing: https://gist.github.com/455f25b553fefbc281441c80772198d1
-
-
-meta.description for dash is: '"A POSIX-compliant implementation of /bin/sh that aims to be as small as possible"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40677
-base-commit: c3383afab468c78d2eab6686a89b07686cd53f37
+ pkgs/shells/dash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
+index 5f26801ca6d3..c852e1feb33b 100644
+--- a/pkgs/shells/dash/default.nix
++++ b/pkgs/shells/dash/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dash-0.5.10";
++  name = "dash-0.5.10.1";
+ 
+   src = fetchurl {
+     url = "http://gondor.apana.org.au/~herbert/dash/files/${name}.tar.gz";
+-    sha256 = "1arimvc9zcghhb3nin9z3yr5706vxfri4a9r3j9j9d0n676f0w5d";
++    sha256 = "1bl4brz5vy07lrss54glp4vfca3q8d73hyc87sqdk99f76z95b6s";
+   };
+ 
+   hardeningDisable = [ "format" ];
