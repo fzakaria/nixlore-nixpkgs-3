@@ -1,65 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlar: init at 2018-01-07
-Date: Thu, 17 May 2018 20:00:17 +0000
-Message-ID: <40702.patch.0f7eaddc5032@nixpkgs.nixlore.dev>
-In-Reply-To: <40702@nixpkgs.nixlore.dev>
-References: <40702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.46 -> 0.1.48
+Date: Thu, 17 May 2018 20:01:07 +0000
+Message-ID: <40699.c389991056@nixpkgs.nixlore.dev>
+In-Reply-To: <40699@nixpkgs.nixlore.dev>
+References: <40699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40702/commits/0f7eaddc5032b5b2276239dd1150f6a507626c98
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40699#issuecomment-389991056
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/sqlar.nix | 26 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/sqlite/sqlar.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40699&attempt_id=04c3b4ea-767a-4312-99dd-8cd98bd07eb1)
 
-diff --git a/pkgs/development/libraries/sqlite/sqlar.nix b/pkgs/development/libraries/sqlite/sqlar.nix
-new file mode 100644
-index 000000000000..734d68ca3d49
---- /dev/null
-+++ b/pkgs/development/libraries/sqlite/sqlar.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchurl, fuse, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "sqlar-${version}";
-+  version = "2018-01-07";
-+
-+  src = fetchurl {
-+    url = "https://www.sqlite.org/sqlar/tarball/4824e73896/sqlar-src-4824e73896.tar.gz";
-+    sha256 = "09pikkbp93gqypn3da9zi0dzc47jyypkwc9vnmfzhmw7kpyv8nm9";
-+  };
-+
-+  buildInputs = [ fuse zlib ];
-+
-+  buildFlags = [ "sqlar" "sqlarfs" ];
-+
-+  installPhase = ''
-+    install -D -t $out/bin sqlar sqlarfs
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://sqlite.org/sqlar;
-+    description = "SQLite Archive utilities";
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47719d7ab567..88a9ad7e14d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11650,6 +11650,8 @@ with pkgs;
- 
-   sqlite3_analyzer = lowPrio (callPackage ../development/libraries/sqlite/sqlite3_analyzer.nix { });
- 
-+  sqlar = callPackage ../development/libraries/sqlite/sqlar.nix { };
-+
-   sqlite-interactive = appendToName "interactive" (sqlite.override { interactive = true; }).bin;
- 
-   sqlite-jdbc = callPackage ../servers/sql/sqlite/jdbc { };
+Attempted: babl
+
+Partial log (click to expand)
+```
+shrinking /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib/babl-0.1/CIE.so
+shrinking /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib/babl-0.1/cairo.so
+shrinking /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib/babl-0.1/u32.so
+shrinking /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib/babl-0.1/u16.so
+shrinking /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib/libbabl-0.1.so.0.147.1
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48/lib
+patching script interpreter paths in /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48
+checking for references to /build in /nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48...
+/nix/store/3hlwxs575n2l19dqyfxjl3bv0ckrl1w4-babl-0.1.48
+```
