@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlar: init at 2018-01-07
-Date: Thu, 17 May 2018 21:00:16 +0000
-Message-ID: <40702.merged.1526590816@nixpkgs.nixlore.dev>
-In-Reply-To: <40702@nixpkgs.nixlore.dev>
-References: <40702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: use gcc7 instead of gcc8
+Date: Thu, 17 May 2018 21:02:10 +0000
+Message-ID: <40704.merged.1526590930@nixpkgs.nixlore.dev>
+In-Reply-To: <40704@nixpkgs.nixlore.dev>
+References: <40704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40702
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40704
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f06ddb16336f15a438a7e7a3137799c46d9a58.
+Merged into gcc8 as 456369f7e6ea0206b659377363f9c3c1d71b191a.
