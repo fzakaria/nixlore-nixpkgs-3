@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20180420 -> 0.0.20180514
-Date: Thu, 17 May 2018 07:53:48 +0000
-Message-ID: <40631.c389778086@nixpkgs.nixlore.dev>
-In-Reply-To: <40631@nixpkgs.nixlore.dev>
-References: <40631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbutils: 009 -> 010
+Date: Thu, 17 May 2018 07:56:02 +0000
+Message-ID: <40635.c389778651@nixpkgs.nixlore.dev>
+In-Reply-To: <40635@nixpkgs.nixlore.dev>
+References: <40635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40631#issuecomment-389778086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40635#issuecomment-389778651
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40631&attempt_id=33cba718-a2c1-4b21-969d-f25171ac5291)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40635&attempt_id=234b2201-33d5-4eca-9138-b38968b91ad0)
 
-Attempted: linuxPackages.wireguard
+Attempted: usbutils
 
 Partial log (click to expand)
 ```
-install flags: install
-  INSTALL /build/WireGuard-0.0.20180514/src/wireguard.ko
-  DEPMOD  4.14.41
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1p0fib00x2kpp3rkw8hyhailjr7n2y72-wireguard-0.0.20180514
+shrinking RPATHs of ELF executables and libraries in /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010
+shrinking /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010/bin/lsusb
+shrinking /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010/bin/usbhid-dump
+gzipping man pages under /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010/share/man/
 strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1p0fib00x2kpp3rkw8hyhailjr7n2y72-wireguard-0.0.20180514/lib
-patching script interpreter paths in /nix/store/1p0fib00x2kpp3rkw8hyhailjr7n2y72-wireguard-0.0.20180514
-checking for references to /build in /nix/store/1p0fib00x2kpp3rkw8hyhailjr7n2y72-wireguard-0.0.20180514...
-/nix/store/1p0fib00x2kpp3rkw8hyhailjr7n2y72-wireguard-0.0.20180514
+stripping (with command strip and flags -S) in /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010/bin
+patching script interpreter paths in /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010
+/nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010/bin/usb-devices: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010...
+/nix/store/ml35ja0zd41brxyfvxq7bx2mahyqxi1l-usbutils-010
 ```
