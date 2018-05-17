@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlt: 6.6.0 -> 6.8.0
-Date: Thu, 17 May 2018 10:30:34 +0000
-Message-ID: <40653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlt: 6.6.0 -> 6.8.0
+Date: Thu, 17 May 2018 10:30:35 +0000
+Message-ID: <40653.patch.9b3a8c7e9a8e@nixpkgs.nixlore.dev>
+In-Reply-To: <40653@nixpkgs.nixlore.dev>
+References: <40653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40653/commits/9b3a8c7e9a8e1ae7ade84718b86bcd7066bc3c85
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 6.8.0 with grep in /nix/store/xsmh09whsj39h5hc7g0ljj344i5i70zk-mlt-6.8.0
 - directory tree listing: https://gist.github.com/3a7f7c995e0d2d7232ab28093ddd4613
 - du listing: https://gist.github.com/c8e940fb79b09b1aeee2243a1fff57ca
-
-
-meta.description for mlt is: '"Open source multimedia framework, designed for television broadcasting"'.
-
-cc @tohl for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40653
-base-commit: 2c91ab54c947e7b283d98da3f970a69414273348
+ pkgs/development/libraries/mlt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
+index 59700669ba7c..57b810c0b448 100644
+--- a/pkgs/development/libraries/mlt/default.nix
++++ b/pkgs/development/libraries/mlt/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mlt-${version}";
+-  version = "6.6.0";
++  version = "6.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "0b2fq0819r7n141l6hhr66hpayqqcmjr2yxw9azxkapg1h0div6q";
++    sha256 = "0hmxlz3i9yasw5jdkrczak8shzlnpi1acaahn50lvgg9b14kg7b8";
+   };
+ 
+   buildInputs = [
