@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-ftp: 1.4.0 -> 1.5.1
-Date: Thu, 17 May 2018 14:17:05 +0000
-Message-ID: <40673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-ftp: 1.4.0 -> 1.5.1
+Date: Thu, 17 May 2018 14:17:06 +0000
+Message-ID: <40673.patch.3ebbb47ce395@nixpkgs.nixlore.dev>
+In-Reply-To: <40673@nixpkgs.nixlore.dev>
+References: <40673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40673/commits/3ebbb47ce39587447786fdbcab9c6b5f3005b7eb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 1.5.1 with grep in /nix/store/99qm5jxal3n5kpyk7jb6byf68zir13hq-git-ftp-1.5.1
 - directory tree listing: https://gist.github.com/db2f3eebbf94391961fe177450df28d8
 - du listing: https://gist.github.com/8e1f6afd03639aaba4c09de2d38fbf54
-
-
-meta.description for git-ftp is: '"Git powered FTP client written as shell script."'.
-
-cc @thorstenweber83 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40673
-base-commit: dd2b5b9400f7181c4babc4e7366eee846b2f74ab
+ pkgs/development/tools/git-ftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/git-ftp/default.nix b/pkgs/development/tools/git-ftp/default.nix
+index b4bc680a19aa..3d4d542d2f92 100644
+--- a/pkgs/development/tools/git-ftp/default.nix
++++ b/pkgs/development/tools/git-ftp/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, pandoc, man }:
+ stdenv.mkDerivation rec {
+   name = "git-ftp-${version}";
+-  version = "1.4.0";
++  version = "1.5.1";
+   src = fetchFromGitHub {
+     owner = "git-ftp";
+     repo = "git-ftp";
+     rev = version;
+-    sha256 = "0n8q1azamf10qql8f8c4ppbd3iisy460gwxx09v5d9hji5md27s3";
++    sha256 = "0nh2f58rwwfzmglm75fmmm10470a80q0vsihc2msa8xswngihg22";
+   };
+ 
+   dontBuild = true;
