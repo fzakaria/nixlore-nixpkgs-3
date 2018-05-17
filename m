@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgroonga: 2.0.5 -> 2.0.6
-Date: Thu, 17 May 2018 09:16:41 +0000
-Message-ID: <40646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgroonga: 2.0.5 -> 2.0.6
+Date: Thu, 17 May 2018 09:16:42 +0000
+Message-ID: <40646.patch.b5e0267583f6@nixpkgs.nixlore.dev>
+In-Reply-To: <40646@nixpkgs.nixlore.dev>
+References: <40646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40646/commits/b5e0267583f6c1d60ba0ce642d27fc9e77de57af
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 2.0.6 with grep in /nix/store/nh4mqn37kx82q7l5fm6anycaw8iz7b8n-pgroonga-2.0.6
 - directory tree listing: https://gist.github.com/14e8971d0a27517ef320553ce1e8d33c
 - du listing: https://gist.github.com/c1f25e2851a59216d5fa9f88b6477927
-
-
-meta.description for pgroonga is: '"A PostgreSQL extension to use Groonga as the index"'.
-
-cc @DerTim1 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40646
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/servers/sql/postgresql/pgroonga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/pgroonga/default.nix b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+index eb6f5f94810e..6dcd19d8d680 100644
+--- a/pkgs/servers/sql/postgresql/pgroonga/default.nix
++++ b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pgroonga-${version}";
+-  version = "2.0.5";
++  version = "2.0.6";
+ 
+   src = fetchurl {
+     url = "http://packages.groonga.org/source/pgroonga/${name}.tar.gz";
+-    sha256 = "1c4m1rg3122y8rndgz7sj9a49l3v9nm0qbpa04pls20pxzx21g5a";
++    sha256 = "1hfmz3d0xwhsa4vw8i08s15i7pfd0h0smi2rv663x3cjjjn40i68";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
