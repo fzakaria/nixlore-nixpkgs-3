@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nms: init at 0.3.3
-Date: Thu, 17 May 2018 22:58:19 +0000
-Message-ID: <40707.c390039281@nixpkgs.nixlore.dev>
-In-Reply-To: <40707@nixpkgs.nixlore.dev>
-References: <40707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs module: Fix defaulting of `localSystem` and `system`
+Date: Thu, 17 May 2018 22:58:33 +0000
+Message-ID: <40708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40707#issuecomment-390039281
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40708
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40707&attempt_id=158e8fe3-1530-4a55-86ee-470aaa1ce3b2)
+###### Motivation for this change
 
-Attempted: nms
+My c6f7d4367894047592cc412740f0c1f5b2ca2b59 made the mistake of not
+having enough defaults. Now both variables are default as the *explicit*
+value of the other, or a fallback. The fallback of `system` is the
+default of `localSystem.system`. The fallback of `localSystem` is not
+the other default (projected), as that would cause a cycle, but `{
+system = builtins.currentTime; }` just as nixpkgs itself does it.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3
-shrinking /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3/bin/nms
-shrinking /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3/bin/sneakers
-gzipping man pages under /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3/bin
-patching script interpreter paths in /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3
-checking for references to /build in /nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3...
-/nix/store/qsmw7h9va5d7dzw9cakn0aspgnsrfv48-nms-0.3.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40708
+base-commit: f1323634c1083c3594e6a62a7c2ff065e3e9a36d
