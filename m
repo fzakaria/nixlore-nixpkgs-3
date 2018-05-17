@@ -1,38 +1,33 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: don't override cmakeDir when set
-Date: Thu, 17 May 2018 16:37:39 +0000
-Message-ID: <40687.patch.1f7c212cdc4f@nixpkgs.nixlore.dev>
-In-Reply-To: <40687@nixpkgs.nixlore.dev>
-References: <40687@nixpkgs.nixlore.dev>
+Subject: Re: lolcat clashes with travis
+Date: Thu, 17 May 2018 16:38:57 +0000
+Message-ID: <40674.c389931051@nixpkgs.nixlore.dev>
+In-Reply-To: <40674@nixpkgs.nixlore.dev>
+References: <40674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40687/commits/1f7c212cdc4f77871cb35ae12189a52a0ff33c65
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-389931051
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When dontUseCmakeBuildDir is true (aka the default), it overrides
-cmakeDir regardless of the package configuration.
+I am getting something a bit different:
+```
+[@x1:~]$ nix-env -iA nixos.travis nixos.lolcat
+installing 'travis-1.8.8'
+installing 'lolcat-99.9.11'
+building '/nix/store/9nbh2gly97brcd4kgrh916s7hs4qacz8-user-environment.drv'...
+error: packages '/nix/store/h1lpzdg5gljg8gppr2l4h38k0iqlq5na-lolcat-99.9.11/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem' and '/nix/store/dkd4jbyvp88lppggpawlabym976bivws-travis-1.8.8/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem' have the same priority 5; use 'nix-env --set-flag priority NUMBER INSTALLED_PKGNAME' to change the priority of one of the conflicting packages (0 being the highest priority)
+builder for '/nix/store/9nbh2gly97brcd4kgrh916s7hs4qacz8-user-environment.drv' failed with exit code 1
+error: build of '/nix/store/9nbh2gly97brcd4kgrh916s7hs4qacz8-user-environment.drv' failed
+```
 
-While packaging netbee, I needed to both keep dontUseCmakeBuildDir to
-true (some hardcoded paths expect the build folder) and set cmakeDir
-(since CMakeList.txt was in a subfolder) which proved impossible.
-Here is the fix.
----
- pkgs/development/tools/build-managers/cmake/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There is a conflict but if I look at those files they both resolve to the same symlink:
+```
+[@x1:~]$ readlink /nix/store/h1lpzdg5gljg8gppr2l4h38k0iqlq5na-lolcat-99.9.11/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem
+/nix/store/c0yrkixjw8bxm6l9jx3i62f2x281xipm-bundler-1.14.6/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem
 
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 5053559bcca3..1e9e10451ee9 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -22,7 +22,7 @@ cmakeConfigurePhase() {
-     if [ -z "$dontUseCmakeBuildDir" ]; then
-         mkdir -p build
-         cd build
--        cmakeDir=..
-+        cmakeDir=${cmakeDir:-..}
-     fi
- 
-     if [ -z "$dontAddPrefix" ]; then
+[@x1:~]$ readlink /nix/store/dkd4jbyvp88lppggpawlabym976bivws-travis-1.8.8/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem
+/nix/store/c0yrkixjw8bxm6l9jx3i62f2x281xipm-bundler-1.14.6/lib/ruby/gems/2.4.0/cache/bundler-1.14.6.gem
+```
