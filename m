@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neofetch: 3.4.0 -> 4.0.0
-Date: Thu, 17 May 2018 23:21:49 +0000
-Message-ID: <40651.reopened.1526599309@nixpkgs.nixlore.dev>
+Date: Thu, 17 May 2018 23:22:05 +0000
+Message-ID: <40651.c390043692@nixpkgs.nixlore.dev>
 In-Reply-To: <40651@nixpkgs.nixlore.dev>
 References: <40651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40651#issuecomment-390043692
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+sorry, wrong button
