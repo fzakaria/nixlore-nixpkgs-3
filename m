@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroonga: 2.0.5 -> 2.0.6
-Date: Thu, 17 May 2018 10:10:28 +0000
-Message-ID: <40646.c389816599@nixpkgs.nixlore.dev>
-In-Reply-To: <40646@nixpkgs.nixlore.dev>
-References: <40646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.0.6 -> 1.0.7
+Date: Thu, 17 May 2018 10:11:00 +0000
+Message-ID: <40649.c389816764@nixpkgs.nixlore.dev>
+In-Reply-To: <40649@nixpkgs.nixlore.dev>
+References: <40649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40646#issuecomment-389816599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40649#issuecomment-389816764
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40646&attempt_id=97489128-2ac4-476c-8c46-971d83129faf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40649&attempt_id=3d4baf65-988e-4ee3-b20d-46f96d183787)
 
-Attempted: pgroonga
+Attempted: pam_u2f
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/pgroonga-2.0.6'
-installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6
-shrinking /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6/lib/pgroonga.so
+shrinking RPATHs of ELF executables and libraries in /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7
+shrinking /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7/bin/pamu2fcfg
+shrinking /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7/lib/security/pam_u2f.so
+gzipping man pages under /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7/share/man/
 strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6/lib  /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6/bin
-patching script interpreter paths in /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6
-checking for references to /build in /nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6...
-/nix/store/3njf8yn6djflnh8nwl4z55nnwzhnnmxc-pgroonga-2.0.6
+stripping (with command strip and flags -S) in /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7/lib  /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7/bin
+patching script interpreter paths in /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7
+checking for references to /build in /nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7...
+/nix/store/a0chwxrcl8dw6r82g3m4m9z6mks40z5c-pam_u2f-1.0.7
 ```
