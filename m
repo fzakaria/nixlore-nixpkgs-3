@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: 3.4.0 -> 4.0.0
-Date: Thu, 17 May 2018 23:41:04 +0000
-Message-ID: <40651.merged.1526600464@nixpkgs.nixlore.dev>
-In-Reply-To: <40651@nixpkgs.nixlore.dev>
-References: <40651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ghc, haskell-infra: Improve cross-compilation
+Date: Thu, 17 May 2018 23:42:06 +0000
+Message-ID: <40642.rc189131308@nixpkgs.nixlore.dev>
+In-Reply-To: <40642.patch.4b480942851d@nixpkgs.nixlore.dev>
+References: <40642@nixpkgs.nixlore.dev> <40642.patch.4b480942851d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40651
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642#discussion_r189131308
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5fcbbd911b0ee2a82903bacb06e4c508d7c1b3.
+> diff --git a/pkgs/development/compilers/ghc/8.4.2.nix b/pkgs/development/compilers/ghc/8.4.2.nix
+> @@ -38,11 +46,14 @@ let
+>      "${targetPlatform.config}-";
+>  
+>    buildMK = ''
+> +    BuildFlavour = ${if targetPlatform != hostPlatform then ghcCrossFlavour else ghcFlavour}
+> +    ifneq \"\$(BuildFlavour)\" \"\"
+
+Nix doesn't require `"` to be escaped here, to be clear. Does make?
