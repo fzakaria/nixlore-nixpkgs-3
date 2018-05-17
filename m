@@ -1,33 +1,32 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix ghc bootstrap on non-nixos nonstd-storepath
-Date: Thu, 17 May 2018 17:41:38 +0000
-Message-ID: <40691.patch.7f0c27738e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <40691@nixpkgs.nixlore.dev>
-References: <40691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshd: add custom options
+Date: Thu, 17 May 2018 17:42:03 +0000
+Message-ID: <40692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40691/commits/7f0c27738e6cc17a115076ebd31247de8dfa9638
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40692
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something goes amiss in the configurePhase and binaries start picking up
-system binaries and everything falls apart. Patch the configure script
-to use a bourne shell out of the store, and things are happier.
----
- pkgs/development/compilers/ghc/7.10.3-binary.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Add custom options - UseDNS and add change loglevel format
 
-diff --git a/pkgs/development/compilers/ghc/7.10.3-binary.nix b/pkgs/development/compilers/ghc/7.10.3-binary.nix
-index cb9f78aa0813..48e2ca0a585c 100644
---- a/pkgs/development/compilers/ghc/7.10.3-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.10.3-binary.nix
-@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
-     # Some scripts used during the build need to have their shebangs patched
-     ''
-       patchShebangs ghc-${version}/utils/
-+      patchShebangs ghc-${version}/configure
-     '' +
- 
-     # Strip is harmful, see also below. It's important that this happens
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40692
+base-commit: bd6a3b2160e9d7a0b1f2764df04b44db8e97922b
