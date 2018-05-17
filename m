@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babl: 0.1.46 -> 0.1.48
-Date: Thu, 17 May 2018 20:24:50 +0000
-Message-ID: <40699.c389999010@nixpkgs.nixlore.dev>
-In-Reply-To: <40699@nixpkgs.nixlore.dev>
-References: <40699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: use gcc7 instead of gcc8
+Date: Thu, 17 May 2018 20:25:30 +0000
+Message-ID: <40704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40699#issuecomment-389999010
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40704
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40699&attempt_id=c7960fe7-5e8f-47f9-8ed1-aaa41d8ed89a)
+###### Motivation for this change
 
-Attempted: gegl_0_3
+I'm honestly not sure what's wrong here: https://nix-cache.s3.amazonaws.com/log/r6ymp7h9w3kyq33vl23zjr5c3l3yi95n-hdf5-1.10.2.drv
 
-Partial log (click to expand)
-```
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-0.3.0.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-npd-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-sc-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-0.3.0.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-npd-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-sc-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-0.3.0.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-npd-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34/lib/libgegl-sc-0.3.dylib: fixing dylib
-/nix/store/pvrww89ib6i30wykwf9pj8pa211yzhdc-gegl-0.3.34
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40704
+base-commit: 2ecba01acf8a7abac743290e15face8c74f6cb36
