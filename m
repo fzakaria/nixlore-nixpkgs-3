@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xqilla: 2.3.3 -> 2.3.4
-Date: Thu, 17 May 2018 05:37:00 +0000
-Message-ID: <40628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xqilla: 2.3.3 -> 2.3.4
+Date: Thu, 17 May 2018 05:37:01 +0000
+Message-ID: <40628.patch.68f1dcad53fa@nixpkgs.nixlore.dev>
+In-Reply-To: <40628@nixpkgs.nixlore.dev>
+References: <40628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40628/commits/68f1dcad53fa842bf74860936e21489c67c8ab4f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 2.3.4 with grep in /nix/store/q0djr7z4ixv0mx02crj7ifqapgm54crr-xqilla-2.3.4
 - directory tree listing: https://gist.github.com/70c99ca62187f093025b5404d2a4a6da
 - du listing: https://gist.github.com/38a73f127b9835b2a8c187242de78a1d
-
-
-meta.description for xqilla is: '"XQilla is an XQuery and XPath 2 library and command line utility written in C++, implemented on top of the Xerces-C library."'.
-
-cc @obadz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40628
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+ pkgs/development/tools/xqilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/xqilla/default.nix b/pkgs/development/tools/xqilla/default.nix
+index 77bf313e83dc..c163c4cbcf69 100644
+--- a/pkgs/development/tools/xqilla/default.nix
++++ b/pkgs/development/tools/xqilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "xqilla-${version}";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/xqilla/XQilla-${version}.tar.gz";
+-    sha256 = "1mjgcyar3qyizpnb0h9lxaj6p9yq4vj09qd8qan1bwv6z6sbjxlg";
++    sha256 = "0m9z7diw7pdyb4qycbqyr2x55s13v8310xsi7yz0inpw27q4vzdd";
+   };
+ 
+   configureFlags = [ "--with-xerces=${xercesc}" ];
