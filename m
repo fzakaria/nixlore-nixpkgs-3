@@ -1,31 +1,31 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Feature/gcc ng
-Date: Thu, 17 May 2018 06:52:39 +0000
-Message-ID: <40637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cleanup
+Date: Thu, 17 May 2018 06:52:40 +0000
+Message-ID: <40637.patch.c323ec2f5475@nixpkgs.nixlore.dev>
+In-Reply-To: <40637@nixpkgs.nixlore.dev>
+References: <40637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637/commits/c323ec2f5475b17249dba0b35f8436e428361c4a
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/windows/pthread-w32/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40637
-base-commit: fe2deeb4584e7da1d7018d74ec659fa6a0357e45
+diff --git a/pkgs/os-specific/windows/pthread-w32/default.nix b/pkgs/os-specific/windows/pthread-w32/default.nix
+index ef42dadc2973..1813afad3be6 100644
+--- a/pkgs/os-specific/windows/pthread-w32/default.nix
++++ b/pkgs/os-specific/windows/pthread-w32/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv, mingw_header, hostPlatform, buildPlatform }:
+ 
+ # This file is tweaked for cross-compilation only.
+-assert hostPlatform != buildPlatform;
++assert stdenv.hostPlatform != stdenv.buildPlatform;
+ 
+ stdenv.mkDerivation {
+   name = "pthread-w32-1.10.0";
