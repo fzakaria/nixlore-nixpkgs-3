@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_52: 52.7.4 -> 52.8.0
-Date: Thu, 17 May 2018 08:18:13 +0000
-Message-ID: <40644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_52: 52.7.4 -> 52.8.0
+Date: Thu, 17 May 2018 08:18:14 +0000
+Message-ID: <40644.patch.2329df494cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <40644@nixpkgs.nixlore.dev>
+References: <40644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40644/commits/2329df494cf000cf9328b23fea138841a2de1832
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 52.8.0 with grep in /nix/store/dd4kmbg04pklv4gs9y8cky5bv69id31v-spidermonkey-52.8.0
 - directory tree listing: https://gist.github.com/1ec4dfe6196b463eb8174ab1aa82023d
 - du listing: https://gist.github.com/a7355483d743c1a8d6fb1271ee57a5c0
-
-
-meta.description for spidermonkey_52 is: '"Mozilla's JavaScript engine written in C/C++"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40644
-base-commit: 899173a4e3930702f16c8a34498845c1e9c11f30
+ pkgs/development/interpreters/spidermonkey/52.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
+index 35dcff95029d..4657a51e48f9 100644
+--- a/pkgs/development/interpreters/spidermonkey/52.nix
++++ b/pkgs/development/interpreters/spidermonkey/52.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
+ 
+ let
+-  version = "52.7.4";
++  version = "52.8.0";
+ in stdenv.mkDerivation rec {
+   name = "spidermonkey-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "0dn3hbc95qhvcgzbibhy17xwn5m0340f64bq5byvx22c2rf40xwz";
++    sha256 = "11v2wwgrb92z08dv9cvk5x2dj3xj25qxzbjqjgiq6mz91bzd9gms";
+   };
+ 
+   buildInputs = [ readline icu zlib nspr ];
