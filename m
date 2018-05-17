@@ -1,53 +1,110 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] proper mingw names
-Date: Thu, 17 May 2018 06:52:41 +0000
-Message-ID: <40637.patch.8dc8cc7e75d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cleanup mingw
+Date: Thu, 17 May 2018 06:52:42 +0000
+Message-ID: <40637.patch.76119324a73d@nixpkgs.nixlore.dev>
 In-Reply-To: <40637@nixpkgs.nixlore.dev>
 References: <40637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637/commits/8dc8cc7e75d87f9ceef860e0a5c6514bcad8647e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637/commits/76119324a73dc971f14e8ff1c622f23f431af145
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix | 4 ++--
- lib/systems/parse.nix    | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/os-specific/windows/mingw-w64/common.nix |  5 -----
+ .../os-specific/windows/mingw-w64/default.nix | 21 +++++++++++++++----
+ .../os-specific/windows/mingw-w64/headers.nix |  8 +++++--
+ .../windows/mingw-w64/pthreads.nix            |  8 +++----
+ 4 files changed, 27 insertions(+), 15 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 9c43d9b1bbc7..0542e504eee9 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -133,7 +133,7 @@ rec {
+diff --git a/pkgs/os-specific/windows/mingw-w64/common.nix b/pkgs/os-specific/windows/mingw-w64/common.nix
+index 102d9489fe9f..6267b6585254 100644
+--- a/pkgs/os-specific/windows/mingw-w64/common.nix
++++ b/pkgs/os-specific/windows/mingw-w64/common.nix
+@@ -8,9 +8,4 @@ rec {
+     url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
+     sha256 = "1d4wrjfdlq5xqpv9zg6ssw4lm8jnv6522xf7d6zbjygmkswisq1a";
+   };
+-
+-  configureFlags = [
+-    "--enable-idl"
+-    "--enable-secure-api"
+-  ];
+ }
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 53050435256f..13b6d0cd8ef3 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -1,8 +1,21 @@
+-{ stdenv, callPackage, windows }:
++{ stdenv, callPackage, targetPlatform }:
++with stdenv.lib;
++let inherit (callPackage ./common.nix {}) name src;
++in stdenv.mkDerivation {
++#  buildInputs = [ windows.mingw_w64_headers ];
++
++  name = name + "-msvcrt";
++  inherit src;
  
-   # 32 bit mingw-w64
-   mingw32 = {
--    config = "i686-pc-mingw32";
-+    config = "i686-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-     platform = {};
-   };
-@@ -141,7 +141,7 @@ rec {
-   # 64 bit mingw-w64
-   mingwW64 = {
-     # That's the triplet they use in the mingw-w64 docs.
--    config = "x86_64-pc-mingw32";
-+    config = "x86_64-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-     platform = {};
-   };
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index d79947ad3dea..41311a110092 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -110,6 +110,7 @@ rec {
-   vendors = setTypes types.openVendor {
-     apple = {};
-     pc = {};
-+    w64 = {}; # mingw-w64
+-stdenv.mkDerivation {
+-  inherit (callPackage ./common.nix {}) name src;
+-  buildInputs = [ windows.mingw_w64_headers ];
+   dontStrip = true;
+   hardeningDisable = [ "stackprotector" "fortify" ];
++
++  # https://sourceforge.net/p/mingw-w64/wiki2/Cross%20Win32%20and%20Win64%20compiler/
++  # specifies that the headers should be in
++  prefix = "\${out}/${targetPlatform.config}";
++
++  configureFlags = [
++    "--enable-idl"
++    "--enable-secure-api"
++  ];
+ }
+diff --git a/pkgs/os-specific/windows/mingw-w64/headers.nix b/pkgs/os-specific/windows/mingw-w64/headers.nix
+index 03dbf712e2e5..47b72007bb12 100644
+--- a/pkgs/os-specific/windows/mingw-w64/headers.nix
++++ b/pkgs/os-specific/windows/mingw-w64/headers.nix
+@@ -1,12 +1,16 @@
+-{ stdenvNoCC, callPackage }:
++{ stdenvNoCC, callPackage, hostPlatform, targetPlatform }:
  
-     unknown = {};
-   };
+ let
+   inherit (callPackage ./common.nix {}) name src;
+ 
+ in stdenvNoCC.mkDerivation {
+-  name = name + "-headers";
++  name = name + "-headers" + stdenvNoCC.lib.optionalString (targetPlatform != hostPlatform) "-${targetPlatform.config}";
+   inherit src;
+ 
++  # https://sourceforge.net/p/mingw-w64/wiki2/Cross%20Win32%20and%20Win64%20compiler/
++  # specifies that the headers should be in
++  prefix = "\${out}/${targetPlatform.config}";
++
+   preConfigure = ''
+     cd mingw-w64-headers
+   '';
+diff --git a/pkgs/os-specific/windows/mingw-w64/pthreads.nix b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+index 1a33e8db07e8..60baaf1e6c1f 100644
+--- a/pkgs/os-specific/windows/mingw-w64/pthreads.nix
++++ b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+@@ -1,8 +1,6 @@
+ { stdenv, callPackage }:
+-
+-let
+-  inherit (callPackage ./common.nix {}) name src;
+-
++with stdenv.lib;
++let inherit (callPackage ./common.nix {}) name src;
+ in stdenv.mkDerivation {
+   name = name + "-pthreads";
+   inherit src;
+@@ -10,4 +8,6 @@ in stdenv.mkDerivation {
+   preConfigure = ''
+     cd mingw-w64-libraries/winpthreads
+   '';
++
++  hardeningDisable = [ "stackprotector" ];
+ }
