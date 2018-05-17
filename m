@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lolcat clashes with travis
-Date: Thu, 17 May 2018 16:42:13 +0000
-Message-ID: <40674.c389932065@nixpkgs.nixlore.dev>
+Date: Thu, 17 May 2018 16:44:52 +0000
+Message-ID: <40674.c389932833@nixpkgs.nixlore.dev>
 In-Reply-To: <40674@nixpkgs.nixlore.dev>
 References: <40674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-389932065
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-389932833
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a design mistake. Why pull in parts that are likely to be used also in other packages. That's asking for collisions. I think in general it is better to install only the `bin/` of a derivation, e.g. by creating a wrapper derivations. Are any of the other folders needed?
+Sometimes gems also expose data like manpages but I agree, the gem dependencies should be linked by environment instead of by file
