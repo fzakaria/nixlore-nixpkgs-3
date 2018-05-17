@@ -1,47 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elfutils: follow advice from @jtojnar
-Date: Thu, 17 May 2018 21:26:18 +0000
-Message-ID: <40705.patch.c16d9ecb8b76@nixpkgs.nixlore.dev>
-In-Reply-To: <40705@nixpkgs.nixlore.dev>
-References: <40705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.46 -> 0.1.48
+Date: Thu, 17 May 2018 21:27:30 +0000
+Message-ID: <40699.c390017667@nixpkgs.nixlore.dev>
+In-Reply-To: <40699@nixpkgs.nixlore.dev>
+References: <40699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40705/commits/c16d9ecb8b76b966995a594c37e32cc428ddef93
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40699#issuecomment-390017667
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/elfutils/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40699&attempt_id=8949b5a6-bb9c-4645-883d-039bc55a9449)
 
-diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-index 0a193077da5c..d8738bf62f9d 100644
---- a/pkgs/development/tools/misc/elfutils/default.nix
-+++ b/pkgs/development/tools/misc/elfutils/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, m4, zlib, bzip2, bison, flex, gettext, xz, setupDebugInfoDirs, fetchpatch }:
-+{ lib, stdenv, fetchurl, m4, zlib, bzip2, bison, flex, gettext, xz, setupDebugInfoDirs }:
- 
- # TODO: Look at the hardcoded paths to kernel, modules etc.
- stdenv.mkDerivation rec {
-@@ -12,12 +12,14 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./debug-info-from-env.patch
--    (fetchpatch {
--      name = "0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch";
-+
-+    /* For gcc8. Fixes -Werror=packed-not-aligned errors.
-+    incorporated in upstream, so can probably be removed at next update */
-+    (fetchurl {
-       url = http://git.openembedded.org/openembedded-core/plain/meta/recipes-devtools/elfutils/files/0001-Ensure-that-packed-structs-follow-the-gcc-memory-lay.patch?id=49aae1d75ff1c6a9643c30a8cc5776a2ffa83dd3;
--      sha256 = "09y4x1yaqm84w7cy1sf57a6g8ah49b0349dsj2a81wy4flw8ih5j";
-+      sha256 = "11sg2dn3vjvgq2fb9n8pgw1ajvs3gliks7djg1794wxlfg0rvifb";
-     })
--    ];
-+  ];
- 
-   hardeningDisable = [ "format" ];
- 
+Attempted: gegl_0_3
+
+Partial log (click to expand)
+```
+   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_errors)
+   Compiling backtrace v0.3.5
+   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.25.0-src/src/libproc_macro)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
+building of '/nix/store/4hr926a8lssn681j4wsp0ji4mnrznbgi-rustc-1.25.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/31aq3sgwplx6z3r7p77nybarfv14rclq-cargo-0.26.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nwz2yc22ndlxz5p6jnxkk2hkgf4jyggx-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/xgha6l8g42bch5m5zlh9pc2qsx2vrrf9-gegl-0.3.34.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/xgha6l8g42bch5m5zlh9pc2qsx2vrrf9-gegl-0.3.34.drv' failed
+```
