@@ -1,43 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] sqlite: 3.22.0 -> 3.23.1
-Date: Thu, 17 May 2018 02:35:05 +0000
-Message-ID: <40626.patch.a6d8d54e7927@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] sqlite: Add zlib dep, needed for sqlar support.
+Date: Thu, 17 May 2018 02:35:06 +0000
+Message-ID: <40626.patch.1d6a14e24a65@nixpkgs.nixlore.dev>
 In-Reply-To: <40626@nixpkgs.nixlore.dev>
 References: <40626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40626/commits/a6d8d54e7927bff4d478a27aa72f3b9ce1bc001a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40626/commits/1d6a14e24a65d41e30c824d1e339a372060d171a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sqlite.org/releaselog/3_23_1.html
-
-(also contains notes for 3.23.0)
-
-Adds CLI support for SQLite archive files:
-https://sqlite.org/sqlar.html
+(and seems generally useful anyway?)
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index b8b7d0c701dd..a3e61e3c0ac2 100644
+index a3e61e3c0ac2..ff2de38f98bc 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, interactive ? false, readline ? null, ncurses ? null }:
++{ lib, stdenv, fetchurl, zlib, interactive ? false, readline ? null, ncurses ? null }:
+ 
  assert interactive -> readline != null && ncurses != null;
  
- stdenv.mkDerivation {
--  name = "sqlite-3.22.0";
-+  name = "sqlite-3.23.1";
- 
-   src = fetchurl {
--    url = "http://sqlite.org/2018/sqlite-autoconf-3220000.tar.gz";
--    sha256 = "04n6hnw2g818d7r92cp2608kd5mhzyysy83k29kbq1mp709an918";
-+    url = https://sqlite.org/2018/sqlite-autoconf-3230100.tar.gz;
-+    sha256 = "09ggapjhqjb2pzk0wkfczil77plijg3d77m2bpzlwx2y7ql2p14j";
-   };
- 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
    outputs = [ "bin" "dev" "out" ];
+   separateDebugInfo = stdenv.isLinux;
+ 
+-  buildInputs = lib.optionals interactive [ readline ncurses ];
++  buildInputs = [ zlib ] ++ lib.optionals interactive [ readline ncurses ];
+ 
+   configureFlags = [ "--enable-threadsafe" ] ++ lib.optional interactive "--enable-readline";
+ 
