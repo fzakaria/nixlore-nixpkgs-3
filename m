@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openresty: 1.13.6.1 -> 1.13.6.2
-Date: Thu, 17 May 2018 09:35:00 +0000
-Message-ID: <40648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresty: 1.13.6.1 -> 1.13.6.2
+Date: Thu, 17 May 2018 09:35:01 +0000
+Message-ID: <40648.patch.aab203c85f88@nixpkgs.nixlore.dev>
+In-Reply-To: <40648@nixpkgs.nixlore.dev>
+References: <40648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40648/commits/aab203c85f884c57ee87bcd188109992df581057
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,12 +33,25 @@ These checks were done:
 - found 1.13.6.2 with grep in /nix/store/4z5yyi1f3mfn24g601mvk8d9z9wfxxyp-openresty-1.13.6.2
 - directory tree listing: https://gist.github.com/3d4adc0eb55d63d7e2b269541039384b
 - du listing: https://gist.github.com/f8dd4bb690e9b8615ede14c9f250f9f7
-
-
-meta.description for openresty is: '"A fast web application server built on Nginx"'.
-
-cc @thoughtpolice @lblasc for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40648
-base-commit: 910644ef50f26beb9fd7a0bef20faa53e0c56add
+ pkgs/servers/http/openresty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index 093f5f0e5027..252e1a97dfdb 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -5,11 +5,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "openresty-${version}";
+-  version = "1.13.6.1";
++  version = "1.13.6.2";
+ 
+   src = fetchurl {
+     url = "http://openresty.org/download/openresty-${version}.tar.gz";
+-    sha256 = "0sv93nw1j597mdpnibmgaa3nnghdk0z6k27vavm8w2c1z9n6w96i";
++    sha256 = "0hi9zw4344a4i636g3nbnnlm8qbnq37f50irhd1xncih4xc1jvll";
+   };
+ 
+   buildInputs = [ openssl zlib pcre libxml2 libxslt gd geoip postgresql ];
