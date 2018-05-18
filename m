@@ -1,40 +1,33 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iosevka-bin: 1.14.0 -> 1.14.3
-Date: Fri, 18 May 2018 08:50:45 +0000
-Message-ID: <40716.patch.e44659509f68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka: 1.14.2 -> 1.14.3
+Date: Fri, 18 May 2018 09:03:56 +0000
+Message-ID: <40716.c390144281@nixpkgs.nixlore.dev>
 In-Reply-To: <40716@nixpkgs.nixlore.dev>
 References: <40716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40716/commits/e44659509f68e65078d3d57f4ac4fc305c5c420a
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40716#issuecomment-390144281
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40716&attempt_id=70bcdb52-1b7c-4b32-8795-b6994fa31424)
 
-diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
-index 1571f8e573de..95093f4eefc5 100644
---- a/pkgs/data/fonts/iosevka/bin.nix
-+++ b/pkgs/data/fonts/iosevka/bin.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip }:
- 
- let
--  version = "1.14.0";
-+  version = "1.14.3";
- in fetchzip rec {
-   name = "iosevka-bin-${version}";
- 
-@@ -12,7 +12,7 @@ in fetchzip rec {
-     unzip -j $downloadedFile \*.ttc -d $out/share/fonts/iosevka
-   '';
- 
--  sha256 = "03zgh5dfx58sxrprhqi8cyc18sh05k84yc262bn81vavl6lm14ns";
-+  sha256 = "0qc5i6ijr25d2jwi5r4bcvbaw74y1p05a5fvlwss3l9rhmmxsfpl";
- 
-   meta = with stdenv.lib; {
-     homepage = https://be5invis.github.io/Iosevka/;
+Attempted: iosevka-bin
+
+The following builds were skipped because they don't evaluate on aarch64-linux: iosevka
+
+Partial log (click to expand)
+```
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-regular.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-bold.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-extralight.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-heavy.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-light.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-medium.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-regular.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-slab-thin.ttc
+  inflating: /nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3/share/fonts/iosevka/iosevka-thin.ttc
+/nix/store/m8qwdkp7yifrps5lfcs20rk4lsl3ak2r-iosevka-bin-1.14.3
+```
