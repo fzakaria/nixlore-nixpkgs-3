@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cjdns: fix service for i686
-Date: Fri, 18 May 2018 20:59:20 +0000
-Message-ID: <40740.c390330729@nixpkgs.nixlore.dev>
-In-Reply-To: <40740@nixpkgs.nixlore.dev>
-References: <40740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus_1: 1.8.1 -> 1.8.2, fix build
+Date: Fri, 18 May 2018 21:04:15 +0000
+Message-ID: <40741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40740#issuecomment-390330729
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40741
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40740&attempt_id=8198d6c4-57bc-4f2f-b49d-efd75612795b)
+###### Motivation for this change
 
-Attempted: tests.cjdns
+1.8.1 failed to build (test failure), fixed by bump.
 
-Partial log (click to expand)
-```
-bob: running command: sync
-bob: exit status 0
-test script finished in 37.79s
-cleaning up
-killing carol (pid 627)
-killing alice (pid 640)
-killing bob (pid 653)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/cx13x39ivbapx8119hw6q99fcl4qiz7a-vm-test-run-cjdns
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40741
+base-commit: 2355a7f0e401043bcc83b4baf6c7142adcc2b0fe
