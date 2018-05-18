@@ -1,41 +1,24 @@
-From: "Philipp Hausmann" <ph_git@314.ch>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slimserver: Relax Audio::Scan dependency bounds
-Date: Fri, 18 May 2018 20:11:10 +0000
-Message-ID: <40739.patch.986bc559684d@nixpkgs.nixlore.dev>
-In-Reply-To: <40739@nixpkgs.nixlore.dev>
-References: <40739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cjdns: fix service for i686
+Date: Fri, 18 May 2018 20:29:05 +0000
+Message-ID: <40740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40739/commits/986bc559684da28d1ed1883f123b3b98f54b2c5a
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40740
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/slimserver/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index 0995ae041bbf..f79e53b64cf4 100644
---- a/pkgs/servers/slimserver/default.nix
-+++ b/pkgs/servers/slimserver/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPerlPackage, fetchurl
--, perl, perlPackages }:
-+, perl, perlPackages, fetchpatch }:
- 
- buildPerlPackage rec {
-   name = "slimserver-${version}";
-@@ -10,6 +10,11 @@ buildPerlPackage rec {
-     sha256 = "0szp5zkmx2b5lncsijf97asjnl73fyijkbgbwkl1i7p8qnqrb4mp";
-   };
- 
-+  patches = [ (fetchpatch {
-+    url = "https://github.com/Logitech/slimserver/pull/204.patch";
-+    sha256 = "0n1c8nsbvqkmwj5ivkcxh1wkqqm1lwymmfz9i47ih6ifj06hkpxk";
-+  } ) ];
-+
-   buildInputs = [
-     perl
-     perlPackages.AnyEvent
+#40257. Failing test pointed to a bug in the systemd service: It failed to start because of the systemd unit option `MemoryDenyWriteExecute = true`, which doesn't seem to work on i686.
+
+###### Things done
+
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40740
+base-commit: d33322d449502a5e200f876478ae44dcd049eedd
