@@ -1,18 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
-Date: Mon, 14 May 2018 02:00:39 +0000
-Message-ID: <31551.c388676265@nixpkgs.nixlore.dev>
-In-Reply-To: <31551@nixpkgs.nixlore.dev>
-References: <31551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Python language server provider
+Date: Fri, 18 May 2018 04:31:10 +0000
+Message-ID: <31180.c390091292@nixpkgs.nixlore.dev>
+In-Reply-To: <31180@nixpkgs.nixlore.dev>
+References: <31180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#issuecomment-388676265
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180#issuecomment-390091292
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @orivej @grahamc
-Rebased 2018-05-13
-
-Since nox-review doesn't pick up the changes, the packages were tested with `nix-build '<nixpkgs>' -I nixpkgs=/media/manual/nixpkgs-checkout/nixpkgs --no-out-link -A cudnn_cudatoolkit7 -A cudnn_cudatoolkit75 -A cudnn6_cudatoolkit8 -A cudnn_cudatoolkit8 -A cudnn_cudatoolkit9`, which completes successfully.
+bumping LSP to 0.18. HAve a problem with some tests not being imported, README https://github.com/palantir/python-language-server/tree/0.18.0 says to run `pip install .[test] && tox`
