@@ -1,33 +1,34 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inkscape: disable parallelBuilding to avoid non-deterministic failure
-Date: Fri, 18 May 2018 10:40:45 +0000
-Message-ID: <40717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inkscape: disable parallelBuilding
+Date: Fri, 18 May 2018 10:40:46 +0000
+Message-ID: <40717.patch.05a6e94f3437@nixpkgs.nixlore.dev>
+In-Reply-To: <40717@nixpkgs.nixlore.dev>
+References: <40717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40717/commits/05a6e94f3437af6c28fa8b794136e193553e98c5
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Try to avoid non-deterministic build failure with make, until #40046 is fixed and we can switch back to cmake. Inkscape is currently holding back nixos-unstable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Try to avoid non-deterministic build failure.
 ---
+ pkgs/applications/graphics/inkscape/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40717
-base-commit: c80f36df9985d734c77dee1a9bd19be13bc27ce6
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 5978612fdf33..de4849e21620 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -51,7 +51,9 @@ stdenv.mkDerivation rec {
+     libvisio libcdr libexif potrace python2Env icu
+   ];
+ 
+-  enableParallelBuilding = true;
++  # To avoid non-deterministic build failure using make.
++  # When switching back to cmake turn parallel back on, see #40046.
++  enableParallelBuilding = false;
+ 
+   preConfigure = ''
+     intltoolize -f
