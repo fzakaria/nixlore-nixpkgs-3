@@ -1,27 +1,37 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockhash: init at 0.3
-Date: Fri, 18 May 2018 21:55:48 +0000
-Message-ID: <40737.rc189401496@nixpkgs.nixlore.dev>
-In-Reply-To: <40737.patch.36c57a9a93ea@nixpkgs.nixlore.dev>
-References: <40737@nixpkgs.nixlore.dev> <40737.patch.36c57a9a93ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] WireGuard: Make tools available on other platforms
+Date: Fri, 18 May 2018 22:15:26 +0000
+Message-ID: <40744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40737#discussion_r189401496
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40744
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/blockhash/default.nix b/pkgs/tools/graphics/blockhash/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    owner = "commonsmachinery";
-> +    repo = "blockhash";
-> +    rev = "v${version}";
-> +    sha256 = "15iwljpkykn2711jhls7cwkb23gk6iawlvvk4prl972wic2wlxcj";
-> +  };
-> +
-> +  nativeBuildInputs = [ python ];
-> +  buildInputs = [ pkgconfig imagemagick ];
+Wireguard is now split into two pretty much independent packages: `wireguard` (Linux-specific kernel module) and `wireguard-tools`, which is cross-platform.
 
-`pkgconfig` usually belongs in `nativeBuildInputs`.
+###### Motivation for this change
+
+Make tools available on darwin and any other platforms.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I have built a NixOS configuration but have not actually activated it, merely made sure there were no errors and checked visually that the module and tools seem to be present in it as expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40744
+base-commit: bd078c1a313a0eadb8232f3732e9700cc52253b1
