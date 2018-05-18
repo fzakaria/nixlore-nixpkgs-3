@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsscsi: 0.28 -> 0.29
-Date: Fri, 18 May 2018 08:59:19 +0000
-Message-ID: <40663.merged.1526633959@nixpkgs.nixlore.dev>
-In-Reply-To: <40663@nixpkgs.nixlore.dev>
-References: <40663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.developPackage: Add a defaulted provideShellEnv argument
+Date: Fri, 18 May 2018 11:20:17 +0000
+Message-ID: <40582.c390176886@nixpkgs.nixlore.dev>
+In-Reply-To: <40582@nixpkgs.nixlore.dev>
+References: <40582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40663
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40582#issuecomment-390176886
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a270cbde1847742f3e63dc9cc863819bd6776110.
+Maybe reverse the meaning and say `useShellEnv`?
