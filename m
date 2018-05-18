@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.1 -> 1.44.2
-Date: Fri, 18 May 2018 17:15:30 +0000
-Message-ID: <40681.c390273770@nixpkgs.nixlore.dev>
-In-Reply-To: <40681@nixpkgs.nixlore.dev>
-References: <40681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rust 1.25.0 -> 1.26.0
+Date: Fri, 18 May 2018 17:24:47 +0000
+Message-ID: <40732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40681#issuecomment-390273770
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40732
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40681&attempt_id=f51da218-b0a0-434b-bd35-dea76a3520e6)
+###### Motivation for this change
 
-Attempted: e2fsprogs
+Rust 1.26 has some awesome new features.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/rzb2x12ny6h64f08cdd9nyg9ipa4dqjp-e2fsprogs-1.44.2-man
-gzipping man pages under /nix/store/rzb2x12ny6h64f08cdd9nyg9ipa4dqjp-e2fsprogs-1.44.2-man/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/rzb2x12ny6h64f08cdd9nyg9ipa4dqjp-e2fsprogs-1.44.2-man
-checking for references to /build in /nix/store/rzb2x12ny6h64f08cdd9nyg9ipa4dqjp-e2fsprogs-1.44.2-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hwrmrhayvyral88zd28bwr1y49jbrpwi-e2fsprogs-1.44.2-info
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/hwrmrhayvyral88zd28bwr1y49jbrpwi-e2fsprogs-1.44.2-info
-checking for references to /build in /nix/store/hwrmrhayvyral88zd28bwr1y49jbrpwi-e2fsprogs-1.44.2-info...
-/nix/store/axrxzvriz77a64wip6yhwwfcffr4bdk5-e2fsprogs-1.44.2-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Thanks to @andir for helping me on this one and on finding the fix for the `grse.patch`.
+
+We are currently running testbuilds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40732
+base-commit: cab0bd00e185dbbbe6642e89d8db7fb9d7759399
