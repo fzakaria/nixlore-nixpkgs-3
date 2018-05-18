@@ -1,38 +1,40 @@
 From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] iosevka: 1.14.2 -> 1.14.3
-Date: Fri, 18 May 2018 08:50:44 +0000
-Message-ID: <40716.patch.e63bc58d7bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iosevka-bin: 1.14.0 -> 1.14.3
+Date: Fri, 18 May 2018 08:50:45 +0000
+Message-ID: <40716.patch.e44659509f68@nixpkgs.nixlore.dev>
 In-Reply-To: <40716@nixpkgs.nixlore.dev>
 References: <40716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40716/commits/e63bc58d7bb22b40e61a6af2ce9dff5e6dc5b5d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40716/commits/e44659509f68e65078d3d57f4ac4fc305c5c420a
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/iosevka/default.nix | 4 ++--
+ pkgs/data/fonts/iosevka/bin.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index 657eb80c5392..4fc47793661b 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -26,13 +26,13 @@ in
- let pname = if set != null then "iosevka-${set}" else "iosevka"; in
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index 1571f8e573de..95093f4eefc5 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
  
  let
--  version = "1.14.2";
+-  version = "1.14.0";
 +  version = "1.14.3";
-   name = "${pname}-${version}";
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo ="Iosevka";
-     rev = "v${version}";
--    sha256 = "18vh5rjffqgiliyfia40lh7cygz6fv3rwgq28fxl26i9sc95qsqd";
-+    sha256 = "0ba8hwxi88bp2jb9xfhk95nnlv8ykl74cv62xr4ybzm3b8ahpwqf";
-   };
- in
+ in fetchzip rec {
+   name = "iosevka-bin-${version}";
  
+@@ -12,7 +12,7 @@ in fetchzip rec {
+     unzip -j $downloadedFile \*.ttc -d $out/share/fonts/iosevka
+   '';
+ 
+-  sha256 = "03zgh5dfx58sxrprhqi8cyc18sh05k84yc262bn81vavl6lm14ns";
++  sha256 = "0qc5i6ijr25d2jwi5r4bcvbaw74y1p05a5fvlwss3l9rhmmxsfpl";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://be5invis.github.io/Iosevka/;
