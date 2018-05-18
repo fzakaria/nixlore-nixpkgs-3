@@ -1,155 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antibody: init at 3.4.6
-Date: Fri, 18 May 2018 21:13:39 +0000
-Message-ID: <40742.patch.f434c71def98@nixpkgs.nixlore.dev>
-In-Reply-To: <40742@nixpkgs.nixlore.dev>
-References: <40742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus_1: 1.8.1 -> 1.8.2, fix build
+Date: Fri, 18 May 2018 21:22:36 +0000
+Message-ID: <40741.c390335940@nixpkgs.nixlore.dev>
+In-Reply-To: <40741@nixpkgs.nixlore.dev>
+References: <40741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40742/commits/f434c71def988861308ce1aeb922d0d773e76d11
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40741#issuecomment-390335940
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/antibody/default.nix | 25 +++++++++
- pkgs/shells/zsh/antibody/deps.nix    | 83 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 +
- 3 files changed, 110 insertions(+)
- create mode 100644 pkgs/shells/zsh/antibody/default.nix
- create mode 100644 pkgs/shells/zsh/antibody/deps.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40741&attempt_id=09d7bc48-ab3c-4588-9f29-98f1814bee74)
 
-diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
-new file mode 100644
-index 000000000000..b95ba35045d0
---- /dev/null
-+++ b/pkgs/shells/zsh/antibody/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "antibody-${version}";
-+  version = "3.4.6";
-+  rev = "v${version}";
-+  
-+  goPackagePath = "github.com/getantibody/antibody";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner  = "getantibody";
-+    repo   = "antibody";
-+    sha256 = "0pvsngvlxv5iw7yj18snslag8c61ji4w3j3rw543ckl6k3f9zq6c";
-+  };
-+
-+  goDeps = ./deps.nix;
-+
-+  meta = with lib; {
-+    description = "The fastest shell plugin manager";
-+    homepage    = https://github.com/getantibody/antibody;
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ worldofpeace ];
-+  };
-+}
-diff --git a/pkgs/shells/zsh/antibody/deps.nix b/pkgs/shells/zsh/antibody/deps.nix
-new file mode 100644
-index 000000000000..6e97ff319029
---- /dev/null
-+++ b/pkgs/shells/zsh/antibody/deps.nix
-@@ -0,0 +1,83 @@
-+[
-+  {
-+    goPackagePath = "github.com/alecthomas/kingpin";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/alecthomas/kingpin";
-+      rev = "a39589180ebd6bbf43076e514b55f20a95d43086";
-+      sha256 = "0b00bfiwl76qflnmnk3cnlaii6wxgzzdnby99cxdych4f8qmzlv3";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/alecthomas/template";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/alecthomas/template";
-+      rev = "a0175ee3bccc567396460bf5acd36800cb10c49c";
-+      sha256 = "0qjgvvh26vk1cyfq9fadyhfgdj36f1iapbmr5xp6zqipldz8ffxj";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/alecthomas/units";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/alecthomas/units";
-+      rev = "2efee857e7cfd4f3d0138cc3cbb1b4966962b93a";
-+      sha256 = "1j65b91qb9sbrml9cpabfrcf07wmgzzghrl7809hjjhrmbzri5bl";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/caarlos0/gohome";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/caarlos0/gohome";
-+      rev = "c08fdebe2a8b9b92637a423c66ac5d4a8f4e91e8";
-+      sha256 = "1wpg7dpi44kic4y20bk6fjwpanm65h1hj4762dsp41kbdfzc8322";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/getantibody/folder";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/getantibody/folder";
-+      rev = "e65aa38ebeb03e6d6e91b90a637f3b7c17e1b6d6";
-+      sha256 = "0h8al3sl4gxg1p33s8jrz91i7vrqahk12p0b3srlhnz1sn4ahn8n";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/crypto";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/crypto";
-+      rev = "1a580b3eff7814fc9b40602fd35256c63b50f491";
-+      sha256 = "11adgxc6fzcb3dxr5v2g4nk6ggrz04qnx633hzgmzfh2wv3blgv7";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/net";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/net";
-+      rev = "2491c5de3490fced2f6cff376127c667efeed857";
-+      sha256 = "1wmijnrxi9p2rv8g6clqkzdihn5ncv29j0s4s1bz9ksncdr36ll3";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/sync";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/sync";
-+      rev = "1d60e4601c6fd243af51cc01ddf169918a5407ca";
-+      sha256 = "046jlanz2lkxq1r57x9bl6s4cvfqaic6p2xybsj8mq1120jv4rs6";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/sys";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/sys";
-+      rev = "7c87d13f8e835d2fb3a70a2912c811ed0c1d241b";
-+      sha256 = "03fhkng37rczqwfgah5hd7d373jps3hcfx79dmky2fh62yvpcyn3";
-+    };
-+  }
-+]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e269cbb956ac..f84ac2b5c6c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1453,6 +1453,8 @@ with pkgs;
-     utillinux = utillinuxMinimal;
-   };
- 
-+  antibody = callPackage ../shells/zsh/antibody { };
-+  
-   antigen = callPackage ../shells/zsh/antigen { };
- 
-   apparix = callPackage ../tools/misc/apparix { };
+Attempted: prometheus_1
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/jwsar5q63iplkrh9q3q0n0imixl3lz75-prometheus-1.8.2-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2
+/nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2/share/go/src/github.com/prometheus/prometheus/scripts/check_license.sh: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+/nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2/share/go/src/github.com/prometheus/prometheus/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
+/nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2/share/go/src/github.com/prometheus/prometheus/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
+/nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2/share/go/src/github.com/prometheus/prometheus/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash -e"
+checking for references to /build in /nix/store/bb3ps89q1malb3n8sy0d1dli4if9vpkl-prometheus-1.8.2...
+/nix/store/jwsar5q63iplkrh9q3q0n0imixl3lz75-prometheus-1.8.2-bin
+```
