@@ -1,21 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [NOMERGE] llvm: fix cross-compilation, alternative approach
-Date: Fri, 18 May 2018 10:52:21 +0000
-Message-ID: <40711.c390171013@nixpkgs.nixlore.dev>
-In-Reply-To: <40711@nixpkgs.nixlore.dev>
-References: <40711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh: custom config key types
+Date: Fri, 18 May 2018 10:52:30 +0000
+Message-ID: <40686.rc189232486@nixpkgs.nixlore.dev>
+In-Reply-To: <40686.patch.05bc5fed2886@nixpkgs.nixlore.dev>
+References: <40686@nixpkgs.nixlore.dev> <40686.patch.05bc5fed2886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40711#issuecomment-390171013
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40686#discussion_r189232486
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cc #25477)
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -62,13 +62,37 @@ in
+> [...]
+> +          replacing it. If the specified value begins with a ‘-’ character, then the specified key types (including wildcards) will
+> +          be removed from the default set instead of replacing them.
+> +        '';
+> +      };
+> +
+> +      hostKeyAlgorithms  = mkOption {
+> +        type = types.str;
+> +        default = "+ssh-dss";
 
-I don't think so? Not sure what setting this is "supposed" to be interpreted as anyway, for example: https://gitlab.kitware.com/cmake/cmake/issues/17653 .
-
-Basically it appears to be true when explicitly set to true (as we do here) or when CMAKE_SYSTEM_NAME was set directly or indirectly.
-
-Perhaps it's best to just avoid bothering with it at all?
+and above this one
