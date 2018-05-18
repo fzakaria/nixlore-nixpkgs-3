@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Imperative containers broken on 18.03/nixos-unstable
-Date: Fri, 18 May 2018 19:11:47 +0000
-Message-ID: <40355.c390304970@nixpkgs.nixlore.dev>
-In-Reply-To: <40355@nixpkgs.nixlore.dev>
-References: <40355@nixpkgs.nixlore.dev>
+Subject: Re: GSConnect GNOME Shell extension unable to find typelib
+Date: Fri, 18 May 2018 21:35:48 +0000
+Message-ID: <40474.c390338808@nixpkgs.nixlore.dev>
+In-Reply-To: <40474@nixpkgs.nixlore.dev>
+References: <40474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40355#issuecomment-390304970
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40474#issuecomment-390338808
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue sees related https://github.com/NixOS/nix/issues/2134
+Is someone have a working configuration for this GsConnect extension in the end?
