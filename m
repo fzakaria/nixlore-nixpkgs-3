@@ -1,15 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.89 -> 3.3.90
-Date: Fri, 18 May 2018 13:59:52 +0000
-Message-ID: <40670.merged.1526651992@nixpkgs.nixlore.dev>
-In-Reply-To: <40670@nixpkgs.nixlore.dev>
-References: <40670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: Enable on macOS
+Date: Fri, 18 May 2018 15:11:57 +0000
+Message-ID: <40641.rc189301443@nixpkgs.nixlore.dev>
+In-Reply-To: <40641.patch.0828bc5b1fc9@nixpkgs.nixlore.dev>
+References: <40641@nixpkgs.nixlore.dev> <40641.patch.0828bc5b1fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40670
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40641#discussion_r189301443
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 364f922cbf9c30d30f8da30792825fa441ddde1e.
+> diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+> @@ -16,6 +15,8 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
+>  }) // rec {
+>    inherit name src configureFlags;
+>  
+> +  hardeningDisable = [ "fortify" ];
+
+```hardeningDisable = lib.optional stdenv.isDarwin "fortify";```
