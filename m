@@ -1,36 +1,41 @@
 From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slimserver: 7.9.0 -> 7.9.1
-Date: Fri, 18 May 2018 20:11:09 +0000
-Message-ID: <40739.patch.7a16fd61119c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slimserver: Relax Audio::Scan dependency bounds
+Date: Fri, 18 May 2018 20:11:10 +0000
+Message-ID: <40739.patch.986bc559684d@nixpkgs.nixlore.dev>
 In-Reply-To: <40739@nixpkgs.nixlore.dev>
 References: <40739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40739/commits/7a16fd61119cccd5a8cbbe425eca50d6c9add6b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40739/commits/986bc559684da28d1ed1883f123b3b98f54b2c5a
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/slimserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/slimserver/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index 18dbed4d1f30..0995ae041bbf 100644
+index 0995ae041bbf..f79e53b64cf4 100644
 --- a/pkgs/servers/slimserver/default.nix
 +++ b/pkgs/servers/slimserver/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,5 +1,5 @@
+ { stdenv, buildPerlPackage, fetchurl
+-, perl, perlPackages }:
++, perl, perlPackages, fetchpatch }:
  
  buildPerlPackage rec {
    name = "slimserver-${version}";
--  version = "7.9.0";
-+  version = "7.9.1";
- 
-   src = fetchurl {
-     url = "https://github.com/Logitech/slimserver/archive/${version}.tar.gz";
--    sha256 = "07rhqipg7m28x0nqdd83nyzi88dp9cf8rr2pamdyrfcwyp1h1b44";
-+    sha256 = "0szp5zkmx2b5lncsijf97asjnl73fyijkbgbwkl1i7p8qnqrb4mp";
+@@ -10,6 +10,11 @@ buildPerlPackage rec {
+     sha256 = "0szp5zkmx2b5lncsijf97asjnl73fyijkbgbwkl1i7p8qnqrb4mp";
    };
  
++  patches = [ (fetchpatch {
++    url = "https://github.com/Logitech/slimserver/pull/204.patch";
++    sha256 = "0n1c8nsbvqkmwj5ivkcxh1wkqqm1lwymmfz9i47ih6ifj06hkpxk";
++  } ) ];
++
    buildInputs = [
+     perl
+     perlPackages.AnyEvent
