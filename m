@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] franz, maxx: switch to autoPatchelfHook
-Date: Fri, 18 May 2018 16:20:02 +0000
-Message-ID: <40703.c390258845@nixpkgs.nixlore.dev>
+Date: Fri, 18 May 2018 16:20:16 +0000
+Message-ID: <40703.c390258905@nixpkgs.nixlore.dev>
 In-Reply-To: <40703@nixpkgs.nixlore.dev>
 References: <40703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703#issuecomment-390258845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40703#issuecomment-390258905
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40703&attempt_id=f65e8dc9-0c54-4d58-b0ab-65006605484a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40703&attempt_id=1ce8b8cd-08a4-496f-8cd9-c85ef4b5a291)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: franz
+The following builds were skipped because they don't evaluate on x86_64-darwin: franz
 
 Partial log (click to expand)
 ```
