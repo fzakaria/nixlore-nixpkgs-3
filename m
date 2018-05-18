@@ -1,32 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Eli Flanagan" <eflanagan@innovu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lastpass-cli: 1.3.0 -> 1.3.1
-Date: Fri, 18 May 2018 18:04:52 +0000
-Message-ID: <40734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lastpass-cli: 1.3.0 -> 1.3.1
+Date: Fri, 18 May 2018 18:04:53 +0000
+Message-ID: <40734.patch.989901b72a98@nixpkgs.nixlore.dev>
+In-Reply-To: <40734@nixpkgs.nixlore.dev>
+References: <40734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40734/commits/989901b72a98732f358a1f09e055a97e3808cd61
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumps lastpass cli to working version. https://github.com/lastpass/lastpass-cli/issues/409
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/lastpass-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40734
-base-commit: 641a62305305692c294ab3f67c597bc90067a667
+diff --git a/pkgs/tools/security/lastpass-cli/default.nix b/pkgs/tools/security/lastpass-cli/default.nix
+index e9dffa5dbfa9..4db350684bef 100644
+--- a/pkgs/tools/security/lastpass-cli/default.nix
++++ b/pkgs/tools/security/lastpass-cli/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   name = "lastpass-cli-${version}";
+ 
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lastpass";
+     repo = "lastpass-cli";
+     rev = "v${version}";
+-    sha256 = "0k3vnlibv05wnn6qn3qjlcyj2s07di7zkmdnijd6cp1hfk76z2r5";
++    sha256 = "11drzmfdvb8ydw1dxaz9zz8rk0jjqmfv076vydz05qqvgx59s38h";
+   };
+ 
+   nativeBuildInputs = [ asciidoc cmake docbook_xsl pkgconfig ];
