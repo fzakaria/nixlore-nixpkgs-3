@@ -1,16 +1,21 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it possible to revive rpm-14.3 alongside rpm-14.4
-Date: Fri, 18 May 2018 15:42:17 +0000
-Message-ID: <40683.c390247989@nixpkgs.nixlore.dev>
-In-Reply-To: <40683@nixpkgs.nixlore.dev>
-References: <40683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroid: 0.10.2 -> 0.11.1
+Date: Fri, 18 May 2018 16:09:23 +0000
+Message-ID: <40720.rc189319345@nixpkgs.nixlore.dev>
+In-Reply-To: <40720.rc189271621@nixpkgs.nixlore.dev>
+References: <40720@nixpkgs.nixlore.dev> <40720.rc189271621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40683#issuecomment-390247989
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40720#discussion_r189319345
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer We basically have an rpm binary that we are "packaging"  (trendmicro deep-security agent ) and it requires that specific header in run-time which is not included in librpm.so.8. Not sure if trendmicro are planning on fixing that cause RedHat families are still using older versions of rpm.
-Not sure if that can be considered legitimate reason. But, librpm.so being a shared library, the missing header "could" break other packages.
+> diff --git a/pkgs/applications/networking/mailreaders/astroid/default.nix b/pkgs/applications/networking/mailreaders/astroid/default.nix
+> @@ -1,24 +1,22 @@
+> -{ stdenv, fetchFromGitHub, scons, pkgconfig, gnome3, gmime3, webkitgtk24x-gtk3
+> -, libsass, notmuch, boost, wrapGAppsHook }:
+> +{ stdenv, fetchFromGitHub, cmake, pkgconfig, gnome3, gmime3, webkitgtk24x-gtk3
+
+Fine, so let's merge this anyway.
