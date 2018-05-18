@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] (jira-cli) init at 2.2
-Date: Thu, 17 May 2018 06:53:17 +0000
-Message-ID: <30833.c389763836@nixpkgs.nixlore.dev>
-In-Reply-To: <30833@nixpkgs.nixlore.dev>
-References: <30833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
+Date: Fri, 18 May 2018 06:47:38 +0000
+Message-ID: <30882.c390111518@nixpkgs.nixlore.dev>
+In-Reply-To: <30882@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833#issuecomment-389763836
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-390111518
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, thanks. In the future please also prepend the package set the packages are defined in.
+Just curious, are there still pieces of this that need to be "upstreamed"?
