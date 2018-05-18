@@ -1,66 +1,31 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq_server: Don't use getconf optimization on non-Linux systems
-Date: Fri, 18 May 2018 19:41:27 +0000
-Message-ID: <40738.patch.eb384047b2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <40738@nixpkgs.nixlore.dev>
-References: <40738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockhash: init at 0.3
+Date: Fri, 18 May 2018 19:53:40 +0000
+Message-ID: <40737.c390314915@nixpkgs.nixlore.dev>
+In-Reply-To: <40737@nixpkgs.nixlore.dev>
+References: <40737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40738/commits/eb384047b2b7066062af926fe782ee36351b9110
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40737#issuecomment-390314915
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it impossible to build rabbitmq_server on Darwin, for example.
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40737&attempt_id=b49499bc-efd2-4be9-9173-f91cc0e6fd72)
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 3d4a8902c918..668c89f26a23 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, runCommand
-+{ stdenv, fetchurl, runCommand, getconf
- , erlang, python, libxml2, libxslt, xmlto
- , docbook_xml_dtd_45, docbook_xsl, zip, unzip, rsync
- 
-@@ -6,10 +6,14 @@
- }:
- 
- let
--  # we only need that one glibc binary (28k instead of 2.7M)
--  getconf = runCommand "getconf" {} ''
--    install -D ${stdenv.lib.getBin stdenv.cc.libc}/bin/getconf $out/bin/getconf
--  '';
-+  # we only need that one glibc binary (28k instead of 2.7M). However, on
-+  # non-Linux systems this may not work.
-+  getconfSmall =
-+    if stdenv.isLinux
-+    then runCommand "getconf" {} ''
-+      install -D ${stdenv.lib.getBin stdenv.cc.libc}/bin/getconf $out/bin/getconf
-+    ''
-+    else getconf;
- 
- in stdenv.mkDerivation rec {
-   name = "rabbitmq-server-${version}";
-@@ -29,7 +33,7 @@ in stdenv.mkDerivation rec {
-   postPatch = with stdenv.lib; ''
-     # patch the path to getconf
-     substituteInPlace deps/rabbit_common/src/vm_memory_monitor.erl \
--      --replace "getconf PAGESIZE" "${getconf}/bin/getconf PAGESIZE"
-+      --replace "getconf PAGESIZE" "${getconfSmall}/bin/getconf PAGESIZE"
-   '';
- 
-   preBuild = ''
-@@ -59,7 +63,7 @@ in stdenv.mkDerivation rec {
-     # patched into a source file above;
-     # needs to be explicitely passed to not be stripped by fixup
-     mkdir -p $out/nix-support
--    echo "${getconf}" > $out/nix-support/dont-strip-getconf
-+    echo "${getconfSmall}" > $out/nix-support/dont-strip-getconf
- 
-     '';
- 
+Attempted: blockhash
+
+Partial log (click to expand)
+```
+Waf: Leaving directory `/build/source/build'
+'install' finished successfully (0.201s)
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3
+shrinking /nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3/bin/blockhash
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3/bin
+patching script interpreter paths in /nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3
+checking for references to /build in /nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3...
+/nix/store/xmzik34qnjssz32fklhz1l290sfr2mik-blockhash-0.3
+```
