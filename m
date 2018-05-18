@@ -1,15 +1,17 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord-0.0.4 broken in release-18.03
-Date: Fri, 18 May 2018 03:25:42 +0000
-Message-ID: <40564.c390083246@nixpkgs.nixlore.dev>
-In-Reply-To: <40564@nixpkgs.nixlore.dev>
-References: <40564@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling Clang fails because clang-tblgen must be run.
+Date: Fri, 18 May 2018 03:42:12 +0000
+Message-ID: <40602.c390085290@nixpkgs.nixlore.dev>
+In-Reply-To: <40602@nixpkgs.nixlore.dev>
+References: <40602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40564#issuecomment-390083246
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40602#issuecomment-390085290
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because the 18.03 channel hasn't been updated since 13 May. (https://nixos.org/channels/).  I don't know how often it updates, but based on the age of the other channels I would assume every few days. I just try updating once a day with fingers crossed!
+Wasn't looking for this but found this as part of mingw-w64 work, seemed relevant:
+
+https://github.com/martell/mingw-w64-clang/blob/master/patches/llvm/0001-fixup-tblgen.patch
