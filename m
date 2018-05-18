@@ -1,17 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Idea: separate directory for each node package instead of using single `node-packages.nix`
-Date: Mon, 07 May 2018 06:48:38 +0000
-Message-ID: <28009.c386973616@nixpkgs.nixlore.dev>
-In-Reply-To: <28009@nixpkgs.nixlore.dev>
-References: <28009@nixpkgs.nixlore.dev>
+Subject: Re: Failure building Go 1.7 on Darwin
+Date: Fri, 18 May 2018 21:48:44 +0000
+Message-ID: <27644.c390341703@nixpkgs.nixlore.dev>
+In-Reply-To: <27644@nixpkgs.nixlore.dev>
+References: <27644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28009#issuecomment-386973616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27644#issuecomment-390341703
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I think the root problem is that we are just not very good at keeping these things up to date. Adding more files like this will not improve that very much.
+It has since been pretty consistent.
 
-I think our best solution is automating the update scripts & having it run on something like Travis daily. See ryantm/nixpkgs-update#12 for discussion on this.
+https://hydra.nixos.org/job/nixpkgs/trunk/go_1_7.x86_64-darwin
