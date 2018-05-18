@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.1.20 -> 4.1.21
-Date: Fri, 18 May 2018 07:35:56 +0000
-Message-ID: <40656.merged.1526628956@nixpkgs.nixlore.dev>
-In-Reply-To: <40656@nixpkgs.nixlore.dev>
-References: <40656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 4.8.0 -> 4.10.0
+Date: Fri, 18 May 2018 08:17:29 +0000
+Message-ID: <40603.merged.1526631449@nixpkgs.nixlore.dev>
+In-Reply-To: <40603@nixpkgs.nixlore.dev>
+References: <40603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40656
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40603
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c07c5635a81698d87c7a3d254ae2fe10d3e6c31.
+Merged into master as b6495376d2ff9ea2c6e7e1212122ef05a4707f7c.
