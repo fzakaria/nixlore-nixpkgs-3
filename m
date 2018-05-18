@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockhash: init at 0.3
-Date: Fri, 18 May 2018 19:54:59 +0000
-Message-ID: <40737.c390315213@nixpkgs.nixlore.dev>
-In-Reply-To: <40737@nixpkgs.nixlore.dev>
-References: <40737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq_server: Don't use getconf optimization on non-Linux systems
+Date: Fri, 18 May 2018 19:57:07 +0000
+Message-ID: <40738.c390315713@nixpkgs.nixlore.dev>
+In-Reply-To: <40738@nixpkgs.nixlore.dev>
+References: <40738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40737#issuecomment-390315213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40738#issuecomment-390315713
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40737&attempt_id=e6e6638b-cabb-4700-9510-0efc34f735a7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40738&attempt_id=d90cbadb-ac41-4f1b-94e5-f02258fc0ad7)
 
-Attempted: blockhash
+Attempted: rabbitmq_server
 
 Partial log (click to expand)
 ```
-Waf: Leaving directory `/build/source/build'
-'install' finished successfully (0.007s)
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3
-shrinking /nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3/bin/blockhash
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3/bin
-patching script interpreter paths in /nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3
-checking for references to /build in /nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3...
-/nix/store/dg04aipd9zy1fdlkin3s3kpsf175sbzc-blockhash-0.3
+shrinking RPATHs of ELF executables and libraries in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man
+gzipping man pages under /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man/share/man/
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man
+checking for references to /build in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc
+checking for references to /build in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc...
+/nix/store/b1h40hwxj49d9ljz928bqvhyf5pnsq4y-rabbitmq-server-3.6.15
 ```
