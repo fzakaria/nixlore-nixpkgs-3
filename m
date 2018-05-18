@@ -1,80 +1,35 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blockhash: init at 0.3
-Date: Fri, 18 May 2018 19:38:49 +0000
-Message-ID: <40737.patch.36c57a9a93ea@nixpkgs.nixlore.dev>
-In-Reply-To: <40737@nixpkgs.nixlore.dev>
-References: <40737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rabbitmq_server: Don't use getconf optimization on non-Linux systems
+Date: Fri, 18 May 2018 19:41:26 +0000
+Message-ID: <40738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40737/commits/36c57a9a93ea4ff510d4675a8aeb48654042c7a2
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40738
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/blockhash/default.nix | 32 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 ++-
- 2 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/graphics/blockhash/default.nix
+This makes it impossible to build rabbitmq_server on Darwin, for example.
 
-diff --git a/pkgs/tools/graphics/blockhash/default.nix b/pkgs/tools/graphics/blockhash/default.nix
-new file mode 100644
-index 000000000000..c48b85cedb26
---- /dev/null
-+++ b/pkgs/tools/graphics/blockhash/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, python, pkgconfig, imagemagick }:
-+
-+stdenv.mkDerivation rec {
-+  name = "blockhash-${version}";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "commonsmachinery";
-+    repo = "blockhash";
-+    rev = "v${version}";
-+    sha256 = "15iwljpkykn2711jhls7cwkb23gk6iawlvvk4prl972wic2wlxcj";
-+  };
-+
-+  nativeBuildInputs = [ python pkgconfig ];
-+  buildInputs = [ imagemagick ];
-+
-+  configurePhase = "python waf configure --prefix=$out";
-+  buildPhase = "python waf";
-+  installPhase = "python waf install";
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://blockhash.io/";
-+    description = ''
-+      This is a perceptual image hash calculation tool based on algorithm
-+      descibed in Block Mean Value Based Image Perceptual Hashing by Bian Yang,
-+      Fan Gu and Xiamu Niu.
-+    '';
-+    license = licenses.mit;
-+    maintainers = [ maintainers.infinisil ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 424c15ac7159..4ee65184eee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -839,6 +839,8 @@ with pkgs;
- 
-   blink = callPackage ../applications/networking/instant-messengers/blink { };
- 
-+  blockhash = callPackage ../tools/graphics/blockhash { };
-+
-   bluemix-cli = callPackage ../tools/admin/bluemix-cli { };
- 
-   libqmatrixclient = libsForQt5.callPackage ../development/libraries/libqmatrixclient { };
-@@ -3161,7 +3163,7 @@ with pkgs;
-   jing-trang = callPackage ../tools/text/xml/jing-trang { };
- 
-   jira-cli = callPackage ../development/tools/jira_cli { };
-- 
-+
-   jl = haskellPackages.callPackage ../development/tools/jl { };
- 
-   jmespath = callPackage ../development/tools/jmespath { };
+###### Motivation for this change
+
+Without it, I cannot build `rabbitmq_server` on macOS.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40738
+base-commit: 5e49920d410b27e9430bfa97f94d40ba67d26666
