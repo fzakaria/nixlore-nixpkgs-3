@@ -1,59 +1,33 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Make getHaskellBuildInputs / shellFor work with overrideCabal
-Date: Fri, 18 May 2018 00:37:23 +0000
-Message-ID: <40710.patch.5523ec8f3c78@nixpkgs.nixlore.dev>
-In-Reply-To: <40710@nixpkgs.nixlore.dev>
-References: <40710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [NOMERGE] llvm: fix cross-compilation, alternative approach
+Date: Fri, 18 May 2018 01:19:09 +0000
+Message-ID: <40711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40710/commits/5523ec8f3c78704c6e76b7675bfce41d24a3feb1
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40711
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/lib.nix              | 7 +++++--
- pkgs/development/haskell-modules/make-package-set.nix | 4 ++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
+This should be "ready" functionally (AFAIK),
+but needs discussion to sort out how we want to do things.
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index ff86e06979c1..55e45bd6559d 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -297,8 +297,11 @@ rec {
-   # This is useful to build environments for developing on that
-   # package.
-   getHaskellBuildInputs = p:
--    (p.override { mkDerivation = extractBuildInputs p.compiler;
--                }).haskellBuildInputs;
-+    (overrideCabal p (args: {
-+      passthru = (args.passthru or {}) // {
-+        _getHaskellBuildInputs = extractBuildInputs p.compiler args;
-+      };
-+    }))._getHaskellBuildInputs;
- 
-   # Under normal evaluation, simply return the original package. Under
-   # nix-shell evaluation, return a nix-shell optimized environment.
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index bde4f85f6784..1ab37f080b1d 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -38,7 +38,7 @@ let
-   inherit (stdenv) buildPlatform hostPlatform;
- 
-   inherit (stdenv.lib) fix' extends makeOverridable;
--  inherit (haskellLib) overrideCabal;
-+  inherit (haskellLib) overrideCabal getHaskellBuildInputs;
- 
-   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
-     inherit stdenv;
-@@ -229,7 +229,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     shellFor = { packages, withHoogle ? false, ... } @ args:
-       let
-         selected = packages self;
--        packageInputs = builtins.map (p: p.override { mkDerivation = haskellLib.extractBuildInputs p.compiler; }) selected;
-+        packageInputs = builtins.map getHaskellBuildInputs selected;
-         haskellInputs =
-           builtins.filter
-             (input: pkgs.lib.all (p: input.outPath != p.outPath) selected)
+Cleaned up version of the mess I made over on #40604 (again, sorry!)
+providing a different way of reaching those goals.
+
+Not sure if this is my preferred approach,
+but hopefully is interesting and helps
+move things along.
+
+LMK what you think, thanks! :)
+
+-----
+
+Submitted against 'master' since that's how I developed it
+and because staging would only make evaluating this more difficult.
+("is build failing because of this PR or because this is staging?" :P)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40711
+base-commit: 50bbc56b0bd87715bc17230365fe5eb441bfac68
