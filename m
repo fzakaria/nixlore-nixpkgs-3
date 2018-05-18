@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Watchman on OS X doesn't build with FSEvents
-Date: Wed, 16 May 2018 06:06:05 +0000
-Message-ID: <14309.closed.1526450765@nixpkgs.nixlore.dev>
-In-Reply-To: <14309@nixpkgs.nixlore.dev>
-References: <14309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
+Date: Fri, 18 May 2018 07:07:37 +0000
+Message-ID: <14379.c390115712@nixpkgs.nixlore.dev>
+In-Reply-To: <14379@nixpkgs.nixlore.dev>
+References: <14379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14309
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-390115712
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Overall :+1: for this, friendly ping!
