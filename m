@@ -1,27 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [NOMERGE] llvm: fix cross-compilation, alternative approach
-Date: Fri, 18 May 2018 10:09:46 +0000
-Message-ID: <40711.rc189223367@nixpkgs.nixlore.dev>
-In-Reply-To: <40711.patch.0e43e4f154f1@nixpkgs.nixlore.dev>
-References: <40711@nixpkgs.nixlore.dev> <40711.patch.0e43e4f154f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: add custom options
+Date: Fri, 18 May 2018 10:39:50 +0000
+Message-ID: <40692.rc189230162@nixpkgs.nixlore.dev>
+In-Reply-To: <40692.patch.ad11b960e9bd@nixpkgs.nixlore.dev>
+References: <40692@nixpkgs.nixlore.dev> <40692.patch.ad11b960e9bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40711#discussion_r189223367
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40692#discussion_r189230162
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
-> @@ -110,10 +135,16 @@ in stdenv.mkDerivation (rec {
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -272,6 +272,28 @@ in
 > [...]
-> -  ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
-> +  ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform || stdenv.hostPlatform.isMusl) [
->      "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
->      "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
->      "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-> +  ]
-> +  ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-> +    "-DCMAKE_CROSSCOMPILING=ON" # inferred when setting CMAKE_SYSTEM_NAME, but is satisfying to do so explicitly
+>        };
+>  
+> +      logLevel = mkOption {
+> +        type = types.enum [ "QUIET" "FATAL" "ERROR" "INFO" "VERBOSE" "DEBUG" "DEBUG1" "DEBUG2" "DEBUG3" ];
+> +        default = "VERBOSE";
+> +        description = ''
+> +          Gives the verbosity level that is used when logging messages from sshd(8). The possible values are:
+> +          QUIET, FATAL, ERROR, INFO, VERBOSE, DEBUG, DEBUG1, DEBUG2, and DEBUG3. The default is INFO. DEBUG and DEBUG1
 
-Shouldn't the cmake setup hook be setting this already? If not sounds like a bug.
+If the default is INFO, why did you set `default = "VERBOSE"`? We can keep the previous default of VERBOSE but you'll have to update the description.
