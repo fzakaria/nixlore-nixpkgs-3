@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq_server: Don't use getconf optimization on non-Linux systems
-Date: Fri, 18 May 2018 19:57:07 +0000
-Message-ID: <40738.c390315713@nixpkgs.nixlore.dev>
-In-Reply-To: <40738@nixpkgs.nixlore.dev>
-References: <40738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Slimserver: 7.9.0 -> 7.9.1
+Date: Fri, 18 May 2018 20:11:08 +0000
+Message-ID: <40739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40738#issuecomment-390315713
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40739
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40738&attempt_id=d90cbadb-ac41-4f1b-94e5-f02258fc0ad7)
+###### Motivation for this change
 
-Attempted: rabbitmq_server
+Slimserver update and fix dependency issue
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man
-gzipping man pages under /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man/share/man/
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man
-checking for references to /build in /nix/store/37pd4zyw88x1cwipywgh4cmyqnzy7r65-rabbitmq-server-3.6.15-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc
-checking for references to /build in /nix/store/y5hyclpb2n2ycxwnph4h344pvyc460l8-rabbitmq-server-3.6.15-doc...
-/nix/store/b1h40hwxj49d9ljz928bqvhyf5pnsq4y-rabbitmq-server-3.6.15
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40739
+base-commit: 5e49920d410b27e9430bfa97f94d40ba67d26666
