@@ -1,23 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvm: factor out compiler-rt, fix libstdcxxStdenv sanitizer headers
-Date: Fri, 18 May 2018 22:04:26 +0000
-Message-ID: <39743.rc189403162@nixpkgs.nixlore.dev>
-In-Reply-To: <39743.patch.16da44b5c115@nixpkgs.nixlore.dev>
-References: <39743@nixpkgs.nixlore.dev> <39743.patch.16da44b5c115@nixpkgs.nixlore.dev>
+Date: Fri, 18 May 2018 22:20:26 +0000
+Message-ID: <39743.rc189405435@nixpkgs.nixlore.dev>
+In-Reply-To: <39743.rc189403013@nixpkgs.nixlore.dev>
+References: <39743@nixpkgs.nixlore.dev> <39743.rc189403013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#discussion_r189403162
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#discussion_r189405435
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-> @@ -19,7 +19,7 @@ let
->      nativeBuildInputs = [ cmake python ]
->        ++ stdenv.lib.optional enableManpages python.pkgs.sphinx;
+> @@ -51,13 +51,17 @@ let
+> [...]
+> -    # Clang expects to find sanitizer libraries in its own prefix
+> +    # Clang expects to find sanitizer libraries and headers in its own prefix
+>      postInstall = ''
+>        if [ -e ${llvm}/lib/LLVMgold.so ]; then
+>          ln -sv ${llvm}/lib/LLVMgold.so $out/lib
+>        fi
 >  
-> -    buildInputs = [ libxml2 llvm ]
-> +    buildInputs = [ libxml2 llvm compiler-rt ]
+> -      ln -sv ${llvm}/lib/clang/${release_version}/lib $out/lib/clang/${release_version}/
 
-C below how I don't want clang to hard-reference know about `compiler-rt`, but if we have to do this `compller-rt` should be a `depsTargetTarget`, because programs emitted by clang, not clang itself, use `compiler-rt`.
+I don't follow. Use `-B` where to do what?
