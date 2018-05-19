@@ -1,36 +1,34 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <goaway1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] purple-lurch: init at 0.6.7
-Date: Sat, 19 May 2018 21:42:18 +0000
-Message-ID: <40795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add emmanuelrosa as maintainer
+Date: Sat, 19 May 2018 21:42:19 +0000
+Message-ID: <40795.patch.a14ffe567b4f@nixpkgs.nixlore.dev>
+In-Reply-To: <40795@nixpkgs.nixlore.dev>
+References: <40795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40795/commits/a14ffe567b4fed5d10d9e28c6bb864308ab44234
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change adds the pidgin/libpurple plugin lurch, which provides an implementation for XEP-0384: OMEMO Encryption. As long as the XMPP server of both parties supports OMEMO, this plugin allows for encrypted messaging. See https://github.com/gkdr/lurch
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - ~[ ] macOS~ Technically should build on macOS, but I have no way of confirming.
-   - [ ] other Linux distributions
-- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- ~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
-- [X] Tested execution of plugin using `pidgin`
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-![omemo-1](https://user-images.githubusercontent.com/13485450/40273287-84f19366-5b8b-11e8-93b2-c7e4a494a8f0.png)
-![ememo-2](https://user-images.githubusercontent.com/13485450/40273286-84dbdc24-5b8b-11e8-83f4-67f32c429955.png)
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40795
-base-commit: bc309f5c57ebfff399d0488aa19ef1b6ec1d7088
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6fd5c335ad1d..0c3175823b07 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1236,6 +1236,11 @@
+     github = "ElvishJerricco";
+     name = "Will Fancher";
+   };
++  emmanuelrosa = {
++      email = "emmanuel_rosa@aol.com";
++      github = "emmanuelrosa";
++      name = "Emmanuel Rosa";
++  };
+   endgame = {
+     email = "jack@jackkelly.name";
+     github = "endgame";
