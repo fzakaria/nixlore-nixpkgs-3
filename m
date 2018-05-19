@@ -1,27 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wireguard-go: init at 0.0.20180514
-Date: Sat, 19 May 2018 09:08:20 +0000
-Message-ID: <40758.rc189429624@nixpkgs.nixlore.dev>
-In-Reply-To: <40758.patch.388b21436a56@nixpkgs.nixlore.dev>
-References: <40758@nixpkgs.nixlore.dev> <40758.patch.388b21436a56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.7.0 -> 52.8.0 [Critical security fixes]
+Date: Sat, 19 May 2018 09:08:27 +0000
+Message-ID: <40753.c390391472@nixpkgs.nixlore.dev>
+In-Reply-To: <40753@nixpkgs.nixlore.dev>
+References: <40753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40758#discussion_r189429624
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40753#issuecomment-390391472
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +buildGoPackage rec {
-> +  name = "wireguard-go-${version}";
-> +  version = "0.0.20180514";
-> +
-> +  goPackagePath = "wireguard-go";
-> +
-> +  src = fetchurl {
-
-As far as I know, cgit snapshots are not deterministic, so this should be `fetchzip` (that checksums archive contents instead of archive itself).
+Backported in db0720e2c891af2127ec89e3f3196475f1ef3bf9 and ee80654b5267b07ba10d62d143f211e0be81549e.
