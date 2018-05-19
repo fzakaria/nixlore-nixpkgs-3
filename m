@@ -1,32 +1,60 @@
 From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/slimserver: Disable broken image/video support (#40589)
-Date: Sat, 19 May 2018 17:08:30 +0000
-Message-ID: <40778.patch.32bad1b63611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/slimserver: Fix transcoding
+Date: Sat, 19 May 2018 17:08:31 +0000
+Message-ID: <40778.patch.308638c0ca1b@nixpkgs.nixlore.dev>
 In-Reply-To: <40778@nixpkgs.nixlore.dev>
 References: <40778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40778/commits/32bad1b6361116f7bb0e866fc2aaa08a9eaa920c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40778/commits/308638c0ca1b1ccf64501aa25b8854d212488d3f
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/slimserver.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/slimserver/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/audio/slimserver.nix b/nixos/modules/services/audio/slimserver.nix
-index 7d661dd60408..640403d2c97d 100644
---- a/nixos/modules/services/audio/slimserver.nix
-+++ b/nixos/modules/services/audio/slimserver.nix
-@@ -51,7 +51,8 @@ in {
-       serviceConfig = {
-         User = "slimserver";
-         PermissionsStartOnly = true;
--        ExecStart = "${cfg.package}/slimserver.pl --logdir ${cfg.dataDir}/logs --prefsdir ${cfg.dataDir}/prefs --cachedir ${cfg.dataDir}/cache";
-+        # Issue 40589: Disable broken image/video support (audio still works!)
-+        ExecStart = "${cfg.package}/slimserver.pl --logdir ${cfg.dataDir}/logs --prefsdir ${cfg.dataDir}/prefs --cachedir ${cfg.dataDir}/cache --noimage --novideo";
-       };
-     };
+diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
+index f79e53b64cf4..c9bf8393afc7 100644
+--- a/pkgs/servers/slimserver/default.nix
++++ b/pkgs/servers/slimserver/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPerlPackage, fetchurl
+-, perl, perlPackages, fetchpatch }:
++{ stdenv, buildPerlPackage, fetchurl, fetchpatch, makeWrapper
++, perl, perlPackages, flac, faad2, sox, lame, monkeysAudio, wavpack }:
  
+ buildPerlPackage rec {
+   name = "slimserver-${version}";
+@@ -16,6 +16,7 @@ buildPerlPackage rec {
+   } ) ];
+ 
+   buildInputs = [
++    makeWrapper
+     perl
+     perlPackages.AnyEvent
+     perlPackages.AudioScan
+@@ -75,17 +76,19 @@ buildPerlPackage rec {
+ 
+   preConfigurePhase = "";
+ 
+-  buildPhase = "
++  buildPhase = ''
+     mv lib tmp
+     mkdir -p lib/perl5/site_perl
+     mv CPAN_used/* lib/perl5/site_perl
+     cp -rf tmp/* lib/perl5/site_perl
+-  ";
++  '';
+ 
+   doCheck = false;
+ 
+   installPhase = ''
+     cp -r . $out
++    wrapProgram $out/slimserver.pl \
++      --prefix PATH : "${stdenv.lib.makeBinPath [ lame flac faad2 sox monkeysAudio wavpack ]}"
+   '';
+ 
+   outputs = [ "out" ];
