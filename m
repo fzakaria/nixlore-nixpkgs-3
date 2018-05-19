@@ -1,37 +1,52 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxPackages.dpdk: 17.05.1 -> 17.11.2
-Date: Sat, 19 May 2018 14:56:12 +0000
-Message-ID: <40774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxPackages.dpdk: 17.05.1 -> 17.11.2
+Date: Sat, 19 May 2018 14:56:13 +0000
+Message-ID: <40774.patch.52ad7f739095@nixpkgs.nixlore.dev>
+In-Reply-To: <40774@nixpkgs.nixlore.dev>
+References: <40774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40774/commits/52ad7f739095b18fc2da051c09fd1cb0b7d344a5
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- dpdk 17.11.2 is the current LTS; the last non-LTS release is 18.02.1, but no release of odp-dpdk is compatible with it
-- dpdk does not depend on libvirt (only its examples do)
-- dpdk>=17.08 depends on numactl
-- pktgen 3.5.0 is the last release compatible with dpdk 17.11 and 18.02; pktgen 3.5.1 requires dpdk 18.05 (not released yes)
-- pktgen unbundled its copy of lua, but it still has to build it from source with a custom patch
-
-/cc maintainers: @abuibrahim @domenkozar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40774
-base-commit: 6ff3291aa43a60e5f0412077b7af41a59cd02277
+ pkgs/os-specific/linux/dpdk/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 4bd50fdae40f..fd45e83c26b5 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -1,24 +1,22 @@
+-{ stdenv, lib, kernel, fetchurl, pkgconfig, libvirt }:
+-
+-assert lib.versionAtLeast kernel.version "3.18";
++{ stdenv, kernel, fetchurl, pkgconfig, numactl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dpdk-${version}-${kernel.version}";
+-  version = "17.05.1";
++  version = "17.11.2";
+ 
+   src = fetchurl {
+     url = "http://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "1w3nx5cqf8z600bdlbwz7brmdb5yn233qrqvv24kbmmxhbwp7qld";
++    sha256 = "19m5l3jkrns8r1zbjb6ry18w50ff36kbl5b5g6pfcp9p57sfisd2";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ] ++ kernel.moduleBuildDependencies;
+-  buildInputs = [ libvirt ];
++  buildInputs = [ numactl ];
+ 
+   RTE_KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+   RTE_TARGET = "x86_64-native-linuxapp-gcc";
+ 
+   # we need sse3 instructions to build
+-  NIX_CFLAGS_COMPILE = [ "-march=core2" ];
++  NIX_CFLAGS_COMPILE = [ "-msse3" ];
+ 
+   enableParallelBuilding = true;
+   outputs = [ "out" "kmod" ];
