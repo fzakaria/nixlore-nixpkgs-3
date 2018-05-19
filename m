@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.7.0 -> 52.8.0 [Critical security fixes]
-Date: Sat, 19 May 2018 09:08:27 +0000
-Message-ID: <40753.c390391472@nixpkgs.nixlore.dev>
-In-Reply-To: <40753@nixpkgs.nixlore.dev>
-References: <40753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nexus: fix for i686
+Date: Sat, 19 May 2018 09:09:08 +0000
+Message-ID: <40743.merged.1526720948@nixpkgs.nixlore.dev>
+In-Reply-To: <40743@nixpkgs.nixlore.dev>
+References: <40743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40753#issuecomment-390391472
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40743
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in db0720e2c891af2127ec89e3f3196475f1ef3bf9 and ee80654b5267b07ba10d62d143f211e0be81549e.
+Merged into master as a0feedca8f042a7886a706cd9b58df06fa7272d8.
