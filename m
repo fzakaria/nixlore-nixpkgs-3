@@ -1,36 +1,47 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it possible to revive rpm-14.3 alongside rpm-14.4
-Date: Sat, 19 May 2018 15:43:00 +0000
-Message-ID: <40683.c390413316@nixpkgs.nixlore.dev>
-In-Reply-To: <40683@nixpkgs.nixlore.dev>
-References: <40683@nixpkgs.nixlore.dev>
+Subject: zoom is broken in master
+Date: Sat, 19 May 2018 15:56:38 +0000
+Message-ID: <40776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40683#issuecomment-390413316
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40776
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have a set of NixPkgs for your organization and would like to globally hold back RPM, you can use an overlay like this:
+## Issue description
+Zoom crashes on startup: 
 
 ```
-# ~/.config/nixpkgs/overlays/rpm-overlay.nix
-self: super: {
-  rpm = super.rpm.overrideAttrs (oldAttrs: rec {
-    name = "rpm-${version}";
-    version = "4.13.0.1";
-    src = super.fetchurl {
-      url = "http://ftp.rpm.org/releases/rpm-4.13.x/rpm-${version}.tar.bz2";
-      sha256 = "27fc7ba7d419622b1ce34d6507aa70b0808bc344021d298072a0c2ec165f9b0d";
-    };
-  });
-}
+$ zoom-us
+sh: /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libc.so.6: version `GLIBC_2.27' not found (required by /nix/store/fycm4swi722vz4l5ckpqrd4nfzj6av79-v4l-utils-1.12.3/lib/libv4l2.so.0)
+zoom started.
+Could not initialize GLX
+Aborted
 ```
 
-Then `nix-build . -A rpm` will give you rpm 4.13, and anywhere you've specified `rpm` you'll get the older one.
+`glxgears` does work.
 
-If it's just needed for this 1 package, you could just put the override within this one package.
+```
+glxinfo  | grep dir.*render
+direct rendering: Yes
+```
 
-If the RPM upgrade represents a legitimate major version with backwards incompatibility and there are potentially many upstream users who would like to use the older one, NixPkgs does keep around multiple versions for these cases.  There's a section in the NixPkgs manual that describes why we prefer to keep as few versions around as possible:
-https://nixos.org/nixpkgs/manual/#sec-versioning
+### Steps to reproduce
+Install zoom from master.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.18, NixOS, 18.03.git.ee80654 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - channels(coretemp): `"nixos-18.03.132192.ce0d9d638de"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+CC: @srhb (because you touched it last, but it might be that it was already broken before that).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40776
