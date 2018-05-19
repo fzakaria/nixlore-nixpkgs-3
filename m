@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
-Date: Sat, 19 May 2018 12:57:15 +0000
-Message-ID: <40764.c390403263@nixpkgs.nixlore.dev>
+Date: Sat, 19 May 2018 12:57:34 +0000
+Message-ID: <40764.c390403286@nixpkgs.nixlore.dev>
 In-Reply-To: <40764@nixpkgs.nixlore.dev>
 References: <40764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-390403263
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-390403286
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three things.
+What would be the point? Users should not really install libraries, so it will only be used as a dependency of some package that needs it. Well, there were some packages that had `libgnome-keyring` in `buildInputs`, even though they were already ported to `libsecret`, but that is orthogonal issue of maintainers not reading changelogs. 
 
-**First**: Libgnome-Keyring isn't marked as deprecated by mainstream, it is? I've found a github repo [1] of it.
-
-**Second**, to the real work: can you submit a patch, adding to the last line of LongDescription something like
-
-`"*Warning*: <this package> is deprecated! Use <that package> instead."?`
-
-where the <packages> are their mainstream names, not Nixpkgs' ones.
-
-**Third**, we can chase the dependent packages and patch them in order to use the new library.
-
-Drop me a line if you need some help!
-
-1 - https://github.com/GNOME/libgnome-keyring
+Rather than updating the description, we should check that packages that declare dependency on `libgnome-keyring` really need it, and either correct the dependencies, or request the port upstream (e.g. [lifferea](https://github.com/lwindolf/liferea/issues/436)).
