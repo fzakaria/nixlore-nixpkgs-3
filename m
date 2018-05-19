@@ -1,22 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: unpin from old lua 5.1
-Date: Sat, 19 May 2018 02:16:42 +0000
-Message-ID: <40749.c390371470@nixpkgs.nixlore.dev>
-In-Reply-To: <40749@nixpkgs.nixlore.dev>
-References: <40749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 8.0.1655 -> 8.1.0001
+Date: Sat, 19 May 2018 04:30:33 +0000
+Message-ID: <40750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40749#issuecomment-390371470
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40750
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40749&attempt_id=565a7cfe-e2fd-4606-be8d-a08cf7281ffb)
+###### Motivation for this change
 
-Attempted: vim
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/0160rh26xg2fl2vc8af5shq198a2gkgc-vim-8.0.1655
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40750
+base-commit: 93a5152c82ab24aa66b173c175830f9a51d73bdb
