@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: 6.6.0 -> 6.8.0
-Date: Sat, 19 May 2018 15:17:19 +0000
-Message-ID: <40653.merged.1526743039@nixpkgs.nixlore.dev>
-In-Reply-To: <40653@nixpkgs.nixlore.dev>
-References: <40653@nixpkgs.nixlore.dev>
+Subject: Re: slimserver: indexing doesn't work
+Date: Sat, 19 May 2018 15:54:12 +0000
+Message-ID: <40589.c390414022@nixpkgs.nixlore.dev>
+In-Reply-To: <40589@nixpkgs.nixlore.dev>
+References: <40589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40653
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40589#issuecomment-390414022
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c1c0ab26b2b18f838b5275146210938b0b1643.
+Indeed it works, thanks! Let's hope it will be backported to 18.03! Even the images of the covers show up correctly!
