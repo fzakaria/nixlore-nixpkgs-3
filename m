@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yrd: init at 0.5.3
-Date: Sat, 19 May 2018 02:49:56 +0000
-Message-ID: <40166.merged.1526698196@nixpkgs.nixlore.dev>
-In-Reply-To: <40166@nixpkgs.nixlore.dev>
-References: <40166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: move setEnvironment stuff to zprofile
+Date: Sat, 19 May 2018 08:27:17 +0000
+Message-ID: <40223.c390389306@nixpkgs.nixlore.dev>
+In-Reply-To: <40223@nixpkgs.nixlore.dev>
+References: <40223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40166
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40223#issuecomment-390389306
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1605c559b73cd38e67f52d020271dffaf1723db.
+This seems to break non-interactive-, non-login-shells (e.g. ssh): https://github.com/NixOS/nixpkgs/pull/40759
