@@ -1,39 +1,30 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmon: fix missing libgcc_s.so required by pthreads
-Date: Sat, 19 May 2018 22:34:00 +0000
-Message-ID: <40799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmon: fix missing libgcc_s.so required by pthreads
+Date: Sat, 19 May 2018 22:34:01 +0000
+Message-ID: <40799.patch.6e222ef49676@nixpkgs.nixlore.dev>
+In-Reply-To: <40799@nixpkgs.nixlore.dev>
+References: <40799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40799/commits/6e222ef4967616ea1f8ef5048a36b51cb242cbea
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tmon crashes on exit when cross-compiled, with this error:
-```
-libgcc_s.so.1 must be installed for pthread_cancel to work
-```
-This is caused by what appears to be a bug with where `libgcc_s.so` is placed, see: #40797
-
-###### Things done
-
-This PR fixes this issue by manually linking to `libgcc_s` as is done in a number of other packages.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/tmon/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40799
-base-commit: 8bcec815bdecdb7a6094ec538860c08b23410378
+diff --git a/pkgs/os-specific/linux/tmon/default.nix b/pkgs/os-specific/linux/tmon/default.nix
+index 01c84a1d1faa..690eb8b2eabb 100644
+--- a/pkgs/os-specific/linux/tmon/default.nix
++++ b/pkgs/os-specific/linux/tmon/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   makeFlags = kernel.makeFlags ++ [ "INSTALL_ROOT=\"$(out)\"" "BINDIR=bin" ];
++  NIX_CFLAGS_LINK = "-lgcc_s";
+ 
+   enableParallelBuilding = true;
+ 
