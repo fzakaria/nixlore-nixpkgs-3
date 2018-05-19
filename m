@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: 6.6.0 -> 6.8.0
-Date: Sat, 19 May 2018 15:04:34 +0000
-Message-ID: <40653.c390410980@nixpkgs.nixlore.dev>
-In-Reply-To: <40653@nixpkgs.nixlore.dev>
-References: <40653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: init at 1.5.2
+Date: Sat, 19 May 2018 15:09:51 +0000
+Message-ID: <40575.c390411298@nixpkgs.nixlore.dev>
+In-Reply-To: <40575@nixpkgs.nixlore.dev>
+References: <40575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40653#issuecomment-390410980
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40575#issuecomment-390411298
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40653&attempt_id=c1d9afe9-aa0c-4f21-b53d-5a66603cc794)
-
-Attempted: shotcut
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06
-shrinking /nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06/bin/.shotcut-wrapped
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06/bin
-patching script interpreter paths in /nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06
-checking for references to /build in /nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/mpzwxvdhwdsawa83nkgxl14a8098w70n-shotcut-18.03.06
-```
+Actually there is already an entry for `curl-sys`:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/default-crate-overrides.nix#L21
