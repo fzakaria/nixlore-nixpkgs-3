@@ -1,35 +1,46 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ghostscript: apply patch for CVE-2018-10194
-Date: Sat, 19 May 2018 09:10:52 +0000
-Message-ID: <40763.patch.c9a9bd4f637d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] curl: 7.59.0 -> 7.60.0
+Date: Sat, 19 May 2018 09:10:53 +0000
+Message-ID: <40763.patch.71e8a65be250@nixpkgs.nixlore.dev>
 In-Reply-To: <40763@nixpkgs.nixlore.dev>
 References: <40763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40763/commits/c9a9bd4f637d5c7eb15aa683dde99ab5fdc74ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40763/commits/71e8a65be250fe2a090c13d70cf6332f7d7acda7
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9dbc5f888c67990543335c045347f2c94c0b42b6)
----
- pkgs/misc/ghostscript/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This commit bumps curl to the latest upstream version [0] and addresses
+CVE-2018-1000301 & CVE-2018-1000300 [1].
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 71bc123a670b..46a2b9ee555f 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -58,6 +58,11 @@ stdenv.mkDerivation rec {
+[0] https://curl.haxx.se/changes.html#7_60_0
+[1] https://curl.haxx.se/docs/vuln-7.59.0.html
+
+(cherry picked from commit 52669b3804d1136870aef2b5f94eefd9eaa22f43)
+---
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 32a8a7888484..7d5d8868aee4 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -24,14 +24,14 @@ assert brotliSupport -> brotli != null;
+ assert gssSupport -> kerberos != null;
  
-   patches = [
-     ./urw-font-files.patch
-+    (fetchpatch {
-+      name = "CVE-2018-10194.patch";
-+      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=39b1e54b2968620723bf32e96764c88797714879;hp=fb4c58a0e097e39547dde3d46893ce1b05d19539";
-+      sha256 = "0zdd22gj0b8zf1rfzd3f6hxqwkfn3q3qgb2fhzclfw009mlszknx";
-+    })
-   ];
+ stdenv.mkDerivation rec {
+-  name = "curl-7.59.0";
++  name = "curl-7.60.0";
  
-   preConfigure = ''
+   src = fetchurl {
+     urls = [
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
+       "https://curl.haxx.se/download/${name}.tar.bz2"
+     ];
+-    sha256 = "185mazhi4bc5mc6rvhrmnc67j8l3sg7f0w2hp5gmi5ccdbyhz4mm";
++    sha256 = "16qyhy9alq2wk6zgqhh5dchr45f6nxaqzy3rh8rbx6dx0hignzc9";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
