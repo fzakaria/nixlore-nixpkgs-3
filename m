@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xquartz: fix build
-Date: Sat, 19 May 2018 17:21:52 +0000
-Message-ID: <40407.merged.1526750512@nixpkgs.nixlore.dev>
-In-Reply-To: <40407@nixpkgs.nixlore.dev>
-References: <40407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
+Date: Sat, 19 May 2018 18:44:29 +0000
+Message-ID: <40356.c390424719@nixpkgs.nixlore.dev>
+In-Reply-To: <40356@nixpkgs.nixlore.dev>
+References: <40356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40407
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-390424719
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 7e14bdca57bcc5dbc8dbbb558dd3042bf5956b04.
+Any progress on this?
