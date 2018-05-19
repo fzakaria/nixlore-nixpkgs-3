@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "elaOnMars" <elaOnMars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshift: add {bash,zsh}-completion
-Date: Sat, 19 May 2018 10:48:41 +0000
-Message-ID: <40761.merged.1526726921@nixpkgs.nixlore.dev>
-In-Reply-To: <40761@nixpkgs.nixlore.dev>
-References: <40761@nixpkgs.nixlore.dev>
+Subject: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
+Date: Sat, 19 May 2018 10:52:31 +0000
+Message-ID: <40764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40761
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764
+X-GitHub-Login: elaOnMars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5cbbd6fbe8c962d8a70c4bdce5a4d1eae1c7466.
+## Issue description
+libgnome-keyring [1] is horrible deprecated.
+But it is not mentioned in the package descriptions [2] 
+
+libgnome-keyring could be replaced with libsecret. [3]
+
+Because some applications still require this library it should 
+not be removed but adding a notice would be helpfull.
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+[1] https://github.com/GNOME/libgnome-keyring [updated]
+[2] https://nixos.org/nixos/packages.html#libgnome-keyring
+[3] https://nixos.org/nixos/packages.html#libsecret
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40764
