@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] WireGuard: Make tools available on other platforms
-Date: Sat, 19 May 2018 10:34:18 +0000
-Message-ID: <40744.rc189431170@nixpkgs.nixlore.dev>
+Date: Sat, 19 May 2018 10:35:12 +0000
+Message-ID: <40744.rc189431212@nixpkgs.nixlore.dev>
 In-Reply-To: <40744.rc189430963@nixpkgs.nixlore.dev>
 References: <40744@nixpkgs.nixlore.dev> <40744.rc189430963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40744#discussion_r189431170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40744#discussion_r189431212
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
 
-I would prefer keep the upstream name instead because it is easier to guess.
+Also the reference in our nixos module needs to be renamed.
