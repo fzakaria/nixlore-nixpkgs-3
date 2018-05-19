@@ -1,15 +1,15 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slimserver: indexing doesn't work
-Date: Sat, 19 May 2018 15:54:12 +0000
-Message-ID: <40589.c390414022@nixpkgs.nixlore.dev>
-In-Reply-To: <40589@nixpkgs.nixlore.dev>
-References: <40589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak gv (fixes #34841)
+Date: Sat, 19 May 2018 16:55:33 +0000
+Message-ID: <40658.c390417953@nixpkgs.nixlore.dev>
+In-Reply-To: <40658@nixpkgs.nixlore.dev>
+References: <40658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40589#issuecomment-390414022
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40658#issuecomment-390417953
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed it works, thanks! Let's hope it will be backported to 18.03! Even the images of the covers show up correctly!
+@GrahamcOfBorg  build gv
