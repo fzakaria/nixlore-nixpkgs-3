@@ -1,41 +1,46 @@
-From: "Gregor Kleen" <pngwjpgh@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "zsh: move setEnvironment stuff to zprofile"
-Date: Sat, 19 May 2018 08:24:09 +0000
-Message-ID: <40759.patch.effb02131cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <40759@nixpkgs.nixlore.dev>
-References: <40759@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] pygments: add pillow dependency
+Date: Sat, 19 May 2018 08:30:48 +0000
+Message-ID: <40760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40759/commits/effb02131cd9f028c77f8c96ffccfbbaa05e020b
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40760
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 77a6cbb1c1feeb6b6424d35319ac6226c780b34a.
----
- nixos/modules/programs/zsh/zsh.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without pillow, pygmentize fails to create a picture give a source
+file with the error:
+```
+*** Error while highlighting:
+PilNotAvailable: Python Imaging Library is required for this formatter
+   (file "/nix/store/rd48ryf5yw14c0f4wa30m079lyvxjd4m-python2.7-Pygments-2.2.0/lib/python2.7/site-packages/pygments/formatters/img.py", line 336, in __init__)
+*** If this is a bug you want to report, please rerun with -v.
+```
+The only remaining issue is that the default font may not be installed
+on your system, but you can give it a different font via:
+```
+pygmentize -Ofont_name="Source Sans Pro" -o file.png file.yml
+```
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index b88f54678ee1..f689250dc61f 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -108,6 +108,8 @@ in
-         if [ -n "$__ETC_ZSHENV_SOURCED" ]; then return; fi
-         export __ETC_ZSHENV_SOURCED=1
- 
-+        ${config.system.build.setEnvironment.text}
-+
-         ${cfge.shellInit}
- 
-         ${cfg.shellInit}
-@@ -127,8 +129,6 @@ in
-         if [ -n "$__ETC_ZPROFILE_SOURCED" ]; then return; fi
-         __ETC_ZPROFILE_SOURCED=1
- 
--        ${config.system.build.setEnvironment.text}
--
-         ${cfge.loginShellInit}
- 
-         ${cfg.loginShellInit}
+`pygmentize` was not able to generate pictures because of a missing library
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40760
+base-commit: fc716e64a7d0ff8c1f94f16c1524242ffb0e18b6
