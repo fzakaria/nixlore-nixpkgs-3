@@ -1,43 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ghostscript: 9.22 -> 9.23
-Date: Sat, 19 May 2018 09:10:51 +0000
-Message-ID: <40763.patch.f70fa1c7010b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ghostscript: apply patch for CVE-2018-10194
+Date: Sat, 19 May 2018 09:10:52 +0000
+Message-ID: <40763.patch.c9a9bd4f637d@nixpkgs.nixlore.dev>
 In-Reply-To: <40763@nixpkgs.nixlore.dev>
 References: <40763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40763/commits/f70fa1c7010bec98c214f1f001162782ebf44f73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40763/commits/c9a9bd4f637d5c7eb15aa683dde99ab5fdc74ede
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c21d2c4eecbfe8a24767782dd825cd387c0b315)
+(cherry picked from commit 9dbc5f888c67990543335c045347f2c94c0b42b6)
 ---
- pkgs/misc/ghostscript/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/ghostscript/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 182e176cacba..71bc123a670b 100644
+index 71bc123a670b..46a2b9ee555f 100644
 --- a/pkgs/misc/ghostscript/default.nix
 +++ b/pkgs/misc/ghostscript/default.nix
-@@ -9,8 +9,8 @@ assert x11Support -> xlibsWrapper != null;
- assert cupsSupport -> cups != null;
- let
-   version = "9.${ver_min}";
--  ver_min = "22";
--  sha256 = "1fyi4yvdj39bjgs10klr31cda1fbx1ar7a7b7yz7v68gykk65y61";
-+  ver_min = "23";
-+  sha256 = "1ng8d9fm5lza7k1f7ybc791275c07z5hcmpkrl2i226nshkxrkhz";
+@@ -58,6 +58,11 @@ stdenv.mkDerivation rec {
  
-   fonts = stdenv.mkDerivation {
-     name = "ghostscript-fonts";
-@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
-     cp -r Resource "$out/share/ghostscript/${version}"
+   patches = [
+     ./urw-font-files.patch
++    (fetchpatch {
++      name = "CVE-2018-10194.patch";
++      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=39b1e54b2968620723bf32e96764c88797714879;hp=fb4c58a0e097e39547dde3d46893ce1b05d19539";
++      sha256 = "0zdd22gj0b8zf1rfzd3f6hxqwkfn3q3qgb2fhzclfw009mlszknx";
++    })
+   ];
  
-     mkdir -p "$doc/share/ghostscript/${version}"
--    mv "$out/share/ghostscript/${version}"/{doc,examples} "$doc/share/ghostscript/${version}/"
-+    mv "$out/share/ghostscript/${version}"/doc "$doc/share/ghostscript/${version}/"
- 
-     ln -s "${fonts}" "$out/share/ghostscript/fonts"
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+   preConfigure = ''
