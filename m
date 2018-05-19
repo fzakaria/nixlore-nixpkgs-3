@@ -1,32 +1,60 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geojson: init at 2.3.0
-Date: Sat, 19 May 2018 08:45:34 +0000
-Message-ID: <40762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.geojson: init at 2.3.0
+Date: Sat, 19 May 2018 08:45:35 +0000
+Message-ID: <40762.patch.2db356feb5f9@nixpkgs.nixlore.dev>
+In-Reply-To: <40762@nixpkgs.nixlore.dev>
+References: <40762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40762/commits/2db356feb5f9fb1705cb123cc97d2e7b78b388d1
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds the [geojson](https://github.com/frewsxcv/python-geojson) Python-module to nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/geojson/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geojson/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40762
-base-commit: a0feedca8f042a7886a706cd9b58df06fa7272d8
+diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
+new file mode 100644
+index 000000000000..902d1b266534
+--- /dev/null
++++ b/pkgs/development/python-modules/geojson/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, glibcLocales }:
++
++buildPythonPackage rec {
++  pname = "geojson";
++  version = "2.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "06ihcb8839zzgk5jcv18kc6nqld4hhj3nk4f3drzcr8n8893v1y8";
++  };
++
++  LC_ALL = "en_US.UTF-8";
++  checkInputs = [ glibcLocales ];
++
++  meta = {
++    homepage = https://github.com/frewsxcv/python-geojson;
++    description = "Python bindings and utilities for GeoJSON";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ geistesk ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 998aac285c42..3be39ded656e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5981,6 +5981,8 @@ in {
+ 
+   geopandas = callPackage ../development/python-modules/geopandas { };
+ 
++  geojson = callPackage ../development/python-modules/geojson { };
++
+   gevent-websocket = buildPythonPackage rec {
+     name = "gevent-websocket-0.9.3";
+ 
