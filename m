@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geojson: init at 2.3.0
-Date: Sat, 19 May 2018 10:24:38 +0000
-Message-ID: <40762.merged.1526725478@nixpkgs.nixlore.dev>
-In-Reply-To: <40762@nixpkgs.nixlore.dev>
-References: <40762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WireGuard: Make tools available on other platforms
+Date: Sat, 19 May 2018 10:25:20 +0000
+Message-ID: <40744.rc189430963@nixpkgs.nixlore.dev>
+In-Reply-To: <40744.patch.a9defaefabd2@nixpkgs.nixlore.dev>
+References: <40744@nixpkgs.nixlore.dev> <40744.patch.a9defaefabd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40762
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40744#discussion_r189430963
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c757111ab76a290effbed393e87c1a36b3778af3.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5500,6 +5500,8 @@ with pkgs;
+>  
+>    whois = callPackage ../tools/networking/whois { };
+>  
+> +  wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
+
+Why do we need to rename this?
