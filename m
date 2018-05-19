@@ -1,18 +1,33 @@
-From: "elaOnMars" <elaOnMars@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
-Date: Sat, 19 May 2018 13:32:25 +0000
-Message-ID: <40764.c390405218@nixpkgs.nixlore.dev>
-In-Reply-To: <40764@nixpkgs.nixlore.dev>
-References: <40764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gauche: init at 0.9.5
+Date: Sat, 19 May 2018 13:36:58 +0000
+Message-ID: <40770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-390405218
-X-GitHub-Login: elaOnMars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40770
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres: Ah, I've copied the wrong link to the lib. I will update my issue.
-@jtojna: I needed to install this library because evolution mail did not have asked for the main application  password. This was suggested to me in the developer channel some time ago.
+###### Motivation for this change
 
-I've created a Pull request: [GNOME/libgnome-keyring](https://github.com/GNOME/libgnome-keyring/pull/1)
+I'd like to use Gauche, a Scheme implementation, in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40770
+base-commit: 4c132c40bda0b436802bcda85441ba4f6ff944eb
