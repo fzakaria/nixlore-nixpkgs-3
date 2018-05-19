@@ -1,17 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 0.64.0 -> 0.65.0
-Date: Sat, 19 May 2018 20:02:53 +0000
-Message-ID: <40786.c390429055@nixpkgs.nixlore.dev>
-In-Reply-To: <40786@nixpkgs.nixlore.dev>
-References: <40786@nixpkgs.nixlore.dev>
+Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
+Date: Sat, 19 May 2018 20:04:22 +0000
+Message-ID: <40764.c390429148@nixpkgs.nixlore.dev>
+In-Reply-To: <40764@nixpkgs.nixlore.dev>
+References: <40764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40786#issuecomment-390429055
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-390429148
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the spam; I messed up my rebase and pulled in a bunch of other commits.  Fixed now.
+As an advice: put each expression you will update as a separate commit.
 
-Thanks for the heads up on the `staging` branch; I have to remember to check that in addition to master before doing upgrades!
+Say, if you find packages A, B and C depending on old lib, fill a commit for A, other for B and another for C, then do a PR.
