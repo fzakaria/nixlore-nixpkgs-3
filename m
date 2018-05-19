@@ -1,47 +1,33 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg: fix missing gbm dependency for amdgpu driver
-Date: Sat, 19 May 2018 20:47:17 +0000
-Message-ID: <40791.patch.456d0e280e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <40791@nixpkgs.nixlore.dev>
-References: <40791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: 0.14.2 -> 0.15.3
+Date: Sat, 19 May 2018 20:53:28 +0000
+Message-ID: <40792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40791/commits/456d0e280e0cbc517a89a396420fb024f48ed425
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40792
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/default.nix                    | 4 ++--
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index f5d7f54eb5ca..adb5da606df4 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1839,9 +1839,9 @@ let
-       sha256 = "0z56ifw3xiq9dychv8chg1cny0hq4v3c1r9pqcybk5fp7nzw9jpq";
-     };
-     nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ fontsproto libGL libdrm udev randrproto renderproto videoproto xextproto xf86driproto xorgserver xproto ];
-+    buildInputs = [ fontsproto mesa_noglu libGL libdrm udev randrproto renderproto videoproto xextproto xf86driproto xorgserver xproto ];
-     meta.platforms = stdenv.lib.platforms.unix;
--  }) // {inherit fontsproto libGL libdrm udev randrproto renderproto videoproto xextproto xf86driproto xorgserver xproto ;};
-+  }) // {inherit fontsproto mesa_noglu libGL libdrm udev randrproto renderproto videoproto xextproto xf86driproto xorgserver xproto ;};
- 
-   xf86videoark = (mkDerivation "xf86videoark" {
-     name = "xf86-video-ark-0.7.5";
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9f21d3c2024b..dfde730fbea8 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -35,6 +35,7 @@ $pcMap{"dbus-1"} = "dbus";
- $pcMap{"uuid"} = "libuuid";
- $pcMap{"libudev"} = "udev";
- $pcMap{"gl"} = "libGL";
-+$pcMap{"gbm"} = "mesa_noglu";
- $pcMap{"\$PIXMAN"} = "pixman";
- $pcMap{"\$RENDERPROTO"} = "renderproto";
- $pcMap{"\$DRI3PROTO"} = "dri3proto";
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40792
+base-commit: 2fe842a20001aa2b02325b0f78a2be5f6bd88d90
