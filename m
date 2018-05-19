@@ -1,25 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "elaOnMars" <elaOnMars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: pythonPackages.ModernGL: init at 5.2.1
-Date: Sat, 19 May 2018 13:28:29 +0000
-Message-ID: <40767.rc189434514@nixpkgs.nixlore.dev>
-In-Reply-To: <40767.patch.710a48aca21c@nixpkgs.nixlore.dev>
-References: <40767@nixpkgs.nixlore.dev> <40767.patch.710a48aca21c@nixpkgs.nixlore.dev>
+Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
+Date: Sat, 19 May 2018 13:32:25 +0000
+Message-ID: <40764.c390405218@nixpkgs.nixlore.dev>
+In-Reply-To: <40764@nixpkgs.nixlore.dev>
+References: <40764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40767#discussion_r189434514
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-390405218
+X-GitHub-Login: elaOnMars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -277,7 +277,9 @@ in {
->  
->    logster = callPackage ../development/python-modules/logster { };
->  
-> -  mail-parser = callPackage ../development/python-modules/mail-parser {  };
-> +  mail-parser = callPackage ../development/python-modules/mail-parser { };
-> +
-> +  ModernGL = callPackage ../development/python-modules/ModernGL { };
+@AndersonTorres: Ah, I've copied the wrong link to the lib. I will update my issue.
+@jtojna: I needed to install this library because evolution mail did not have asked for the main application  password. This was suggested to me in the developer channel some time ago.
 
-can you make the attribute lowercase
+I've created a Pull request: [GNOME/libgnome-keyring](https://github.com/GNOME/libgnome-keyring/pull/1)
