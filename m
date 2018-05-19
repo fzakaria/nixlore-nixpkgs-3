@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: unpin from old lua 5.1
-Date: Sat, 19 May 2018 15:13:11 +0000
-Message-ID: <40749.c390411518@nixpkgs.nixlore.dev>
-In-Reply-To: <40749@nixpkgs.nixlore.dev>
-References: <40749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.dpdk: 17.05.1 -> 17.11.2
+Date: Sat, 19 May 2018 15:14:15 +0000
+Message-ID: <40774.c390411604@nixpkgs.nixlore.dev>
+In-Reply-To: <40774@nixpkgs.nixlore.dev>
+References: <40774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40749#issuecomment-390411518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40774#issuecomment-390411604
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40749&attempt_id=2c1dad3d-9975-4b27-a645-301cdd2a8f9f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40774&attempt_id=4241f984-a39e-4fcb-ad6a-4bc6fbaade3d)
 
-Attempted: vim_configurable
+Attempted: linuxPackages.dpdk, linuxPackages.odp-dpdk, linuxPackages.pktgen
 
 Partial log (click to expand)
 ```
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/share/vim/vim80/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/share/vim/vim80/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/share/vim/vim80/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/share/vim/vim80/tools/demoserver.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/vhz9s1dzzbndz032dysnixj8mxyfl30s-python-2.7.14/bin/python"
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655/share/vim/vim80/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655...
-/nix/store/j5lbb5d2vs8za9xc9vck3phak0vp6yvg-vim_configurable-8.0.1655
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_esp_out.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_esp_tun_in.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_esp_tun_out.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_live.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_router.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11/bin/odp_ipsec_api_run_simple.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11...
+/nix/store/yrlii48mhn69p5w1zaqxaq2rmqrf3s3k-dpdk-17.11.2-4.14.41
+/nix/store/5vw5dd09438rqwqzgwz7q4f1r1vbl29k-odp-dpdk-1.19.0.0_DPDK_17.11
+/nix/store/yx3kdfq3zningnnbckh8vzax6ka8abzg-pktgen-3.5.0
 ```
