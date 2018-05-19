@@ -1,49 +1,32 @@
-From: "Alex Whitt" <alexwhitt1337@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/synergy: Use graphical target (fixes #9468)
-Date: Sat, 19 May 2018 01:40:42 +0000
-Message-ID: <40747.patch.9a63f51454e5@nixpkgs.nixlore.dev>
-In-Reply-To: <40747@nixpkgs.nixlore.dev>
-References: <40747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua5.1: fix broken source fetch
+Date: Sat, 19 May 2018 01:51:07 +0000
+Message-ID: <40748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747/commits/9a63f51454e54517e9987940825506bb49b690c4
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40748
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/synergy.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+The upstream src URL for the patch appears to no longer exist; moved to a
+different debian location.
 
-diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
-index 7e8eadbe5f37..b89cb41ac3ad 100644
---- a/nixos/modules/services/misc/synergy.nix
-+++ b/nixos/modules/services/misc/synergy.nix
-@@ -83,20 +83,20 @@ in
- 
-   config = mkMerge [
-     (mkIf cfgC.enable {
--      systemd.services."synergy-client" = {
--        after = [ "network.target" ];
-+      systemd.user.services."synergy-client" = {
-+        after = [ "network.target" "graphical-session.target" ];
-         description = "Synergy client";
--        wantedBy = optional cfgC.autoStart "multi-user.target";
-+        wantedBy = optional cfgC.autoStart "graphical-session.target";
-         path = [ pkgs.synergy ];
-         serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
-         serviceConfig.Restart = "on-failure";
-       };
-     })
-     (mkIf cfgS.enable {
--      systemd.services."synergy-server" = {
--        after = [ "network.target" ];
-+      systemd.user.services."synergy-server" = {
-+        after = [ "network.target" "graphical-session.target" ];
-         description = "Synergy server";
--        wantedBy = optional cfgS.autoStart "multi-user.target";
-+        wantedBy = optional cfgS.autoStart "graphical-session.target";
-         path = [ pkgs.synergy ];
-         serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergys -c ${cfgS.configFile} -f ${optionalString (cfgS.address != "") "-a ${cfgS.address}"} ${optionalString (cfgS.screenName != "") "-n ${cfgS.screenName}" }'';
-         serviceConfig.Restart = "on-failure";
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40748
+base-commit: 8743e575be75f46c02b22389897846754c40b34f
