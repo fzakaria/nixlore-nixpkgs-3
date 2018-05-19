@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materia-theme: 20180321 -> 20180519
-Date: Sat, 19 May 2018 21:19:23 +0000
-Message-ID: <40790.merged.1526764763@nixpkgs.nixlore.dev>
-In-Reply-To: <40790@nixpkgs.nixlore.dev>
-References: <40790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nms: init at 0.3.3
+Date: Sat, 19 May 2018 21:19:32 +0000
+Message-ID: <40707.c390433399@nixpkgs.nixlore.dev>
+In-Reply-To: <40707@nixpkgs.nixlore.dev>
+References: <40707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40790
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40707#issuecomment-390433399
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf049151a753956610be837b9c24215204b7ab92.
+Totally forgot about that, added!
