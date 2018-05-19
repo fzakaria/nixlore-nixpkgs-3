@@ -1,24 +1,31 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WireGuard: Make tools available on other platforms
-Date: Sat, 19 May 2018 11:03:46 +0000
-Message-ID: <40744.rc189431794@nixpkgs.nixlore.dev>
-In-Reply-To: <40744.rc189430963@nixpkgs.nixlore.dev>
-References: <40744@nixpkgs.nixlore.dev> <40744.rc189430963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: Fix darwin.
+Date: Sat, 19 May 2018 11:04:43 +0000
+Message-ID: <40752.c390397533@nixpkgs.nixlore.dev>
+In-Reply-To: <40752@nixpkgs.nixlore.dev>
+References: <40752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40744#discussion_r189431794
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40752#issuecomment-390397533
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5500,6 +5500,8 @@ with pkgs;
->  
->    whois = callPackage ../tools/networking/whois { };
->  
-> +  wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40752&attempt_id=ca64f944-7fbe-45a7-bfed-5b08a4fd9169)
 
-> Also the reference in our nixos module needs to be renamed.
+Attempted: alacritty
 
-I believe I renamed it right in my first commit.
+Partial log (click to expand)
+```
+test src/meter.rs - meter (line 21) ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out
+
+installing
+post-installation fixup
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9qypamhwn0nyjr60rklr7rg5bxic72p9-alacritty-unstable-2018-04-16/bin
+patching script interpreter paths in /nix/store/9qypamhwn0nyjr60rklr7rg5bxic72p9-alacritty-unstable-2018-04-16
+/nix/store/9qypamhwn0nyjr60rklr7rg5bxic72p9-alacritty-unstable-2018-04-16
+```
