@@ -1,27 +1,29 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wireguard-go: init at 0.0.20180514
-Date: Sat, 19 May 2018 10:03:07 +0000
-Message-ID: <40758.rc189430597@nixpkgs.nixlore.dev>
-In-Reply-To: <40758.rc189429550@nixpkgs.nixlore.dev>
-References: <40758@nixpkgs.nixlore.dev> <40758.rc189429550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geojson: init at 2.3.0
+Date: Sat, 19 May 2018 10:03:59 +0000
+Message-ID: <40762.rc189430614@nixpkgs.nixlore.dev>
+In-Reply-To: <40762.rc189429736@nixpkgs.nixlore.dev>
+References: <40762@nixpkgs.nixlore.dev> <40762.rc189429736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40758#discussion_r189430597
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40762#discussion_r189430614
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    find . -name '*.go' -exec sed -i '/import (/,/)/s@"./@"${goPackagePath}/@' {} \;
-> +  '';
+> +  name = "${pname}-${version}";
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Userspace Go implementation of WireGuard";
-> +    homepage = https://git.zx2c4.com/wireguard-go/about/;
-> +    license = licenses.gpl2;
-> +    platforms = with platforms; linux ++ darwin ++ windows;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "06ihcb8839zzgk5jcv18kc6nqld4hhj3nk4f3drzcr8n8893v1y8";
+> +  };
+> +
+> +  # test_unicode_properties fails for Python 3
 
-You are right.
+This is a common issue described in the Nixpkgs manual:
+
+> Unicode issues can typically be fixed by including glibcLocales in ~buildInputs~ checkInputs and exporting LC_ALL=en_US.utf-8.
