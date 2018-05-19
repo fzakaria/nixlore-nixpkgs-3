@@ -1,19 +1,27 @@
-From: "elaOnMars" <elaOnMars@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon graphics ring stalled issue
-Date: Sat, 19 May 2018 10:36:38 +0000
-Message-ID: <39573.c390396155@nixpkgs.nixlore.dev>
-In-Reply-To: <39573@nixpkgs.nixlore.dev>
-References: <39573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webmetro: init => unstable-20180426
+Date: Sat, 19 May 2018 16:27:42 +0000
+Message-ID: <39673.rc189438774@nixpkgs.nixlore.dev>
+In-Reply-To: <39673.patch.5afc312691e9@nixpkgs.nixlore.dev>
+References: <39673@nixpkgs.nixlore.dev> <39673.patch.5afc312691e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39573#issuecomment-390396155
-X-GitHub-Login: elaOnMars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39673#discussion_r189438774
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vcuncat: It seems that installing xf86-video-amdgpu has maybe fixed this issue...
-I'll monitor it because "ringing" occured late and only after a couple of reboots.
+> diff --git a/pkgs/servers/webmetro/default.nix b/pkgs/servers/webmetro/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    mid-stream.
+> +
+> +    Cluster timestamps are rewritten to be monotonic, so multiple
+> +    (compatibly-encoded) webm files can be chained together without
+> +    clients needing to reconnect.
+> +    '';
+> +
+> +    Simple relay server for broadcasting a WebM stream";
 
-I've edited my text above regarding the idea to add 
- radeon.dpm=1 to the kernelParams which had produced a black screen.
+This line shouldn't be here and causes a syntax error
