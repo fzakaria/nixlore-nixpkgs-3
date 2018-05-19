@@ -1,33 +1,27 @@
-From: "elaOnMars" <elaOnMars@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
-Date: Sat, 19 May 2018 10:52:31 +0000
-Message-ID: <40764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wireguard-go: init at 0.0.20180514
+Date: Sat, 19 May 2018 10:54:01 +0000
+Message-ID: <40758.rc189431591@nixpkgs.nixlore.dev>
+In-Reply-To: <40758.patch.388b21436a56@nixpkgs.nixlore.dev>
+References: <40758@nixpkgs.nixlore.dev> <40758.patch.388b21436a56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764
-X-GitHub-Login: elaOnMars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40758#discussion_r189431591
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-libgnome-keyring [1] is horrible deprecated.
-But it is not mentioned in the package descriptions [2] 
+> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    # Replace local imports so that go tools do not trip on them
+> +    find . -name '*.go' -exec sed -i '/import (/,/)/s@"./@"${goPackagePath}/@' {} \;
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Userspace Go implementation of WireGuard";
+> +    homepage = https://git.zx2c4.com/wireguard-go/about/;
+> +    license = licenses.gpl2;
 
-libgnome-keyring could be replaced with libsecret. [3]
-
-Because some applications still require this library it should 
-not be removed but adding a notice would be helpfull.
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-[1] https://github.com/GNOME/libgnome-keyring [updated]
-[2] https://nixos.org/nixos/packages.html#libgnome-keyring
-[3] https://nixos.org/nixos/packages.html#libsecret
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40764
+Do you want to maintain this package?
