@@ -1,20 +1,35 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Get ghcjs-ng building on macos
-Date: Sat, 19 May 2018 20:14:17 +0000
-Message-ID: <40788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] P4Merge init 18.2
+Date: Sat, 19 May 2018 20:15:32 +0000
+Message-ID: <40789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40788
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40789
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghcjs build process can't find `gcc` and it doesn't fallback to `clang` like other build systems do. I don't remember how the old ghcjs builder fixed this.
+###### Motivation for this change
 
-Build output: https://gist.github.com/pikajude/4fb07b316fa6924b086f62b2b7173eba
+Visual Merge Tool and Diff Tool for Designers and Developers Alike.
+https://github.com/NixOS/nixpkgs/issues/40722
 
-cc @ElvishJerricco
+(Not sure if that is the best place for such package.)
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions (Ubuntu 18.04)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40788
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40789
+base-commit: 05e93475f39bca01d186811f9dd11785710fc25c
