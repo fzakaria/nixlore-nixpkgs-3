@@ -1,32 +1,49 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "Alex Whitt" <alexwhitt1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.synergy: Use graphical target (fixes #9468)
-Date: Sat, 19 May 2018 01:40:41 +0000
-Message-ID: <40747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/synergy: Use graphical target (fixes #9468)
+Date: Sat, 19 May 2018 01:40:42 +0000
+Message-ID: <40747.patch.9a63f51454e5@nixpkgs.nixlore.dev>
+In-Reply-To: <40747@nixpkgs.nixlore.dev>
+References: <40747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747/commits/9a63f51454e54517e9987940825506bb49b690c4
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Synergy client would not auto-start, because it tried to come up before there was a graphical target.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/synergy.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40747
-base-commit: 83b0f6f6fb949b383e75852d8484f5450aa0123d
+diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
+index 7e8eadbe5f37..b89cb41ac3ad 100644
+--- a/nixos/modules/services/misc/synergy.nix
++++ b/nixos/modules/services/misc/synergy.nix
+@@ -83,20 +83,20 @@ in
+ 
+   config = mkMerge [
+     (mkIf cfgC.enable {
+-      systemd.services."synergy-client" = {
+-        after = [ "network.target" ];
++      systemd.user.services."synergy-client" = {
++        after = [ "network.target" "graphical-session.target" ];
+         description = "Synergy client";
+-        wantedBy = optional cfgC.autoStart "multi-user.target";
++        wantedBy = optional cfgC.autoStart "graphical-session.target";
+         path = [ pkgs.synergy ];
+         serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
+         serviceConfig.Restart = "on-failure";
+       };
+     })
+     (mkIf cfgS.enable {
+-      systemd.services."synergy-server" = {
+-        after = [ "network.target" ];
++      systemd.user.services."synergy-server" = {
++        after = [ "network.target" "graphical-session.target" ];
+         description = "Synergy server";
+-        wantedBy = optional cfgS.autoStart "multi-user.target";
++        wantedBy = optional cfgS.autoStart "graphical-session.target";
+         path = [ pkgs.synergy ];
+         serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergys -c ${cfgS.configFile} -f ${optionalString (cfgS.address != "") "-a ${cfgS.address}"} ${optionalString (cfgS.screenName != "") "-n ${cfgS.screenName}" }'';
+         serviceConfig.Restart = "on-failure";
