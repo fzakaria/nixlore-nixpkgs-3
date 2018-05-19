@@ -1,36 +1,38 @@
-From: "Anders Riutta" <git@andersriutta.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] pgmanage: update to current name (minor).
-Date: Sat, 19 May 2018 08:30:50 +0000
-Message-ID: <40760.patch.c218cd38d39a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] nginxModules.ipscrub: init at 99230f6
+Date: Sat, 19 May 2018 08:30:51 +0000
+Message-ID: <40760.patch.db5ab167dfb3@nixpkgs.nixlore.dev>
 In-Reply-To: <40760@nixpkgs.nixlore.dev>
 References: <40760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40760/commits/c218cd38d39aa9e7e8487afed7995446772a7ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40760/commits/db5ab167dfb3225339674835cfe4c7b1db3977aa
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pgmanage/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/http/nginx/modules.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/misc/pgmanage/default.nix b/pkgs/applications/misc/pgmanage/default.nix
-index 7da71df7814c..d08b183d9d00 100644
---- a/pkgs/applications/misc/pgmanage/default.nix
-+++ b/pkgs/applications/misc/pgmanage/default.nix
-@@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A fast replacement for PGAdmin";
-     longDescription = ''
--      At the heart of Postage is a modern, fast, event-based C-binary, built in
--      the style of NGINX and Node.js. This heart makes Postage as fast as any
--      PostgreSQL interface can hope to be.
-+      At the heart of pgManage is a modern, fast, event-based C-binary, built in
-+      the style of NGINX and Node.js. This heart makes pgManage as fast as any
-+      PostgreSQL interface can hope to be. (Note: pgManage replaces Postage,
-+      which is no longer maintained.)
-     '';
-     homepage = https://github.com/pgManage/pgManage;
-     license = licenses.postgresql;
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 0e53b35e06d0..f482c92ed9f7 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -15,6 +15,15 @@
+     inputs = [ pkgs.brotli ];
+   };
+ 
++  ipscrub = {
++    src = fetchFromGitHub {
++      owner = "masonicboom";
++      repo = "ipscrub";
++      rev = "99230f66d5afe1f929cf4ed217901acb6206f620";
++      sha256 = "0mfrwkg4srql38w713pg6qxi0h4hgy8inkvgc9cm80bwlv2ng9s1";
++    } + "/ipscrub";
++  };
++
+   rtmp ={
+     src = fetchFromGitHub {
+       owner = "arut";
