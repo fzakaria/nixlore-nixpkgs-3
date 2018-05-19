@@ -1,83 +1,64 @@
 From: "Udo Spallek" <udono@virtual-things.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] pythonPackages goocalendar: init at 0.3
-Date: Sat, 19 May 2018 08:30:58 +0000
-Message-ID: <40760.patch.31ebb53b1205@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] pythonPackages cdecimal: init at 2.3
+Date: Sat, 19 May 2018 08:30:59 +0000
+Message-ID: <40760.patch.5a3ccf19c4cc@nixpkgs.nixlore.dev>
 In-Reply-To: <40760@nixpkgs.nixlore.dev>
 References: <40760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40760/commits/31ebb53b1205260fb1bc875831ab50f650355787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40760/commits/5a3ccf19c4cc5503bc1196dfdee42b32362dd2a9
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/goocalendar/default.nix    | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/goocalendar/default.nix
+ .../python-modules/cdecimal/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cdecimal/default.nix
 
-diff --git a/pkgs/development/python-modules/goocalendar/default.nix b/pkgs/development/python-modules/goocalendar/default.nix
+diff --git a/pkgs/development/python-modules/cdecimal/default.nix b/pkgs/development/python-modules/cdecimal/default.nix
 new file mode 100644
-index 000000000000..f6e67ad43923
+index 000000000000..2c0b0e623ca9
 --- /dev/null
-+++ b/pkgs/development/python-modules/goocalendar/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv
-+, fetchPypi
-+, buildPythonPackage
-+, pkgconfig
-+, gtk3
-+, gobjectIntrospection
-+, pygtk
-+, pygobject3
-+, goocanvas2
-+, isPy3k
-+ }:
++++ b/pkgs/development/python-modules/cdecimal/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, wget, buildPythonPackage, isPy3k }:
 +
 +with stdenv.lib;
 +
 +buildPythonPackage rec {
-+  pname = "GooCalendar";
-+  version = "0.3";
++  pname = "cdecimal";
++  version = "2.3";
 +
 +  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1p7qbcv06xipg48sgpdlqf72ajl3n1qlypcc0giyi1a72zpyf823";
++  src = fetchurl {
++    url="http://www.bytereef.org/software/mpdecimal/releases/${pname}-${version}.tar.gz";
++    sha256 = "d737cbe43ed1f6ad9874fb86c3db1e9bbe20c0c750868fde5be3f379ade83d8b";
 +  };
-+  nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
-+  propagatedBuildInputs = [
-+    pygtk
-+    pygobject3
-+  ];
-+  buildInputs = [
-+    gtk3
-+    goocanvas2
-+  ];
 +
-+  # No upstream tests available
++  # Upstream tests are not included s. a. http://www.bytereef.org/mpdecimal/testing.html
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A calendar widget for GTK using PyGoocanvas.";
-+    homepage    = https://goocalendar.tryton.org/;
-+    license     = licenses.gpl2;
++    description = "Fast drop-in replacement for decimal.py";
++    homepage    = http://www.bytereef.org/mpdecimal/;
++    license     = licenses.bsd2;
 +    maintainers = [ maintainers.udono ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca5cfb677a2e..4e30f2057f58 100644
+index 4e30f2057f58..998aac285c42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -253,6 +253,8 @@ in {
+@@ -223,6 +223,8 @@ in {
  
-   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
  
-+  goocalendar = callPackage ../development/python-modules/goocalendar { };
++  cdecimal = callPackage ../development/python-modules/cdecimal { };
 +
-   gssapi = callPackage ../development/python-modules/gssapi { };
+   dendropy = callPackage ../development/python-modules/dendropy { };
  
-   h5py = callPackage ../development/python-modules/h5py {
+   dbf = callPackage ../development/python-modules/dbf { };
