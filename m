@@ -1,67 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.earley: init at 1.0.2
-Date: Sat, 19 May 2018 07:25:43 +0000
-Message-ID: <40755.patch.2fb620af163a@nixpkgs.nixlore.dev>
-In-Reply-To: <40755@nixpkgs.nixlore.dev>
-References: <40755@nixpkgs.nixlore.dev>
+Subject: Building a go package with local imports
+Date: Sat, 19 May 2018 07:39:25 +0000
+Message-ID: <40756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40755/commits/2fb620af163a4b26ae68671bc636d073c852a30e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40756
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/earley/default.nix          | 28 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/earley/default.nix
+Context: have no idea about Go, trying to package [`wireguard-go`](https://git.zx2c4.com/wireguard-go/about/).
 
-diff --git a/pkgs/development/ocaml-modules/earley/default.nix b/pkgs/development/ocaml-modules/earley/default.nix
-new file mode 100644
-index 000000000000..576d9b2528f5
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/earley/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, which, ocaml, findlib, ocamlbuild }:
-+
-+if !stdenv.lib.versionAtLeast ocaml.version "4.03"
-+then throw "earley is not available for OCaml ${ocaml.version}"
-+else
-+
-+stdenv.mkDerivation rec {
-+  version = "1.0.2";
-+  name = "ocaml${ocaml.version}-earley-${version}";
-+  src = fetchFromGitHub {
-+    owner = "rlepigre";
-+    repo = "ocaml-earley";
-+    rev = "ocaml-earley_${version}";
-+    sha256 = "110njakmx1hyq42hyr6gx6qhaxly860whfhd6r0vks4yfp68qvcx";
-+  };
-+
-+  buildInputs = [ which ocaml findlib ocamlbuild ];
-+
-+  createFindlibDestdir = true;
-+
-+  meta = {
-+    description = "Parser combinators based on Earley Algorithm";
-+    license = stdenv.lib.licenses.cecill-b;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (ocaml.meta) platforms;
-+    inherit (src.meta) homepage;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index bce2662abfd1..e46888992f77 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -215,6 +215,8 @@ let
- 
-     dtoa = callPackage ../development/ocaml-modules/dtoa { };
- 
-+    earley = callPackage ../development/ocaml-modules/earley { };
-+
-     easy-format = callPackage ../development/ocaml-modules/easy-format { };
- 
-     eliom = callPackage ../development/ocaml-modules/eliom { };
+Everything works well when I follow their build instructions:
+
+~~~
+[nix-shell:~/proj/wireguard-go]$ export GOPATH=$(pwd)/gopath
+[nix-shell:~/proj/wireguard-go]$ go get -d
+[nix-shell:~/proj/wireguard-go]$ go build
+(ok)
+~~~
+
+As far as I understand, the important thing here is that `$GOPATH` points inside the build directory. If I instead restructure the project into what seems to be a standard in the Go world first (as far as I could understand), things get hairy:
+
+~~~
+[nix-shell:~/proj/wireguard-go]$ mkdir -p src/wireguard-go
+[nix-shell:~/proj/wireguard-go]$ mv * src/wireguard-go/
+mv: cannot move 'src' to a subdirectory of itself, 'src/wireguard-go/src'
+[nix-shell:~/proj/wireguard-go]$ export GOPATH=$(pwd)
+[nix-shell:~/proj/wireguard-go]$ cd src/wireguard-go/
+[nix-shell:~/proj/wireguard-go/src/wireguard-go]$ go get
+device.go:9:2: local import "./ratelimiter" in non-local package
+tun_darwin.go:9:2: local import "./rwcancel" in non-local package
+noise-protocol.go:9:2: local import "./tai64n" in non-local package
+cookie.go:9:2: local import "./xchacha20poly1305" in non-local package
+~~~~
+
+My understanding from reading the builder code is that Go infrastructure in nixpkgs does it the second way. What I read is that the standard Go tools don’t really work well with local imports, but, as my first example demonstrates, it is still possible.
+
+So, would it make sense to add an option to the standard builder that will cause it to build the package the first way? How should I proceed with `wireguard-go`? I can try to use standard `mkDerivation` but then I’m not sure how to handle dependencies, as I would like to still be able to use `go2nix`. Would it be a good idea to ask the authors of `wireguard-go` to get rid of the local imports?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40756
