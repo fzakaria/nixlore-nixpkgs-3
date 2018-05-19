@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linux: enable support for iGVT-g VGPU
-Date: Sat, 19 May 2018 02:55:35 +0000
-Message-ID: <40242.c390373531@nixpkgs.nixlore.dev>
-In-Reply-To: <40242@nixpkgs.nixlore.dev>
-References: <40242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC] pythonPackages.libnl: init+bump at 3.4.0
+Date: Sat, 19 May 2018 04:49:52 +0000
+Message-ID: <40470.rc189425050@nixpkgs.nixlore.dev>
+In-Reply-To: <40470.rc188942695@nixpkgs.nixlore.dev>
+References: <40470@nixpkgs.nixlore.dev> <40470.rc188942695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40242#issuecomment-390373531
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470#discussion_r189425050
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40242&attempt_id=5263d095-98d5-49eb-ac5d-482d35de6d75)
+> diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+> @@ -11,15 +12,30 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  nativeBuildInputs = [ autoreconfHook bison flex pkgconfig ];
+> +  nativeBuildInputs = [ autoreconfHook bison flex pkgconfig file ]
+> +    ++ lib.optional pythonSupport swig;
+> +
+> +  postBuild = lib.optionalString (pythonSupport) ''
+> +      cd python
+> +      ${python}/bin/python setup.py install --prefix=../pythonlib
 
-Attempted: phodav, spice-gtk
+Try it.
 
-Partial log (click to expand)
+It's a pity building a wheel does not work.
+
 ```
-stripping (with command strip and flags -S) in /nix/store/hzb65ph6iygrw5lbamb1lz37bvc98d2d-spice-gtk-0.34/lib  /nix/store/hzb65ph6iygrw5lbamb1lz37bvc98d2d-spice-gtk-0.34/bin
-patching script interpreter paths in /nix/store/hzb65ph6iygrw5lbamb1lz37bvc98d2d-spice-gtk-0.34
-checking for references to /build in /nix/store/hzb65ph6iygrw5lbamb1lz37bvc98d2d-spice-gtk-0.34...
-shrinking RPATHs of ELF executables and libraries in /nix/store/g4dnacpik2l7jh4n09vq4rnv3j6j2lch-spice-gtk-0.34-dev
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g4dnacpik2l7jh4n09vq4rnv3j6j2lch-spice-gtk-0.34-dev/lib
-patching script interpreter paths in /nix/store/g4dnacpik2l7jh4n09vq4rnv3j6j2lch-spice-gtk-0.34-dev
-checking for references to /build in /nix/store/g4dnacpik2l7jh4n09vq4rnv3j6j2lch-spice-gtk-0.34-dev...
-/nix/store/dkly9bmdin0fv9flgwd0lg41qzvqnw4v-phodav-2.2
-/nix/store/hzb65ph6iygrw5lbamb1lz37bvc98d2d-spice-gtk-0.34
+${python.interpreter} instead of ${python}/bin/python
 ```
