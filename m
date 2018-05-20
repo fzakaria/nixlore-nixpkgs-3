@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitAndTools.git-dit: Fix darwin build
-Date: Sun, 20 May 2018 02:21:05 +0000
-Message-ID: <40802.c390452775@nixpkgs.nixlore.dev>
+Date: Sun, 20 May 2018 02:29:56 +0000
+Message-ID: <40802.c390453083@nixpkgs.nixlore.dev>
 In-Reply-To: <40802@nixpkgs.nixlore.dev>
 References: <40802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40802#issuecomment-390452775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40802#issuecomment-390453083
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40802&attempt_id=d4b068ae-3f56-4231-897d-5bab9fff9b92)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40802&attempt_id=34974d8f-200c-4e4a-8198-90965884b578)
 
 Attempted: gitAndTools.git-dit
 
 Partial log (click to expand)
 ```
-these paths will be fetched (1.14 MiB download, 3.93 MiB unpacked):
-  /nix/store/yhbrn9mv257px13a03arcnnvpsidrkgd-git-dit-0.4.0
-copying path '/nix/store/yhbrn9mv257px13a03arcnnvpsidrkgd-git-dit-0.4.0' from 'https://cache.nixos.org'...
-/nix/store/yhbrn9mv257px13a03arcnnvpsidrkgd-git-dit-0.4.0
+cp: -r not specified; omitting directory 'target/release/native'
+cp: -r not specified; omitting directory 'target/release/deps'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
+shrinking /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0/bin/git-dit
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0/bin
+patching script interpreter paths in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
+checking for references to /build in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0...
+/nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
 ```
