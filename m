@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 0ad: 0.0.22 -> 0.0.23
-Date: Sun, 20 May 2018 10:38:23 +0000
-Message-ID: <40807.c390471906@nixpkgs.nixlore.dev>
-In-Reply-To: <40807@nixpkgs.nixlore.dev>
-References: <40807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-vendor: fix build
+Date: Sun, 20 May 2018 10:39:36 +0000
+Message-ID: <40808.c390471958@nixpkgs.nixlore.dev>
+In-Reply-To: <40808@nixpkgs.nixlore.dev>
+References: <40808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40807#issuecomment-390471906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40808#issuecomment-390471958
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40807&attempt_id=fb89535c-2fd3-4ee5-9e33-c5e64b360ed1)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40808&attempt_id=cae0b16d-d700-4eee-8925-8c4dbc7c64e1)
 
-Attempted: zeroad
+Attempted: cargo-vendor
 
 Partial log (click to expand)
 ```
-building
-no Makefile, doing nothing
+warning: redundant linker flag specified for library `ssl`
+
+warning: redundant linker flag specified for library `z`
+
 installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1icncryfnsfb21dxwyvrk494d0j1si6m-0ad-data-0.0.23
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/1icncryfnsfb21dxwyvrk494d0j1si6m-0ad-data-0.0.23
-checking for references to /build in /nix/store/1icncryfnsfb21dxwyvrk494d0j1si6m-0ad-data-0.0.23...
-cannot build derivation '/nix/store/y6aa5xnzi6pw3axfhn2802z46vgj2a2b-zeroad-0.0.23.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/y6aa5xnzi6pw3axfhn2802z46vgj2a2b-zeroad-0.0.23.drv' failed
+strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/74f9c2j0h9j65fsa1qgf0z3nv0i87dp2-rust_cargo-vendor-0.1.13/lib  /nix/store/74f9c2j0h9j65fsa1qgf0z3nv0i87dp2-rust_cargo-vendor-0.1.13/bin
+patching script interpreter paths in /nix/store/74f9c2j0h9j65fsa1qgf0z3nv0i87dp2-rust_cargo-vendor-0.1.13
+/nix/store/74f9c2j0h9j65fsa1qgf0z3nv0i87dp2-rust_cargo-vendor-0.1.13
 ```
