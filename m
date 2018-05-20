@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: fix build
-Date: Sun, 20 May 2018 10:53:10 +0000
-Message-ID: <40808.merged.1526813590@nixpkgs.nixlore.dev>
-In-Reply-To: <40808@nixpkgs.nixlore.dev>
-References: <40808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils: build with dns query support
+Date: Sun, 20 May 2018 11:26:17 +0000
+Message-ID: <40796.r121642104@nixpkgs.nixlore.dev>
+In-Reply-To: <40796@nixpkgs.nixlore.dev>
+References: <40796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40808
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40796#pullrequestreview-121642104
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d3693bde6f41bcc48a7d4cf09559fb93daafe7a.
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
