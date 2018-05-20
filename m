@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-bindgen: 0.36.1 -> 0.37.0
-Date: Sun, 20 May 2018 20:15:00 +0000
-Message-ID: <40833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-bindgen: 0.36.1 -> 0.37.0
+Date: Sun, 20 May 2018 20:15:01 +0000
+Message-ID: <40833.patch.62dc309daf7e@nixpkgs.nixlore.dev>
+In-Reply-To: <40833@nixpkgs.nixlore.dev>
+References: <40833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40833/commits/62dc309daf7ef066c7a126180e86ff91110b7ebb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 0.37.0 with grep in /nix/store/y7lbrcpy05c1br43257fj056p6vf269l-rust-bindgen-0.37.0
 - directory tree listing: https://gist.github.com/dab90e1565932370211bc1cb47b526d9
 - du listing: https://gist.github.com/1ea884a58cb25990e712703124f8a6da
-
-
-meta.description for rust-bindgen is: '"C and C++ binding generator"'.
-
-cc @ralith for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40833
-base-commit: 65f58cfaf8fd9ec2b15bb0d08f8b7c6e39938336
+ pkgs/development/tools/rust/bindgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 36fa1019705f..aeeae494e586 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -4,13 +4,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-bindgen-${version}";
+-  version = "0.36.1";
++  version = "0.37.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang-nursery";
+     repo = "rust-bindgen";
+     rev = "v${version}";
+-    sha256 = "0y99dvkbkd4vhac26dmc3bwf6z2m85p2il7mndvv8liam012pkbz";
++    sha256 = "0cqjr7qspjrfgqcp4nqxljmhhbqyijb2jpw3lajgjj48y6wrnw93";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
