@@ -1,37 +1,38 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Update geary to 0.12.2 from master branch
-Date: Sun, 20 May 2018 22:55:23 +0000
-Message-ID: <40844@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] openarena: needs libcurl for fast assets downloads
+Date: Sun, 20 May 2018 22:55:24 +0000
+Message-ID: <40844.patch.e0d70d70baac@nixpkgs.nixlore.dev>
+In-Reply-To: <40844@nixpkgs.nixlore.dev>
+References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/e0d70d70baac0a5ddeb73f51ab1d8e425eea470f
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Geary 0.12.2 fixes an [annoying bug](https://bugzilla.gnome.org/show_bug.cgi?id=788637).
-
-I've just copied the file from *master* branch.
-
-I didn't test it because i do not know how.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b6dbdaa28c4c9fce3801fcc1e0e3e627d23b54f1)
 ---
+ pkgs/games/openarena/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40844
-base-commit: f5ca57b6d909b8224acdacfcc587537e169e6683
+diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+index 1e396318bbbd..22ce05cb38a7 100644
+--- a/pkgs/games/openarena/default.nix
++++ b/pkgs/games/openarena/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libogg, libvorbis }:
++{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libogg, libvorbis, curl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "openarena-${version}";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   installPhase = let
+     gameDir = "$out/openarena-$version";
+     interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
+-    libPath = stdenv.lib.makeLibraryPath [ SDL libogg libvorbis ];
++    libPath = stdenv.lib.makeLibraryPath [ SDL libogg libvorbis curl ];
+   in ''
+     mkdir -pv $out/bin
+     cd $out
