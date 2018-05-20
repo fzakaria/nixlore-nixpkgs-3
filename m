@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libngspice: 26 -> 27
-Date: Sun, 20 May 2018 22:39:43 +0000
-Message-ID: <40843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libngspice: 26 -> 27
+Date: Sun, 20 May 2018 22:39:44 +0000
+Message-ID: <40843.patch.ed4f7f762f32@nixpkgs.nixlore.dev>
+In-Reply-To: <40843@nixpkgs.nixlore.dev>
+References: <40843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40843/commits/ed4f7f762f3281396532f127e9a25d7681fdd8c6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 27 with grep in /nix/store/fagdv8kk8md9flgnx8m3azmkzpz6q1q1-libngspice-27
 - directory tree listing: https://gist.github.com/43fba9ac020f809f013db59765fd9838
 - du listing: https://gist.github.com/13ba48063ddf0d879f2fa09cdcb4bee8
-
-
-meta.description for libngspice is: '"The Next Generation Spice (Electronic Circuit Simulator)"'.
-
-cc @bgamari for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40843
-base-commit: bc309f5c57ebfff399d0488aa19ef1b6ec1d7088
+ pkgs/development/libraries/libngspice/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libngspice/default.nix b/pkgs/development/libraries/libngspice/default.nix
+index b6d5912581ba..8a319fd30059 100644
+--- a/pkgs/development/libraries/libngspice/default.nix
++++ b/pkgs/development/libraries/libngspice/default.nix
+@@ -3,11 +3,11 @@
+ # Note that this does not provide the ngspice command-line utility. For that see
+ # the ngspice derivation.
+ stdenv.mkDerivation {
+-  name = "libngspice-26";
++  name = "libngspice-27";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/ngspice/ngspice-26.tar.gz";
+-    sha256 = "51e230c8b720802d93747bc580c0a29d1fb530f3dd06f213b6a700ca9a4d0108";
++    url = "mirror://sourceforge/ngspice/ngspice-27.tar.gz";
++    sha256 = "15862npsy5sj56z5yd1qiv3y0fgicrzj7wwn8hbcy89fgbawf20c";
+   };
+ 
+   nativeBuildInputs = [ flex bison ];
