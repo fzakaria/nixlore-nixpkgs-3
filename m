@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osinfo-db: 20180502 -> 20180514
-Date: Sun, 20 May 2018 22:26:18 +0000
-Message-ID: <40842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osinfo-db: 20180502 -> 20180514
+Date: Sun, 20 May 2018 22:26:19 +0000
+Message-ID: <40842.patch.13f2c5050dda@nixpkgs.nixlore.dev>
+In-Reply-To: <40842@nixpkgs.nixlore.dev>
+References: <40842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40842/commits/13f2c5050dda6f804dc054a9413576e8c93f1ede
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 20180514 with grep in /nix/store/4lgxl3vd6h691mx9hn2znln8idhv5bnn-osinfo-db-20180514
 - directory tree listing: https://gist.github.com/557cda4c5d9742fc2f03e3eb6c73b7ee
 - du listing: https://gist.github.com/17de36b5bae99c6d771de2b293c347b5
-
-
-meta.description for osinfo-db is: '"Osinfo database of information about operating systems for virtualization provisioning tools"'.
-
-cc @bjornfor for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40842
-base-commit: bc309f5c57ebfff399d0488aa19ef1b6ec1d7088
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 82122335f695..7f0fbd71021b 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, osinfo-db-tools, intltool, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "osinfo-db-20180502";
++  name = "osinfo-db-20180514";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${name}.tar.xz";
+-    sha256 = "05036mpc5hapx616lfzc67xj157hw3mgyk0arv3brjcx0qmzaram";
++    sha256 = "1pyz89gwn3s9ha4chgfcfddi6dixm2dp4zsypfd38fwhqa9v0ij2";
+   };
+ 
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
