@@ -1,45 +1,44 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pssh: add explicit references to openssh and rsync
-Date: Sun, 20 May 2018 22:55:57 +0000
-Message-ID: <40844.patch.d12f6e48a596@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] smcroute: fix smcroutectl
+Date: Sun, 20 May 2018 22:55:58 +0000
+Message-ID: <40844.patch.0c0de21b471a@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/d12f6e48a5968762ee27b6f6f059e599372fea3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/0c0de21b471a75b30816164cf524f5356066c78b
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ae220b689a3dc8cd118a27196391b0e2460043b)
+(cherry picked from commit 70bcb507986de789614bedbaa84adc525947f13e)
 ---
- pkgs/tools/networking/pssh/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/servers/smcroute/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/pssh/default.nix b/pkgs/tools/networking/pssh/default.nix
-index ddaf419e5658..22c359620507 100644
---- a/pkgs/tools/networking/pssh/default.nix
-+++ b/pkgs/tools/networking/pssh/default.nix
+diff --git a/pkgs/servers/smcroute/default.nix b/pkgs/servers/smcroute/default.nix
+index b1d614bc5cf0..40472c59a873 100644
+--- a/pkgs/servers/smcroute/default.nix
++++ b/pkgs/servers/smcroute/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pythonPackages }:
-+{ stdenv, fetchFromGitHub, pythonPackages, openssh, rsync }:
+-{ stdenv, fetchFromGitHub, autoreconfHook }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libcap }:
  
- pythonPackages.buildPythonApplication rec {
-   name = "pssh-${version}";
-@@ -11,6 +11,15 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "0nawarxczfwajclnlsimhqkpzyqb1byvz9nsl54mi1bp80z5i4jq";
+ stdenv.mkDerivation rec {
+   name = "smcroute-${version}";
+@@ -11,7 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "12xwdwvl9h269armwak7grm4g944j2c89srha4lqx2zndx1ycg1r";
    };
  
-+  postPatch = ''
-+    for f in bin/*; do
-+      substituteInPlace $f \
-+        --replace "'ssh'" "'${openssh}/bin/ssh'" \
-+        --replace "'scp'" "'${openssh}/bin/scp'" \
-+        --replace "'rsync'" "'${rsync}/bin/rsync'"
-+    done
-+  '';
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  buildInputs = [ libcap ];
 +
++  configureFlags = [
++    "--localstatedir=/var"
++    "--with-systemd=\$(out)/lib/systemd/system"
++  ];
+ 
    meta = with stdenv.lib; {
-     description = "Parallel SSH Tools";
-     longDescription = ''
+     description = "Static multicast routing daemon";
