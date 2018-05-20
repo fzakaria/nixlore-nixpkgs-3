@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nim: 0.17.2 -> 0.18.0
-Date: Sun, 20 May 2018 11:35:26 +0000
-Message-ID: <40556.c390474549@nixpkgs.nixlore.dev>
+Date: Sun, 20 May 2018 11:48:06 +0000
+Message-ID: <40556.c390475148@nixpkgs.nixlore.dev>
 In-Reply-To: <40556@nixpkgs.nixlore.dev>
 References: <40556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556#issuecomment-390474549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40556#issuecomment-390475148
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40556&attempt_id=17b25837-f307-40c9-8e6d-97fd31fc2976)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40556&attempt_id=07f248cf-2e20-486e-b6dc-f9555a5de557)
 
 Attempted: nim
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/bin/nimble
-shrinking /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/bin/.nim-wrapped
-shrinking /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/bin/nimgrep
-shrinking /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/bin/koch
-shrinking /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/lib/libnimrtl.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/lib  /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0/bin
-patching script interpreter paths in /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0
-checking for references to /build in /nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0...
-/nix/store/vdcvhy1r527z07l0psnhal0gimffyic7-nim-0.18.0
+[0m[32mPASS: [36mcyclecollector C -d:release                                 [34m (3.79508805 secs)
+[0m[32mPASS: [36mcyclecollector C -d:release -d:useRealtimeGC                [34m (3.84099603 secs)
+[0m[32mPASS: [36mcyclecollector C --gc:markAndSweep                          [34m (12.75900006 secs)
+[0m[32mPASS: [36mcyclecollector C -d:release --gc:markAndSweep               [34m (3.21298003 secs)
+[0m[32mPASS: [36mcyclecollector C --gc:boehm                                 [34m (9.23970795 secs)
+[0m[32mPASS: [36mcyclecollector C -d:release --gc:boehm                      [34m (1.90424895 secs)
+[0m/build/nim-0.18.0/tests/testament/tester html
+tests failed
+builder for '/nix/store/36p77vifvd0pnlgyly94ff1qh9piknq0-nim-0.18.0.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/36p77vifvd0pnlgyly94ff1qh9piknq0-nim-0.18.0.drv' failed
 ```
