@@ -1,49 +1,39 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] eclipse-plugin-spotbugs: 3.1.2 -> 3.1.3
-Date: Sun, 20 May 2018 22:55:28 +0000
-Message-ID: <40844.patch.c7def568de9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] motuclient: 1.4.00 -> 1.5.00
+Date: Sun, 20 May 2018 22:55:29 +0000
+Message-ID: <40844.patch.20183371f50e@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/c7def568de9f5eb37a69e3962dcffc608e991033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/20183371f50e963b571ec32476a47b588accd54f
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also switch to using zipped update site provided on GitHub.
-
-(cherry picked from commit f54a9994e3fd6e3942b3c761615f106eca2d8965)
+(cherry picked from commit 9b5793790eb1b12fe4aa6b2ec259b3b5f9e8ba01)
+Signed-off-by: Lancelot SIX <lsix@lancelotsix.com>
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/applications/science/misc/motu-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 5d850614e951..cee28f7d6569 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -507,18 +507,13 @@ rec {
-     };
+diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
+index 0d5c79fde900..0994bb1ca38d 100644
+--- a/pkgs/applications/science/misc/motu-client/default.nix
++++ b/pkgs/applications/science/misc/motu-client/default.nix
+@@ -1,11 +1,11 @@
+ { python27Packages, fetchurl, lib } :
+ python27Packages.buildPythonApplication rec {
+-  name = "motu-client-${version}";
+-  version = "1.4.00";
++  pname = "motu-client";
++  version = "1.5.00";
+ 
+   src = fetchurl {
+     url = "https://github.com/quiet-oceans/motuclient-setuptools/archive/${version}.tar.gz";
+-    sha256 = "0v0h90mylhaamd1vm4nc64q63vmlafhijm47hs0xfam33y1q2yvb";
++    sha256 = "1iqsws3wa2gpb36ms21xmaxfi83i8p8cdya4cxpn4r47c8mz74x8";
    };
  
--  spotbugs = buildEclipsePlugin rec {
-+  spotbugs = buildEclipseUpdateSite rec {
-     name = "spotbugs-${version}";
--    version = "3.1.2.r201802250230-59118d9";
-+    version = "3.1.3";
- 
--    srcFeature = fetchurl {
--      url = "https://spotbugs.github.io/eclipse/features/com.github.spotbugs.plugin.eclipse_${version}.jar";
--      sha256 = "1p0pz7znpfi5h1wr60sl8clkpd7rzkh7krmc0nxc6w43gkgkg9h4";
--    };
--
--    srcPlugin = fetchurl {
--      url = "https://spotbugs.github.io/eclipse/plugins/com.github.spotbugs.plugin.eclipse_${version}.jar";
--      sha256 = "1z3jjbcjif4qip1gx2dhfcm9fyhps96ms7z3ngbdcakgw7wai9v4";
-+    src = fetchzip {
-+      url = "https://github.com/spotbugs/spotbugs/releases/download/${version}/eclipsePlugin.zip";
-+      sha256 = "01zrmk497bxzqgwgbpsvi5iz5qk9b4q949h4918abm54zvkgndlg";
-     };
- 
-     meta = with stdenv.lib; {
+   meta = with lib; {
