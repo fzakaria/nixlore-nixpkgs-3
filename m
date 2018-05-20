@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libngspice: 26 -> 27
-Date: Sun, 20 May 2018 23:17:53 +0000
-Message-ID: <40843.c390520464@nixpkgs.nixlore.dev>
-In-Reply-To: <40843@nixpkgs.nixlore.dev>
-References: <40843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neofetch: 4.0.0 -> 4.0.2
+Date: Sun, 20 May 2018 23:20:40 +0000
+Message-ID: <40847.c390520633@nixpkgs.nixlore.dev>
+In-Reply-To: <40847@nixpkgs.nixlore.dev>
+References: <40847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40843#issuecomment-390520464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40847#issuecomment-390520633
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40843&attempt_id=0c8a82d6-83fe-4bd4-9442-14c6a93312ef)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40847&attempt_id=5ca5fbff-6ce7-4bc4-9003-847392a0264d)
 
-Attempted: libngspice
+Attempted: neofetch
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/lib/ngspice/xtradev.cm
-shrinking /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/lib/ngspice/analog.cm
-shrinking /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/lib/ngspice/digital.cm
-shrinking /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/lib/ngspice/spice2poly.cm
-shrinking /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/bin/cmpp
-gzipping man pages under /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/share/man/
+install flags: install PREFIX=\$\(out\) SYSCONFDIR=\$\(out\)/etc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2
+gzipping man pages under /nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2/share/man/
 strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/lib  /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27/bin
-patching script interpreter paths in /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27
-checking for references to /build in /nix/store/qxv50wkxkqdfzbh89k2m1rrkznqb8d8i-libngspice-27...
+stripping (with command strip and flags -S) in /nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2/bin
+patching script interpreter paths in /nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2
+/nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2/bin/neofetch: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2...
+/nix/store/wd41qgk1pb0vhspkg8k9jdm009hjzjxq-neofetch-4.0.2
 ```
