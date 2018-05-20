@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC/RDY] neomutt: 2017-12-08 -> 2017-12-15
-Date: Mon, 14 May 2018 15:24:17 +0000
-Message-ID: <32546.closed.1526311457@nixpkgs.nixlore.dev>
-In-Reply-To: <32546@nixpkgs.nixlore.dev>
-References: <32546@nixpkgs.nixlore.dev>
+Subject: Re: Build cargo-vendor from source
+Date: Sun, 20 May 2018 10:32:48 +0000
+Message-ID: <32254.c390471639@nixpkgs.nixlore.dev>
+In-Reply-To: <32254@nixpkgs.nixlore.dev>
+References: <32254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32546
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32254#issuecomment-390471639
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed since #33980 was merged.
