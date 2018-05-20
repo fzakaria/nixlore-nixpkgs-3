@@ -1,32 +1,31 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Dont test enclosed exceptions
-Date: Sun, 20 May 2018 17:26:13 +0000
-Message-ID: <40824.patch.1f348e41a496@nixpkgs.nixlore.dev>
-In-Reply-To: <40824@nixpkgs.nixlore.dev>
-References: <40824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.6.3 -> 0.6.4
+Date: Sun, 20 May 2018 17:27:22 +0000
+Message-ID: <40821.c390497834@nixpkgs.nixlore.dev>
+In-Reply-To: <40821@nixpkgs.nixlore.dev>
+References: <40821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40824/commits/1f348e41a4960e00bc2b511411c3f7884d6e00d1
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40821#issuecomment-390497834
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40821&attempt_id=d8049686-b9ba-4436-b685-33d3415360fc)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 011f307e8a81..83d97c64b48b 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -408,6 +408,9 @@ self: super: {
-     jailbreak       = true;
-   });
- 
-+  # https://github.com/jcristovao/enclosed-exceptions/issues/12
-+  enclosed-exceptions = dontCheck super.enclosed-exceptions;
-+
-   # Older versions don't compile.
-   base-compat = self.base-compat_0_10_1;
-   brick = self.brick_0_37;
+Attempted: xonsh
+
+Partial log (click to expand)
+```
+tests/test_xoreutils.py ......                                           [ 99%]
+tests/aliases/test_source.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+None
+  [pytest] section in setup.cfg files is deprecated, use [tool:pytest] instead.
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+===== 3001 passed, 18 skipped, 4 deselected, 1 warnings in 179.17 seconds ======
+/nix/store/l4d65gwsdzyrx7spzch5p5bxpvzc5wsy-xonsh-0.6.4
+```
