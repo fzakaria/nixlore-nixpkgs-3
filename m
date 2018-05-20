@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-dit: Fix darwin build
-Date: Sun, 20 May 2018 02:29:56 +0000
-Message-ID: <40802.c390453083@nixpkgs.nixlore.dev>
-In-Reply-To: <40802@nixpkgs.nixlore.dev>
-References: <40802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swift-im: init at 4.0.2
+Date: Sun, 20 May 2018 02:33:16 +0000
+Message-ID: <40803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40802#issuecomment-390453083
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40803
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40802&attempt_id=34974d8f-200c-4e4a-8198-90965884b578)
+###### Motivation for this change
 
-Attempted: gitAndTools.git-dit
+The software is actually called Swift; I am following the example of [AUR](https://aur.archlinux.org/packages/swift-im/) by using the attribute `swift-im` to disambiguate with other Swifts.
 
-Partial log (click to expand)
-```
-cp: -r not specified; omitting directory 'target/release/native'
-cp: -r not specified; omitting directory 'target/release/deps'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
-shrinking /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0/bin/git-dit
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0/bin
-patching script interpreter paths in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
-checking for references to /build in /nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0...
-/nix/store/k5zvjpahqj1a738vrh5g3fmv5vf58shi-git-dit-0.4.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40803
+base-commit: 430bfa5ae58fb462ca9142e622375baf4940ca5c
