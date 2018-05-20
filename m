@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.youtube-dl: 2018.05.09 -> 2018.05.18
-Date: Sun, 20 May 2018 17:20:16 +0000
-Message-ID: <40823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.youtube-dl: 2018.05.09 -> 2018.05.18
+Date: Sun, 20 May 2018 17:20:17 +0000
+Message-ID: <40823.patch.69038bf7b1ed@nixpkgs.nixlore.dev>
+In-Reply-To: <40823@nixpkgs.nixlore.dev>
+References: <40823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40823/commits/69038bf7b1ed7af0e3f4a52dca245a5a7578622a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 2018.05.18 with grep in /nix/store/xdrcf96p90hk4cdpwjcafvqz9dhpab0p-youtube-dl-2018.05.18
 - directory tree listing: https://gist.github.com/d85bbc7695f5c7236d2de010c6381975
 - du listing: https://gist.github.com/c5ad848ac823c72e329d20063defbc67
-
-
-meta.description for python27Packages.youtube-dl is: '"Command-line tool to download videos from YouTube.com and other sites"'.
-
-cc @bluescreen303 @phreedom @AndersonTorres @fuuzetsu @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40823
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index f76b439b9206..b639397388b4 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   pname = "youtube-dl";
+-  version = "2018.05.09";
++  version = "2018.05.18";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0sl4bi2jls3417rd62awbqdq1b6wskkjbfwpnyw4a61qarfxid1d";
++    sha256 = "11r0hv6885w8k4m307kvf9545vr5a3ym9bf7szghvbcgmgc8lm5w";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
