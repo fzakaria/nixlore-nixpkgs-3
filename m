@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simpleitk: 1.0.0 -> 1.1.0
-Date: Sun, 20 May 2018 20:07:13 +0000
-Message-ID: <40832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simpleitk: 1.0.0 -> 1.1.0
+Date: Sun, 20 May 2018 20:07:14 +0000
+Message-ID: <40832.patch.83fa5a05b4e8@nixpkgs.nixlore.dev>
+In-Reply-To: <40832@nixpkgs.nixlore.dev>
+References: <40832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40832/commits/83fa5a05b4e8208d4adb97fe31fe974e7057600e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 1.1.0 with grep in /nix/store/926vcv62wgj9nyj4z4yw6hxi64yaqha8-simpleitk-1.1.0
 - directory tree listing: https://gist.github.com/fc471fd5a722b3d1303143f4ca87457d
 - du listing: https://gist.github.com/6f050e82917acd9dc266df3c2c3cb81b
-
-
-meta.description for simpleitk is: '"Simplified interface to ITK"'.
-
-cc @bcdarwin for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40832
-base-commit: e92d68e3ab44e818876bdc1431c4d5d66b03e104
+ pkgs/development/libraries/simpleitk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
+index 4802683079d1..c807325b155c 100644
+--- a/pkgs/development/libraries/simpleitk/default.nix
++++ b/pkgs/development/libraries/simpleitk/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname    = "simpleitk";
+-  version = "1.0.0";
++  version = "1.1.0";
+   name  = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url    = "https://sourceforge.net/projects/${pname}/files/SimpleITK/${version}/Source/SimpleITK-${version}.tar.gz";
+-    sha256 = "0554j0zp314zhs8isfg31fi6gvsl7xq3xjyyxkx1b1mjkn5qx673";
++    sha256 = "01y8s73mw4yabqir2f8qp5zc1c0y6szi18rr4zwgsxz62g4drzgm";
+   };
+ 
+   nativeBuildInputs = [ cmake git swig ];
