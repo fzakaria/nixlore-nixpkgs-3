@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installing VirtualBox from unstable
-Date: Fri, 18 May 2018 23:03:14 +0000
-Message-ID: <35440.closed.1526684594@nixpkgs.nixlore.dev>
-In-Reply-To: <35440@nixpkgs.nixlore.dev>
-References: <35440@nixpkgs.nixlore.dev>
+Subject: Re: Note for upgrading slic3r-prusa3d
+Date: Sun, 20 May 2018 19:34:24 +0000
+Message-ID: <35059.c390505737@nixpkgs.nixlore.dev>
+In-Reply-To: <35059@nixpkgs.nixlore.dev>
+References: <35059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35440
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35059#issuecomment-390505737
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ef83f9ed3950c57d8ef99387a960112814e85852 has been merged so this issue can be closed.
