@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: 0.0.20180514 -> 0.0.20180519
-Date: Sun, 20 May 2018 17:13:28 +0000
-Message-ID: <40822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: 0.0.20180514 -> 0.0.20180519
+Date: Sun, 20 May 2018 17:13:29 +0000
+Message-ID: <40822.patch.410be1aa1da9@nixpkgs.nixlore.dev>
+In-Reply-To: <40822@nixpkgs.nixlore.dev>
+References: <40822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40822/commits/410be1aa1da9f081e622369bbf1abc73705b959a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 0.0.20180519 with grep in /nix/store/c48vhaf6wqmra1g6sv4hv3i6vqlw7ll1-wireguard-tools-0.0.20180519
 - directory tree listing: https://gist.github.com/64bccf9c57ca84c49486890ccbf17239
 - du listing: https://gist.github.com/f28d6cfd8bcbf6ab1a6c39ad40ce1606
-
-
-meta.description for wireguard is: '" Tools for the WireGuard secure network tunnel"'.
-
-cc @ericsagnes @mic92 @zx2c4 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40822
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index f34119893c48..c9e48d61c359 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "wireguard-tools-${version}";
+-  version = "0.0.20180514";
++  version = "0.0.20180519";
+ 
+   src = fetchzip {
+     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "15z0s1i8qyq1fpw8j6rky53ffrpp3f49zn1022jwdslk4g0ncaaj";
++    sha256 = "0pd04ia0wcm0f6di4gx5kflccc5j35d72j38l8jqpj8vinl6l070";
+   };
+ 
+   preConfigure = "cd src";
