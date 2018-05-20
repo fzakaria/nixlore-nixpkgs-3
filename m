@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Specify Version of Package in Build Inputs
-Date: Sun, 20 May 2018 00:09:18 +0000
-Message-ID: <36266.c390442502@nixpkgs.nixlore.dev>
-In-Reply-To: <36266@nixpkgs.nixlore.dev>
-References: <36266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-gtk: init at 0.1.1
+Date: Sun, 20 May 2018 13:28:40 +0000
+Message-ID: <36109.c390483360@nixpkgs.nixlore.dev>
+In-Reply-To: <36109@nixpkgs.nixlore.dev>
+References: <36109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-390442502
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#issuecomment-390483360
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst You still need a way to define which version of Nixpkgs is the one that is considered stable for the version of the package you're after. It could be placed in Nixpkgs itself and have it refer to earlier Nixpkgs revisions. Which revision to pick though?
+This is an updated version of it: ebf65384f7960afd9784ce2470bab9422ca91fa7
