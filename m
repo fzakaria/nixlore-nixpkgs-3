@@ -1,33 +1,53 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nixos manual: update xi:include for configuruation.nix's options-db
-Date: Sun, 20 May 2018 22:56:48 +0000
-Message-ID: <40844.patch.7fd45e436759@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nixos docs: include note about make for debugging the nixos docs
+Date: Sun, 20 May 2018 22:56:49 +0000
+Message-ID: <40844.patch.614a0f931895@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/7fd45e4367592e059fb15670c4f8573c3a65faad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/614a0f93189502a922a3a4b5a8ee659b0ead5d1a
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a77dc213a7825f5dd13c7989e38d82e64816d881)
+(cherry picked from commit 74fcb1c770e3a5178a7ee089b3caf406f7bf94bf)
 ---
- nixos/doc/manual/man-configuration.xml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../development/writing-documentation.xml     | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/man-configuration.xml b/nixos/doc/manual/man-configuration.xml
-index 89d321d69726..37ffb9d648a9 100644
---- a/nixos/doc/manual/man-configuration.xml
-+++ b/nixos/doc/manual/man-configuration.xml
-@@ -31,7 +31,8 @@ therein.</para>
- <para>You can use the following options in
- <filename>configuration.nix</filename>.</para>
+diff --git a/nixos/doc/manual/development/writing-documentation.xml b/nixos/doc/manual/development/writing-documentation.xml
+index 59a287717acb..8b787fae1fe0 100644
+--- a/nixos/doc/manual/development/writing-documentation.xml
++++ b/nixos/doc/manual/development/writing-documentation.xml
+@@ -18,13 +18,25 @@
+ <para>
+   The DocBook sources of the <xref linkend="book-nixos-manual"/> are in the
+   <link xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual"><filename>nixos/doc/manual</filename></link>
+-  subdirectory of the Nixpkgs repository. If you make modifications to
+-  the manual, it's important to build it before committing. You can do
+-  that as follows:
++  subdirectory of the Nixpkgs repository.
++</para>
  
--<xi:include href="./generated/options-db.xml" />
-+<xi:include href="./generated/options-db.xml"
-+            xpointer="configuration-variable-list" />
+-  <screen>nix-build nixos/release.nix -A manual.x86_64-linux</screen>
++<para>
++  You can quickly validate your edits with <command>make</command>:
+ </para>
  
- </refsection>
- 
++<screen>
++  $ cd /path/to/nixpkgs/nixos/doc/manual
++  $ make
++</screen>
++
++<para>
++  Once you are done making modifications to the manual, it's important
++  to build it before committing. You can do that as follows:
++</para>
++
++<screen>nix-build nixos/release.nix -A manual.x86_64-linux</screen>
++
+ <para>
+   When this command successfully finishes, it will tell you where the
+   manual got generated. The HTML will be accessible through the
