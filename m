@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] texlive: 2017 -> 2017-final
-Date: Sun, 20 May 2018 17:53:47 +0000
-Message-ID: <40826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] texlive: 2017 -> 2017-final
+Date: Sun, 20 May 2018 17:53:48 +0000
+Message-ID: <40826.patch.7c5fd6801bc2@nixpkgs.nixlore.dev>
+In-Reply-To: <40826@nixpkgs.nixlore.dev>
+References: <40826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826/commits/7c5fd6801bc2fc6fdfe70797945167478695f18a
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,21 +59,24 @@ our own sha1 hashes are:
 [2] https://github.com/NixOS/nixpkgs/issues/10026
 [3] https://github.com/NixOS/nixpkgs/issues/34490
 [4] https://github.com/NixOS/nixpkgs/issues/40232
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix    |     6 +-
+ .../tools/typesetting/tex/texlive/combine.nix |     1 -
+ .../tools/typesetting/tex/texlive/default.nix |    77 +-
+ .../typesetting/tex/texlive/fixHashes.sh      |    10 -
+ .../typesetting/tex/texlive/fixedHashes.nix   |  7617 -------
+ pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 16684 ++++++++--------
+ 6 files changed, 8591 insertions(+), 15804 deletions(-)
+ delete mode 100755 pkgs/tools/typesetting/tex/texlive/fixHashes.sh
+ delete mode 100644 pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40826
-base-commit: 365e288a287252fd23ec35fcee42d8739d5d21fe
+[nixlore: this patch is 2096199 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixHashes.sh b/pkgs/tools/typesetting/tex/texlive/fixHashes.sh
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7c5fd6801bc2fc6fdfe70797945167478695f18a.patch
