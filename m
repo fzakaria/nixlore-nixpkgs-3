@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worker: 3.15.0 -> 3.15.1
-Date: Sun, 20 May 2018 17:03:14 +0000
-Message-ID: <40820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worker: 3.15.0 -> 3.15.1
+Date: Sun, 20 May 2018 17:03:15 +0000
+Message-ID: <40820.patch.bb8c1523a3d5@nixpkgs.nixlore.dev>
+In-Reply-To: <40820@nixpkgs.nixlore.dev>
+References: <40820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40820/commits/bb8c1523a3d5eb24fc0020dc970546fa33c6c801
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 3.15.1 with grep in /nix/store/m3af3zhrxravdkwq8fcsgqrqyywfbl20-worker-3.15.1
 - directory tree listing: https://gist.github.com/25a3c6e8ffd32fd4b88511e305669c51
 - du listing: https://gist.github.com/6f5f0c3dfcb21b2d414fafa466d13283
-
-
-meta.description for worker is: '"A two-pane file manager with advanced file manipulation features"'.
-
-cc @ndowens for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40820
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/applications/misc/worker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
+index 968539336a9c..bfb43d3e49d1 100644
+--- a/pkgs/applications/misc/worker/default.nix
++++ b/pkgs/applications/misc/worker/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "worker-${version}";
+-  version = "3.15.0";
++  version = "3.15.1";
+ 
+   src = fetchurl {
+     url = "http://www.boomerangsworld.de/cms/worker/downloads/${name}.tar.gz";
+-    sha256 = "0baaxa10jnf4nralhjdi7525wd1wj0161z2ixz1j5pb0rl38brl8";
++    sha256 = "05h25dxqff4xhmrk7j9j11yxpqa4qm7m3xprv7yldryc1mbvnpwi";
+   };
+ 
+   buildInputs = [ libX11 ];
