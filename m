@@ -1,51 +1,42 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/programs/shell.nix: Use [ ] instead of test
-Date: Sun, 20 May 2018 14:29:41 +0000
-Message-ID: <40817.patch.fd3cbc71fcef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/programs/shell.nix: Enhance bad ownership error message
+Date: Sun, 20 May 2018 14:29:42 +0000
+Message-ID: <40817.patch.f35b8b4c4259@nixpkgs.nixlore.dev>
 In-Reply-To: <40817@nixpkgs.nixlore.dev>
 References: <40817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40817/commits/fd3cbc71fcef79d79e9b9dcbe777614d1c59ee72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40817/commits/f35b8b4c42595022e0719df23c149e1d3133103d
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Half of the script is using 'test' and other half '[ ]'. Let's stick to
-'[ ]' everywhere as it seems more conventional in nixpkgs.
+Steal this from scripts/nix-profile.sh.in in Nix to keep things more
+consistent.
 ---
- nixos/modules/programs/shell.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/programs/shell.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
-index d2928a0e6b17..579631c425cd 100644
+index 579631c425cd..56fe347528bd 100644
 --- a/nixos/modules/programs/shell.nix
 +++ b/nixos/modules/programs/shell.nix
-@@ -24,13 +24,13 @@ in
-       ''
+@@ -25,7 +25,7 @@ in
          # Set up the per-user profile.
          mkdir -m 0755 -p "$NIX_USER_PROFILE_DIR"
--        if test "$(stat --printf '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)"; then
-+        if [ "$(stat --printf '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)" ]; then
-             echo "WARNING: bad ownership on $NIX_USER_PROFILE_DIR" >&2
+         if [ "$(stat --printf '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)" ]; then
+-            echo "WARNING: bad ownership on $NIX_USER_PROFILE_DIR" >&2
++            echo "WARNING: bad ownership on $NIX_USER_PROFILE_DIR, should be $(id -u)" >&2
          fi
  
--        if test -w "$HOME"; then
--          if ! test -L "$HOME/.nix-profile"; then
--              if test "$USER" != root; then
-+        if [ -w "$HOME" ]; then
-+          if ! [ -L "$HOME/.nix-profile" ]; then
-+              if [ "$USER" != root ]; then
-                   ln -s "$NIX_USER_PROFILE_DIR/profile" "$HOME/.nix-profile"
-               else
-                   # Root installs in the system-wide profile by default.
-@@ -46,7 +46,7 @@ in
-           # Create the per-user garbage collector roots directory.
+         if [ -w "$HOME" ]; then
+@@ -47,7 +47,7 @@ in
            NIX_USER_GCROOTS_DIR="/nix/var/nix/gcroots/per-user/$USER"
            mkdir -m 0755 -p "$NIX_USER_GCROOTS_DIR"
--          if test "$(stat --printf '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)"; then
-+          if [ "$(stat --printf '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)" ]; then
-               echo "WARNING: bad ownership on $NIX_USER_GCROOTS_DIR" >&2
+           if [ "$(stat --printf '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)" ]; then
+-              echo "WARNING: bad ownership on $NIX_USER_GCROOTS_DIR" >&2
++              echo "WARNING: bad ownership on $NIX_USER_GCROOTS_DIR, should be $(id -u)" >&2
            fi
  
+           # Set up a default Nix expression from which to install stuff.
