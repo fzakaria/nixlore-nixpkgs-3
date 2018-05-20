@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.9.4 -> 2.9.5
-Date: Sun, 20 May 2018 22:12:04 +0000
-Message-ID: <40839.c390516771@nixpkgs.nixlore.dev>
-In-Reply-To: <40839@nixpkgs.nixlore.dev>
-References: <40839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 27.9.1 -> 27.9.2
+Date: Sun, 20 May 2018 22:12:25 +0000
+Message-ID: <40838.c390516787@nixpkgs.nixlore.dev>
+In-Reply-To: <40838@nixpkgs.nixlore.dev>
+References: <40838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40839#issuecomment-390516771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40838#issuecomment-390516787
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40839&attempt_id=03e1e93c-b2b2-4c63-a1dd-6e8918944853)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40838&attempt_id=6bd2eaf0-90d4-4c35-87c1-aa25bce62ed9)
 
-Attempted: pari
+Attempted: palemoon
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5
-shrinking /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/lib/libpari-gmp-tls.so.2.9.5
-shrinking /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/bin/gp-2.9
-gzipping man pages under /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/lib  /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/bin
-patching script interpreter paths in /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5
-/nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/share/pari/misc/gpflog: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5/share/pari/misc/xgp: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5...
+ 3:51.55 /build/palemoon-src/nsprpub/lib/libc/src/plvrsion.c:88:17: warning: variable 'dummy' set but not used [-Wunused-but-set-variable]
+ 3:51.55      const char *dummy;
+ 3:51.55                  ^
+ 4:17.40 make[3]: *** [/build/palemoon-src/config/recurse.mk:37: export] Error 2
+ 4:17.40 make[2]: *** [/build/palemoon-src/config/rules.mk:541: default] Error 2
+ 4:17.41 make[1]: *** [/build/palemoon-src/client.mk:399: realbuild] Error 2
+ 4:17.41 make: *** [client.mk:171: build] Error 2
+ 4:17.45 38 compiler warnings present.
+builder for '/nix/store/lqkkyfgj7irgs1fv65ifm5nb7s53a31f-palemoon-27.9.2.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/lqkkyfgj7irgs1fv65ifm5nb7s53a31f-palemoon-27.9.2.drv' failed
 ```
