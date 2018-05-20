@@ -1,43 +1,32 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] openjdk: 10.0.0 -> 10.0.1
-Date: Sun, 20 May 2018 22:56:25 +0000
-Message-ID: <40844.patch.8f71488f6297@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] linux-copperhead: Fix all-packages reference
+Date: Sun, 20 May 2018 22:56:26 +0000
+Message-ID: <40844.patch.804060ff9a79@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/8f71488f62972c8497f9a50f08675f4c67262bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/804060ff9a79ceb0925fe9ef79ddbf564a225d47
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 628dca8af5c26d82896bc10c9a4cb090dbc0ef85)
+(cherry picked from commit 1cf5aad65bc087d71e8c7ba000e34ccc01f723c8)
 ---
- pkgs/development/compilers/openjdk/10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
-index 796d4fcebfb5..f9cd982d7a27 100644
---- a/pkgs/development/compilers/openjdk/10.nix
-+++ b/pkgs/development/compilers/openjdk/10.nix
-@@ -17,8 +17,8 @@ let
-       "i386"
-     else "amd64";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25416ed3b445..ab0afb3cd771 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13577,7 +13577,7 @@ with pkgs;
+   linuxPackages_latest_xen_dom0_hardened = recurseIntoAttrs (hardenedLinuxPackagesFor (pkgs.linux_latest.override { features.xen_dom0=true; }));
  
--  update = "10";
--  build = "46";
-+  update = "10.0.1";
-+  build = "10";
-   repover = "jdk-${update}+${build}";
-   paxflags = if stdenv.isi686 then "msp" else "m";
+   linuxPackages_copperhead_lts = recurseIntoAttrs (hardenedLinuxPackagesFor pkgs.linux_copperhead_lts);
+-  linuxPackages_copperhead_stable = recurseIntoAttr (hardenedLinuxPackagesFor pkgs.linux_copperhead_stable);
++  linuxPackages_copperhead_stable = recurseIntoAttrs (hardenedLinuxPackagesFor pkgs.linux_copperhead_stable);
  
-@@ -27,7 +27,7 @@ let
- 
-     src = fetchurl {
-       url = "http://hg.openjdk.java.net/jdk-updates/jdk10u/archive/${repover}.tar.gz";
--      sha256 = "1a2cjad816qilsigkq035rqzfhzmq5vaz1klilrrws456flbsjlg";
-+      sha256 = "1fg0rl5pd3f2y3v3bq8p3zdkrpa1pyslwdln4s64clyr7spvxkjw";
-     };
- 
-     outputs = [ "out" "jre" ];
+   # Samus kernels
+   linuxPackages_samus_4_12 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_samus_4_12);
