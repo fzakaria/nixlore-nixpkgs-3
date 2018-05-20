@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlwatch: 2.9 -> 2.11
-Date: Sun, 20 May 2018 18:22:38 +0000
-Message-ID: <40828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlwatch: 2.9 -> 2.11
+Date: Sun, 20 May 2018 18:22:39 +0000
+Message-ID: <40828.patch.acba4b58faf7@nixpkgs.nixlore.dev>
+In-Reply-To: <40828@nixpkgs.nixlore.dev>
+References: <40828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40828/commits/acba4b58faf7523e8e8770e3f732438c59e6230a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 2.11 with grep in /nix/store/gpf4j5mmd5zbz0rqj39d57d38f6311pn-urlwatch-2.11
 - directory tree listing: https://gist.github.com/f36eb5277839d9ca3d15995cec7cc592
 - du listing: https://gist.github.com/47f738cad88e3941c1c0f149f8aa4fc7
-
-
-meta.description for urlwatch is: '"A tool for monitoring webpages for updates"'.
-
-cc @4z3 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40828
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/tools/networking/urlwatch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
+index 3e77117e55f0..3efc9e6be232 100644
+--- a/pkgs/tools/networking/urlwatch/default.nix
++++ b/pkgs/tools/networking/urlwatch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urlwatch-${version}";
+-  version = "2.9";
++  version = "2.11";
+ 
+   src = fetchFromGitHub {
+     owner  = "thp";
+     repo   = "urlwatch";
+     rev    = version;
+-    sha256 = "0biy02vyhdwghy9qjmjwlfd8hzaz9gfsssd53ng6zpww4wkkiydz";
++    sha256 = "0vp85d62zhca7d841vg82mwlqb8yihshyc8q2cvwm3rpn5vwf0pi";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
