@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trackballs: 1.3.0 -> 1.3.1
-Date: Sun, 20 May 2018 18:25:11 +0000
-Message-ID: <40829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trackballs: 1.3.0 -> 1.3.1
+Date: Sun, 20 May 2018 18:25:12 +0000
+Message-ID: <40829.patch.d802308b565c@nixpkgs.nixlore.dev>
+In-Reply-To: <40829@nixpkgs.nixlore.dev>
+References: <40829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40829/commits/d802308b565c317c41de5d76436b030666e9d5eb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,27 @@ These checks were done:
 - found 1.3.1 with grep in /nix/store/0admi2vxfnbyx4ivgfcgvm8nb5lsrqi6-trackballs-1.3.1
 - directory tree listing: https://gist.github.com/adba0c7480e5b6838c65b78eea5a190e
 - du listing: https://gist.github.com/280989936dc7851623de29d3fb610355
-
-
-meta.description for trackballs is: '"3D Marble Madness clone"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40829
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/games/trackballs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/trackballs/default.nix b/pkgs/games/trackballs/default.nix
+index 29bf399087b0..06bd2a8bc4d0 100644
+--- a/pkgs/games/trackballs/default.nix
++++ b/pkgs/games/trackballs/default.nix
+@@ -4,13 +4,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "trackballs-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "trackballs";
+     repo = "trackballs";
+     rev = "v${version}";
+-    sha256 = "1rahqsydpbh8nmh41fxggzj5f6s3ldf7p5krik5fnhpy0civfsxd";
++    sha256 = "1yjzz50r57aahy7wcbsmhrd40abzyriq40j49225ya7m9g28vmgl";
+   };
+ 
+   buildInputs = [ cmake zlib SDL2 SDL2_ttf SDL2_mixer SDL2_image guile gettext libGLU_combined ];
