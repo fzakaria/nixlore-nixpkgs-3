@@ -1,74 +1,185 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] openjdk: 8u172-b02 -> 8u172-b11
-Date: Sun, 20 May 2018 22:56:27 +0000
-Message-ID: <40844.patch.4b750d627731@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/tests/keymap: improve keymap tests
+Date: Sun, 20 May 2018 22:56:28 +0000
+Message-ID: <40844.patch.f0e25729094f@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/4b750d6277315348f02ce7c87d50302e1b8c1285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/f0e25729094ff5317c59c9ad0dd389c9175b1e36
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b1be29bf827fc177100ae175030b2fda4132e47)
----
- pkgs/development/compilers/openjdk/8.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+simplify tests, prevent timeouts and non-deterministic failures
 
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index b74c8a47dde0..5c9a07e97832 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -22,41 +22,41 @@ let
-       throw "openjdk requires i686-linux or x86_64 linux";
+(cherry picked from commit 84a6e18947fe961e97173f031318cd6111a43949)
+---
+ nixos/tests/keymap.nix | 127 ++++++++++++++---------------------------
+ 1 file changed, 43 insertions(+), 84 deletions(-)
+
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index eec674e227df..abff90d5047d 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -3,46 +3,34 @@
+ with import ../lib/testing.nix { inherit system; };
  
-   update = "172";
--  build = "02";
-+  build = "11";
-   baseurl = "http://hg.openjdk.java.net/jdk8u/jdk8u";
-   repover = "jdk8u${update}-b${build}";
-   paxflags = if stdenv.isi686 then "msp" else "m";
-   jdk8 = fetchurl {
-              url = "${baseurl}/archive/${repover}.tar.gz";
--             sha256 = "0y28by4ifsaxhfrzq35654i8h9jjgvrw51hbxyg8pgfink0n30r2";
-+             sha256 = "08mgfqbbgnx9n6prczwm4m8pgsakya45iai1gfslqnb0adh33jpi";
-           };
-   langtools = fetchurl {
-              url = "${baseurl}/langtools/archive/${repover}.tar.gz";
--             sha256 = "0rxp4920xpd9khdg2ia1v1djcw1nndsjfis68whawi7s95zwpxy5";
-+             sha256 = "0dph17mpr5ni280z8rmiwlw0v46dnzyph6fq132xvxiw2i1203zg";
-           };
-   hotspot = fetchurl {
-              url = "${baseurl}/hotspot/archive/${repover}.tar.gz";
--             sha256 = "0sdf6rww290wgfqhaix1vjac244drdgg7hapb67wgj733kkdl711";
-+             sha256 = "181ixh75xjvlj0l3a58d9iqf50ivq77993yzfv0463dm44h6b8pp";
-           };
-   corba = fetchurl {
-              url = "${baseurl}/corba/archive/${repover}.tar.gz";
--             sha256 = "0vl3aryw3nclqprc35b2iriwfyr9fch3x8snjry1z5ajbdyd5c8b";
-+             sha256 = "097azhdmr7ph1gvlzjgx6s2hyxmi2s5293d5hs23dl5i9f55b6x8";
-           };
-   jdk = fetchurl {
-              url = "${baseurl}/jdk/archive/${repover}.tar.gz";
--             sha256 = "1y5fnzxdll3q0jgqxsap3xb21bm1napdlqzs7h6c2l5qldyvw692";
-+             sha256 = "1lvk2brd9yclzd7cdk1kvnv4mbdxzjxd595pqhdaxdxxr5anhsvm";
-           };
-   jaxws = fetchurl {
-              url = "${baseurl}/jaxws/archive/${repover}.tar.gz";
--             sha256 = "1yg1ik1klg8pl4b7izi2waqhs7vr6ln3fzc4k1siir4va5qhrhlm";
-+             sha256 = "0cl4b4c2qjyhlsa5khlxinilfaj6ai1mzji3y0263klc8q6bglwa";
-           };
-   jaxp = fetchurl {
-              url = "${baseurl}/jaxp/archive/${repover}.tar.gz";
--             sha256 = "03srcj6hhvbdg1iqw85mfm1pwd6yvpykyz5nn4ydf930g4dyxfkf";
-+             sha256 = "00s6wm62v7gmkwy46js0lisijng40lnxscndczbgfvvz2q9zz4q1";
-           };
-   nashorn = fetchurl {
-              url = "${baseurl}/nashorn/archive/${repover}.tar.gz";
--             sha256 = "12nn02jiq3vqgwhqh5yvxq1k92fy3n0jpvfpj1npq9fvimywry2k";
-+             sha256 = "0ab0rrmmf145nh4mibvknjni4whvzmk6fsnl7ihcn8m0zi6zyfra";
-           };
-   openjdk8 = stdenv.mkDerivation {
-     name = "openjdk-8u${update}b${build}";
+ let
++  readyFile  = "/tmp/readerReady";
++  resultFile = "/tmp/readerResult";
++
+   testReader = pkgs.writeScript "test-input-reader" ''
+     #!${pkgs.stdenv.shell}
+-    readInput() {
+-      touch /tmp/reader.ready
+-      echo "Waiting for '$1' to be typed"
+-      read -r -n1 c
+-      if [ "$c" = "$2" ]; then
+-        echo "SUCCESS: Got back '$c' as expected."
+-        echo 0 >&2
+-      else
+-        echo "FAIL: Expected '$2' but got '$c' instead."
+-        echo 1 >&2
+-      fi
+-    }
+-
+-    main() {
+-      error=0
+-      while [ $# -gt 0 ]; do
+-        ret="$((readInput "$2" "$3" | systemd-cat -t "$1") 2>&1)"
+-        if [ $ret -ne 0 ]; then error=1; fi
+-        shift 3
+-      done
+-      return $error
+-    }
+-
+-    main "$@"; echo -n $? > /tmp/reader.exit
++    rm -f ${resultFile}
++    logger "testReader: START: Waiting for $1 characters, expecting '$2'."
++    touch ${readyFile}
++    read -r -N $1 chars
++    rm -f ${readyFile}
++
++    if [ "$chars" == "$2" ]; then
++      logger -s "testReader: PASS: Got '$2' as expected." 2>${resultFile}
++    else
++      logger -s "testReader: FAIL: Expected '$2' but got '$chars'." 2>${resultFile}
++    fi
+   '';
+ 
+-  mkReaderInput = testname: { qwerty, expect }: with pkgs.lib; let
+-    lq = length qwerty;
+-    le = length expect;
+-    msg = "`qwerty' (${lq}) and `expect' (${le}) lists"
+-        + " need to be of the same length!";
+-    result = flatten (zipListsWith (a: b: [testname a b]) qwerty expect);
+-  in if lq != le then throw msg else result;
+ 
+   mkKeyboardTest = layout: { extraConfig ? {}, tests }: with pkgs.lib; let
+-    readerInput = flatten (mapAttrsToList mkReaderInput tests);
++    combinedTests = foldAttrs (acc: val: acc ++ val) [] (builtins.attrValues tests);
+     perlStr = val: "'${escape ["'" "\\"] val}'";
+-    perlReaderInput = concatMapStringsSep ", " perlStr readerInput;
++    lq = length combinedTests.qwerty;
++    le = length combinedTests.expect;
++    msg = "length mismatch between qwerty (${toString lq}) and expect (${toString le}) lists!";
++    send   = concatMapStringsSep ", " perlStr combinedTests.qwerty;
++    expect = if (lq == le) then concatStrings combinedTests.expect else throw msg;
++
+   in makeTest {
+     name = "keymap-${layout}";
+ 
+@@ -50,69 +38,40 @@ let
+     machine.i18n.consoleKeyMap = mkOverride 900 layout;
+     machine.services.xserver.layout = mkOverride 900 layout;
+     machine.imports = [ ./common/x11.nix extraConfig ];
+-    machine.services.xserver.displayManager.slim = {
+-      enable = true;
+-
+-      # Use a custom theme in order to get best OCR results
+-      theme = pkgs.runCommand "slim-theme-ocr" {
+-        nativeBuildInputs = [ pkgs.imagemagick ];
+-      } ''
+-        mkdir "$out"
+-        convert -size 1x1 xc:white "$out/background.jpg"
+-        convert -size 200x100 xc:white "$out/panel.jpg"
+-        cat > "$out/slim.theme" <<EOF
+-        background_color #ffffff
+-        background_style tile
+-
+-        input_fgcolor #000000
+-        msg_color #000000
+-
+-        session_color #000000
+-        session_font Verdana:size=16:bold
+-
+-        username_msg Username:
+-        username_font Verdana:size=16:bold
+-        username_color #000000
+-        username_x 50%
+-        username_y 40%
+-
+-        password_msg Password:
+-        password_x 50%
+-        password_y 40%
+-        EOF
+-      '';
+-    };
+ 
+     testScript = ''
+-      sub waitCatAndDelete ($) {
+-        return $machine->succeed(
+-          "for i in \$(seq 600); do if [ -e '$_[0]' ]; then ".
+-          "cat '$_[0]' && rm -f '$_[0]' && exit 0; ".
+-          "fi; sleep 0.1; done; echo timed out after 60 seconds >&2; exit 1"
+-        );
+-      };
+ 
+       sub mkTest ($$) {
+         my ($desc, $cmd) = @_;
+ 
+-        my @testdata = (${perlReaderInput});
+-        my $shellTestdata = join ' ', map { "'".s/'/'\\'''/gr."'" } @testdata;
+-
+         subtest $desc, sub {
+-          $machine->succeed("$cmd ${testReader} $shellTestdata &");
+-          while (my ($testname, $qwerty, $expect) = splice(@testdata, 0, 3)) {
+-            waitCatAndDelete "/tmp/reader.ready";
+-            $machine->sendKeys($qwerty);
+-          };
+-          my $exitcode = waitCatAndDelete "/tmp/reader.exit";
+-          die "tests for $desc failed" if $exitcode ne 0;
++          # prepare and start testReader
++          $machine->execute("rm -f ${readyFile} ${resultFile}");
++          $machine->succeed("$cmd ${testReader} ${toString le} ".q(${escapeShellArg expect} & ));
++
++          if ($desc eq "Xorg keymap") {
++            # make sure the xterm window is open and has focus
++            $machine->waitForWindow(qr/testterm/);
++            $machine->succeed("${pkgs.xdotool}/bin/xdotool search --name testterm windowactivate --sync");
++          }
++
++          # wait for reader to be ready
++          $machine->waitForFile("${readyFile}");
++          $machine->sleep(1);
++
++          # send all keys
++          foreach ((${send})) { $machine->sendKeys($_); };
++
++          # wait for result and check
++          $machine->waitForFile("${resultFile}");
++          $machine->succeed("grep -q 'PASS:' ${resultFile}");
+         };
+-      }
++      };
+ 
+       $machine->waitForX;
+ 
+       mkTest "VT keymap", "openvt -sw --";
+-      mkTest "Xorg keymap", "DISPLAY=:0 xterm -fullscreen -e";
++      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -fullscreen -e";
+     '';
+   };
+ 
