@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.10.2 -> 3.11.2
-Date: Sat, 19 May 2018 23:52:59 +0000
-Message-ID: <40800.c390441190@nixpkgs.nixlore.dev>
-In-Reply-To: <40800@nixpkgs.nixlore.dev>
-References: <40800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.64.0 -> 0.65.0
+Date: Sun, 20 May 2018 00:11:08 +0000
+Message-ID: <40786.c390442582@nixpkgs.nixlore.dev>
+In-Reply-To: <40786@nixpkgs.nixlore.dev>
+References: <40786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40800#issuecomment-390441190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40786#issuecomment-390442582
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40800&attempt_id=74381964-3072-426d-90c0-520c7d6d94f5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40786&attempt_id=0fd836ec-9878-4cda-90bb-0cc58b662b33)
 
-Attempted: cmake
+Attempted: poppler
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/bin/cpack
-shrinking /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/bin/ctest
-shrinking /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/bin/cmake
 strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/bin
-patching script interpreter paths in /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2
-/nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/share/cmake-3.11/Modules/CPack.STGZ_Header.sh.in: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
-/nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/share/cmake-3.11/Modules/Squish4RunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
-/nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2/share/cmake-3.11/Modules/SquishRunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/40m76ypxwzspbl1s6hibc8pp5k7nmbzl-cmake-3.11.2...
+stripping (with command strip and flags -S) in /nix/store/qz29b2zg7vlzrlm4l1548qx4si305rbr-poppler-glib-0.65.0/lib
+patching script interpreter paths in /nix/store/qz29b2zg7vlzrlm4l1548qx4si305rbr-poppler-glib-0.65.0
+checking for references to /build in /nix/store/qz29b2zg7vlzrlm4l1548qx4si305rbr-poppler-glib-0.65.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/206sl5nij9h2bpndiwn93gn0yji3nb75-poppler-glib-0.65.0-dev
+strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/206sl5nij9h2bpndiwn93gn0yji3nb75-poppler-glib-0.65.0-dev/lib
+patching script interpreter paths in /nix/store/206sl5nij9h2bpndiwn93gn0yji3nb75-poppler-glib-0.65.0-dev
+checking for references to /build in /nix/store/206sl5nij9h2bpndiwn93gn0yji3nb75-poppler-glib-0.65.0-dev...
+/nix/store/qz29b2zg7vlzrlm4l1548qx4si305rbr-poppler-glib-0.65.0
 ```
