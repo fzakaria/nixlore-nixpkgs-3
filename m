@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 1.9.5 -> 1.10.0
-Date: Sun, 20 May 2018 23:07:31 +0000
-Message-ID: <40846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 1.9.5 -> 1.10.0
+Date: Sun, 20 May 2018 23:07:32 +0000
+Message-ID: <40846.patch.7ee4c550462f@nixpkgs.nixlore.dev>
+In-Reply-To: <40846@nixpkgs.nixlore.dev>
+References: <40846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40846/commits/7ee4c550462f73db40df60ac0f9152492706ea6f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,12 +30,25 @@ These checks were done:
 - found 1.10.0 with grep in /nix/store/ydny2lhs0idsg1hxzkgi198n9jn17rcw-mutt-1.10.0
 - directory tree listing: https://gist.github.com/2b53d5dc44b600872e77911ba7099e1c
 - du listing: https://gist.github.com/4caca5d9043a5281a6b192ebaf30065f
-
-
-meta.description for mutt is: '"A small but very powerful text-based mail client"'.
-
-cc @the-kenny @rnhmjoj for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40846
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index bbd56b188dfd..81cf4541222f 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mutt-${version}";
+-  version = "1.9.5";
++  version = "1.10.0";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${name}.tar.gz";
+-    sha256 = "0lsp72lm3cw490x7lhzia7h8f591bab2mr7qpscaj22fmrj7wqdz";
++    sha256 = "0nskymwr2cdapxlfv0ysz3bjwhb4kcvl5a3c39237k7r1vwva582";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
