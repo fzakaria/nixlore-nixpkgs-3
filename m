@@ -1,35 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Thomas Bach" <hacking@babibo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/nixos-generate-config: update search command
-Date: Sun, 20 May 2018 22:56:08 +0000
-Message-ID: <40844.patch.f234b4872c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] cassandra: 3.11.1 -> 3.11.2
+Date: Sun, 20 May 2018 22:56:09 +0000
+Message-ID: <40844.patch.c599bd8192e4@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/f234b4872c538a2edd330783ba232d583134e7ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/c599bd8192e4f81785b691d7830628952de25667
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8d5070e23203163afb6450a6d82fc59e0012580)
-Backport #39617
+(cherry picked from commit 53e3aa1539049d6e4603e47d7262d7928673ed9e)
+Backport #39595
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 4 ++--
+ pkgs/servers/nosql/cassandra/3.11.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 0e0744a52e42..6403b7e7dc70 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -577,8 +577,8 @@ $bootLoaderConfig
-   # Set your time zone.
-   # time.timeZone = "Europe/Amsterdam";
+diff --git a/pkgs/servers/nosql/cassandra/3.11.nix b/pkgs/servers/nosql/cassandra/3.11.nix
+index 4647260b1e28..f18b6256d3f0 100644
+--- a/pkgs/servers/nosql/cassandra/3.11.nix
++++ b/pkgs/servers/nosql/cassandra/3.11.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
  
--  # List packages installed in system profile. To search by name, run:
--  # \$ nix-env -qaP | grep wget
-+  # List packages installed in system profile. To search, run:
-+  # \$ nix search wget
-   # environment.systemPackages = with pkgs; [
-   #   wget vim
-   # ];
+ callPackage ./generic.nix (args // {
+-  version = "3.11.1";
+-  sha256 = "1vgh4ysnl4xg8g5v6zm78h3sq308r7s17ppbw0ck4bwyfnbddvkg";
++  version = "3.11.2";
++  sha256 = "0867i3irsji3qkjpp2s171xmjf2r8yhwzhs24ka8hljxv457f8p9";
+ })
