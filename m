@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils: build with dns query support
-Date: Sun, 20 May 2018 11:38:53 +0000
-Message-ID: <40796.c390474713@nixpkgs.nixlore.dev>
-In-Reply-To: <40796@nixpkgs.nixlore.dev>
-References: <40796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adding new package: pyre-check (untested)
+Date: Sun, 20 May 2018 11:41:30 +0000
+Message-ID: <40809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40796#issuecomment-390474713
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40809
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40796&attempt_id=2d259f19-4b2a-4247-8ae3-1e31cd387970)
+###### Motivation for this change
 
-Attempted: pciutils
+Adding pyre-check; a static analysis package for python 3.5+.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/sbin/setpci
-shrinking /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/sbin/lspci
-shrinking /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/lib/libpci.so.3.5.6
-gzipping man pages under /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/lib  /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/sbin
-patching script interpreter paths in /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6
-checking for references to /build in /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6...
-moving /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/sbin/* to /nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6/bin
-/nix/store/60fs46wk0a5qpp2w9y76zpjga43q9iyk-pciutils-3.5.6
-```
+###### Things done
+
+I haven't tested so far due to #40782 blocking me from testing my local nixpkgs repo.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40809
+base-commit: 430bfa5ae58fb462ca9142e622375baf4940ca5c
