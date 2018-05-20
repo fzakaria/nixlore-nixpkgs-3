@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librealsense: 2.11.0 -> 2.11.1
-Date: Sun, 20 May 2018 23:54:27 +0000
-Message-ID: <40851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librealsense: 2.11.0 -> 2.11.1
+Date: Sun, 20 May 2018 23:54:28 +0000
+Message-ID: <40851.patch.57c1075acc83@nixpkgs.nixlore.dev>
+In-Reply-To: <40851@nixpkgs.nixlore.dev>
+References: <40851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40851/commits/57c1075acc8331c6a38dbcacee2533096fd9c99d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 2.11.1 with grep in /nix/store/qyy6s8nbpifg33h0hvnpf3fizwdycpvz-librealsense-2.11.1
 - directory tree listing: https://gist.github.com/020e7e6cfc0e9cc89911d68349e47bc7
 - du listing: https://gist.github.com/dfc212b0151822573970980eb31f8289
-
-
-meta.description for librealsense is: '"A cross-platform library for Intel® RealSense™ depth cameras (D400 series and the SR300)"'.
-
-cc @brian-dawn for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40851
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/development/libraries/librealsense/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+index c61000066f4d..796954b356d1 100644
+--- a/pkgs/development/libraries/librealsense/default.nix
++++ b/pkgs/development/libraries/librealsense/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "librealsense-${version}";
+-  version = "2.11.0";
++  version = "2.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "IntelRealSense";
+     repo = "librealsense";
+     rev = "v${version}";
+-    sha256 = "11vzs2m6jh9v1xbffr2k541pymmih6g4w641mp8rll8qzqfh89i0";
++    sha256 = "1r27pdisg4hl4x23lrmykqfdc5agrc4pi161mhvzd1vjfkjrxbid";
+   };
+ 
+   buildInputs = [
