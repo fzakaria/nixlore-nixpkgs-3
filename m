@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neofetch: 4.0.0 -> 4.0.2
-Date: Sun, 20 May 2018 23:08:10 +0000
-Message-ID: <40847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neofetch: 4.0.0 -> 4.0.2
+Date: Sun, 20 May 2018 23:08:11 +0000
+Message-ID: <40847.patch.968cfd92f22e@nixpkgs.nixlore.dev>
+In-Reply-To: <40847@nixpkgs.nixlore.dev>
+References: <40847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40847/commits/968cfd92f22e518f279333b5f7637b762545ae4d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 4.0.2 with grep in /nix/store/3ys3zndn1cz0s05p84hn6djrzbb9pmlg-neofetch-4.0.2
 - directory tree listing: https://gist.github.com/33741fc29ddd44c6fb85d08f2f1a04d5
 - du listing: https://gist.github.com/ebad77e50a02ef38e4df2b5db0a93c4f
-
-
-meta.description for neofetch is: '"A fast, highly customizable system info script"'.
-
-cc @alibabzo @konimex for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40847
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/tools/misc/neofetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
+index cece77b8d3e6..af6c17433f11 100644
+--- a/pkgs/tools/misc/neofetch/default.nix
++++ b/pkgs/tools/misc/neofetch/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "neofetch-${version}";
+-  version = "4.0.0";
++  version = "4.0.2";
+   src = fetchFromGitHub {
+     owner = "dylanaraps";
+     repo = "neofetch";
+     rev = version;
+-    sha256 = "1ijg6fmrqjgn87899q8cpbir93hqrq4070wzm62s9nmggdgzx6mn";
++    sha256 = "0c0x05ca8lp74928nix4pvd243l95lav35r21mpkbagf72z284d2";
+   };
+ 
+   dontBuild = true;
