@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uncrustify: 0.66.1 -> 0.67
-Date: Sun, 20 May 2018 17:42:25 +0000
-Message-ID: <40825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uncrustify: 0.66.1 -> 0.67
+Date: Sun, 20 May 2018 17:42:26 +0000
+Message-ID: <40825.patch.130e3c1814ec@nixpkgs.nixlore.dev>
+In-Reply-To: <40825@nixpkgs.nixlore.dev>
+References: <40825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40825/commits/130e3c1814ec4303a2012e674fc89c3dc8fb8da2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.67 with grep in /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67
 - directory tree listing: https://gist.github.com/71da32610fd0c4196f8b0f19061ca051
 - du listing: https://gist.github.com/6af9737f25aad6d34b2ee37f3d3a056e
-
-
-meta.description for uncrustify is: '"Source code beautifier for C, C++, C#, ObjectiveC, D, Java, Pawn and VALA"'.
-
-cc @bjornfor for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40825
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/development/tools/misc/uncrustify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/uncrustify/default.nix b/pkgs/development/tools/misc/uncrustify/default.nix
+index 3cf707c6bebb..d85cd1a82164 100644
+--- a/pkgs/development/tools/misc/uncrustify/default.nix
++++ b/pkgs/development/tools/misc/uncrustify/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "uncrustify";
+-  version = "0.66.1";
++  version = "0.67";
+ 
+   src = fetchFromGitHub {
+     owner = product;
+     repo = product;
+     rev = name;
+-    sha256 = "1y69b0g07ksynf1fwfh5qqwmscxfbvs1yi3n3lbdd4vplb9zakyx";
++    sha256 = "0hf8c93aj1hjg6cc77x6p7nf7ddp8mn4b6a9gpcrvmx8w81afpd3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
