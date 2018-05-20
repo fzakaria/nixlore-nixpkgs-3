@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srtp: 2.1.0 -> 2.2.0
-Date: Sun, 20 May 2018 23:35:12 +0000
-Message-ID: <40849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srtp: 2.1.0 -> 2.2.0
+Date: Sun, 20 May 2018 23:35:13 +0000
+Message-ID: <40849.patch.0e8395b06017@nixpkgs.nixlore.dev>
+In-Reply-To: <40849@nixpkgs.nixlore.dev>
+References: <40849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40849/commits/0e8395b060179129a0fe4cc8f0a9f767f2cfdff2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,27 @@ These checks were done:
 - found 2.2.0 with grep in /nix/store/6zbhr84zjcsvn8rjngwyqlhy1592pbcm-libsrtp-2.2.0
 - directory tree listing: https://gist.github.com/87b0811e10da29e42c97917be0858d86
 - du listing: https://gist.github.com/2e969bdfee6739383f70f7509c074b3b
-
-
-meta.description for srtp is: '"Secure RTP (SRTP) Reference Implementation"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40849
-base-commit: b33e666b0aa9570d1859450ea4e9b60bbb3acc16
+ pkgs/development/libraries/srtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/srtp/default.nix b/pkgs/development/libraries/srtp/default.nix
+index 29ad55eb9d92..c9073fc0b7e7 100644
+--- a/pkgs/development/libraries/srtp/default.nix
++++ b/pkgs/development/libraries/srtp/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libsrtp-${version}";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "libsrtp";
+     rev = "v${version}";
+-    sha256 = "1q2rf1d2bsypdnw9k8ag6hrh9vbinfa504d1f42fdgdqw31d6lib";
++    sha256 = "1ac7xs1djb03j131f1gmqyfmrplblid9qqyxahs0shdy707r5ll6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
