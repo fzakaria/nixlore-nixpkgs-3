@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] praat: 6.0.38 -> 6.0.40
-Date: Sun, 20 May 2018 21:18:20 +0000
-Message-ID: <40836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] praat: 6.0.38 -> 6.0.40
+Date: Sun, 20 May 2018 21:18:21 +0000
+Message-ID: <40836.patch.46cfc374eb75@nixpkgs.nixlore.dev>
+In-Reply-To: <40836@nixpkgs.nixlore.dev>
+References: <40836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40836/commits/46cfc374eb75d0d415efb0667c08b72adbd4bfaf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,25 @@ These checks were done:
 - found 6.0.40 with grep in /nix/store/51k239kq3pb732lar9y4j996p8inmmzq-praat-6.0.40
 - directory tree listing: https://gist.github.com/48461f433362d4c7c4143942011a22d6
 - du listing: https://gist.github.com/621b0b6d55906c1ba560361af3d25bcb
-
-
-meta.description for praat is: '"Doing phonetics by computer"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40836
-base-commit: 10b4de1a8db1897dcebf9c2bf36418f15e10b321
+ pkgs/applications/audio/praat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+index ada12eefaf7e..8d49c49f0c6c 100644
+--- a/pkgs/applications/audio/praat/default.nix
++++ b/pkgs/applications/audio/praat/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "praat-${version}";
+-  version = "6.0.38";
++  version = "6.0.40";
+ 
+   src = fetchurl {
+     url = "https://github.com/praat/praat/archive/v${version}.tar.gz";
+-    sha256 = "1l01mdhd0kf6mnyrg8maydr56cpw4312gryk303kr0a4w0gwzhhc";
++    sha256 = "168qrrr59qxii265vba7pj6f61lzq5lk9c43zcda0wmmjp87bq1x";
+   };
+ 
+   configurePhase = ''
