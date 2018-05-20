@@ -1,18 +1,20 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xsslock: add module
-Date: Sat, 19 May 2018 22:52:52 +0000
-Message-ID: <40619.c390437845@nixpkgs.nixlore.dev>
-In-Reply-To: <40619@nixpkgs.nixlore.dev>
-References: <40619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m32edit and x32edit: init at 3.2
+Date: Sun, 20 May 2018 00:09:23 +0000
+Message-ID: <40666.rc189447797@nixpkgs.nixlore.dev>
+In-Reply-To: <40666.rc188977031@nixpkgs.nixlore.dev>
+References: <40666@nixpkgs.nixlore.dev> <40666.rc188977031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40619#issuecomment-390437845
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40666#discussion_r189447797
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce the error locally even under high load but the sequence of logged events is pretty much the same as on hydra. I guess it's a timing problem:  xlock activation is delayed a little.
-If my guess is correct, this will be fixed by changing the last line to
-` $machine->waitUntilSucceeds("pgrep xlock");` 
-It's pretty much trial and error with these hydra-only failures.
+> diff --git a/pkgs/applications/audio/M32edit/default.nix b/pkgs/applications/audio/M32edit/default.nix
+> @@ -0,0 +1,43 @@
+> +{ stdenv, fetchurl, lib, libX11, libXext, alsaLib, freetype }:
+> +# //   libStdCxx = stdenv.cc.cc.lib;
+
+done
