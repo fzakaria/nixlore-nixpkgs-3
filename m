@@ -1,39 +1,37 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] linux: 4.14.36 -> 4.14.37
-Date: Sun, 20 May 2018 22:55:59 +0000
-Message-ID: <40844.patch.2d7bc8072e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] linux-copperhead: 4.15.18.a -> 4.14.36.a
+Date: Sun, 20 May 2018 22:56:00 +0000
+Message-ID: <40844.patch.eafab96f0d63@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/2d7bc8072e1a0d4a8af21790529355c336e90d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/eafab96f0d63bfff23bc83337d8ddb4b34b8bf7e
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8efe41dfb226d95f6394475e0f027c0ac14989a3)
+The 4.15.x series is EOL'd, we should instead follow the LTS kernel
+
+(cherry picked from commit 4975378b2139f24b1368f44e9e3d44e34c3e48ad)
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index 47784e770127..d9aef3a21930 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+index 5685e6dd904d..dfe58119da26 100644
+--- a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
++++ b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+@@ -3,9 +3,9 @@
  with stdenv.lib;
  
- buildLinux (args // rec {
--  version = "4.14.36";
-+  version = "4.14.37";
+ let
+-  version = "4.15.18";
++  version = "4.14.36";
+   revision = "a";
+-  sha256 = "1wld16i3r06mqxwwkghsxnnivg1jpc6c15y9iclhdgl4srcs1qp6";
++  sha256 = "052ck8giy5nxy7871crhx6cdkgzzzpffdm8ilq1ys0rd3vldzl9b";
  
-   # branchVersion needs to be x.y
-   extraMeta.branch = concatStrings (intersperse "." (take 2 (splitString "." version)));
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0hxwd3kl5g7zrcl3b00nxdv0zjkmmfrk1i5v3hrjm0dmsw249qna";
-+    sha256 = "14lfj2vfxw36k8cbmzs280w4h81yz5xhlhq5550kww906vnyg5w1";
-   };
- } // (args.argsOverride or {}))
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
