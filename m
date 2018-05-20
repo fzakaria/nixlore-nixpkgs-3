@@ -1,19 +1,34 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adding new package: pyre-check (untested)
-Date: Sun, 20 May 2018 16:04:26 +0000
-Message-ID: <40809.c390492643@nixpkgs.nixlore.dev>
-In-Reply-To: <40809@nixpkgs.nixlore.dev>
-References: <40809@nixpkgs.nixlore.dev>
+Date: Sun, 20 May 2018 16:09:29 +0000
+Message-ID: <40809.rc189463354@nixpkgs.nixlore.dev>
+In-Reply-To: <40809.patch.90b135dd947b@nixpkgs.nixlore.dev>
+References: <40809@nixpkgs.nixlore.dev> <40809.patch.90b135dd947b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40809#issuecomment-390492643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40809#discussion_r189463354
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll have to add a `callPackage` invocation to this in `pkgs/top-level/all-packages.nix`.  Then you should be able to build it by cd'ing to the src tree and running:
+> diff --git a/pkgs/development/tools/pyre-check/default.nix b/pkgs/development/tools/pyre-check/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ ocaml makeWrapper ];
+> +
+> +  buildPhase = ''
+> +    ./scripts/setup.sh --local
+> +    make
+> +  '';
+
+Generally, we prefer to let the default `buildPhase` do its thing, since it will handle various debugging/parallelization flags, etc.  When we want it to do something non-standard, we do something like this:
 
 ```
-[~/src/nixpkgs] $ nix-build -A pyre-check
+preBuild = ''
+  ./scripts/setup.sh --local  
+'';
 ```
+(the default buildPhase will call make for you).  Though in this case it's probably more appropriate to put this as a `preConfigure` hook instead.
