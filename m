@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: 3.15.0 -> 3.15.1
-Date: Sun, 20 May 2018 17:23:49 +0000
-Message-ID: <40820.c390497609@nixpkgs.nixlore.dev>
-In-Reply-To: <40820@nixpkgs.nixlore.dev>
-References: <40820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.6.3 -> 0.6.4
+Date: Sun, 20 May 2018 17:24:45 +0000
+Message-ID: <40821.c390497668@nixpkgs.nixlore.dev>
+In-Reply-To: <40821@nixpkgs.nixlore.dev>
+References: <40821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40820#issuecomment-390497609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40821#issuecomment-390497668
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40820&attempt_id=2a2df00b-7a1b-4b7a-9d52-afabe0f20760)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40821&attempt_id=e7763232-81b5-4ad8-999f-92fd6530f739)
 
-Attempted: worker
+Attempted: xonsh
 
 Partial log (click to expand)
 ```
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/aa.pattern_rename.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/cd2flac.sh: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/cd2mp3.sh: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/cd2ogg.sh: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/cd2wav.sh: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/displaywrapper_worker: interpreter directive changed from " /bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/git_modified_files.sh: interpreter directive changed from " /bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/xeditor: interpreter directive changed from " /bin/bash" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/bash"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1/share/worker/scripts/xliwrapper_worker: interpreter directive changed from " /bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-/nix/store/aw4nqsd3vhmkr06zwk72sgy3g32lqk1j-worker-3.15.1
+tests/test_xoreutils.py ......                                           [ 99%]
+tests/aliases/test_source.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+None
+  [pytest] section in setup.cfg files is deprecated, use [tool:pytest] instead.
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+====== 3001 passed, 18 skipped, 4 deselected, 1 warnings in 40.49 seconds ======
+/nix/store/zdkhffpw9yfjkxi877mildima9kp7skm-xonsh-0.6.4
 ```
