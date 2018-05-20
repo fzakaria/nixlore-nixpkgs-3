@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udiskie: 1.7.3 -> 1.7.4
-Date: Sun, 20 May 2018 18:27:45 +0000
-Message-ID: <40830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.udiskie: 1.7.3 -> 1.7.4
+Date: Sun, 20 May 2018 18:27:46 +0000
+Message-ID: <40830.patch.27777ed27596@nixpkgs.nixlore.dev>
+In-Reply-To: <40830@nixpkgs.nixlore.dev>
+References: <40830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40830/commits/27777ed2759623f77e6b3c2ff300e453ef6c70b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,12 +36,27 @@ These checks were done:
 - found 1.7.4 with grep in /nix/store/y1i5v63y71myq5wcb6dyzb9g2snryf69-udiskie-1.7.4
 - directory tree listing: https://gist.github.com/b8c058b519fdc73cbd6a8b7062bb7dea
 - du listing: https://gist.github.com/befb311e40dbd18617e2b11abb41bf1e
-
-
-meta.description for python27Packages.udiskie is: '"Removable disk automounter for udisks"'.
-
-cc @AndersonTorres for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40830
-base-commit: b7ba5dec0d8027980012227e32855d71f0fa888d
+ pkgs/applications/misc/udiskie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
+index ea79e29ff020..8c6dfe247724 100644
+--- a/pkgs/applications/misc/udiskie/default.nix
++++ b/pkgs/applications/misc/udiskie/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPythonApplication rec {
+   name = "udiskie-${version}";
+-  version = "1.7.3";
++  version = "1.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "coldfix";
+     repo = "udiskie";
+     rev = version;
+-    sha256 = "1yv1faq81n3vspf3jprcs5v21l2fchy3m3pc7lk8jb0xqlnh60x4";
++    sha256 = "0r3m8y6ppkl8p1lhr89sfk9v2la1zn0rbmr6hy860j7b22yvnkrn";
+   };
+ 
+   buildInputs = [
