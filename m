@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pari: 2.9.4 -> 2.9.5
-Date: Sun, 20 May 2018 21:57:27 +0000
-Message-ID: <40839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pari: 2.9.4 -> 2.9.5
+Date: Sun, 20 May 2018 21:57:28 +0000
+Message-ID: <40839.patch.76b022f5e963@nixpkgs.nixlore.dev>
+In-Reply-To: <40839@nixpkgs.nixlore.dev>
+References: <40839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40839/commits/76b022f5e9630becaeb8e82073ce01a5f38371e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,25 @@ These checks were done:
 - found 2.9.5 with grep in /nix/store/18hjz56shfnp00r1pgslfy3zci2wk6m9-pari-2.9.5
 - directory tree listing: https://gist.github.com/63c5da24ace1d863b434a462fc0d0123
 - du listing: https://gist.github.com/d275cd2f3b274f52576dbab1bf9ebc9c
-
-
-meta.description for pari is: '"Computer algebra system for high-performance number theory computations"'.
-
-cc @ertes @7c6f434c @AndersonTorres for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40839
-base-commit: bc309f5c57ebfff399d0488aa19ef1b6ec1d7088
+ pkgs/applications/science/math/pari/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+index 8c24881f2152..07c6af0926d6 100644
+--- a/pkgs/applications/science/math/pari/default.nix
++++ b/pkgs/applications/science/math/pari/default.nix
+@@ -8,11 +8,11 @@ assert withThread -> libpthreadstubs != null;
+ stdenv.mkDerivation rec {
+ 
+   name = "pari-${version}";
+-  version = "2.9.4";
++  version = "2.9.5";
+ 
+   src = fetchurl {
+     url = "http://pari.math.u-bordeaux.fr/pub/pari/unix/${name}.tar.gz";
+-    sha256 = "0ir6m3a8r46md5x6zk4xf159qra7aqparby9zk03k81hjrrxr72g";
++    sha256 = "05z6y5iwdzcdggbrkic9cy9vy9wmk5qxc21cb4lqnbqxnhjihibb";
+   };
+ 
+   buildInputs = [
