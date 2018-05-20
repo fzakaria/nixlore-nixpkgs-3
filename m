@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-env_-qas_fails_with_"error:_attribute_=E2=80=98glibc?= =?utf-8?q?=E2=80=99_missing"?=
-Date: Fri, 18 May 2018 22:59:33 +0000
-Message-ID: <36848.closed.1526684373@nixpkgs.nixlore.dev>
-In-Reply-To: <36848@nixpkgs.nixlore.dev>
-References: <36848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
+Date: Sun, 20 May 2018 17:33:09 +0000
+Message-ID: <36948.c390498195@nixpkgs.nixlore.dev>
+In-Reply-To: <36948@nixpkgs.nixlore.dev>
+References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36848
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-390498195
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Doing this would make everything that needs on `libgcc_s.so` depend on gcc, right? Shouldn't we have a libgcc package like pretty much every other distribution to avoid this?
