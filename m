@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncrustify: 0.66.1 -> 0.67
-Date: Sun, 20 May 2018 17:55:05 +0000
-Message-ID: <40825.c390499501@nixpkgs.nixlore.dev>
-In-Reply-To: <40825@nixpkgs.nixlore.dev>
-References: <40825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2017 -> 2017-final
+Date: Sun, 20 May 2018 17:56:10 +0000
+Message-ID: <40826.c390499555@nixpkgs.nixlore.dev>
+In-Reply-To: <40826@nixpkgs.nixlore.dev>
+References: <40826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40825#issuecomment-390499501
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826#issuecomment-390499555
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40825&attempt_id=f933d85a-7001-4663-b29b-1c6f3ef52909)
+CC @vcunat @veprbl I've tested this and built it on NixOS and on a single-user enterprise linux installation with a non-standard nix-store path; both appear to be working.  I was initially trying to just go straight to `texlive-2018` with a full pkgs upgrade, but ran into a bunch of problems and figured I'd get `texlive-2017` building from source again to shore up my knowledge on this process.
 
-Attempted: uncrustify
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67/share/man/man1/uncrustify.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67
-shrinking /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67/bin/uncrustify
-gzipping man pages under /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67/bin
-patching script interpreter paths in /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67
-checking for references to /build in /nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67...
-/nix/store/k96qsfrnrv7wdps9i46pbfzwm4n0ml0x-uncrustify-0.67
-```
+I can understand not wanting to upgrade it and instead just going straight to `texlive-2018`; now that I have 2017 working I may give 2018 another shot, but without a stable mirror I'd need some help/coordination on pinning the source packages from CTAN.
