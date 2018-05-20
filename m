@@ -1,43 +1,41 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] notmuch: 0.26.1 -> 0.26.2
-Date: Sun, 20 May 2018 22:56:43 +0000
-Message-ID: <40844.patch.793f74a3d6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] spotify: 1.0.77.338.g758ebd78-41 -> 1.0.79.223.g92622cc2-21
+Date: Sun, 20 May 2018 22:56:44 +0000
+Message-ID: <40844.patch.31f7f31908c2@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/793f74a3d6d8eae93549f0dbf01f15ed19c67e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/31f7f31908c25173ea04e97a98a890331675d659
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #39727
-
-(cherry picked from commit eaf71dd33e8ec5836193f27717139be44c0ada3d)
+(cherry picked from commit 6cd06ae05b1f9abee685db5e6c6135934178d86a)
 ---
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index d89219cce5f3..13add2690db3 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -12,7 +12,7 @@
- with stdenv.lib;
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 87bf440ed4f3..324818736694 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -9,7 +9,7 @@ let
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+   # Be careful not to pick the testing version.
+-  version = "1.0.77.338.g758ebd78-41";
++  version = "1.0.79.223.g92622cc2-21";
  
- stdenv.mkDerivation rec {
--  version = "0.26.1";
-+  version = "0.26.2";
-   name = "notmuch-${version}";
- 
-   passthru = {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   deps = [
+     alsaLib
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "http://notmuchmail.org/releases/${name}.tar.gz";
--    sha256 = "0dx8nhdmkaqabxcgxfa757m99fi395y76h9ynx8539yh9m7y9xyk";
-+    sha256 = "0fqf6wwvqlccq9qdnd0mky7fx0kbkczd28blf045s0vsvdjii70h";
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "1971jc0431pl8yixpl37ryl2l0pqdf0xjvkg59nqdwj3vbdx5606";
++    sha256 = "1x1rpprzin4cmz1spzw036b4phd0yk1v7idlrcy4pkv97b4g5dw6";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ dpkg makeWrapper ];
