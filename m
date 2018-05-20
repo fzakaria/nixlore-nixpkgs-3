@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m32edit and x32edit: init at 3.2
-Date: Sun, 20 May 2018 20:40:40 +0000
-Message-ID: <40666.c390510797@nixpkgs.nixlore.dev>
-In-Reply-To: <40666@nixpkgs.nixlore.dev>
-References: <40666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Carnix: 0.7.2 -> 0.8.10
+Date: Sun, 20 May 2018 21:15:47 +0000
+Message-ID: <40587.c390513376@nixpkgs.nixlore.dev>
+In-Reply-To: <40587@nixpkgs.nixlore.dev>
+References: <40587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40666#issuecomment-390510797
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40587#issuecomment-390513376
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon could you rename the attribute to `m32edit` (we don't use uppercase)?
+How did you generate the current list? If we feed in a list of packages, we have in nixpkgs, it should good enough.
+
+**UPDATE** I can also take care of the documentation if it is clear to me how cratesIO is generated.
