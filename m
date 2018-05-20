@@ -1,16 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guidance for packaging packages providing Python bindings
-Date: Sun, 20 May 2018 23:35:27 +0000
-Message-ID: <40835.c390521467@nixpkgs.nixlore.dev>
-In-Reply-To: <40835@nixpkgs.nixlore.dev>
-References: <40835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.29.2 -> 0.29.3
+Date: Sun, 20 May 2018 23:45:13 +0000
+Message-ID: <40848.c390521970@nixpkgs.nixlore.dev>
+In-Reply-To: <40848@nixpkgs.nixlore.dev>
+References: <40848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-390521467
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40848#issuecomment-390521970
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used to just add ```pythonPath``` attribute to my derivation to achieve ```PYTHONPATH``` setting. It seems like this is now out of favour: https://github.com/NixOS/nixpkgs/commit/985f0ce15dc1e19a200959450dff8add32bdeac9
-I guess this new approach would require using ```pythonPackages.foo``` instead of ```foo```.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40848&attempt_id=eeb1a88a-5a1e-4a87-8d2e-b8f32d2e7ff0)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: metabase
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
