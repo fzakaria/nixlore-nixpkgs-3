@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerstat: 0.02.15 -> 0.02.16
-Date: Sun, 20 May 2018 21:21:10 +0000
-Message-ID: <40837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerstat: 0.02.15 -> 0.02.16
+Date: Sun, 20 May 2018 21:21:11 +0000
+Message-ID: <40837.patch.a5ff7dc43b67@nixpkgs.nixlore.dev>
+In-Reply-To: <40837@nixpkgs.nixlore.dev>
+References: <40837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40837/commits/a5ff7dc43b67cc2c20e262f88a91cb9116357533
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,24 @@ These checks were done:
 - found 0.02.16 with grep in /nix/store/r8r2fb581gxng6pkwyvbssyl3w21f2pg-powerstat-0.02.16
 - directory tree listing: https://gist.github.com/07ed4981848777e18cca2c072d0fb30c
 - du listing: https://gist.github.com/5766491662635d4a960a7cd3a4911db0
-
-
-meta.description for powerstat is: '"Laptop power measuring tool"'.
-
-cc @womfoo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40837
-base-commit: 10b4de1a8db1897dcebf9c2bf36418f15e10b321
+ pkgs/os-specific/linux/powerstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/powerstat/default.nix b/pkgs/os-specific/linux/powerstat/default.nix
+index 88151fca2f54..2d4d8f8266f7 100644
+--- a/pkgs/os-specific/linux/powerstat/default.nix
++++ b/pkgs/os-specific/linux/powerstat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "powerstat-${version}";
+-  version = "0.02.15";
++  version = "0.02.16";
+   src = fetchurl {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/powerstat/powerstat-${version}.tar.gz";
+-    sha256 = "0m8662qv77nzbwkdpydiz87kd75cjjajgp30j6mc5padyw65bxxx";
++    sha256 = "14sx37l40038sjygsnp95542fkbhhc911vd9k5rf85czmvndz29m";
+   };
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
