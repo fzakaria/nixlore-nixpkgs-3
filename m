@@ -1,35 +1,35 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] php56: 5.6.35 -> 5.6.36
-Date: Sun, 20 May 2018 22:56:17 +0000
-Message-ID: <40844.patch.85b7bd0ae03b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] php70: 7.0.29 -> 7.0.30
+Date: Sun, 20 May 2018 22:56:18 +0000
+Message-ID: <40844.patch.21b39d065197@nixpkgs.nixlore.dev>
 In-Reply-To: <40844@nixpkgs.nixlore.dev>
 References: <40844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/85b7bd0ae03ba9b68adbe8de02b486692146ca89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40844/commits/21b39d0651971ad8701f75df07b1b6b1a5ca1a9c
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: http://www.php.net/ChangeLog-5.php#5.6.36
-(cherry picked from commit 51190e4d8c2f83aeb7da135f179997268ca1184f)
+Changelog: http://www.php.net/ChangeLog-7.php#7.0.30
+(cherry picked from commit bd547f6688e75b45278a0d5b28a4dae1762c4728)
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 7cb9b4dea7f6..b128224e6b7a 100644
+index b128224e6b7a..a5afd5878f56 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -338,8 +338,8 @@ let
- 
- in {
-   php56 = generic {
--    version = "5.6.35";
--    sha256 = "14ivsxdny0s7qm9pf773pafs8xzlzzpmaz039lwymn11rblsfy7f";
-+    version = "5.6.36";
-+    sha256 = "0ahp9vk33dpsqgld0gg4npff67v0l39hs3wk5dm6h3lablzhwsk2";
+@@ -343,8 +343,8 @@ in {
    };
  
    php70 = generic {
+-    version = "7.0.29";
+-    sha256 = "1g1z1nhnmq0idsb9rfb46cdddfimaacw3yal291i2ypzqpal54cq";
++    version = "7.0.30";
++    sha256 = "0l0bhnlgxmfl7mrdykmxfl53simxsksdcnbg5ymqz6r31i03hgr1";
+   };
+ 
+   php71 = generic {
