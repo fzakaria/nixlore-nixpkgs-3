@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.29.2 -> 0.29.3
-Date: Sun, 20 May 2018 23:30:04 +0000
-Message-ID: <40848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.29.2 -> 0.29.3
+Date: Sun, 20 May 2018 23:30:05 +0000
+Message-ID: <40848.patch.4c3e7993b7f0@nixpkgs.nixlore.dev>
+In-Reply-To: <40848@nixpkgs.nixlore.dev>
+References: <40848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40848/commits/4c3e7993b7f0465fd65a4c7138074cacb3840fa6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +24,25 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/986f43a4bd9effc51da98989246f0267
 - du listing: https://gist.github.com/cec3ac2b5a9a0226fbb8653fbe98ce5e
-
-
-meta.description for metabase is: '"The easy, open source way for everyone in your company to ask questions and learn from data."'.
-
-cc @schneefux @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40848
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index f329b1088499..588f1dda50cc 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "metabase-${version}";
+-  version = "0.29.2";
++  version = "0.29.3";
+ 
+   src = fetchurl {
+     url = "http://downloads.metabase.com/v${version}/metabase.jar";
+-    sha256 = "02cba755mfim8q403gj02ggc0gg4ckcyalxkw09k0jqi5irdi4h1";
++    sha256 = "18yvjxlgdbg7h7ipj1wlic5m0gv5s2943c72shs44jvic6g42pzv";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
