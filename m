@@ -1,17 +1,31 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: wrap with cc-wrapper to provide location of headers
-Date: Sun, 20 May 2018 01:29:28 +0000
-Message-ID: <40746.c390450993@nixpkgs.nixlore.dev>
-In-Reply-To: <40746@nixpkgs.nixlore.dev>
-References: <40746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] s-tar: init at 1.5.3
+Date: Sun, 20 May 2018 01:29:54 +0000
+Message-ID: <40771.c390451014@nixpkgs.nixlore.dev>
+In-Reply-To: <40771@nixpkgs.nixlore.dev>
+References: <40771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40746#issuecomment-390450993
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40771#issuecomment-390451014
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no familiarity with the nix cross infrastructure, though it seems like it's been getting a lot of work lately. Maybe have a look at the commit logs for cc-wrapper to find someone to ask?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40771&attempt_id=b2fcb742-e966-4abd-a5e9-f66ca107e7ba)
 
-I think it would be great if rust-bindgen Just Worked when the target machine differs from the host, but support for the common (non-cross) case would be a good start. I have no idea if the rust infrastructure (old or new) handles crosscompilation at all yet; @P-E-Meunier might know more about that.
+Attempted: standard-tar
+
+Partial log (click to expand)
+```
+shrinking /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/bin/star
+shrinking /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/bin/star_sym
+shrinking /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/bin/tartest
+gzipping man pages under /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/lib  /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/bin
+patching script interpreter paths in /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3
+/nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/share/doc/star/testscripts/mk: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3/share/doc/star/testscripts/mk2: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/q9smcccapcnh3m0rzkzrynz8hx58z0a8-star-1.5.3...
+```
