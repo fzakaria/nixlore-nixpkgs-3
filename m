@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iasl: 20180313 -> 20180508
-Date: Mon, 21 May 2018 11:29:35 +0000
-Message-ID: <40856.closed.1526902175@nixpkgs.nixlore.dev>
-In-Reply-To: <40856@nixpkgs.nixlore.dev>
-References: <40856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dont test enclosed exceptions
+Date: Mon, 21 May 2018 11:30:55 +0000
+Message-ID: <40824.merged.1526902255@nixpkgs.nixlore.dev>
+In-Reply-To: <40824@nixpkgs.nixlore.dev>
+References: <40824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40856
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40824
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5f6c0dd00a4f140829928d1900fca9d4469319c2.
