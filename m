@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pypcap: 1.2.0 -> 1.2.2
-Date: Mon, 21 May 2018 18:48:15 +0000
-Message-ID: <40882.c390746652@nixpkgs.nixlore.dev>
-In-Reply-To: <40882@nixpkgs.nixlore.dev>
-References: <40882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeronet: init at 0.6.2
+Date: Mon, 21 May 2018 18:48:37 +0000
+Message-ID: <40883.rc189679933@nixpkgs.nixlore.dev>
+In-Reply-To: <40883.patch.0ea1979f0bdd@nixpkgs.nixlore.dev>
+References: <40883@nixpkgs.nixlore.dev> <40883.patch.0ea1979f0bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40882#issuecomment-390746652
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40883#discussion_r189679933
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40882&attempt_id=df77b241-a14b-407c-bde5-71644e48cb19)
+> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sha256 = "0v19jjirkyv8hj2yfdj0c40zwynn51h2bj4issn5blr95vhfm8s7";
+> +  };
+> +
+> +  propagatedBuildInputs = [ msgpack gevent ];
+> +
+> +  format = "other";
+> + 
+> +  buildPhase = "python -O -m compileall .";
 
-Attempted: python2.pkgs.pypcap, python3.pkgs.pypcap
-
-Partial log (click to expand)
-```
-writing manifest file 'pypcap.egg-info/SOURCES.txt'
-running build_ext
-copying build/lib.linux-aarch64-3.6/pcap.cpython-36m-aarch64-linux-gnu.so ->
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/fj7w6cvr0z19kznak3ibq4d9sldb0ipq-python2.7-pypcap-1.2.2
-/nix/store/w7ynswg215z254v1qgg7mpd57g7ykcr9-python3.6-pypcap-1.2.2
-```
+`${python.interpreter}` instead of `python`
