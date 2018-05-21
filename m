@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debootstrap: 1.0.98 -> 1.0.99
-Date: Mon, 21 May 2018 03:18:51 +0000
-Message-ID: <40863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debootstrap: 1.0.98 -> 1.0.99
+Date: Mon, 21 May 2018 03:18:52 +0000
+Message-ID: <40863.patch.20ef1643dd84@nixpkgs.nixlore.dev>
+In-Reply-To: <40863@nixpkgs.nixlore.dev>
+References: <40863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40863/commits/20ef1643dd8469bcf82b5579e61b1c1c9a3f42bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 1.0.99 with grep in /nix/store/nnih8xgijkbs82f7xig7q615m9nm8vbd-debootstrap-1.0.99
 - directory tree listing: https://gist.github.com/1c31f499b4a365254573c6c37df9e41c
 - du listing: https://gist.github.com/bb42785bdce49536fc4aec7913c57bdf
-
-
-meta.description for debootstrap is: '"Tool to create a Debian system in a chroot"'.
-
-cc @marcweber for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40863
-base-commit: 3995b586a5c1b9122212bdc3837f6da54a8b5667
+ pkgs/tools/misc/debootstrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
+index 0ed883bf342b..22bf8340156c 100644
+--- a/pkgs/tools/misc/debootstrap/default.nix
++++ b/pkgs/tools/misc/debootstrap/default.nix
+@@ -4,13 +4,13 @@
+ # There is also cdebootstrap now. Is that easier to maintain?
+ stdenv.mkDerivation rec {
+   name = "debootstrap-${version}";
+-  version = "1.0.98";
++  version = "1.0.99";
+ 
+   src = fetchurl {
+     # git clone git://git.debian.org/d-i/debootstrap.git
+     # I'd like to use the source. However it's lacking the lanny script ? (still true?)
+     url = "mirror://debian/pool/main/d/debootstrap/debootstrap_${version}.tar.gz";
+-    sha256 = "07wfvjhzc5schhpn1dkvhwbi115yn4f1q99g0g39m79bbyxm50d8";
++    sha256 = "1plw53zghiykddj77s5jk10ncx82cgrkk798p909yydhcghnvcsb";
+   };
+ 
+   buildInputs = [ dpkg gettext gawk perl ];
