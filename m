@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flatpak: add flatpak's XDG_DATA_DIRS to the environment
-Date: Mon, 21 May 2018 15:18:52 +0000
-Message-ID: <40881.r121836824@nixpkgs.nixlore.dev>
-In-Reply-To: <40881@nixpkgs.nixlore.dev>
-References: <40881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] electrum and electron-cash: add support for btchip library
+Date: Mon, 21 May 2018 15:26:27 +0000
+Message-ID: <40816.c390688478@nixpkgs.nixlore.dev>
+In-Reply-To: <40816@nixpkgs.nixlore.dev>
+References: <40816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40881#pullrequestreview-121836824
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40816#issuecomment-390688478
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+See Failure above. This needs resolved before we can merge.
