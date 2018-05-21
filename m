@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeronet: init at 0.6.2
-Date: Mon, 21 May 2018 20:47:44 +0000
-Message-ID: <40883.c390777661@nixpkgs.nixlore.dev>
-In-Reply-To: <40883@nixpkgs.nixlore.dev>
-References: <40883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update Geary to 0.12.2 from master
+Date: Mon, 21 May 2018 20:48:05 +0000
+Message-ID: <40845.c390777754@nixpkgs.nixlore.dev>
+In-Reply-To: <40845@nixpkgs.nixlore.dev>
+References: <40845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40883#issuecomment-390777661
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40845#issuecomment-390777754
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, maybe we'll get ZeroNet here soon.
-You can probably for the most part copy this other [zeronet commit](https://github.com/NixOS/nixpkgs/pull/31910/files) for the module.
-`pkgs/applications/networking/p2p` should be fine as it is, `pkgs/servers` is more for inbound network facing packages.
+I do not use `nix-env` but I would think it would remember which channel you used for installing which package. Maybe ask on irc.
