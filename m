@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.0.5 -> 1.0.7
-Date: Mon, 21 May 2018 09:31:00 +0000
-Message-ID: <40872.c390603298@nixpkgs.nixlore.dev>
-In-Reply-To: <40872@nixpkgs.nixlore.dev>
-References: <40872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala: 0.36, 0.38 and 0.40 update point releases
+Date: Mon, 21 May 2018 09:31:53 +0000
+Message-ID: <40873.c390603476@nixpkgs.nixlore.dev>
+In-Reply-To: <40873@nixpkgs.nixlore.dev>
+References: <40873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40872#issuecomment-390603298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40873#issuecomment-390603476
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40872&attempt_id=94920e9b-86c7-4981-8a3e-be59e71cbbd3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40873&attempt_id=bb85c0c5-2e0b-40d5-9ddc-4caef9fc573b)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: fwupd
+Attempted: vala
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9/lib  /nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9/bin
+patching script interpreter paths in /nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9
+/nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9/bin/vala-gen-introspect-0.38: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9...
+shrinking RPATHs of ELF executables and libraries in /nix/store/x7ca44p4qrskvs75dn523xp63m9plxd8-vala-0.38.9-devdoc
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/x7ca44p4qrskvs75dn523xp63m9plxd8-vala-0.38.9-devdoc
+checking for references to /build in /nix/store/x7ca44p4qrskvs75dn523xp63m9plxd8-vala-0.38.9-devdoc...
+/nix/store/n1fmc7d3f6hbjpmys3dsyhsk95xjbvjy-vala-0.38.9
 ```
