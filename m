@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos activation: update-users-groups.pl memory leak
-Date: Sun, 20 May 2018 23:23:41 +0000
-Message-ID: <40632.closed.1526858621@nixpkgs.nixlore.dev>
-In-Reply-To: <40632@nixpkgs.nixlore.dev>
-References: <40632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.parity-ui: 0.1.1 -> 0.2.1
+Date: Mon, 21 May 2018 02:03:21 +0000
+Message-ID: <40647.c390533596@nixpkgs.nixlore.dev>
+In-Reply-To: <40647@nixpkgs.nixlore.dev>
+References: <40647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40632
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40647#issuecomment-390533596
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested. Working for me.
