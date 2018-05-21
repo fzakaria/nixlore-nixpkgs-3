@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180512 -> 20180519
-Date: Mon, 21 May 2018 04:09:55 +0000
-Message-ID: <40866.c390548115@nixpkgs.nixlore.dev>
-In-Reply-To: <40866@nixpkgs.nixlore.dev>
-References: <40866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.12.1 -> 9.12.1-P2
+Date: Mon, 21 May 2018 04:11:21 +0000
+Message-ID: <40867.c390548275@nixpkgs.nixlore.dev>
+In-Reply-To: <40867@nixpkgs.nixlore.dev>
+References: <40867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40866#issuecomment-390548115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40867#issuecomment-390548275
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40866&attempt_id=efe54e9e-230c-4a50-b35d-e4d41427cf86)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40867&attempt_id=87ae771b-60a0-4d73-a46f-4437b199c592)
 
-Attempted: chirp
+Attempted: bind
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519/bin
-patching script interpreter paths in /nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519
-/nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/vhz9s1dzzbndz032dysnixj8mxyfl30s-python-2.7.14/bin/python"
-/nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/vhz9s1dzzbndz032dysnixj8mxyfl30s-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519...
-/nix/store/q14nwvlmk6py82nxrc0bsyrmzjim46ia-chirp-daily-20180519
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/59cbs4g6217k735drkjn1b2lnj2rw7zd-bind-9.12.1-P2-dnsutils/bin
+patching script interpreter paths in /nix/store/59cbs4g6217k735drkjn1b2lnj2rw7zd-bind-9.12.1-P2-dnsutils
+checking for references to /build in /nix/store/59cbs4g6217k735drkjn1b2lnj2rw7zd-bind-9.12.1-P2-dnsutils...
+shrinking RPATHs of ELF executables and libraries in /nix/store/gz5kkmif9jjsgkx33z165x9yyxnjv0w7-bind-9.12.1-P2-host
+shrinking /nix/store/gz5kkmif9jjsgkx33z165x9yyxnjv0w7-bind-9.12.1-P2-host/bin/host
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gz5kkmif9jjsgkx33z165x9yyxnjv0w7-bind-9.12.1-P2-host/bin
+patching script interpreter paths in /nix/store/gz5kkmif9jjsgkx33z165x9yyxnjv0w7-bind-9.12.1-P2-host
+checking for references to /build in /nix/store/gz5kkmif9jjsgkx33z165x9yyxnjv0w7-bind-9.12.1-P2-host...
 ```
