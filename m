@@ -1,27 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeronet: init at 0.6.2
-Date: Mon, 21 May 2018 19:04:35 +0000
-Message-ID: <40883.rc189684018@nixpkgs.nixlore.dev>
-In-Reply-To: <40883.rc189680070@nixpkgs.nixlore.dev>
-References: <40883@nixpkgs.nixlore.dev> <40883.rc189680070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom: 1.27.0 -> 1.27.1, atom-beta: 1.24.0-beta3 -> 1.28.0-beta1
+Date: Mon, 21 May 2018 19:05:36 +0000
+Message-ID: <40886.c390751366@nixpkgs.nixlore.dev>
+In-Reply-To: <40886@nixpkgs.nixlore.dev>
+References: <40886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40883#discussion_r189684018
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40886#issuecomment-390751366
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/share
-> +    cp -r plugins src tools *.py $out/share/
-> +  '';
-> +
-> +  # Wrap the main executable and set the log and data dir to something out of
-> +  # the store
-> +  fixupPhase = ''
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40886&attempt_id=ea5b87b7-916d-4b1a-9484-32161341cad0)
 
-But there shouldn't be any, as I am using `format="other"`. Or should I move it to postFixup anyway?
+The following builds were skipped because they don't evaluate on aarch64-linux: atom
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
