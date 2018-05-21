@@ -1,26 +1,17 @@
-From: "agreif" <agreif@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mail tool cannot find opensmtpd sendmail
-Date: Mon, 21 May 2018 07:09:55 +0000
-Message-ID: <40871.c390572079@nixpkgs.nixlore.dev>
-In-Reply-To: <40871@nixpkgs.nixlore.dev>
-References: <40871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pari: 2.9.4 -> 2.9.5
+Date: Mon, 21 May 2018 07:15:21 +0000
+Message-ID: <40839.r121702240@nixpkgs.nixlore.dev>
+In-Reply-To: <40839@nixpkgs.nixlore.dev>
+References: <40839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40871#issuecomment-390572079
-X-GitHub-Login: agreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40839#pullrequestreview-121702240
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could solve the problem with wrapping sendmail myself:
+Approved.
 
-```
-  services.mail.sendmailSetuidWrapper = {
-    program = "sendmail";
-    source = "${pkgs.opensmtpd}/sbin/smtpctl";
-    setuid = false;
-    setgid = false;
-  };
-```
-
-But I leave this issue open, because I think it should happen after the installation of opensmtpd automaticaly ... or I misunderstand the concept?
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
