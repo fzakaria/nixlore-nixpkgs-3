@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: 2.26.1 -> 2.26.3
-Date: Mon, 21 May 2018 02:56:13 +0000
-Message-ID: <40862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: 2.26.1 -> 2.26.3
+Date: Mon, 21 May 2018 02:56:14 +0000
+Message-ID: <40862.patch.4558ba5b794c@nixpkgs.nixlore.dev>
+In-Reply-To: <40862@nixpkgs.nixlore.dev>
+References: <40862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40862/commits/4558ba5b794ca2c6897c1a845e3de208f2f9e8fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 2.26.3 with grep in /nix/store/s9li7cqcph7bvkplpnq8b32gqvn7hm41-feh-2.26.3
 - directory tree listing: https://gist.github.com/8a7c95c1c856e51ed0f4fab74284bffe
 - du listing: https://gist.github.com/6e5a4734d20a27553f39cb1b99cb0ac9
-
-
-meta.description for feh is: '"A light-weight image viewer"'.
-
-cc @viric @willibutz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40862
-base-commit: 3995b586a5c1b9122212bdc3837f6da54a8b5667
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index 96d4a397c909..eb7daf2797bf 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "feh-${version}";
+-  version = "2.26.1";
++  version = "2.26.3";
+ 
+   src = fetchurl {
+     url = "https://feh.finalrewind.org/${name}.tar.bz2";
+-    sha256 = "155clzkrzs7fh5nx924851di30hilcg16g192ldqqc12p5z5gikd";
++    sha256 = "08aagymgajcvciagwy2zdxhicvdfnjmd2xyx9bqjy7l1n16ydwrz";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
