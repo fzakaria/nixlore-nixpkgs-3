@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.0.5 -> 1.0.7
-Date: Mon, 21 May 2018 15:29:17 +0000
-Message-ID: <40872.c390689327@nixpkgs.nixlore.dev>
-In-Reply-To: <40872@nixpkgs.nixlore.dev>
-References: <40872@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
+Date: Mon, 21 May 2018 15:31:28 +0000
+Message-ID: <40878.c390690022@nixpkgs.nixlore.dev>
+In-Reply-To: <40878@nixpkgs.nixlore.dev>
+References: <40878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40872#issuecomment-390689327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-390690022
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/39792
+Is that supposed to be done for new windows? It works for me with new tabs, I think.
