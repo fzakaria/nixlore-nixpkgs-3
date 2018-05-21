@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.8.953 -> 0.8.997
-Date: Mon, 21 May 2018 00:11:44 +0000
-Message-ID: <40853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.8.953 -> 0.8.997
+Date: Mon, 21 May 2018 00:11:45 +0000
+Message-ID: <40853.patch.42fc5b797062@nixpkgs.nixlore.dev>
+In-Reply-To: <40853@nixpkgs.nixlore.dev>
+References: <40853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40853/commits/42fc5b7970625ed428994e5d7b877316b7192353
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.8.997 with grep in /nix/store/1rbrbn9h8ll5srwpv073578fcb0y930j-jackett-0.8.997
 - directory tree listing: https://gist.github.com/725e5ff70be355ede10316c73e49da01
 - du listing: https://gist.github.com/46fe05a40289b5eb82e68af6ef0dd0d0
-
-
-meta.description for jackett is: '"API Support for your favorite torrent trackers."'.
-
-cc @edwtjo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40853
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 2bbb46744405..ef4b82396937 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.8.953";
++  version = "0.8.997";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0jc7c0z315wh73b75fxz1ad2qy1z5nsvpr7iml4998k15sl7w7mi";
++    sha256 = "0a0viv3aw33kvj9z2fmqacvk2prv8dbdnk85b3xa4knp8cvsva6w";
+   };
+ 
+   buildInputs = [ makeWrapper ];
