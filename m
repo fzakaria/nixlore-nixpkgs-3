@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add nix->plist serialization functions
-Date: Mon, 21 May 2018 19:04:34 +0000
-Message-ID: <40508.c390751106@nixpkgs.nixlore.dev>
-In-Reply-To: <40508@nixpkgs.nixlore.dev>
-References: <40508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.asyncssh: init at 1.13.0
+Date: Mon, 21 May 2018 21:47:38 +0000
+Message-ID: <40527.c390793143@nixpkgs.nixlore.dev>
+In-Reply-To: <40527@nixpkgs.nixlore.dev>
+References: <40527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40508#issuecomment-390751106
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40527#issuecomment-390793143
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The extensions I added allow you to write arbitrary tags so no need to lose anything.
+@FRidh Can you check if this builds? I've made all requested changes and then some.
