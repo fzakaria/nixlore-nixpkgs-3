@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.0.5 -> 1.0.7
-Date: Mon, 21 May 2018 09:32:24 +0000
-Message-ID: <40872.c390603599@nixpkgs.nixlore.dev>
-In-Reply-To: <40872@nixpkgs.nixlore.dev>
-References: <40872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: unpin from old lua 5.1
+Date: Mon, 21 May 2018 09:39:13 +0000
+Message-ID: <40749.c390605105@nixpkgs.nixlore.dev>
+In-Reply-To: <40749@nixpkgs.nixlore.dev>
+References: <40749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40872#issuecomment-390603599
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40749#issuecomment-390605105
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40872&attempt_id=51c1aa92-ef72-4c6f-a667-39710aa92aa1)
+Thanks @orivej for catching this. The cause seems to be that `vimNox` is built from a patched source tree for vim 7.3 from 2012 which was never updated and seems to require lua 5.1. 
+(the resulting package's name is  `vim_configurable-8.1.0001` but it actually contains vim 7.3.315).
+Unfortuately there's no newer version for the source at the listed URL. 
 
-Attempted: fwupd
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/c0kv6l9y27zbbjm5ci4r1fqwnnvmk1w2-fwupd-1.0.7-man
-gzipping man pages under /nix/store/c0kv6l9y27zbbjm5ci4r1fqwnnvmk1w2-fwupd-1.0.7-man/share/man/
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/c0kv6l9y27zbbjm5ci4r1fqwnnvmk1w2-fwupd-1.0.7-man
-checking for references to /build in /nix/store/c0kv6l9y27zbbjm5ci4r1fqwnnvmk1w2-fwupd-1.0.7-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/0xg77k6wq5gr9smn58b37ds3l46dab1v-fwupd-1.0.7-installedTests
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/0xg77k6wq5gr9smn58b37ds3l46dab1v-fwupd-1.0.7-installedTests
-checking for references to /build in /nix/store/0xg77k6wq5gr9smn58b37ds3l46dab1v-fwupd-1.0.7-installedTests...
-/nix/store/9rjrjqvpkwqr6nyr2msvh7f1xjqcpwna-fwupd-1.0.7
-```
+I'll pin `vimNox` to old lua for now but we should either update it or drop  from nixpkgs. And apparently no one has been interested in this package enough to update it since 2012...
