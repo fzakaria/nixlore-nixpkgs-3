@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flatpak: add flatpak's XDG_DATA_DIRS to the environment
-Date: Mon, 21 May 2018 22:29:56 +0000
-Message-ID: <40881.c390802374@nixpkgs.nixlore.dev>
-In-Reply-To: <40881@nixpkgs.nixlore.dev>
-References: <40881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use requireFile for impure XCode dependency
+Date: Mon, 21 May 2018 22:33:03 +0000
+Message-ID: <40897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40881#issuecomment-390802374
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40897
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you refactor it to use ```environment.profiles``` instead?
-
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/environment.nix#L26
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40897
+base-commit: c75975434e2976d854ca63b3566a2cc8302f554e
