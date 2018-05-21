@@ -1,26 +1,31 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gn: Incorrect hash for fix-gn-bootstrap.patch
-Date: Mon, 21 May 2018 20:31:54 +0000
-Message-ID: <40891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.8.3 -> 0.9.0
+Date: Mon, 21 May 2018 20:34:58 +0000
+Message-ID: <40890.c390774242@nixpkgs.nixlore.dev>
+In-Reply-To: <40890@nixpkgs.nixlore.dev>
+References: <40890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40891
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40890#issuecomment-390774242
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building gn on master:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40890&attempt_id=a892f15c-ecbf-4541-b170-2ff245f2b091)
 
+Attempted: restic
+
+Partial log (click to expand)
 ```
-trying https://raw.githubusercontent.com/Eloston/ungoogled-chromium/master/resources/patches/ungoogled-chromium/macos/fix-gn-bootstrap.patch
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   830  100   830    0     0   6194      0 --:--:-- --:--:-- --:--:--  6194
-fixed-output derivation produced path '/mnt/home/sw/nix/store/2achfpz950qic63sbzs6dq7njv73mz87-fix-gn-bootstrap.patch' with sha256 hash '1rmkn7993z6klqqd2khnwxrkfn49m9hjahdzc6s22w2h4g91l2v5' instead of the expected hash '1h8jgxznm7zrxlzb4wcfx4zx4lyvfrmpd0r7cd7h0s23wn8ibb3a'
+shrinking /nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin/bin/restic
+cannot find section .dynamic
+gzipping man pages under /nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin/share/man/
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin/bin
+patching script interpreter paths in /nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin
+checking for references to /build in /nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin...
+cannot find section .dynamic
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+/nix/store/3cq2wgiwh21ki90qghwnslqkpliz6x5n-restic-0.9.0-bin
 ```
-
-Looks like this is downloading the master version of the patch.  Changing the url (in pkgs/development/tools/build-managers/gn/default.nix) to the previous fixed version fixes the problem: `https://raw.githubusercontent.com/Eloston/ungoogled-chromium/3375fbc7b865dafe1230431a1e3f9bffd27ec184/resources/patches/ungoogled-chromium/macos/fix-gn-bootstrap.patch`.  However, I'm not sure if the newer version of the patch is preferred.  Either way, this should be changed to download from a release, not the master branch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40891
