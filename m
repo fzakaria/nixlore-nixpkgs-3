@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcutil: 0.8.6 -> 0.9.0
-Date: Mon, 21 May 2018 03:32:13 +0000
-Message-ID: <40864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcutil: 0.8.6 -> 0.9.0
+Date: Mon, 21 May 2018 03:32:14 +0000
+Message-ID: <40864.patch.15bcea5f9285@nixpkgs.nixlore.dev>
+In-Reply-To: <40864@nixpkgs.nixlore.dev>
+References: <40864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40864/commits/15bcea5f9285125df1863ec3a0714f4fde6f1e2e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.9.0 with grep in /nix/store/xlxjnfwwcwkhzkpg2qwxz5j5gbh4csnk-ddcutil-0.9.0
 - directory tree listing: https://gist.github.com/39ac3ce627e1198f84287e5a42257663
 - du listing: https://gist.github.com/b896a17a17dd52041097af423a55aea6
-
-
-meta.description for ddcutil is: '"Query and change Linux monitor settings using DDC/CI and USB"'.
-
-cc @rnhmjoj for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40864
-base-commit: 3995b586a5c1b9122212bdc3837f6da54a8b5667
+ pkgs/tools/misc/ddcutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index 052f52e2ebd4..e5af0c8d7263 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ddcutil-${version}";
+-  version = "0.8.6";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "rockowitz";
+     repo   = "ddcutil";
+     rev    = "v${version}";
+-    sha256 = "1c4cl9cac90xf9rap6ss2d4yshcmhdq8pdfjz3g4cns789fs1vcf";
++    sha256 = "1lcn3jbhpcm6ixp24vsfnk1v0qi0fjkkf57f4grs1wg148s3jpvc";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
