@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares: 3.1.12 -> 3.2.0
-Date: Mon, 21 May 2018 04:26:56 +0000
-Message-ID: <40870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares: 3.1.12 -> 3.2.0
+Date: Mon, 21 May 2018 04:26:57 +0000
+Message-ID: <40870.patch.8aad99b92fec@nixpkgs.nixlore.dev>
+In-Reply-To: <40870@nixpkgs.nixlore.dev>
+References: <40870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40870/commits/8aad99b92fec5c9c3f72a39c3c1043d5a9a3c47d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 3.2.0 with grep in /nix/store/zj062x5cqa9q77mddh01r14ia5ydfy4r-calamares-3.2.0
 - directory tree listing: https://gist.github.com/10cd4415ded3afaf27cce14adc67e5e7
 - du listing: https://gist.github.com/003ee89d5edc0dd858081d1bfefec1a4
-
-
-meta.description for calamares is: '"Distribution-independent installer framework"'.
-
-cc @manveru for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40870
-base-commit: c9ce4b2f200d25bb1d46428a5f64ec188f778e7c
+ pkgs/tools/misc/calamares/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index f66cc60c9267..5dba7744d7b3 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -7,12 +7,12 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "calamares";
+-  version = "3.1.12";
++  version = "3.2.0";
+ 
+   # release including submodule
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "0k59wnch2gmbsr5dh5swbjp4rkf5c1ml0n4sxf196wdasraismc6";
++    sha256 = "1i5q3hffjqi1id9kv8sixhddxd90d5qqmbc7gf5vf9m3c54pln64";
+   };
+ 
+   buildInputs = [
