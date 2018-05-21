@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: fix build with llvm 5.0.2 [18.03]
-Date: Mon, 21 May 2018 10:15:40 +0000
-Message-ID: <40672.c390613551@nixpkgs.nixlore.dev>
-In-Reply-To: <40672@nixpkgs.nixlore.dev>
-References: <40672@nixpkgs.nixlore.dev>
+Subject: Re: Guidance for packaging packages providing Python bindings
+Date: Mon, 21 May 2018 10:23:41 +0000
+Message-ID: <40835.c390615319@nixpkgs.nixlore.dev>
+In-Reply-To: <40835@nixpkgs.nixlore.dev>
+References: <40835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40672#issuecomment-390613551
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-390615319
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give that a try.
+a bit of explanation was given in https://github.com/NixOS/nixpkgs/pull/40470 (basically add a `py` output) and then use toPythonModule from python-packages.nix
