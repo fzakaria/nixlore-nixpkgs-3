@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csound: 6.10.0 -> 6.11.0
-Date: Mon, 21 May 2018 02:52:34 +0000
-Message-ID: <40860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csound: 6.10.0 -> 6.11.0
+Date: Mon, 21 May 2018 02:52:35 +0000
+Message-ID: <40860.patch.691e8e64c449@nixpkgs.nixlore.dev>
+In-Reply-To: <40860@nixpkgs.nixlore.dev>
+References: <40860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40860/commits/691e8e64c449925b59c577379f879943495ff287
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,12 +55,29 @@ These checks were done:
 - found 6.11.0 with grep in /nix/store/a8lvlqn930nsjmak9km1nj3xa51iclfy-csound-6.11.0
 - directory tree listing: https://gist.github.com/a9a7303309eb2e6e6ce70fc3f368e8af
 - du listing: https://gist.github.com/c8d61a997a4e56d47eab852cdae66f01
-
-
-meta.description for csound is: '"Sound design, audio synthesis, and signal processing system, providing facilities for music composition and performance on all major operating systems and platforms"'.
-
-cc @marcweber for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40860
-base-commit: 3995b586a5c1b9122212bdc3837f6da54a8b5667
+ pkgs/applications/audio/csound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
+index 191074eba27a..c8ac0a938efa 100644
+--- a/pkgs/applications/audio/csound/default.nix
++++ b/pkgs/applications/audio/csound/default.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "csound-${version}";
+-  version = "6.10.0";
++  version = "6.11.0";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "csound";
+     repo = "csound";
+     rev = version;
+-    sha256 = "1mak183y8bn097z9q3k7f1kwvawkngkc4ch9hv6gqhgfy1cjln8n";
++    sha256 = "1nnfl8dqvc5b3f94zbvdg6bxr2wlp7as78hb31awxmvfwwihpv18";
+   };
+ 
+   cmakeFlags = [ "-DBUILD_CSOUND_AC=0" ] # fails to find Score.hpp
