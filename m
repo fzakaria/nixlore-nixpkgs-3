@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qaP lists package that doesn't appear in <nixpkgs>
-Date: Mon, 21 May 2018 08:57:39 +0000
-Message-ID: <40865.c390595239@nixpkgs.nixlore.dev>
-In-Reply-To: <40865@nixpkgs.nixlore.dev>
-References: <40865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerstat: 0.02.15 -> 0.02.16
+Date: Mon, 21 May 2018 08:58:12 +0000
+Message-ID: <40837.merged.1526893092@nixpkgs.nixlore.dev>
+In-Reply-To: <40837@nixpkgs.nixlore.dev>
+References: <40837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40865#issuecomment-390595239
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40837
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`<nixpkgs>` points to `nixos-18.03.132405.ee80654b526`, which dos not have `openzwave`; you can use `<nixpkgs-unstable>` for the channel from `nix-channel --list`. Invoke the command with `sudo` to see the root channels name.
+Merged into master as 415f5ee000e173cf4b037418f24efa9540e8b741.
