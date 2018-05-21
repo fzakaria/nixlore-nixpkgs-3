@@ -1,15 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq_server: Don't use getconf optimization on non-Linux systems
-Date: Mon, 21 May 2018 01:34:43 +0000
-Message-ID: <40738.c390530471@nixpkgs.nixlore.dev>
-In-Reply-To: <40738@nixpkgs.nixlore.dev>
-References: <40738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irqbalance: 1.3.0 -> 1.4.0
+Date: Mon, 21 May 2018 01:40:57 +0000
+Message-ID: <40855.c390531122@nixpkgs.nixlore.dev>
+In-Reply-To: <40855@nixpkgs.nixlore.dev>
+References: <40855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40738#issuecomment-390530471
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40855#issuecomment-390531122
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, on staging it’s already implemented, and rabbitmq fixed to the single-binary getconf.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40855&attempt_id=1f3ccc4b-5192-4d29-81bb-a78a86b5c12e)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: irqbalance
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
