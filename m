@@ -1,40 +1,31 @@
-From: "Steell" <Steell@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env -qaP lists package that doesn't appear in <nixpkgs>
-Date: Mon, 21 May 2018 03:41:45 +0000
-Message-ID: <40865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcutil: 0.8.6 -> 0.9.0
+Date: Mon, 21 May 2018 03:43:53 +0000
+Message-ID: <40864.c390545313@nixpkgs.nixlore.dev>
+In-Reply-To: <40864@nixpkgs.nixlore.dev>
+References: <40864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40865
-X-GitHub-Login: Steell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40864#issuecomment-390545313
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I've added nixpkgs-unstable to my channel list, and nix-env is reporting that a package is there. But when I try to access the derivation via `import <nixpkgs> {}` the attribute isn't available.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40864&attempt_id=6184f225-ebd2-455c-a22f-9d26c837b54a)
 
-### Steps to reproduce
+The following builds were skipped because they don't evaluate on x86_64-darwin: ddcutil
+
+Partial log (click to expand)
 ```
-> nix-channel --list
-nixpkgs-unstable  https://nixos.org/channels/nixpkgs-unstable
 
-> nix-env -qaP openzwave
-nixos-unstable    openzwave-2018-04-04
-nixpkgs-unstable  openzwave-2018-04-04
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-> nix repl
-nix-repl> let p = import <nixpkgs> {}; in p.openzwave
-error: attribute 'openzwave' missing, at (string):1:33
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
-## Technical details
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.40, NixOS, 18.03.132336.ef74cafd3e5 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-18.03.132405.ee80654b526, nixos-unstable-18.09pre140588.beef7ae1b38"`
- - channels(stephen): `"nixpkgs-unstable-18.09pre140605.bc309f5c57e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40865
