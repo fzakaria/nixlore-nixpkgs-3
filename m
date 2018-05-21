@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heaptrack: 2018-01-28 -> 1.1.0
-Date: Mon, 21 May 2018 21:28:25 +0000
-Message-ID: <40894.c390788503@nixpkgs.nixlore.dev>
-In-Reply-To: <40894@nixpkgs.nixlore.dev>
-References: <40894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-du: init at 0.1.1
+Date: Mon, 21 May 2018 21:29:34 +0000
+Message-ID: <40896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40894#issuecomment-390788503
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40896
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40894&attempt_id=03373673-643e-43ef-8038-b5114db7012a)
+###### Motivation for this change
 
-Attempted: heaptrack
+package https://github.com/symphorien/nix-du
 
-Partial log (click to expand)
-```
-shrinking /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/lib/heaptrack/libheaptrack_preload.so
-shrinking /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/lib/heaptrack/libheaptrack_inject.so
-shrinking /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/lib/heaptrack/libexec/heaptrack_interpret
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/lib  /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/bin
-patching script interpreter paths in /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0
-/nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0/bin/heaptrack: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0...
-postPatchMkspecs
-/nix/store/8gs8q3z09p6yqz98z2vsnlyavqzj9kpf-heaptrack-1.1.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40896
+base-commit: 3807a0d526498482eae7ea8ea805327c29c5edf5
