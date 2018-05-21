@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libidn2: 2.0.4 -> 2.0.5
-Date: Mon, 21 May 2018 00:11:00 +0000
-Message-ID: <40852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libidn2: 2.0.4 -> 2.0.5
+Date: Mon, 21 May 2018 00:11:01 +0000
+Message-ID: <40852.patch.3546400ab2d5@nixpkgs.nixlore.dev>
+In-Reply-To: <40852@nixpkgs.nixlore.dev>
+References: <40852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40852/commits/3546400ab2d5db7d80c7e120abdcfa53b3bf9c06
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 2.0.5 with grep in /nix/store/lqhvipkml1hdjrc7x44a9qx6ib3h7fk4-libidn2-2.0.5-bin
 - directory tree listing: https://gist.github.com/e275c93b988cd78a7716800d30d6d315
 - du listing: https://gist.github.com/d80481a1635867ebfce278bd1e58d900
-
-
-meta.description for libidn2 is: '"Free software implementation of IDNA2008 and TR46"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40852
-base-commit: b33e666b0aa9570d1859450ea4e9b60bbb3acc16
+ pkgs/development/libraries/libidn2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
+index 46cb579c56c4..a100b0cc5932 100644
+--- a/pkgs/development/libraries/libidn2/default.nix
++++ b/pkgs/development/libraries/libidn2/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "libidn2-${version}";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnu/libidn/${name}.tar.gz";
+-    sha256 = "1w6jycr5bbawimhb72wxf9ic92yrhfadahfj0b70myw5n81nnjv4";
++    sha256 = "1f529jxmhj12q7i1gvw2d9i24zbslz3kj91kbgxac7vgi1q93xjk";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
