@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iasl: 20180313 -> 20180508
-Date: Mon, 21 May 2018 01:56:04 +0000
-Message-ID: <40856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iasl: 20180313 -> 20180508
+Date: Mon, 21 May 2018 01:56:05 +0000
+Message-ID: <40856.patch.c5fab2f2e20c@nixpkgs.nixlore.dev>
+In-Reply-To: <40856@nixpkgs.nixlore.dev>
+References: <40856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40856/commits/c5fab2f2e20c02464d17833ef701058bf805b14f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,10 +24,25 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/4372e0bf3ad631bda12d008e28b82d3d
 - du listing: https://gist.github.com/dc839b8c91ddbea0d30b1d19c7ace259
-
-
-meta.description for iasl is: '"Intel ACPI Compiler"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40856
-base-commit: ed465dc7de883d7e6fcaa26b426b2db5f1e43f3d
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 22f80ae559f7..6cf4c85fb200 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iasl-${version}";
+-  version = "20180313";
++  version = "20180508";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "05ab2xfv9wqwbzjaa9xqgrvvan87rxv29hw48h1gcckpc5smp2wm";
++    sha256 = "1n7lqmv77kg28drahvxzybwl9v4hzwi8i7xkpgliclfcp5ff909b";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
